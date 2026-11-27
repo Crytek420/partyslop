@@ -1,0 +1,54 @@
+/**
+ * Automatic hints for questions without hand-written hints:
+ *   hint 1 – a wide range containing the answer
+ *   hint 2 – a narrower range inside it, or the first digit
+ */
+const nf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 });
+
+function niceStep(x) {
+  const p = 10 ** Math.floor(Math.log10(Math.max(x, 1e-9)));
+  const m = x / p;
+  return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+}
+
+export function hintRange(answer, rel, rnd, isInt, within = null) {
+  const abs = Math.abs(answer);
+  const width = Math.max(abs * rel, isInt ? 4 : 0.4);
+  const step = Math.max(niceStep(width / 4), isInt ? 1 : 0);
+  // the answer sits somewhere between 15 % and 85 % of the range, never exactly in the middle
+  const pos = 0.15 + rnd() * 0.7;
+  let lo = Math.floor((answer - width * pos) / step) * step;
+  let hi = Math.ceil((answer + width * (1 - pos)) / step) * step;
+  if (answer >= 0 && lo < 0) lo = 0;
+  if (within) {
+    lo = Math.max(lo, within[0]);
+    hi = Math.min(hi, within[1]);
+  }
+  if (lo === answer && lo - step >= (within ? within[0] : -Infinity) && !(answer >= 0 && lo - step < 0)) lo -= step;
+  if (hi === answer && hi + step <= (within ? within[1] : Infinity)) hi += step;
+  return [Number(lo.toFixed(6)), Number(hi.toFixed(6))];
+}
+
+export function autoHints(q, t, rnd = Math.random) {
+  const answer = q.a;
+  const isInt = Number.isInteger(answer);
+  const unit = q.unit ? ` ${q.unit}` : '';
+  const r1 = hintRange(answer, 1.4, rnd, isInt);
+  const hints = [t('poker.hints.range', { lo: nf.format(r1[0]), hi: nf.format(r1[1]), unit })];
+  const abs = Math.abs(Math.trunc(answer));
+  const digits = String(abs).length;
+  if (isInt && abs >= 100 && rnd() < 0.35) {
+    hints.push(t('poker.hints.firstDigit', { d: String(abs)[0], n: digits }));
+  } else {
+    const r2 = hintRange(answer, 0.4, rnd, isInt, r1);
+    hints.push(t('poker.hints.range', { lo: nf.format(r2[0]), hi: nf.format(r2[1]), unit }));
+  }
+  return hints;
+}
+
+export function hintsFor(q, t, rnd = Math.random) {
+  const given = (q.hints || []).filter(Boolean);
+  if (given.length >= 2) return given.slice(0, 2);
+  const auto = autoHints(q, t, rnd);
+  return given.length === 1 ? [given[0], auto[1]] : auto;
+}

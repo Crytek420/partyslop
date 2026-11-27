@@ -1,0 +1,14 @@
+# Eigene Songlisten: beliebig viele .txt-Dateien in /songs (Unterordner erlaubt).
+#
+#   Interpret | Titel | Jahr | Quelle (optional) | Start in Sekunden (optional)
+#
+# Quelle kann sein:
+#   - ein YouTube-Link oder eine Video-ID  → exakt dieses Video wird geladen
+#   - ein Dateiname einer Audiodatei im Musik-Ordner (/music), z.B. "meine/lied.mp3"
+#   - leer → yt-dlp sucht "Interpret - Titel audio" auf YouTube
+# Start: ab welcher Sekunde der Ausschnitt spielt (sonst automatisch ca. bei einem Drittel).
+
+@titel: Partyklassiker
+@icon: 🪩
+
+Las Ketchup | The Ketchup Song (Aserejé) | 2002 | | 40

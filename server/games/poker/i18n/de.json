@@ -1,0 +1,112 @@
+{
+  "name": "Quiz Poker",
+  "tagline": "Schätzen, bluffen, alles setzen.",
+  "settings": {
+    "startChips": "Startchips",
+    "bigBlind": "Big Blind",
+    "blindEvery": "Blinds steigen alle (Hände, 0 = nie)",
+    "maxHands": "Max. Hände",
+    "guessTime": "Schätzzeit",
+    "actionTime": "Zeit pro Zug",
+    "sets": "Fragenkategorien"
+  },
+  "intro": {
+    "title": "So geht's",
+    "rule1": "Jede Hand ist eine Schätzfrage. Tippe deine Schätzung geheim ins Handy – das ist dein Blatt.",
+    "rule2": "Dann wird gesetzt wie beim Poker: Schieben, Mitgehen, Erhöhen oder Aussteigen.",
+    "rule3": "Nach jeder Setzrunde gibt es einen Hinweis – nach dem zweiten wird aufgelöst.",
+    "rule4": "Wer am nächsten dran ist, gewinnt den Pott. Wer alle anderen rausblufft, auch!",
+    "info": "{chips} Startchips · Blinds {sb}/{bb} · max. {hands} Hände"
+  },
+  "hand": "Hand {n}/{total}",
+  "blinds": "Blinds {sb}/{bb}",
+  "blindsUp": "Blinds steigen auf {sb}/{bb}!",
+  "nextBlinds": "Blinds steigen in {n} Händen",
+  "nextBlindsOne": "Blinds steigen nächste Hand",
+  "pot": "Pott",
+  "hint": "Hinweis {n}",
+  "answer": "Antwort",
+  "hidden": "???",
+  "guessPhase": "Alle schätzen geheim…",
+  "guessed": "{n}/{total} haben geschätzt",
+  "turn": "{name} ist dran",
+  "runout": "Alle sind all-in – aufdecken!",
+  "showdown": "Showdown!",
+  "wins": "{name} gewinnt {n}",
+  "split": "Split-Pot!",
+  "noShowdown": "{name} gewinnt ohne Showdown – Schätzung bleibt geheim 😎",
+  "busted": "{name} ist pleite!",
+  "chipsLabel": "{n} Chips",
+  "outLabel": "raus in Hand {n}",
+  "actions": {
+    "fold": "Steigt aus",
+    "check": "Schiebt",
+    "call": "Geht mit",
+    "raise": "Erhöht auf {n}",
+    "allin": "ALL-IN!",
+    "auto": "(Zeit abgelaufen)"
+  },
+  "tags": {
+    "fold": "RAUS",
+    "allin": "ALL-IN",
+    "out": "PLEITE"
+  },
+  "hints": {
+    "range": "Die Antwort liegt zwischen {lo} und {hi}{unit}.",
+    "firstDigit": "Die Antwort hat {n} Stellen und beginnt mit einer {d}."
+  },
+  "player": {
+    "yourGuess": "Deine Schätzung",
+    "guessSent": "Schätzung abgegeben!",
+    "noGuess": "Keine Schätzung – du bist diese Hand raus.",
+    "chips": "Chips",
+    "pot": "Pott",
+    "toCall": "Zum Mitgehen",
+    "bet": "Dein Einsatz",
+    "yourTurn": "DU BIST DRAN!",
+    "waitFor": "{name} ist dran…",
+    "waitReveal": "Gleich gibt es den nächsten Hinweis…",
+    "fold": "Aussteigen",
+    "check": "Schieben",
+    "call": "Mitgehen {n}",
+    "raise": "Erhöhen auf {n}",
+    "allin": "All-in ({n})",
+    "min": "Min",
+    "halfPot": "½ Pott",
+    "pot": "Pott",
+    "folded": "Du bist ausgestiegen.",
+    "isAllIn": "Du bist ALL-IN!",
+    "won": "Du gewinnst {n} Chips!",
+    "lost": "Diese Hand ging an jemand anderen.",
+    "answer": "Antwort: {n}",
+    "out": "Du bist pleite! Schau dir das Finale an.",
+    "watch": "Das Spiel läuft schon – du bist beim nächsten Mal dabei.",
+    "wait": "Warte auf die nächste Hand…",
+    "errors": {
+      "raise_too_small": "Erhöhung zu klein.",
+      "cannot_check": "Schieben geht nicht – du musst mitgehen oder aussteigen.",
+      "not_your_turn": "Du bist nicht dran."
+    }
+  },
+  "stats": {
+    "played": "Quiz Poker gespielt",
+    "won": "Quiz Poker gewonnen",
+    "handsPlayed": "Hände gespielt",
+    "handsWon": "Pötte gewonnen",
+    "bluffs": "Erfolgreiche Bluffs",
+    "biggestPot": "Größter Pott"
+  },
+  "ach": {
+    "bluff": { "name": "Pokerface", "desc": "Einen Pott ohne Showdown gewonnen, obwohl jemand anderes besser geschätzt hatte." },
+    "all_in_win": { "name": "Alles oder nichts", "desc": "All-in gegangen und den Showdown gewonnen." },
+    "bullseye": { "name": "Volltreffer am Tisch", "desc": "Im Showdown exakt richtig geschätzt." },
+    "big_pot": { "name": "Großer Fisch", "desc": "Einen Pott mit mindestens der Hälfte aller Chips gewonnen." },
+    "poker_champ": { "name": "Chipleader", "desc": "Quiz Poker gegen mindestens 2 Gegner gewonnen." },
+    "comeback": { "name": "Comeback", "desc": "Gewonnen, nachdem du nur noch 20 % deiner Startchips hattest." },
+    "folded_winner": { "name": "Zu früh gefreut", "desc": "Ausgestiegen, obwohl deine Schätzung die beste gewesen wäre." },
+    "busted": { "name": "Pleitegeier", "desc": "Als Erstes vom Tisch geflogen." }
+  },
+  "errors": {
+    "noQuestions": "Keine Fragen gefunden. Wähle mindestens eine Kategorie."
+  }
+}

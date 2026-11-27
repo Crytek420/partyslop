@@ -447,7 +447,7 @@ function showResult(v) {
   screen(h('div.p-center.result-view',
     won ? h('div.result-title.pop-in', t('player.resultWin')) : h('div.result-title', t('player.resultPlace', { rank: v.rank, total: v.total })),
     avatarEl(state.me, { pose: v.pose, scale: 6 }),
-    h('div.big', points(v.score)),
+    h('div.big', v.label || points(v.score)),
     v.earned.length ? h('h3', t('player.earned')) : null,
     earned));
 }

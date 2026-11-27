@@ -1,0 +1,32 @@
+@titel: Deutsche Hits
+@beschreibung: Schlager, NDW, Pop und Rap auf Deutsch
+@icon: 🥨
+@reihenfolge: 2
+
+Udo Jürgens | Griechischer Wein | 1974
+Kraftwerk | Das Model | 1978
+Nicole | Ein bißchen Frieden | 1982
+Trio | Da Da Da | 1982
+Nena | 99 Luftballons | 1983
+Peter Schilling | Major Tom (völlig losgelöst) | 1983
+Wolfgang Petry | Wahnsinn | 1983
+Herbert Grönemeyer | Männer | 1984
+Modern Talking | You're My Heart, You're My Soul | 1984
+Falco | Rock Me Amadeus | 1985
+Marius Müller-Westernhagen | Sexy | 1989
+Matthias Reim | Verdammt, ich lieb' dich | 1990
+Die Fantastischen Vier | Die da!?! | 1992
+Die Ärzte | Schrei nach Liebe | 1993
+Blümchen | Herz an Herz | 1995
+Rammstein | Du hast | 1997
+Scooter | How Much Is the Fish? | 1998
+Andrea Berg | Du hast mich tausendmal belogen | 2001
+Juli | Perfekte Welle | 2004
+Tokio Hotel | Durch den Monsun | 2005
+Sportfreunde Stiller | '54, '74, '90, 2006 | 2006
+Peter Fox | Haus am See | 2008
+Lena | Satellite | 2010
+Cro | Easy | 2011
+Helene Fischer | Atemlos durch die Nacht | 2013
+Mark Forster | Chöre | 2016
+Apache 207 | Roller | 2019

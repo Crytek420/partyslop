@@ -19,6 +19,21 @@ export const config = {
   questionsDir: path.resolve(env.QUESTIONS_DIR || 'mounts/questions'),
   galleryDir: path.resolve(env.AVATARS_DIR || 'mounts/avatars'),
   emotesDir: path.resolve(env.EMOTES_DIR || 'mounts/emotes'),
+  /** Downloaded songs + library.json (Song Quiz). Local audio files can be placed here too. */
+  musicDir: path.resolve(env.MUSIC_DIR || 'mounts/music'),
+  /** Custom song lists (*.txt). */
+  songsDir: path.resolve(env.SONGS_DIR || 'mounts/songs'),
+  /** download | stream | auto (download, fall back to the YouTube embed) */
+  musicMode: ['download', 'stream', 'auto'].includes(env.MUSIC_MODE) ? env.MUSIC_MODE : 'auto',
+  /** Download all songs of all lists in the background on start. */
+  musicPreload: env.MUSIC_PRELOAD !== '0' && env.MUSIC_PRELOAD !== 'false',
+  ytdlp: env.YTDLP_PATH || 'yt-dlp',
+  /** Netscape cookies.txt of a (Premium) YouTube account – optional. */
+  ytdlpCookies: path.resolve(env.YTDLP_COOKIES || 'mounts/config/youtube-cookies.txt'),
+  /** Extra yt-dlp arguments, space separated. */
+  ytdlpArgs: env.YTDLP_ARGS || '',
+  /** Run "yt-dlp -U" on start (YouTube changes often). */
+  ytdlpUpdate: env.YTDLP_UPDATE === '1' || env.YTDLP_UPDATE === 'true',
   /** Comma separated list of emoji emotes. */
   emotes: list(env.EMOTES, '😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀'),
   /** Who may access the host port: "private" (LAN ranges), "any", or comma separated IPs/CIDRs (may include "private"). */

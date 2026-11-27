@@ -23,11 +23,36 @@ let logs = '';
 const answers = new Map(loadSets(path.join(ROOT, 'questions'), path.join(ROOT, 'mounts/questions'))
   .flatMap((s) => s.questions.map((q) => [q.q, q.a])));
 
+const SONGS = [
+  { artist: 'Alpha', title: 'Erster Song', year: 1965, file: 'a.wav' },
+  { artist: 'Beta', title: 'Zweiter Song', year: 1978, file: 'b.wav' },
+  { artist: 'Gamma', title: 'Dritter Song', year: 1984, file: 'c.wav' },
+  { artist: 'Delta', title: 'Vierter Song', year: 1999, file: 'd.wav' },
+  { artist: 'Epsilon', title: 'Fünfter Song', year: 2008, file: 'e.wav' },
+  { artist: 'Zeta', title: 'Sechster Song', year: 2015, file: 'f.wav' },
+  { artist: 'Eta', title: 'Siebter Song', year: 2021, file: 'g.wav' },
+  { artist: 'Theta', title: 'Achter Song', year: 1955, file: 'h.wav' },
+];
+
+/** 8 kHz mono 8-bit WAV with a square wave */
+function wav(sec) {
+  const n = Math.floor(8000 * sec);
+  const b = Buffer.alloc(44 + n);
+  b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVE', 8); b.write('fmt ', 12);
+  b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24);
+  b.writeUInt32LE(8000, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(n, 40);
+  for (let i = 0; i < n; i++) b[44 + i] = (i >> 4) & 1 ? 160 : 96;
+  return b;
+}
+
 const png = (color) => sharp({ create: { width: 300, height: 200, channels: 4, background: color } }).png().toBuffer();
 
 before(async () => {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-e2e-'));
-  for (const d of ['data', 'avatars', 'emotes']) fs.mkdirSync(path.join(tmp, d));
+  for (const d of ['data', 'avatars', 'emotes', 'music', 'songs']) fs.mkdirSync(path.join(tmp, d));
+  // a tiny song library with local WAV files (no YouTube needed in tests)
+  for (const s of SONGS) fs.writeFileSync(path.join(tmp, 'music', s.file), wav(0.5));
+  fs.writeFileSync(path.join(tmp, 'songs', 'test.txt'), `@titel: Testliste\n${SONGS.map((s) => `${s.artist} | ${s.title} | ${s.year} | ${s.file}`).join('\n')}\n`);
   fs.writeFileSync(path.join(tmp, 'avatars', 'Katze.jpg'), await sharp({ create: { width: 400, height: 400, channels: 3, background: '#ff8800' } }).jpeg().toBuffer());
   fs.writeFileSync(path.join(tmp, 'emotes', 'party parrot.png'), await png('#00ff00'));
   fs.writeFileSync(path.join(tmp, 'emotes', 'broken.png'), 'not an image');
@@ -42,6 +67,11 @@ before(async () => {
       AVATARS_DIR: path.join(tmp, 'avatars'),
       EMOTES_DIR: path.join(tmp, 'emotes'),
       EMOTES: '😂,🔥',
+      MUSIC_DIR: path.join(tmp, 'music'),
+      SONGS_DIR: path.join(tmp, 'songs'),
+      YTDLP_PATH: '/nonexistent/yt-dlp',
+      MUSIC_PRELOAD: '0',
+      AUTH_LIMIT: '40',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -55,6 +85,7 @@ before(async () => {
 });
 
 after(() => {
+  if (process.env.E2E_LOGS) console.log(logs);
   proc?.kill('SIGTERM');
   fs.rmSync(tmp, { recursive: true, force: true });
 });
@@ -338,8 +369,191 @@ test('full game flow', { timeout: 60_000 }, async () => {
   assert.doesNotMatch(logs, /Error/, logs);
 });
 
+async function setupTable(names) {
+  const host = new Client(`ws://127.0.0.1:${HP}/ws`);
+  await host.opened;
+  const room = await host.wait((m) => m.t === 'room');
+  const phones = [];
+  for (const name of names) {
+    const cookie = await newDevice(room.code);
+    const prof = (await req('POST', `${P}/api/profiles`, { cookie, body: { name } })).json.profile;
+    const ws = new Client(`ws://127.0.0.1:${PP}/ws`, cookie);
+    await ws.opened;
+    phones.push({ name, cookie, prof, ws, pid: prof.id });
+  }
+  await host.wait((m) => m.t === 'room' && names.every((n) => m.players.some((p) => p.name === n && p.online)), 3000, 'all online');
+  return { host, phones, by: (pid) => phones.find((x) => x.pid === pid) };
+}
+
+test('quiz poker: showdown, fold-out win, side effects', { timeout: 90_000 }, async () => {
+  const { host, phones, by } = await setupTable(['Pia', 'Ole', 'Ute']);
+  host.send({ t: 'settings', gameId: 'poker' });
+  const settings = await host.wait((m) => m.t === 'settings' && m.gameId === 'poker');
+  const sets = settings.schema.find((f) => f.key === 'sets').options.map((o) => o.value);
+  host.send({ t: 'start', gameId: 'poker', settings: { startChips: 1000, bigBlind: 50, blindEvery: 1, maxHands: 3, guessTime: 15, actionTime: 10, sets } });
+  await host.view('intro');
+  host.send({ t: 'next' });
+
+  const table = (pred, label) => host.wait((m) => m.t === 'view' && m.view?.data?.screen === 'table' && pred(m.view.data), 15000, label);
+
+  /** plays one hand; policy(phone, view) → action */
+  async function playHand(handNo, guessFor, policy) {
+    const g = await table((d) => d.hand === handNo && d.phase === 'guess', `guess ${handNo}`);
+    const answer = answers.get(g.view.data.question.text);
+    assert.ok(answer !== undefined);
+    for (const ph of phones) ph.ws.send({ t: 'game', a: 'guess', value: guessFor(ph, answer) });
+    const done = new Set();
+    for (;;) {
+      const m = await table((d) => d.hand === handNo && ((d.phase === 'bet' && d.turn && !done.has(`${d.turn.pid}${d.turn.endsAt}`)) || d.phase === 'showdown' || d.phase === 'win'), 'turn or result');
+      const d = m.view.data;
+      if (d.phase === 'showdown' || d.phase === 'win') return { d, answer };
+      done.add(`${d.turn.pid}${d.turn.endsAt}`);
+      const ph = by(d.turn.pid);
+      ph.ws.send({ t: 'game', a: 'act', ...policy(ph, d) });
+    }
+  }
+
+  // hand 1: everybody calls/checks down → showdown, Pia guessed exactly
+  const h1 = await playHand(1, (ph, a) => (ph.name === 'Pia' ? a : a * 3 + 7), () => ({ action: 'call' }));
+  assert.equal(h1.d.phase, 'showdown');
+  assert.equal(h1.d.answer, h1.answer);
+  assert.equal(h1.d.hints.length, 2);
+  const pia = phones[0];
+  assert.deepEqual(Object.keys(h1.d.result.won), [pia.pid]);
+  assert.equal(h1.d.result.won[pia.pid], 150);
+  assert.ok(h1.d.seats.every((s) => s.guess != null), 'guesses revealed at showdown');
+  const total = h1.d.seats.reduce((a, s) => a + s.chips, 0);
+  assert.equal(total, 3000, 'chips are conserved');
+  const ach = await pia.ws.wait((m) => m.t === 'achievement' && m.ach.key === 'poker:bullseye', 3000, 'bullseye');
+  assert.ok(ach);
+  host.send({ t: 'next' }); // skip showdown pause
+
+  // hand 2 (blinds went up): Ole raises, everybody else folds → wins without showdown
+  const h2 = await playHand(2, (ph, a) => (ph.name === 'Ole' ? a * 10 + 100 : a), (ph) => (ph.name === 'Ole' ? { action: 'raise', amount: 400 } : { action: 'fold' }));
+  assert.equal(h2.d.phase, 'win');
+  assert.equal(h2.d.bb, 80, 'blinds increased ×1.5 (rounded to 10)');
+  assert.ok(h2.d.seats.every((s) => s.guess == null), 'no guesses shown without showdown');
+  const ole = phones[1];
+  assert.deepEqual(Object.keys(h2.d.result.won), [ole.pid]);
+  await ole.ws.wait((m) => m.t === 'achievement' && m.ach.key === 'poker:bluff', 3000, 'bluff achievement');
+  host.send({ t: 'next' });
+
+  // hand 3: nobody guesses, host skips the guess phase → everyone stays in, pot is split
+  await table((d) => d.hand === 3 && d.phase === 'guess', 'guess 3');
+  host.send({ t: 'next' });
+  const done3 = new Set();
+  let d3;
+  for (;;) {
+    const m = await table((d) => d.hand === 3 && ((d.phase === 'bet' && d.turn && !done3.has(`${d.turn.pid}${d.turn.endsAt}`)) || d.phase === 'showdown'), 'hand 3');
+    d3 = m.view.data;
+    if (d3.phase === 'showdown') break;
+    done3.add(`${d3.turn.pid}${d3.turn.endsAt}`);
+    by(d3.turn.pid).ws.send({ t: 'game', a: 'act', action: 'call' });
+  }
+  assert.equal(Object.keys(d3.result.won).length, 3, 'split between all');
+  host.send({ t: 'next' });
+
+  const pod = await host.view('podium', 15000);
+  const ranking = pod.view.ranking;
+  assert.equal(ranking.length, 3);
+  assert.match(ranking[0].label, /Chips/);
+  assert.equal(ranking.reduce((a, r) => a + r.score, 0), 3000);
+  const det = (await req('GET', `${P}/api/profile/details`, { cookie: pia.cookie })).json;
+  assert.equal(det.stats.find((l) => l.label === 'Hände gespielt').value, 3);
+  host.send({ t: 'lobby' });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});
+
+test('song quiz: timeline mode with local files, tokens, buying', { timeout: 90_000 }, async () => {
+  const { host, phones } = await setupTable(['Lia', 'Max', 'Nia']);
+  host.send({ t: 'settings', gameId: 'songs' });
+  const settings = await host.wait((m) => m.t === 'settings' && m.gameId === 'songs');
+  const lib = settings.schema.find((f) => f.key === 'library');
+  assert.match(lib.text, /yt-dlp nicht gefunden/);
+  const setsField = settings.schema.find((f) => f.key === 'sets');
+  const custom = setsField.options.find((o) => o.custom);
+  assert.equal(custom.badge, '8/8', 'local files are playable without yt-dlp');
+  assert.ok(setsField.options.filter((o) => !o.custom).every((o) => o.badge.startsWith('0/')), 'nothing downloaded');
+  // starting with only unplayable lists fails nicely
+  host.send({ t: 'start', gameId: 'songs', settings: { sets: setsField.options.filter((o) => !o.custom).map((o) => o.value) } });
+  const err = await host.wait((m) => m.t === 'error');
+  assert.equal(err.key, 'songs.errors.notEnough');
+
+  host.send({ t: 'start', gameId: 'songs', settings: { mode: 'timeline', rounds: 5, target: 3, clipTime: 10, startAt: 'start', sets: [custom.value] } });
+  const first = await host.wait((m) => m.t === 'error' || (m.t === 'view' && m.view?.data?.screen === 'intro'), 5000, 'intro or error');
+  assert.notEqual(first.t, 'error', JSON.stringify(first));
+  const intro = first;
+  assert.equal(intro.view.data.mode, 'timeline');
+  const pi = await phones[0].ws.view('intro');
+  assert.equal(pi.view.data.timeline.length, 1, 'starting card');
+  host.send({ t: 'next' });
+
+  const byFile = new Map(SONGS.map((s) => [s.file, s]));
+  for (let round = 1; round <= 5; round++) {
+    const l = await host.wait((m) => m.t === 'view' && m.view?.data?.screen === 'listen' && m.view.data.round === round, 8000, `listen ${round}`);
+    const d = l.view.data;
+    assert.equal(d.source.type, 'file');
+    assert.equal(d.startAt, 0);
+    const song = byFile.get(decodeURIComponent(d.source.url.split('/').pop()));
+    if (round === 1) {
+      const audio = await fetch(`${H}${d.source.url}`, { headers: { Range: 'bytes=0-99' } });
+      assert.equal(audio.status, 206);
+      assert.equal(audio.headers.get('content-type'), 'audio/wav');
+      assert.equal((await audio.arrayBuffer()).byteLength, 100);
+      assert.equal((await fetch(`${P}${d.source.url}`)).status, 404, 'songs are not served on the player port');
+      assert.equal((await fetch(`${H}/media/songs/..%2F..%2Fetc%2Fpasswd`)).status, 404);
+    }
+    for (const [i, ph] of phones.entries()) {
+      const v = (await ph.ws.wait((m) => m.t === 'view' && m.view?.data?.screen === 'place' && m.view.data.round === round, 5000, 'place')).view.data;
+      const correct = v.timeline.findIndex((c) => c.year > song.year);
+      const slot = correct < 0 ? v.timeline.length : correct;
+      if (i === 0) {
+        // Lia knows everything and names the song (→ token)
+        ph.ws.send({ t: 'game', a: 'name', title: song.title.toLowerCase(), artist: song.artist });
+        ph.ws.send({ t: 'game', a: 'place', slot });
+      } else if (i === 1) {
+        // Max always places at the wrong end
+        ph.ws.send({ t: 'game', a: 'place', slot: slot === 0 ? v.timeline.length : 0 });
+      } else if (round === 1) {
+        ph.ws.send({ t: 'game', a: 'decade' });
+        const dv = await ph.ws.wait((m) => m.t === 'view' && m.view?.data?.decade != null, 3000, 'decade');
+        assert.equal(dv.view.data.decade, Math.floor(song.year / 10) * 10);
+        assert.equal(dv.view.data.tokens, 1);
+        ph.ws.send({ t: 'game', a: 'buy' }); // only 1 token left → ignored
+        ph.ws.send({ t: 'game', a: 'place', slot });
+      } else {
+        ph.ws.send({ t: 'game', a: 'place', slot });
+      }
+    }
+    const r = await host.wait((m) => m.t === 'view' && m.view?.data?.screen === 'reveal' && m.view.data.round === round, 8000, `reveal ${round}`);
+    const res = r.view.data;
+    assert.equal(res.song.year, song.year);
+    const lia = res.players.find((p) => p.pid === phones[0].pid);
+    const max = res.players.find((p) => p.pid === phones[1].pid);
+    assert.equal(lia.result.correct, true);
+    assert.equal(lia.result.token, lia.tokens <= 5 && round <= 3);
+    assert.equal(max.result.correct, false);
+    assert.equal(lia.cards, round + 1);
+    if (lia.cards >= 3) {
+      assert.deepEqual(res.winners.sort(), [phones[0].pid, phones[2].pid].sort().filter((pid) => res.players.find((p) => p.pid === pid).cards >= 3));
+      break;
+    }
+    host.send({ t: 'next' });
+  }
+  const pod = await host.view('podium', 15000);
+  assert.equal(pod.view.ranking[0].id, phones[0].pid);
+  assert.match(pod.view.ranking[0].label, /3 Karten/);
+  const res0 = await phones[0].ws.view('result');
+  assert.ok(res0.view.earned.some((a) => a.key === 'songs:name_that_tune'));
+  assert.ok(res0.view.earned.some((a) => a.key === 'songs:historian'));
+  host.send({ t: 'lobby' });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});
+
 test('auth is rate limited', async () => {
   let last;
-  for (let i = 0; i < 12; i++) last = await req('POST', `${P}/api/auth`, { body: { code: 'ZZZZZ' } });
+  for (let i = 0; i < 45 && last?.status !== 429; i++) last = await req('POST', `${P}/api/auth`, { body: { code: 'ZZZZZ' } });
   assert.equal(last.status, 429);
 });

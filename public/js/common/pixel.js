@@ -30,7 +30,7 @@ export function shade(hex, f) {
 const OUTLINE = [20, 12, 28];
 
 /** Adds a 1px dark outline around all opaque pixels. */
-function outline(ctx, w, h) {
+export function outline(ctx, w, h) {
   const img = ctx.getImageData(0, 0, w, h);
   const d = img.data;
   const a = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : d[(y * w + x) * 4 + 3]);
@@ -264,4 +264,39 @@ export function emoteImg(emote, size = 32, cls = '') {
   if (!emote) return h('span');
   if (emote.type === 'img') return h(`img.px.emoji${cls ? `.${cls}` : ''}`, { src: emote.url, alt: emote.name || '', width: size, height: size, draggable: 'false' });
   return emojiImg(emote.value, size, cls);
+}
+
+// ------------------------------------------------------------------ chips
+
+const CHIP_COLORS = [
+  ['#e8323c', '#ffd0d0'], ['#2f6fe0', '#cfe0ff'], ['#2aa84a', '#d4f5dc'], ['#26222e', '#e8e8e8'], ['#9b3fd6', '#f0d8ff'],
+];
+
+/** A pixel stack of poker chips; the stack grows with the amount (log scale). */
+export function chipStack(amount, scale = 3, unit = 50) {
+  const n = amount <= 0 ? 0 : Math.max(1, Math.min(9, Math.round(Math.log2(amount / unit + 1) * 1.6)));
+  const c = document.createElement('canvas');
+  c.className = 'px chips';
+  const w = 12;
+  const hh = 4 + n * 2;
+  c.width = w;
+  c.height = hh;
+  const ctx = c.getContext('2d');
+  for (let i = 0; i < n; i++) {
+    const [main, stripe] = CHIP_COLORS[i % CHIP_COLORS.length];
+    const y = hh - 4 - i * 2;
+    ctx.fillStyle = main;
+    ctx.fillRect(2, y, 8, 3);
+    ctx.fillRect(1, y + 1, 10, 1);
+    ctx.fillStyle = stripe;
+    ctx.fillRect(3, y + 1, 1, 1);
+    ctx.fillRect(6, y + 1, 1, 1);
+    ctx.fillRect(9, y + 1, 1, 1);
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.fillRect(2, y + 2, 8, 1);
+  }
+  outline(ctx, w, hh);
+  c.style.width = `${w * scale}px`;
+  c.style.height = `${hh * scale}px`;
+  return c;
 }

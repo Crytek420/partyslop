@@ -4,3 +4,6 @@ mounts/avatars/*
 mounts/emotes/*
 !mounts/**/.gitkeep
 .DS_Store
+mounts/music/*
+mounts/config/*
+!mounts/music/.gitkeep

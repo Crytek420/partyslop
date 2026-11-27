@@ -23,7 +23,8 @@ export default {
   achievements: [{ id: 'liked_by_all', icon: '❤️' }],  // texts in i18n: ach.<id>.name/desc
   stats: ['likes'],         // keys of profile.stats.games.<id> shown in the profile (i18n: stats.<key>)
 
-  // Settings shown in the lobby. Types: number {min,max,step,default,unit}, multi {options,default}
+  // Settings shown in the lobby. Types: number {min,max,step,default,unit}, multi {options,default},
+  // select {options,default}, info {text,warn} (display only). deps = { config, music, i18n, … }
   async settingsSchema({ config }) {
     return [{ key: 'rounds', type: 'number', min: 1, max: 10, step: 1, default: 3 }];
   },
@@ -54,7 +55,9 @@ export default {
 | `ctx.unlock(pid, achId)` | Unlock an achievement (shows toasts on TV + phone) |
 | `ctx.stat(pid, key, n=1)` | Increment a persistent per-game stat |
 | `ctx.data()` / `ctx.save()` | Persistent per-game storage (e.g. recently used prompts) |
-| `ctx.finish([{ id, score }])` | End the game → podium, stats, core achievements |
+| `ctx.finish([{ id, score, rank?, label? }])` | End the game → podium, stats, core achievements. Optional `rank` (e.g. elimination order) and `label` ("1.200 Chips") |
+| `ctx.music` | Song library (Song Quiz) |
+| `ctx.getStat(pid, key)` | Read a per-game stat |
 | `ctx.t(key, params)` | Server-side translation |
 
 Views are plain JSON. Give each view a `key` that changes whenever the screen should be rebuilt

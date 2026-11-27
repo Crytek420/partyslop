@@ -252,6 +252,12 @@ export class Room {
     }
   }
 
+  /** Tell host screens that the settings schema of a game changed (e.g. download progress). */
+  settingsChanged(gameId) {
+    clearTimeout(this.settingsTimer);
+    this.settingsTimer = setTimeout(() => this.toHosts({ t: 'settingsChanged', gameId }), 1500);
+  }
+
   sendProfiles(ws) {
     const list = this.d.store.profiles().map((p) => ({
       ...this.publicProfile(p),
@@ -302,6 +308,8 @@ export class Room {
         out[f.key] = arr.length ? arr : f.default;
       } else if (f.type === 'select') {
         out[f.key] = f.options.some((o) => o.value === v) ? v : f.default;
+      } else if (f.type === 'info') {
+        // display only
       } else if (f.type === 'bool') {
         out[f.key] = typeof v === 'boolean' ? v : f.default;
       }
@@ -317,6 +325,7 @@ export class Room {
       gameId,
       t: i18n.t,
       config: this.d.config,
+      music: this.d.music,
       disposed: false,
       participants: () => [...room.participants],
       isOnline: (pid) => room.isOnline(pid),
@@ -401,7 +410,7 @@ export class Room {
       game = def.create(ctx, settings);
     } catch (e) {
       ctx.dispose();
-      console.error(e);
+      if (!e.i18nKey) console.error(e);
       this.send(ws, { t: 'error', key: e.i18nKey || 'errors.startFailed', params: { msg: e.message } });
       return;
     }
@@ -467,15 +476,20 @@ export class Room {
   finishGame(input) {
     const { store } = this.d;
     const def = this.d.games.get(this.gameId);
-    const sorted = [...input].filter((r) => store.profile(r.id)).sort((a, b) => b.score - a.score);
+    // Games may provide their own ranks (e.g. elimination order) and a score label ("1.200 Chips").
+    const custom = input.some((r) => Number.isFinite(r.rank));
+    const sorted = [...input].filter((r) => store.profile(r.id))
+      .sort((a, b) => (custom ? a.rank - b.rank : 0) || b.score - a.score);
     const n = sorted.length;
-    let lastScore = null;
-    let lastRank = 0;
-    sorted.forEach((r, i) => {
-      r.rank = r.score === lastScore ? lastRank : i + 1;
-      lastScore = r.score;
-      lastRank = r.rank;
-    });
+    if (!custom) {
+      let lastScore = null;
+      let lastRank = 0;
+      sorted.forEach((r, i) => {
+        r.rank = r.score === lastScore ? lastRank : i + 1;
+        lastScore = r.score;
+        lastRank = r.rank;
+      });
+    }
     const worst = n ? sorted[n - 1].rank : 0;
     for (const r of sorted) {
       if (r.rank === 1) r.pose = 'happy';
@@ -505,7 +519,7 @@ export class Room {
     this.hostView = {
       screen: 'podium',
       gameId: def.id,
-      ranking: sorted.map(({ id, score, rank, pose }) => ({ id, score, rank, pose })),
+      ranking: sorted.map(({ id, score, rank, pose, label }) => ({ id, score, rank, pose, label })),
     };
     this.playerViews = new Map();
     for (const r of sorted) {
@@ -513,6 +527,7 @@ export class Room {
         screen: 'result',
         rank: r.rank,
         score: r.score,
+        label: r.label,
         total: n,
         pose: r.pose,
         earned: this.earnedList(r.id),
@@ -569,7 +584,7 @@ export class Room {
       screen: 'stats',
       cards: this.result.ranking.map((r) => {
         const p = store.profile(r.id);
-        return p ? { id: r.id, rank: r.rank, score: r.score, stats: this.statLines(p), earned: this.earnedList(r.id) } : null;
+        return p ? { id: r.id, rank: r.rank, score: r.score, label: r.label, stats: this.statLines(p), earned: this.earnedList(r.id) } : null;
       }).filter(Boolean),
     };
     this.broadcastRoom();

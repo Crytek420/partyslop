@@ -32,6 +32,9 @@ async function bot(i) {
     const m = JSON.parse(raw);
     if (m.t !== 'view' || m.view?.screen !== 'game') return;
     const d = m.view.data;
+    const game = m.view.game;
+    if (game === 'poker') return poker(d);
+    if (game === 'songs') return songs(d);
     if (d.screen === 'question' && !d.submitted && `${d.key}${d.endsAt}` !== lastKey) {
       lastKey = `${d.key}${d.endsAt}`;
       const delay = 1000 + Math.random() * 6000;
@@ -39,6 +42,35 @@ async function bot(i) {
       setTimeout(() => ws.send(JSON.stringify({ t: 'game', a: 'answer', value: guess })), delay);
     }
   });
+  const later = (fn, min = 800, max = 4000) => setTimeout(fn, min + Math.random() * (max - min));
+  const send = (o) => ws.send(JSON.stringify({ t: 'game', ...o }));
+  function poker(d) {
+    if (d.screen === 'guess' && d.guess == null && lastKey !== d.key) {
+      lastKey = d.key;
+      later(() => send({ a: 'guess', value: Math.round(10 ** (Math.random() * 4)) }));
+    }
+    if (d.screen === 'bet' && d.myTurn && d.options && lastKey !== d.seq) {
+      lastKey = d.seq;
+      const o = d.options;
+      const r = Math.random();
+      later(() => {
+        if (r < 0.12 && !o.canCheck) send({ a: 'act', action: 'fold' });
+        else if (r < 0.25 && o.canRaise) send({ a: 'act', action: 'raise', amount: o.minTarget });
+        else if (r < 0.28) send({ a: 'act', action: 'allin' });
+        else send({ a: 'act', action: o.canCheck ? 'check' : 'call' });
+      });
+    }
+  }
+  function songs(d) {
+    if (d.screen === 'place' && !d.placed && lastKey !== d.key) {
+      lastKey = d.key;
+      later(() => send({ a: 'place', slot: Math.floor(Math.random() * ((d.timeline?.length || 0) + 1)) }), 2000, 9000);
+    }
+    if (d.screen === 'year' && d.guess == null && lastKey !== d.key) {
+      lastKey = d.key;
+      later(() => send({ a: 'year', value: 1960 + Math.floor(Math.random() * 64) }), 2000, 9000);
+    }
+  }
   setInterval(() => {
     if (Math.random() < 0.3 && emotes.length) {
       const e = emotes[Math.floor(Math.random() * emotes.length)];

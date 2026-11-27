@@ -101,3 +101,36 @@ h3 { font-size: 12px; color: var(--cyan); margin-top: 18px; }
 
 .qp-rules { text-align: left; margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
 .qp-sent { flex: 1; }
+
+/* ============================================================ shared phone game widgets (keypad, results) */
+.qp { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+.qp-question { font-size: 1.15em; line-height: 1.2; }
+.qp-round { font-family: var(--title); font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; }
+.qp-display {
+  background: var(--line);
+  font-family: var(--title);
+  font-size: 22px;
+  padding: 14px 12px;
+  text-align: right;
+  min-height: 1.6em;
+  box-shadow: 0 0 0 4px var(--panel3);
+  margin: 4px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+}
+.qp-display .unit { font-family: var(--body); font-size: 20px; color: var(--cyan); }
+.qp-display .cursor { width: 12px; height: 22px; background: var(--yellow); align-self: center; animation: blink 1s steps(2) infinite; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; }
+.keypad .btn { font-size: 18px; padding: 14px 0; margin: 4px; background: var(--panel2); }
+.keypad .btn.fn { background: var(--panel3); }
+.keypad .btn.send { grid-column: 1 / -1; background: var(--green); color: var(--line); text-shadow: none; font-size: 15px; }
+.qp-timer { height: 8px; background: var(--line); margin: 4px; }
+.qp-timer div { height: 100%; background: var(--cyan); }
+.qp-big { font-family: var(--title); font-size: 26px; color: var(--yellow); text-align: center; text-shadow: 3px 3px 0 var(--pink); }
+.qp-points { font-family: var(--title); font-size: 40px; text-align: center; color: var(--green); text-shadow: 4px 4px 0 var(--line); }
+.qp-points.zero { color: var(--muted); }
+.qp-result { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; font-size: 1.1em; }
+.qp-result .v { font-family: var(--title); font-size: 13px; text-align: right; align-self: center; }

@@ -17,9 +17,14 @@ services:
       EMOTES: "😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀"
       # HOST_ALLOW: "private"   # oder z.B. "192.168.1.0/24"
       # TRUST_PROXY: "1"        # wenn ein Reverse Proxy vor Port 8080 steht
+      MUSIC_MODE: auto          # download | stream | auto
+      YTDLP_UPDATE: "1"         # yt-dlp beim Start aktualisieren
       TZ: Europe/Berlin
     volumes:
       - ./data:/data                         # Profile, Statistiken, Avatare
       - ./questions:/questions:ro            # eigene Fragen (*.txt)
       - /mnt/nas/partypack/avatars:/avatars:ro  # Bilder-Galerie für Profilbilder
       - ./emotes:/emotes:ro                  # eigene Emote-Bilder
+      - ./music:/music                       # heruntergeladene Songs (Song Quiz)
+      - ./songs:/songs:ro                    # eigene Songlisten (*.txt)
+      - ./config:/config:ro                  # optional: youtube-cookies.txt

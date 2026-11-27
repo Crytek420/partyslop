@@ -7,7 +7,22 @@ ENV NODE_ENV=production \
     DATA_DIR=/data \
     QUESTIONS_DIR=/questions \
     AVATARS_DIR=/avatars \
-    EMOTES_DIR=/emotes
+    EMOTES_DIR=/emotes \
+    MUSIC_DIR=/music \
+    SONGS_DIR=/songs \
+    YTDLP_COOKIES=/config/youtube-cookies.txt \
+    YTDLP_PATH=/opt/yt-dlp/yt-dlp
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+
+# yt-dlp standalone binary for the build architecture (owned by "node" so "yt-dlp -U" works at runtime)
+RUN mkdir -p /opt/yt-dlp && node -e "\
+  const name = { x64: 'yt-dlp_linux', arm64: 'yt-dlp_linux_aarch64' }[process.arch]; \
+  if (!name) { console.log('no yt-dlp build for ' + process.arch); process.exit(0); } \
+  fetch('https://github.com/yt-dlp/yt-dlp/releases/latest/download/' + name).then(async (r) => { \
+    if (!r.ok) throw new Error('download failed: ' + r.status); \
+    require('fs').writeFileSync('/opt/yt-dlp/yt-dlp', Buffer.from(await r.arrayBuffer()), { mode: 0o755 }); \
+  });" && chown -R node:node /opt/yt-dlp && (/opt/yt-dlp/yt-dlp --version || true)
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -17,11 +32,12 @@ COPY server ./server
 COPY public ./public
 COPY questions ./questions
 COPY i18n ./i18n
+COPY songs ./songs
 
-RUN mkdir -p /data /questions /avatars /emotes && chown -R node:node /data
+RUN mkdir -p /data /questions /avatars /emotes /music /songs /config && chown -R node:node /data /music
 USER node
 
-VOLUME ["/data"]
+VOLUME ["/data", "/music"]
 EXPOSE 8080 8081
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PLAYER_PORT+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

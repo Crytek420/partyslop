@@ -30,7 +30,7 @@ export class Auth {
     return rec ? { hash, rec } : null;
   }
 
-  /** Simple brute force protection: max 10 code attempts per minute and IP. */
+  /** Simple brute force protection: max 10 code attempts per minute and IP (AUTH_LIMIT). */
   limited(ip) {
     const now = Date.now();
     let a = this.attempts.get(ip);
@@ -39,7 +39,7 @@ export class Auth {
       this.attempts.set(ip, a);
     }
     a.n++;
-    return a.n > 10;
+    return a.n > (Number(process.env.AUTH_LIMIT) || 10);
   }
 
   /** Creates a new device token and returns the Set-Cookie header value. */

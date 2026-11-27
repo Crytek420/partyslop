@@ -77,14 +77,16 @@ export function mountLobby(el, api) {
           audio.click();
           api.send({ t: 'select', gameId: g.id });
         },
-      }, emojiImg(g.icon, 44), h('div', h('div.gname', g.name), h('div.gtag', g.tagline))));
+      }, emojiImg(g.icon, 36), h('div', h('div.gname', g.name), h('div.gtag', g.tagline))));
     }
   }
 
   function renderSettings() {
     const gid = room.selectedGame;
     const schema = schemas[gid];
+    const keepScroll = settingsEl.scrollTop;
     clear(settingsEl);
+    requestAnimationFrame(() => { settingsEl.scrollTop = keepScroll; });
     if (!schema) {
       settingsEl.append(h('div.muted.blink', t('common.loading')));
       return;
@@ -105,6 +107,21 @@ export function mountLobby(el, api) {
           h('button.btn.ghost.icon', { onclick: () => change(-1) }, '−'),
           val,
           h('button.btn.ghost.icon', { onclick: () => change(1) }, '+'))));
+      } else if (f.type === 'select') {
+        const row = h('div.stepper.wrap');
+        const draw = () => {
+          clear(row);
+          for (const o of f.options) {
+            row.append(h(`button.btn.small${vals[f.key] === o.value ? '.selected' : '.ghost'}`, {
+              title: o.desc || '',
+              onclick: () => { audio.click(); vals[f.key] = o.value; draw(); },
+            }, o.icon ? emojiImg(o.icon, 20) : null, o.label));
+          }
+        };
+        draw();
+        settingsEl.append(h('div.setting-row', h('label', label), row));
+      } else if (f.type === 'info') {
+        settingsEl.append(h(`div.setting-info${f.warn ? '.warn' : ''}`, f.icon ? emojiImg(f.icon, 22) : null, h('span', f.text)));
       } else if (f.type === 'multi') {
         const grid = h('div.sets-grid');
         const draw = () => {
@@ -125,7 +142,7 @@ export function mountLobby(el, api) {
             h('div.set-title', o.label, h('small', o.desc || '')),
             o.custom ? h('span.chip.custom', t('lobby.custom')) : null,
             o.errors ? h('span.chip.error', { title: t('lobby.fileErrors', { n: o.errors }) }, '!') : null,
-            o.count != null ? h('span.chip', String(o.count)) : null));
+            o.badge ? h('span.chip', { title: o.badgeTitle || '' }, o.badge) : o.count != null ? h('span.chip', String(o.count)) : null));
           }
         };
         draw();
@@ -217,11 +234,18 @@ export function mountLobby(el, api) {
         renderSettings();
       } else updateStart();
     },
+    onSettingsChanged(gameId) {
+      if (room?.selectedGame === gameId) api.send({ t: 'settings', gameId });
+      else delete schemas[gameId];
+    },
     onSettings(m) {
       schemas[m.gameId] = m.schema;
-      if (!values[m.gameId]) {
+      if (values[m.gameId]) {
+        const v = values[m.gameId];
+        for (const f of m.schema) if (v[f.key] === undefined && f.default !== undefined) v[f.key] = f.default;
+      } else {
         const v = {};
-        for (const f of m.schema) v[f.key] = m.values?.[f.key] ?? f.default;
+        for (const f of m.schema) if (f.type !== 'info') v[f.key] = m.values?.[f.key] ?? f.default;
         // drop sets that no longer exist
         for (const f of m.schema) if (f.type === 'multi') v[f.key] = v[f.key].filter((x) => f.options.some((o) => o.value === x));
         values[m.gameId] = v;

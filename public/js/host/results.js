@@ -50,7 +50,7 @@ export function mountPodium(el, api, view) {
     const blockCls = r.rank <= 3 ? `r${r.rank}` : 'rx';
     const slot = h(`div.podium-slot${r.rank > 3 ? '.small' : ''}`,
       av,
-      h('div.score', api.points(r.score)),
+      h('div.score', r.label || api.points(r.score)),
       h(`div.podium-block.${blockCls}`, String(r.rank)));
     slots.set(r, { slot, av, scale });
     podium.append(slot);
@@ -58,7 +58,7 @@ export function mountPodium(el, api, view) {
   if (below.length) {
     const strip = h('div.podium-rest');
     for (const r of below) {
-      const slot = h('div.podium-slot.rest-slot', avatarEl(api.player(r.id), { pose: r.pose, scale: 2, name: true }), h('div.score', `${r.rank}. · ${api.points(r.score)}`));
+      const slot = h('div.podium-slot.rest-slot', avatarEl(api.player(r.id), { pose: r.pose, scale: 2, name: true }), h('div.score', `${r.rank}. · ${r.label || api.points(r.score)}`));
       slots.set(r, { slot });
       strip.append(slot);
     }
@@ -147,7 +147,7 @@ export function mountStats(el, api, view) {
         a.first ? h('span.badge-new', t('statsScreen.new')) : null));
     }
     grid.append(h('div.panel.stat-card.slide-up', { style: { animationDelay: `${i * 0.12}s` } },
-      h('div.head', h('div.rank', `#${c.rank}`), faceEl(p, 48), h('div.name', p.name), h('div.pts', api.points(c.score))),
+      h('div.head', h('div.rank', `#${c.rank}`), faceEl(p, 48), h('div.name', p.name), h('div.pts', c.label || api.points(c.score))),
       lines,
       earned));
   });

@@ -48,10 +48,10 @@ body.host {
 
 .game-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .game-picker { display: flex; gap: 1vw; flex-wrap: wrap; margin-bottom: 1.2vh; }
-.game-card { display: flex; gap: .8vw; align-items: center; cursor: pointer; padding: calc(var(--px) * 3) calc(var(--px) * 4); }
+.game-card { display: flex; gap: .8vw; align-items: center; cursor: pointer; padding: calc(var(--px) * 2) calc(var(--px) * 3); flex: 1 1 0; min-width: 12em; }
 .game-card.selected { --bc: var(--yellow); background: var(--panel3); }
 .game-card .gname { font-family: var(--title); font-size: .8rem; }
-.game-card .gtag { color: var(--muted); font-size: 1.05rem; }
+.game-card .gtag { color: var(--muted); font-size: .95rem; line-height: 1; }
 .settings { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1.2vh; padding-right: .5vw; }
 .settings::-webkit-scrollbar { width: 10px; }
 .settings::-webkit-scrollbar-thumb { background: var(--panel3); }
@@ -68,6 +68,9 @@ body.host {
 .sets-grid .chip { font-size: .8em; }
 .chip.custom { background: var(--purple); }
 .chip.error { background: var(--red); }
+.setting-info { display: flex; align-items: center; gap: .6vw; color: var(--muted); font-size: 1.1rem; }
+.setting-info.warn { color: var(--orange); }
+.stepper.wrap { flex-wrap: wrap; }
 .start-row { display: flex; align-items: center; justify-content: space-between; gap: 1vw; margin-top: 1vh; }
 
 /* ------------------------------------------------------------------- modal */
@@ -166,3 +169,7 @@ body.focus .emote-fly .emote-sway { opacity: .4; }
 
 /* ------------------------------------------------------------- loading etc */
 .center-screen { align-items: center; justify-content: center; text-align: center; }
+
+/* shared intro progress bar */
+.intro-bar { width: 40vw; height: 1.4vh; background: var(--line); box-shadow: 0 0 0 var(--px) var(--panel3); }
+.intro-bar-fill { height: 100%; width: 0; background: var(--cyan); }

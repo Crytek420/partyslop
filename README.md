@@ -6,11 +6,18 @@ uses their **smartphone as the controller**. Everyone joins by scanning a QR cod
 
 The UI is German, translations can be added (see [Translations](#translations)).
 
+## Games
+
+| | Game | Players |
+|-|------|---------|
+| 🔢 | **Schätzomat**: numeric estimation quiz. The closest answer wins, an exact answer gets a bonus. The music speeds up as the timer runs down. | 1–24 |
+| 🃏 | **Quiz Poker**: estimation questions with no-limit poker betting. Your secret estimate is your "hand"; after each betting round a hint is revealed, then the closest estimate wins the pot – or you bluff everyone out. Blinds, side pots, rising blinds, eliminations. | 2–8 |
+| 🎵 | **Song Quiz**: a song plays on the TV. **Zeitstrahl** mode: sort it into your own timeline (first to N cards wins, coins for naming title & artist, buy cards with coins). **Jahr schätzen** mode: guess the release year. Songs come from YouTube via yt-dlp or from your own audio files. | 1–16 |
+
+All games share the question/song pools, the pixel avatars, podium, stats and achievements.
+
 ## Features
 
-- **Schätzomat**, a numeric estimation quiz: the closest answer wins, the exact answer gets a bonus.
-  The music gets faster the closer the timer gets to zero. The host picks the number of rounds,
-  the answer time and any combination of question categories (6 built-in + your own files).
 - **Profiles** with name, color and face: a selfie cut out with a **circle or lasso editor**,
   or a picture from a **gallery folder** (e.g. mounted from a NAS). Profiles survive lost cookies:
   players simply pick their (offline) profile again.
@@ -34,6 +41,9 @@ docker run -d --name partypack \
   -v ./questions:/questions:ro \
   -v /mnt/nas/avatars:/avatars:ro \
   -v ./emotes:/emotes:ro \
+  -v ./music:/music \
+  -v ./songs:/songs:ro \
+  -v ./config:/config:ro \
   ghcr.io/teasit/partypack:main
 ```
 
@@ -69,15 +79,23 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `HOST_ALLOW` | `private` | Who may open the host port: `private` (RFC1918, loopback, link-local, CGNAT/Tailscale), `any`, or IPs/CIDRs, comma-separated (may include `private`). |
 | `TRUST_PROXY` | `0` | Set to `1` when a reverse proxy sits in front of the player port (uses `X-Forwarded-For/-Proto`, sets `Secure` cookies on HTTPS). |
 | `GAME_LANG` | `de` | UI language (file in `i18n/`). |
+| `MUSIC_MODE` | `auto` | Song Quiz audio source: `download` (yt-dlp downloads audio into `/music`), `stream` (play via the YouTube embed in the host browser, only video ids are resolved), `auto` (download, stream if a download fails). |
+| `MUSIC_PRELOAD` | `1` | Download/resolve all songs of all lists in the background (on start and whenever the lobby is opened). With `0`, songs are fetched when a Song Quiz is started. |
+| `YTDLP_COOKIES` | `/config/youtube-cookies.txt` | Optional YouTube cookies (see below). |
+| `YTDLP_UPDATE` | `0` | `1` runs `yt-dlp -U` on every start – recommended, YouTube changes often. |
+| `YTDLP_ARGS` | – | Extra yt-dlp arguments, e.g. `--extractor-args youtube:player_client=web`. |
 
 ### Volumes
 
 | Path | Content |
 |------|---------|
 | `/data` | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image cache. **Back this up.** The container runs as user `node` (uid 1000), so a bind-mounted folder must be writable for uid 1000 (`chown 1000 ./data`). |
-| `/questions` | Your own question files (`*.txt`, subfolders allowed). Rescanned every time the lobby is opened, no restart needed. |
+| `/questions` | Your own question files (`*.txt`, subfolders allowed), used by Schätzomat and Quiz Poker. Rescanned every time the lobby is opened, no restart needed. |
 | `/avatars` | Picture gallery for profile images (jpg/png/webp/gif/avif). Downscaled to 128×128 on start. |
 | `/emotes` | Custom emote images, added after the emoji emotes. Downscaled to 32×32 on start (pixel look). |
+| `/music` | Downloaded songs (~4 MB each) + `library.json`. Your own audio files (mp3/m4a/ogg/…) can be placed here as well. |
+| `/songs` | Your own song lists (`*.txt`). |
+| `/config` | `youtube-cookies.txt` (optional). |
 
 ### Reverse proxy (optional)
 
@@ -103,7 +121,7 @@ Plain UTF-8 text, one question per line, fields separated by `|`:
 @beschreibung: Fragen über uns
 @icon: 🏠
 
-Frage | Antwort | Einheit (optional) | Info / Fun-Fact (optional)
+Frage | Antwort | Einheit (optional) | Info / Fun-Fact (optional) | Hinweis 1 | Hinweis 2 (optional, Quiz Poker)
 Wie viele Stufen hat unser Treppenhaus? | 64 | Stufen | Selbst gezählt!
 Wie hoch ist die Zugspitze? | 2.962 | m
 Wie lange brauchte Usain Bolt für 100 m? | 9,58 | Sekunden
@@ -117,6 +135,54 @@ Wie lange brauchte Usain Bolt für 100 m? | 9,58 | Sekunden
 
 See [`mounts/questions/beispiel.txt`](mounts/questions/beispiel.txt) and the built-in sets in
 [`questions/`](questions/).
+
+## Song lists & music
+
+```
+@titel: Partyklassiker
+@icon: 🪩
+Interpret | Titel | Jahr | Quelle (optional) | Start in Sekunden (optional)
+ABBA | Dancing Queen | 1976
+Queen | Bohemian Rhapsody | 1975 | https://www.youtube.com/watch?v=fJ9rUzIMcZQ | 60
+Unsere Band | Proberaum-Hit | 2019 | proberaum/hit.mp3
+```
+
+- **Quelle** empty → yt-dlp searches YouTube for "Interpret - Titel audio" (works well for known
+  songs). A YouTube link/id pins the exact video, a file name refers to an audio file in `/music`.
+- **Start** sets where the clip begins; otherwise the clip starts about a third into the song
+  (usually the chorus), or at the beginning/randomly depending on the game setting.
+- Two built-in lists ship with the image (~90 international and German hits with release years).
+- The lobby shows how many songs are playable per list (`ready/total`) and the download progress.
+- Downloaded audio is only served on the LAN host port, never on the public player port.
+
+### YouTube Premium / cookies
+
+Not required. If downloads fail with *"Sign in to confirm you're not a bot"*, or you want
+age-restricted songs and the higher-bitrate Premium audio formats, export the cookies of a
+(Premium) YouTube account in Netscape format and put them at `/config/youtube-cookies.txt`:
+
+```bash
+# on a computer where you are logged in to YouTube in Firefox:
+yt-dlp --cookies-from-browser firefox --cookies youtube-cookies.txt --skip-download "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+```
+
+The file is copied before use, so the mount can be read-only. Cookies expire from time to time;
+re-export them when downloads start failing again. In **stream** mode no cookies are needed on the
+server: the YouTube player runs in the host's browser, so whoever is logged in there (e.g. with
+Premium → no ads) is used.
+
+Please respect YouTube's terms of service and copyright: downloads are meant for private use at
+your own party.
+
+## Quiz Poker
+
+- Every hand: blinds → everybody secretly types an estimate → betting round → **hint 1** →
+  betting round → **hint 2** → betting round → answer and showdown (closest estimate wins; side
+  pots, splits). If everybody else folds, the last player wins without showing their estimate.
+- No estimate = folded for this hand. Players with 0 chips are out. The game ends when one player
+  is left or after *Max. Hände*; then the chip count decides.
+- Hints: question files may contain two extra columns (`… | Info | Hinweis 1 | Hinweis 2`);
+  otherwise ranges are generated from the answer ("zwischen 100 und 800 kcal").
 
 ## Scoring (Schätzomat)
 

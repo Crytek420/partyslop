@@ -1,0 +1,70 @@
+# Eingebaute Songliste – Format: Interpret | Titel | Jahr | Quelle (optional) | Start in Sekunden (optional)
+# Ohne Quelle sucht yt-dlp den Song auf YouTube. Für exakte Treffer einen YouTube-Link angeben.
+@titel: Welthits
+@beschreibung: Internationale Hits aus sieben Jahrzehnten
+@icon: 🌍
+@reihenfolge: 1
+
+Elvis Presley | Jailhouse Rock | 1957
+Chuck Berry | Johnny B. Goode | 1958
+The Beatles | Yesterday | 1965
+The Rolling Stones | (I Can't Get No) Satisfaction | 1965
+The Beach Boys | Good Vibrations | 1966
+Aretha Franklin | Respect | 1967
+The Beatles | Hey Jude | 1968
+Led Zeppelin | Stairway to Heaven | 1971
+Don McLean | American Pie | 1971
+Queen | Bohemian Rhapsody | 1975
+ABBA | Dancing Queen | 1976
+Bee Gees | Stayin' Alive | 1977
+Gloria Gaynor | I Will Survive | 1978
+Village People | Y.M.C.A. | 1978
+Boney M. | Rivers of Babylon | 1978
+Pink Floyd | Another Brick in the Wall (Part II) | 1979
+Survivor | Eye of the Tiger | 1982
+Toto | Africa | 1982
+Eurythmics | Sweet Dreams (Are Made of This) | 1983
+The Police | Every Breath You Take | 1983
+Wham! | Last Christmas | 1984
+Europe | The Final Countdown | 1986
+Bon Jovi | Livin' on a Prayer | 1986
+Whitney Houston | I Wanna Dance with Somebody (Who Loves Me) | 1987
+Rick Astley | Never Gonna Give You Up | 1987
+Madonna | Like a Prayer | 1989
+Tina Turner | The Best | 1989
+Nirvana | Smells Like Teen Spirit | 1991
+Haddaway | What Is Love | 1993
+2 Unlimited | No Limit | 1993
+Mariah Carey | All I Want for Christmas Is You | 1994
+Oasis | Wonderwall | 1995
+Spice Girls | Wannabe | 1996
+Celine Dion | My Heart Will Go On | 1997
+Cher | Believe | 1998
+Britney Spears | ...Baby One More Time | 1998
+Backstreet Boys | I Want It That Way | 1999
+Lou Bega | Mambo No. 5 | 1999
+Ricky Martin | Livin' la Vida Loca | 1999
+Kylie Minogue | Can't Get You Out of My Head | 2001
+Eminem | Lose Yourself | 2002
+Las Ketchup | The Ketchup Song (Aserejé) | 2002
+Beyoncé | Crazy in Love | 2003
+OutKast | Hey Ya! | 2003
+Shakira | Hips Don't Lie | 2006
+Rihanna | Umbrella | 2007
+Lady Gaga | Poker Face | 2008
+Coldplay | Viva la Vida | 2008
+Adele | Rolling in the Deep | 2010
+Gotye | Somebody That I Used to Know | 2011
+PSY | Gangnam Style | 2012
+Daft Punk | Get Lucky | 2013
+Pharrell Williams | Happy | 2013
+Avicii | Wake Me Up | 2013
+Mark Ronson feat. Bruno Mars | Uptown Funk | 2014
+Ed Sheeran | Shape of You | 2017
+Luis Fonsi | Despacito | 2017
+Lewis Capaldi | Someone You Loved | 2018
+Billie Eilish | bad guy | 2019
+The Weeknd | Blinding Lights | 2019
+Dua Lipa | Levitating | 2020
+Harry Styles | As It Was | 2022
+Miley Cyrus | Flowers | 2023

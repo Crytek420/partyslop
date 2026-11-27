@@ -81,6 +81,11 @@ export function createApp(role, deps) {
         if (p === '/' || p === '/index.html') return void serveFile(res, path.join(PUBLIC, role === 'host' ? 'host.html' : 'player.html'));
         if (p === '/i18n.json') return sendJson(res, 200, i18n.bundle());
         if (p === '/healthz') return sendJson(res, 200, { ok: true });
+        // songs only on the LAN-only host port
+        if (role === 'host' && p.startsWith('/media/songs/')) {
+          if (deps.music.serve(req, res, p)) return;
+          return notFound(res);
+        }
         if (p.startsWith('/media/')) {
           if (media.serve(res, p)) return;
           return notFound(res);

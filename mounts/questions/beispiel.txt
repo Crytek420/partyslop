@@ -7,7 +7,10 @@
 #   @icon:         ein Emoji
 #
 # Jede weitere Zeile ist eine Frage:
-#   Frage | Antwort | Einheit (optional) | Info / Fun-Fact (optional)
+#   Frage | Antwort | Einheit (optional) | Info / Fun-Fact (optional) | Hinweis 1 | Hinweis 2
+#
+# Die Hinweise werden nur von Quiz Poker benutzt. Fehlen sie, erzeugt das Spiel
+# automatisch Hinweise aus der Antwort (z.B. Zahlenbereiche).
 #
 # Zahlen: Komma ist Dezimaltrennzeichen ("3,5"). Punkte vor genau drei Ziffern
 # gelten als Tausenderpunkte ("1.000.000"). Leerzeichen werden ignoriert.
@@ -17,4 +20,4 @@
 @icon: 🏠
 
 Wie viele Stufen hat unser Treppenhaus? | 64 | Stufen | Selbst gezählt!
-Wie viele Pizzen haben wir letztes Silvester bestellt? | 11 | Pizzen
+Wie viele Pizzen haben wir letztes Silvester bestellt? | 11 | Pizzen | | Es waren mehr als Gäste da waren. | Eine war vegan.

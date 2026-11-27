@@ -28,7 +28,7 @@ export function parseNumber(str) {
  *   @titel: Tierisch daneben
  *   @beschreibung: Fragen über Tiere
  *   @icon: 🐘
- *   Frage | Antwort | Einheit (optional) | Info/Fun-Fact (optional)
+ *   Frage | Antwort | Einheit (optional) | Info/Fun-Fact (optional) | Hinweis 1 | Hinweis 2
  */
 export function parseQuestionFile(text, fallbackTitle = 'Fragen') {
   const meta = {};
@@ -47,11 +47,16 @@ export function parseQuestionFile(text, fallbackTitle = 'Fragen') {
       errors.push({ line: i + 1, msg: 'Trennzeichen | fehlt' });
       return;
     }
-    const [q, a, unit = '', info = ''] = parts;
+    const [q, a, unit = '', info = '', hint1 = '', hint2 = ''] = parts;
     const answer = parseNumber(a);
     if (!q) errors.push({ line: i + 1, msg: 'Frage fehlt' });
     else if (Number.isNaN(answer)) errors.push({ line: i + 1, msg: `Antwort "${a}" ist keine Zahl` });
-    else questions.push({ q, a: answer, unit, info });
+    else {
+      const item = { q, a: answer, unit, info };
+      // optional hints (used by Quiz Poker); generated automatically when missing
+      if (hint1 || hint2) item.hints = [hint1, hint2].filter(Boolean);
+      questions.push(item);
+    }
   });
   return {
     title: meta.titel || meta.title || fallbackTitle,

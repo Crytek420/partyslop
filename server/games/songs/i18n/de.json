@@ -1,0 +1,106 @@
+{
+  "name": "Song Quiz",
+  "tagline": "Hör genau hin: Aus welchem Jahr ist der Song?",
+  "settings": {
+    "mode": "Spielmodus",
+    "rounds": "Max. Runden",
+    "target": "Karten zum Sieg (Zeitstrahl)",
+    "clipTime": "Hörzeit",
+    "startAt": "Ausschnitt",
+    "library": "Musik",
+    "sets": "Songlisten"
+  },
+  "modes": {
+    "timeline": "Zeitstrahl",
+    "timelineDesc": "Sortiere jeden Song in deinen eigenen Zeitstrahl ein. Wer zuerst genug Karten hat, gewinnt.",
+    "year": "Jahr schätzen",
+    "yearDesc": "Tippe das Erscheinungsjahr. Je näher, desto mehr Punkte."
+  },
+  "startAt": {
+    "auto": "Refrain (auto)",
+    "start": "Anfang",
+    "random": "Zufällig"
+  },
+  "lib": {
+    "status": "yt-dlp {version} · {ready}/{total} Songs bereit · Modus: {mode}.",
+    "loading": "Lade gerade {n}…",
+    "failed": "{n} fehlgeschlagen.",
+    "cookies": "Mit YouTube-Konto.",
+    "noYtdlp": "yt-dlp nicht gefunden – es sind nur lokale Audiodateien abspielbar.",
+    "badge": "abspielbar / gesamt",
+    "modes": { "download": "Download", "stream": "Streaming", "auto": "Download + Streaming-Fallback" }
+  },
+  "intro": {
+    "title": "So geht's",
+    "timeline1": "Jeder bekommt eine Startkarte mit Jahreszahl in seinen Zeitstrahl.",
+    "timeline2": "Ein Song läuft – sortiere ihn auf deinem Handy richtig zwischen deine Karten ein.",
+    "timeline3": "Richtig einsortiert? Dann darfst du die Karte behalten. Wer zuerst {target} Karten hat, gewinnt!",
+    "timeline4": "Titel UND Interpret erkannt? +1 Münze. 3 Münzen kaufen eine Karte, 1 Münze verrät das Jahrzehnt.",
+    "year1": "Ein Song läuft – tippe das Jahr, in dem er erschienen ist.",
+    "year2": "Exakt: 5 Punkte · ±1: 3 · ±3: 2 · ±5: 1 Punkt.",
+    "year3": "Titel oder Interpret erkannt? Je +1 Punkt extra!"
+  },
+  "round": "Song {n}/{total}",
+  "listen": "Hör genau hin…",
+  "answered": "{n}/{total} sind fertig",
+  "clickToPlay": "▶ Klicken zum Abspielen",
+  "noSource": "Song nicht abspielbar",
+  "cards": "{n} Karten",
+  "cardsLabel": "{n} Karten",
+  "tokens": "{n} Münzen",
+  "correct": "Richtig!",
+  "wrong": "Daneben",
+  "noAnswer": "keine Antwort",
+  "bought": "gekauft",
+  "named": "erkannt!",
+  "winner": "{name} hat {n} Karten – gewonnen!",
+  "player": {
+    "listen": "Hör zu und sortiere ein!",
+    "yourTimeline": "Dein Zeitstrahl",
+    "placeHere": "Hier einsortieren",
+    "confirm": "Einsortieren",
+    "placed": "Eingeordnet! Warte auf die anderen…",
+    "yourYear": "Erscheinungsjahr",
+    "send": "Abschicken",
+    "guessSent": "Jahr abgegeben!",
+    "nameIt": "Song erkannt?",
+    "title": "Titel",
+    "artist": "Interpret",
+    "sendName": "Raten",
+    "nameSent": "Gespeichert – Auflösung gleich!",
+    "buy": "Karte kaufen ({n} Münzen)",
+    "decade": "Jahrzehnt-Tipp ({n} Münze)",
+    "decadeHint": "Tipp: die {d}er!",
+    "tokens": "Münzen",
+    "correct": "Richtig einsortiert!",
+    "wrong": "Leider falsch.",
+    "yearWas": "Der Song ist von {y}.",
+    "yourGuess": "Dein Tipp: {y}",
+    "token": "+1 Münze für Titel & Interpret!",
+    "points": "+{n} Punkte",
+    "start": "Startkarte",
+    "before": "früher",
+    "later": "später",
+    "wait": "Gleich geht's weiter…",
+    "target": "Ziel: {n} Karten"
+  },
+  "stats": {
+    "played": "Song Quiz gespielt",
+    "won": "Song Quiz gewonnen",
+    "placed": "Songs richtig einsortiert",
+    "named": "Songs erkannt"
+  },
+  "ach": {
+    "name_that_tune": { "name": "Shazam auf zwei Beinen", "desc": "Titel und Interpret eines Songs richtig erkannt." },
+    "perfect_year": { "name": "Zeitreisender", "desc": "Das Erscheinungsjahr exakt getroffen." },
+    "streak5": { "name": "Im Takt", "desc": "Fünf Songs hintereinander richtig einsortiert." },
+    "oldie": { "name": "Oldie-Kenner", "desc": "Einen Song von vor 1970 richtig einsortiert." },
+    "buyer": { "name": "Gekauft!", "desc": "Eine Karte mit Münzen gekauft." },
+    "historian": { "name": "Musikhistoriker", "desc": "Den Zeitstrahl als Erster vervollständigt." },
+    "song_champ": { "name": "Plattenkönig", "desc": "Song Quiz gegen mindestens 2 Gegner gewonnen." }
+  },
+  "errors": {
+    "notEnough": "Zu wenige abspielbare Songs. Wähle mehr Listen oder prüfe die Musik-Einstellungen.",
+    "downloading": "Die Songs werden gerade heruntergeladen – bitte gleich nochmal starten (Fortschritt siehe Songlisten)."
+  }
+}

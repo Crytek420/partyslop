@@ -92,7 +92,34 @@ const thinking = {
   },
 };
 
+// smoky casino swing: walking bass, off-beat chord stabs, brushed hats
+const CASINO_CHORDS = [
+  { walk: [45, 48, 50, 52], notes: [57, 60, 64, 67] }, // Am7
+  { walk: [50, 53, 55, 57], notes: [57, 60, 62, 65] }, // Dm7
+  { walk: [43, 47, 50, 53], notes: [55, 59, 62, 65] }, // G7
+  { walk: [48, 52, 55, 52], notes: [55, 60, 64, 67] }, // Cmaj
+];
+const casino = {
+  bpm: () => 92,
+  step(a, s, t, i, d) {
+    const bar = Math.floor(s / 16) % 4;
+    const st = s % 16;
+    const ch = CASINO_CHORDS[bar];
+    if (st % 4 === 0) a.tone({ freq: midi(ch.walk[st / 4] - 12), t, dur: d * 3.2, wave: 'triangle', vol: 0.3, bus: a.musicBus });
+    // swung stabs on the "and" of 2 and 4
+    if (st === 6 || st === 14) for (const n of ch.notes) a.tone({ freq: midi(n), t: t + d * 0.33, dur: d * 1.2, wave: a.pulse12, vol: 0.025, bus: a.musicBus });
+    if (st % 4 === 0) a.noise({ t, dur: 0.05, vol: 0.035, hp: 6000, bus: a.musicBus });
+    if (st % 4 === 3) a.noise({ t: t + d * 0.33, dur: 0.03, vol: 0.025, hp: 8000, bus: a.musicBus });
+    if (st === 4 || st === 12) a.noise({ t, dur: 0.12, vol: 0.05, hp: 2500, bus: a.musicBus });
+    // lazy melody every other loop
+    const mel = [[76, 0, 0, 74, 0, 0, 72, 0, 0, 0, 69, 0, 0, 0, 0, 0], [0, 0, 77, 0, 76, 0, 74, 0, 0, 0, 0, 0, 72, 0, 0, 0],
+      [71, 0, 0, 72, 0, 0, 74, 0, 77, 0, 0, 0, 76, 0, 74, 0], [72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]][bar][st];
+    if (mel && Math.floor(s / 64) % 2 === 1) a.tone({ freq: midi(mel), t: t + (st % 2 ? d * 0.33 : 0), dur: d * 2.5, wave: a.pulse25, vol: 0.05, bus: a.musicBus, vibrato: true });
+  },
+};
+
 export const SONGS = {
+  casino,
   lobby: lobbyLike(116, LOBBY_MELODY),
   victory: lobbyLike(138, LOBBY_MELODY.slice(4).concat(LOBBY_MELODY.slice(0, 4)), 2),
   tension,
@@ -312,6 +339,34 @@ class Chip {
     const t0 = this.ctx.currentTime + 0.02;
     [67, 66, 65].forEach((n, i) => this.tone({ freq: midi(n), t: t0 + i * 0.42, dur: 0.38, wave: this.pulse25, vol: 0.12 }));
     this.tone({ freq: midi(64), slide: midi(62), t: t0 + 1.26, dur: 1.1, wave: this.pulse25, vol: 0.12, vibrato: true });
+  }
+
+  chips(n = 3) {
+    if (!this.ctx) return;
+    const t0 = this.ctx.currentTime;
+    for (let i = 0; i < n; i++) {
+      const t = t0 + i * 0.045 + Math.random() * 0.02;
+      this.tone({ freq: 2400 + Math.random() * 900, t, dur: 0.03, vol: 0.05, wave: 'square' });
+      this.noise({ t, dur: 0.03, vol: 0.06, hp: 5000 });
+    }
+  }
+
+  knock() {
+    if (!this.ctx) return;
+    const t0 = this.ctx.currentTime;
+    [0, 0.12].forEach((d) => this.tone({ freq: 180, slide: 90, t: t0 + d, dur: 0.07, vol: 0.3, wave: 'triangle' }));
+  }
+
+  flip() {
+    if (!this.ctx) return;
+    this.noise({ dur: 0.12, vol: 0.1, hp: 3000 });
+    this.seq([0, 0, 81, 86], { step: 0.05, wave: 'pulse', vol: 0.1 });
+  }
+
+  alarm() {
+    if (!this.ctx) return;
+    const t0 = this.ctx.currentTime;
+    for (let i = 0; i < 4; i++) this.tone({ freq: i % 2 ? 660 : 880, t: t0 + i * 0.12, dur: 0.11, vol: 0.09, wave: 'square' });
   }
 
   whoosh() {
