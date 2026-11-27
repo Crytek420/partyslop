@@ -1,0 +1,113 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseNumber, parseQuestionFile, loadSets, pickQuestions } from '../server/games/quiz/questions.js';
+import { scoreRound } from '../server/games/quiz/index.js';
+import { isPrivateIp, hostAllowed, cleanName, parseCookies } from '../server/util.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('parseNumber handles German and plain formats', () => {
+  const cases = {
+    '3': 3, '3,5': 3.5, '161.5': 161.5, '1.000': 1000, '1.000.000': 1e6, '1 000': 1000,
+    '1.000,5': 1000.5, '-2': -2, '−7': -7, '0.125': 0.125, '9,58': 9.58, ',5': 0.5,
+    '2200000': 2200000, "1'000": 1000, '+4': 4,
+  };
+  for (const [s, v] of Object.entries(cases)) assert.equal(parseNumber(s), v, s);
+  for (const bad of ['', 'abc', '1,2,3', '1e5', '--1', '12a']) assert.ok(Number.isNaN(parseNumber(bad)), bad);
+});
+
+test('parseQuestionFile reads meta, questions and reports errors', () => {
+  const txt = '﻿# Kommentar\n@titel: Test\n@icon: 🐘\n\nWie viele? | 3 | Stück | Info\nOhne Einheit | 1.000\nKaputt\nFalsch | abc\n';
+  const s = parseQuestionFile(txt, 'fallback');
+  assert.equal(s.title, 'Test');
+  assert.equal(s.icon, '🐘');
+  assert.equal(s.questions.length, 2);
+  assert.deepEqual(s.questions[0], { q: 'Wie viele?', a: 3, unit: 'Stück', info: 'Info' });
+  assert.equal(s.questions[1].a, 1000);
+  assert.equal(s.errors.length, 2);
+  assert.equal(s.errors[0].line, 7);
+  assert.equal(parseQuestionFile('A | 1').title, 'Fragen');
+});
+
+test('all built-in question files parse without errors', () => {
+  const sets = loadSets(path.join(ROOT, 'questions'), null);
+  assert.ok(sets.length >= 6);
+  for (const s of sets) {
+    assert.deepEqual(s.errors, [], s.file);
+    assert.ok(s.questions.length >= 10, `${s.title} has enough questions`);
+    for (const q of s.questions) assert.ok(Number.isFinite(q.a));
+  }
+  const texts = sets.flatMap((s) => s.questions.map((q) => q.q));
+  assert.equal(new Set(texts).size, texts.length, 'no duplicate questions');
+});
+
+test('custom questions are loaded and marked custom', () => {
+  const sets = loadSets(path.join(ROOT, 'questions'), path.join(ROOT, 'mounts', 'questions'));
+  const custom = sets.filter((s) => s.custom);
+  assert.ok(custom.length >= 1);
+  assert.ok(custom[0].id.startsWith('custom/'));
+  // custom sets are sorted after built-in sets
+  assert.ok(sets.findIndex((s) => s.custom) > sets.findLastIndex((s) => !s.custom));
+});
+
+test('pickQuestions prefers questions not asked recently', () => {
+  const sets = [{ title: 'S', icon: 'x', questions: [{ q: 'a', a: 1 }, { q: 'b', a: 2 }, { q: 'c', a: 3 }] }];
+  const first = pickQuestions(sets, 2, []);
+  assert.equal(first.length, 2);
+  const recent = first.map((q) => q.key);
+  const second = pickQuestions(sets, 2, recent);
+  assert.ok(!recent.includes(second[0].key), 'fresh question comes first');
+  assert.equal(pickQuestions(sets, 10, []).length, 3, 'capped by pool size');
+});
+
+test('scoreRound: closest wins, ties share, exact bonus, second place', () => {
+  const g = scoreRound(100, [
+    { pid: 'a', value: 100, at: 3000 },
+    { pid: 'b', value: 90, at: 1000 },
+    { pid: 'c', value: 110, at: 2000 },
+    { pid: 'd', value: 5000, at: 500 },
+  ]);
+  const by = Object.fromEntries(g.map((x) => [x.pid, x]));
+  assert.equal(g[0].pid, 'a');
+  assert.equal(by.a.points, 5); // 3 + 2 exact
+  assert.equal(by.a.exact, true);
+  assert.equal(by.b.place, 2);
+  assert.equal(by.c.place, 2);
+  assert.equal(by.b.points, 1);
+  assert.equal(by.c.points, 1);
+  assert.equal(by.d.points, 0);
+  assert.equal(by.d.wayOff, true);
+  assert.equal(by.b.wayOff, false);
+
+  const two = scoreRound(10, [{ pid: 'a', value: 12, at: 0 }, { pid: 'b', value: 7, at: 0 }]);
+  assert.equal(two.find((x) => x.pid === 'a').points, 3);
+  assert.equal(two.find((x) => x.pid === 'b').points, 0, 'no second-place points with only 2 answers');
+
+  const close = scoreRound(1000, [{ pid: 'a', value: 1005, at: 0 }]);
+  assert.equal(close[0].closeCall, true);
+  assert.equal(close[0].exact, false);
+
+  const dec = scoreRound(9.58, [{ pid: 'a', value: 9.58, at: 0 }]);
+  assert.equal(dec[0].exact, true);
+  assert.deepEqual(scoreRound(5, []), []);
+});
+
+test('private IP detection and host allow-list', () => {
+  for (const ip of ['127.0.0.1', '::1', '10.1.2.3', '172.16.0.1', '172.31.255.1', '192.168.178.20', '::ffff:192.168.1.5', 'fd00::1', 'fe80::1', '100.64.0.1']) {
+    assert.ok(isPrivateIp(ip), ip);
+  }
+  for (const ip of ['8.8.8.8', '172.32.0.1', '::ffff:1.2.3.4', '2001:db8::1', '193.168.1.1']) assert.ok(!isPrivateIp(ip), ip);
+  assert.ok(hostAllowed('8.8.8.8', ['any']));
+  assert.ok(!hostAllowed('8.8.8.8', ['private']));
+  assert.ok(hostAllowed('203.0.113.7', ['private', '203.0.113.0/24']));
+  assert.ok(!hostAllowed('203.0.114.7', ['203.0.113.0/24']));
+  assert.ok(hostAllowed('5.5.5.5', ['5.5.5.5']));
+});
+
+test('cleanName and parseCookies', () => {
+  assert.equal(cleanName('  <b>Max</b>  Mustermann der Große '), 'bMax/b Musterman');
+  assert.equal(cleanName('\u0000\u0007'), '');
+  assert.deepEqual(parseCookies('a=1; pp_token=abc%3D; x'), { a: '1', pp_token: 'abc=' });
+});

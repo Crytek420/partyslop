@@ -1,0 +1,63 @@
+{
+  "name": "Schätzomat",
+  "tagline": "Wer schätzt am nächsten an der Wahrheit?",
+  "settings": {
+    "rounds": "Runden",
+    "answerTime": "Antwortzeit",
+    "sets": "Fragenkategorien"
+  },
+  "intro": {
+    "title": "So geht's",
+    "rule1": "Auf jede Frage gibt es eine Zahl als Antwort.",
+    "rule2": "Tippe deine Schätzung ins Handy, bevor die Zeit abläuft.",
+    "rule3": "Am nächsten dran: +{closest} Punkte. Zweitnächster: +{second}.",
+    "rule4": "Volltreffer (exakt richtig): +{exact} Bonus!",
+    "info": "{rounds} Runden · {time} Sekunden pro Frage",
+    "ready": "Macht euch bereit…"
+  },
+  "round": "Runde {n}/{total}",
+  "answerIn": "Antwort in {unit}",
+  "answered": "{n}/{total} haben geantwortet",
+  "correctIs": "Die richtige Antwort ist…",
+  "noAnswers": "Niemand hat geantwortet. Schade!",
+  "noAnswer": "keine Antwort",
+  "off": "daneben um {n}",
+  "exact": "VOLLTREFFER!",
+  "standings": "Zwischenstand",
+  "finalStandings": "Endstand",
+  "player": {
+    "getReady": "Gleich geht's los!",
+    "watchScreen": "Schau auf den großen Bildschirm.",
+    "yourGuess": "Deine Schätzung",
+    "send": "Abschicken",
+    "sent": "Antwort abgegeben!",
+    "waitOthers": "Warte auf die anderen…",
+    "tooLate": "Zeit abgelaufen!",
+    "correct": "Richtig wäre:",
+    "yourAnswer": "Deine Antwort:",
+    "noAnswer": "Du hast nicht geantwortet.",
+    "placeRound": "Platz {n} in dieser Runde",
+    "rank": "Platz {rank} von {total}",
+    "total": "{n} Punkte insgesamt",
+    "wait": "Gleich geht's weiter…"
+  },
+  "stats": {
+    "played": "Schätzomat gespielt",
+    "won": "Schätzomat gewonnen",
+    "roundsWon": "Runden gewonnen",
+    "perfect": "Volltreffer",
+    "answers": "Schätzungen abgegeben"
+  },
+  "ach": {
+    "perfect_answer": { "name": "Volltreffer", "desc": "Eine Antwort exakt richtig geschätzt." },
+    "close_call": { "name": "Haarscharf", "desc": "Weniger als 1 % neben der richtigen Antwort." },
+    "quick_draw": { "name": "Schnellschuss", "desc": "Innerhalb von 5 Sekunden geantwortet und trotzdem am nächsten dran." },
+    "streak": { "name": "Serientäter", "desc": "Drei Runden hintereinander am nächsten dran." },
+    "quiz_master": { "name": "Schätzkönig", "desc": "Den Schätzomat gegen mindestens 2 Gegner allein gewonnen." },
+    "flawless": { "name": "Makellos", "desc": "In jeder Runde am nächsten dran (mind. 5 Runden)." },
+    "way_off": { "name": "Komplett daneben", "desc": "Um mehr als den Faktor 10 danebengelegen. Respekt!" }
+  },
+  "errors": {
+    "noQuestions": "Keine Fragen gefunden. Wähle mindestens eine Kategorie mit Fragen."
+  }
+}

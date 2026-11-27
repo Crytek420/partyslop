@@ -1,0 +1,21 @@
+@titel: Schland in Zahlen
+@beschreibung: Deutschland zum Nachrechnen
+@icon: 🥨
+@reihenfolge: 2
+
+Wie viele Bundesländer hat Deutschland? | 16 | Bundesländer
+Wie hoch ist die Zugspitze? | 2962 | m | Deutschlands höchster Berg.
+Wie lang ist der Rhein insgesamt ungefähr? | 1233 | km | Je nach Messung zwischen 1.230 und 1.240 km.
+In welchem Jahr fiel die Berliner Mauer? | 1989 | | Am 9. November 1989.
+Wie viele Stufen führen im Kölner Dom hinauf zur Aussichtsplattform? | 533 | Stufen
+Wie hoch ist der Berliner Fernsehturm? | 368 | m | Das höchste Bauwerk Deutschlands.
+Wie viele Brücken hat Hamburg ungefähr? | 2500 | Brücken | Mehr als Venedig und Amsterdam zusammen.
+Wie viele Sitze hat der Bundestag seit der Wahlrechtsreform (Wahl 2025)? | 630 | Sitze
+Wie viele Nachbarländer hat Deutschland? | 9 | Länder | Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien, Niederlande.
+In welchem Jahr wurde das Grundgesetz verkündet? | 1949
+Wie hoch ist der Turm des Ulmer Münsters? | 161,5 | m | Der höchste Kirchturm der Welt.
+Wie lang ist der Nord-Ostsee-Kanal ungefähr? | 98 | km | Die meistbefahrene künstliche Wasserstraße der Welt.
+Wie viele Jahre lagen zwischen der Grundsteinlegung (1248) und der Fertigstellung (1880) des Kölner Doms? | 632 | Jahre
+Wie viele Kilometer lang ist das deutsche Autobahnnetz ungefähr? | 13200 | km
+Wie viele Brotsorten sind im Deutschen Brotregister ungefähr eingetragen? | 3200 | Sorten | Die deutsche Brotkultur ist sogar immaterielles UNESCO-Kulturerbe.
+Wie viele Brauereien gibt es in Deutschland ungefähr? | 1500 | Brauereien | 2023 waren es rund 1.460 Braustätten.

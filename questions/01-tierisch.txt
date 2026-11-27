@@ -1,0 +1,22 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info
+@titel: Tierisch daneben
+@beschreibung: Rund ums Tierreich
+@icon: 🐘
+@reihenfolge: 1
+
+Wie viele Herzen hat ein Oktopus? | 3 | Herzen | Zwei Kiemenherzen und ein Hauptherz.
+Wie viele Mägen (Magenkammern) hat eine Kuh? | 4 | Mägen | Pansen, Netzmagen, Blättermagen und Labmagen.
+Wie viele Augen hat eine Honigbiene? | 5 | Augen | Zwei große Facettenaugen und drei kleine Punktaugen auf der Stirn.
+Wie viele Zähne hat ein ausgewachsener Hund normalerweise? | 42 | Zähne
+Wie viele Stunden schläft ein Koala ungefähr pro Tag? | 20 | Stunden | Je nach Quelle 18 bis 22 Stunden – Eukalyptus macht träge.
+Wie viele Tage dauert die Tragzeit eines Afrikanischen Elefanten ungefähr? | 660 | Tage | Rund 22 Monate – die längste aller Landtiere.
+Wie viele Kilogramm wiegt das Herz eines Blauwals ungefähr? | 180 | kg | 2014 wurde ein Blauwalherz mit rund 180 kg vermessen.
+Wie viele Stunden am Tag verbringt ein Großer Panda ungefähr mit Fressen? | 14 | Stunden | Bambus ist so nährstoffarm, dass Pandas 10 bis 16 Stunden täglich fressen.
+Wie viele Gramm wiegt ein Straußenei ungefähr? | 1500 | g | Das entspricht etwa 20 bis 25 Hühnereiern.
+Wie oft schlägt das Herz eines Kolibris maximal pro Minute? | 1200 | Schläge/min | Im Flug bis zu 1.200 Schläge pro Minute.
+Wie viele Kilometer legt eine Küstenseeschwalbe ungefähr pro Jahr auf ihrem Vogelzug zurück? | 70000 | km | Laut einer Studie von 2010 im Schnitt rund 70.900 km – Rekord im Tierreich.
+Wie viele Federn hat ein Schwan ungefähr? | 25000 | Federn | Bei einem Zwergschwan wurden über 25.000 Federn gezählt.
+Wie viele Beine hat ein Hummer (inklusive Scherenbeine)? | 10 | Beine | Fünf Beinpaare, das vorderste trägt die Scheren.
+Wie schnell kann ein Gepard maximal laufen? | 110 | km/h | Angaben schwanken zwischen 100 und 120 km/h – aber nur für ein paar hundert Meter.
+Wie viele Liter Wasser kann ein durstiges Kamel in etwa 15 Minuten trinken? | 100 | Liter
+Wie viele Jahre kann eine Riesenschildkröte ungefähr alt werden? | 150 | Jahre | Die Schildkröte Jonathan auf St. Helena ist sogar über 190 Jahre alt.

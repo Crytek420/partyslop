@@ -1,0 +1,63 @@
+import crypto from 'node:crypto';
+import { parseCookies, randomId, sha256, isHttps } from './util.js';
+
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+export const COOKIE = 'pp_token';
+
+export function genCode(len = 5) {
+  let s = '';
+  for (let i = 0; i < len; i++) s += CODE_ALPHABET[crypto.randomInt(CODE_ALPHABET.length)];
+  return s;
+}
+
+export class Auth {
+  constructor(store, config) {
+    this.store = store;
+    this.config = config;
+    this.attempts = new Map();
+    setInterval(() => {
+      const now = Date.now();
+      for (const [ip, a] of this.attempts) if (a.reset < now) this.attempts.delete(ip);
+    }, 60_000).unref();
+  }
+
+  /** Returns { hash, rec } for the device cookie of the request, or null. */
+  device(req) {
+    const tok = parseCookies(req.headers.cookie)[COOKIE];
+    if (!tok) return null;
+    const hash = sha256(tok);
+    const rec = this.store.data.devices[hash];
+    return rec ? { hash, rec } : null;
+  }
+
+  /** Simple brute force protection: max 10 code attempts per minute and IP. */
+  limited(ip) {
+    const now = Date.now();
+    let a = this.attempts.get(ip);
+    if (!a || a.reset < now) {
+      a = { n: 0, reset: now + 60_000 };
+      this.attempts.set(ip, a);
+    }
+    a.n++;
+    return a.n > 10;
+  }
+
+  /** Creates a new device token and returns the Set-Cookie header value. */
+  issue(req) {
+    const tok = randomId(32);
+    this.store.data.devices[sha256(tok)] = { profileId: null, createdAt: Date.now(), lastSeen: Date.now() };
+    this.store.save();
+    const secure = isHttps(req, this.config.trustProxy) ? '; Secure' : '';
+    return `${COOKIE}=${tok}; Path=/; Max-Age=${400 * 86400}; HttpOnly; SameSite=Lax${secure}`;
+  }
+
+  revokeAll() {
+    this.store.data.devices = {};
+    this.store.save();
+  }
+
+  revokeProfile(profileId) {
+    for (const [h, d] of Object.entries(this.store.data.devices)) if (d.profileId === profileId) delete this.store.data.devices[h];
+    this.store.save();
+  }
+}

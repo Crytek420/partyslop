@@ -1,0 +1,21 @@
+@titel: Spiel & Spaß
+@beschreibung: Brettspiele, Sport und Popkultur
+@icon: 🎲
+@reihenfolge: 6
+
+Wie viele Felder hat ein Schachbrett? | 64 | Felder
+Wie viele Augen hat ein normaler Spielwürfel insgesamt? | 21 | Augen
+Wie viele Karten hat ein Skatblatt? | 32 | Karten
+Wie viele Kugeln liegen beim 8-Ball-Pool zu Beginn auf dem Tisch (inklusive weißer Kugel)? | 16 | Kugeln
+Wie viele Felder hat ein klassisches Monopoly-Spielbrett? | 40 | Felder
+Wie viele Zeichen durfte ein Tweet ursprünglich lang sein? | 140 | Zeichen
+In welchem Jahr erschien der erste Harry-Potter-Roman im englischen Original? | 1997
+Wie viele Tasten hat ein klassisches Klavier? | 88 | Tasten | 52 weiße und 36 schwarze.
+Wie viele Minuten reine Spielzeit hat ein reguläres NBA-Basketballspiel? | 48 | Minuten | Vier Viertel à 12 Minuten.
+In welchem Jahr erschien der erste Game Boy in Japan? | 1989
+Wie viele Steine hat ein klassisches Domino-Spiel (Doppel-Sechs)? | 28 | Steine
+Wie viele Spielfiguren hat jeder Spieler bei „Mensch ärgere Dich nicht“? | 4 | Figuren
+Wie viele Meter ist der Elfmeterpunkt von der Torlinie entfernt? | 11 | m
+Wie hoch hängt ein Basketballkorb? | 305 | cm | Genau 10 Fuß.
+Wie viele Jahre lief „Wetten, dass..?“ in seiner ursprünglichen Ära (1981 bis 2014)? | 33 | Jahre
+Wie viele Quadrate (einzelne Sticker) hat ein klassischer 3×3-Zauberwürfel? | 54 | Sticker | Sechs Seiten mit je neun Feldern.

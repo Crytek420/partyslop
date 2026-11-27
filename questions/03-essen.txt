@@ -1,0 +1,20 @@
+@titel: Mahlzeit!
+@beschreibung: Essen, Trinken und Kalorien
+@icon: 🍕
+@reihenfolge: 3
+
+Wie viele Kilokalorien hat ein Liter klassische Cola ungefähr? | 420 | kcal | Etwa 42 kcal pro 100 ml.
+Wie viele Stück Würfelzucker (je 3 g) stecken in einem Liter klassischer Cola ungefähr? | 35 | Stück | Rund 106 g Zucker pro Liter.
+Wie viele Liter Wasser werden ungefähr für die Herstellung von 1 kg Rindfleisch benötigt? | 15400 | Liter | Der sogenannte Wasser-Fußabdruck laut Water Footprint Network.
+Wie viele Kaffeebohnen braucht man ungefähr für einen Espresso? | 50 | Bohnen | Ein Espresso braucht etwa 7 Gramm Kaffee.
+Wie viele Gramm wiegt ein Hühnerei der Größe M ungefähr? | 58 | g | Größe M liegt zwischen 53 und 63 Gramm.
+Bei wie viel Grad Celsius kocht Wasser auf dem Gipfel der Zugspitze ungefähr? | 90 | °C | Weniger Luftdruck, niedrigerer Siedepunkt.
+Wie viele Scoville-Einheiten erreicht die Carolina Reaper in Spitzenwerten ungefähr? | 2200000 | Scoville | Tabasco hat zum Vergleich etwa 2.500–5.000.
+Wie viele Liter Bier trinkt ein Mensch in Deutschland pro Jahr im Schnitt ungefähr? | 88 | Liter | Tendenz seit Jahren sinkend.
+Wie viele kleine Nüsschen (die eigentlichen Früchte) sitzen ungefähr auf einer Erdbeere? | 200 | Nüsschen | Botanisch ist die Erdbeere eine Sammelnussfrucht.
+Wie viel Prozent einer Salatgurke sind Wasser? | 96 | % | Je nach Quelle 95 bis 97 %.
+Wie viele Gramm Salz sollte ein Erwachsener laut WHO höchstens pro Tag essen? | 5 | g
+Wie viele Kilokalorien hat ein Gramm Fett? | 9 | kcal | Kohlenhydrate und Eiweiß haben nur etwa 4 kcal pro Gramm.
+Wie viele Kilogramm wog der schwerste Kürbis der Welt (Rekord von 2023)? | 1247 | kg | Gezüchtet von Travis Gienger in Kalifornien.
+Wie viele Kilogramm Nudeln isst ein Mensch in Deutschland ungefähr pro Jahr? | 8 | kg | In Italien sind es über 20 kg.
+Wie viele Erbsen passen ungefähr in eine Erbsenschote? | 8 | Erbsen | Meist sind es 5 bis 10.

@@ -1,0 +1,20 @@
+# Beispiel für eigene Fragen. Lege beliebig viele .txt-Dateien (auch in Unterordnern)
+# in das gemountete Verzeichnis /questions.
+#
+# Kopfzeilen (optional):
+#   @titel:        Name der Kategorie (sonst Dateiname)
+#   @beschreibung: kurzer Text
+#   @icon:         ein Emoji
+#
+# Jede weitere Zeile ist eine Frage:
+#   Frage | Antwort | Einheit (optional) | Info / Fun-Fact (optional)
+#
+# Zahlen: Komma ist Dezimaltrennzeichen ("3,5"). Punkte vor genau drei Ziffern
+# gelten als Tausenderpunkte ("1.000.000"). Leerzeichen werden ignoriert.
+
+@titel: Unsere WG
+@beschreibung: Beispiel für eigene Fragen
+@icon: 🏠
+
+Wie viele Stufen hat unser Treppenhaus? | 64 | Stufen | Selbst gezählt!
+Wie viele Pizzen haben wir letztes Silvester bestellt? | 11 | Pizzen

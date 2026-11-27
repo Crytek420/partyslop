@@ -1,0 +1,147 @@
+{
+  "_locale": "de-DE",
+  "app": {
+    "name": "PARTYPACK",
+    "tagline": "Minispiele für Wohnzimmer-Helden"
+  },
+  "common": {
+    "ok": "OK",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "back": "Zurück",
+    "next": "Weiter",
+    "close": "Schließen",
+    "loading": "Lade…",
+    "yes": "Ja",
+    "no": "Nein",
+    "sure": "Sicher?",
+    "points": "{n} Punkte",
+    "point": "1 Punkt",
+    "seconds": "{n} s",
+    "connecting": "Verbinde…",
+    "reconnecting": "Verbindung verloren – verbinde neu…"
+  },
+  "start": {
+    "press": "PRESS START",
+    "hint": "Klicken oder Taste drücken, um Ton & Musik zu aktivieren"
+  },
+  "lobby": {
+    "join": "Mitspielen!",
+    "joinHint": "QR-Code scannen oder Adresse öffnen",
+    "code": "Raum-Code",
+    "players": "Spieler",
+    "noPlayers": "Noch niemand da… zückt eure Handys!",
+    "chooseGame": "Spiel wählen",
+    "settings": "Einstellungen",
+    "start": "Spiel starten",
+    "needPlayers": "Mindestens {n} Spieler nötig",
+    "newCode": "Neuer Code",
+    "admin": "Profile",
+    "localhostWarn": "Achtung: Die Join-Adresse zeigt auf localhost. Öffne den Host über die LAN-IP oder setze PUBLIC_URL.",
+    "all": "Alle",
+    "none": "Keine",
+    "custom": "eigene",
+    "questions": "{n} Fragen",
+    "fileErrors": "{n} fehlerhafte Zeilen",
+    "mute": "Ton an/aus"
+  },
+  "admin": {
+    "title": "Profile verwalten",
+    "online": "online",
+    "offline": "offline",
+    "games": "{n} Spiele",
+    "delete": "Löschen",
+    "kick": "Abmelden",
+    "revokeAll": "Alle Geräte abmelden",
+    "revokeAllHint": "Alle Handys müssen sich danach mit dem neuen Code neu anmelden. Profile bleiben erhalten.",
+    "empty": "Noch keine Profile."
+  },
+  "game": {
+    "abort": "Spiel abbrechen",
+    "skip": "Weiter ▶",
+    "menu": "Menü"
+  },
+  "podium": {
+    "title": "Siegerehrung",
+    "winner": "{name} gewinnt!",
+    "tie": "Unentschieden an der Spitze!",
+    "place": "Platz {n}",
+    "toStats": "Statistiken ▶"
+  },
+  "statsScreen": {
+    "title": "Statistiken & Erfolge",
+    "newAch": "Neue Erfolge",
+    "noAch": "Diesmal keine Erfolge",
+    "again": "Nochmal!",
+    "lobby": "Zur Lobby",
+    "new": "NEU"
+  },
+  "stats": {
+    "gamesPlayed": "Spiele gespielt",
+    "gamesWon": "Spiele gewonnen"
+  },
+  "core": {
+    "ach": {
+      "first_game": { "name": "Frischling", "desc": "Dein erstes Spiel gespielt." },
+      "first_win": { "name": "Erster Sieg", "desc": "Ein Spiel gewonnen (mit mindestens 2 Spielern)." },
+      "games_10": { "name": "Stammgast", "desc": "10 Spiele gespielt." },
+      "wins_10": { "name": "Seriensieger", "desc": "10 Spiele gewonnen." },
+      "games_50": { "name": "Party-Urgestein", "desc": "50 Spiele gespielt." }
+    }
+  },
+  "player": {
+    "enterCode": "Raum-Code eingeben",
+    "codeHint": "Der Code steht auf dem großen Bildschirm.",
+    "join": "Beitreten",
+    "badCode": "Falscher Code. Schau nochmal genau hin!",
+    "tooMany": "Zu viele Versuche. Warte eine Minute.",
+    "whoAreYou": "Wer bist du?",
+    "pickProfile": "Wähle dein Profil oder erstelle ein neues.",
+    "newProfile": "+ Neues Profil",
+    "noFree": "Keine freien Profile vorhanden.",
+    "createProfile": "Profil erstellen",
+    "editProfile": "Profil bearbeiten",
+    "name": "Name",
+    "namePlaceholder": "Dein Name",
+    "nameTaken": "Dieser Name ist schon vergeben.",
+    "nameEmpty": "Bitte gib einen Namen ein.",
+    "color": "Farbe",
+    "picture": "Gesicht",
+    "selfie": "Selfie",
+    "gallery": "Galerie",
+    "noPicture": "Keins",
+    "galleryEmpty": "Keine Bilder in der Galerie.",
+    "taken": "Dieses Profil ist gerade belegt.",
+    "inLobby": "Du bist drin!",
+    "waitHost": "Warte, bis der Host ein Spiel startet…",
+    "playersOnline": "{n} Spieler online",
+    "spectate": "Das Spiel läuft schon. Du bist beim nächsten Mal dabei!",
+    "switchProfile": "Profil wechseln",
+    "stats": "Statistiken",
+    "achievements": "Erfolge",
+    "locked": "Noch nicht freigeschaltet",
+    "achUnlocked": "Erfolg freigeschaltet!",
+    "achAgain": "Erfolg erneut erreicht!",
+    "resultPlace": "Platz {rank} von {total}",
+    "resultWin": "DU HAST GEWONNEN!",
+    "resultScore": "{n} Punkte",
+    "earned": "Erfolge in diesem Spiel",
+    "uploadFailed": "Bild konnte nicht gespeichert werden.",
+    "kicked": "Du wurdest abgemeldet."
+  },
+  "editor": {
+    "title": "Gesicht ausschneiden",
+    "circle": "Kreis",
+    "lasso": "Lasso",
+    "hintCircle": "Kreis verschieben, Größe mit dem Regler oder zwei Fingern.",
+    "hintLasso": "Mit dem Finger um dein Gesicht herum malen.",
+    "size": "Größe",
+    "apply": "Übernehmen",
+    "retake": "Neues Foto"
+  },
+  "errors": {
+    "notEnoughPlayers": "Mindestens {n} Spieler nötig!",
+    "startFailed": "Spiel konnte nicht gestartet werden: {msg}",
+    "generic": "Da ist etwas schiefgelaufen."
+  }
+}

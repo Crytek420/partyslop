@@ -1,0 +1,225 @@
+import { h, clear, toast } from '../common/dom.js';
+import { loadI18n, t, fmt, points } from '../common/i18n.js';
+import { connect, serverNow } from '../common/ws.js';
+import { audio } from '../common/audio.js';
+import { avatarEl, faceEl, emojiImg, emoteImg, crownEl } from '../common/pixel.js';
+import { mountLobby } from './lobby.js';
+import { mountPodium, mountStats } from './results.js';
+
+await loadI18n();
+
+const app = document.getElementById('app');
+const state = {
+  room: null,
+  view: null,
+  players: new Map(),
+  emotes: new Map(),
+  started: false,
+  connected: false,
+};
+
+const ws = connect(onMessage, {
+  onOpen: () => { state.connected = true; },
+  onClose: () => {
+    if (state.connected) toast(t('common.reconnecting'), { cls: 'err', ms: 2000 });
+    state.connected = false;
+  },
+});
+
+/** API handed to screens and game modules */
+const api = {
+  send: (msg) => ws.send(msg),
+  game: (msg) => ws.send({ t: 'game', ...msg }),
+  player: (pid) => state.players.get(pid) || { id: pid, name: '?', color: '#888888', avatar: null },
+  players: () => [...state.players.values()],
+  room: () => state.room,
+  audio,
+  t,
+  fmt,
+  points,
+  h,
+  serverNow,
+  avatarEl,
+  faceEl,
+  emojiImg,
+  crownEl,
+};
+
+// ------------------------------------------------------------- top bar
+
+const muteBtn = h('button.btn.ghost.icon', { title: t('lobby.mute'), onclick: () => { audio.unlock(); audio.setMuted(!audio.muted); updateMute(); } });
+function updateMute() {
+  clear(muteBtn).append(emojiImg(audio.muted ? '🔇' : '🔊', 28));
+}
+updateMute();
+const skipBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: 'next' }) }, t('game.skip'));
+const abortBtn = h('button.btn.red.small', {
+  onclick: () => {
+    if (abortBtn.dataset.sure) {
+      ws.send({ t: 'abort' });
+      delete abortBtn.dataset.sure;
+      abortBtn.textContent = t('game.abort');
+    } else {
+      abortBtn.dataset.sure = '1';
+      abortBtn.textContent = t('common.sure');
+      setTimeout(() => { delete abortBtn.dataset.sure; abortBtn.textContent = t('game.abort'); }, 3000);
+    }
+  },
+}, t('game.abort'));
+skipBtn.classList.add('hidden');
+abortBtn.classList.add('hidden');
+const topbar = h('div.topbar', skipBtn, abortBtn, muteBtn);
+document.body.append(topbar);
+
+// ------------------------------------------------------------- screens
+
+let current = { key: null, inst: null };
+const gameModules = new Map();
+
+async function loadGame(id) {
+  if (!gameModules.has(id)) gameModules.set(id, import(`/games/${id}/host.js`));
+  return gameModules.get(id);
+}
+
+function mountScreen(key, factory) {
+  if (current.key === key && current.inst) return current.inst;
+  current.inst?.destroy?.();
+  clear(app);
+  const el = h('div.screen');
+  app.append(el);
+  current = { key, inst: factory(el) };
+  return current.inst;
+}
+
+let renderSeq = 0;
+async function render() {
+  const seq = ++renderSeq;
+  if (!state.started) {
+    mountScreen('start', mountStart);
+    return;
+  }
+  const room = state.room;
+  if (!room) return;
+  const inGame = room.phase === 'game';
+  skipBtn.classList.toggle('hidden', !(inGame || room.phase === 'podium'));
+  abortBtn.classList.toggle('hidden', room.phase === 'lobby');
+
+  if (room.phase === 'lobby' || !state.view) {
+    if (room.phase === 'lobby') {
+      mountScreen('lobby', (el) => mountLobby(el, api)).update(room);
+      audio.playMusic('lobby');
+    } else {
+      mountScreen('loading', (el) => { el.classList.add('center-screen'); el.append(h('h2.blink', t('common.loading'))); return {}; });
+    }
+    return;
+  }
+  const v = state.view;
+  if (v.screen === 'game') {
+    const mod = await loadGame(v.game);
+    if (seq !== renderSeq) return;
+    mountScreen(`game:${v.game}`, (el) => mod.mount(el, api)).update(v.data);
+  } else if (v.screen === 'podium') {
+    mountScreen('podium', (el) => mountPodium(el, api, v));
+  } else if (v.screen === 'stats') {
+    mountScreen('stats', (el) => mountStats(el, api, v));
+  } else {
+    mountScreen('loading', (el) => { el.classList.add('center-screen'); el.append(h('h2.blink', t('common.loading'))); return {}; });
+  }
+}
+
+function mountStart(el) {
+  el.classList.add('start-screen');
+  const demo = [
+    { color: '#ff4f9a', pose: 'happy' }, { color: '#3ee0d0', pose: 'proud' },
+    { color: '#ffd23f', pose: 'idle' }, { color: '#6fdc4a', pose: 'disappointed' }, { color: '#4a8cff', pose: 'sad' },
+  ];
+  el.append(
+    h('div.logo', t('app.name')),
+    h('div.avatars-row', demo.map((d) => avatarEl(d, { pose: d.pose, scale: 5 }))),
+    h('div.press.blink', t('start.press')),
+    h('div.muted', t('start.hint')),
+  );
+  const go = () => {
+    window.removeEventListener('keydown', go);
+    audio.unlock();
+    audio.join();
+    state.started = true;
+    render();
+  };
+  el.addEventListener('click', go);
+  window.addEventListener('keydown', go);
+  return { destroy: () => window.removeEventListener('keydown', go) };
+}
+
+// ------------------------------------------------------------- messages
+
+function onMessage(m) {
+  switch (m.t) {
+    case 'room':
+      state.room = m;
+      state.players = new Map(m.players.map((p) => [p.id, p]));
+      state.emotes = new Map((m.emotes || []).map((e) => [e.id, e]));
+      if (m.phase === 'lobby') state.view = null;
+      render();
+      break;
+    case 'view':
+      state.view = m.view;
+      render();
+      break;
+    case 'settings':
+      current.inst?.onSettings?.(m);
+      break;
+    case 'profiles':
+      current.inst?.onProfiles?.(m.list);
+      break;
+    case 'emote':
+      spawnEmote(m);
+      break;
+    case 'joined':
+      if (state.started) audio.join();
+      break;
+    case 'achievement':
+      showAchievement(m);
+      break;
+    case 'gameEvent':
+      current.inst?.onEvent?.(m.data);
+      break;
+    case 'error':
+      toast(t(m.key, m.params || {}), { cls: 'err', icon: emojiImg('⚠️', 28) });
+      break;
+    default:
+  }
+}
+
+// ---------------------------------------------------------------- emotes
+
+const emoteLayer = document.getElementById('emote-layer');
+function spawnEmote({ id, pid }) {
+  const e = state.emotes.get(id);
+  if (!e || emoteLayer.childElementCount > 80) return;
+  const p = api.player(pid);
+  const el = h('div.emote-fly', {
+    style: { left: `${3 + Math.random() * 90}vw`, '--dur': `${3 + Math.random() * 1.4}s` },
+  }, h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64), h('div.who', faceEl(p, 26))));
+  el.addEventListener('animationend', () => el.remove());
+  emoteLayer.append(el);
+  if (state.started) audio.pop();
+}
+
+// ---------------------------------------------------------- achievements
+
+const achLayer = document.getElementById('ach-layer');
+function showAchievement({ pid, ach }) {
+  const p = api.player(pid);
+  const el = h('div.ach-toast.panel',
+    faceEl(p, 44),
+    emojiImg(ach.icon, 44),
+    h('div', h('div.ach-name', ach.name), h('div.who', `${p.name}${ach.first ? '' : ' (×)'}`)));
+  achLayer.append(el);
+  if (state.started) audio.achievement();
+  setTimeout(() => el.classList.add('out'), 4200);
+  setTimeout(() => el.remove(), 4700);
+  while (achLayer.childElementCount > 5) achLayer.firstChild.remove();
+}
+
+render();

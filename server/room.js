@@ -1,0 +1,582 @@
+import os from 'node:os';
+import fs from 'node:fs';
+
+const IN_DOCKER = fs.existsSync('/.dockerenv');
+import { genCode } from './auth.js';
+import { PALETTE } from './util.js';
+
+const EMOTE_RATE = 5; // tokens per second
+const EMOTE_BURST = 10;
+
+function lanAddress() {
+  for (const list of Object.values(os.networkInterfaces())) {
+    for (const a of list || []) {
+      if (a.family === 'IPv4' && !a.internal) return a.address;
+    }
+  }
+  return null;
+}
+
+/**
+ * The one and only game room. Holds connected hosts & players, the running game and
+ * routes messages between them. Games are plugged in via the game module interface
+ * (see server/games/README.md).
+ */
+export class Room {
+  constructor(deps) {
+    this.d = deps; // { store, media, games, i18n, config, auth, achievements }
+    this.code = genCode();
+    this.hosts = new Set();
+    this.socks = new Map(); // profileId -> Set<ws>
+    this.phase = 'lobby'; // lobby | game | podium | stats
+    this.selectedGame = [...deps.games.keys()][0];
+    this.lastSettings = {};
+    this.game = null;
+    this.gameId = null;
+    this.ctx = null;
+    this.participants = new Set();
+    this.hostView = null;
+    this.playerViews = new Map();
+    this.earned = new Map(); // pid -> Map(key -> { first, count })
+    this.result = null;
+    this.emoteBuckets = new Map();
+  }
+
+  // ---------------------------------------------------------------- helpers
+
+  send(ws, obj) {
+    if (ws.readyState === 1) ws.send(JSON.stringify({ ...obj, now: Date.now() }));
+  }
+
+  toHosts(obj) {
+    for (const ws of this.hosts) this.send(ws, obj);
+  }
+
+  toPlayer(pid, obj) {
+    for (const ws of this.socks.get(pid) || []) this.send(ws, obj);
+  }
+
+  toPlayers(obj) {
+    for (const pid of this.socks.keys()) this.toPlayer(pid, obj);
+  }
+
+  isOnline(pid) {
+    return this.socks.has(pid);
+  }
+
+  publicProfile(p) {
+    return {
+      id: p.id,
+      name: p.name,
+      color: p.color,
+      avatar: p.image ? `/media/avatars/${p.id}.png?v=${p.image}` : null,
+    };
+  }
+
+  playerList() {
+    const ids = new Set([...this.socks.keys(), ...this.participants]);
+    const out = [];
+    for (const id of ids) {
+      const p = this.d.store.profile(id);
+      if (p) out.push({ ...this.publicProfile(p), online: this.isOnline(id), playing: this.participants.has(id) });
+    }
+    return out;
+  }
+
+  joinUrl(ws) {
+    const { config } = this.d;
+    if (config.publicUrl) return config.publicUrl;
+    let hostname = String(ws?.hostHeader || 'localhost').replace(/:\d+$/, '');
+    // outside of docker we can guess the LAN address; inside a container we would only see the container IP
+    if (/^(localhost|127\.|\[::1\])/.test(hostname) && !IN_DOCKER) hostname = lanAddress() || hostname;
+    const port = config.publicPlayerPort || config.playerPort;
+    return `http://${hostname}${port === 80 ? '' : `:${port}`}`;
+  }
+
+  roomMsgForHost(ws) {
+    const t = this.d.i18n.t;
+    return {
+      t: 'room',
+      code: this.code,
+      joinUrl: this.joinUrl(ws),
+      phase: this.phase,
+      gameId: this.gameId,
+      selectedGame: this.selectedGame,
+      players: this.playerList(),
+      games: [...this.d.games.values()].map((g) => ({
+        id: g.id,
+        icon: g.icon,
+        name: t(`${g.id}.name`),
+        tagline: t(`${g.id}.tagline`),
+        minPlayers: g.minPlayers,
+        maxPlayers: g.maxPlayers,
+      })),
+      emotes: this.d.media.emotes,
+    };
+  }
+
+  broadcastRoom() {
+    for (const ws of this.hosts) this.send(ws, this.roomMsgForHost(ws));
+    const msg = { t: 'room', phase: this.phase, gameId: this.gameId, players: this.playerList() };
+    this.toPlayers(msg);
+  }
+
+  playerView(pid) {
+    if (this.phase === 'lobby') return { screen: 'lobby' };
+    return this.playerViews.get(pid) || { screen: 'spectate' };
+  }
+
+  sendPlayerView(pid) {
+    this.toPlayer(pid, { t: 'view', view: this.playerView(pid) });
+  }
+
+  sendHostView() {
+    this.toHosts({ t: 'view', view: this.phase === 'lobby' ? null : this.hostView });
+  }
+
+  // ------------------------------------------------------------ connections
+
+  addHost(ws) {
+    this.hosts.add(ws);
+    this.send(ws, this.roomMsgForHost(ws));
+    this.send(ws, { t: 'view', view: this.phase === 'lobby' ? null : this.hostView });
+  }
+
+  removeHost(ws) {
+    this.hosts.delete(ws);
+  }
+
+  addPlayer(ws, pid) {
+    ws.pid = pid;
+    let set = this.socks.get(pid);
+    const fresh = !set;
+    if (!set) this.socks.set(pid, (set = new Set()));
+    set.add(ws);
+    if (this.game && !this.participants.has(pid) && this.phase === 'game') {
+      this.participants.add(pid);
+      if (this.game.onJoin?.(pid) === false) this.participants.delete(pid);
+    } else if (this.game && fresh) {
+      this.game.onReconnect?.(pid);
+    }
+    if (fresh) this.toHosts({ t: 'joined', pid });
+    this.broadcastRoom();
+    this.send(ws, { t: 'view', view: this.playerView(pid) });
+  }
+
+  removePlayer(ws) {
+    const set = this.socks.get(ws.pid);
+    if (!set) return;
+    set.delete(ws);
+    if (set.size === 0) {
+      this.socks.delete(ws.pid);
+      this.game?.onLeave?.(ws.pid);
+      this.broadcastRoom();
+    }
+  }
+
+  /** Close all sockets of a profile (code 4001 = choose profile again, 4002 = re-authenticate). */
+  disconnectProfile(pid, code, reason) {
+    for (const ws of [...(this.socks.get(pid) || [])]) ws.close(code, reason);
+  }
+
+  profileChanged() {
+    this.broadcastRoom();
+  }
+
+  // --------------------------------------------------------------- messages
+
+  async onHostMessage(ws, msg) {
+    const { store, games, auth, media } = this.d;
+    switch (msg.t) {
+      case 'settings': {
+        const g = games.get(msg.gameId);
+        if (!g) return;
+        const schema = await g.settingsSchema(this.d);
+        this.send(ws, { t: 'settings', gameId: g.id, schema, values: this.lastSettings[g.id] || null });
+        break;
+      }
+      case 'select':
+        if (games.has(msg.gameId)) {
+          this.selectedGame = msg.gameId;
+          this.broadcastRoom();
+        }
+        break;
+      case 'start':
+        await this.startGame(msg.gameId, msg.settings || {}, ws);
+        break;
+      case 'again':
+        if (this.result) await this.startGame(this.result.gameId, this.lastSettings[this.result.gameId] || {}, ws);
+        break;
+      case 'next':
+        if (this.phase === 'podium') this.showStats();
+        else if (this.phase === 'stats') this.toLobby();
+        else this.game?.onHost?.({ a: 'next' });
+        break;
+      case 'game':
+        this.game?.onHost?.(msg);
+        break;
+      case 'lobby':
+      case 'abort':
+        this.toLobby();
+        break;
+      case 'newCode':
+        this.code = genCode();
+        this.broadcastRoom();
+        break;
+      case 'profiles':
+        this.sendProfiles(ws);
+        break;
+      case 'deleteProfile': {
+        const p = store.profile(msg.id);
+        if (!p) return;
+        this.disconnectProfile(p.id, 4001, 'deleted');
+        media.removeAvatar(p);
+        store.deleteProfile(p.id);
+        this.participants.delete(p.id);
+        this.broadcastRoom();
+        for (const h of this.hosts) this.sendProfiles(h);
+        break;
+      }
+      case 'kick':
+        auth.revokeProfile(msg.id);
+        this.disconnectProfile(msg.id, 4002, 'kicked');
+        for (const h of this.hosts) this.sendProfiles(h);
+        break;
+      case 'revokeAll':
+        auth.revokeAll();
+        for (const pid of [...this.socks.keys()]) this.disconnectProfile(pid, 4002, 'revoked');
+        this.code = genCode();
+        this.broadcastRoom();
+        break;
+      default:
+    }
+  }
+
+  sendProfiles(ws) {
+    const list = this.d.store.profiles().map((p) => ({
+      ...this.publicProfile(p),
+      online: this.isOnline(p.id),
+      gamesPlayed: p.stats.gamesPlayed,
+      gamesWon: p.stats.gamesWon,
+      devices: Object.values(this.d.store.data.devices).filter((d) => d.profileId === p.id).length,
+    }));
+    this.send(ws, { t: 'profiles', list });
+  }
+
+  onPlayerMessage(ws, msg) {
+    const pid = ws.pid;
+    switch (msg.t) {
+      case 'emote': {
+        if (!this.d.media.emotes.some((e) => e.id === msg.id)) return;
+        const now = Date.now();
+        const b = this.emoteBuckets.get(pid) || { tokens: EMOTE_BURST, at: now };
+        b.tokens = Math.min(EMOTE_BURST, b.tokens + ((now - b.at) / 1000) * EMOTE_RATE);
+        b.at = now;
+        this.emoteBuckets.set(pid, b);
+        if (b.tokens < 1) return;
+        b.tokens -= 1;
+        this.toHosts({ t: 'emote', id: msg.id, pid });
+        break;
+      }
+      case 'game':
+        if (this.participants.has(pid)) this.game?.onPlayer?.(pid, msg);
+        break;
+      default:
+    }
+  }
+
+  // ------------------------------------------------------------- game flow
+
+  normalizeSettings(schema, raw) {
+    const out = {};
+    for (const f of schema) {
+      const v = raw[f.key];
+      if (f.type === 'number') {
+        let n = Number(v);
+        if (!Number.isFinite(n)) n = f.default;
+        n = Math.min(f.max, Math.max(f.min, Math.round(n / (f.step || 1)) * (f.step || 1)));
+        out[f.key] = n;
+      } else if (f.type === 'multi') {
+        const valid = new Set(f.options.map((o) => o.value));
+        const arr = Array.isArray(v) ? v.filter((x) => valid.has(x)) : [];
+        out[f.key] = arr.length ? arr : f.default;
+      } else if (f.type === 'select') {
+        out[f.key] = f.options.some((o) => o.value === v) ? v : f.default;
+      } else if (f.type === 'bool') {
+        out[f.key] = typeof v === 'boolean' ? v : f.default;
+      }
+    }
+    return out;
+  }
+
+  makeCtx(gameId, def) {
+    const timers = new Set();
+    const room = this;
+    const { store, i18n } = this.d;
+    const ctx = {
+      gameId,
+      t: i18n.t,
+      config: this.d.config,
+      disposed: false,
+      participants: () => [...room.participants],
+      isOnline: (pid) => room.isOnline(pid),
+      onlineParticipants: () => [...room.participants].filter((pid) => room.isOnline(pid)),
+      profile: (pid) => {
+        const p = store.profile(pid);
+        return p ? room.publicProfile(p) : null;
+      },
+      host(data) {
+        if (ctx.disposed) return;
+        room.hostView = { screen: 'game', game: gameId, data };
+        room.sendHostView();
+      },
+      player(pid, data) {
+        if (ctx.disposed) return;
+        room.playerViews.set(pid, { screen: 'game', game: gameId, data });
+        room.sendPlayerView(pid);
+      },
+      allPlayers(fn) {
+        for (const pid of room.participants) ctx.player(pid, fn(pid));
+      },
+      /** Fire-and-forget event to host screens (e.g. sounds) */
+      hostEvent(data) {
+        if (!ctx.disposed) room.toHosts({ t: 'gameEvent', game: gameId, data });
+      },
+      timer(ms, fn) {
+        const h = setTimeout(() => {
+          timers.delete(h);
+          if (!ctx.disposed) fn();
+        }, ms);
+        timers.add(h);
+        return () => {
+          clearTimeout(h);
+          timers.delete(h);
+        };
+      },
+      unlock: (pid, achId) => room.unlock(pid, `${gameId}:${achId}`),
+      stat(pid, key, n = 1) {
+        const p = store.profile(pid);
+        if (!p) return;
+        const g = (p.stats.games[gameId] ??= { played: 0, won: 0 });
+        g[key] = (g[key] || 0) + n;
+        store.save();
+      },
+      getStat(pid, key) {
+        return store.profile(pid)?.stats.games[gameId]?.[key] || 0;
+      },
+      /** Persistent per-game storage (e.g. recently asked questions) */
+      data: () => store.gameData(gameId),
+      save: () => store.save(),
+      finish: (ranking) => {
+        if (!ctx.disposed) room.finishGame(ranking);
+      },
+      dispose() {
+        ctx.disposed = true;
+        for (const h of timers) clearTimeout(h);
+        timers.clear();
+      },
+    };
+    return ctx;
+  }
+
+  async startGame(gameId, raw, ws) {
+    const def = this.d.games.get(gameId);
+    if (!def) return;
+    const online = [...this.socks.keys()];
+    if (online.length < def.minPlayers) {
+      this.send(ws, { t: 'error', key: 'errors.notEnoughPlayers', params: { n: def.minPlayers } });
+      return;
+    }
+    const schema = await def.settingsSchema(this.d);
+    const settings = this.normalizeSettings(schema, raw);
+    this.lastSettings[gameId] = settings;
+    this.disposeGame();
+    this.participants = new Set(online.slice(0, def.maxPlayers));
+    this.earned = new Map();
+    this.playerViews = new Map();
+    this.result = null;
+    const ctx = this.makeCtx(gameId, def);
+    let game;
+    try {
+      game = def.create(ctx, settings);
+    } catch (e) {
+      ctx.dispose();
+      console.error(e);
+      this.send(ws, { t: 'error', key: e.i18nKey || 'errors.startFailed', params: { msg: e.message } });
+      return;
+    }
+    this.ctx = ctx;
+    this.game = game;
+    this.gameId = gameId;
+    this.selectedGame = gameId;
+    this.phase = 'game';
+    this.hostView = { screen: 'loading' };
+    this.broadcastRoom();
+    this.sendHostView();
+    game.start();
+  }
+
+  disposeGame() {
+    if (this.ctx) this.ctx.dispose();
+    try {
+      this.game?.dispose?.();
+    } catch (e) {
+      console.error(e);
+    }
+    this.game = null;
+    this.ctx = null;
+  }
+
+  toLobby() {
+    this.disposeGame();
+    this.phase = 'lobby';
+    this.gameId = null;
+    this.participants = new Set();
+    this.playerViews = new Map();
+    this.hostView = null;
+    this.broadcastRoom();
+    this.sendHostView();
+    for (const pid of this.socks.keys()) this.sendPlayerView(pid);
+  }
+
+  // ------------------------------------------------------ achievements & results
+
+  achInfo(key) {
+    const a = this.d.achievements.get(key);
+    return a ? { key, icon: a.icon, name: a.name, desc: a.desc } : null;
+  }
+
+  unlock(pid, key, { once = false } = {}) {
+    const def = this.d.achievements.get(key);
+    const p = this.d.store.profile(pid);
+    if (!def || !p) return;
+    const cur = p.achievements[key];
+    if (once && cur) return;
+    p.achievements[key] = { at: cur?.at ?? Date.now(), count: (cur?.count || 0) + 1 };
+    this.d.store.save();
+    const mine = this.earned.get(pid) || new Map();
+    const e = mine.get(key) || { first: !cur, count: 0 };
+    e.count++;
+    mine.set(key, e);
+    this.earned.set(pid, mine);
+    const info = { ...this.achInfo(key), first: !cur };
+    this.toPlayer(pid, { t: 'achievement', ach: info });
+    this.toHosts({ t: 'achievement', pid, ach: info });
+  }
+
+  finishGame(input) {
+    const { store } = this.d;
+    const def = this.d.games.get(this.gameId);
+    const sorted = [...input].filter((r) => store.profile(r.id)).sort((a, b) => b.score - a.score);
+    const n = sorted.length;
+    let lastScore = null;
+    let lastRank = 0;
+    sorted.forEach((r, i) => {
+      r.rank = r.score === lastScore ? lastRank : i + 1;
+      lastScore = r.score;
+      lastRank = r.rank;
+    });
+    const worst = n ? sorted[n - 1].rank : 0;
+    for (const r of sorted) {
+      if (r.rank === 1) r.pose = 'happy';
+      else if (r.rank === worst) r.pose = 'sad';
+      else if (r.rank === 2) r.pose = 'proud';
+      else r.pose = 'disappointed';
+
+      const p = store.profile(r.id);
+      p.stats.gamesPlayed++;
+      const g = (p.stats.games[this.gameId] ??= { played: 0, won: 0 });
+      g.played++;
+      const won = r.rank === 1 && n > 1;
+      if (won) {
+        p.stats.gamesWon++;
+        g.won++;
+      }
+      this.unlock(r.id, 'core:first_game', { once: true });
+      if (p.stats.gamesPlayed >= 10) this.unlock(r.id, 'core:games_10', { once: true });
+      if (p.stats.gamesPlayed >= 50) this.unlock(r.id, 'core:games_50', { once: true });
+      if (won) this.unlock(r.id, 'core:first_win', { once: true });
+      if (p.stats.gamesWon >= 10) this.unlock(r.id, 'core:wins_10', { once: true });
+    }
+    store.save();
+    this.disposeGame();
+    this.result = { gameId: def.id, ranking: sorted };
+    this.phase = 'podium';
+    this.hostView = {
+      screen: 'podium',
+      gameId: def.id,
+      ranking: sorted.map(({ id, score, rank, pose }) => ({ id, score, rank, pose })),
+    };
+    this.playerViews = new Map();
+    for (const r of sorted) {
+      this.playerViews.set(r.id, {
+        screen: 'result',
+        rank: r.rank,
+        score: r.score,
+        total: n,
+        pose: r.pose,
+        earned: this.earnedList(r.id),
+      });
+    }
+    this.broadcastRoom();
+    this.sendHostView();
+    for (const pid of this.socks.keys()) this.sendPlayerView(pid);
+  }
+
+  earnedList(pid) {
+    return [...(this.earned.get(pid) || new Map())].map(([key, e]) => ({ ...this.achInfo(key), first: e.first, count: e.count }));
+  }
+
+  /** Stat lines for a profile: core stats + stats of each game the player has played. */
+  statLines(p) {
+    const { t } = this.d.i18n;
+    const lines = [
+      { label: t('stats.gamesPlayed'), value: p.stats.gamesPlayed },
+      { label: t('stats.gamesWon'), value: p.stats.gamesWon },
+    ];
+    for (const g of this.d.games.values()) {
+      const s = p.stats.games[g.id];
+      if (!s) continue;
+      for (const key of ['played', 'won', ...(g.stats || [])]) {
+        lines.push({ game: t(`${g.id}.name`), icon: g.icon, label: t(`${g.id}.stats.${key}`), value: s[key] || 0 });
+      }
+    }
+    return lines;
+  }
+
+  profileDetails(p) {
+    const achievements = [...this.d.achievements.values()].map((a) => {
+      const u = p.achievements[a.key];
+      return {
+        key: a.key,
+        icon: a.icon,
+        name: a.name,
+        desc: a.desc,
+        unlocked: !!u,
+        count: u?.count || 0,
+        at: u?.at || null,
+        game: a.game === 'core' ? null : this.d.i18n.t(`${a.game}.name`),
+      };
+    });
+    return { profile: this.publicProfile(p), stats: this.statLines(p), achievements };
+  }
+
+  showStats() {
+    if (!this.result) return;
+    const { store } = this.d;
+    this.phase = 'stats';
+    this.hostView = {
+      screen: 'stats',
+      cards: this.result.ranking.map((r) => {
+        const p = store.profile(r.id);
+        return p ? { id: r.id, rank: r.rank, score: r.score, stats: this.statLines(p), earned: this.earnedList(r.id) } : null;
+      }).filter(Boolean),
+    };
+    this.broadcastRoom();
+    this.sendHostView();
+  }
+
+  static randomColor() {
+    return PALETTE[Math.floor(Math.random() * PALETTE.length)];
+  }
+}

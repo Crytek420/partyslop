@@ -1,0 +1,143 @@
+import { h, sleep } from '../common/dom.js';
+
+const CONFETTI = ['#ff4f9a', '#ffd23f', '#3ee0d0', '#6fdc4a', '#4a8cff', '#b36bff'];
+
+function confetti(n = 90) {
+  for (let i = 0; i < n; i++) {
+    const c = h('div.confetti', {
+      style: {
+        left: `${Math.random() * 100}vw`,
+        background: CONFETTI[i % CONFETTI.length],
+        '--d': `${2.2 + Math.random() * 2.5}s`,
+        '--dx': `${(Math.random() - 0.5) * 30}vw`,
+        animationDelay: `${Math.random() * 1.2}s`,
+      },
+    });
+    c.addEventListener('animationend', () => c.remove());
+    document.body.append(c);
+  }
+}
+
+/**
+ * Podium with poses (happy / proud / disappointed / sad) and a crown dropping onto the winner.
+ */
+export function mountPodium(el, api, view) {
+  const { t, audio, avatarEl, crownEl } = api;
+  el.classList.add('podium-screen');
+  const winnerText = h('div.winner-text');
+  const podium = h('div.podium');
+  el.append(h('h1', t('podium.title')), winnerText, podium);
+
+  const ranking = view.ranking;
+  const many = ranking.length > 5;
+  // order on the podium: 4th.. | 2nd | 1st | 3rd | 5th..
+  const top = ranking.slice(0, 3);
+  const rest = ranking.slice(3);
+  const order = [];
+  if (top[1]) order.push(top[1]);
+  if (top[0]) order.push(top[0]);
+  if (top[2]) order.push(top[2]);
+  rest.forEach((r, i) => (i % 2 ? order.push(r) : order.unshift(r)));
+
+  const slots = new Map();
+  for (const r of order) {
+    const p = api.player(r.id);
+    const scale = r.rank === 1 ? 6 : many ? 3 : 4;
+    const av = avatarEl(p, { pose: r.pose, scale, name: true });
+    const blockCls = r.rank <= 3 ? `r${r.rank}` : 'rx';
+    const slot = h(`div.podium-slot${r.rank > 3 ? '.small' : ''}`,
+      av,
+      h('div.score', api.points(r.score)),
+      h(`div.podium-block.${blockCls}`, String(r.rank)));
+    slots.set(r, { slot, av, scale });
+    podium.append(slot);
+  }
+
+  let alive = true;
+  (async () => {
+    audio.fadeOutMusic(0.4);
+    // reveal from last to first
+    const reveal = [...ranking].reverse();
+    for (const r of reveal) {
+      if (!alive) return;
+      if (r.rank === 1) break;
+      slots.get(r).slot.classList.add('show');
+      audio.blip();
+      await sleep(rest.length > 4 ? 350 : 700);
+    }
+    if (!alive) return;
+    audio.drumroll(1.8);
+    await sleep(1900);
+    if (!alive) return;
+    const winners = ranking.filter((r) => r.rank === 1);
+    for (const w of winners) slots.get(w).slot.classList.add('show');
+    winnerText.textContent = winners.length > 1 ? t('podium.tie') : t('podium.winner', { name: api.player(winners[0].id).name });
+    winnerText.classList.add('pop-in');
+    await sleep(500);
+    if (!alive) return;
+    audio.fanfare();
+    for (const w of winners) {
+      const { av, scale } = slots.get(w);
+      const body = av.querySelector('.avatar-body');
+      const crown = crownEl(scale);
+      // the crown is 10px tall (incl. outline); let it overlap the head by 3px
+      crown.style.top = `${-7 * scale}px`;
+      body.append(crown);
+      for (let i = 0; i < 6; i++) {
+        body.append(h('div.sparkle', {
+          style: {
+            left: `${Math.random() * 100}%`,
+            top: `${-10 + Math.random() * 60}%`,
+            '--sz': `${scale * 2}px`,
+            animationDelay: `${Math.random()}s`,
+          },
+        }));
+      }
+    }
+    confetti();
+    await sleep(2600);
+    if (alive) audio.playMusic('victory');
+  })();
+
+  return {
+    destroy() {
+      alive = false;
+      document.querySelectorAll('.confetti').forEach((c) => c.remove());
+    },
+  };
+}
+
+/** Stats & achievements after a game. */
+export function mountStats(el, api, view) {
+  const { t, emojiImg, faceEl, audio } = api;
+  el.classList.add('stats-screen');
+  const grid = h(`div.stats-grid${view.cards.length > 4 ? '.many' : ''}`);
+  el.append(h('h1', t('statsScreen.title')), grid, h('div.stats-actions',
+    h('button.btn.big.yellow', { onclick: () => { audio.blip(); api.send({ t: 'again' }); } }, emojiImg('🔁', 28), t('statsScreen.again')),
+    h('button.btn.big.ghost', { onclick: () => { audio.blip(); api.send({ t: 'lobby' }); } }, t('statsScreen.lobby'))));
+
+  view.cards.forEach((c, i) => {
+    const p = api.player(c.id);
+    const lines = h('div.lines');
+    let lastGame = null;
+    for (const l of c.stats) {
+      if (l.game && l.game !== lastGame) {
+        lastGame = l.game;
+        lines.append(h('div', { style: { gridColumn: '1 / -1', color: 'var(--cyan)', marginTop: '.5vh' } }, emojiImg(l.icon, 20), ` ${l.game}`));
+      }
+      lines.append(h('div', l.label), h('div.v', api.fmt(l.value)));
+    }
+    const earned = h('div.earned', h('h4', c.earned.length ? t('statsScreen.newAch') : t('statsScreen.noAch')));
+    for (const a of c.earned) {
+      earned.append(h('div.ach',
+        emojiImg(a.icon, 30),
+        h('div.grow', h('div.ach-name', a.name, a.count > 1 ? ` ×${a.count}` : ''), h('div.ach-desc', a.desc)),
+        a.first ? h('span.badge-new', t('statsScreen.new')) : null));
+    }
+    grid.append(h('div.panel.stat-card.slide-up', { style: { animationDelay: `${i * 0.12}s` } },
+      h('div.head', h('div.rank', `#${c.rank}`), faceEl(p, 48), h('div.name', p.name), h('div.pts', api.points(c.score))),
+      lines,
+      earned));
+  });
+  return {};
+}

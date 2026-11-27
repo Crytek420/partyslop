@@ -1,0 +1,25 @@
+# Beispiel – ein Container, zwei Ports:
+#   8080 = Spieler (darf ins Internet, z.B. über Reverse Proxy)
+#   8081 = Host/Admin (NUR im LAN freigeben!)
+services:
+  partypack:
+    image: ghcr.io/teasit/partypack:main
+    container_name: partypack
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      # Host-Port nur an die LAN-IP des Servers binden (Beispiel-IP anpassen)
+      # oder gar nicht weiterleiten, wenn der Router Port 8081 nicht freigibt.
+      - "192.168.1.10:8081:8081"
+    environment:
+      # Adresse, unter der Handys den Spieler-Port erreichen (für QR-Code):
+      # PUBLIC_URL: "https://party.example.com"
+      EMOTES: "😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀"
+      # HOST_ALLOW: "private"   # oder z.B. "192.168.1.0/24"
+      # TRUST_PROXY: "1"        # wenn ein Reverse Proxy vor Port 8080 steht
+      TZ: Europe/Berlin
+    volumes:
+      - ./data:/data                         # Profile, Statistiken, Avatare
+      - ./questions:/questions:ro            # eigene Fragen (*.txt)
+      - /mnt/nas/partypack/avatars:/avatars:ro  # Bilder-Galerie für Profilbilder
+      - ./emotes:/emotes:ro                  # eigene Emote-Bilder

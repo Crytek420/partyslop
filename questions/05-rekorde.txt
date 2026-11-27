@@ -1,0 +1,20 @@
+@titel: Rekordverdächtig
+@beschreibung: Weltrekorde und Kurioses
+@icon: 🏆
+@reihenfolge: 5
+
+Wie hoch ist der Mount Everest? | 8849 | m | Gemessen 2020: 8.848,86 m.
+Wie hoch ist der Burj Khalifa in Dubai? | 828 | m
+Wie viele Minuten dauerte das längste Tennismatch der Geschichte (Isner gegen Mahut, Wimbledon 2010)? | 665 | Minuten | Elf Stunden und fünf Minuten, verteilt auf drei Tage.
+Wie viele Sekunden brauchte Usain Bolt für seinen 100-m-Weltrekord? | 9,58 | Sekunden | Aufgestellt 2009 in Berlin.
+Wie viele Hotdogs aß Joey Chestnut bei seinem Rekord 2021 in 10 Minuten? | 76 | Hotdogs
+Wie viele Tage verbrachte Waleri Poljakow am Stück im Weltall? | 437 | Tage | Bis heute der längste ununterbrochene Raumflug.
+Wie weit ist der Mond durchschnittlich von der Erde entfernt? | 384400 | km
+Wie lang ist die Chinesische Mauer inklusive aller Abschnitte laut Vermessung von 2012? | 21196 | km
+Wie tief ist der Marianengraben an seiner tiefsten Stelle ungefähr? | 10994 | m
+Wie viele Sprachen werden auf der Welt ungefähr gesprochen? | 7000 | Sprachen
+Wie schnell war die stärkste je gemessene Windböe (Barrow Island, Australien, 1996)? | 408 | km/h
+Wie alt wurde Jeanne Calment, der älteste dokumentierte Mensch? | 122 | Jahre
+Wie viele Minuten dauerte der kürzeste Krieg der Geschichte (Britisch-Sansibarischer Krieg, 1896) ungefähr? | 38 | Minuten | Je nach Quelle 38 bis 45 Minuten.
+Wie hoch war die höchste je gemessene Lufttemperatur der Erde (Death Valley, 1913)? | 56,7 | °C
+Wie lang ist der Nil ungefähr? | 6650 | km | Ob Nil oder Amazonas länger ist, ist unter Forschenden umstritten.

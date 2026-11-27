@@ -1,0 +1,20 @@
+@titel: Der Mensch von innen
+@beschreibung: Körper, Gesundheit und Biologie
+@icon: 💪
+@reihenfolge: 4
+
+Wie viele Knochen hat ein erwachsener Mensch? | 206 | Knochen
+Wie viele Knochen hat ein Neugeborenes ungefähr? | 300 | Knochen | Viele davon wachsen später zusammen.
+Wie viele Zähne hat ein Erwachsener inklusive Weisheitszähnen? | 32 | Zähne
+Wie viele Zähne hat ein vollständiges Milchgebiss? | 20 | Zähne
+Wie viele Liter Blut hat ein erwachsener Mensch ungefähr? | 5 | Liter | Etwa 7 bis 8 % des Körpergewichts.
+Wie viele Muskeln hat der menschliche Körper ungefähr? | 650 | Muskeln
+Wie oft blinzelt ein Mensch ungefähr pro Minute? | 15 | mal
+Wie viele Haare hat ein Mensch durchschnittlich auf dem Kopf? | 100000 | Haare | Blonde Menschen haben meist mehr, Rothaarige weniger.
+Wie viele Kilometer lang sind alle Blutgefäße eines Erwachsenen zusammen ungefähr? | 100000 | km | Das reicht rund zweieinhalb Mal um die Erde.
+Wie viele Gramm wiegt ein menschliches Gehirn ungefähr? | 1350 | g
+Wie viele Millimeter wachsen Kopfhaare ungefähr pro Monat? | 10 | mm | Etwa 0,3 bis 0,4 mm pro Tag.
+Wie oft schlägt ein menschliches Herz ungefähr pro Tag? | 100000 | mal
+Wie viele Quadratmeter Haut hat ein Erwachsener ungefähr? | 1,8 | m² | Die Haut ist das größte Organ des Menschen.
+Wie viele Atemzüge macht ein Erwachsener ungefähr pro Tag? | 20000 | Atemzüge
+Wie viele Rippen hat ein Mensch normalerweise insgesamt? | 24 | Rippen | Zwölf Paare.
