@@ -43,6 +43,9 @@ export class SongPlayer {
       this.audio = a;
       a.volume = 0;
       a.preload = 'auto';
+      // keep the element in the document: Chrome sometimes aborts play() of detached media
+      a.hidden = true;
+      document.body.append(a);
       await new Promise((res) => {
         a.addEventListener('loadedmetadata', res, { once: true });
         a.addEventListener('error', res, { once: true });
@@ -50,13 +53,22 @@ export class SongPlayer {
       if (this.audio !== a) return;
       const dur = a.duration || duration || 0;
       a.currentTime = startAt ?? (dur > 60 ? Math.min(Math.max(dur * 0.3, 20), 75) : 0);
-      try {
-        await a.play();
+      const playClip = () => a.play().then(() => {
         this.playing = true;
         this.fade(1, 1200);
-      } catch {
-        if (gen === this.gen) this.onBlocked?.(() => a.play().then(() => { this.playing = true; this.fade(1, 800); }).catch(() => {}));
+      });
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          await playClip();
+          return;
+        } catch (e) {
+          if (gen !== this.gen || this.audio !== a) return;
+          // only a real autoplay block needs a click; other errors (AbortError …) are retried
+          if (e?.name === 'NotAllowedError') break;
+          await new Promise((r) => setTimeout(r, 300));
+        }
       }
+      if (gen === this.gen && this.audio === a) this.onBlocked?.(() => playClip().catch(() => {}));
       return;
     }
     const YT = await loadYouTubeApi();
@@ -129,7 +141,9 @@ export class SongPlayer {
       if (gen !== this.gen) return; // a new song started meanwhile
       if (a) {
         a.pause();
-        a.src = '';
+        a.removeAttribute('src');
+        a.load();
+        a.remove();
         if (this.audio === a) this.audio = null;
       }
       if (yt && !this.audio) yt.pauseVideo?.();

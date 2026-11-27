@@ -48,7 +48,8 @@ export function mountPodium(el, api, view) {
     const scale = r.rank === 1 ? 6 : many ? 3 : 4;
     const av = avatarEl(p, { pose: r.pose, scale, name: true });
     const blockCls = r.rank <= 3 ? `r${r.rank}` : 'rx';
-    const slot = h(`div.podium-slot${r.rank > 3 ? '.small' : ''}`,
+    // everything beyond the first three slots is narrow (ties can put several players on rank 3)
+    const slot = h(`div.podium-slot${rest.includes(r) ? '.small' : ''}`,
       av,
       h('div.score', r.label || api.points(r.score)),
       h(`div.podium-block.${blockCls}`, String(r.rank)));

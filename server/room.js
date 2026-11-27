@@ -491,6 +491,8 @@ export class Room {
       });
     }
     const worst = n ? sorted[n - 1].rank : 0;
+    // a tie between everybody (e.g. nobody scored) is nobody's win
+    const allTied = n > 1 && sorted.every((r) => r.rank === 1);
     for (const r of sorted) {
       if (r.rank === 1) r.pose = 'happy';
       else if (r.rank === worst) r.pose = 'sad';
@@ -501,7 +503,7 @@ export class Room {
       p.stats.gamesPlayed++;
       const g = (p.stats.games[this.gameId] ??= { played: 0, won: 0 });
       g.played++;
-      const won = r.rank === 1 && n > 1;
+      const won = r.rank === 1 && n > 1 && !allTied;
       if (won) {
         p.stats.gamesWon++;
         g.won++;

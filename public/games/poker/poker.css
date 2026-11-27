@@ -84,6 +84,7 @@
 .pk-tag.bb { background: var(--orange); color: var(--line); }
 .pk-tag.ok { background: var(--green); color: var(--line); }
 .pk-tag.wait { background: var(--panel3); }
+.pk-tag.allin { background: var(--red); color: #fff; }
 .pk-guess { font-family: var(--title); font-size: .7rem; background: #f4f0ff; color: var(--line); padding: .4vh .6vw; box-shadow: 0 0 0 var(--px) var(--line); }
 .pk-guess.best { background: var(--yellow); }
 .pk-timer { width: 100%; height: 6px; background: transparent; }

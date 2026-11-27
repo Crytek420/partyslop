@@ -170,6 +170,7 @@ function table(root, first, api) {
       if (s.dealer) seat.tags.append(h('span.pk-tag.d', 'D'));
       if (s.sb && !s.out) seat.tags.append(h('span.pk-tag.sb', 'SB'));
       if (s.bb && !s.out) seat.tags.append(h('span.pk-tag.bb', 'BB'));
+      if (s.allIn && !s.folded && !s.bet && !s.out) seat.tags.append(h('span.pk-tag.allin', t('poker.tags.allin')));
       if (d.phase === 'guess' && s.inHand) seat.tags.append(h(`span.pk-tag.${s.guessed ? 'ok' : 'wait'}`, s.guessed ? '✔' : '…'));
       seat.el.classList.toggle('folded', s.folded || !s.inHand);
       seat.el.classList.toggle('out', s.out);
@@ -179,7 +180,7 @@ function table(root, first, api) {
       // bet in front of the seat
       clear(seat.betEl);
       if (s.bet > 0) seat.betEl.append(chipStack(s.bet, 3, d.bb), h('span', fmt(s.bet)));
-      if (s.allIn && !s.folded) seat.betEl.append(h('span.pk-allin-tag', t('poker.tags.allin')));
+      if (s.allIn && !s.folded && s.bet > 0) seat.betEl.append(h('span.pk-allin-tag', t('poker.tags.allin')));
       // guess card at showdown
       if (s.guess != null) {
         seat.guess.textContent = `${fmt(s.guess)}`;
