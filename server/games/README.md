@@ -71,7 +71,8 @@ Both `host.js` and `player.js` export `mount(root, api)` returning `{ update(dat
 Useful parts of `api`: `send(msg)` (player → `onPlayer`, host → use `api.game(msg)`),
 `player(pid)`, `t`, `fmt`, `points`, `serverNow()` (for timers), `audio` (host: chiptune engine
 with `playMusic('tension')`, `setIntensity(0..1)`, `ding()`, `fanfare()` …), `avatarEl`,
-`faceEl`, `emojiImg`, `crownEl`, `vibrate` (phone).
+`faceEl`, `emojiImg`, `crownEl`, `vibrate` (phone). `avatarEl(p, { hd: 4, head: 'mystery' })` draws a higher-res
+head (for real faces) or a question-mark head (see `public/games/whoami`).
 
 Styling: the shared pixel CSS (`.panel`, `.btn`, `.chip`, `.card`, pixel fonts) is always loaded.
 Add game CSS by injecting a `<link>` (see `public/games/quiz/host.js`).

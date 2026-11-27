@@ -21,6 +21,10 @@ export const config = {
   emotesDir: path.resolve(env.EMOTES_DIR || 'mounts/emotes'),
   /** Downloaded songs + library.json (Song Quiz). Local audio files can be placed here too. */
   musicDir: path.resolve(env.MUSIC_DIR || 'mounts/music'),
+  /** Custom figure files for "Wer bin ich?" (*.txt, images next to them). */
+  figuresDir: path.resolve(env.FIGURES_DIR || 'mounts/figures'),
+  /** Look up faces of "Wer bin ich?" figures on Wikipedia (cached in <dataDir>/cache/faces). */
+  faceLookup: env.FACE_LOOKUP !== '0' && env.FACE_LOOKUP !== 'false',
   /** Custom song lists (*.txt). */
   songsDir: path.resolve(env.SONGS_DIR || 'mounts/songs'),
   /** download | stream | auto (download, fall back to the YouTube embed) */

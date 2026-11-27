@@ -435,7 +435,7 @@ async function renderView() {
 }
 
 function showResult(v) {
-  const won = v.rank === 1 && v.total > 1;
+  const won = v.rank === 1 && v.total > 1 && !v.noWinner;
   if (won) vibrate([100, 50, 100, 50, 300]);
   const earned = h('div.col');
   for (const a of v.earned) {
@@ -445,7 +445,8 @@ function showResult(v) {
       a.first ? h('span.badge-new', t('statsScreen.new')) : null));
   }
   screen(h('div.p-center.result-view',
-    won ? h('div.result-title.pop-in', t('player.resultWin')) : h('div.result-title', t('player.resultPlace', { rank: v.rank, total: v.total })),
+    won ? h('div.result-title.pop-in', t('player.resultWin'))
+      : h('div.result-title', v.noWinner ? t('player.resultNoWinner') : t('player.resultPlace', { rank: v.rank, total: v.total })),
     avatarEl(state.me, { pose: v.pose, scale: 6 }),
     h('div.big', v.label || points(v.score)),
     v.earned.length ? h('h3', t('player.earned')) : null,

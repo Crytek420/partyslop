@@ -1,0 +1,79 @@
+{
+  "name": "Wer bin ich?",
+  "tagline": "Ein Hinweis nach dem anderen – wer errät die Figur zuerst?",
+  "settings": {
+    "figures": "Figuren",
+    "hintTime": "Zeit pro Hinweis",
+    "letterTime": "Zeit pro Buchstabe",
+    "sets": "Kategorien"
+  },
+  "intro": {
+    "title": "So geht's",
+    "rule1": "Gesucht ist eine berühmte Figur. Alle paar Sekunden gibt es einen neuen Hinweis.",
+    "rule2": "Du kannst jederzeit raten – aber nur einmal pro Hinweis! Die Runde läuft bis zum Ende weiter.",
+    "rule3": "Je früher du es errätst, desto mehr Punkte – die Schnellsten bekommen einen Bonus.",
+    "rule4": "Zum Schluss erscheint der Name Buchstabe für Buchstabe. Errät ihn bis dahin niemand, gibt es keinen Gewinner.",
+    "info": "{figures} Figur(en) · {time} Sekunden pro Hinweis",
+    "ready": "Macht euch bereit…"
+  },
+  "figure": "Figur {n}/{total}",
+  "hint": "Hinweis {n}",
+  "hintOf": "Hinweis {n}/{total}",
+  "lastRound": "Letzte Runde",
+  "worth": "{n} Punkte",
+  "worth1": "1 Punkt",
+  "whoAmI": "Wer bin ich?",
+  "guesses": "Tipps",
+  "nextHint": "Nächster Hinweis",
+  "nextLetter": "Nächster Buchstabe",
+  "nameComing": "Gleich kommt der Name",
+  "tried": "{n}/{total} haben geraten",
+  "guessedIt": "{name} hat's erraten!",
+  "solvedIt": "hat's erraten!",
+  "solvedCount": "{n}/{total} wissen es",
+  "firstSolver": "{name} war am schnellsten!",
+  "moreSolvers": "… und {n} weitere",
+  "nobody": "Niemand hat's erraten!",
+  "itWas": "Es war…",
+  "afterHint": "nach Hinweis {n}",
+  "afterLetters": "in der letzten Runde",
+  "standings": "Zwischenstand",
+  "player": {
+    "getReady": "Gleich geht's los!",
+    "watchScreen": "Schau auf den großen Bildschirm.",
+    "placeholder": "Wer ist es?",
+    "send": "Raten!",
+    "oneTry": "Du hast einen Versuch pro Hinweis.",
+    "wrong": "Leider falsch!",
+    "waitNext": "Nächster Versuch beim nächsten Hinweis.",
+    "waitNextLetter": "Das war dein letzter Versuch – jetzt heißt es zuschauen.",
+    "yourGuesses": "Deine Tipps",
+    "correct": "RICHTIG!",
+    "youWon": "+{n} Punkte",
+    "solved": "Richtig!",
+    "solvedWait": "+{n} Punkte. Die anderen raten noch – psst!",
+    "firstOf": "Du warst am schnellsten!",
+    "othersToo": "{n} haben es erraten.",
+    "otherWon": "{name} war schneller.",
+    "nobody": "Niemand hat's erraten.",
+    "score": "{n} Punkte insgesamt",
+    "wait": "Gleich geht's weiter…"
+  },
+  "stats": {
+    "played": "Wer bin ich? gespielt",
+    "won": "Wer bin ich? gewonnen",
+    "guessed": "Figuren erraten",
+    "wrong": "Falsche Tipps"
+  },
+  "ach": {
+    "mind_reader": { "name": "Gedankenleser", "desc": "Eine Figur schon nach dem ersten Hinweis erraten." },
+    "quick": { "name": "Blitzmerker", "desc": "Innerhalb von 3 Sekunden nach einem neuen Hinweis richtig geraten." },
+    "last_second": { "name": "Auf den letzten Drücker", "desc": "Richtig geraten, als nur noch höchstens 2 Buchstaben fehlten." },
+    "detective": { "name": "Meisterdetektiv", "desc": "Drei Figuren in einem Spiel erraten." },
+    "whoami_champ": { "name": "Promi-Kenner", "desc": "„Wer bin ich?“ gegen mindestens 2 Gegner gewonnen." },
+    "wild_guess": { "name": "Schuss ins Blaue", "desc": "Bei einer Figur viermal danebengelegen." }
+  },
+  "errors": {
+    "noFigures": "Keine Figuren gefunden. Wähle mindestens eine Kategorie."
+  }
+}

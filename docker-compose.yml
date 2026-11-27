@@ -19,6 +19,7 @@ services:
       # TRUST_PROXY: "1"        # wenn ein Reverse Proxy vor Port 8080 steht
       MUSIC_MODE: auto          # download | stream | auto
       YTDLP_UPDATE: "1"         # yt-dlp beim Start aktualisieren
+      # FACE_LOOKUP: "0"        # "Wer bin ich?": keine Gesichter von Wikipedia laden
       TZ: Europe/Berlin
     volumes:
       - ./data:/data                         # Profile, Statistiken, Avatare
@@ -27,4 +28,5 @@ services:
       - ./emotes:/emotes:ro                  # eigene Emote-Bilder
       - ./music:/music                       # heruntergeladene Songs (Song Quiz)
       - ./songs:/songs:ro                    # eigene Songlisten (*.txt)
+      - ./figures:/figures:ro                # eigene Figuren für "Wer bin ich?" (*.txt + Bilder)
       - ./config:/config:ro                  # optional: youtube-cookies.txt

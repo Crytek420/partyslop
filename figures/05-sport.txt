@@ -1,0 +1,83 @@
+@titel: Sport
+@beschreibung: Nur die ganz großen Legenden
+@icon: ⚽
+@reihenfolge: 5
+
+= Michael Schumacher
+auch: Schumi
+- Ich bin bei Köln aufgewachsen – auf der Kartbahn, die mein Vater betreute.
+- Mein jüngerer Bruder fuhr ebenfalls Formel 1.
+- Ich wurde siebenmal Weltmeister, fünfmal davon mit Ferrari.
+- Meine Fans nannten mich „Schumi“.
+- Ich bin der erfolgreichste deutsche Formel-1-Fahrer.
+
+= Lionel Messi
+auch: Messi, Leo Messi
+- Ich bin in Rosario, Argentinien, geboren.
+- Als Kind brauchte ich eine Hormonbehandlung, um zu wachsen.
+- Ich habe den Ballon d'Or öfter gewonnen als jeder andere.
+- Fast meine ganze Karriere spielte ich für den FC Barcelona.
+- 2022 wurde ich mit Argentinien Weltmeister.
+
+= Muhammad Ali
+auch: Ali, Cassius Clay
+- 1960 gewann ich olympisches Gold in Rom.
+- Ich verweigerte den Kriegsdienst in Vietnam und verlor dafür meinen Titel.
+- Mein Kampf gegen George Foreman in Kinshasa hieß „Rumble in the Jungle“.
+- Geboren wurde ich als Cassius Clay.
+- „Schwebe wie ein Schmetterling, stich wie eine Biene.“
+
+= Usain Bolt
+ausschnitt: 0.66 0.03 0.24
+auch: Bolt
+- Ich komme aus Jamaika.
+- Ich bin der schnellste Mensch, der je gemessen wurde.
+- Ich habe acht olympische Goldmedaillen gewonnen.
+- Meine Siegerpose sieht aus, als würde ich einen Blitz schleudern.
+- 9,58 Sekunden über 100 Meter – das ist mein Weltrekord.
+
+= Franz Beckenbauer
+auch: Kaiser, Der Kaiser, Kaiser Franz
+- Ich bin in München-Giesing aufgewachsen.
+- Ich habe die Rolle des Liberos geprägt.
+- Ich wurde als Spieler und als Teamchef Weltmeister.
+- Ich holte die Fußball-WM 2006 nach Deutschland.
+- Man nannte mich „den Kaiser“.
+
+= Cristiano Ronaldo
+auch: Ronaldo, CR7
+- Ich bin auf der Insel Madeira geboren.
+- Ich habe für Manchester United, Real Madrid und Juventus gespielt.
+- Ich habe mehr Länderspieltore geschossen als jeder andere Mann.
+- Mein Torjubel ist ein Sprung mit einem lauten „Siu!“.
+- Man nennt mich kurz CR7.
+
+= Michael Jordan
+auch: Air Jordan
+- Ich bin in Brooklyn geboren und in North Carolina aufgewachsen.
+- Zwischendurch versuchte ich mich als Baseballprofi.
+- Mit den Chicago Bulls gewann ich sechs Meisterschaften.
+- Ein Basketballschuh mit meinem Namen wurde zur Kultmarke.
+- Ich trug die Nummer 23 und gelte als bester Basketballer aller Zeiten.
+
+= Steffi Graf
+auch: Graf
+- Ich bin in Mannheim geboren und in Brühl aufgewachsen.
+- Ich bin mit Andre Agassi verheiratet.
+- 1988 gewann ich alle vier Grand-Slam-Turniere und Olympiagold.
+- Wegen meines gefürchteten Schlags nannte man mich „Fräulein Vorhand“.
+- Ich bin die erfolgreichste deutsche Tennisspielerin.
+
+= Roger Federer
+- Ich bin in Basel aufgewachsen und war Balljunge bei meinem Heimturnier.
+- Ich habe achtmal Wimbledon gewonnen.
+- Meine Rivalität mit Rafael Nadal ist legendär.
+- Meine einhändige Rückhand gilt als eine der schönsten.
+- Ich bin der berühmteste Tennisspieler der Schweiz.
+
+= Dirk Nowitzki
+- Ich bin in Würzburg geboren.
+- Meine ganze NBA-Karriere habe ich bei einem einzigen Team verbracht.
+- Mein Wurf auf einem Bein nach hinten ist berühmt.
+- 2011 wurde ich mit den Dallas Mavericks Meister.
+- Ich bin der erfolgreichste deutsche Basketballer.

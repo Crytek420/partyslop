@@ -65,6 +65,7 @@
     "title": "Siegerehrung",
     "winner": "{name} gewinnt!",
     "tie": "Unentschieden an der Spitze!",
+    "noWinner": "Kein Gewinner diesmal!",
     "place": "Platz {n}",
     "toStats": "Statistiken ▶"
   },
@@ -124,6 +125,7 @@
     "achAgain": "Erfolg erneut erreicht!",
     "resultPlace": "Platz {rank} von {total}",
     "resultWin": "DU HAST GEWONNEN!",
+    "resultNoWinner": "Kein Gewinner diesmal",
     "resultScore": "{n} Punkte",
     "earned": "Erfolge in diesem Spiel",
     "uploadFailed": "Bild konnte nicht gespeichert werden.",

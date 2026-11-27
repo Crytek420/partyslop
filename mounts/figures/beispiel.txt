@@ -1,0 +1,23 @@
+# Eigene Figuren für „Wer bin ich?“
+#
+# Lege *.txt-Dateien in diesen Ordner (im Container: /figures). Jede Datei ist eine Kategorie,
+# die der Host in der Lobby an- und abwählen kann. Bilder können direkt daneben liegen.
+#
+# @titel: Unsere Familie
+# @beschreibung: Wer kennt Oma am besten?
+# @icon: 👪
+#
+# = Oma Erna                       ← Name (wird in der letzten Runde Buchstabe für Buchstabe aufgedeckt)
+# auch: Oma, Erna                  ← optional: weitere richtige Antworten, mit Komma getrennt
+# bild: oma.jpg                    ← optional: Bilddatei neben dieser Datei oder https-Adresse
+# ausschnitt: 0.5 0.1 0.6          ← optional: Gesichtsausschnitt – Mitte x, oben y, Größe (Anteile 0–1)
+# - Ich bin 1938 in Königsberg geboren.          ← Hinweise, vom schwersten zum leichtesten
+# - Mein Apfelkuchen ist legendär.
+# - Ich habe fünf Enkel.
+#
+# Weitere Felder:
+#   wiki: de:Artikelname           ← Wikipedia-Artikel, dessen Bild als Gesicht dient (Standard: en:<Name>)
+#   nachname: nein                 ← den Nachnamen allein NICHT als richtige Antwort zählen
+#   bild: keins                    ← kein Bild suchen, einfacher Pixelkopf
+#
+# Ohne Bild (und ohne Wikipedia-Treffer) bekommt die Figur einen einfachen Pixelkopf.

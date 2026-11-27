@@ -35,6 +35,7 @@ async function bot(i) {
     const game = m.view.game;
     if (game === 'poker') return poker(d);
     if (game === 'songs') return songs(d);
+    if (game === 'whoami') return whoami(d);
     if (d.screen === 'question' && !d.submitted && `${d.key}${d.endsAt}` !== lastKey) {
       lastKey = `${d.key}${d.endsAt}`;
       const delay = 1000 + Math.random() * 6000;
@@ -69,6 +70,14 @@ async function bot(i) {
     if (d.screen === 'year' && d.guess == null && lastKey !== d.key) {
       lastKey = d.key;
       later(() => send({ a: 'year', value: 1960 + Math.floor(Math.random() * 64) }), 2000, 9000);
+    }
+  }
+  // "Wer bin ich?": bots don't know the answer, they just throw in a famous name now and then
+  const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
+  function whoami(d) {
+    if (d.screen === 'play' && !d.tried && lastKey !== `${d.key}-${d.step}`) {
+      lastKey = `${d.key}-${d.step}`;
+      if (Math.random() < 0.45) later(() => send({ a: 'guess', text: FAMOUS[Math.floor(Math.random() * FAMOUS.length)] }), 1500, 9000);
     }
   }
   setInterval(() => {

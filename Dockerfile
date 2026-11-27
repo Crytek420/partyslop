@@ -10,6 +10,7 @@ ENV NODE_ENV=production \
     EMOTES_DIR=/emotes \
     MUSIC_DIR=/music \
     SONGS_DIR=/songs \
+    FIGURES_DIR=/figures \
     YTDLP_COOKIES=/config/youtube-cookies.txt \
     YTDLP_PATH=/opt/yt-dlp/yt-dlp
 
@@ -33,6 +34,7 @@ COPY public ./public
 COPY questions ./questions
 COPY i18n ./i18n
 COPY songs ./songs
+COPY figures ./figures
 
 RUN mkdir -p /data /questions /avatars /emotes /music /songs /config && chown -R node:node /data /music
 USER node

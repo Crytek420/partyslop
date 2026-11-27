@@ -113,40 +113,76 @@ const POSES = {
   },
 };
 
-/** Draws a 20x20 rounded head with the face image (or simple eyes) onto a new canvas. */
-function drawHead(color, faceImg) {
+// 8x11 question mark for the mystery head (logical pixels)
+const QMARK = [
+  '..XXXX..',
+  '.XXXXXX.',
+  'XX....XX',
+  'XX....XX',
+  '.....XX.',
+  '....XX..',
+  '...XX...',
+  '...XX...',
+  '........',
+  '...XX...',
+  '...XX...',
+];
+
+/**
+ * Draws a 20x20 rounded head onto a new canvas (k = resolution multiplier, so a face image can
+ * be shown with more detail). head: 'face' (image or simple eyes) | 'mystery' (question mark).
+ */
+function drawHead(color, faceImg, k = 1, head = 'face') {
   const c = document.createElement('canvas');
-  c.width = 20;
-  c.height = 20;
+  c.width = 20 * k;
+  c.height = 20 * k;
   const ctx = c.getContext('2d');
+  const px = (x, y, w, hh) => ctx.fillRect(x * k, y * k, w * k, hh * k);
   ctx.fillStyle = shade(color, 0.55);
-  ctx.fillRect(0, 0, 20, 20);
-  if (faceImg) {
+  px(0, 0, 20, 20);
+  if (head === 'mystery') {
+    ctx.fillStyle = shade(color, -0.2);
+    px(0, 0, 20, 20);
+    ctx.fillStyle = '#ffd23f';
+    QMARK.forEach((row, y) => [...row].forEach((ch, x) => ch === 'X' && px(6 + x, 4 + y, 1, 1)));
+  } else if (faceImg && k > 1) {
+    // high-res head (mystery figure reveal): pixelate the photo to 10*k px, then scale up 2x
+    // without smoothing, so it stays recognisable but matches the pixel look
+    const t = document.createElement('canvas');
+    t.width = 10 * k;
+    t.height = 10 * k;
+    const tc = t.getContext('2d');
+    tc.imageSmoothingEnabled = true;
+    tc.imageSmoothingQuality = 'high';
+    tc.drawImage(faceImg, 0, 0, t.width, t.height);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(t, 0, 0, 20 * k, 20 * k);
+  } else if (faceImg) {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(faceImg, 0, 0, 20, 20);
+    ctx.drawImage(faceImg, 0, 0, 20 * k, 20 * k);
   } else {
     ctx.fillStyle = shade(color, -0.75);
-    ctx.fillRect(6, 8, 2, 3);
-    ctx.fillRect(12, 8, 2, 3);
+    px(6, 8, 2, 3);
+    px(12, 8, 2, 3);
     ctx.fillStyle = shade(color, 0.2);
-    ctx.fillRect(3, 12, 2, 1);
-    ctx.fillRect(15, 12, 2, 1);
+    px(3, 12, 2, 1);
+    px(15, 12, 2, 1);
   }
   // rounded corners
-  for (const [x, y] of [[0, 0], [1, 0], [0, 1], [19, 0], [18, 0], [19, 1], [0, 19], [1, 19], [0, 18], [19, 19], [18, 19], [19, 18]]) ctx.clearRect(x, y, 1, 1);
+  for (const [x, y] of [[0, 0], [1, 0], [0, 1], [19, 0], [18, 0], [19, 1], [0, 19], [1, 19], [0, 18], [19, 19], [18, 19], [19, 18]]) ctx.clearRect(x * k, y * k, k, k);
   return c;
 }
 
-function paintAvatar(canvas, { color = '#ff4f9a', pose = 'idle' }, faceImg) {
-  canvas.width = AVATAR_W;
-  canvas.height = AVATAR_H;
+function paintAvatar(canvas, { color = '#ff4f9a', pose = 'idle', k = 1, head = 'face' }, faceImg) {
+  canvas.width = AVATAR_W * k;
+  canvas.height = AVATAR_H * k;
   const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, AVATAR_W, AVATAR_H);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   const P = POSES[pose] || POSES.idle;
   const r = (x, y, w, hh, c) => {
     ctx.fillStyle = c;
-    ctx.fillRect(x + PAD, y + PAD, w, hh);
+    ctx.fillRect((x + PAD) * k, (y + PAD) * k, w * k, hh * k);
   };
   const body = color;
   const dark = shade(color, -0.35);
@@ -155,19 +191,19 @@ function paintAvatar(canvas, { color = '#ff4f9a', pose = 'idle' }, faceImg) {
   // little belly highlight
   r(P.torso[0] + 2, P.torso[1] + 2, 2, 8, shade(color, 0.25));
   P.arms(r, shade(color, -0.12));
-  ctx.drawImage(drawHead(color, faceImg), P.head[0] + PAD, P.head[1] + PAD);
-  outline(ctx, AVATAR_W, AVATAR_H);
+  ctx.drawImage(drawHead(color, faceImg, k, head), (P.head[0] + PAD) * k, (P.head[1] + PAD) * k);
+  for (let i = 0; i < k; i++) outline(ctx, canvas.width, canvas.height);
 }
 
 /**
  * Returns an element with the full-body pixel avatar.
  * @param {{name?:string,color:string,avatar?:string}} player
  */
-export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls = '' } = {}) {
+export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls = '', hd = 1, head = 'face' } = {}) {
   const canvas = h('canvas.px');
   canvas.style.width = `${AVATAR_W * scale}px`;
   canvas.style.height = `${AVATAR_H * scale}px`;
-  const opts = { color: player?.color || '#ff4f9a', pose };
+  const opts = { color: player?.color || '#ff4f9a', pose, k: hd, head };
   paintAvatar(canvas, opts, null);
   if (player?.avatar) loadImg(player.avatar).then((img) => img && paintAvatar(canvas, opts, img));
   const el = h(`div.avatar.pose-${pose}${cls ? `.${cls}` : ''}`, { style: { '--s': `${scale}px` } }, h('div.avatar-body', canvas));

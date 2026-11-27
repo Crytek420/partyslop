@@ -103,9 +103,9 @@ export class Media {
     this.store.save();
   }
 
-  /** Serves /media/{avatars|gallery|emotes}/<id>.png */
+  /** Serves /media/{avatars|gallery|emotes|faces}/<id>.png (faces: "Wer bin ich?") */
   serve(res, pathname) {
-    const m = pathname.match(/^\/media\/(avatars|gallery|emotes)\/([\w-]+)\.png$/);
+    const m = pathname.match(/^\/media\/(avatars|gallery|emotes|faces)\/([\w-]+)\.png$/);
     if (!m || !SAFE_ID.test(m[2])) return false;
     const file = m[1] === 'avatars'
       ? this.avatarPath(m[2])

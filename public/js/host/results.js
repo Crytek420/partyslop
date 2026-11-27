@@ -79,6 +79,14 @@ export function mountPodium(el, api, view) {
       await sleep(ranking.length > 6 ? 280 : 700);
     }
     if (!alive) return;
+    if (view.noWinner) {
+      // nobody won (e.g. nobody scored): no crown, no fanfare
+      for (const r of ranking) slots.get(r).slot.classList.add('show');
+      winnerText.textContent = t('podium.noWinner');
+      winnerText.classList.add('pop-in');
+      audio.sad?.();
+      return;
+    }
     audio.drumroll(1.8);
     await sleep(1900);
     if (!alive) return;

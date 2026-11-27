@@ -13,6 +13,7 @@ The UI is German, translations can be added (see [Translations](#translations)).
 | 🔢 | **Schätzomat**: numeric estimation quiz. The closest answer wins, an exact answer gets a bonus. The music speeds up as the timer runs down. | 1–24 |
 | 🃏 | **Quiz Poker**: estimation questions with no-limit poker betting. Your secret estimate is your "hand"; after each betting round a hint is revealed, then the closest estimate wins the pot – or you bluff everyone out. Blinds, side pots, rising blinds, eliminations. | 2–8 |
 | 🎵 | **Song Quiz**: a song plays on the TV. **Zeitstrahl** mode: sort it into your own timeline (first to N cards wins, coins for naming title & artist, buy cards with coins). **Jahr schätzen** mode: guess the release year. Songs come from YouTube via yt-dlp or from your own audio files. | 1–16 |
+| 🕵️ | **Wer bin ich?**: a mystery figure (pop culture, music, film, politics, fiction, sports legends) is described hint by hint while a question-mark avatar waits on the TV. Everybody has one guess per hint; the round always runs to the end, ending with the name popping in letter by letter. Earlier = more points, the quickest players get a bonus. At the end the figure's face is revealed on the avatar. | 1–24 |
 
 All games share the question/song pools, the pixel avatars, podium, stats and achievements.
 
@@ -43,6 +44,7 @@ docker run -d --name partypack \
   -v ./emotes:/emotes:ro \
   -v ./music:/music \
   -v ./songs:/songs:ro \
+  -v ./figures:/figures:ro \
   -v ./config:/config:ro \
   ghcr.io/teasit/partypack:main
 ```
@@ -84,6 +86,7 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `YTDLP_COOKIES` | `/config/youtube-cookies.txt` | Optional YouTube cookies (see below). |
 | `YTDLP_UPDATE` | `0` | `1` runs `yt-dlp -U` on every start – recommended, YouTube changes often. |
 | `YTDLP_ARGS` | – | Extra yt-dlp arguments, e.g. `--extractor-args youtube:player_client=web`. |
+| `FACE_LOOKUP` | `1` | „Wer bin ich?“: fetch each figure's picture from Wikipedia (once, cached in `/data/cache/faces`). `0` = no internet lookups; figures without a local picture get a plain head. |
 
 ### Volumes
 
@@ -95,6 +98,7 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `/emotes` | Custom emote images, added after the emoji emotes. Downscaled to 32×32 on start (pixel look). |
 | `/music` | Downloaded songs (~4 MB each) + `library.json`. Your own audio files (mp3/m4a/ogg/…) can be placed here as well. |
 | `/songs` | Your own song lists (`*.txt`). |
+| `/figures` | Your own figures for „Wer bin ich?“ (`*.txt`, pictures next to them). |
 | `/config` | `youtube-cookies.txt` (optional). |
 
 ### Reverse proxy (optional)
@@ -184,6 +188,22 @@ your own party.
 - Hints: question files may contain two extra columns (`… | Info | Hinweis 1 | Hinweis 2`);
   otherwise ranges are generated from the answer ("zwischen 100 und 800 kcal").
 
+## Wer bin ich?
+
+- A figure is described by its hints (hard → easy), one every *Zeit pro Hinweis* seconds. Each
+  player has **one guess per hint**; a correct guess is hidden from the others (the TV only
+  shows "hat's erraten") and the round goes on. When everybody still guessing has used their try,
+  the next hint comes right away.
+- After the last hint the name is shown as initials (`F______ M______`) and the remaining letters
+  pop in one at a time – one last try per player. If the name is complete and nobody got it,
+  nobody scores.
+- Points: `hints − hint number + 2` (6 for the first of 5 hints, 1 in the letter round) plus a
+  speed bonus of +3 / +2 / +1 for the first three correct players. Small typos, surnames alone
+  (5+ letters) and aliases count.
+- Faces come from the figure's Wikipedia article (`wiki:` line, default `en:<Name>`), cropped to
+  the head, or from a picture next to the file (`bild: name.jpg`). Format: see
+  [`mounts/figures/beispiel.txt`](mounts/figures/beispiel.txt).
+
 ## Scoring (Schätzomat)
 
 | | Points |
@@ -218,6 +238,8 @@ public/            static frontend (vanilla ES modules, no build step)
   js/player/       phone app: auth, profiles, selfie editor, emote bar
   games/<id>/      host.js + player.js (+ css) of each game
 questions/         built-in question sets
+songs/             built-in song lists
+figures/           built-in „Wer bin ich?“ figures
 i18n/              core translations
 test/              node:test unit + e2e tests
 ```

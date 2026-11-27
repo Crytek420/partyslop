@@ -1,0 +1,114 @@
+@titel: Fiktion
+@beschreibung: Helden und Schurken aus Büchern, Comics, Games und Cartoons
+@icon: 🦸
+@reihenfolge: 4
+
+= Harry Potter
+wiki: en:Harry Potter (character)
+- Ich bin bei meiner Tante und meinem Onkel im Schrank unter der Treppe aufgewachsen.
+- An meinem elften Geburtstag erfuhr ich, wer ich wirklich bin.
+- Mein Lieblingssport wird auf Besen gespielt.
+- Eine blitzförmige Narbe ziert meine Stirn.
+- Ich bin „der Junge, der überlebte“ und gehe nach Hogwarts.
+
+= Homer Simpson
+auch: Homer
+- Ich arbeite im Sicherheitsbereich eines Atomkraftwerks.
+- Am liebsten trinke ich Duff-Bier in Moe's Taverne.
+- Ich habe drei Kinder und eine Frau mit blauer Turmfrisur.
+- Mein Ausruf ist „Nein! … D'oh!“
+- Ich bin gelb, mag Donuts und lebe in Springfield.
+
+= Darth Vader
+ausschnitt: 0.47 0.02 0.32
+auch: Vader, Anakin Skywalker, Anakin
+- Ich wurde auf einem Wüstenplaneten von meiner Mutter allein großgezogen.
+- Ich war einst ein vielversprechender Jedi-Ritter.
+- Ohne meinen Anzug und die Atemmaske könnte ich nicht überleben.
+- Ich habe meinem eigenen Sohn die Hand abgeschlagen.
+- „Ich bin dein Vater!“
+
+= Sherlock Holmes
+auch: Sherlock
+- Ich wohne in der Baker Street 221b.
+- Ich spiele Geige und rauche Pfeife.
+- Mein Erzfeind ist Professor Moriarty.
+- Mein treuer Begleiter ist Dr. Watson.
+- Ich bin der berühmteste Detektiv Londons.
+
+= Pippi Langstrumpf
+wiki: en:Pippi Longstocking
+auch: Pippi, Pippi Longstocking
+- Ich wohne ganz allein in der Villa Kunterbunt.
+- Mein Vater ist Südseekönig.
+- Ich bin so stark, dass ich mein Pferd hochheben kann.
+- Mein Affe heißt Herr Nilsson.
+- Ich habe rote, abstehende Zöpfe und mache mir die Welt, wie sie mir gefällt.
+
+= Mario
+wiki: en:Mario
+auch: Super Mario
+- Eigentlich bin ich Klempner.
+- Mein Bruder trägt Grün und ist etwas größer als ich.
+- Pilze lassen mich wachsen.
+- Immer wieder rette ich Prinzessin Peach vor Bowser.
+- Ich trage eine rote Mütze und bin das Maskottchen von Nintendo.
+
+= James Bond
+auch: Bond, 007
+- Ich arbeite für den britischen Auslandsgeheimdienst.
+- Mein Vorgesetzter heißt nur „M“.
+- Meine Gadgets bekomme ich von Q.
+- Meinen Martini trinke ich geschüttelt, nicht gerührt.
+- Ich habe die Lizenz zum Töten.
+
+= Batman
+bild: keins
+auch: Bruce Wayne
+- Meine Eltern wurden vor meinen Augen erschossen.
+- Ich bin Milliardär und lebe in einem Herrenhaus.
+- Mein Butler heißt Alfred.
+- Mein Erzfeind ist der Joker.
+- Ich beschütze Gotham City als dunkler Ritter.
+
+= SpongeBob Schwammkopf
+wiki: en:SpongeBob SquarePants (character)
+auch: SpongeBob, Spongebob Squarepants, Sponge Bob
+nachname: nein
+- Ich wohne in einer Ananas ganz tief im Meer.
+- Ich arbeite als Koch in der Krossen Krabbe.
+- Mein bester Freund ist ein rosa Seestern.
+- Mein Nachbar Thaddäus kann mich nicht ausstehen.
+- Ich bin ein gelber, viereckiger Schwamm.
+
+= Rotkäppchen
+wiki: en:Little Red Riding Hood
+auch: Rotkaeppchen, Little Red Riding Hood
+- Die Brüder Grimm haben meine Geschichte aufgeschrieben.
+- Ich bringe Kuchen und Wein zu meiner Großmutter.
+- Ich sollte nicht vom Weg abkommen – habe es aber doch getan.
+- „Großmutter, warum hast du so große Ohren?“
+- Ich trage immer eine rote Kappe.
+
+= Pikachu
+- Ich bin ein Elektro-Wesen.
+- Ich wohne nicht gern in meinem Ball – lieber laufe ich neben meinem Trainer her.
+- Mein Trainer heißt Ash.
+- Ich sage eigentlich immer nur meinen eigenen Namen.
+- Ich bin eine gelbe Maus mit roten Backen und das bekannteste Pokémon.
+
+= Gandalf
+bild: keins
+- Ich rauche gern Pfeife und mache prächtige Feuerwerke.
+- Ich habe einen Hobbit auf ein großes Abenteuer mit dreizehn Zwergen geschickt.
+- Erst war ich „der Graue“, später „der Weiße“.
+- „Du kannst nicht vorbei!“ rief ich einem Balrog zu.
+- Ich bin der Zauberer aus „Der Herr der Ringe“.
+
+= Asterix
+wiki: en:Asterix (character)
+- Ich lebe in einem kleinen Dorf, das nicht aufhört, Widerstand zu leisten.
+- Wir schreiben das Jahr 50 v. Chr.
+- Ein Zaubertrank unseres Druiden gibt mir übermenschliche Kräfte.
+- Mein bester Freund trägt Hinkelsteine und ist auf keinen Fall dick.
+- Ich bin ein kleiner Gallier mit Flügelhelm.

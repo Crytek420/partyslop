@@ -1,0 +1,100 @@
+@titel: Film & Serie
+@beschreibung: Stars aus Hollywood und dem deutschen Kino
+@icon: 🎬
+@reihenfolge: 2
+
+= Arnold Schwarzenegger
+auch: Arnie, Arnold
+- Ich bin in einem kleinen Dorf in der Steiermark aufgewachsen.
+- Bevor ich Schauspieler wurde, war ich mehrfach Mister Universum.
+- Ich war Gouverneur von Kalifornien.
+- Mein Englisch hat einen unverwechselbaren österreichischen Akzent.
+- Als Terminator sagte ich: „I'll be back.“
+
+= Marilyn Monroe
+- Ich hieß eigentlich Norma Jeane.
+- Ich war mit einem Baseballstar und mit einem berühmten Schriftsteller verheiratet.
+- Für Präsident Kennedy sang ich „Happy Birthday, Mr. President“.
+- Ein weißes Kleid, das über einem U-Bahn-Schacht hochweht, ist mein berühmtestes Bild.
+- Ich bin die blonde Filmikone aus „Manche mögen's heiß“.
+
+= Leonardo DiCaprio
+auch: Leo DiCaprio, Di Caprio
+- Ich bin in Los Angeles aufgewachsen – meine Mutter stammt aus Deutschland.
+- Ich setze mich stark für den Klimaschutz ein.
+- In „Catch Me If You Can“ spielte ich einen jungen Hochstapler.
+- Meinen ersten Oscar bekam ich erst für „The Revenant“.
+- Ich stand mit Kate Winslet am Bug der „Titanic“.
+
+= Charlie Chaplin
+- Ich wurde 1889 in London geboren und wuchs in großer Armut auf.
+- Ich habe meine Filme nicht nur gespielt, sondern auch geschrieben, inszeniert und vertont.
+- In „Der große Diktator“ habe ich Hitler parodiert.
+- Melone, Spazierstock und watschelnder Gang sind mein Markenzeichen.
+- Meine bekannteste Figur ist „der Tramp“ mit dem kleinen Schnurrbart.
+
+= Til Schweiger
+- Ich bin in Freiburg im Breisgau geboren.
+- Bekannt wurde ich in der „Lindenstraße“.
+- In Hollywood spielte ich in „Inglourious Basterds“ einen Nazijäger.
+- Mir wird nachgesagt, dass ich beim Sprechen nuschle.
+- Meine Filme heißen „Keinohrhasen“ und „Zweiohrküken“.
+
+= Tom Hanks
+- Ich habe zwei Jahre hintereinander den Oscar als bester Hauptdarsteller gewonnen.
+- In einem Film redete ich jahrelang mit einem Volleyball namens Wilson.
+- Ich habe Cowboy Woody in „Toy Story“ die Stimme geliehen.
+- In „Der Soldat James Ryan“ führte ich einen Suchtrupp an.
+- „Das Leben ist wie eine Schachtel Pralinen“ – sagte ich als Forrest Gump.
+
+= Audrey Hepburn
+- Ich wurde in Brüssel geboren und erlebte den Zweiten Weltkrieg in den Niederlanden.
+- Eigentlich wollte ich Balletttänzerin werden.
+- Später war ich Sonderbotschafterin für UNICEF.
+- In „Ein Herz und eine Krone“ spielte ich eine Prinzessin in Rom.
+- Mit schwarzem Kleid und langer Zigarettenspitze war ich in „Frühstück bei Tiffany“ zu sehen.
+
+= Jennifer Aniston
+- Mein Vater spielte jahrzehntelang in einer US-Seifenoper mit.
+- Ich war mit Brad Pitt verheiratet.
+- Eine Frisur wurde nach meiner Serienfigur benannt: „The Rachel“.
+- Meine Serienfigur arbeitete als Kellnerin im Café Central Perk.
+- Ich spielte Rachel Green in „Friends“.
+
+= Johnny Depp
+auch: Depp
+- Meine Karriere begann in der Polizeiserie „21 Jump Street“.
+- Mit Regisseur Tim Burton habe ich viele schräge Figuren gespielt.
+- In einem Film hatte ich Scheren statt Händen.
+- Ich spielte Willy Wonka in „Charlie und die Schokoladenfabrik“.
+- Als Captain Jack Sparrow segelte ich durch die Karibik.
+
+= Bud Spencer
+- Ich war italienischer Meister im Schwimmen und nahm an Olympischen Spielen teil.
+- Mein bürgerlicher Name war Carlo Pedersoli.
+- Meine Filmfiguren lösten jedes Problem mit einem Schlag auf den Kopf.
+- Mein Filmpartner hieß Terence Hill.
+- Zusammen drehten wir Kultfilme wie „Vier Fäuste für ein Halleluja“.
+
+= Will Smith
+auch: Smith
+- Ich bin in Philadelphia aufgewachsen.
+- In einem Film spielte ich den Boxer Muhammad Ali.
+- In „Men in Black“ jagte ich Außerirdische.
+- Bei der Oscarverleihung 2022 ohrfeigte ich Chris Rock.
+- Bekannt wurde ich als „Der Prinz von Bel-Air“.
+
+= Keanu Reeves
+- Ich bin im Libanon geboren und in Kanada aufgewachsen.
+- Mein Vorname bedeutet auf Hawaiianisch „kühle Brise über den Bergen“.
+- Im Internet gelte ich als der netteste Star Hollywoods.
+- Als John Wick räche ich meinen Hund.
+- Als Neo musste ich zwischen der roten und der blauen Pille wählen.
+
+= Rowan Atkinson
+auch: Mr. Bean, Mister Bean
+- Ich habe Elektrotechnik studiert und in Oxford einen Master gemacht.
+- Ich spielte den tollpatschigen Agenten Johnny English.
+- Ich war der intrigante Edmund in „Blackadder“.
+- Meine bekannteste Figur spricht fast nie und fährt einen grünen Mini.
+- Ich bin Mr. Bean.

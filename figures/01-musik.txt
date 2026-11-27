@@ -1,0 +1,105 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Musik
+@beschreibung: Popstars, Rocklegenden und Schlagerköniginnen
+@icon: 🎤
+@reihenfolge: 1
+
+= Michael Jackson
+ausschnitt: 0.46 0.03 0.4
+auch: Jacko, MJ
+- Ich bin in Gary, Indiana, geboren und war das achte von zehn Kindern.
+- Schon als kleiner Junge stand ich mit meinen Brüdern auf der Bühne.
+- Ein einzelner glitzernder Handschuh gehörte zu meinem Markenzeichen.
+- Mein Album „Thriller“ ist das meistverkaufte Album aller Zeiten.
+- Man nennt mich den „King of Pop“ – berühmt ist mein Moonwalk.
+
+= Madonna
+- Ich wurde 1958 in Bay City, Michigan, geboren.
+- Ich habe mich im Lauf meiner Karriere ständig neu erfunden und gern provoziert.
+- In einem Musicalfilm spielte ich Eva Perón.
+- Ein spitzer Korsett-BH von Jean Paul Gaultier wurde zu einem meiner Bühnen-Looks.
+- Man nennt mich die „Queen of Pop“ – ein Hit von mir heißt „Like a Virgin“.
+
+= Elvis Presley
+ausschnitt: 0.5 0.02 0.22
+auch: Elvis
+- Ich bin in Tupelo, Mississippi, geboren – mein Zwillingsbruder starb bei der Geburt.
+- Meinen Militärdienst leistete ich in Deutschland ab, in Friedberg in Hessen.
+- Mein Anwesen in Memphis heißt Graceland.
+- Mein Hüftschwung galt in den 50ern als skandalös.
+- Man nennt mich den „King of Rock 'n' Roll“.
+
+= Helene Fischer
+- Ich wurde in Sibirien geboren und kam als kleines Kind nach Rheinland-Pfalz.
+- Ich habe eine Musicalschule in Frankfurt am Main besucht.
+- Bei meinen Shows schwebe ich gern akrobatisch hoch über dem Publikum.
+- Ich bin die erfolgreichste Schlagersängerin Deutschlands.
+- Mein größter Hit heißt „Atemlos durch die Nacht“.
+
+= Freddie Mercury
+- Ich wurde auf der Insel Sansibar geboren.
+- Mein eigentlicher Name war Farrokh Bulsara.
+- Ich war gelernter Grafikdesigner und habe das Wappen meiner Band selbst entworfen.
+- 1985 hatte meine Band beim Live-Aid-Konzert einen legendären Auftritt.
+- Ich war der Sänger von Queen und schrieb „Bohemian Rhapsody“.
+
+= Taylor Swift
+- Ich bin auf einer Weihnachtsbaumfarm in Pennsylvania aufgewachsen.
+- Angefangen habe ich als junge Country-Sängerin in Nashville.
+- Ich habe viele meiner alten Alben neu aufgenommen, um die Rechte daran zurückzubekommen.
+- Meine „Eras Tour“ ist die umsatzstärkste Tournee aller Zeiten.
+- Meine Fans nennen sich „Swifties“.
+
+= Beyoncé
+auch: Beyonce, Queen B, Beyonce Knowles
+- Ich bin in Houston, Texas, aufgewachsen.
+- Berühmt wurde ich mit der Girlgroup Destiny's Child.
+- Ich bin mit dem Rapper Jay-Z verheiratet.
+- Mein Alter Ego auf der Bühne hieß „Sasha Fierce“.
+- Hits von mir: „Crazy in Love“ und „Single Ladies“.
+
+= Udo Lindenberg
+- Ich bin in Gronau in Westfalen geboren.
+- Ich wohne seit Jahrzehnten in einem Hotel in Hamburg.
+- Ohne Hut und Sonnenbrille sieht man mich praktisch nie.
+- In einem meiner Songs wollte ich mit dem „Sonderzug nach Pankow“ fahren.
+- Mit meinem Panikorchester bin ich eine Legende des Deutschrock.
+
+= Rihanna
+auch: Robyn Fenty, Rihanna Fenty
+- Ich stamme von der Karibikinsel Barbados.
+- Ich habe die Kosmetikmarke Fenty Beauty gegründet.
+- 2023 trat ich schwanger in der Halbzeitshow des Super Bowl auf.
+- Mit Jay-Z hatte ich einen Welthit über einen Regenschirm.
+- Ein anderer Hit von mir heißt „Diamonds“.
+
+= Eminem
+auch: Marshall Mathers, Slim Shady
+- Ich bin in Detroit aufgewachsen.
+- Ich bin einer der wenigen weißen Rapper, die zu Weltstars wurden.
+- Der Film „8 Mile“ erzählt lose meine eigene Geschichte.
+- Mein Song „Lose Yourself“ gewann einen Oscar.
+- Mein Alter Ego heißt Slim Shady.
+
+= Lady Gaga
+auch: Gaga, Stefani Germanotta
+- Ich komme aus New York und habe als Kind klassisches Klavier gelernt.
+- Bei einer Preisverleihung trug ich ein Kleid aus rohem Fleisch.
+- Meine Fans nennen sich „Little Monsters“.
+- Im Film „A Star Is Born“ spielte ich neben Bradley Cooper.
+- Mein Durchbruch kam mit „Just Dance“ und „Poker Face“.
+
+= Ed Sheeran
+- Ich bin in England aufgewachsen und habe als Straßenmusiker angefangen.
+- Meine Alben heißen wie mathematische Zeichen.
+- Ich hatte einen Gastauftritt bei „Game of Thrones“.
+- Rote Haare, Gitarre und eine Loop-Station sind meine Markenzeichen.
+- Mein Hit „Shape of You“ war jahrelang der meistgestreamte Song auf Spotify.
+
+= Nena
+auch: Gabriele Kerner
+- Ich komme aus Hagen in Westfalen.
+- In den 80ern war ich das Gesicht der Neuen Deutschen Welle.
+- Ich saß in der Jury von „The Voice of Germany“.
+- Mein bürgerlicher Name ist Gabriele Kerner.
+- Mein größter Hit handelt von „99 Luftballons“.

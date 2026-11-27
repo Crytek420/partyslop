@@ -1,0 +1,109 @@
+@titel: Politik & Geschichte
+@beschreibung: Kanzler, Königinnen, Revolutionäre und Genies
+@icon: 🏛️
+@reihenfolge: 3
+
+= Angela Merkel
+auch: Angie
+- Ich bin in Hamburg geboren, aber in der DDR aufgewachsen.
+- Ich habe in Physik promoviert.
+- In meiner Partei nannte man mich anfangs „Kohls Mädchen“.
+- Meine Hände forme ich gern zu einer Raute.
+- „Wir schaffen das“ – sagte ich 2015 als Bundeskanzlerin.
+
+= Barack Obama
+ausschnitt: 0.49 0.04 0.34
+- Ich bin auf Hawaii geboren und habe als Kind einige Jahre in Indonesien gelebt.
+- Ich habe an der Harvard Law School studiert.
+- 2009 bekam ich den Friedensnobelpreis.
+- Mein Wahlkampfslogan war „Yes we can“.
+- Ich war der erste schwarze Präsident der USA.
+
+= Albert Einstein
+- Ich bin 1879 in Ulm geboren.
+- Ich arbeitete als Prüfer im Patentamt in Bern.
+- Den Nobelpreis bekam ich für die Erklärung des photoelektrischen Effekts.
+- Ein Foto, auf dem ich die Zunge herausstrecke, ist weltberühmt.
+- E = mc² ist meine berühmteste Formel.
+
+= Elizabeth II.
+wiki: en:Elizabeth II
+auch: Queen Elizabeth, Queen Elizabeth II, Königin Elisabeth, Elisabeth II, Elizabeth, The Queen, die Queen
+- Im Zweiten Weltkrieg wurde ich als Fahrerin und Mechanikerin ausgebildet.
+- In meiner Amtszeit hatte ich 15 verschiedene Premierminister.
+- Corgis waren meine Lieblingshunde.
+- Ich habe 70 Jahre lang regiert.
+- Nach meinem Tod 2022 wurde mein Sohn Charles König.
+
+= Napoleon Bonaparte
+ausschnitt: 0.51 0.06 0.22
+auch: Napoleon, Napoléon
+- Ich bin auf Korsika geboren.
+- Ich ließ ein Gesetzbuch schreiben, das bis heute nachwirkt.
+- 1804 krönte ich mich selbst zum Kaiser.
+- Bei Waterloo erlitt ich meine endgültige Niederlage.
+- Ich starb in der Verbannung auf der Insel St. Helena.
+
+= Kleopatra
+wiki: en:Cleopatra
+auch: Cleopatra
+- Ich war die letzte Herrscherin einer griechischen Dynastie.
+- Als Einzige meiner Familie soll ich die Sprache der Einheimischen gesprochen haben.
+- Ich hatte ein Kind mit Julius Caesar.
+- Mein Geliebter war Marcus Antonius.
+- Ich war Königin von Ägypten – der Legende nach starb ich durch einen Schlangenbiss.
+
+= Martin Luther King
+wiki: en:Martin Luther King Jr.
+auch: MLK, Martin Luther King Jr., Martin Luther King Junior
+nachname: nein
+- Ich war Baptistenpfarrer in Alabama.
+- Ich organisierte den Busboykott von Montgomery.
+- 1964 erhielt ich den Friedensnobelpreis.
+- 1968 wurde ich in Memphis erschossen.
+- Meine berühmteste Rede ist als „I have a dream“ bekannt.
+
+= Helmut Kohl
+- Ich bin in Ludwigshafen am Rhein geboren.
+- Pfälzer Saumagen servierte ich gern auch Staatsgästen.
+- In Verdun hielt ich François Mitterrand die Hand.
+- Ich war von 1982 bis 1998 Bundeskanzler.
+- Man nennt mich den „Kanzler der Einheit“.
+
+= Donald Trump
+- Mein Großvater stammte aus Kallstadt in der Pfalz.
+- In einer Reality-Show sagte ich gern „You're fired!“
+- Hochhäuser und Golfplätze tragen meinen Namen.
+- Ich war der 45. und bin der 47. Präsident der USA.
+- „Make America Great Again“ ist mein Slogan.
+
+= Mahatma Gandhi
+auch: Gandhi, Mohandas Gandhi
+- Ich habe in London Jura studiert.
+- In Südafrika kämpfte ich zuerst gegen Rassendiskriminierung.
+- Mit einem langen Salzmarsch protestierte ich gegen die britische Kolonialherrschaft.
+- Ich setzte immer auf gewaltlosen Widerstand.
+- Ich gelte als Vater der indischen Unabhängigkeit.
+
+= Marie Curie
+- Ich bin in Warschau geboren.
+- Ich habe zwei chemische Elemente entdeckt – eines benannte ich nach meiner Heimat.
+- Ich war die erste Frau, die einen Nobelpreis bekam.
+- Ich bekam Nobelpreise in zwei verschiedenen Naturwissenschaften.
+- Zusammen mit meinem Mann Pierre erforschte ich die Radioaktivität.
+
+= Wladimir Putin
+wiki: en:Vladimir Putin
+auch: Putin, Vladimir Putin
+- In den 80ern arbeitete ich als Geheimdienstler in Dresden.
+- Ich habe einen schwarzen Gürtel in Judo.
+- Fotos von mir mit nacktem Oberkörper auf einem Pferd gingen um die Welt.
+- 2022 befahl ich den Angriff auf die Ukraine.
+- Seit über 20 Jahren bin ich der mächtigste Mann Russlands.
+
+= Greta Thunberg
+- Ich komme aus Stockholm.
+- Ich segelte über den Atlantik, um nicht fliegen zu müssen.
+- „How dare you!“ – rief ich den Vereinten Nationen zu.
+- 2018 begann ich, freitags vor dem Parlament zu streiken.
+- Ich habe „Fridays for Future“ ins Leben gerufen.

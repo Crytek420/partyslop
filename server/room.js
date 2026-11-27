@@ -494,7 +494,8 @@ export class Room {
     // a tie between everybody (e.g. nobody scored) is nobody's win
     const allTied = n > 1 && sorted.every((r) => r.rank === 1);
     for (const r of sorted) {
-      if (r.rank === 1) r.pose = 'happy';
+      if (allTied) r.pose = 'disappointed';
+      else if (r.rank === 1) r.pose = 'happy';
       else if (r.rank === worst) r.pose = 'sad';
       else if (r.rank === 2) r.pose = 'proud';
       else r.pose = 'disappointed';
@@ -522,6 +523,7 @@ export class Room {
       screen: 'podium',
       gameId: def.id,
       ranking: sorted.map(({ id, score, rank, pose, label }) => ({ id, score, rank, pose, label })),
+      noWinner: allTied,
     };
     this.playerViews = new Map();
     for (const r of sorted) {
@@ -532,6 +534,7 @@ export class Room {
         label: r.label,
         total: n,
         pose: r.pose,
+        noWinner: allTied,
         earned: this.earnedList(r.id),
       });
     }
