@@ -217,7 +217,7 @@ function reveal(root, data, api) {
     answerBox,
     data.guesses.length ? line : h('div.no-answers', t('quiz.noAnswers')),
     list,
-    info);
+    info || '');
 
   // ------- number line
   const [lo, hi] = niceDomain(data.correct, data.guesses);

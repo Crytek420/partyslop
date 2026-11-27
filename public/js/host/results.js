@@ -29,10 +29,13 @@ export function mountPodium(el, api, view) {
   el.append(h('h1', t('podium.title')), winnerText, podium);
 
   const ranking = view.ranking;
-  const many = ranking.length > 5;
+  const huge = ranking.length > 7;
+  const onPodium = huge ? ranking.slice(0, 5) : ranking;
+  const below = huge ? ranking.slice(5) : [];
+  const many = onPodium.length > 5;
   // order on the podium: 4th.. | 2nd | 1st | 3rd | 5th..
-  const top = ranking.slice(0, 3);
-  const rest = ranking.slice(3);
+  const top = onPodium.slice(0, 3);
+  const rest = onPodium.slice(3);
   const order = [];
   if (top[1]) order.push(top[1]);
   if (top[0]) order.push(top[0]);
@@ -52,6 +55,15 @@ export function mountPodium(el, api, view) {
     slots.set(r, { slot, av, scale });
     podium.append(slot);
   }
+  if (below.length) {
+    const strip = h('div.podium-rest');
+    for (const r of below) {
+      const slot = h('div.podium-slot.rest-slot', avatarEl(api.player(r.id), { pose: r.pose, scale: 2, name: true }), h('div.score', `${r.rank}. · ${api.points(r.score)}`));
+      slots.set(r, { slot });
+      strip.append(slot);
+    }
+    el.append(strip);
+  }
 
   let alive = true;
   (async () => {
@@ -63,7 +75,7 @@ export function mountPodium(el, api, view) {
       if (r.rank === 1) break;
       slots.get(r).slot.classList.add('show');
       audio.blip();
-      await sleep(rest.length > 4 ? 350 : 700);
+      await sleep(ranking.length > 6 ? 280 : 700);
     }
     if (!alive) return;
     audio.drumroll(1.8);

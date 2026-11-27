@@ -131,6 +131,10 @@ body.focus .emote-fly .emote-sway { opacity: .4; }
 .podium-block.r3 { background: #d98b4a; height: 12vh; }
 .podium-block.rx { background: var(--panel2); height: 6vh; color: var(--muted); font-size: 1.4rem; }
 .podium-slot.small .podium-block { width: 9vw; }
+.podium-rest { display: flex; flex-wrap: wrap; justify-content: center; gap: .6vh 1.6vw; padding-bottom: 1vh; }
+.podium-rest .score { font-family: var(--title); font-size: .5rem; margin-top: .4vh; }
+.podium-rest .avatar-name { font-size: .45rem; }
+
 .crown { position: absolute; left: 50%; z-index: 5; transform: translateX(-50%); animation: crown-drop 1.2s steps(10) both; filter: drop-shadow(0 0 6px #fff6b0); }
 @keyframes crown-drop {
   0% { transform: translate(-50%, -60vh) rotate(-25deg); }
