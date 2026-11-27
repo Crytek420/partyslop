@@ -131,6 +131,9 @@ test('static files & i18n are served', async () => {
   const host = await req('GET', `${H}/`);
   assert.match(host.text, /js\/host\/main\.js/);
   assert.equal((await req('GET', `${P}/fonts/press-start-2p-latin-400-normal.woff2`)).status, 200);
+  assert.equal((await req('GET', `${P}/host.html`)).status, 404, 'host page not on player port');
+  assert.equal((await req('GET', `${P}/js/host/main.js`)).status, 404);
+  assert.equal((await req('GET', `${H}/js/host/main.js`)).status, 200);
   assert.equal((await req('GET', `${P}/games/quiz/player.js`)).status, 200);
   assert.equal((await req('GET', `${P}/../package.json`)).status, 404);
   assert.equal((await req('GET', `${P}/%2e%2e/package.json`)).status, 404);

@@ -74,7 +74,7 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 
 | Path | Content |
 |------|---------|
-| `/data` | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image cache. **Back this up.** |
+| `/data` | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image cache. **Back this up.** The container runs as user `node` (uid 1000), so a bind-mounted folder must be writable for uid 1000 (`chown 1000 ./data`). |
 | `/questions` | Your own question files (`*.txt`, subfolders allowed). Rescanned every time the lobby is opened, no restart needed. |
 | `/avatars` | Picture gallery for profile images (jpg/png/webp/gif/avif). Downscaled to 128×128 on start. |
 | `/emotes` | Custom emote images, added after the emoji emotes. Downscaled to 32×32 on start (pixel look). |

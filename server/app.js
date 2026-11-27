@@ -92,7 +92,8 @@ export function createApp(role, deps) {
           res.end(svg);
           return;
         }
-        if (!p.startsWith('/api/') && serveStatic(res, p)) return;
+        const hostOnly = p === '/host.html' || p.startsWith('/js/host/');
+        if (!p.startsWith('/api/') && !(role === 'player' && hostOnly) && serveStatic(res, p)) return;
       }
       if (role === 'player' && p.startsWith('/api/')) return await playerApi(req, res, p, deps, ip);
       notFound(res);
