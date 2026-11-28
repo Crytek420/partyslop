@@ -1,0 +1,79 @@
+{
+  "name": "Dummkopf",
+  "tagline": "Wer zuletzt Karten hat, ist der Dummkopf!",
+  "settings": {
+    "cheating": "Schummeln erlaubt",
+    "actionTime": "Zeit pro Zug"
+  },
+  "intro": {
+    "rule1": "36 Karten (6 bis Ass), jeder hat 6 auf der Hand. Trumpf ist die Farbe der untersten Karte.",
+    "rule2": "Der Angreifer spielt eine Karte aus, der Nächste verteidigt: höhere Karte derselben Farbe oder Trumpf.",
+    "rule3": "Alle anderen dürfen Karten mit Werten nachlegen, die schon auf dem Tisch liegen. Wer nicht schlagen kann, muss alles nehmen.",
+    "rule4": "Wer keine Karten mehr hat, ist raus. Der Letzte mit Karten ist der Dummkopf!",
+    "cheat": "Schummeln erlaubt: Falsche Karten werden angenommen – ruft „Schummel!“, bevor der Stich vorbei ist! Erwischt: Karte zurück + Strafkarte. Fehlalarm: Strafkarte für dich.",
+    "info": "{n} Spieler · Trumpf:"
+  },
+  "role": {
+    "attacker": "greift an",
+    "defender": "verteidigt"
+  },
+  "deck": "Stapel",
+  "discard": "Ablage",
+  "trump": "Trumpf",
+  "taking": "{name} nimmt!",
+  "passed": "fertig",
+  "out": "{n}. raus",
+  "ev": {
+    "take": "{name} nimmt die Karten",
+    "took": "{name} hat {n} Karten aufgenommen",
+    "beaten": "{name} hat alles abgewehrt!",
+    "caught": "ERWISCHT! {name} hat geschummelt – {by} hat's gesehen",
+    "false_alarm": "Fehlalarm! {name} bekommt eine Strafkarte",
+    "got_away": "{name} ist mit Schummeln durchgekommen 🤫",
+    "out": "{name} ist raus!",
+    "pass": "{name} ist fertig"
+  },
+  "durakIs": "{name} ist der Dummkopf!",
+  "noDurak": "Unentschieden – kein Dummkopf!",
+  "label": {
+    "durak": "Dummkopf!",
+    "out": "{n}. raus"
+  },
+  "player": {
+    "yourTurnAttack": "Du greifst an! Spiel eine Karte aus.",
+    "throwIn": "Leg nach oder drück „Fertig“.",
+    "defend": "Verteidige: Karte wählen, dann auf die Karte im Tisch tippen.",
+    "taking": "Du nimmst die Karten.",
+    "wait": "Warte…",
+    "play": "Ausspielen",
+    "cheatPlay": "🤫 Schummeln",
+    "take": "Nehmen",
+    "pass": "Fertig",
+    "accuse": "Schummel!",
+    "out": "Du bist raus – Platz {n}!",
+    "youAreDurak": "Du bist der Dummkopf!",
+    "pickCard": "Wähle zuerst eine Karte aus deiner Hand.",
+    "errors": {
+      "illegal": "Diese Karte geht hier nicht.",
+      "table_full": "Der Tisch ist voll.",
+      "not_your_turn": "Der Angreifer muss anfangen.",
+      "no_target": "Diese Karte ist schon geschlagen.",
+      "not_in_hand": "Die Karte hast du nicht mehr.",
+      "must_lead": "Erst muss eine Karte ausgespielt werden."
+    }
+  },
+  "stats": {
+    "played": "Dummkopf gespielt",
+    "won": "Dummkopf gewonnen",
+    "durak": "Mal Dummkopf gewesen",
+    "cheats": "Erfolgreich geschummelt",
+    "caught": "Schummler erwischt"
+  },
+  "ach": {
+    "dummkopf": { "name": "Dummkopf", "desc": "Als Letzter noch Karten auf der Hand gehabt." },
+    "first_out": { "name": "Schnell weg", "desc": "Als Erster raus (mind. 3 Spieler)." },
+    "wall": { "name": "Bollwerk", "desc": "Sechs Karten in einem Stich abgewehrt." },
+    "eagle": { "name": "Falkenauge", "desc": "Einen Schummler erwischt." },
+    "card_shark": { "name": "Falschspieler", "desc": "In einem Spiel dreimal unbemerkt geschummelt." }
+  }
+}
