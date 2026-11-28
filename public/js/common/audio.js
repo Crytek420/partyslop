@@ -128,10 +128,16 @@ export const SONGS = {
 
 // ---------------------------------------------------------------- engine
 
+const MUSIC_VOL = 0.55;
+const SFX_VOL = 0.9;
+
 class Chip {
   constructor() {
     this.ctx = null;
-    this.muted = localStorage.getItem('pp_muted') === '1';
+    // sound effects and music can be muted separately (old single setting = both)
+    const legacy = localStorage.getItem('pp_muted');
+    this.sfxMuted = (localStorage.getItem('pp_muted_sfx') ?? legacy) === '1';
+    this.musicMuted = (localStorage.getItem('pp_muted_music') ?? legacy) === '1';
     this.music = null;
     this.wanted = null;
     this.intensity = 0;
@@ -150,7 +156,7 @@ class Chip {
       this.ctx = new AC();
       const c = this.ctx;
       this.master = c.createGain();
-      this.master.gain.value = this.muted ? 0 : 0.6;
+      this.master.gain.value = 0.6;
       const comp = c.createDynamicsCompressor();
       // a gentle lowpass keeps the square waves from being harsh
       const lp = c.createBiquadFilter();
@@ -158,10 +164,10 @@ class Chip {
       lp.frequency.value = 9000;
       this.master.connect(lp).connect(comp).connect(c.destination);
       this.musicBus = c.createGain();
-      this.musicBus.gain.value = 0.55;
+      this.musicBus.gain.value = this.musicMuted ? 0 : MUSIC_VOL;
       this.musicBus.connect(this.master);
       this.sfxBus = c.createGain();
-      this.sfxBus.gain.value = 0.9;
+      this.sfxBus.gain.value = this.sfxMuted ? 0 : SFX_VOL;
       this.sfxBus.connect(this.master);
       this.pulse25 = this.makePulse(0.25);
       this.pulse12 = this.makePulse(0.125);
@@ -174,10 +180,18 @@ class Chip {
     if (this.wanted && !this.music) this.playMusic(this.wanted);
   }
 
-  setMuted(m) {
-    this.muted = m;
-    localStorage.setItem('pp_muted', m ? '1' : '0');
-    if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.6, this.ctx.currentTime, 0.05);
+  /** Mutes the sound effects (blips, dings, fanfares …). */
+  setSfxMuted(m) {
+    this.sfxMuted = m;
+    localStorage.setItem('pp_muted_sfx', m ? '1' : '0');
+    if (this.sfxBus) this.sfxBus.gain.setTargetAtTime(m ? 0 : SFX_VOL, this.ctx.currentTime, 0.05);
+  }
+
+  /** Mutes the background music (the chiptune tracks; Song Quiz clips are game content and keep playing). */
+  setMusicMuted(m) {
+    this.musicMuted = m;
+    localStorage.setItem('pp_muted_music', m ? '1' : '0');
+    if (this.musicBus) this.musicBus.gain.setTargetAtTime(m ? 0 : MUSIC_VOL, this.ctx.currentTime, 0.05);
   }
 
   makePulse(duty) {

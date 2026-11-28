@@ -43,7 +43,10 @@
     "custom": "eigene",
     "questions": "{n} Fragen",
     "fileErrors": "{n} fehlerhafte Zeilen",
-    "mute": "Ton an/aus"
+    "muteSfx": "Soundeffekte an/aus",
+    "muteMusic": "Musik an/aus",
+    "sfxOff": "Soundeffekte sind aus – klicken zum Einschalten",
+    "musicOff": "Musik ist aus – klicken zum Einschalten"
   },
   "admin": {
     "title": "Profile verwalten",

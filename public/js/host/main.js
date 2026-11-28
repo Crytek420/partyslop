@@ -48,9 +48,14 @@ const api = {
 
 // ------------------------------------------------------------- top bar
 
-const muteBtn = h('button.btn.ghost.icon', { title: t('lobby.mute'), onclick: () => { audio.unlock(); audio.setMuted(!audio.muted); updateMute(); } });
+const sfxBtn = h('button.btn.ghost.icon', { title: t('lobby.muteSfx'), onclick: () => { audio.unlock(); audio.setSfxMuted(!audio.sfxMuted); updateMute(); } });
+const musicBtn = h('button.btn.ghost.icon.music-btn', { title: t('lobby.muteMusic'), onclick: () => { audio.unlock(); audio.setMusicMuted(!audio.musicMuted); updateMute(); } });
 function updateMute() {
-  clear(muteBtn).append(emojiImg(audio.muted ? '🔇' : '🔊', 28));
+  clear(sfxBtn).append(emojiImg(audio.sfxMuted ? '🔇' : '🔊', 28));
+  clear(musicBtn).append(emojiImg('🎵', 28));
+  musicBtn.classList.toggle('off', audio.musicMuted);
+  musicBtn.title = t(audio.musicMuted ? 'lobby.musicOff' : 'lobby.muteMusic');
+  sfxBtn.title = t(audio.sfxMuted ? 'lobby.sfxOff' : 'lobby.muteSfx');
 }
 updateMute();
 const skipBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: 'next' }) }, t('game.skip'));
@@ -69,7 +74,7 @@ const abortBtn = h('button.btn.red.small', {
 }, t('game.abort'));
 skipBtn.classList.add('hidden');
 abortBtn.classList.add('hidden');
-const topbar = h('div.topbar', skipBtn, abortBtn, muteBtn);
+const topbar = h('div.topbar', skipBtn, abortBtn, musicBtn, sfxBtn);
 document.body.append(topbar);
 
 // ------------------------------------------------------------- screens

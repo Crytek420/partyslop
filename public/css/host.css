@@ -173,3 +173,7 @@ body.focus .emote-fly .emote-sway { opacity: .4; }
 /* shared intro progress bar */
 .intro-bar { width: 40vw; height: 1.4vh; background: var(--line); box-shadow: 0 0 0 var(--px) var(--panel3); }
 .intro-bar-fill { height: 100%; width: 0; background: var(--cyan); }
+/* music toggle: crossed out when off */
+.topbar .music-btn { position: relative; }
+.topbar .music-btn.off img, .topbar .music-btn.off canvas { opacity: .7; }
+.topbar .music-btn.off::after { content: ''; position: absolute; left: 18%; right: 18%; top: 50%; height: calc(var(--px) * .75); margin-top: calc(var(--px) * -.4); background: var(--red); transform: rotate(-45deg); box-shadow: 0 0 0 2px var(--line); }
