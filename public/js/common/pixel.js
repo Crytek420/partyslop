@@ -138,8 +138,12 @@ function drawHead(color, faceImg, k = 1, head = 'face') {
   c.height = 20 * k;
   const ctx = c.getContext('2d');
   const px = (x, y, w, hh) => ctx.fillRect(x * k, y * k, w * k, hh * k);
-  ctx.fillStyle = shade(color, 0.55);
-  px(0, 0, 20, 20);
+  // a custom face image is shown as-is (its own shape/transparency), without the square head
+  const custom = faceImg && head !== 'mystery';
+  if (!custom) {
+    ctx.fillStyle = shade(color, 0.55);
+    px(0, 0, 20, 20);
+  }
   if (head === 'mystery') {
     ctx.fillStyle = shade(color, -0.2);
     px(0, 0, 20, 20);
@@ -169,6 +173,7 @@ function drawHead(color, faceImg, k = 1, head = 'face') {
     px(3, 12, 2, 1);
     px(15, 12, 2, 1);
   }
+  if (custom) return c;
   // rounded corners
   for (const [x, y] of [[0, 0], [1, 0], [0, 1], [19, 0], [18, 0], [19, 1], [0, 19], [1, 19], [0, 18], [19, 19], [18, 19], [19, 18]]) ctx.clearRect(x * k, y * k, k, k);
   return c;
