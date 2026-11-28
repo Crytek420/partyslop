@@ -4,9 +4,23 @@ import assert from 'node:assert/strict';
 import { startServer, setupTable, Client, req, newDevice } from './helpers.js';
 import { balanceTeams, shuffleTeams } from '../server/teams.js';
 import { hashPin, verifyPin } from '../server/auth.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS } from '../public/js/common/items.js';
 
 let srv;
-before(async () => { srv = await startServer(); });
+before(async () => {
+  srv = await startServer({
+    async prepare(tmp) {
+      // a custom shop item (hat) – scaled down to pixel size by the server
+      const dir = path.join(tmp, 'content', 'shop', 'hut');
+      fs.mkdirSync(dir, { recursive: true });
+      await sharp({ create: { width: 120, height: 60, channels: 4, background: '#ffd23f' } }).png().toFile(path.join(dir, 'Goldene Krone.png'));
+      fs.writeFileSync(path.join(dir, 'kaputt.png'), 'not an image');
+    },
+  });
+});
 after(() => srv?.stop());
 
 test('team balancing keeps choices and evens out sizes', () => {
@@ -125,5 +139,80 @@ test('teams in the lobby and audience mode', { timeout: 30_000 }, async () => {
   host.send({ t: 'abort' });
   await host.wait((m) => m.t === 'room' && m.phase === 'lobby');
   for (const ph of phones) ph.ws.close();
+  host.close();
+});
+
+test('built-in items are valid pixel art', () => {
+  const ids = new Set();
+  for (const it of BUILTIN_ITEMS) {
+    assert.ok(SLOTS.includes(it.slot), it.id);
+    assert.ok(!ids.has(it.id), `duplicate ${it.id}`);
+    ids.add(it.id);
+    assert.equal(it.price, 0, 'everything is free for now');
+    for (const row of it.art.rows) {
+      for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D') assert.ok(it.art.colors[ch], `${it.id}: color for "${ch}"`);
+    }
+    // hats must fit into the 8 rows above the head
+    if (it.slot === 'hat') assert.ok(it.art.rows.length - it.sink <= 8, `${it.id} too tall`);
+  }
+  for (const slot of SLOTS) assert.ok(BUILTIN_ITEMS.filter((it) => it.slot === slot).length >= 4, slot);
+});
+
+test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['Mode']);
+  const [ph] = phones;
+  const png = await sharp({ create: { width: 200, height: 200, channels: 3, background: '#33aa55' } }).png().toBuffer();
+  // a selfie for "laughing" only
+  assert.equal((await req('POST', `${srv.P}/api/profile/image?face=evil`, { cookie: ph.cookie, raw: true, body: png })).status, 400);
+  const up = await req('POST', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie, raw: true, body: png });
+  assert.equal(up.status, 200);
+  assert.match(up.json.profile.faces.laughing, /\/media\/avatars\/.+-laughing\.png\?v=1/);
+  assert.equal(up.json.profile.avatar, null, 'the normal face is untouched');
+  assert.equal((await fetch(`${srv.P}${up.json.profile.faces.laughing}`)).status, 200);
+  assert.ok(FACE_EMOTIONS.includes('laughing'));
+  const del = await req('DELETE', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie });
+  assert.deepEqual(del.json.profile.faces, {});
+
+  // the shop: built-in + custom items, all free
+  const shop = (await req('GET', `${srv.P}/api/shop`, { cookie: ph.cookie })).json;
+  assert.deepEqual(shop.slots, SLOTS);
+  assert.ok(shop.items.every((it) => !it.lock));
+  const custom = shop.items.find((it) => it.custom);
+  assert.equal(custom.id, 'c-hat-goldene-krone');
+  assert.equal(custom.slot, 'hat');
+  assert.equal(shop.items.filter((it) => it.custom).length, 1, 'broken image skipped');
+  const img = await fetch(`${srv.P}${custom.url}`);
+  const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
+  assert.ok(meta.width <= 24 && meta.height <= 10, `pixel size ${meta.width}x${meta.height}`);
+  // equip
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'boots-clown' } })).status, 400, 'wrong slot');
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'nope' } })).status, 400);
+  const eq = await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: custom.id } });
+  assert.equal(eq.json.profile.equip.hat, custom.id);
+  await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'boots', id: 'boots-clown' } });
+  const r = await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === ph.pid)?.equip?.boots === 'boots-clown', 3000, 'equip on TV');
+  assert.equal(r.players.find((p) => p.id === ph.pid).equip.hat, custom.id);
+  const off = await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: null } });
+  assert.deepEqual(off.json.profile.equip, { boots: 'boots-clown' });
+  // titles: only unlocked achievements
+  assert.equal((await req('POST', `${srv.P}/api/profile/title`, { cookie: ph.cookie, body: { key: 'core:first_win' } })).status, 403);
+  host.send({ t: 'settings', gameId: 'quiz' });
+  const s = await host.wait((m) => m.t === 'settings' && m.gameId === 'quiz');
+  host.send({ t: 'start', gameId: 'quiz', settings: { rounds: 1, answerTime: 10, sets: s.schema.find((f) => f.key === 'sets').options.map((o) => o.value) } });
+  await host.game('intro');
+  host.send({ t: 'next' });
+  await host.game('question');
+  host.send({ t: 'next' }); // reveal
+  host.send({ t: 'next' }); // scores
+  await host.game('scores', () => true, 8000);
+  host.send({ t: 'next' });
+  await host.view('podium', 8000); // first game → "Frischling"
+  host.send({ t: 'lobby' });
+  const shop2 = (await req('GET', `${srv.P}/api/shop`, { cookie: ph.cookie })).json;
+  assert.ok(shop2.titles.some((x) => x.key === 'core:first_game'));
+  const tt = await req('POST', `${srv.P}/api/profile/title`, { cookie: ph.cookie, body: { key: 'core:first_game' } });
+  assert.equal(tt.json.profile.title.key, 'core:first_game');
+  assert.ok(tt.json.profile.title.text.length > 2);
+  ph.ws.close();
   host.close();
 });

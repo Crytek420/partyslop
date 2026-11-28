@@ -211,12 +211,14 @@ function table(root, first, api) {
 
     // music & sounds on phase changes
     if (d.phase !== lastPhase || newHand) {
+      // no background music at the table: poker lives from the silence (and the sound effects)
       if (d.phase === 'guess') {
+        audio.stopMusic();
         audio.setIntensity(0);
-        audio.playMusic('tension');
+        if (newHand) audio.flip();
       } else if (d.phase === 'bet' || d.phase === 'reveal') {
+        audio.stopMusic();
         audio.setIntensity(0);
-        audio.playMusic('casino');
       } else if (d.phase === 'showdown') {
         audio.stopMusic();
         audio.drumroll(1.2);

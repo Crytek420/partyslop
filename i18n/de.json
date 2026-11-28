@@ -185,7 +185,10 @@
     "playAgain": "Doch mitspielen",
     "watchingLobby": "Du schaust zu",
     "nextGame": "Nächstes Spiel: {name}",
-    "audience": "Du bist im Publikum. Lehn dich zurück!"
+    "audience": "Du bist im Publikum. Lehn dich zurück!",
+    "emotions": "Gesichter für Gefühle",
+    "emotionsHint": "Optional: ein eigenes Selfie pro Gefühl. Ohne wird dein normales Gesicht benutzt – und ohne Selfie ein Pixelgesicht.",
+    "moreAfterCreate": "Gesichter für Gefühle, Hüte, Umhänge & Titel gibt's im Profil, sobald es erstellt ist."
   },
   "editor": {
     "title": "Gesicht ausschneiden",
@@ -221,5 +224,30 @@
   "drawing": {
     "undo": "Zurück",
     "clear": "Alles weg"
+  },
+  "emotions": {
+    "happy": "Fröhlich",
+    "laughing": "Lachend",
+    "proud": "Stolz",
+    "thinking": "Nachdenklich",
+    "surprised": "Überrascht",
+    "angry": "Wütend",
+    "sad": "Traurig"
+  },
+  "shop": {
+    "title": "Ausrüstung",
+    "slots": {
+      "hat": "Hüte",
+      "glasses": "Brillen",
+      "cape": "Umhänge",
+      "boots": "Schuhe"
+    },
+    "none": "Nichts",
+    "titles": "Titel (freigeschaltete Erfolge)",
+    "noTitle": "Kein Titel",
+    "noTitles": "Schalte Erfolge frei, um sie als Titel zu tragen.",
+    "locked": "Noch nicht freigeschaltet.",
+    "needsAchievement": "Erfolg „{name}“ nötig",
+    "price": "{n} Gold"
   }
 }

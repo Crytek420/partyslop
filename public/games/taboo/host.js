@@ -48,8 +48,8 @@ function turn(root, d, api) {
         avatarEl(p, { pose: x.phase === 'play' ? 'happy' : 'proud', scale: 6 }),
         h('div.tb-name', { style: { color: team?.color } }, t('taboo.explains', { name: p.name })),
         x.phase === 'ready' ? h('div.blink.tb-ready', t('taboo.getReady')) : null);
-      audio.playMusic(x.phase === 'play' ? 'tension' : 'thinking');
-      audio.setIntensity(x.phase === 'play' ? 0.6 : 0);
+      // people talk and listen here – sound effects only, no music
+      audio.stopMusic();
     }
     count.textContent = x.phase === 'play' ? t('taboo.guessed', { n: x.count }) : '';
     clear(res).append(resultsList(api, x.results));

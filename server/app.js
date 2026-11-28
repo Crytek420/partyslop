@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { sendJson, readJson, readBody, clientIp, hostAllowed, cleanName, PALETTE } from './util.js';
 import { verifyPin } from './auth.js';
+import { Media } from './media.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -101,7 +102,7 @@ export function createApp(role, deps) {
         const hostOnly = p === '/host.html' || p.startsWith('/js/host/');
         if (!p.startsWith('/api/') && !(role === 'player' && hostOnly) && serveStatic(res, p)) return;
       }
-      if (role === 'player' && p.startsWith('/api/')) return await playerApi(req, res, p, deps, ip);
+      if (role === 'player' && p.startsWith('/api/')) return await playerApi(req, res, p, deps, ip, url.searchParams);
       notFound(res);
     } catch (e) {
       if (!e.status) console.error(e);
@@ -111,8 +112,8 @@ export function createApp(role, deps) {
   };
 }
 
-async function playerApi(req, res, p, deps, ip) {
-  const { auth, store, media, room } = deps;
+async function playerApi(req, res, p, deps, ip, query = new URLSearchParams()) {
+  const { auth, store, media, room, shop } = deps;
   const m = req.method;
   const dev = auth.device(req);
 
@@ -206,10 +207,16 @@ async function playerApi(req, res, p, deps, ip) {
     return sendJson(res, 200, { profile: room.publicProfile(prof) });
   }
 
+  // ?face=<emotion> sets the selfie for one emotion (happy, laughing, …), without it the normal face
+  const face = query.get('face') || null;
+  if (p.startsWith('/api/profile/image') || p === '/api/profile/gallery') {
+    if (!Media.validEmotion(face)) return sendJson(res, 400, { error: 'bad_face' });
+  }
+
   if (p === '/api/profile/image' && m === 'POST') {
     const buf = await readBody(req, 6 * 1024 * 1024);
     try {
-      await media.saveAvatar(prof, buf);
+      await media.saveAvatar(prof, buf, face);
     } catch {
       return sendJson(res, 400, { error: 'bad_image' });
     }
@@ -218,19 +225,40 @@ async function playerApi(req, res, p, deps, ip) {
   }
 
   if (p === '/api/profile/image' && m === 'DELETE') {
-    media.removeAvatar(prof);
+    media.removeAvatar(prof, face);
     room.profileChanged(prof.id);
     return sendJson(res, 200, { profile: room.publicProfile(prof) });
   }
 
   if (p === '/api/profile/gallery' && m === 'POST') {
     const body = await readJson(req);
-    if (!media.useGallery(prof, String(body.id || ''))) return sendJson(res, 404, { error: 'not_found' });
+    if (!media.useGallery(prof, String(body.id || ''), face)) return sendJson(res, 404, { error: 'not_found' });
     room.profileChanged(prof.id);
     return sendJson(res, 200, { profile: room.publicProfile(prof) });
   }
 
   if (p === '/api/profile/details' && m === 'GET') return sendJson(res, 200, room.profileDetails(prof));
+
+  // ------------------------------------------------------------ accessory shop & titles
+  if (p === '/api/shop' && m === 'GET') return sendJson(res, 200, shop.listing(prof));
+
+  if (p === '/api/profile/equip' && m === 'POST') {
+    const body = await readJson(req);
+    const err = shop.equip(prof, String(body.slot || ''), body.id === null || body.id === undefined ? null : String(body.id));
+    if (err) return sendJson(res, err === 'locked' ? 403 : 400, { error: err });
+    store.save();
+    room.profileChanged(prof.id);
+    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+  }
+
+  if (p === '/api/profile/title' && m === 'POST') {
+    const body = await readJson(req);
+    const err = shop.setTitle(prof, body.key === null || body.key === undefined ? null : String(body.key));
+    if (err) return sendJson(res, 403, { error: err });
+    store.save();
+    room.profileChanged(prof.id);
+    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+  }
 
   return sendJson(res, 404, { error: 'not_found' });
 }

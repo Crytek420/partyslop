@@ -28,8 +28,13 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
 - **Profiles** with name, color and face: a selfie cut out with a **circle or lasso editor**,
   or a picture from a **gallery folder** (e.g. mounted from a NAS). Profiles survive lost cookies:
   players simply pick their (offline) profile again.
-- **Pixel avatars** in poses: happy, proud, disappointed or sad at the award ceremony,
-  with a crown animation for the winner.
+- **Pixel avatars** in poses (idle, happy, laughing, proud, thinking, surprised, angry,
+  disappointed, sad) with arm/body motion and a matching pixel face, a crown animation for the
+  winner. Optionally an **own selfie per emotion**; without it the normal selfie is used, and
+  without any selfie the pixel face.
+- **Accessory shop** in the profile editor: hats, glasses, capes and boots, plus **titles**
+  (any unlocked achievement shown under the name). Everything is free for now – items already
+  support a gold price and achievement unlocks (`server/shop.js`). Own pixel art: see below.
 - **Stats & achievements** per profile, defined by each game. Shown on the phone (profile
   icon top right) and after every game.
 - **Emote spam**: players tap emojis that float up on the host screen. Configurable emoji
@@ -119,7 +124,7 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `/music` | Downloaded songs (~4 MB each) + `library.json`. Your own audio files (mp3/m4a/ogg/…) can be placed here as well. |
 | `/songs` | Your own song lists (`*.txt`). |
 | `/figures` | Your own figures for „Wer bin ich?“ (`*.txt`, pictures next to them). |
-| `/content` | Your own content for the newer games: `luegenbaron/`, `preisfieber/`, `kritzeln/`, `wortverbot/`, `kartenraten/` (`*.txt` each). |
+| `/content` | Your own content for the newer games: `luegenbaron/`, `preisfieber/`, `kritzeln/`, `wortverbot/`, `kartenraten/` (`*.txt` each), and own shop items in `shop/` (see below). |
 | `/config` | `youtube-cookies.txt` (optional). |
 
 ### Unraid
@@ -249,6 +254,15 @@ rescanned whenever the lobby shows the game. Examples: [`mounts/content/`](mount
 
 Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country borders
 (public domain, via the `world-atlas` package) and cached in `/data/cache/maps`.
+
+## Own shop items
+
+Put PNG images (transparent background) into `/content/shop/hut/`, `brille/`, `umhang/` or
+`schuhe/`. They are scaled down to pixel size on start (hats max. 24×10, glasses 18×6, capes 26×24,
+boots 9×6 avatar pixels – one image pixel is one avatar pixel, so draw them that small for crisp
+results) and appear in every profile's shop. The file name is the item name. Boots are drawn for
+the left foot (toe pointing left) and mirrored for the right one. Built-in items are pixel art in
+[`public/js/common/items.js`](public/js/common/items.js).
 
 ## VIP remote control
 

@@ -102,7 +102,7 @@ async function render() {
   if (room.phase === 'lobby' || !state.view) {
     if (room.phase === 'lobby') {
       mountScreen('lobby', (el) => mountLobby(el, api)).update(room);
-      audio.playMusic('lobby');
+      audio.playMusic('menu');
     } else {
       mountScreen('loading', (el) => { el.classList.add('center-screen'); el.append(h('h2.blink', t('common.loading'))); return {}; });
     }
@@ -138,7 +138,7 @@ function mountStart(el) {
     window.removeEventListener('keydown', go);
     audio.unlock();
     audio.join();
-    state.started = true;
+    markStarted();
     render();
   };
   el.addEventListener('click', go);
@@ -146,18 +146,36 @@ function mountStart(el) {
   return { destroy: () => window.removeEventListener('keydown', go) };
 }
 
+function markStarted() {
+  state.started = true;
+  try { sessionStorage.setItem('pp_started', '1'); } catch { /* private mode */ }
+}
+
 // A TV browser may never get a click: the VIP remote wakes the screen up, and the first key press
 // or click at any time unlocks sound (browsers only allow audio after a user gesture).
-const unlockAudio = () => audio.unlock();
+const soundHint = h('button.btn.yellow.small.sound-hint.hidden', { onclick: () => audio.unlock() }, emojiImg('🔇', 20), t('remote.pressForSound'));
+document.body.append(soundHint);
+const unlockAudio = () => {
+  audio.unlock();
+  setTimeout(() => soundHint.classList.toggle('hidden', audio.ready || !state.started), 50);
+};
 window.addEventListener('keydown', unlockAudio);
 window.addEventListener('pointerdown', unlockAudio);
 
+/** Skip PRESS START without a click (sound then needs one key press – the hint says so). */
+function wake() {
+  if (state.started) return;
+  markStarted();
+  render();
+  soundHint.classList.toggle('hidden', audio.ready);
+}
+
+// A reload of the same tab, a running game or a lobby that already has players: no start screen.
+try { if (sessionStorage.getItem('pp_started') === '1') state.started = true; } catch { /* ignore */ }
+if (state.started) soundHint.classList.remove('hidden');
+
 function onRemote(cmd) {
-  if (!state.started) {
-    state.started = true;
-    render();
-    if (!audio.ready) toast(t('remote.pressForSound'), { icon: emojiImg('🔇', 28), ms: 6000 });
-  }
+  wake();
   if (cmd === 'music') {
     audio.setMusicMuted(!audio.musicMuted);
     updateMute();
@@ -176,6 +194,7 @@ function onMessage(m) {
       state.players = new Map(m.players.map((p) => [p.id, p]));
       state.emotes = new Map((m.emotes || []).map((e) => [e.id, e]));
       if (m.phase === 'lobby') state.view = null;
+      if (m.phase !== 'lobby' || m.players.some((p) => p.online)) wake();
       render();
       break;
     case 'view':

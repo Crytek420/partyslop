@@ -4,6 +4,7 @@ import { connect, serverNow } from '../common/ws.js';
 import { avatarEl, faceEl, emojiImg, emoteImg } from '../common/pixel.js';
 import { cutoutEditor } from './editor.js';
 import { createRemote } from './remote.js';
+import { emotionFaces, wardrobe } from './wardrobe.js';
 
 await loadI18n();
 
@@ -197,8 +198,20 @@ function showProfileEditor(mode) {
 
   const previewBox = h('div.editor-preview-box');
   const drawPreview = () => {
-    clear(previewBox).append(avatarEl({ name: draft.name, color: draft.color, avatar: draft.previewUrl }, { pose: 'happy', scale: 4 }));
+    const live = state.me || {};
+    clear(previewBox).append(avatarEl({ name: draft.name, color: draft.color, avatar: draft.previewUrl, faces: live.faces, equip: live.equip, title: live.title }, { pose: 'happy', scale: 4, name: true }));
   };
+  // emotion selfies and the wardrobe save at once (they need an existing profile)
+  const onProfile = (p) => {
+    state.me = p;
+    drawPreview();
+  };
+  const extras = mode === 'edit' ? [
+    h('h3', t('player.emotions')),
+    emotionFaces({ call, me: () => state.me, onProfile }),
+    h('h3', t('shop.title')),
+    wardrobe({ call, me: () => ({ ...state.me, color: draft.color }), onProfile }),
+  ] : [h('div.muted.small-hint', t('player.moreAfterCreate'))];
 
   const nameInput = h('input.input', { value: draft.name, maxlength: '16', placeholder: t('player.namePlaceholder'), autocomplete: 'off' });
   nameInput.addEventListener('input', () => { draft.name = nameInput.value; });
@@ -302,6 +315,7 @@ function showProfileEditor(mode) {
     galleryBox,
     err,
     saveBtn,
+    ...extras,
     mode === 'edit' ? h('button.btn.block.ghost', { onclick: resumeView }, t('common.cancel')) : h('button.btn.block.ghost', { onclick: showProfilePicker }, t('common.back'))));
 }
 

@@ -60,7 +60,7 @@ export function tableEl(d, { onTarget = null, cw = '6vw', seen = null } = {}) {
 
 function table(root, d, api) {
   const { t, audio, faceEl } = api;
-  audio.playMusic('thinking');
+  audio.stopMusic(); // card games: sound effects only
   const bar = timerBar({ onSecond: (s) => { if (s <= 5 && s > 0) audio.tick(s <= 3); } });
   const seatsEl = h('div.dk-seats');
   const center = h('div.dk-center');
@@ -118,7 +118,7 @@ function end(root, d, api) {
   audio.sad();
   const p = d.durak ? api.player(d.durak) : null;
   root.append(h('div.g-center',
-    p ? avatarEl(p, { pose: 'sad', scale: 8 }) : null,
+    p ? avatarEl(p, { pose: 'angry', scale: 8 }) : null,
     h('h1.dk-durak', p ? t('durak.durakIs', { name: p.name }) : t('durak.noDurak')),
     d.hand.length ? h('div.phand', { style: { '--cw': '5vw', '--n': String(d.hand.length) } }, d.hand.map((c) => cardEl(c))) : null));
   return {};

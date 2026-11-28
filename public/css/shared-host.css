@@ -79,3 +79,6 @@
 
 /* pixel drawing canvas */
 .draw-canvas { image-rendering: pixelated; image-rendering: crisp-edges; background: #fff; display: block; box-shadow: 0 0 0 var(--px) var(--line), 0 0 0 calc(var(--px) * 2) var(--panel3); }
+
+/* sound hint after skipping PRESS START (browsers need one key press for audio) */
+.sound-hint { position: fixed; left: 50%; bottom: 2vh; transform: translateX(-50%); z-index: 450; animation: blink 1.6s steps(2) infinite; }

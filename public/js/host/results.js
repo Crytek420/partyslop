@@ -1,4 +1,5 @@
 import { h, sleep } from '../common/dom.js';
+import { HEAD_Y } from '../common/pixel.js';
 
 const CONFETTI = ['#ff4f9a', '#ffd23f', '#3ee0d0', '#6fdc4a', '#4a8cff', '#b36bff'];
 
@@ -108,7 +109,7 @@ export function mountPodium(el, api, view) {
       const body = av.querySelector('.avatar-body');
       const crown = crownEl(scale);
       // the crown is 10px tall (incl. outline); let it overlap the head by 3px
-      crown.style.top = `${-7 * scale}px`;
+      crown.style.top = `${(HEAD_Y - 8) * scale}px`;
       body.append(crown);
       for (let i = 0; i < 6; i++) {
         body.append(h('div.sparkle', {

@@ -11,6 +11,7 @@ import { buildRegistry } from './achievements.js';
 import { createApp } from './app.js';
 import { attachWs } from './ws.js';
 import { MusicLibrary } from './music.js';
+import { Shop } from './shop.js';
 
 /** Fails early with a helpful message instead of a stack trace when a folder isn't writable. */
 function checkWritable(dir, what) {
@@ -37,6 +38,7 @@ const i18n = new I18n(config.lang, games);
 const auth = new Auth(store, config);
 const achievements = buildRegistry(games, i18n.t);
 const deps = { config, store, media, i18n, auth, games, achievements };
+deps.shop = new Shop(deps);
 deps.music = new MusicLibrary(config, () => deps.room?.settingsChanged('songs'));
 deps.room = new Room(deps);
 deps.music.init().catch((e) => console.error('[music]', e));

@@ -1,4 +1,5 @@
 import { h } from './dom.js';
+import { SLOTS, SLOT_DEFAULTS, BUILTIN_BY_ID, isCustomItem, slotOfCustom, FACE_EMOTIONS } from './items.js';
 
 // ---------------------------------------------------------------- helpers
 
@@ -55,8 +56,14 @@ export function outline(ctx, w, h) {
 const W = 28;
 const H = 44;
 const PAD = 1;
+/** Room above the head for hats */
+const TOP = 7;
+/** Internal resolution: every logical avatar pixel is K×K canvas pixels (faces & outlines use the finer grid). */
+const K = 2;
 export const AVATAR_W = W + PAD * 2;
-export const AVATAR_H = H + PAD * 2;
+export const AVATAR_H = H + PAD * 2 + TOP;
+/** y of the head's top edge (logical pixels) in the avatar canvas, for things placed on the head */
+export const HEAD_Y = PAD + TOP;
 
 const mirror = (x, w) => W - x - w;
 const both = (r, x, y, w, hh, c) => {
@@ -65,8 +72,9 @@ const both = (r, x, y, w, hh, c) => {
 };
 
 /**
- * Poses for the featureless pixel body. Head is 20x20, torso 12x14, legs 4x10.
- * Each pose defines head offset, torso offset and how arms & legs are drawn.
+ * Poses (= emotions) for the pixel body. Head is 20x20, torso 12x14, legs 4 wide.
+ * Each pose defines head/torso offsets, how arms & legs are drawn and where the feet are
+ * (left edge x, bottom y – for boots).
  */
 const POSES = {
   idle: {
@@ -74,6 +82,7 @@ const POSES = {
     torso: [8, 20],
     arms: (r, c) => both(r, 4, 21, 3, 11, c),
     legs: (r, c) => both(r, 9, 34, 4, 10, c),
+    feet: [[9, 44], [15, 44]],
   },
   happy: {
     head: [4, 0],
@@ -87,6 +96,7 @@ const POSES = {
       both(r, 8, 34, 4, 7, c);
       both(r, 6, 40, 5, 3, c);
     },
+    feet: [[6, 43], [17, 43]],
   },
   proud: {
     head: [4, 0],
@@ -98,20 +108,74 @@ const POSES = {
       both(r, 5, 29, 3, 2, c);
     },
     legs: (r, c) => both(r, 8, 34, 4, 10, c),
+    feet: [[8, 44], [16, 44]],
+  },
+  laughing: {
+    head: [4, 1],
+    torso: [8, 21],
+    // holding the belly
+    arms: (r, c) => {
+      both(r, 4, 22, 3, 6, c);
+      both(r, 6, 27, 4, 3, c);
+    },
+    legs: (r, c) => both(r, 9, 35, 4, 9, c),
+    feet: [[9, 44], [15, 44]],
+  },
+  thinking: {
+    head: [4, 0],
+    torso: [8, 20],
+    // one hand on the chin, the other one hangs down
+    arms: (r, c) => {
+      r(4, 21, 3, 6, c);
+      r(6, 18, 3, 4, c);
+      r(mirror(4, 3), 21, 3, 11, c);
+    },
+    legs: (r, c) => both(r, 9, 34, 4, 10, c),
+    feet: [[9, 44], [15, 44]],
+  },
+  surprised: {
+    head: [4, 0],
+    torso: [8, 20],
+    arms: (r, c) => {
+      both(r, 3, 20, 4, 3, c);
+      both(r, 1, 14, 3, 7, c);
+    },
+    legs: (r, c) => both(r, 10, 34, 4, 10, c),
+    feet: [[10, 44], [14, 44]],
+  },
+  angry: {
+    head: [4, 1],
+    torso: [8, 21],
+    // fists out, wide stance
+    arms: (r, c) => {
+      both(r, 3, 22, 4, 5, c);
+      both(r, 1, 26, 4, 4, c);
+    },
+    legs: (r, c) => {
+      both(r, 8, 35, 4, 5, c);
+      both(r, 6, 39, 4, 5, c);
+    },
+    feet: [[6, 44], [18, 44]],
   },
   disappointed: {
     head: [5, 2],
     torso: [8, 21],
     arms: (r, c) => both(r, 4, 23, 3, 11, c),
     legs: (r, c) => both(r, 9, 35, 4, 9, c),
+    feet: [[9, 44], [15, 44]],
   },
   sad: {
     head: [4, 4],
     torso: [8, 23],
     arms: (r, c) => both(r, 4, 25, 3, 10, c),
     legs: (r, c) => both(r, 9, 36, 3, 8, c),
+    feet: [[9, 44], [16, 44]],
   },
 };
+export const POSE_NAMES = Object.keys(POSES);
+/** Emotions a player can upload an own selfie for (idle = the normal profile picture). */
+export { FACE_EMOTIONS };
+const FACE_OF_POSE = { disappointed: 'sad' };
 
 // 8x11 question mark for the mystery head (logical pixels)
 const QMARK = [
@@ -129,10 +193,72 @@ const QMARK = [
 ];
 
 /**
- * Draws a 20x20 rounded head onto a new canvas (k = resolution multiplier, so a face image can
- * be shown with more detail). head: 'face' (image or simple eyes) | 'mystery' (question mark).
+ * Pixel faces per emotion, drawn on a 40×40 grid (twice the head's logical resolution).
+ * f(x, y, w, h, color) fills fine pixels.
  */
-function drawHead(color, faceImg, k = 1, head = 'face') {
+const FACES = {
+  idle(f, ink, cheek) {
+    f(12, 16, 4, 6, ink); f(24, 16, 4, 6, ink);
+    f(6, 24, 4, 2, cheek); f(30, 24, 4, 2, cheek);
+  },
+  happy(f, ink, cheek) {
+    // ^ ^ eyes and a smile
+    for (const x of [11, 23]) { f(x, 18, 2, 2, ink); f(x + 2, 16, 2, 2, ink); f(x + 4, 18, 2, 2, ink); }
+    f(14, 26, 2, 2, ink); f(16, 28, 8, 2, ink); f(24, 26, 2, 2, ink);
+    f(6, 24, 4, 2, cheek); f(30, 24, 4, 2, cheek);
+  },
+  laughing(f, ink, cheek, mouth) {
+    // > < eyes, wide open mouth
+    f(11, 15, 2, 2, ink); f(13, 17, 2, 2, ink); f(11, 19, 2, 2, ink);
+    f(27, 15, 2, 2, ink); f(25, 17, 2, 2, ink); f(27, 19, 2, 2, ink);
+    f(14, 24, 12, 8, ink); f(16, 28, 8, 4, mouth);
+    f(6, 22, 4, 2, cheek); f(30, 22, 4, 2, cheek);
+  },
+  proud(f, ink, cheek) {
+    // half closed eyes, smirk
+    f(11, 18, 6, 2, ink); f(23, 18, 6, 2, ink);
+    f(11, 16, 6, 1, ink); f(23, 16, 6, 1, ink);
+    f(18, 28, 8, 2, ink); f(26, 26, 2, 2, ink);
+    f(6, 24, 4, 2, cheek); f(30, 24, 4, 2, cheek);
+  },
+  thinking(f, ink) {
+    // eyes looking up, one brow raised, small mouth to the side
+    f(13, 13, 4, 5, ink); f(25, 13, 4, 5, ink);
+    f(22, 9, 7, 2, ink); f(11, 11, 6, 2, ink);
+    f(21, 28, 6, 2, ink);
+  },
+  surprised(f, ink, cheek, mouth, white) {
+    f(11, 13, 6, 8, ink); f(23, 13, 6, 8, ink);
+    f(12, 14, 2, 2, white); f(24, 14, 2, 2, white);
+    f(17, 25, 6, 7, ink); f(18, 26, 4, 5, mouth);
+  },
+  angry(f, ink, cheek) {
+    // slanted brows, frown, red cheeks
+    f(10, 11, 3, 2, ink); f(13, 13, 3, 2, ink);
+    f(27, 11, 3, 2, ink); f(24, 13, 3, 2, ink);
+    f(12, 17, 4, 4, ink); f(24, 17, 4, 4, ink);
+    f(16, 28, 8, 2, ink); f(14, 30, 2, 2, ink); f(24, 30, 2, 2, ink);
+    f(5, 23, 5, 3, '#ff4057'); f(30, 23, 5, 3, '#ff4057');
+  },
+  disappointed(f, ink) {
+    f(12, 18, 4, 3, ink); f(24, 18, 4, 3, ink);
+    f(11, 16, 6, 1, ink); f(23, 16, 6, 1, ink);
+    f(16, 28, 8, 2, ink);
+  },
+  sad(f, ink) {
+    f(10, 13, 3, 2, ink); f(13, 11, 3, 2, ink);
+    f(27, 13, 3, 2, ink); f(24, 11, 3, 2, ink);
+    f(12, 17, 4, 5, ink); f(24, 17, 4, 5, ink);
+    f(16, 28, 8, 2, ink); f(14, 30, 2, 2, ink); f(24, 30, 2, 2, ink);
+  },
+};
+
+/**
+ * Draws a 20x20 rounded head onto a new canvas (k = canvas pixels per logical pixel).
+ * head: 'face' (selfie or pixel face for the emotion) | 'mystery' (question mark).
+ * k > 2 pixelates a photo on a 10*k grid (used for the "Wer bin ich?" faces).
+ */
+function drawHead(color, faceImg, k = K, head = 'face', emotion = 'idle') {
   const c = document.createElement('canvas');
   c.width = 20 * k;
   c.height = 20 * k;
@@ -149,9 +275,8 @@ function drawHead(color, faceImg, k = 1, head = 'face') {
     px(0, 0, 20, 20);
     ctx.fillStyle = '#ffd23f';
     QMARK.forEach((row, y) => [...row].forEach((ch, x) => ch === 'X' && px(6 + x, 4 + y, 1, 1)));
-  } else if (faceImg && k > 1) {
+  } else if (faceImg && k > 2) {
     // high-res head (mystery figure reveal): pixelate the photo to 10*k px, then scale up 2x
-    // without smoothing, so it stays recognisable but matches the pixel look
     const t = document.createElement('canvas');
     t.width = 10 * k;
     t.height = 10 * k;
@@ -166,12 +291,13 @@ function drawHead(color, faceImg, k = 1, head = 'face') {
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(faceImg, 0, 0, 20 * k, 20 * k);
   } else {
-    ctx.fillStyle = shade(color, -0.75);
-    px(6, 8, 2, 3);
-    px(12, 8, 2, 3);
-    ctx.fillStyle = shade(color, 0.2);
-    px(3, 12, 2, 1);
-    px(15, 12, 2, 1);
+    // pixel face on the fine 40×40 grid
+    const s = k / 2;
+    const f = (x, y, w, hh, col) => {
+      ctx.fillStyle = col;
+      ctx.fillRect(Math.round(x * s), Math.round(y * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(hh * s)));
+    };
+    (FACES[emotion] || FACES.idle)(f, shade(color, -0.75), shade(color, 0.2), '#ff7aa8', '#ffffff');
   }
   if (custom) return c;
   // rounded corners
@@ -179,64 +305,157 @@ function drawHead(color, faceImg, k = 1, head = 'face') {
   return c;
 }
 
-function paintAvatar(canvas, { color = '#ff4f9a', pose = 'idle', k = 1, head = 'face' }, faceImg) {
+// -------------------------------------------------------------- accessories
+
+const artCache = new Map();
+/** Renders item pixel art (1 canvas pixel per logical pixel), with the player color for 'C'/'D'. */
+function artCanvas(item, color) {
+  const key = `${item.id}|${color}`;
+  if (artCache.has(key)) return artCache.get(key);
+  const rows = item.art.rows;
+  const c = document.createElement('canvas');
+  c.width = Math.max(...rows.map((r) => r.length));
+  c.height = rows.length;
+  const ctx = c.getContext('2d');
+  const resolve = (v) => (v === 'C' ? color : v === 'D' ? shade(color, -0.35) : v);
+  rows.forEach((row, y) => [...row].forEach((ch, x) => {
+    if (ch === '.') return;
+    const col = ch === 'C' || ch === 'D' ? resolve(ch) : resolve(item.art.colors[ch]);
+    if (!col) return;
+    ctx.fillStyle = col;
+    ctx.fillRect(x, y, 1, 1);
+  }));
+  artCache.set(key, c);
+  return c;
+}
+
+/** The pictures of a player's equipped items: { slot: { item, img } } (custom items load async). */
+async function gearOf(player) {
+  const out = {};
+  for (const slot of SLOTS) {
+    const id = player?.equip?.[slot];
+    if (!id) continue;
+    const item = BUILTIN_BY_ID.get(id);
+    if (item) out[slot] = { item, img: artCanvas(item, player.color || '#ff4f9a') };
+    else if (isCustomItem(id) && slotOfCustom(id) === slot) {
+      const img = await loadImg(`/media/items/${id}.png`);
+      if (img) out[slot] = { item: { id, slot, ...SLOT_DEFAULTS[slot] }, img };
+    }
+  }
+  return out;
+}
+const hasGear = (player) => !!player?.equip && SLOTS.some((s) => player.equip[s]);
+
+function paintAvatar(canvas, { color = '#ff4f9a', pose = 'idle', k = K, head = 'face' }, faceImg, gear = {}) {
   canvas.width = AVATAR_W * k;
   canvas.height = AVATAR_H * k;
   const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const P = POSES[pose] || POSES.idle;
+  const OY = PAD + TOP;
   const r = (x, y, w, hh, c) => {
     ctx.fillStyle = c;
-    ctx.fillRect((x + PAD) * k, (y + PAD) * k, w * k, hh * k);
+    ctx.fillRect((x + PAD) * k, (y + OY) * k, w * k, hh * k);
   };
-  const body = color;
+  const put = (img, x, y, flip = false) => {
+    const w = img.width;
+    const hh = img.height;
+    if (!flip) {
+      ctx.drawImage(img, (x + PAD) * k, (y + OY) * k, w * k, hh * k);
+      return;
+    }
+    ctx.save();
+    ctx.translate((x + PAD + w) * k, (y + OY) * k);
+    ctx.scale(-1, 1);
+    ctx.drawImage(img, 0, 0, w * k, hh * k);
+    ctx.restore();
+  };
+  const [hx, hy] = P.head;
+  const [tx, ty] = P.torso;
+  // behind the body
+  if (gear.cape) {
+    const { img, item } = gear.cape;
+    put(img, tx + Math.floor((12 - img.width) / 2), ty + (item.y ?? -1));
+  }
   const dark = shade(color, -0.35);
   P.legs(r, dark);
-  r(P.torso[0], P.torso[1], 12, 14, body);
+  if (gear.boots) {
+    const { img, item } = gear.boots;
+    const dx = item.dx ?? -Math.floor((img.width - 4) / 2);
+    const [[lx, ly], [rx]] = P.feet;
+    put(img, lx + dx, ly - img.height);
+    put(img, rx + 4 - img.width - dx, ly - img.height, true);
+  }
+  r(tx, ty, 12, 14, color);
   // little belly highlight
-  r(P.torso[0] + 2, P.torso[1] + 2, 2, 8, shade(color, 0.25));
+  r(tx + 2, ty + 2, 2, 8, shade(color, 0.25));
   P.arms(r, shade(color, -0.12));
-  ctx.drawImage(drawHead(color, faceImg, k, head), (P.head[0] + PAD) * k, (P.head[1] + PAD) * k);
-  for (let i = 0; i < k; i++) outline(ctx, canvas.width, canvas.height);
+  ctx.drawImage(drawHead(color, faceImg, k, head, pose), (hx + PAD) * k, (hy + OY) * k);
+  if (gear.glasses && head !== 'mystery') {
+    const { img, item } = gear.glasses;
+    put(img, hx + Math.floor((20 - img.width) / 2), hy + (item.y ?? 7));
+  }
+  if (gear.hat) {
+    const { img, item } = gear.hat;
+    put(img, hx + Math.floor((20 - img.width) / 2), hy - img.height + (item.sink ?? 2));
+  }
+  // a 1-canvas-pixel outline (finer than the logical pixels), thicker for big hd heads
+  for (let i = 0; i < Math.max(1, k / 2); i++) outline(ctx, canvas.width, canvas.height);
+}
+
+/** The selfie for a pose: the emotion's own picture, else the normal one (else null → pixel face). */
+export function faceFor(player, pose = 'idle') {
+  const emo = FACE_OF_POSE[pose] || pose;
+  return player?.faces?.[emo] || player?.avatar || null;
 }
 
 /**
  * Returns an element with the full-body pixel avatar.
- * @param {{name?:string,color:string,avatar?:string}} player
+ * @param {{name?:string,color:string,avatar?:string,faces?:object,equip?:object,title?:object}} player
+ * pose: one of POSE_NAMES; name: show name (and title); hd: extra resolution for photo heads.
  */
-export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls = '', hd = 1, head = 'face' } = {}) {
+export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls = '', hd = 1, head = 'face', gear = true } = {}) {
   const canvas = h('canvas.px');
   canvas.style.width = `${AVATAR_W * scale}px`;
   canvas.style.height = `${AVATAR_H * scale}px`;
-  const opts = { color: player?.color || '#ff4f9a', pose, k: hd, head };
+  const k = Math.max(K, hd);
+  const opts = { color: player?.color || '#ff4f9a', pose, k, head };
+  const src = head === 'mystery' ? null : faceFor(player, pose);
   paintAvatar(canvas, opts, null);
-  if (player?.avatar) loadImg(player.avatar).then((img) => img && paintAvatar(canvas, opts, img));
+  if (src || (gear && hasGear(player))) {
+    Promise.all([loadImg(src), gear ? gearOf(player) : {}]).then(([img, g]) => paintAvatar(canvas, opts, img, g));
+  }
   const el = h(`div.avatar.pose-${pose}${cls ? `.${cls}` : ''}`, { style: { '--s': `${scale}px` } }, h('div.avatar-body', canvas));
   if (pose === 'sad') {
     const P = POSES.sad;
     for (const [dx, delay] of [[5, 0], [14, 0.5]]) {
-      el.append(h('div.tear', { style: { left: `${(P.head[0] + PAD + dx) * scale}px`, top: `${(P.head[1] + PAD + 12) * scale}px`, animationDelay: `${delay}s` } }));
+      el.append(h('div.tear', { style: { left: `${(P.head[0] + PAD + dx) * scale}px`, top: `${(P.head[1] + PAD + TOP + 12) * scale}px`, animationDelay: `${delay}s` } }));
     }
   }
-  if (name) el.append(h('div.avatar-name', player?.name || '?'));
+  if (name) {
+    el.append(h('div.avatar-name', player?.name || '?'));
+    if (player?.title) el.append(h('div.avatar-title', player.title.text));
+  }
   return el;
 }
 
 /** Just the pixelated head (for profile icons, lists). */
-export function faceEl(player, size = 40, cls = '') {
+export function faceEl(player, size = 40, cls = '', pose = 'idle') {
   const canvas = h(`canvas.px.face${cls ? `.${cls}` : ''}`);
-  canvas.width = 22;
-  canvas.height = 22;
+  canvas.width = 22 * K;
+  canvas.height = 22 * K;
   canvas.style.width = `${size}px`;
   canvas.style.height = `${size}px`;
   const paint = (img) => {
     const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, 22, 22);
-    ctx.drawImage(drawHead(player?.color || '#ff4f9a', img), 1, 1);
-    outline(ctx, 22, 22);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(drawHead(player?.color || '#ff4f9a', img, K, 'face', pose), K, K);
+    outline(ctx, canvas.width, canvas.height);
   };
   paint(null);
-  if (player?.avatar) loadImg(player.avatar).then((img) => img && paint(img));
+  const src = faceFor(player, pose);
+  if (src) loadImg(src).then((img) => img && paint(img));
   return canvas;
 }
 

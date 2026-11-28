@@ -125,6 +125,10 @@ export class Room {
       name: p.name,
       color: p.color,
       avatar: p.image ? `/media/avatars/${p.id}.png?v=${p.image}` : null,
+      // selfies for emotions (optional, see FACE_EMOTIONS) – the avatar falls back to `avatar`
+      faces: Object.fromEntries(Object.entries(p.faces || {}).filter(([, v]) => v).map(([e, v]) => [e, `/media/avatars/${p.id}-${e}.png?v=${v}`])),
+      equip: this.d.shop ? this.d.shop.equipOf(p) : {},
+      title: this.d.shop ? this.d.shop.titleOf(p) : null,
       vip: !!p.vip,
     };
   }
@@ -319,7 +323,7 @@ export class Room {
         const p = store.profile(msg.id);
         if (!p) return;
         this.disconnectProfile(p.id, 4001, 'deleted');
-        media.removeAvatar(p);
+        media.removeAvatar(p, null, { all: true });
         store.deleteProfile(p.id);
         this.participants.delete(p.id);
         this.teamOf.delete(p.id);

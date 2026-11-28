@@ -194,6 +194,15 @@ h1, h2, h3, h4 { font-family: var(--title); font-weight: normal; margin: 0 0 .6e
 .pose-proud .avatar-body { animation: proud 1.6s steps(2) infinite; }
 .pose-disappointed .avatar-body { animation: sway 2.6s steps(3) infinite; transform-origin: bottom center; }
 .pose-sad .avatar-body { filter: saturate(.55) brightness(.85); animation: sob 1s steps(2) infinite; }
+.pose-laughing .avatar-body { animation: laugh .5s steps(2) infinite; }
+.pose-thinking .avatar-body { animation: ponder 2.4s steps(3) infinite; transform-origin: bottom center; }
+.pose-surprised .avatar-body { animation: startle 1.2s steps(3) infinite; }
+.pose-angry .avatar-body { animation: stomp .4s steps(2) infinite; }
+.avatar-title { font-size: .85em; color: var(--yellow); max-width: 12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; margin-top: 2px; }
+@keyframes laugh { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(calc(var(--s) * -1)) rotate(1deg); } }
+@keyframes ponder { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-2deg); } }
+@keyframes startle { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(calc(var(--s) * -3)); } }
+@keyframes stomp { 0%, 100% { transform: translateX(calc(var(--s) * -.5)); } 50% { transform: translateX(calc(var(--s) * .5)); } }
 .tear {
   position: absolute;
   width: var(--s);

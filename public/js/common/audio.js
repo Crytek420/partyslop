@@ -118,12 +118,160 @@ const casino = {
   },
 };
 
+// ------------------------------------------------- more tracks for the rotations
+// A generic band: chords (one per bar), a 16-step melody per bar (0 = rest), a bass style,
+// a drum style and an optional arpeggio. Enough knobs to make tracks sound clearly different.
+const C = (root, ...notes) => ({ root, notes });
+
+function band({ bpm, chords, melody, bass = 'pump', drums = 'rock', arp = 'up', lead = 'pulse25', swing = 0, melodyFrom = 0 }) {
+  return {
+    bpm: () => bpm,
+    step(a, s, t, i, d) {
+      const bar = Math.floor(s / 16);
+      const st = s % 16;
+      const ch = chords[bar % chords.length];
+      const sw = st % 2 ? d * swing : 0;
+      const tt = t + sw;
+      const bus = a.musicBus;
+      // bass
+      if (bass === 'pump' && st % 2 === 0) a.tone({ freq: midi(ch.root - 12 + (st % 4 === 2 ? 12 : 0)), t: tt, dur: d * 1.4, wave: 'triangle', vol: 0.3, bus });
+      if (bass === 'walk' && st % 4 === 0) a.tone({ freq: midi(ch.root - 12 + [0, 4, 7, 9][st / 4]), t: tt, dur: d * 3.4, wave: 'triangle', vol: 0.3, bus });
+      if (bass === 'funk' && [0, 3, 6, 10, 11, 14].includes(st)) a.tone({ freq: midi(ch.root - 12 + (st === 10 ? 12 : st === 14 ? 7 : 0)), t: tt, dur: d * 1.1, wave: 'triangle', vol: 0.32, bus });
+      if (bass === 'long' && st % 8 === 0) a.tone({ freq: midi(ch.root - 12), t: tt, dur: d * 7, wave: 'triangle', vol: 0.26, bus });
+      // arpeggio
+      if (arp === 'up' && st % 2 === 0) a.tone({ freq: midi(ch.notes[(st / 2) % ch.notes.length] + 12), t: tt, dur: d * 0.9, wave: a.pulse12, vol: 0.04, bus });
+      if (arp === 'fast') a.tone({ freq: midi(ch.notes[st % ch.notes.length] + 12), t: tt, dur: d * 0.8, wave: a.pulse12, vol: 0.03, bus });
+      if (arp === 'stab' && (st === 4 || st === 12)) for (const n of ch.notes) a.tone({ freq: midi(n), t: tt, dur: d * 1.5, wave: a.pulse12, vol: 0.022, bus });
+      // melody (optionally only from a later loop on, so the track builds up)
+      const mel = s >= melodyFrom * 16 ? melody[bar % melody.length][st] : 0;
+      if (mel) a.tone({ freq: midi(mel), t: tt, dur: d * 1.7, wave: lead === 'square' ? 'square' : a.pulse25, vol: lead === 'square' ? 0.045 : 0.075, bus, vibrato: true });
+      // drums
+      if (drums === 'rock') {
+        if (st % 8 === 0) a.kick(t, 0.5);
+        if (st % 8 === 4) a.noise({ t, dur: 0.08, vol: 0.12, hp: 1800, bus });
+        if (st % 2 === 1) a.noise({ t: tt, dur: 0.025, vol: 0.045, hp: 7000, bus });
+      } else if (drums === 'four') {
+        if (st % 4 === 0) a.kick(t, 0.5);
+        if (st % 4 === 2) a.noise({ t, dur: 0.03, vol: 0.06, hp: 8000, bus });
+        if (st % 8 === 4) a.noise({ t, dur: 0.07, vol: 0.09, hp: 2000, bus });
+      } else if (drums === 'shuffle') {
+        if (st % 8 === 0) a.kick(t, 0.45);
+        if (st % 8 === 4) a.noise({ t, dur: 0.07, vol: 0.1, hp: 2200, bus });
+        if (st % 2 === 0) a.noise({ t, dur: 0.02, vol: 0.04, hp: 7000, bus });
+        if (st % 4 === 3) a.noise({ t: tt, dur: 0.02, vol: 0.035, hp: 7000, bus });
+      } else if (drums === 'soft') {
+        if (st === 0) a.kick(t, 0.3);
+        if (st % 4 === 2) a.noise({ t, dur: 0.02, vol: 0.025, hp: 9000, bus });
+      }
+    },
+  };
+}
+
+const sunny = band({
+  bpm: 126,
+  chords: [C(41, 57, 60, 65), C(48, 55, 60, 64), C(50, 57, 62, 65), C(46, 58, 62, 65)], // F C Dm Bb
+  melody: [
+    [77, 0, 77, 0, 81, 0, 79, 77, 0, 0, 74, 0, 72, 0, 0, 0],
+    [76, 0, 76, 0, 79, 0, 77, 76, 0, 0, 72, 0, 0, 0, 0, 0],
+    [74, 0, 77, 0, 81, 0, 84, 0, 81, 0, 77, 0, 74, 0, 77, 0],
+    [74, 0, 72, 0, 70, 0, 72, 0, 74, 0, 0, 0, 0, 0, 0, 0],
+  ],
+  bass: 'pump', drums: 'four', arp: 'up', melodyFrom: 4,
+});
+
+const groove = band({
+  bpm: 104,
+  chords: [C(50, 60, 65, 69), C(43, 59, 62, 65), C(48, 59, 64, 67), C(45, 60, 64, 67)], // Dm7 G7 Cmaj7 Am7
+  melody: [
+    [0, 0, 74, 0, 0, 77, 0, 74, 0, 72, 0, 0, 69, 0, 0, 0],
+    [0, 0, 71, 0, 74, 0, 0, 77, 0, 0, 79, 0, 77, 0, 0, 0],
+    [76, 0, 0, 74, 0, 72, 0, 0, 71, 0, 72, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 72, 0, 74, 0, 76, 0, 79, 0, 76, 0, 74, 0],
+  ],
+  bass: 'funk', drums: 'shuffle', arp: 'stab', swing: 0.3, melodyFrom: 2,
+});
+
+const chase = band({
+  bpm: 146,
+  chords: [C(40, 55, 59, 64), C(36, 55, 60, 64), C(38, 57, 62, 66), C(35, 54, 59, 63)], // Em C D B
+  melody: [
+    [76, 0, 79, 0, 83, 0, 79, 0, 76, 0, 79, 0, 83, 0, 84, 0],
+    [84, 0, 83, 0, 79, 0, 76, 0, 72, 0, 76, 0, 79, 0, 0, 0],
+    [78, 0, 81, 0, 86, 0, 81, 0, 78, 0, 81, 0, 86, 0, 88, 0],
+    [87, 0, 86, 0, 83, 0, 78, 0, 75, 0, 0, 0, 71, 0, 75, 0],
+  ],
+  bass: 'pump', drums: 'rock', arp: 'fast', lead: 'square', melodyFrom: 2,
+});
+
+const dreamy = band({
+  bpm: 84,
+  chords: [C(41, 57, 60, 64, 67), C(40, 55, 59, 62, 67), C(38, 57, 60, 65, 69), C(36, 55, 59, 64, 67)], // Fmaj7 Em7 Dm9 Cmaj7
+  melody: [
+    [0, 0, 0, 0, 81, 0, 0, 0, 79, 0, 0, 0, 76, 0, 0, 0],
+    [0, 0, 0, 0, 74, 0, 0, 0, 76, 0, 79, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 77, 0, 0, 0, 76, 0, 0, 0, 74, 0, 72, 0],
+    [0, 0, 0, 0, 71, 0, 0, 0, 72, 0, 0, 0, 0, 0, 0, 0],
+  ],
+  bass: 'long', drums: 'soft', arp: 'fast', melodyFrom: 4,
+});
+
+const boogie = band({
+  bpm: 132,
+  chords: [C(43, 59, 62, 65), C(43, 59, 62, 65), C(48, 60, 64, 70), C(43, 59, 62, 65), C(50, 62, 66, 72), C(48, 60, 64, 70), C(43, 59, 62, 65), C(50, 62, 66, 72)], // G7 G7 C7 G7 D7 C7 G7 D7
+  melody: [
+    [79, 0, 0, 82, 0, 83, 0, 0, 86, 0, 0, 0, 83, 0, 79, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [84, 0, 0, 87, 0, 88, 0, 0, 91, 0, 0, 0, 88, 0, 84, 0],
+    [83, 0, 79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [86, 0, 0, 0, 84, 0, 0, 0, 81, 0, 0, 0, 78, 0, 0, 0],
+    [84, 0, 0, 0, 82, 0, 0, 0, 79, 0, 0, 0, 76, 0, 0, 0],
+    [79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [74, 0, 78, 0, 81, 0, 84, 0, 86, 0, 0, 0, 0, 0, 0, 0],
+  ],
+  bass: 'walk', drums: 'shuffle', arp: 'stab', swing: 0.33, melodyFrom: 8,
+});
+
+// two more calm background variants (for answering/guessing)
+const ponder = band({
+  bpm: 96,
+  chords: [C(45, 57, 60, 64), C(41, 57, 60, 65), C(43, 55, 59, 62), C(40, 56, 59, 64)], // Am F G E
+  melody: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  bass: 'long', drums: 'soft', arp: 'up',
+});
+const tiptoe = band({
+  bpm: 108,
+  chords: [C(48, 60, 64, 67), C(45, 57, 60, 64), C(50, 57, 62, 65), C(43, 55, 59, 62)], // C Am Dm G
+  melody: [
+    [0, 0, 72, 0, 0, 0, 74, 0, 0, 0, 76, 0, 0, 0, 0, 0],
+    [0, 0, 72, 0, 0, 0, 69, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 74, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 0, 0, 0],
+    [0, 0, 71, 0, 0, 0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0],
+  ],
+  bass: 'walk', drums: 'soft', arp: 'stab', lead: 'square', melodyFrom: 4,
+});
+
+/**
+ * Playlists: playMusic(name) shuffles through the tracks and switches every `bars` bars.
+ * menu = lobby rotation, thinking = calm background while players answer.
+ */
+export const PLAYLISTS = {
+  menu: { tracks: ['lobby', 'sunny', 'groove', 'chase', 'dreamy', 'boogie'], bars: 40 },
+  thinking: { tracks: ['think', 'ponder', 'tiptoe'], bars: 24 },
+};
+
 export const SONGS = {
   casino,
+  sunny,
+  groove,
+  chase,
+  dreamy,
+  boogie,
+  ponder,
+  tiptoe,
   lobby: lobbyLike(116, LOBBY_MELODY),
   victory: lobbyLike(138, LOBBY_MELODY.slice(4).concat(LOBBY_MELODY.slice(0, 4)), 2),
   tension,
-  thinking,
+  think: thinking,
 };
 
 // ---------------------------------------------------------------- engine
@@ -261,24 +409,43 @@ class Chip {
 
   // ------------------------------------------------------------- music
 
+  /** Plays a song or a playlist (PLAYLISTS: shuffled tracks that change every few bars). */
   playMusic(name) {
     this.wanted = name;
     if (!this.ctx) return;
     if (this.music?.name === name) return;
     this.stopMusic(true);
-    const song = SONGS[name];
-    if (!song) return;
+    const list = PLAYLISTS[name];
+    const song = list ? null : SONGS[name];
+    if (!list && !song) return;
     this.musicBus.gain.cancelScheduledValues(this.ctx.currentTime);
     this.musicBus.gain.setValueAtTime(this.musicVol, this.ctx.currentTime);
-    const m = { name, song, step: 0, next: this.ctx.currentTime + 0.06 };
+    const m = { name, song, list, queue: [], step: 0, next: this.ctx.currentTime + 0.06 };
+    if (list) this.nextTrack(m);
     m.timer = setInterval(() => this.schedule(m), 25);
     this.music = m;
+  }
+
+  /** Next track of a playlist: a shuffled round through all tracks, never the same one twice in a row. */
+  nextTrack(m) {
+    if (!m.queue.length) {
+      m.queue = [...m.list.tracks].sort(() => Math.random() - 0.5);
+      if (m.queue[0] === m.track && m.queue.length > 1) m.queue.push(m.queue.shift());
+    }
+    m.track = m.queue.shift();
+    m.song = SONGS[m.track];
+    m.step = 0;
   }
 
   schedule(m) {
     const c = this.ctx;
     if (this.music !== m) return;
     while (m.next < c.currentTime + 0.12) {
+      if (m.list && m.step >= m.list.bars * 16) {
+        // a short breath between two tracks
+        m.next += 0.35;
+        this.nextTrack(m);
+      }
       const d = 60 / m.song.bpm(this.intensity) / 4;
       m.song.step(this, m.step, m.next, this.intensity, d);
       m.next += d;
