@@ -52,6 +52,8 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
   then pick the game, change settings, start, skip, abort and toggle the TV's sound – so the TV
   browser needs no mouse. VIP profiles are hidden from the profile picker and can only be taken
   with name + PIN (*VIP-Login*, rate-limited; the PIN is stored as a salted scrypt hash).
+- **Demo mode**: on the join page anybody can watch a 60-second demo of any game, played by
+  four bots in an isolated room (no room code, nothing is stored; `DEMO=0` switches it off).
 - One Docker image, **two ports**: player port (internet OK) and host port (LAN only).
 
 ## Quick start
@@ -113,6 +115,8 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `YTDLP_ARGS` | – | Extra yt-dlp arguments, e.g. `--extractor-args youtube:player_client=web`. |
 | `PUID` / `PGID` | `1000` / `1000` | User/group the server runs as. On start the container makes `/data` and `/music` belong to them. **Unraid: `99` / `100`** (nobody:users). Don't combine with `--user`. |
 | `FACE_LOOKUP` | `1` | Fetch pictures from Wikipedia (once, cached in `/data/cache`): faces for „Wer bin ich?“ and photos for the Kartenraten photo mode. `0` = no internet lookups; figures without a local picture get a plain head, places are shown by name. |
+| `DEMO` | `1` | Demo mode on the join page: watch bots play a 60 s demo of a game without a room code. `0` switches it off. |
+| `DEMO_STARTS` | `8` | Demo starts per minute and IP (at most 4 demos run at the same time, one per IP). |
 | `CONTENT_DIR` | `/content` | Folder with your own content for the newer games (one sub folder per game, see [Content files](#content-files-of-the-newer-games)). |
 
 ### Volumes

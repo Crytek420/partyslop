@@ -49,6 +49,10 @@ export const config = {
   ytdlpUpdate: env.YTDLP_UPDATE === '1' || env.YTDLP_UPDATE === 'true',
   /** Comma separated list of emoji emotes. */
   emotes: list(env.EMOTES, '😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀'),
+  /** Demo mode on the join page (bots play a short demo of a game). DEMO=0 switches it off. */
+  demo: env.DEMO !== '0' && env.DEMO !== 'false',
+  /** Demo starts per minute and IP. */
+  demoStarts: int(env.DEMO_STARTS, 8),
   /** Who may access the host port: "private" (LAN ranges), "any", or comma separated IPs/CIDRs (may include "private"). */
   hostAllow: list(env.HOST_ALLOW, 'private'),
   /** Trust X-Forwarded-For / X-Forwarded-Proto from a reverse proxy in front of the player port. */

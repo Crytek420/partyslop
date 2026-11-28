@@ -7,7 +7,9 @@ export function attachWs(server, role, deps) {
 
   server.on('upgrade', (req, socket, head) => {
     const url = new URL(req.url, 'http://localhost');
-    if (url.pathname !== '/ws') return socket.destroy();
+    // demo mode (player port only): no login, an isolated room with bots – see server/demo.js
+    const demo = role === 'player' && url.pathname === '/ws/demo';
+    if (url.pathname !== '/ws' && !demo) return socket.destroy();
     if (role === 'host' && !hostAllowed(clientIp(req, false), config.hostAllow)) return socket.destroy();
     // Block cross-site websocket hijacking
     const origin = req.headers.origin;
@@ -22,6 +24,10 @@ export function attachWs(server, role, deps) {
       ws.isAlive = true;
       ws.on('pong', () => { ws.isAlive = true; });
       ws.on('error', () => {});
+      if (demo) {
+        deps.demos.start(ws, String(url.searchParams.get('game') || ''), clientIp(req, config.trustProxy));
+        return;
+      }
       const handle = (fn) => async (data) => {
         let msg;
         try {

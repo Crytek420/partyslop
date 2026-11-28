@@ -113,8 +113,58 @@ function showCodeEntry(error = null, prefill = '') {
       input,
       err,
       h('button.btn.block.yellow', { onclick: submit }, t('player.join')),
-      h('div.muted', t('player.codeHint')))));
+      h('div.muted', t('player.codeHint'))),
+    h('button.btn.block.ghost.demo-btn', { onclick: showDemoPicker }, emojiImg('🎬', 20), t('demo.watch'))));
   setTimeout(() => input.focus(), 100);
+}
+
+// ================================================================= demo mode
+
+/** Demo mode: no room code needed – pick a game and watch four bots play it (max. 60 s). */
+async function showDemoPicker() {
+  setHeader(false);
+  emoteBar.classList.add('hidden');
+  screen(h('div.muted.blink.center', t('common.loading')));
+  const r = await call('GET', '/api/demo');
+  const list = h('div.demo-list');
+  for (const g of r.games || []) {
+    list.append(h('button.card.demo-game', { onclick: () => openDemo(g) }, emojiImg(g.icon, 36),
+      h('div.grow', h('div.demo-gname', g.name), h('div.muted.demo-gtag', g.tagline))));
+  }
+  if (!r.games?.length) list.append(h('div.muted', t('demo.off')));
+  screen(h('div.col',
+    h('h2', emojiImg('🎬', 22), ` ${t('demo.title')}`),
+    h('div.muted', t('demo.hint')),
+    list,
+    h('button.btn.block.ghost', { onclick: () => showCodeEntry() }, t('common.back'))));
+}
+
+/** The demo runs in an iframe at TV size (1600×900) that is scaled to fit the screen. */
+function openDemo(g) {
+  const frame = h('iframe.demo-frame', { src: `/demo.html?game=${encodeURIComponent(g.id)}`, title: g.name, allow: 'autoplay' });
+  const stage = h('div.demo-stage', frame);
+  const after = h('div.demo-after.hidden',
+    h('button.btn.yellow', { onclick: () => { close(); openDemo(g); } }, emojiImg('🔁', 18), t('demo.again')),
+    h('button.btn.cyan', { onclick: () => close() }, emojiImg('🎬', 18), t('demo.other')));
+  const overlay = h('div.demo-overlay', stage, h('button.btn.ghost.small.demo-close', { onclick: () => close(), 'aria-label': t('common.close') }, '✕'), after, h('div.demo-rotate', t('demo.rotate')));
+  const fit = () => {
+    const s = Math.min(window.innerWidth / 1600, (window.innerHeight - 8) / 900);
+    stage.style.transform = `scale(${s})`;
+    stage.style.left = `${(window.innerWidth - 1600 * s) / 2}px`;
+    stage.style.top = `${(window.innerHeight - 900 * s) / 2}px`;
+  };
+  const onMsg = (e) => {
+    if (e.origin === location.origin && e.data?.partypackDemo === 'end') after.classList.remove('hidden');
+  };
+  function close() {
+    window.removeEventListener('resize', fit);
+    window.removeEventListener('message', onMsg);
+    overlay.remove();
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('message', onMsg);
+  document.body.append(overlay);
+  fit();
 }
 
 // ============================================================ profile picker

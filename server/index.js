@@ -12,6 +12,7 @@ import { createApp } from './app.js';
 import { attachWs } from './ws.js';
 import { MusicLibrary } from './music.js';
 import { Shop } from './shop.js';
+import { DemoManager } from './demo.js';
 
 /** Fails early with a helpful message instead of a stack trace when a folder isn't writable. */
 function checkWritable(dir, what) {
@@ -41,6 +42,7 @@ const deps = { config, store, media, i18n, auth, games, achievements };
 deps.shop = new Shop(deps);
 deps.music = new MusicLibrary(config, () => deps.room?.settingsChanged('songs'));
 deps.room = new Room(deps);
+deps.demos = new DemoManager(deps);
 deps.music.init().catch((e) => console.error('[music]', e));
 
 const servers = [];

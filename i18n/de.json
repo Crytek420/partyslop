@@ -250,5 +250,20 @@
     "locked": "Noch nicht freigeschaltet.",
     "needsAchievement": "Erfolg „{name}“ nötig",
     "price": "{n} Gold"
+  },
+  "demo": {
+    "watch": "Demo ansehen",
+    "title": "Demo",
+    "hint": "Ohne Raum-Code: Such dir ein Spiel aus und schau vier Bots beim Spielen zu (max. 60 Sekunden).",
+    "again": "Nochmal",
+    "other": "Anderes Spiel",
+    "rotate": "Tipp: Handy quer halten",
+    "sound": "Ton an",
+    "over": "Demo vorbei!",
+    "joinHint": "Lust bekommen? Scanne den QR-Code am Fernseher und spiel mit!",
+    "busy": "Gerade laufen zu viele Demos. Versuch es gleich nochmal.",
+    "tooMany": "Zu viele Demos hintereinander – warte kurz.",
+    "failed": "Die Demo konnte nicht gestartet werden.",
+    "off": "Der Demo-Modus ist auf diesem Server ausgeschaltet."
   }
 }

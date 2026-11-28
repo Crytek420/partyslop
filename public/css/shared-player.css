@@ -96,3 +96,18 @@
 /* profile editor during a game */
 .editor-game-bar { position: sticky; top: 0; z-index: 5; }
 .editor-game-bar.pulse { animation: pop-in .4s steps(5); }
+
+/* demo mode */
+.demo-btn { margin-top: 18px; }
+.demo-list { display: flex; flex-direction: column; gap: 6px; }
+.demo-game { display: flex; align-items: center; gap: 12px; border: 0; color: inherit; text-align: left; cursor: pointer; }
+.demo-gname { font-family: var(--title); font-size: 12px; }
+.demo-gtag { font-size: .9em; }
+.demo-overlay { position: fixed; inset: 0; z-index: 300; background: #000; }
+.demo-stage { position: absolute; width: 1600px; height: 900px; transform-origin: 0 0; }
+.demo-frame { width: 1600px; height: 900px; border: 0; display: block; background: var(--bg); }
+.demo-close { position: absolute; top: 8px; right: 8px; z-index: 2; }
+.demo-after { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; gap: 8px; justify-content: center; z-index: 2; }
+.demo-rotate { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: var(--muted); font-size: .9em; pointer-events: none; }
+@media (orientation: landscape) { .demo-rotate { display: none; } }
+.demo-after:not(.hidden) ~ .demo-rotate { display: none; }

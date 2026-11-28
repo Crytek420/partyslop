@@ -3,6 +3,9 @@ let offset = 0;
 /** Server time estimate (ms). Every server message carries `now`. */
 export const serverNow = () => Date.now() + offset;
 
+/** Updates the clock offset from a server message's `now` (for sockets not made with connect). */
+export const syncClock = (now) => { if (now) offset = now - Date.now(); };
+
 /**
  * Auto-reconnecting websocket. Close codes 4001/4002 are final (profile/auth problems).
  */

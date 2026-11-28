@@ -1,0 +1,16 @@
+/* ================================================================ demo viewer */
+.demo-banner {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 600;
+  display: flex; align-items: center; gap: 1vw; padding: .6vh 1.2vw;
+  background: rgba(13, 8, 32, .85); font-size: 1.2rem;
+}
+.demo-badge { font-family: var(--title); font-size: .7rem; background: var(--red); color: #fff; padding: .4vh .6vw; animation: blink 1.4s steps(2) infinite; }
+.demo-title { font-family: var(--title); font-size: .7rem; color: var(--yellow); }
+.demo-time { font-family: var(--title); font-size: .8rem; color: var(--cyan); min-width: 4em; text-align: right; }
+.demo-podium { gap: 3vh; }
+.demo-podium h1 { color: var(--yellow); font-size: 2.4rem; text-shadow: 4px 4px 0 var(--pink); }
+.demo-ranking { display: flex; gap: 3vw; align-items: flex-end; }
+.demo-rank { display: flex; flex-direction: column; align-items: center; gap: 1vh; }
+.demo-place { font-family: var(--title); font-size: 1.2rem; color: var(--yellow); }
+.demo-score { font-family: var(--title); font-size: .7rem; }
+.demo-end-logo { font-size: 4rem; margin-bottom: 4vh; }

@@ -129,6 +129,9 @@ async function playerApi(req, res, p, deps, ip, query = new URLSearchParams()) {
     });
   }
 
+  // demo mode: the games that can be watched (no login needed)
+  if (p === '/api/demo' && m === 'GET') return sendJson(res, 200, { games: deps.demos.games() });
+
   if (p === '/api/auth' && m === 'POST') {
     if (auth.limited(ip)) return sendJson(res, 429, { error: 'too_many' });
     const body = await readJson(req);
