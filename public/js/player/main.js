@@ -5,6 +5,7 @@ import { avatarEl, faceEl, emojiImg, emoteImg, refreshChangedPlayers } from '../
 import { cutoutEditor } from './editor.js';
 import { createRemote } from './remote.js';
 import { emotionFaces, wardrobe } from './wardrobe.js';
+import { BUILDS } from '../common/items.js';
 
 await loadI18n();
 
@@ -256,6 +257,7 @@ function showProfileEditor(mode) {
   const draft = {
     name: base?.name || '',
     color: base?.color || state.palette[Math.floor(Math.random() * state.palette.length)] || '#ff4f9a',
+    build: base?.build || 'normal',
     image: { kind: 'keep' }, // keep | blob | gallery | none
     previewUrl: base?.avatar || null,
   };
@@ -263,7 +265,7 @@ function showProfileEditor(mode) {
   const previewBox = h('div.editor-preview-box');
   const drawPreview = () => {
     const live = state.me || {};
-    clear(previewBox).append(avatarEl({ name: draft.name, color: draft.color, avatar: draft.previewUrl, faces: live.faces, equip: live.equip, title: live.title }, { pose: 'happy', scale: 4, name: true }));
+    clear(previewBox).append(avatarEl({ name: draft.name, color: draft.color, build: draft.build, avatar: draft.previewUrl, faces: live.faces, equip: live.equip, title: live.title }, { pose: 'happy', scale: 4, name: true }));
   };
   // emotion selfies and the wardrobe save at once (they need an existing profile)
   const onProfile = (p) => {
@@ -272,14 +274,25 @@ function showProfileEditor(mode) {
   };
   const extras = mode === 'edit' ? [
     h('h3', t('player.emotions')),
-    emotionFaces({ call, me: () => state.me, onProfile }),
+    emotionFaces({ call, me: () => ({ ...state.me, color: draft.color, build: draft.build }), onProfile }),
     h('h3', t('shop.title')),
-    wardrobe({ call, me: () => ({ ...state.me, color: draft.color }), onProfile }),
+    wardrobe({ call, me: () => ({ ...state.me, color: draft.color, build: draft.build }), onProfile }),
   ] : [h('div.muted.small-hint', t('player.moreAfterCreate'))];
 
   const nameInput = h('input.input', { value: draft.name, maxlength: '16', placeholder: t('player.namePlaceholder'), autocomplete: 'off' });
   nameInput.addEventListener('input', () => { draft.name = nameInput.value; });
 
+  // body build: slim, normal or fat
+  const buildRow = h('div.row.wrap.build-row');
+  const drawBuilds = () => {
+    clear(buildRow);
+    for (const b of BUILDS) {
+      buildRow.append(h(`button.btn.small${draft.build === b ? '.selected' : '.ghost'}`, {
+        onclick: () => { draft.build = b; drawBuilds(); drawPreview(); },
+      }, t(`player.builds.${b}`)));
+    }
+  };
+  drawBuilds();
   const swatches = h('div.swatches');
   const drawSwatches = () => {
     clear(swatches);
@@ -339,8 +352,8 @@ function showProfileEditor(mode) {
     saveBtn.disabled = true;
     try {
       let r;
-      if (mode === 'create') r = await call('POST', '/api/profiles', { name, color: draft.color });
-      else r = await call('PATCH', '/api/profile', { name, color: draft.color });
+      if (mode === 'create') r = await call('POST', '/api/profiles', { name, color: draft.color, build: draft.build });
+      else r = await call('PATCH', '/api/profile', { name, color: draft.color, build: draft.build });
       if (!r.ok) {
         err.textContent = t(r.error === 'name_taken' ? 'player.nameTaken' : r.error === 'name_empty' ? 'player.nameEmpty' : 'errors.generic');
         return;
@@ -371,6 +384,8 @@ function showProfileEditor(mode) {
     nameInput,
     h('label.lbl', t('player.color')),
     swatches,
+    h('label.lbl', t('player.build')),
+    buildRow,
     h('label.lbl', t('player.picture')),
     h('div.row.wrap.pic-buttons',
       h('button.btn.small', { onclick: () => fileInput.click() }, emojiImg('📷', 20), t('player.selfie')),
@@ -455,7 +470,7 @@ function startPlaying() {
   });
 }
 
-const looks = (p) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.vip, p?.faces, p?.equip, p?.title]);
+const looks = (p) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.build, p?.vip, p?.faces, p?.equip, p?.title]);
 
 function onMessage(m) {
   switch (m.t) {

@@ -16,6 +16,9 @@ async function loadBitmap(file) {
   }
 }
 
+
+/** Height / width of the oval selection. */
+const OVAL = 1.3;
 /**
  * Full screen editor to cut a face out of a photo with a circle or a lasso.
  * Resolves with a PNG Blob (transparent outside the selection) or null if cancelled.
@@ -32,7 +35,7 @@ export async function cutoutEditor(file) {
 
   return new Promise((resolve) => {
     let mode = 'circle';
-    const circle = { x: IW / 2, y: IH * 0.42, r: Math.min(IW, IH) * 0.28 };
+    const circle = { x: IW / 2, y: IH * 0.42, r: Math.min(IW, IH * 0.77) * 0.28 };
     let lasso = [];
     let lassoClosed = false;
 
@@ -41,7 +44,7 @@ export async function cutoutEditor(file) {
     const hint = h('div.editor-hint');
     const slider = h('input.editor-slider', { type: 'range', min: '20', max: String(Math.round(Math.max(IW, IH) * 0.6)), value: String(Math.round(circle.r)) });
     const sliderRow = h('div.row.editor-size', h('span', t('editor.size')), slider);
-    const btnCircle = h('button.btn.small', { onclick: () => setMode('circle') }, '◯ ', t('editor.circle'));
+    const btnCircle = h('button.btn.small', { onclick: () => setMode('circle') }, '⬯ ', t('editor.circle'));
     const btnLasso = h('button.btn.small', { onclick: () => setMode('lasso') }, '✎ ', t('editor.lasso'));
     const preview = h('canvas.px.editor-preview', { width: 64, height: 64 });
     const applyBtn = h('button.btn.green', { onclick: apply }, t('editor.apply'));
@@ -72,8 +75,9 @@ export async function cutoutEditor(file) {
     function selectionPath(ctx, k = 1, begin = true) {
       if (begin) ctx.beginPath();
       if (mode === 'circle') {
+        // an upright oval – heads are taller than wide
         ctx.moveTo((circle.x + circle.r) * k, circle.y * k);
-        ctx.arc(circle.x * k, circle.y * k, circle.r * k, 0, Math.PI * 2);
+        ctx.ellipse(circle.x * k, circle.y * k, circle.r * k, circle.r * OVAL * k, 0, 0, Math.PI * 2);
       } else if (lasso.length > 2) {
         ctx.moveTo(lasso[0].x * k, lasso[0].y * k);
         for (const p of lasso) ctx.lineTo(p.x * k, p.y * k);
@@ -120,7 +124,7 @@ export async function cutoutEditor(file) {
       let minX; let minY; let maxX; let maxY;
       if (mode === 'circle') {
         minX = circle.x - circle.r; maxX = circle.x + circle.r;
-        minY = circle.y - circle.r; maxY = circle.y + circle.r;
+        minY = circle.y - circle.r * OVAL; maxY = circle.y + circle.r * OVAL;
       } else {
         minX = Math.min(...lasso.map((p) => p.x)); maxX = Math.max(...lasso.map((p) => p.x));
         minY = Math.min(...lasso.map((p) => p.y)); maxY = Math.max(...lasso.map((p) => p.y));

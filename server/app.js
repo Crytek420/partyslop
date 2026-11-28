@@ -5,6 +5,7 @@ import QRCode from 'qrcode';
 import { sendJson, readJson, readBody, clientIp, hostAllowed, cleanName, PALETTE } from './util.js';
 import { verifyPin } from './auth.js';
 import { Media } from './media.js';
+import { BUILDS } from '../public/js/common/items.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -161,6 +162,7 @@ async function playerApi(req, res, p, deps, ip, query = new URLSearchParams()) {
     if (store.findByName(name)) return sendJson(res, 409, { error: 'name_taken' });
     const color = PALETTE.includes(body.color) ? body.color : PALETTE[0];
     const created = store.createProfile({ name, color });
+    if (BUILDS.includes(body.build)) created.build = body.build;
     store.bindDevice(dev.hash, created.id);
     return sendJson(res, 200, { profile: room.publicProfile(created) });
   }
@@ -205,6 +207,8 @@ async function playerApi(req, res, p, deps, ip, query = new URLSearchParams()) {
       prof.name = name;
     }
     if (body.color !== undefined && PALETTE.includes(body.color)) prof.color = body.color;
+    // body build: slim, normal or fat
+    if (BUILDS.includes(body.build)) prof.build = body.build;
     store.save();
     room.profileChanged(prof.id);
     return sendJson(res, 200, { profile: room.publicProfile(prof) });

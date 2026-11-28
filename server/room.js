@@ -129,6 +129,7 @@ export class Room {
       faces: Object.fromEntries(Object.entries(p.faces || {}).filter(([, v]) => v).map(([e, v]) => [e, `/media/avatars/${p.id}-${e}.png?v=${v}`])),
       equip: this.d.shop ? this.d.shop.equipOf(p) : {},
       title: this.d.shop ? this.d.shop.titleOf(p) : null,
+      build: p.build || 'normal',
       vip: !!p.vip,
     };
   }

@@ -58,7 +58,7 @@ export function emotionFaces({ call, me, onProfile }) {
   return h('div.col', h('div.muted.small-hint', t('player.emotionsHint')), grid, fileInput);
 }
 
-const SLOT_ICON = { hat: '🎩', glasses: '🕶️', cape: '🦸', boots: '👢' };
+const SLOT_ICON = { hat: '🎩', glasses: '🕶️', outfit: '👕', cape: '🦸', boots: '👢' };
 
 export function wardrobe({ call, me, onProfile }) {
   const box = h('div.col.wardrobe', h('div.muted.blink', t('common.loading')));

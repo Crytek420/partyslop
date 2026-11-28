@@ -60,7 +60,11 @@ const PAD = 1;
 const TOP = 7;
 /** Internal resolution: every logical avatar pixel is K×K canvas pixels (faces & outlines use the finer grid). */
 const K = 2;
-export const AVATAR_W = W + PAD * 2;
+/** Extra room left/right for wide builds and arms */
+const SIDE = 2;
+/** x of the body's logical column 0 in the canvas */
+const OX = PAD + SIDE;
+export const AVATAR_W = W + OX * 2;
 export const AVATAR_H = H + PAD * 2 + TOP;
 /** y of the head's top edge (logical pixels) in the avatar canvas, for things placed on the head */
 export const HEAD_Y = PAD + TOP;
@@ -307,12 +311,19 @@ function drawHead(color, faceImg, k = K, head = 'face', emotion = 'idle') {
 
 // -------------------------------------------------------------- accessories
 
+/**
+ * Body builds: `side` widens/narrows the torso on each side (arms move along), `leg` the legs.
+ * normal = torso 12 wide, slim = 8, fat = 18.
+ */
+const BUILD = { slim: { side: -2, leg: -1 }, normal: { side: 0, leg: 0 }, fat: { side: 3, leg: 1 } };
+
 const artCache = new Map();
 /** Renders item pixel art (1 canvas pixel per logical pixel), with the player color for 'C'/'D'. */
-function artCanvas(item, color) {
-  const key = `${item.id}|${color}`;
+function artCanvas(item, color, width = null) {
+  const key = `${item.id}|${color}|${width}`;
   if (artCache.has(key)) return artCache.get(key);
-  const rows = item.art.rows;
+  // outfits are generated for the torso width of the body build
+  const rows = width ? item.art.torso(width) : item.art.rows;
   const c = document.createElement('canvas');
   c.width = Math.max(...rows.map((r) => r.length));
   c.height = rows.length;
@@ -336,7 +347,8 @@ async function gearOf(player) {
     const id = player?.equip?.[slot];
     if (!id) continue;
     const item = BUILTIN_BY_ID.get(id);
-    if (item) out[slot] = { item, img: artCanvas(item, player.color || '#ff4f9a') };
+    // outfits are rendered in paintAvatar (their width depends on the body build)
+    if (item) out[slot] = { item, img: item.art.torso ? null : artCanvas(item, player.color || '#ff4f9a') };
     else if (isCustomItem(id) && slotOfCustom(id) === slot) {
       const img = await loadImg(`/media/items/${id}.png`);
       if (img) out[slot] = { item: { id, slot, ...SLOT_DEFAULTS[slot] }, img };
@@ -346,7 +358,7 @@ async function gearOf(player) {
 }
 const hasGear = (player) => !!player?.equip && SLOTS.some((s) => player.equip[s]);
 
-function paintAvatar(canvas, { color = '#ff4f9a', pose = 'idle', k = K, head = 'face' }, faceImg, gear = {}) {
+function paintAvatar(canvas, { color = '#ff4f9a', pose = 'idle', k = K, head = 'face', build = 'normal' }, faceImg, gear = {}) {
   canvas.width = AVATAR_W * k;
   canvas.height = AVATAR_H * k;
   const ctx = canvas.getContext('2d');
@@ -356,42 +368,58 @@ function paintAvatar(canvas, { color = '#ff4f9a', pose = 'idle', k = K, head = '
   const OY = PAD + TOP;
   const r = (x, y, w, hh, c) => {
     ctx.fillStyle = c;
-    ctx.fillRect((x + PAD) * k, (y + OY) * k, w * k, hh * k);
+    ctx.fillRect((x + OX) * k, (y + OY) * k, w * k, hh * k);
   };
+  const B = BUILD[build] || BUILD.normal;
+  const leftSide = (x, w) => x + w / 2 < W / 2;
+  // arms move out (fat) or in (slim) with the torso, legs get wider or thinner
+  const rArm = (x, y, w, hh, c) => r(x + (leftSide(x, w) ? -B.side : B.side), y, w, hh, c);
+  const rLeg = (x, y, w, hh, c) => (leftSide(x, w) ? r(x - B.leg, y, w + B.leg, hh, c) : r(x, y, w + B.leg, hh, c));
   const put = (img, x, y, flip = false) => {
     const w = img.width;
     const hh = img.height;
     if (!flip) {
-      ctx.drawImage(img, (x + PAD) * k, (y + OY) * k, w * k, hh * k);
+      ctx.drawImage(img, (x + OX) * k, (y + OY) * k, w * k, hh * k);
       return;
     }
     ctx.save();
-    ctx.translate((x + PAD + w) * k, (y + OY) * k);
+    ctx.translate((x + OX + w) * k, (y + OY) * k);
     ctx.scale(-1, 1);
     ctx.drawImage(img, 0, 0, w * k, hh * k);
     ctx.restore();
   };
   const [hx, hy] = P.head;
-  const [tx, ty] = P.torso;
+  const [tx0, ty] = P.torso;
+  const tw = 12 + 2 * B.side;
+  const tx = tx0 - B.side;
+  const outfit = gear.outfit?.item;
   // behind the body
   if (gear.cape) {
     const { img, item } = gear.cape;
-    put(img, tx + Math.floor((12 - img.width) / 2), ty + (item.y ?? -1));
+    put(img, tx + Math.floor((tw - img.width) / 2), ty + (item.y ?? -1));
   }
   const dark = shade(color, -0.35);
-  P.legs(r, dark);
+  P.legs(rLeg, outfit?.legs || dark);
   if (gear.boots) {
     const { img, item } = gear.boots;
     const dx = item.dx ?? -Math.floor((img.width - 4) / 2);
     const [[lx, ly], [rx]] = P.feet;
-    put(img, lx + dx, ly - img.height);
-    put(img, rx + 4 - img.width - dx, ly - img.height, true);
+    put(img, lx - B.leg + dx, ly - img.height);
+    put(img, rx + 4 + B.leg - img.width - dx, ly - img.height, true);
   }
-  r(tx, ty, 12, 14, color);
-  // little belly highlight
-  r(tx + 2, ty + 2, 2, 8, shade(color, 0.25));
-  P.arms(r, shade(color, -0.12));
-  ctx.drawImage(drawHead(color, faceImg, k, head, pose), (hx + PAD) * k, (hy + OY) * k);
+  r(tx, ty, tw, 14, color);
+  if (outfit) {
+    if (outfit.art?.torso) {
+      // built-in outfit: generated for this torso width (+ wrap columns when it replaces the arms)
+      const wrap = outfit.wrap || 0;
+      put(artCanvas(outfit, color, tw + 2 * wrap), tx - wrap, ty);
+    } else if (gear.outfit.img) put(gear.outfit.img, tx + Math.floor((tw - gear.outfit.img.width) / 2), ty);
+  } else {
+    // little belly highlight
+    r(tx + 2, ty + 2, 2, 8, shade(color, 0.25));
+  }
+  if (!outfit?.noArms) P.arms(rArm, outfit?.arms || shade(color, -0.12));
+  ctx.drawImage(drawHead(color, faceImg, k, head, pose), (hx + OX) * k, (hy + OY) * k);
   if (gear.glasses && head !== 'mystery') {
     const { img, item } = gear.glasses;
     put(img, hx + Math.floor((20 - img.width) / 2), hy + (item.y ?? 7));
@@ -424,7 +452,7 @@ export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls =
   /** (re)paints the avatar in a pose – the pixel body first, then selfie & items when loaded */
   const draw = (p) => {
     current = p;
-    const opts = { color: player?.color || '#ff4f9a', pose: p, k, head };
+    const opts = { color: player?.color || '#ff4f9a', pose: p, k, head, build: player?.build };
     const src = head === 'mystery' ? null : faceFor(player, p);
     paintAvatar(canvas, opts, null);
     if (src || (gear && hasGear(player))) {
@@ -438,7 +466,7 @@ export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls =
   if (pose === 'sad') {
     const P = POSES.sad;
     for (const [dx, delay] of [[5, 0], [14, 0.5]]) {
-      el.append(h('div.tear', { style: { left: `${(P.head[0] + PAD + dx) * scale}px`, top: `${(P.head[1] + PAD + TOP + 12) * scale}px`, animationDelay: `${delay}s` } }));
+      el.append(h('div.tear', { style: { left: `${(P.head[0] + OX + dx) * scale}px`, top: `${(P.head[1] + PAD + TOP + 12) * scale}px`, animationDelay: `${delay}s` } }));
     }
   }
   if (name) {
@@ -507,7 +535,7 @@ export function faceEl(player, size = 40, cls = '', pose = 'idle', { react = tru
 }
 
 /** Everything that changes how a player looks. */
-export const looksOf = (p) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.faces, p?.equip, p?.title]);
+export const looksOf = (p) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.build, p?.faces, p?.equip, p?.title]);
 
 /** Repaints every avatar and face of a player that is on screen (after a profile change). */
 export function refreshPlayer(player, root = document) {

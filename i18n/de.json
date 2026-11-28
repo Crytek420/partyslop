@@ -189,13 +189,19 @@
     "emotions": "Gesichter für Gefühle",
     "emotionsHint": "Optional: ein eigenes Selfie pro Gefühl. Ohne wird dein normales Gesicht benutzt – und ohne Selfie ein Pixelgesicht.",
     "moreAfterCreate": "Gesichter für Gefühle, Hüte, Umhänge & Titel gibt's im Profil, sobald es erstellt ist.",
-    "backToGame": "Zurück zum Spiel"
+    "backToGame": "Zurück zum Spiel",
+    "build": "Figur",
+    "builds": {
+      "slim": "Schlank",
+      "normal": "Normal",
+      "fat": "Kräftig"
+    }
   },
   "editor": {
     "title": "Gesicht ausschneiden",
-    "circle": "Kreis",
+    "circle": "Oval",
     "lasso": "Lasso",
-    "hintCircle": "Kreis verschieben, Größe mit dem Regler oder zwei Fingern.",
+    "hintCircle": "Oval verschieben, Größe mit dem Regler oder zwei Fingern.",
     "hintLasso": "Mit dem Finger um dein Gesicht herum malen.",
     "size": "Größe",
     "apply": "Übernehmen",
@@ -241,7 +247,8 @@
       "hat": "Hüte",
       "glasses": "Brillen",
       "cape": "Umhänge",
-      "boots": "Schuhe"
+      "boots": "Schuhe",
+      "outfit": "Outfits"
     },
     "none": "Nichts",
     "titles": "Titel (freigeschaltete Erfolge)",

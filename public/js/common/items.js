@@ -12,20 +12,26 @@
  *   hat      centred above the head, `sink` rows overlap the head
  *   glasses  centred on the head, top row at head + `y`
  *   cape     centred behind the torso, top row at torso + `y`
+ *   outfit   drawn over the torso: art.torso(width) returns the rows for the torso width of the
+ *            body build (slim 8, normal 12, fat 18); `arms` / `legs` recolor arms (sleeves) and
+ *            legs (trousers); `noArms` hides the arms – the outfit draws them itself and is `wrap`
+ *            pixels wider on each side (straitjacket)
  *   boots    one boot per foot (drawn for the left foot, mirrored for the right one); `dx` moves
  *            the left boot relative to the foot so the toe can stick out
  * Custom items (PNG files in <content>/shop/<slot folder>/) use the same anchors with defaults.
  */
-export const SLOTS = ['hat', 'glasses', 'cape', 'boots'];
+export const SLOTS = ['hat', 'glasses', 'outfit', 'cape', 'boots'];
+/** Body builds a profile can choose. */
+export const BUILDS = ['slim', 'normal', 'fat'];
 /** Emotions a player can upload an own selfie for (idle = the normal profile picture). */
 export const FACE_EMOTIONS = ['happy', 'laughing', 'proud', 'thinking', 'surprised', 'angry', 'sad'];
 /** Emotions an emote can trigger on the sender's avatar (every pose except idle). */
 export const EMOTE_EMOTIONS = [...FACE_EMOTIONS, 'disappointed'];
 /** Folder names of custom items (in CONTENT_DIR/shop/) */
-export const SLOT_FOLDERS = { hat: 'hut', glasses: 'brille', cape: 'umhang', boots: 'schuhe' };
+export const SLOT_FOLDERS = { hat: 'hut', glasses: 'brille', outfit: 'kleidung', cape: 'umhang', boots: 'schuhe' };
 /** Max size (logical pixels) of custom item images per slot */
-export const SLOT_MAX = { hat: [24, 10], glasses: [18, 6], cape: [26, 24], boots: [9, 6] };
-export const SLOT_DEFAULTS = { hat: { sink: 2 }, glasses: { y: 7 }, cape: { y: -1 }, boots: { dx: null } };
+export const SLOT_MAX = { hat: [24, 10], glasses: [18, 6], outfit: [18, 15], cape: [26, 24], boots: [9, 6] };
+export const SLOT_DEFAULTS = { hat: { sink: 2 }, glasses: { y: 7 }, outfit: {}, cape: { y: -1 }, boots: { dx: null } };
 
 /** A cape that widens towards the bottom, with fold lines. */
 function capeRows(w, h, fold = 'f', trim = null) {
@@ -44,6 +50,60 @@ function capeRows(w, h, fold = 'f', trim = null) {
   }
   return rows;
 }
+
+// ------------------------------------------------------------ outfit art
+// generated for any torso width w (14 rows); '.' = transparent
+const grid = (w, h, ch) => Array.from({ length: h }, () => Array(w).fill(ch));
+const put = (g, x, y, ch) => { if (g[y] && x >= 0 && x < g[y].length) g[y][x] = ch; };
+const hline = (g, x0, x1, y, ch) => { for (let x = x0; x <= x1; x++) put(g, x, y, ch); };
+const vline = (g, x, y0, y1, ch) => { for (let y = y0; y <= y1; y++) put(g, x, y, ch); };
+const toRows = (g) => g.map((r) => r.join(''));
+const TH = 14;
+
+const sixPack = (w) => {
+  const g = grid(w, TH, 's');
+  const c = Math.floor(w / 2);
+  hline(g, 1, c - 2, 3, 'd'); hline(g, c + 1, w - 2, 3, 'd'); // pecs
+  vline(g, c - 1, 5, 11, 'd');
+  for (const y of [6, 8, 10]) { hline(g, c - 3, c - 2, y, 'd'); hline(g, c, c + 1, y, 'd'); }
+  put(g, c - 1, 12, 'd'); // belly button
+  return toRows(g);
+};
+const knight = (w) => {
+  const g = grid(w, TH, 'w');
+  vline(g, 0, 0, TH - 1, 'm'); vline(g, w - 1, 0, TH - 1, 'm');
+  const c = Math.floor(w / 2);
+  vline(g, c - 1, 2, 10, 'k'); vline(g, c, 2, 10, 'k');
+  hline(g, c - 4, c + 3, 5, 'k'); hline(g, c - 4, c + 3, 6, 'k');
+  hline(g, 0, w - 1, 12, 'b'); put(g, c, 12, 'y');
+  return toRows(g);
+};
+const fastFood = (w) => {
+  const g = grid(w, TH, 'r');
+  const c = Math.floor(w / 2);
+  hline(g, 0, w - 1, 0, 'y'); hline(g, c - 2, c + 1, 1, 'y'); hline(g, c - 1, c, 2, 'y'); // collar
+  hline(g, 1, 4, 4, 'w'); hline(g, 1, 4, 5, 'w'); hline(g, 2, 3, 5, 'k'); // name tag
+  hline(g, 0, w - 1, 11, 'y'); // apron string
+  return toRows(g);
+};
+const pastor = (w) => {
+  const g = grid(w, TH, 'k');
+  const c = Math.floor(w / 2);
+  hline(g, c - 1, c, 0, 'w'); hline(g, c - 1, c, 1, 'w'); // clerical collar
+  vline(g, c - 1, 5, 9, 'y'); hline(g, c - 2, c, 6, 'y'); // little cross
+  hline(g, 0, w - 1, 11, 'g');
+  return toRows(g);
+};
+/** Straitjacket: w includes the 3 wrap columns on each side (arms bound to the body). */
+const straitjacket = (w) => {
+  const g = grid(w, TH, 'c');
+  for (const [x, y] of [[0, 0], [1, 0], [w - 1, 0], [w - 2, 0], [0, TH - 1], [w - 1, TH - 1]]) put(g, x, y, '.');
+  // crossed sleeves over the chest
+  for (let i = 0; i < w - 6; i++) { put(g, 3 + i, 5 + Math.floor((i * 4) / (w - 6)), 'a'); put(g, w - 4 - i, 5 + Math.floor((i * 4) / (w - 6)), 'a'); }
+  vline(g, 2, 2, 11, 'a'); vline(g, w - 3, 2, 11, 'a');
+  for (const y of [3, 10]) { hline(g, 0, w - 1, y, 'b'); put(g, Math.floor(w / 2), y, 'y'); }
+  return toRows(g);
+};
 
 const ITEMS = [
   // ------------------------------------------------------------------ hats
@@ -97,6 +157,27 @@ const ITEMS = [
     },
   },
   {
+    // pot helm of the knight – covers the whole face
+    id: 'hat-knight', slot: 'hat', name: 'Topfhelm', sink: 20,
+    art: {
+      rows: [
+        '.ssssssssssssssssss.', 'ssssssssssssssssssss', 'sLssssssssssssssssss', 'sLssssssssssssssssss', 'sLssssssssssssssssss',
+        'sLssssssssssssssssss', 'sLssssssssssssssssss', 'kkkkkkkkkkkkkkkkkkkk', 'sLssssssskkssssssssss'.slice(0, 20), 'sLssssssskksssssssss',
+        'sLssssssskksssssssss', 'sLskkkkkkkkkkkkkksss', 'sLssssssskksssssssss', 'sLssksksskksksksssss', 'sLssssssskksssssssss',
+        'sLssksksskksksksssss', 'sLssssssskksssssssss', 'sLssssssssssssssssss', 'sLssssssssssssssssss', 'ssssssssssssssssssss',
+        '.ssssssssssssssssss.',
+      ],
+      colors: { s: '#a8a8b8', L: '#d8d8e4', k: '#151320' },
+    },
+  },
+  {
+    id: 'hat-fastfood', slot: 'hat', name: 'Burgerbuden-Kappe', sink: 4,
+    art: {
+      rows: ['....rrrrrrrrrrrr....', '...rrrrrrrrrrrrrr...', '..rrrryyyyyyyyrrrr..', '..rrrrrrrrrrrrrrrr..', '..rrrrrrrrrrrrrrrr..', 'rrrrrrrrrrrrrrrrrrrr', 'yyyyyyyy............'],
+      colors: { r: '#d8232a', y: '#ffc72c' },
+    },
+  },
+  {
     id: 'hat-santa', slot: 'hat', name: 'Weihnachtsmütze', sink: 2,
     art: {
       rows: ['............ww..', '..........rrww..', '........rrrr....', '......rrrrrr....', '....rrrrrrrr....', '...rrrrrrrrrr...', '..rrrrrrrrrrrr..', 'wwwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwww'],
@@ -129,6 +210,27 @@ const ITEMS = [
   { id: 'cape-royal', slot: 'cape', name: 'Königsmantel', y: -1, art: { rows: capeRows(26, 24, 'f', 'w'), colors: { m: '#7b2fbf', f: '#5a1f8f', w: '#f4f0ff' } } },
   { id: 'cape-vampire', slot: 'cape', name: 'Vampirumhang', y: -2, art: { rows: capeRows(26, 24, 'r'), colors: { m: '#151320', f: '#151320', r: '#b3122a' } } },
   { id: 'cape-team', slot: 'cape', name: 'Fanschal-Umhang', y: -1, art: { rows: capeRows(24, 22, 'D'), colors: { m: 'C' } } },
+  // ---------------------------------------------------------------- outfits
+  {
+    id: 'outfit-sixpack', slot: 'outfit', name: 'Fake-Sixpack', arms: '#f2c79b',
+    art: { torso: sixPack, colors: { s: '#f2c79b', d: '#c08a5a' } },
+  },
+  {
+    id: 'outfit-knight', slot: 'outfit', name: 'Ordensritter-Rüstung', arms: '#a8a8b8', legs: '#7a7a8a',
+    art: { torso: knight, colors: { w: '#f4f0ff', m: '#a8a8b8', k: '#151320', b: '#5e3a17', y: '#ffd23f' } },
+  },
+  {
+    id: 'outfit-fastfood', slot: 'outfit', name: 'Burgerbuden-Uniform', arms: '#d8232a', legs: '#2a2a3a',
+    art: { torso: fastFood, colors: { r: '#d8232a', y: '#ffc72c', w: '#ffffff', k: '#22202e' } },
+  },
+  {
+    id: 'outfit-pastor', slot: 'outfit', name: 'Pfarrer-Gewand', arms: '#151320', legs: '#151320',
+    art: { torso: pastor, colors: { k: '#151320', w: '#ffffff', y: '#ffd23f', g: '#2a2738' } },
+  },
+  {
+    id: 'outfit-straitjacket', slot: 'outfit', name: 'Zwangsjacke', noArms: true, wrap: 3, legs: '#5a5a66',
+    art: { torso: straitjacket, colors: { c: '#e8e2cf', a: '#c9c0a2', b: '#6b4a2b', y: '#c0c0c8' } },
+  },
   // ----------------------------------------------------------------- boots
   {
     id: 'boots-sneaker', slot: 'boots', name: 'Sneaker', dx: -2,

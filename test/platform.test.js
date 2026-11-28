@@ -150,8 +150,13 @@ test('built-in items are valid pixel art', () => {
     assert.ok(!ids.has(it.id), `duplicate ${it.id}`);
     ids.add(it.id);
     assert.equal(it.price, 0, 'everything is free for now');
-    for (const row of it.art.rows) {
-      for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D') assert.ok(it.art.colors[ch], `${it.id}: color for "${ch}"`);
+    // outfits are generated for every torso width (slim 8, normal 12, fat 18 + wrap columns)
+    const variants = it.art.torso ? [8, 12, 18].map((w) => it.art.torso(w + 2 * (it.wrap || 0))) : [it.art.rows];
+    for (const rows of variants) {
+      if (it.art.torso) assert.equal(rows.length, 14, `${it.id}: 14 rows`);
+      for (const row of rows) {
+        for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D') assert.ok(it.art.colors[ch], `${it.id}: color for "${ch}"`);
+      }
     }
     // hats must fit into the 8 rows above the head
     if (it.slot === 'hat') assert.ok(it.art.rows.length - it.sink <= 8, `${it.id} too tall`);
