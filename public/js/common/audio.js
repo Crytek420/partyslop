@@ -144,6 +144,11 @@ class Chip {
     this.lastPop = 0;
   }
 
+  /** Target gain of the music bus, respecting the mute setting. */
+  get musicVol() {
+    return this.musicMuted ? 0 : MUSIC_VOL;
+  }
+
   get ready() {
     return !!this.ctx && this.ctx.state === 'running';
   }
@@ -164,7 +169,7 @@ class Chip {
       lp.frequency.value = 9000;
       this.master.connect(lp).connect(comp).connect(c.destination);
       this.musicBus = c.createGain();
-      this.musicBus.gain.value = this.musicMuted ? 0 : MUSIC_VOL;
+      this.musicBus.gain.value = this.musicVol;
       this.musicBus.connect(this.master);
       this.sfxBus = c.createGain();
       this.sfxBus.gain.value = this.sfxMuted ? 0 : SFX_VOL;
@@ -191,7 +196,10 @@ class Chip {
   setMusicMuted(m) {
     this.musicMuted = m;
     localStorage.setItem('pp_muted_music', m ? '1' : '0');
-    if (this.musicBus) this.musicBus.gain.setTargetAtTime(m ? 0 : MUSIC_VOL, this.ctx.currentTime, 0.05);
+    if (this.musicBus) {
+      this.musicBus.gain.cancelScheduledValues(this.ctx.currentTime);
+      this.musicBus.gain.setTargetAtTime(this.musicVol, this.ctx.currentTime, 0.05);
+    }
   }
 
   makePulse(duty) {
@@ -261,7 +269,7 @@ class Chip {
     const song = SONGS[name];
     if (!song) return;
     this.musicBus.gain.cancelScheduledValues(this.ctx.currentTime);
-    this.musicBus.gain.setValueAtTime(0.55, this.ctx.currentTime);
+    this.musicBus.gain.setValueAtTime(this.musicVol, this.ctx.currentTime);
     const m = { name, song, step: 0, next: this.ctx.currentTime + 0.06 };
     m.timer = setInterval(() => this.schedule(m), 25);
     this.music = m;
@@ -291,7 +299,8 @@ class Chip {
     this.musicBus.gain.setTargetAtTime(0.0001, t, sec / 4);
     setTimeout(() => {
       if (this.music === m) this.stopMusic();
-      this.musicBus.gain.setValueAtTime(0.55, this.ctx.currentTime);
+      this.musicBus.gain.cancelScheduledValues(this.ctx.currentTime);
+      this.musicBus.gain.setValueAtTime(this.musicVol, this.ctx.currentTime);
     }, sec * 1000);
     this.wanted = null;
   }
