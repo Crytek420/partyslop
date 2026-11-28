@@ -1,0 +1,64 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Europa
+@beschreibung: Hauptstädte und Sehenswürdigkeiten
+@icon: 🇪🇺
+@karte: europe
+@reihenfolge: 2
+Paris | 48.857 | 2.352 | Hauptstadt Frankreichs | de:Eiffelturm
+London | 51.507 | -0.128 | Hauptstadt des Vereinigten Königreichs | de:Tower Bridge
+Madrid | 40.417 | -3.704 | Hauptstadt Spaniens
+Rom | 41.903 | 12.496 | Hauptstadt Italiens | de:Kolosseum
+Lissabon | 38.722 | -9.139 | Hauptstadt Portugals
+Amsterdam | 52.370 | 4.904 | Hauptstadt der Niederlande
+Brüssel | 50.850 | 4.352 | Hauptstadt Belgiens | de:Atomium
+Wien | 48.208 | 16.373 | Hauptstadt Österreichs | de:Stephansdom (Wien)
+Prag | 50.075 | 14.438 | Hauptstadt Tschechiens | de:Karlsbrücke
+Warschau | 52.230 | 21.012 | Hauptstadt Polens
+Budapest | 47.498 | 19.040 | Hauptstadt Ungarns | de:Parlamentsgebäude (Budapest)
+Kopenhagen | 55.676 | 12.568 | Hauptstadt Dänemarks | de:Nyhavn
+Stockholm | 59.329 | 18.069 | Hauptstadt Schwedens
+Oslo | 59.914 | 10.752 | Hauptstadt Norwegens
+Helsinki | 60.170 | 24.938 | Hauptstadt Finnlands
+Reykjavík | 64.147 | -21.942 | Nördlichste Hauptstadt der Welt | de:Hallgrímskirkja
+Dublin | 53.350 | -6.260 | Hauptstadt Irlands
+Edinburgh | 55.953 | -3.188 | Hauptstadt Schottlands | de:Edinburgh Castle
+Athen | 37.984 | 23.728 | Hauptstadt Griechenlands | de:Akropolis
+Istanbul | 41.008 | 28.978 | Größte Stadt der Türkei | de:Hagia Sophia
+Bukarest | 44.427 | 26.103 | Hauptstadt Rumäniens
+Sofia | 42.698 | 23.322 | Hauptstadt Bulgariens
+Belgrad | 44.787 | 20.457 | Hauptstadt Serbiens
+Zagreb | 45.815 | 15.982 | Hauptstadt Kroatiens
+Ljubljana | 46.057 | 14.506 | Hauptstadt Sloweniens
+Bern | 46.948 | 7.447 | Bundesstadt der Schweiz
+Genf | 46.204 | 6.143 | Am Genfersee | de:Jet d’eau
+Monaco | 43.738 | 7.425 | Zweitkleinster Staat der Welt
+Barcelona | 41.385 | 2.173 | Katalonien | de:Sagrada Família
+Venedig | 45.441 | 12.316 | Stadt auf dem Wasser | de:Rialtobrücke
+Neapel | 40.852 | 14.268 | Am Fuß des Vesuvs
+Mailand | 45.464 | 9.190 | Modehauptstadt | de:Mailänder Dom
+Marseille | 43.296 | 5.370 | Hafenstadt am Mittelmeer
+Riga | 56.950 | 24.105 | Hauptstadt Lettlands
+Tallinn | 59.437 | 24.754 | Hauptstadt Estlands
+Vilnius | 54.687 | 25.280 | Hauptstadt Litauens
+Kiew | 50.450 | 30.523 | Hauptstadt der Ukraine
+Valletta | 35.899 | 14.514 | Hauptstadt Maltas
+Palma | 39.570 | 2.650 | Hauptstadt Mallorcas
+Sevilla | 37.389 | -5.984 | In Andalusien
+Porto | 41.158 | -8.629 | Portwein!
+Nordkap | 71.169 | 25.783 | Fast der nördlichste Punkt Europas | de:Nordkap
+Bergen (Norwegen) | 60.391 | 5.322 | Regenreichste Stadt Europas | de:Bryggen
+Krakau | 50.065 | 19.945 | Ehemalige Königsstadt Polens
+Danzig | 54.352 | 18.646 | An der Ostsee
+Tschernobyl | 51.276 | 30.222 | Reaktorunfall 1986
+Santorin | 36.417 | 25.432 | Griechische Vulkaninsel | de:Santorin
+Dubrovnik | 42.650 | 18.094 | Drehort von „Game of Thrones“
+Luxemburg | 49.612 | 6.130 | Hauptstadt des Großherzogtums
+Andorra la Vella | 42.507 | 1.522 | In den Pyrenäen
+San Marino | 43.936 | 12.447 | Eine der ältesten Republiken der Welt
+Bratislava | 48.149 | 17.107 | Hauptstadt der Slowakei
+Sarajevo | 43.856 | 18.413 | Hauptstadt von Bosnien und Herzegowina
+Tirana | 41.328 | 19.819 | Hauptstadt Albaniens
+Gibraltar | 36.140 | -5.354 | Britischer Felsen an der Südspitze Spaniens | de:Felsen von Gibraltar
+Loch Ness | 57.300 | -4.450 | Hier wohnt angeblich Nessie | de:Loch Ness
+Stonehenge | 51.179 | -1.826 | Steinkreis in Südengland | de:Stonehenge
+Mont-Saint-Michel | 48.636 | -1.511 | Klosterinsel im Wattenmeer | de:Mont-Saint-Michel

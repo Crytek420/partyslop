@@ -1,0 +1,51 @@
+{
+  "name": "Kartenraten",
+  "tagline": "Wo zum Geier liegt das?",
+  "settings": {
+    "rounds": "Runden",
+    "guessTime": "Zeit pro Ort",
+    "mode": "Modus",
+    "sets": "Karten"
+  },
+  "mode": {
+    "name": "Ortsname",
+    "photo": "Foto",
+    "photoDesc": "Ein Foto von Wikipedia statt des Namens (ohne Foto wird der Name gezeigt)"
+  },
+  "intro": {
+    "rule1": "Ein Ort wird gesucht – mal eine Stadt, mal ein Berg, mal ein Kaff.",
+    "rule2": "Setz auf deinem Handy eine Stecknadel auf die Karte. Zoomen mit zwei Fingern!",
+    "rule3": "Je näher dran, desto mehr Punkte – bis zu 1.000 pro Runde.",
+    "rule4": "Im Foto-Modus siehst du nur ein Bild des Ortes. Viel Glück!",
+    "info": "{rounds} Runden · {time} Sekunden pro Ort"
+  },
+  "whereIs": "Wo liegt…",
+  "whereWas": "Wo wurde dieses Foto gemacht?",
+  "done": "{n}/{total} haben getippt",
+  "km": "{n} km",
+  "noGuesses": "Niemand hat getippt.",
+  "player": {
+    "tapMap": "Tippe auf die Karte, um deine Nadel zu setzen.",
+    "confirm": "Hier!",
+    "sent": "Nadel gesetzt!",
+    "zoomIn": "+",
+    "zoomOut": "−",
+    "distance": "{n} km daneben",
+    "noPin": "Du hast keine Nadel gesetzt."
+  },
+  "stats": {
+    "played": "Kartenraten gespielt",
+    "won": "Kartenraten gewonnen",
+    "guesses": "Nadeln gesetzt"
+  },
+  "ach": {
+    "bullseye": { "name": "Punktlandung", "desc": "Volle 1.000 Punkte in einer Runde." },
+    "navi": { "name": "Navi-Ersatz", "desc": "Einen Ort in Deutschland auf unter 10 km genau gefunden." },
+    "lost": { "name": "Verfahren", "desc": "Meilenweit danebengelegen – vermutlich auf dem falschen Kontinent." },
+    "cartographer": { "name": "Kartograf", "desc": "In jeder Runde mindestens 500 Punkte (mind. 5 Runden)." },
+    "globetrotter": { "name": "Globetrotter", "desc": "Kartenraten gegen mindestens 2 Gegner allein gewonnen." }
+  },
+  "errors": {
+    "noPlaces": "Keine Orte gefunden. Wähle mindestens eine Karte."
+  }
+}

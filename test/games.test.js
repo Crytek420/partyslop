@@ -266,3 +266,51 @@ test('wortverbot: explain, buzz, skip, team scores on the podium', { timeout: 60
   for (const ph of phones) ph.ws.close();
   host.close();
 });
+
+test('geo: projection, distance, points, built-in places', async () => {
+  const { projection, distanceKm, geoPoints, REGIONS } = await import('../server/geo.js');
+  const { loadPlaceSets } = await import('../server/games/geo/index.js');
+  const pr = projection('de');
+  const [x, y] = pr.toXY(13.405, 52.52);
+  const [lon, lat] = pr.toLonLat(x, y);
+  assert.ok(Math.abs(lon - 13.405) < 1e-9 && Math.abs(lat - 52.52) < 1e-9);
+  assert.ok(Math.abs(distanceKm(52.52, 13.405, 48.137, 11.575) - 504) < 5, 'Berlin–München ≈ 504 km');
+  assert.equal(geoPoints(0, 60), 1000);
+  assert.equal(geoPoints(60, 60), 500);
+  const sets = loadPlaceSets(null);
+  assert.deepEqual(sets.map((s) => s.region).sort(), ['de', 'europe', 'world']);
+  for (const s of sets) {
+    assert.deepEqual(s.errors, [], s.file);
+    assert.ok(s.places.length >= 50, s.title);
+  }
+  assert.equal(Object.keys(REGIONS).length, 3);
+});
+
+test('kartenraten: pins, distances, map image', { timeout: 30_000 }, async () => {
+  fs.mkdirSync(path.join(srv.tmp, 'content', 'kartenraten'), { recursive: true });
+  fs.writeFileSync(path.join(srv.tmp, 'content', 'kartenraten', 't.txt'), '@titel: Test-Orte\n@karte: de\nBerlin | 52.52 | 13.405 | Hauptstadt\nKaputt | 10 | 10\n');
+  const { host, phones } = await setupTable(srv, ['Geo1', 'Geo2']);
+  const schema = await schemaOf(host, 'geo');
+  const opt = schema.find((f) => f.key === 'sets').options.find((o) => o.label === 'Test-Orte');
+  assert.equal(opt.count, 1);
+  assert.equal(opt.errors, 1, 'place outside of the map is reported');
+  host.send({ t: 'start', gameId: 'geo', settings: { rounds: 1, guessTime: 30, mode: 'name', sets: [opt.value] } });
+  await host.game('intro');
+  host.send({ t: 'next' });
+  const g = await host.game('guess', () => true, 8000);
+  assert.equal(g.name, 'Berlin');
+  const img = await fetch(`${srv.P}${g.map.url}`);
+  assert.equal(img.headers.get('content-type'), 'image/png');
+  const { projection } = await import('../server/geo.js');
+  const [x, y] = projection('de').toXY(13.405, 52.52);
+  phones[0].ws.send({ t: 'game', a: 'pin', x, y });
+  phones[1].ws.send({ t: 'game', a: 'pin', x: 2, y: 0.5 }); // invalid
+  phones[1].ws.send({ t: 'game', a: 'pin', x: 0.5, y: 0.5 });
+  const rv = await host.game('reveal', () => true, 5000);
+  assert.equal(rv.results[0].pid, phones[0].pid);
+  assert.equal(rv.results[0].points, 1000);
+  assert.ok(rv.results[1].km > 50 && rv.results[1].points < 600);
+  host.send({ t: 'abort' });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});

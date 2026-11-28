@@ -8,5 +8,6 @@ import bluff from './bluff/index.js';
 import price from './price/index.js';
 import draw from './draw/index.js';
 import taboo from './taboo/index.js';
+import geo from './geo/index.js';
 
-export const games = new Map([quiz, poker, songs, whoami, bluff, price, draw, taboo].map((g) => [g.id, g]));
+export const games = new Map([quiz, poker, songs, whoami, bluff, price, draw, taboo, geo].map((g) => [g.id, g]));

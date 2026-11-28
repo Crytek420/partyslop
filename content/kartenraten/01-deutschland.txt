@@ -1,0 +1,63 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Deutschland
+@beschreibung: Städte, Kaffs und Sehenswürdigkeiten
+@icon: 🇩🇪
+@karte: de
+@reihenfolge: 1
+Berlin | 52.520 | 13.405 | Hauptstadt und größte Stadt Deutschlands
+Hamburg | 53.551 | 9.994 | Tor zur Welt
+München | 48.137 | 11.575 | Landeshauptstadt von Bayern
+Köln | 50.938 | 6.960 | Am Rhein, mit Dom | de:Kölner Dom
+Frankfurt am Main | 50.110 | 8.682 | Bankenmetropole in Hessen
+Stuttgart | 48.776 | 9.183 | Landeshauptstadt von Baden-Württemberg
+Düsseldorf | 51.227 | 6.773 | Landeshauptstadt von NRW
+Leipzig | 51.340 | 12.375 | Größte Stadt Sachsens
+Dortmund | 51.514 | 7.468 | Im Ruhrgebiet
+Bremen | 53.079 | 8.802 | Kleinstes Bundesland, mit Stadtmusikanten
+Dresden | 51.050 | 13.738 | Elbflorenz | de:Frauenkirche (Dresden)
+Hannover | 52.376 | 9.732 | Landeshauptstadt von Niedersachsen
+Nürnberg | 49.452 | 11.077 | Lebkuchen und Christkindlesmarkt
+Bielefeld | 52.030 | 8.532 | Gibt es wirklich!
+Wanne-Eickel | 51.531 | 7.165 | Heute ein Stadtteil von Herne
+Kiel | 54.323 | 10.123 | Landeshauptstadt von Schleswig-Holstein
+Rostock | 54.092 | 12.099 | Hansestadt an der Ostsee
+Flensburg | 54.784 | 9.437 | Hier stehen die Verkehrssünder-Punkte
+Westerland (Sylt) | 54.907 | 8.308 | Auf der Insel Sylt
+Konstanz | 47.660 | 9.175 | Am Bodensee
+Zugspitze | 47.421 | 10.985 | Höchster Berg Deutschlands (2.962 m) | de:Zugspitze
+Brocken | 51.800 | 10.617 | Höchster Berg im Harz | de:Brocken
+Schloss Neuschwanstein | 47.558 | 10.750 | Märchenschloss von König Ludwig II. | de:Schloss Neuschwanstein
+Passau | 48.574 | 13.461 | Dreiflüssestadt
+Freiburg im Breisgau | 47.999 | 7.842 | Im Südwesten, am Schwarzwald
+Saarbrücken | 49.240 | 6.997 | Landeshauptstadt des Saarlands
+Trier | 49.750 | 6.637 | Älteste Stadt Deutschlands | de:Porta Nigra
+Aachen | 50.776 | 6.084 | Ganz im Westen, mit Printen
+Görlitz | 51.153 | 14.987 | Östlichste Stadt Deutschlands
+Erfurt | 50.985 | 11.029 | Landeshauptstadt von Thüringen
+Magdeburg | 52.120 | 11.628 | Landeshauptstadt von Sachsen-Anhalt
+Potsdam | 52.391 | 13.064 | Landeshauptstadt von Brandenburg | de:Schloss Sanssouci
+Schwerin | 53.636 | 11.401 | Landeshauptstadt von Mecklenburg-Vorpommern | de:Schweriner Schloss
+Mainz | 49.993 | 8.247 | Landeshauptstadt von Rheinland-Pfalz
+Wiesbaden | 50.078 | 8.240 | Landeshauptstadt von Hessen
+Heidelberg | 49.399 | 8.672 | Mit Schlossruine am Neckar | de:Heidelberger Schloss
+Würzburg | 49.792 | 9.953 | Unterfranken, mit Residenz
+Regensburg | 49.013 | 12.102 | Steinerne Brücke über die Donau
+Augsburg | 48.371 | 10.898 | Mit der Fuggerei
+Ulm | 48.398 | 9.991 | Höchster Kirchturm der Welt | de:Ulmer Münster
+Kassel | 51.312 | 9.480 | Documenta-Stadt | de:Herkules (Kassel)
+Göttingen | 51.541 | 9.916 | Universitätsstadt mit Gänseliesel
+Münster | 51.961 | 7.626 | Fahrradstadt in Westfalen
+Lübeck | 53.866 | 10.686 | Marzipan und Holstentor | de:Holstentor
+Helgoland | 54.182 | 7.885 | Deutschlands einzige Hochseeinsel | de:Helgoland
+Bamberg | 49.898 | 10.902 | Rauchbier und Weltkulturerbe
+Bayreuth | 49.946 | 11.578 | Wagner-Festspiele
+Wolfsburg | 52.423 | 10.787 | VW-Stadt
+Jena | 50.927 | 11.586 | Universitätsstadt in Thüringen
+Cottbus | 51.756 | 14.333 | In der Lausitz
+Loreley | 50.139 | 7.729 | Sagenumwobener Felsen am Rhein | de:Loreley
+Kap Arkona | 54.678 | 13.433 | Nordspitze von Rügen | de:Kap Arkona
+Oberstdorf | 47.410 | 10.279 | Südlichste Gemeinde Deutschlands
+Emden | 53.367 | 7.207 | Ostfriesland
+Bonn | 50.737 | 7.098 | Ehemalige Bundeshauptstadt
+Weimar | 50.979 | 11.329 | Goethe und Schiller
+Oldenburg | 53.144 | 8.214 | Im Nordwesten Niedersachsens

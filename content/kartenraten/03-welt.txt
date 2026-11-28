@@ -1,0 +1,64 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Welt
+@beschreibung: Metropolen und Weltwunder
+@icon: 🌍
+@karte: world
+@reihenfolge: 3
+New York | 40.713 | -74.006 | Big Apple | de:Freiheitsstatue
+Los Angeles | 34.052 | -118.244 | Hollywood
+Rio de Janeiro | -22.907 | -43.173 | Zuckerhut und Copacabana | de:Cristo Redentor
+Buenos Aires | -34.604 | -58.382 | Hauptstadt Argentiniens
+Mexiko-Stadt | 19.433 | -99.133 | Hauptstadt Mexikos
+Kairo | 30.044 | 31.236 | Hauptstadt Ägyptens | de:Pyramiden von Gizeh
+Kapstadt | -33.925 | 18.424 | Am Tafelberg | de:Tafelberg (Südafrika)
+Nairobi | -1.292 | 36.822 | Hauptstadt Kenias
+Lagos | 6.524 | 3.379 | Größte Stadt Nigerias
+Moskau | 55.756 | 37.617 | Hauptstadt Russlands | de:Basilius-Kathedrale
+Peking | 39.904 | 116.407 | Hauptstadt Chinas | de:Verbotene Stadt
+Tokio | 35.676 | 139.650 | Hauptstadt Japans
+Seoul | 37.567 | 126.978 | Hauptstadt Südkoreas
+Mumbai | 19.076 | 72.878 | Bollywood
+Neu-Delhi | 28.614 | 77.209 | Hauptstadt Indiens
+Bangkok | 13.756 | 100.502 | Hauptstadt Thailands
+Singapur | 1.352 | 103.820 | Stadtstaat | de:Marina Bay Sands
+Jakarta | -6.208 | 106.846 | Hauptstadt Indonesiens
+Sydney | -33.869 | 151.209 | Mit Opernhaus | de:Sydney Opera House
+Perth | -31.951 | 115.861 | Westküste Australiens
+Auckland | -36.848 | 174.763 | Größte Stadt Neuseelands
+Honolulu | 21.307 | -157.858 | Auf Hawaii
+Anchorage | 61.218 | -149.900 | Größte Stadt Alaskas
+Vancouver | 49.283 | -123.121 | Westküste Kanadas
+Toronto | 43.653 | -79.383 | Größte Stadt Kanadas | de:CN Tower
+Havanna | 23.113 | -82.366 | Hauptstadt Kubas
+Lima | -12.046 | -77.043 | Hauptstadt Perus
+Santiago de Chile | -33.449 | -70.669 | Hauptstadt Chiles
+Bogotá | 4.711 | -74.072 | Hauptstadt Kolumbiens
+Dubai | 25.205 | 55.271 | Höchstes Gebäude der Welt | de:Burj Khalifa
+Teheran | 35.689 | 51.389 | Hauptstadt des Iran
+Machu Picchu | -13.163 | -72.545 | Inka-Ruinenstadt in den Anden | de:Machu Picchu
+Mount Everest | 27.988 | 86.925 | Höchster Berg der Welt | de:Mount Everest
+Uluru | -25.345 | 131.036 | Heiliger Berg mitten in Australien | de:Uluru
+Osterinsel | -27.149 | -109.425 | Die Moai-Statuen | de:Osterinsel
+Timbuktu | 16.774 | -3.007 | Wüstenstadt in Mali
+Ulaanbaatar | 47.886 | 106.906 | Hauptstadt der Mongolei
+Addis Abeba | 9.030 | 38.740 | Hauptstadt Äthiopiens
+Kinshasa | -4.441 | 15.266 | Hauptstadt der Demokratischen Republik Kongo
+Antananarivo | -18.879 | 47.508 | Hauptstadt Madagaskars
+Victoriafälle | -17.925 | 25.857 | Zwischen Sambia und Simbabwe | de:Victoriafälle
+Niagarafälle | 43.083 | -79.074 | An der Grenze USA/Kanada | de:Niagarafälle
+Grand Canyon | 36.107 | -112.113 | Schlucht in Arizona | de:Grand Canyon
+Las Vegas | 36.170 | -115.140 | Mitten in der Wüste Nevadas
+Galápagos-Inseln | -0.743 | -90.313 | Darwins Riesenschildkröten | de:Galápagos-Inseln
+Panama-Stadt | 8.983 | -79.517 | Am Panamakanal | de:Panamakanal
+Nuuk | 64.181 | -51.694 | Hauptstadt Grönlands
+Ushuaia | -54.801 | -68.303 | Südlichste Stadt der Welt
+Kathmandu | 27.717 | 85.324 | Hauptstadt Nepals
+Manila | 14.599 | 120.984 | Hauptstadt der Philippinen
+Hanoi | 21.028 | 105.854 | Hauptstadt Vietnams
+Petra | 30.329 | 35.444 | Felsenstadt in Jordanien | de:Petra (Jordanien)
+Taj Mahal | 27.175 | 78.042 | Grabmal in Agra | de:Taj Mahal
+Chichén Itzá | 20.684 | -88.568 | Maya-Pyramide in Mexiko | de:Chichén Itzá
+Wladiwostok | 43.116 | 131.886 | Endstation der Transsibirischen Eisenbahn
+Samarkand | 39.654 | 66.975 | Seidenstraße in Usbekistan | de:Registan
+Malé | 4.175 | 73.509 | Hauptstadt der Malediven
+Papeete | -17.535 | -149.570 | Auf Tahiti
