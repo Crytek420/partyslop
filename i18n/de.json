@@ -19,7 +19,21 @@
     "point": "1 Punkt",
     "seconds": "{n} s",
     "connecting": "Verbinde…",
-    "reconnecting": "Verbindung verloren – verbinde neu…"
+    "reconnecting": "Verbindung verloren – verbinde neu…",
+    "howTo": "So geht's",
+    "getReady": "Gleich geht's los!",
+    "watchScreen": "Schau auf den großen Bildschirm.",
+    "standings": "Zwischenstand",
+    "finalStandings": "Endstand",
+    "wait": "Gleich geht's weiter…",
+    "send": "Abschicken",
+    "sent": "Abgeschickt!",
+    "waitOthers": "Warte auf die anderen…",
+    "tooLate": "Zeit abgelaufen!",
+    "round": "Runde {n}/{total}",
+    "audience": "Publikum",
+    "censored": "zensiert",
+    "censor": "Zensieren"
   },
   "start": {
     "press": "PRESS START",
@@ -46,7 +60,12 @@
     "muteSfx": "Soundeffekte an/aus",
     "muteMusic": "Musik an/aus",
     "sfxOff": "Soundeffekte sind aus – klicken zum Einschalten",
-    "musicOff": "Musik ist aus – klicken zum Einschalten"
+    "musicOff": "Musik ist aus – klicken zum Einschalten",
+    "teamCount": "{n} Teams",
+    "shuffleTeams": "Mischen",
+    "noTeam": "Zuschauer",
+    "vip": "VIP – steuert per Handy",
+    "watching": "schaut nur zu"
   },
   "admin": {
     "title": "Profile verwalten",
@@ -57,7 +76,12 @@
     "kick": "Abmelden",
     "revokeAll": "Alle Geräte abmelden",
     "revokeAllHint": "Alle Handys müssen sich danach mit dem neuen Code neu anmelden. Profile bleiben erhalten.",
-    "empty": "Noch keine Profile."
+    "empty": "Noch keine Profile.",
+    "vipMake": "VIP",
+    "vipRemove": "VIP entfernen",
+    "pin": "PIN",
+    "badPin": "Die PIN muss aus 4 bis 8 Ziffern bestehen.",
+    "vipHint": "VIP-Profile steuern das Spiel per Handy (Spiel wählen, starten, überspringen). Sie sind durch eine PIN geschützt und tauchen nicht in der Profilauswahl auf – Login über „VIP-Login“ mit Name + PIN."
   },
   "game": {
     "abort": "Spiel abbrechen",
@@ -70,7 +94,8 @@
     "tie": "Unentschieden an der Spitze!",
     "noWinner": "Kein Gewinner diesmal!",
     "place": "Platz {n}",
-    "toStats": "Statistiken ▶"
+    "toStats": "Statistiken ▶",
+    "teamWins": "{name} gewinnt!"
   },
   "statsScreen": {
     "title": "Statistiken & Erfolge",
@@ -86,11 +111,26 @@
   },
   "core": {
     "ach": {
-      "first_game": { "name": "Frischling", "desc": "Dein erstes Spiel gespielt." },
-      "first_win": { "name": "Erster Sieg", "desc": "Ein Spiel gewonnen (mit mindestens 2 Spielern)." },
-      "games_10": { "name": "Stammgast", "desc": "10 Spiele gespielt." },
-      "wins_10": { "name": "Seriensieger", "desc": "10 Spiele gewonnen." },
-      "games_50": { "name": "Party-Urgestein", "desc": "50 Spiele gespielt." }
+      "first_game": {
+        "name": "Frischling",
+        "desc": "Dein erstes Spiel gespielt."
+      },
+      "first_win": {
+        "name": "Erster Sieg",
+        "desc": "Ein Spiel gewonnen (mit mindestens 2 Spielern)."
+      },
+      "games_10": {
+        "name": "Stammgast",
+        "desc": "10 Spiele gespielt."
+      },
+      "wins_10": {
+        "name": "Seriensieger",
+        "desc": "10 Spiele gewonnen."
+      },
+      "games_50": {
+        "name": "Party-Urgestein",
+        "desc": "50 Spiele gespielt."
+      }
     }
   },
   "player": {
@@ -132,7 +172,18 @@
     "resultScore": "{n} Punkte",
     "earned": "Erfolge in diesem Spiel",
     "uploadFailed": "Bild konnte nicht gespeichert werden.",
-    "kicked": "Du wurdest abgemeldet."
+    "kicked": "Du wurdest abgemeldet.",
+    "vipLogin": "VIP-Login",
+    "vipHint": "VIP-Profile sind mit einer PIN geschützt. Der Host vergibt sie im Profil-Menü am Fernseher.",
+    "pin": "PIN",
+    "badPin": "Name oder PIN falsch.",
+    "vipOnly": "Dieses Profil ist ein VIP-Profil – bitte über „VIP-Login“ anmelden.",
+    "pickTeam": "Wähle dein Team",
+    "watchOnly": "Nur zuschauen",
+    "playAgain": "Doch mitspielen",
+    "watchingLobby": "Du schaust zu",
+    "nextGame": "Nächstes Spiel: {name}",
+    "audience": "Du bist im Publikum. Lehn dich zurück!"
   },
   "editor": {
     "title": "Gesicht ausschneiden",
@@ -147,6 +198,22 @@
   "errors": {
     "notEnoughPlayers": "Mindestens {n} Spieler nötig!",
     "startFailed": "Spiel konnte nicht gestartet werden: {msg}",
-    "generic": "Da ist etwas schiefgelaufen."
+    "generic": "Da ist etwas schiefgelaufen.",
+    "notEnoughForTeams": "Für die Teams sind mindestens {n} Spieler nötig!"
+  },
+  "teams": {
+    "names": {
+      "0": "Team Rot",
+      "1": "Team Blau",
+      "2": "Team Grün",
+      "3": "Team Gelb"
+    }
+  },
+  "remote": {
+    "title": "Fernbedienung",
+    "sound": "Ton am Fernseher",
+    "music": "Musik an/aus",
+    "sfx": "Effekte an/aus",
+    "pressForSound": "Für Ton einmal eine Taste drücken oder klicken"
   }
 }

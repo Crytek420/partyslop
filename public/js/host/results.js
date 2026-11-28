@@ -92,7 +92,13 @@ export function mountPodium(el, api, view) {
     if (!alive) return;
     const winners = ranking.filter((r) => r.rank === 1);
     for (const w of winners) slots.get(w).slot.classList.add('show');
-    winnerText.textContent = winners.length > 1 ? t('podium.tie') : t('podium.winner', { name: api.player(winners[0].id).name });
+    const bestTeam = view.teams?.length ? [...view.teams].sort((a, b) => b.score - a.score) : null;
+    if (bestTeam && bestTeam[0].score !== bestTeam[1]?.score) {
+      winnerText.textContent = t('podium.teamWins', { name: bestTeam[0].name });
+      winnerText.style.color = bestTeam[0].color;
+    } else {
+      winnerText.textContent = winners.length > 1 ? t('podium.tie') : t('podium.winner', { name: api.player(winners[0].id).name });
+    }
     winnerText.classList.add('pop-in');
     await sleep(500);
     if (!alive) return;

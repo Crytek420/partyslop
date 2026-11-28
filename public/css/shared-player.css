@@ -1,0 +1,74 @@
+/* ============================================ phone: teams, VIP, remote + shared game widgets */
+
+.p-header .row { gap: 10px; }
+.remote-btn { padding: 6px 8px; margin: 2px; }
+.vip-login-btn { margin-top: 18px; }
+
+/* lobby: team picker */
+.team-picker { width: 100%; }
+.team-btns { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.team-btn { justify-content: space-between; color: var(--line); text-shadow: none; opacity: .65; }
+.team-btn.on { opacity: 1; --bc: #fff; }
+.team-faces { display: flex; gap: 3px; flex-wrap: wrap; }
+
+/* VIP remote */
+.remote h2 { color: var(--yellow); font-size: 14px; }
+.remote .btn.block { margin-top: 10px; }
+.remote-code { display: flex; align-items: center; gap: 10px; }
+.remote-code b { font-family: var(--title); font-size: 18px; color: var(--yellow); letter-spacing: .2em; }
+.remote-games { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.remote-game { display: flex; align-items: center; gap: 8px; border: 0; color: inherit; font-size: 1em; text-align: left; cursor: pointer; }
+.remote-game.selected { --bc: var(--yellow); background: var(--panel3); }
+.settings { display: flex; flex-direction: column; gap: 8px; }
+.setting-row { display: flex; flex-direction: column; gap: 4px; }
+.setting-row > label { font-family: var(--title); font-size: 9px; color: var(--muted); }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper .val { font-family: var(--title); font-size: 12px; min-width: 4.5em; text-align: center; }
+.sets-head { display: flex; align-items: center; gap: 6px; }
+.sets-head label { font-family: var(--title); font-size: 9px; color: var(--muted); flex: 1; }
+.sets-grid { display: flex; flex-direction: column; }
+.sets-grid .set-title { flex: 1; min-width: 0; }
+.sets-grid .set-title small { display: none; }
+.setting-info { color: var(--muted); font-size: .9em; }
+.chip.custom { background: var(--purple); }
+.chip.error { background: var(--red); }
+
+/* -------------------------------------------------------------- shared game widgets */
+.g-pintro { gap: 14px; }
+.tbar { display: flex; align-items: center; gap: 8px; flex: none; margin: 4px; }
+.tbar-track { flex: 1; height: 8px; background: var(--line); }
+.tbar-fill { height: 100%; width: 100%; background: var(--cyan); }
+.tbar-label { font-family: var(--title); font-size: 12px; color: var(--yellow); min-width: 2em; text-align: right; }
+.g-top { font-family: var(--title); font-size: 10px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.g-col { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+.g-prompt { font-size: 1.2em; line-height: 1.2; }
+
+/* text input with counter */
+.text-entry { display: flex; flex-direction: column; gap: 6px; }
+.text-entry textarea.input { resize: none; min-height: 3.2em; line-height: 1.1; }
+.text-entry .te-row { display: flex; align-items: center; gap: 8px; }
+.text-entry .te-count { color: var(--muted); font-size: .85em; flex: 1; }
+.text-entry .te-count.warn { color: var(--orange); }
+.text-entry .te-err { color: var(--red); min-height: 1em; }
+
+/* choice list (voting) */
+.choices { display: flex; flex-direction: column; gap: 6px; }
+.choice { display: flex; align-items: center; gap: 10px; border: 0; color: inherit; font-size: 1.1em; text-align: left; cursor: pointer; background: var(--panel2); }
+.choice:active:not(:disabled) { transform: translateY(2px); }
+.choice.on { background: var(--yellow); color: var(--line); --bc: #fff; }
+.choice:disabled { opacity: .45; cursor: not-allowed; }
+.choice .ck { font-family: var(--title); font-size: 10px; width: 1.6em; text-align: center; }
+
+/* team chip */
+.team-chip { font-family: var(--title); font-size: 9px; color: var(--line); background: var(--team); padding: 4px 6px; }
+
+/* pixel drawing canvas */
+.draw-canvas { image-rendering: pixelated; image-rendering: crisp-edges; background: #fff; display: block; touch-action: none; width: 100%; height: auto; box-shadow: 0 0 0 3px var(--line), 0 0 0 6px var(--panel3); margin: 6px auto; }
+.draw-tools { display: flex; flex-direction: column; gap: 6px; }
+.draw-palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.draw-swatch { aspect-ratio: 1; border: 0; padding: 0; cursor: pointer; box-shadow: 0 0 0 2px var(--line); }
+.draw-swatch.on { box-shadow: 0 0 0 2px var(--line), 0 0 0 5px var(--yellow); z-index: 1; }
+.draw-row { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.draw-row .btn { flex: 1; padding: 8px 4px; min-width: 0; }
+.draw-row .btn.on { background: var(--yellow); color: var(--line); text-shadow: none; }
+.draw-size { display: inline-block; background: currentColor; }

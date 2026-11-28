@@ -61,3 +61,19 @@ export class Auth {
     this.store.save();
   }
 }
+
+/** VIP PINs (4–8 digits) are stored as salted scrypt hashes. */
+export const PIN_RE = /^\d{4,8}$/;
+
+export function hashPin(pin) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(String(pin), salt, 32).toString('hex');
+  return { salt, hash };
+}
+
+export function verifyPin(pin, rec) {
+  if (!rec?.salt || !rec?.hash || !PIN_RE.test(String(pin ?? ''))) return false;
+  const a = crypto.scryptSync(String(pin), rec.salt, 32);
+  const b = Buffer.from(rec.hash, 'hex');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}

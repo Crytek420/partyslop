@@ -1,7 +1,9 @@
 import { h, clear } from '../common/dom.js';
+import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
+import { confirmBtn } from '../common/ui.js';
 
 /**
- * Lobby: join info (QR + code), connected players, game selection & settings, admin modal.
+ * Lobby: join info (QR + code), connected players (or teams), game selection & settings, admin modal.
  */
 export function mountLobby(el, api) {
   const { t, audio, avatarEl, faceEl, emojiImg } = api;
@@ -36,7 +38,8 @@ export function mountLobby(el, api) {
   // ------------------------------------------------------------- right
   const playersGrid = h('div.players-grid');
   const playersCount = h('span.muted');
-  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), playersCount), playersGrid);
+  const teamTools = h('div.team-tools');
+  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), teamTools, playersCount), playersGrid);
 
   const picker = h('div.game-picker');
   const settingsEl = h('div.settings');
@@ -51,20 +54,53 @@ export function mountLobby(el, api) {
   el.append(left, h('div.right', playersPanel, gamePanel));
 
   // ------------------------------------------------------------ render
+  function playerAvatar(p, scale) {
+    const a = avatarEl(p, { pose: p.watching ? 'disappointed' : 'idle', scale, name: true, cls: p.watching ? 'watching' : '' });
+    if (!shownPlayers.has(p.id)) a.classList.add('pop-in');
+    a.querySelector('.avatar-body').style.animationDelay = `${-Math.random() * 1.4}s`;
+    if (p.vip) a.append(h('div.vip-badge', { title: t('lobby.vip') }, emojiImg('⭐', 18)));
+    if (p.watching) a.append(h('div.watch-badge', { title: t('lobby.watching') }, emojiImg('👀', 20)));
+    return a;
+  }
+
   function renderPlayers() {
     const list = room.players.filter((p) => p.online);
-    playersCount.textContent = String(list.length);
+    const playing = list.filter((p) => !p.watching);
+    playersCount.textContent = playing.length === list.length ? String(list.length) : `${playing.length} + ${list.length - playing.length} 👀`;
     clear(playersGrid);
+    clear(teamTools);
     if (!list.length) {
       playersGrid.append(h('div.empty.blink', t('lobby.noPlayers')));
     }
     const n = list.length;
-    const scale = n <= 4 ? 4 : n <= 8 ? 3 : 2;
-    for (const p of list) {
-      const a = avatarEl(p, { pose: 'idle', scale, name: true });
-      if (!shownPlayers.has(p.id)) a.classList.add('pop-in');
-      a.querySelector('.avatar-body').style.animationDelay = `${-Math.random() * 1.4}s`;
-      playersGrid.append(a);
+    const teams = room.teams;
+    if (teams?.enabled && list.length) {
+      playersGrid.classList.add('teams');
+      teamTools.append(
+        h('div.stepper',
+          h('button.btn.ghost.icon.small', { onclick: () => api.send({ t: 'teamCount', n: teams.count - 1 }), disabled: teams.count <= teams.min }, '−'),
+          h('span.val', t('lobby.teamCount', { n: teams.count })),
+          h('button.btn.ghost.icon.small', { onclick: () => api.send({ t: 'teamCount', n: teams.count + 1 }), disabled: teams.count >= teams.max }, '+')),
+        h('button.btn.ghost.small', { onclick: () => { audio.click(); api.send({ t: 'shuffleTeams' }); } }, emojiImg('🎲', 18), t('lobby.shuffleTeams')));
+      const cols = teams.list.map((tm) => h('div.team-col', { style: { '--team': tm.color } }, h('div.team-name', tm.name)));
+      const free = h('div.team-col.free', h('div.team-name', t('lobby.noTeam')));
+      const scale = n <= 6 ? 3 : 2;
+      for (const p of list) {
+        const a = playerAvatar(p, scale);
+        // click moves a player to the next team
+        a.addEventListener('click', () => {
+          audio.click();
+          api.send({ t: 'setTeam', pid: p.id, team: p.team === null ? 0 : (p.team + 1) % teams.count });
+        });
+        const col = p.watching ? free : cols[p.team] || free;
+        col.append(a);
+      }
+      playersGrid.append(...cols);
+      if (free.childElementCount > 1) playersGrid.append(free);
+    } else {
+      playersGrid.classList.remove('teams');
+      const scale = n <= 4 ? 4 : n <= 8 ? 3 : 2;
+      for (const p of list) playersGrid.append(playerAvatar(p, scale));
     }
     shownPlayers = new Set(list.map((p) => p.id));
   }
@@ -85,86 +121,22 @@ export function mountLobby(el, api) {
     const gid = room.selectedGame;
     const schema = schemas[gid];
     const keepScroll = settingsEl.scrollTop;
-    clear(settingsEl);
     requestAnimationFrame(() => { settingsEl.scrollTop = keepScroll; });
     if (!schema) {
-      settingsEl.append(h('div.muted.blink', t('common.loading')));
+      clear(settingsEl).append(h('div.muted.blink', t('common.loading')));
       return;
     }
-    const vals = values[gid];
-    for (const f of schema) {
-      const label = t(`${gid}.settings.${f.key}`);
-      if (f.type === 'number') {
-        const val = h('div.val');
-        const show = () => { val.textContent = `${vals[f.key]}${f.unit ? ` ${f.unit}` : ''}`; };
-        const change = (d) => {
-          audio.click();
-          vals[f.key] = Math.min(f.max, Math.max(f.min, vals[f.key] + d * (f.step || 1)));
-          show();
-        };
-        show();
-        settingsEl.append(h('div.setting-row', h('label', label), h('div.stepper',
-          h('button.btn.ghost.icon', { onclick: () => change(-1) }, '−'),
-          val,
-          h('button.btn.ghost.icon', { onclick: () => change(1) }, '+'))));
-      } else if (f.type === 'select') {
-        const row = h('div.stepper.wrap');
-        const draw = () => {
-          clear(row);
-          for (const o of f.options) {
-            row.append(h(`button.btn.small${vals[f.key] === o.value ? '.selected' : '.ghost'}`, {
-              title: o.desc || '',
-              onclick: () => { audio.click(); vals[f.key] = o.value; draw(); },
-            }, o.icon ? emojiImg(o.icon, 20) : null, o.label));
-          }
-        };
-        draw();
-        settingsEl.append(h('div.setting-row', h('label', label), row));
-      } else if (f.type === 'info') {
-        settingsEl.append(h(`div.setting-info${f.warn ? '.warn' : ''}`, f.icon ? emojiImg(f.icon, 22) : null, h('span', f.text)));
-      } else if (f.type === 'multi') {
-        const grid = h('div.sets-grid');
-        const draw = () => {
-          clear(grid);
-          for (const o of f.options) {
-            const on = vals[f.key].includes(o.value);
-            grid.append(h(`div.check${on ? '.on' : ''}`, {
-              title: o.desc || '',
-              onclick: () => {
-                audio.click();
-                vals[f.key] = on ? vals[f.key].filter((x) => x !== o.value) : [...vals[f.key], o.value];
-                draw();
-                updateStart();
-              },
-            },
-            h('div.box'),
-            o.icon ? emojiImg(o.icon, 28) : null,
-            h('div.set-title', o.label, h('small', o.desc || '')),
-            o.custom ? h('span.chip.custom', t('lobby.custom')) : null,
-            o.errors ? h('span.chip.error', { title: t('lobby.fileErrors', { n: o.errors }) }, '!') : null,
-            o.badge ? h('span.chip', { title: o.badgeTitle || '' }, o.badge) : o.count != null ? h('span.chip', String(o.count)) : null));
-          }
-        };
-        draw();
-        settingsEl.append(h('div.sets-head',
-          h('label', label),
-          h('button.btn.ghost.small', { onclick: () => { vals[f.key] = f.options.map((o) => o.value); draw(); updateStart(); } }, t('lobby.all')),
-          h('button.btn.ghost.small', { onclick: () => { vals[f.key] = []; draw(); updateStart(); } }, t('lobby.none'))), grid);
-      }
-    }
+    settingsForm(settingsEl, gid, schema, values[gid], { click: () => audio.click(), onChange: updateStart });
     updateStart();
   }
 
   function updateStart() {
     if (!room) return;
     const g = room.games.find((x) => x.id === room.selectedGame);
-    const online = room.players.filter((p) => p.online).length;
+    const online = room.players.filter((p) => p.online && !p.watching).length;
     let ok = !!g && online >= g.minPlayers;
     startHint.textContent = g && online < g.minPlayers ? t('lobby.needPlayers', { n: g.minPlayers }) : '';
-    const schema = schemas[room.selectedGame];
-    if (schema) {
-      for (const f of schema) if (f.type === 'multi' && !values[room.selectedGame][f.key].length) ok = false;
-    } else ok = false;
+    if (!settingsValid(schemas[room.selectedGame], values[room.selectedGame])) ok = false;
     startBtn.disabled = !ok;
   }
 
@@ -183,6 +155,7 @@ export function mountLobby(el, api) {
       h('div.panel.modal',
         h('div.modal-head', h('h2', t('admin.title')), h('button.btn.ghost.small', { onclick: closeAdmin }, t('common.close'))),
         body,
+        h('div.muted.admin-vip-hint', emojiImg('⭐', 18), t('admin.vipHint')),
         h('div.row', { style: { marginTop: '1.5vh' } },
           confirmBtn('btn.red.small', t('admin.revokeAll'), () => api.send({ t: 'revokeAll' })),
           h('div.muted', { style: { fontSize: '1rem' } }, t('admin.revokeAllHint')))));
@@ -194,21 +167,25 @@ export function mountLobby(el, api) {
     adminModal?.remove();
     adminModal = null;
   }
-  function confirmBtn(cls, label, fn) {
-    const b = h(`button.${cls}`, {
+
+  /** VIP: a PIN protects the profile, the phone becomes a remote control. */
+  function vipControls(p) {
+    if (p.vip) {
+      return h('div.row.vip-ctl', h('span.chip.vip', emojiImg('⭐', 16), 'VIP'),
+        confirmBtn('btn.ghost.small', t('admin.vipRemove'), () => api.send({ t: 'setVip', id: p.id, pin: null })));
+    }
+    const pin = h('input.input.pin-input', { inputmode: 'numeric', maxlength: '8', placeholder: t('admin.pin'), autocomplete: 'off' });
+    pin.addEventListener('input', () => { pin.value = pin.value.replace(/\D/g, ''); });
+    return h('div.row.vip-ctl', pin, h('button.btn.small.yellow', {
       onclick: () => {
-        if (b.dataset.sure) {
-          fn();
-          b.textContent = label;
-          delete b.dataset.sure;
+        if (!/^\d{4,8}$/.test(pin.value)) {
+          pin.classList.add('shake');
+          setTimeout(() => pin.classList.remove('shake'), 400);
           return;
         }
-        b.dataset.sure = '1';
-        b.textContent = t('common.sure');
-        setTimeout(() => { if (b.dataset.sure) { delete b.dataset.sure; b.textContent = label; } }, 3000);
+        api.send({ t: 'setVip', id: p.id, pin: pin.value });
       },
-    }, label);
-    return b;
+    }, emojiImg('⭐', 16), t('admin.vipMake')));
   }
 
   return {
@@ -243,13 +220,7 @@ export function mountLobby(el, api) {
       if (values[m.gameId]) {
         const v = values[m.gameId];
         for (const f of m.schema) if (v[f.key] === undefined && f.default !== undefined) v[f.key] = f.default;
-      } else {
-        const v = {};
-        for (const f of m.schema) if (f.type !== 'info') v[f.key] = m.values?.[f.key] ?? f.default;
-        // drop sets that no longer exist
-        for (const f of m.schema) if (f.type === 'multi') v[f.key] = v[f.key].filter((x) => f.options.some((o) => o.value === x));
-        values[m.gameId] = v;
-      }
+      } else values[m.gameId] = initialValues(m.schema, m.values);
       if (room?.selectedGame === m.gameId) renderSettings();
     },
     onProfiles(list) {
@@ -262,6 +233,7 @@ export function mountLobby(el, api) {
           h('div.pname', p.name),
           h('div', h('span', { class: `dot${p.online ? ' on' : ''}` }), p.online ? t('admin.online') : t('admin.offline')),
           h('div.muted', t('admin.games', { n: p.gamesPlayed })),
+          vipControls(p),
           confirmBtn('btn.ghost.small', t('admin.kick'), () => api.send({ t: 'kick', id: p.id })),
           confirmBtn('btn.red.small', t('admin.delete'), () => api.send({ t: 'deleteProfile', id: p.id }))));
       }

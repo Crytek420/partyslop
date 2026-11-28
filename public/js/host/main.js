@@ -5,6 +5,7 @@ import { audio } from '../common/audio.js';
 import { avatarEl, faceEl, emojiImg, emoteImg, crownEl, chipStack } from '../common/pixel.js';
 import { mountLobby } from './lobby.js';
 import { mountPodium, mountStats } from './results.js';
+import { confirmBtn } from '../common/ui.js';
 
 await loadI18n();
 
@@ -59,19 +60,7 @@ function updateMute() {
 }
 updateMute();
 const skipBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: 'next' }) }, t('game.skip'));
-const abortBtn = h('button.btn.red.small', {
-  onclick: () => {
-    if (abortBtn.dataset.sure) {
-      ws.send({ t: 'abort' });
-      delete abortBtn.dataset.sure;
-      abortBtn.textContent = t('game.abort');
-    } else {
-      abortBtn.dataset.sure = '1';
-      abortBtn.textContent = t('common.sure');
-      setTimeout(() => { delete abortBtn.dataset.sure; abortBtn.textContent = t('game.abort'); }, 3000);
-    }
-  },
-}, t('game.abort'));
+const abortBtn = confirmBtn('btn.red.small', t('game.abort'), () => ws.send({ t: 'abort' }));
 skipBtn.classList.add('hidden');
 abortBtn.classList.add('hidden');
 const topbar = h('div.topbar', skipBtn, abortBtn, musicBtn, sfxBtn);
@@ -157,6 +146,27 @@ function mountStart(el) {
   return { destroy: () => window.removeEventListener('keydown', go) };
 }
 
+// A TV browser may never get a click: the VIP remote wakes the screen up, and the first key press
+// or click at any time unlocks sound (browsers only allow audio after a user gesture).
+const unlockAudio = () => audio.unlock();
+window.addEventListener('keydown', unlockAudio);
+window.addEventListener('pointerdown', unlockAudio);
+
+function onRemote(cmd) {
+  if (!state.started) {
+    state.started = true;
+    render();
+    if (!audio.ready) toast(t('remote.pressForSound'), { icon: emojiImg('🔇', 28), ms: 6000 });
+  }
+  if (cmd === 'music') {
+    audio.setMusicMuted(!audio.musicMuted);
+    updateMute();
+  } else if (cmd === 'sfx') {
+    audio.setSfxMuted(!audio.sfxMuted);
+    updateMute();
+  }
+}
+
 // ------------------------------------------------------------- messages
 
 function onMessage(m) {
@@ -192,6 +202,9 @@ function onMessage(m) {
       break;
     case 'gameEvent':
       current.inst?.onEvent?.(m.data);
+      break;
+    case 'remote':
+      onRemote(m.cmd);
       break;
     case 'error':
       toast(t(m.key, m.params || {}), { cls: 'err', icon: emojiImg('⚠️', 28) });

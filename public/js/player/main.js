@@ -3,6 +3,7 @@ import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
 import { avatarEl, faceEl, emojiImg, emoteImg } from '../common/pixel.js';
 import { cutoutEditor } from './editor.js';
+import { createRemote } from './remote.js';
 
 await loadI18n();
 
@@ -42,10 +43,14 @@ const main = h('main.p-main');
 const emoteBar = h('nav.emote-bar.hidden');
 app.append(header, main, emoteBar);
 
+const remote = createRemote({ send: (m) => state.ws?.send(m), room: () => state.room });
+
 function setHeader(withProfile) {
   clear(header).append(h('div.p-logo', t('app.name')));
   if (withProfile && state.me) {
-    header.append(h('button.profile-btn', { onclick: openProfileSheet, 'aria-label': t('player.stats') }, faceEl(state.me, 40)));
+    header.append(h('div.row',
+      state.me.vip ? h('button.btn.yellow.small.remote-btn', { onclick: () => remote.open(), 'aria-label': t('remote.title') }, emojiImg('🎮', 22)) : null,
+      h('button.profile-btn', { onclick: openProfileSheet, 'aria-label': t('player.stats') }, faceEl(state.me, 40))));
   }
 }
 
@@ -127,7 +132,7 @@ async function showProfilePicker() {
       onclick: async () => {
         const c = await call('POST', '/api/profile/claim', { id: p.id });
         if (!c.ok) {
-          toast(t(c.error === 'taken' ? 'player.taken' : 'errors.generic'), { cls: 'err' });
+          toast(t(c.error === 'taken' ? 'player.taken' : c.error === 'vip' ? 'player.vipOnly' : 'errors.generic'), { cls: 'err' });
           showProfilePicker();
           return;
         }
@@ -141,7 +146,39 @@ async function showProfilePicker() {
     h('h2', t('player.whoAreYou')),
     h('div.muted', t('player.pickProfile')),
     h('button.btn.block.yellow', { onclick: () => showProfileEditor('create') }, t('player.newProfile')),
-    list));
+    list,
+    h('button.btn.block.ghost.vip-login-btn', { onclick: showVipLogin }, emojiImg('⭐', 18), t('player.vipLogin'))));
+}
+
+// =============================================================== VIP login
+
+/** VIP profiles are hidden from the list above; they are taken with name + PIN. */
+function showVipLogin() {
+  const name = h('input.input', { maxlength: '16', placeholder: t('player.namePlaceholder'), autocomplete: 'username' });
+  const pin = h('input.input.code-input', { type: 'password', inputmode: 'numeric', maxlength: '8', placeholder: '••••', autocomplete: 'current-password' });
+  const err = h('div.err');
+  const submit = async () => {
+    err.textContent = '';
+    const r = await call('POST', '/api/profile/vip', { name: name.value.trim(), pin: pin.value });
+    if (!r.ok) {
+      err.textContent = t(r.error === 'too_many' ? 'player.tooMany' : 'player.badPin');
+      pin.value = '';
+      vibrate(120);
+      return;
+    }
+    state.me = r.profile;
+    startPlaying();
+  };
+  pin.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+  screen(h('div.col',
+    h('h2', emojiImg('⭐', 22), ` ${t('player.vipLogin')}`),
+    h('div.muted', t('player.vipHint')),
+    h('label.lbl', t('player.name')), name,
+    h('label.lbl', t('player.pin')), pin,
+    err,
+    h('button.btn.block.yellow', { onclick: submit }, t('player.join')),
+    h('button.btn.block.ghost', { onclick: showProfilePicker }, t('common.back'))));
+  setTimeout(() => name.focus(), 100);
 }
 
 // ============================================================ profile editor
@@ -342,16 +379,26 @@ function onMessage(m) {
     case 'room': {
       state.room = m;
       const me = m.players.find((p) => p.id === state.me?.id);
-      if (me && (me.name !== state.me.name || me.avatar !== state.me.avatar || me.color !== state.me.color)) {
+      if (me && (me.name !== state.me.name || me.avatar !== state.me.avatar || me.color !== state.me.color || me.vip !== state.me.vip)) {
         state.me = me;
         setHeader(true);
       }
       if (state.view?.screen === 'lobby') renderView();
+      remote.onRoom();
       break;
     }
     case 'view':
       state.view = m.view;
       renderView();
+      break;
+    case 'gameEvent':
+      current.inst?.onEvent?.(m.data);
+      break;
+    case 'settings':
+      remote.onSettings(m);
+      break;
+    case 'error':
+      toast(t(m.key, m.params || {}), { cls: 'err', icon: emojiImg('⚠️', 24) });
       break;
     case 'achievement':
       vibrate([60, 40, 60]);
@@ -382,7 +429,9 @@ const gameModules = new Map();
 const gameApi = {
   send: (msg) => state.ws?.send({ t: 'game', ...msg }),
   me: () => state.me,
-  player: (pid) => state.room?.players.find((p) => p.id === pid) || null,
+  player: (pid) => state.room?.players.find((p) => p.id === pid) || { id: pid, name: '?', color: '#888888', avatar: null },
+  room: () => state.room,
+  audience: false,
   t,
   fmt,
   points,
@@ -412,16 +461,35 @@ async function renderView() {
     current.inst?.destroy?.();
     current = { key: 'lobby', inst: {} };
     const online = state.room?.players.filter((p) => p.online).length || 1;
+    const mine = state.room?.players.find((p) => p.id === state.me.id);
+    const watching = !!mine?.watching;
+    const teams = state.room?.teams;
+    const game = state.room?.selectedName ? { name: state.room.selectedName } : null;
+    let teamPicker = null;
+    if (teams?.enabled && !watching) {
+      teamPicker = h('div.panel.team-picker',
+        h('div.lbl', t('player.pickTeam')),
+        h('div.team-btns', teams.list.map((tm) => {
+          const members = state.room.players.filter((p) => p.online && p.team === tm.id && !p.watching);
+          return h(`button.btn.team-btn${mine?.team === tm.id ? '.on' : ''}`, {
+            style: { background: tm.color },
+            onclick: () => { vibrate(10); state.ws?.send({ t: 'team', team: tm.id }); },
+          }, h('span', tm.name), h('span.team-faces', members.map((p) => faceEl(p, 20))));
+        })));
+    }
     screen(h('div.p-center.lobby-view',
-      avatarEl(state.me, { pose: 'idle', scale: 6 }),
+      avatarEl(state.me, { pose: watching ? 'disappointed' : 'idle', scale: 6 }),
       h('h2.title', state.me.name),
-      h('div.big', t('player.inLobby')),
-      h('div.muted', t('player.waitHost')),
-      h('div.chip', t('player.playersOnline', { n: online }))));
+      h('div.big', t(watching ? 'player.watchingLobby' : 'player.inLobby')),
+      h('div.muted', game ? t('player.nextGame', { name: game.name }) : t('player.waitHost')),
+      teamPicker,
+      h('div.chip', t('player.playersOnline', { n: online })),
+      h(`button.btn.small${watching ? '.yellow' : '.ghost'}`, { onclick: () => state.ws?.send({ t: 'watch', on: !watching }) },
+        emojiImg('👀', 18), t(watching ? 'player.playAgain' : 'player.watchOnly'))));
   } else if (v.screen === 'spectate') {
     leaveView();
     current = { key: 'spectate', inst: {} };
-    screen(h('div.p-center', emojiImg('🍿', 96), h('div.big', t('player.spectate'))));
+    screen(h('div.p-center', emojiImg('🍿', 96), h('div.big', t(v.audience ? 'player.audience' : 'player.spectate'))));
   } else if (v.screen === 'result') {
     leaveView();
     current = { key: 'result', inst: {} };
@@ -430,7 +498,9 @@ async function renderView() {
     if (!gameModules.has(v.game)) gameModules.set(v.game, import(`/games/${v.game}/player.js`));
     const mod = await gameModules.get(v.game);
     if (s !== seq) return;
-    mountView(`game:${v.game}`, (el) => mod.mount(el, gameApi)).update?.(v.data);
+    // audience members get the same game module with api.audience = true
+    const aud = !!v.audience;
+    mountView(`game:${v.game}${aud ? ':audience' : ''}`, (el) => mod.mount(el, { ...gameApi, audience: aud })).update?.(v.data);
   }
 }
 

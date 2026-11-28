@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { sendJson, readJson, readBody, clientIp, hostAllowed, cleanName, PALETTE } from './util.js';
+import { verifyPin } from './auth.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -144,7 +145,7 @@ async function playerApi(req, res, p, deps, ip) {
 
   if (p === '/api/profiles/free' && m === 'GET') {
     const list = store.profiles()
-      .filter((x) => !room.isOnline(x.id) && x.id !== prof?.id)
+      .filter((x) => !room.isOnline(x.id) && x.id !== prof?.id && !x.vip)
       .map((x) => room.publicProfile(x));
     return sendJson(res, 200, { profiles: list });
   }
@@ -164,7 +165,20 @@ async function playerApi(req, res, p, deps, ip) {
     const body = await readJson(req);
     const target = store.profile(String(body.id || ''));
     if (!target) return sendJson(res, 404, { error: 'not_found' });
+    // VIP profiles can only be taken with their PIN (POST /api/profile/vip)
+    if (target.vip) return sendJson(res, 403, { error: 'vip' });
     if (room.isOnline(target.id)) return sendJson(res, 409, { error: 'taken' });
+    store.bindDevice(dev.hash, target.id);
+    return sendJson(res, 200, { profile: room.publicProfile(target) });
+  }
+
+  if (p === '/api/profile/vip' && m === 'POST') {
+    if (auth.limited(`vip:${ip}`)) return sendJson(res, 429, { error: 'too_many' });
+    const body = await readJson(req);
+    const target = store.findByName(cleanName(body.name));
+    // same answer for "unknown name" and "wrong PIN"
+    if (!target?.vip || !verifyPin(body.pin, target.vip)) return sendJson(res, 403, { error: 'bad_pin' });
+    if (room.isOnline(target.id)) room.disconnectProfile(target.id, 4001, 'vip_login');
     store.bindDevice(dev.hash, target.id);
     return sendJson(res, 200, { profile: room.publicProfile(target) });
   }

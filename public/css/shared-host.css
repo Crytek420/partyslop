@@ -1,0 +1,73 @@
+/* ================================================ TV: teams, VIP, audience + shared game widgets */
+
+/* lobby: team board */
+.players-panel h3 { align-items: center; gap: 1vw; }
+.team-tools { display: flex; align-items: center; gap: .6vw; flex: 1; justify-content: center; }
+.team-tools .val { font-family: var(--title); font-size: .6rem; min-width: 5em; text-align: center; }
+.team-tools .btn.icon { min-width: 1.8em; }
+.players-grid.teams { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 1vw; align-items: stretch; }
+.team-col { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: flex-end; gap: .8vw 1vw; padding: 1vh .6vw; background: color-mix(in srgb, var(--team, var(--panel2)) 18%, transparent); box-shadow: inset 0 calc(var(--px) * 1.5) 0 var(--team, var(--panel3)); min-height: 18vh; }
+.team-col .avatar { cursor: pointer; }
+.team-name { width: 100%; font-family: var(--title); font-size: .6rem; color: var(--team, var(--muted)); text-shadow: 2px 2px 0 var(--line); }
+.team-col.free { --team: var(--muted); }
+.avatar .vip-badge { position: absolute; top: -.6vh; right: -.4vw; }
+.avatar .watch-badge { position: absolute; top: -.6vh; left: -.4vw; }
+.avatar.watching { opacity: .55; }
+
+/* admin: VIP */
+.vip-ctl { gap: .4vw; }
+.pin-input { width: 6em; font-size: 1rem; padding: calc(var(--px) * 2); }
+.chip.vip { background: var(--yellow); color: var(--line); font-family: var(--title); font-size: .55rem; }
+.admin-vip-hint { display: flex; gap: .6vw; align-items: flex-start; font-size: 1.05rem; margin-top: 1vh; }
+
+/* -------------------------------------------------------------- shared game widgets */
+.g-intro { flex: 1; display: flex; flex-direction: column; gap: 2.4vh; }
+.g-logo { display: flex; align-items: center; gap: 1.5vw; }
+.g-logo h1 { font-size: 3.2rem; color: var(--yellow); text-shadow: 5px 5px 0 var(--pink), 10px 10px 0 var(--line); margin: 0; }
+.g-intro .tagline { font-size: 1.8rem; }
+.g-intro .rules { text-align: left; max-width: 66vw; }
+.g-intro .rules h2 { color: var(--cyan); font-size: 1rem; }
+.g-intro .rules ol { margin: 0; padding-left: 1.6em; font-size: 1.8rem; display: flex; flex-direction: column; gap: .8vh; }
+.g-intro .info { font-size: 1.5rem; padding: .6vh 1.4vw; }
+
+.g-header { display: flex; align-items: center; gap: 1vw; padding-right: 22vw; flex: none; }
+.g-header .chip { font-size: 1.3rem; padding: .4vh 1vw; }
+.g-header .chip.round { font-family: var(--title); font-size: .75rem; background: var(--pink); }
+
+.tbar { display: flex; align-items: center; gap: 1vw; flex: none; }
+.tbar-track { flex: 1; height: 1.6vh; background: var(--line); box-shadow: 0 0 0 var(--px) var(--panel3); }
+.tbar-fill { height: 100%; width: 100%; background: var(--cyan); }
+.tbar-label { font-family: var(--title); font-size: 1.6rem; color: var(--yellow); min-width: 2.5em; text-align: right; text-shadow: 4px 4px 0 var(--line); }
+
+.g-faces { display: flex; flex-wrap: wrap; gap: 1.2vw; }
+.g-face { position: relative; display: flex; flex-direction: column; align-items: center; opacity: .45; filter: grayscale(.8); }
+.g-face.done { opacity: 1; filter: none; }
+.g-face .n { font-size: 1rem; max-width: 6em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-face .tick { position: absolute; top: -.6vh; right: -.6vw; background: var(--green); color: var(--line); font-size: 1rem; padding: 0 .3em; box-shadow: 0 0 0 3px var(--line); }
+
+.g-standings-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.g-standings-title { color: var(--yellow); font-size: 1.8rem; text-align: center; }
+.g-standings { display: flex; flex-direction: column; justify-content: center; gap: 1.2vh; padding: 0 6vw 4vh; overflow: hidden; flex: 1; }
+.g-standings.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1vh 3vw; align-content: center; padding: 0 2vw 3vh; }
+.g-stand-row { display: grid; grid-template-columns: 3em auto 10em 1fr 5em 3.5em; gap: 1vw; align-items: center; font-size: 1.6rem; }
+.g-stand-row.compact { font-size: 1.15rem; grid-template-columns: 2.2em auto 7em 1fr 4em 2.5em; gap: .6vw; }
+.g-stand-row .place { font-family: var(--title); font-size: .9rem; color: var(--yellow); text-align: right; }
+.g-stand-row .sname { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.g-stand-row .bar { height: 3vh; background: var(--line); box-shadow: 0 0 0 var(--px) var(--panel2); }
+.g-stand-row .bar-fill { height: 100%; transition: width .8s steps(10); box-shadow: inset 0 -.6vh 0 rgba(0, 0, 0, .25); }
+.g-stand-row .sc { font-family: var(--title); font-size: .8rem; text-align: right; white-space: nowrap; }
+.g-stand-row .delta { font-family: var(--title); font-size: .8rem; color: var(--green); }
+
+.g-big-text { font-family: var(--title); line-height: 1.55; }
+.g-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5vh; text-align: center; min-height: 0; }
+.g-audience { display: flex; align-items: center; gap: .5vw; font-size: 1.2rem; color: var(--cyan); }
+
+/* team scoreboard (team games) */
+.g-teams { display: flex; gap: 1.5vw; justify-content: center; flex: none; }
+.g-team { display: flex; align-items: center; gap: .8vw; padding: 1vh 1.2vw; background: var(--panel); --bc: var(--team); }
+.g-team .tname { font-family: var(--title); font-size: .7rem; color: var(--team); }
+.g-team .tscore { font-family: var(--title); font-size: 1.6rem; }
+.g-team.active { background: var(--panel3); animation: pop-in .35s steps(5); }
+
+/* pixel drawing canvas */
+.draw-canvas { image-rendering: pixelated; image-rendering: crisp-edges; background: #fff; display: block; box-shadow: 0 0 0 var(--px) var(--line), 0 0 0 calc(var(--px) * 2) var(--panel3); }
