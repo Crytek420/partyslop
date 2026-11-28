@@ -1,4 +1,5 @@
 import http from 'node:http';
+import fs from 'node:fs';
 import { config } from './config.js';
 import { Store } from './store.js';
 import { Media } from './media.js';
@@ -10,6 +11,24 @@ import { buildRegistry } from './achievements.js';
 import { createApp } from './app.js';
 import { attachWs } from './ws.js';
 import { MusicLibrary } from './music.js';
+
+/** Fails early with a helpful message instead of a stack trace when a folder isn't writable. */
+function checkWritable(dir, what) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+  } catch (e) {
+    const uid = process.getuid?.();
+    const gid = process.getgid?.();
+    console.error(`[partypack] ${what} (${dir}) ist nicht beschreibbar: ${e.code || e.message}`);
+    console.error(`[partypack] Der Server läuft als uid ${uid}, gid ${gid}. Lösungen:`);
+    console.error('  - Container ohne --user starten: er passt die Rechte dann selbst an (PUID/PGID, Unraid: PUID=99 PGID=100)');
+    console.error(`  - oder auf dem Host: chown -R ${uid}:${gid} <Ordner>`);
+    process.exit(1);
+  }
+}
+checkWritable(config.dataDir, 'Datenordner');
+checkWritable(config.musicDir, 'Musikordner');
 
 const store = new Store(config.dataDir);
 const media = new Media(config, store);

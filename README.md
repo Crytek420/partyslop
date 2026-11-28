@@ -86,13 +86,14 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `YTDLP_COOKIES` | `/config/youtube-cookies.txt` | Optional YouTube cookies (see below). |
 | `YTDLP_UPDATE` | `0` | `1` runs `yt-dlp -U` on every start – recommended, YouTube changes often. |
 | `YTDLP_ARGS` | – | Extra yt-dlp arguments, e.g. `--extractor-args youtube:player_client=web`. |
+| `PUID` / `PGID` | `1000` / `1000` | User/group the server runs as. On start the container makes `/data` and `/music` belong to them. **Unraid: `99` / `100`** (nobody:users). Don't combine with `--user`. |
 | `FACE_LOOKUP` | `1` | „Wer bin ich?“: fetch each figure's picture from Wikipedia (once, cached in `/data/cache/faces`). `0` = no internet lookups; figures without a local picture get a plain head. |
 
 ### Volumes
 
 | Path | Content |
 |------|---------|
-| `/data` | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image cache. **Back this up.** The container runs as user `node` (uid 1000), so a bind-mounted folder must be writable for uid 1000 (`chown 1000 ./data`). |
+| `/data` | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image cache. **Back this up.** The container fixes the owner of `/data` and `/music` on start and then runs as `PUID`:`PGID` (see below). |
 | `/questions` | Your own question files (`*.txt`, subfolders allowed), used by Schätzomat and Quiz Poker. Rescanned every time the lobby is opened, no restart needed. |
 | `/avatars` | Picture gallery for profile images (jpg/png/webp/gif/avif). Downscaled to 128×128 on start. |
 | `/emotes` | Custom emote images, added after the emoji emotes. Downscaled to 32×32 on start (pixel look). |
@@ -100,6 +101,14 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `/songs` | Your own song lists (`*.txt`). |
 | `/figures` | Your own figures for „Wer bin ich?“ (`*.txt`, pictures next to them). |
 | `/config` | `youtube-cookies.txt` (optional). |
+
+### Unraid
+
+Add the container with repository `ghcr.io/teasit/partypack:main`, paths `/data`, `/music` (and
+optionally `/questions`, `/avatars`, `/emotes`, `/songs`, `/figures`, `/config`) under
+`/mnt/user/appdata/partypack/…`, and the variables `PUID=99`, `PGID=100`. With a custom `br0`
+network and its own IP, open `http://<ip>:8081` for the host screen and set
+`PUBLIC_URL` to the address phones use (e.g. `http://<ip>:8080` or your reverse-proxy URL).
 
 ### Reverse proxy (optional)
 
