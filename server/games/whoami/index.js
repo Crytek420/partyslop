@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { loadFigureSets, pickFigures, matchesFigure, nameMask, maskView } from './figures.js';
 import { FaceCache } from './faces.js';
 import { shuffle } from '../../util.js';
+import { RoundGame } from '../base.js';
 
 const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../figures');
 const INTRO_MS = 14_000;
@@ -34,10 +35,9 @@ export const speedBonus = (order) => SPEED_BONUS[order] || 0;
  * the earlier the hint, the more points, plus a bonus for the quickest players. If the name
  * is complete and nobody got it, nobody scores.
  */
-class WhoAmI {
+class WhoAmI extends RoundGame {
   constructor(ctx, s) {
-    this.ctx = ctx;
-    this.s = s;
+    super(ctx, s);
     const sets = loadFigureSets(BUILTIN_DIR, ctx.config.figuresDir).filter((x) => s.sets.includes(x.id));
     const data = ctx.data();
     this.figures = pickFigures(sets, s.figures, data.recent || []);
@@ -50,11 +50,7 @@ class WhoAmI {
     // look the faces up while the intro and the hints run
     for (const f of this.figures) this.faces.ensure(f);
     this.n = 0;
-    this.scores = new Map();
     this.solvedTotal = new Map(); // pid -> figures guessed in this game
-    this.phase = 'init';
-    this.cancel = null;
-    this.pending = null;
   }
 
   start() {
@@ -67,24 +63,7 @@ class WhoAmI {
     this.after(INTRO_MS, () => this.nextFigure());
   }
 
-  after(ms, fn) {
-    this.cancel?.();
-    this.pending = fn;
-    this.cancel = this.ctx.timer(ms, () => {
-      this.pending = null;
-      this.cancel = null;
-      fn();
-    });
-  }
 
-  skip() {
-    if (!this.pending) return;
-    const fn = this.pending;
-    this.cancel?.();
-    this.pending = null;
-    this.cancel = null;
-    fn();
-  }
 
   // ------------------------------------------------------------------ figure
 
@@ -312,18 +291,6 @@ class WhoAmI {
     this.after(REVEAL_MS + Math.min(4, solvers.length) * 600 + (view.standings ? 2_000 : 0), () => this.nextFigure());
   }
 
-  standings() {
-    const arr = [...this.scores].map(([pid, score]) => ({ pid, score }));
-    arr.sort((a, b) => b.score - a.score);
-    let last = null;
-    let rank = 0;
-    arr.forEach((r, i) => {
-      if (r.score !== last) rank = i + 1;
-      r.rank = rank;
-      last = r.score;
-    });
-    return arr;
-  }
 
   finish() {
     this.phase = 'done';
@@ -348,21 +315,12 @@ class WhoAmI {
     return true;
   }
 
-  onReconnect(pid) {
-    return pid;
-  }
 
   onLeave() {
     if (this.phase === 'hint' || this.phase === 'letters') this.checkAllTried();
   }
 
-  onHost(msg) {
-    if (msg.a === 'next') this.skip();
-  }
 
-  dispose() {
-    this.cancel?.();
-  }
 }
 
 export default {

@@ -9,7 +9,8 @@ export function h(sel, attrs, ...children) {
   const m = sel.match(/^([a-z0-9-]*)/i);
   const el = document.createElement(m[1] || 'div');
   for (const part of sel.slice(m[1].length).match(/[.#][^.#]+/g) || []) {
-    if (part[0] === '.') el.classList.add(part.slice(1));
+    // "div.a b" is accepted as well (class lists passed in as strings with spaces)
+    if (part[0] === '.') el.classList.add(...part.slice(1).split(/\s+/).filter(Boolean));
     else el.id = part.slice(1);
   }
   for (const [k, v] of Object.entries(attrs)) {

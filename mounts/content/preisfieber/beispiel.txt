@@ -1,0 +1,4 @@
+# Eigene Preise: Produkt | Preis | Einheit | Info (Dezimalkomma oder -punkt)
+@titel: Unser Kiosk
+@icon: 🧃
+Eine Kugel Eis in der Eisdiele um die Ecke | 1,80 | € | Stand: Sommer 2025

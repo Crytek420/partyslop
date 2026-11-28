@@ -50,7 +50,7 @@ function turn(root, d, api) {
       } else {
         const key = x.card.key;
         body.append(cardEl(api, x.card), h('div.tbp-btns',
-          h('button.btn.big.green', { onclick: () => { vibrate(25); api.send({ a: 'ok', key }); } }, '✔ ', t('taboo.player.right')),
+          h('button.btn.green', { onclick: () => { vibrate(25); api.send({ a: 'ok', key }); } }, '✔ ', t('taboo.player.right')),
           h('button.btn.ghost', { onclick: () => { vibrate(10); api.send({ a: 'skip', key }); } }, '⏭ ', t('taboo.player.skip'))));
       }
     } else if (x.role === 'guesser') {

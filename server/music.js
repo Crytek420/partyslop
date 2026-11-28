@@ -4,6 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { loadTextSets } from './content.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const BUILTIN_SONGS_DIR = path.join(ROOT, 'songs');
@@ -63,17 +64,6 @@ export function youtubeId(source) {
   return m ? m[1] : null;
 }
 
-function listTxt(dir) {
-  const out = [];
-  if (!dir || !fs.existsSync(dir)) return out;
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name.startsWith('.')) continue;
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) out.push(...listTxt(p));
-    else if (/\.txt$/i.test(e.name)) out.push(p);
-  }
-  return out.sort();
-}
 
 function run(cmd, args, timeout = 240_000) {
   return new Promise((resolve) => {
@@ -156,21 +146,7 @@ export class MusicLibrary {
   // ---------------------------------------------------------------- lists
 
   loadLists() {
-    const lists = [];
-    for (const [dir, custom] of [[BUILTIN_SONGS_DIR, false], [this.config.songsDir, true]]) {
-      for (const file of listTxt(dir)) {
-        const rel = path.relative(dir, file).replace(/\.txt$/i, '');
-        try {
-          const parsed = parseSongFile(fs.readFileSync(file, 'utf8'), path.basename(rel).replace(/[_-]+/g, ' '));
-          if (!parsed.songs.length && !parsed.errors.length) continue;
-          lists.push({ id: `${custom ? 'custom' : 'builtin'}/${rel}`, custom, file, ...parsed });
-          if (parsed.errors.length) console.warn(`[music] ${file}: ${parsed.errors.map((e) => `Zeile ${e.line}: ${e.msg}`).join('; ')}`);
-        } catch (e) {
-          console.warn(`[music] ${file}: ${e.message}`);
-        }
-      }
-    }
-    return lists.sort((a, b) => (a.custom - b.custom) || (a.order - b.order) || a.title.localeCompare(b.title, 'de'));
+    return loadTextSets(BUILTIN_SONGS_DIR, this.config.songsDir, parseSongFile, { field: 'songs', tag: 'music' });
   }
 
   allSongs() {

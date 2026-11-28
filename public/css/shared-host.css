@@ -1,5 +1,13 @@
 /* ================================================ TV: teams, VIP, audience + shared game widgets */
 
+/* lobby: compact game grid (icon + name), the selected game's tagline below */
+.game-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5vh .5vw; margin-bottom: .6vh; }
+.game-card { flex-direction: column; justify-content: center; gap: .4vh; min-width: 0; padding: calc(var(--px) * 1.5) calc(var(--px) * 1); text-align: center; }
+.game-card .gname { font-size: .55rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.picked-tag { font-size: 1.15rem; color: var(--muted); min-height: 1.3em; margin-bottom: .6vh; }
+.picked-tag b { color: var(--yellow); font-weight: normal; }
+.players-panel { min-height: 26vh; max-height: 40vh; }
+
 /* lobby: team board */
 .players-panel h3 { align-items: center; gap: 1vw; }
 .team-tools { display: flex; align-items: center; gap: .6vw; flex: 1; justify-content: center; }

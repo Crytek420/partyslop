@@ -1,26 +1,11 @@
 import { h, clear } from '/js/common/dom.js';
+import { useCss, screenRouter } from '/js/common/ui.js';
 
-const CSS = '/games/quiz/quiz.css';
-if (!document.querySelector(`link[href="${CSS}"]`)) document.head.append(h('link', { rel: 'stylesheet', href: CSS }));
+useCss('/games/quiz/quiz.css');
 
 /** Phone controller for the Schätzomat. */
 export function mount(root, api) {
-  let sub = null;
-  return {
-    update(data) {
-      if (sub && sub.key === data.key) {
-        sub.update?.(data);
-        return;
-      }
-      sub?.destroy?.();
-      clear(root);
-      const f = SCREENS[data.screen] || SCREENS.wait;
-      sub = { key: data.key, ...f(root, data, api) };
-    },
-    destroy() {
-      sub?.destroy?.();
-    },
-  };
+  return screenRouter(root, api, SCREENS, { fallback: SCREENS.wait });
 }
 
 function intro(root, data, api) {

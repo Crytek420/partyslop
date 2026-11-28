@@ -1,0 +1,4 @@
+# Eigene Wortverbot-Karten: Begriff | 3–6 verbotene Wörter (Komma)
+@titel: Insider
+@icon: 🤫
+Spieleabend | Spiele, Abend, Freunde, Brettspiel, Party

@@ -1,0 +1,5 @@
+# Eigene Kritzeln-Wörter: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Insider
+@icon: 🤫
+Grillparty | Grillen, Barbecue
+Bällebad

@@ -63,9 +63,11 @@
     "musicOff": "Musik ist aus – klicken zum Einschalten",
     "teamCount": "{n} Teams",
     "shuffleTeams": "Mischen",
-    "noTeam": "Zuschauer",
+    "noTeam": "Noch ohne Team",
     "vip": "VIP – steuert per Handy",
-    "watching": "schaut nur zu"
+    "watching": "schaut nur zu",
+    "audience": "Zuschauer",
+    "playerRange": "{min}–{max} Spieler"
   },
   "admin": {
     "title": "Profile verwalten",

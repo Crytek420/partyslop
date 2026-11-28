@@ -143,7 +143,7 @@ class Geo extends RoundGame {
       ctx.stat(r.pid, 'guesses');
       if (r.points === 1000) ctx.unlock(r.pid, 'bullseye');
       if (place.region === 'de' && r.km < 10) ctx.unlock(r.pid, 'navi');
-      if (r.km > scoreKm * 5) ctx.unlock(r.pid, 'lost');
+      if (r.km > Math.max(scoreKm * 5, 2000)) ctx.unlock(r.pid, 'lost');
       if (r.points >= 500) this.good.set(r.pid, (this.good.get(r.pid) || 0) + 1);
     }
     const target = this.proj.toXY(place.lon, place.lat);

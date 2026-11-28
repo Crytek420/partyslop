@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSets, pickQuestions } from '../quiz/questions.js';
+import { RoundGame } from '../base.js';
 import { PokerTable } from './engine.js';
 import { hintsFor } from './hints.js';
 
@@ -16,10 +17,9 @@ const NO_SHOWDOWN_MS = 6_500;
 
 const roundBlind = (x) => Math.max(2, Math.round(x / 10) * 10 || Math.round(x));
 
-class QuizPoker {
+class QuizPoker extends RoundGame {
   constructor(ctx, s) {
-    this.ctx = ctx;
-    this.s = s;
+    super(ctx, s);
     const sets = loadSets(BUILTIN_DIR, ctx.config.questionsDir).filter((x) => s.sets.includes(x.id));
     const data = ctx.data();
     // enough questions for every hand plus some spare
@@ -35,28 +35,14 @@ class QuizPoker {
     this.result = null;
     this.minChips = new Map();
     this.firstOut = null;
-    this.cancel = null;
-    this.pending = null;
   }
 
   // ------------------------------------------------------------------ helpers
 
-  after(ms, fn) {
-    this.cancel?.();
-    this.pending = fn;
-    this.cancel = this.ctx.timer(ms, () => {
-      this.pending = null;
-      this.cancel = null;
-      fn();
-    });
-  }
 
   skip() {
-    if (!this.pending || this.phase === 'bet') return; // never skip a player's decision
-    const fn = this.pending;
-    this.cancel?.();
-    this.pending = null;
-    fn();
+    if (this.phase === 'bet') return; // never skip a player's decision
+    super.skip();
   }
 
   start() {

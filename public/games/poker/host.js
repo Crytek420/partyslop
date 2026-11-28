@@ -1,31 +1,17 @@
 import { h, clear } from '/js/common/dom.js';
+import { useCss, screenRouter } from '/js/common/ui.js';
 import { chipStack } from '/js/common/pixel.js';
 
-const CSS = '/games/poker/poker.css';
-if (!document.querySelector(`link[href="${CSS}"]`)) document.head.append(h('link', { rel: 'stylesheet', href: CSS }));
+useCss('/games/poker/poker.css');
 
 export function mount(root, api) {
-  let sub = null;
-  return {
-    update(data) {
-      if (sub && sub.key === data.key) {
-        sub.update(data);
-        return;
-      }
-      sub?.destroy?.();
-      clear(root);
-      root.className = 'screen poker';
-      sub = { key: data.key, ...(data.screen === 'intro' ? intro(root, data, api) : table(root, data, api)) };
-      sub.update?.(data);
-    },
-    onEvent(e) {
-      sub?.onEvent?.(e);
-    },
-    destroy() {
-      sub?.destroy?.();
-      api.audio.setIntensity(0);
-    },
+  // both screens get their data right away through update()
+  const withUpdate = (f) => (r, d, a) => {
+    const s = f(r, d, a);
+    s.update?.(d);
+    return s;
   };
+  return screenRouter(root, api, { intro: withUpdate(intro) }, { cls: 'poker', fallback: withUpdate(table), onDestroy: () => api.audio.setIntensity(0) });
 }
 
 // --------------------------------------------------------------------- intro

@@ -13,6 +13,12 @@ The UI is German, translations can be added (see [Translations](#translations)).
 | 🔢 | **Schätzomat**: numeric estimation quiz. The closest answer wins, an exact answer gets a bonus. The music speeds up as the timer runs down. | 1–24 |
 | 🃏 | **Quiz Poker**: estimation questions with no-limit poker betting. Your secret estimate is your "hand"; after each betting round a hint is revealed, then the closest estimate wins the pot – or you bluff everyone out. Blinds, side pots, rising blinds, eliminations. | 2–8 |
 | 🎵 | **Song Quiz**: a song plays on the TV. **Zeitstrahl** mode: sort it into your own timeline (first to N cards wins, coins for naming title & artist, buy cards with coins). **Jahr schätzen** mode: guess the release year. Songs come from YouTube via yt-dlp or from your own audio files. | 1–16 |
+| 🤥 | **Lügenbaron**: an obscure question with a surprising true answer. Everyone types a believable lie, then everybody hunts for the truth among all answers. Points for finding the truth and for everyone who falls for your lie. The audience votes along, the host can censor answers. | 2–12 |
+| 🏷️ | **Preisfieber**: guess prices and fees – the closest guess *without going over* wins. | 1–24 |
+| 🖍️ | **Kritzeln**: one player draws a secret word on their phone, live on the TV and on everyone's phone; the others type guesses. Letter hints over time, the faster the more points, the drawer scores for every correct guess, "knapp daneben!" hints for almost-right guesses. Everyone draws once per round. | 2–16 |
+| 🤐 | **Wortverbot**: team game. The explainer sees a term and the words they must not say; their team guesses out loud, the other teams watch the same card on their phones and hit the buzzer. | 4–24 |
+| 🗺️ | **Kartenraten**: where is that place (or: where was this photo taken)? Drop a pin on a pixel map of Germany, Europe or the world; up to 1000 points by distance. | 1–24 |
+| 🤡 | **Dummkopf**: the card game Durak (36 cards, throw-in variant). Get rid of your cards – the last one holding cards is the Dummkopf. Optional **Schummeln** mode: illegal cards are accepted, call "Schummel!" before the bout ends to catch the cheater. | 2–6 |
 | 🕵️ | **Wer bin ich?**: a mystery figure (pop culture, music, film, politics, fiction, sports legends) is described hint by hint while a question-mark avatar waits on the TV. Everybody has one guess per hint; the round always runs to the end, ending with the name popping in letter by letter. Earlier = more points, the quickest players get a bonus. At the end the figure's face is revealed on the avatar. | 1–24 |
 
 All games share the question/song pools, the pixel avatars, podium, stats and achievements.
@@ -30,6 +36,15 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
   list plus custom images.
 - **8-bit everything**: pixel fonts, pixel UI, and chiptune music/SFX synthesized live with
   WebAudio (no audio files).
+- **Teams** for team games: players pick a team color on their phone; the host changes the
+  number of teams, shuffles, or clicks an avatar to move a player.
+- **Audience mode**: players can choose *Nur zuschauen* in the lobby, and everyone above a game's
+  player limit (or joining a running card game) watches. Games can let the audience vote or
+  guess along without points.
+- **VIP remote control**: the host gives a profile a PIN in the profile dialog. That phone can
+  then pick the game, change settings, start, skip, abort and toggle the TV's sound – so the TV
+  browser needs no mouse. VIP profiles are hidden from the profile picker and can only be taken
+  with name + PIN (*VIP-Login*, rate-limited; the PIN is stored as a salted scrypt hash).
 - One Docker image, **two ports**: player port (internet OK) and host port (LAN only).
 
 ## Quick start
@@ -45,12 +60,15 @@ docker run -d --name partypack \
   -v ./music:/music \
   -v ./songs:/songs:ro \
   -v ./figures:/figures:ro \
+  -v ./content:/content:ro \
   -v ./config:/config:ro \
   ghcr.io/teasit/partypack:main
 ```
 
 Then open `http://<server-lan-ip>:8081` on the TV/laptop, click **PRESS START** (browsers
-only allow audio after a click) and let everyone scan the QR code.
+only allow audio after a click) and let everyone scan the QR code. On a TV browser without a
+mouse, a [VIP phone](#vip-remote-control) can run everything; press any key on the TV remote
+once to enable sound.
 
 See [`docker-compose.yml`](docker-compose.yml) for a complete example.
 
@@ -87,7 +105,8 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `YTDLP_UPDATE` | `0` | `1` runs `yt-dlp -U` on every start – recommended, YouTube changes often. |
 | `YTDLP_ARGS` | – | Extra yt-dlp arguments, e.g. `--extractor-args youtube:player_client=web`. |
 | `PUID` / `PGID` | `1000` / `1000` | User/group the server runs as. On start the container makes `/data` and `/music` belong to them. **Unraid: `99` / `100`** (nobody:users). Don't combine with `--user`. |
-| `FACE_LOOKUP` | `1` | „Wer bin ich?“: fetch each figure's picture from Wikipedia (once, cached in `/data/cache/faces`). `0` = no internet lookups; figures without a local picture get a plain head. |
+| `FACE_LOOKUP` | `1` | Fetch pictures from Wikipedia (once, cached in `/data/cache`): faces for „Wer bin ich?“ and photos for the Kartenraten photo mode. `0` = no internet lookups; figures without a local picture get a plain head, places are shown by name. |
+| `CONTENT_DIR` | `/content` | Folder with your own content for the newer games (one sub folder per game, see [Content files](#content-files-of-the-newer-games)). |
 
 ### Volumes
 
@@ -100,12 +119,13 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `/music` | Downloaded songs (~4 MB each) + `library.json`. Your own audio files (mp3/m4a/ogg/…) can be placed here as well. |
 | `/songs` | Your own song lists (`*.txt`). |
 | `/figures` | Your own figures for „Wer bin ich?“ (`*.txt`, pictures next to them). |
+| `/content` | Your own content for the newer games: `luegenbaron/`, `preisfieber/`, `kritzeln/`, `wortverbot/`, `kartenraten/` (`*.txt` each). |
 | `/config` | `youtube-cookies.txt` (optional). |
 
 ### Unraid
 
 Add the container with repository `ghcr.io/teasit/partypack:main`, paths `/data`, `/music` (and
-optionally `/questions`, `/avatars`, `/emotes`, `/songs`, `/figures`, `/config`) under
+optionally `/questions`, `/avatars`, `/emotes`, `/songs`, `/figures`, `/content`, `/config`) under
 `/mnt/user/appdata/partypack/…`, and the variables `PUID=99`, `PGID=100`. With a custom `br0`
 network and its own IP, open `http://<ip>:8081` for the host screen and set
 `PUBLIC_URL` to the address phones use (e.g. `http://<ip>:8080` or your reverse-proxy URL).
@@ -213,6 +233,31 @@ your own party.
   the head, or from a picture next to the file (`bild: name.jpg`). Format: see
   [`mounts/figures/beispiel.txt`](mounts/figures/beispiel.txt).
 
+## Content files of the newer games
+
+All are UTF-8 text files with `# comments`, `@titel:`/`@beschreibung:`/`@icon:` headers and one
+entry per line, fields separated by `|`. Put them into a sub folder of `/content`; they are
+rescanned whenever the lobby shows the game. Examples: [`mounts/content/`](mounts/content).
+
+| Folder | Line format |
+|--------|-------------|
+| `luegenbaron/` | `Frage \| Wahrheit \| weitere richtige Schreibweisen (Komma) \| Info` |
+| `preisfieber/` | `Produkt \| Preis \| Einheit \| Info` (same as the Schätzomat questions) |
+| `kritzeln/` | `Wort \| weitere richtige Antworten (Komma)` |
+| `wortverbot/` | `Begriff \| verbotenes Wort, verbotenes Wort, …` (3–6) |
+| `kartenraten/` | `Ort \| Breite \| Länge \| Info \| Wikipedia-Artikel für den Foto-Modus` plus a `@karte: de \| europe \| world` header |
+
+Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country borders
+(public domain, via the `world-atlas` package) and cached in `/data/cache/maps`.
+
+## VIP remote control
+
+1. Host screen → **Profile** → enter a 4–8 digit PIN next to a profile → **VIP**.
+2. On the phone, that profile now has a 🎮 button: game selection, settings, start, skip, abort,
+   *Nochmal*, sound on the TV.
+3. To use the VIP profile on another phone: *Profil wechseln* → **VIP-Login** → name + PIN.
+   The profile never shows up in the normal profile list.
+
 ## Scoring (Schätzomat)
 
 | | Points |
@@ -239,16 +284,24 @@ Without Node installed locally:
 
 ```
 server/            Node.js server (no framework): HTTP, WebSockets (ws), JSON store
-  room.js          room / game orchestration, achievements, results
+  room.js          room / game orchestration, teams, audience, VIP, achievements, results
+  content.js       loader for the *.txt content files (shared by all games)
+  text.js          cleaning, profanity filter and forgiving matching of typed answers
+  cards.js         decks, hands and cheat tracking for card games
+  geo.js           pixel maps (Natural Earth) and distances for Kartenraten
+  wikiimg.js       cached Wikipedia pictures (faces, photos)
+  games/base.js    base class for round based games (timers, scores)
   games/<id>/      server side of each game (+ i18n/<lang>.json)
 public/            static frontend (vanilla ES modules, no build step)
-  js/common/       pixel renderer (avatars, crown, emoji), chiptune engine, websocket, i18n
+  js/common/       pixel renderer (avatars, crown, emoji), chiptune engine, websocket, i18n,
+                   ui.js (screens, timers, intros, standings), drawing pad, cards, text input, settings form
   js/host/         host screen: lobby, podium, stats
   js/player/       phone app: auth, profiles, selfie editor, emote bar
   games/<id>/      host.js + player.js (+ css) of each game
 questions/         built-in question sets
 songs/             built-in song lists
 figures/           built-in „Wer bin ich?“ figures
+content/           built-in content of the newer games (one folder per game)
 i18n/              core translations
 test/              node:test unit + e2e tests
 ```

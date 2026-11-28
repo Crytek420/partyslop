@@ -15,7 +15,7 @@ function intro(root, d, api) {
   const { t } = api;
   const rules = [2, 3, 4].map((n) => t(`durak.intro.rule${n}`));
   if (d.cheating) rules.push(t('durak.intro.cheat'));
-  const r = playerIntro(root, api, { icon: '🃏', rules });
+  const r = playerIntro(root, api, { icon: '🤡', rules });
   root.querySelector('.p-center')?.append(handEl(d.hand, { w: '46px' }));
   return r;
 }
@@ -31,6 +31,7 @@ function table(root, d, api) {
   const tableBox = h('div.dkp-table');
   const handBox = h('div.dkp-hand');
   const btns = h('div.dkp-btns');
+  const seen = new Set();
   root.append(h('div.g-col.dkp', seats, bar.el, tableBox, status, handBox, btns));
 
   const send = (msg) => { vibrate(15); api.send(msg); };
@@ -74,7 +75,7 @@ function table(root, d, api) {
     }
     seats.append(h('div.dkp-trump', suitImg(x.trump, 18), h('span', String(x.deck))));
     const isDef = me === x.defender;
-    clear(tableBox).append(tableEl(x, { onTarget: isDef && !x.taking ? defendAt : null, cw: '44px' }));
+    clear(tableBox).append(tableEl(x, { onTarget: isDef && !x.taking ? defendAt : null, cw: '44px', seen }));
 
     // what to do?
     let msg = '';

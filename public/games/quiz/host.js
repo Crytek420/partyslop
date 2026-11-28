@@ -1,40 +1,20 @@
 import { h, clear, sleep } from '/js/common/dom.js';
+import { useCss, screenRouter } from '/js/common/ui.js';
 
-const CSS = '/games/quiz/quiz.css';
-if (!document.querySelector(`link[href="${CSS}"]`)) document.head.append(h('link', { rel: 'stylesheet', href: CSS }));
+useCss('/games/quiz/quiz.css');
 
 /**
  * Host screen of the "Schätzomat". Receives views from server/games/quiz and renders
  * intro / question / reveal / scores.
  */
 export function mount(root, api) {
-  const { t } = api;
-  let sub = null; // { key, el, update?, destroy? }
-
-  function show(data) {
-    if (sub && sub.key === data.key) {
-      sub.update?.(data);
-      return;
-    }
-    sub?.destroy?.();
-    clear(root);
-    root.className = 'screen quiz';
-    const factory = SCREENS[data.screen];
-    if (!factory) return;
-    sub = { key: data.key, ...factory(root, data, api) };
-  }
-
-  return {
-    update: show,
-    onEvent(e) {
-      sub?.onEvent?.(e);
-    },
-    destroy() {
-      sub?.destroy?.();
+  return screenRouter(root, api, SCREENS, {
+    cls: 'quiz',
+    onDestroy() {
       api.audio.setIntensity(0);
-      t && api.audio.fadeOutMusic(0.3);
+      api.audio.fadeOutMusic(0.3);
     },
-  };
+  });
 }
 
 // ------------------------------------------------------------------ helpers

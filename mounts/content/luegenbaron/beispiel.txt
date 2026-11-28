@@ -1,0 +1,6 @@
+# Eigene Lügenbaron-Fragen: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+# Die Wahrheit sollte überraschend sein – sonst ist sie zu leicht zu finden.
+@titel: Unsere WG
+@beschreibung: Insider-Fragen
+@icon: 🏠
+Was hat Jonas 2019 beim Umzug verloren? | Den Kühlschrank | Kühlschrank | Er stand noch zwei Wochen vor der alten Wohnung.

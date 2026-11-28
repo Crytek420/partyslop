@@ -1,0 +1,6 @@
+# Eigene Orte: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional, z.B. de:Kölner Dom)
+# Karte: de (Deutschland), europe oder world. Koordinaten in Dezimalgrad (z.B. aus einer Karten-App).
+@titel: Unsere Urlaubsorte
+@icon: 🏖️
+@karte: europe
+Unsere Ferienwohnung auf Rügen | 54.39 | 13.62 | Sommer 2023

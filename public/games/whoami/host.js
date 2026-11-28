@@ -1,34 +1,13 @@
 import { h, clear } from '/js/common/dom.js';
+import { useCss, screenRouter } from '/js/common/ui.js';
 
-const CSS = '/games/whoami/whoami.css';
-if (!document.querySelector(`link[href="${CSS}"]`)) document.head.append(h('link', { rel: 'stylesheet', href: CSS }));
+useCss('/games/whoami/whoami.css');
 
 const MYSTERY_COLOR = '#7b6cc0';
 
 /** Host screen of "Wer bin ich?". */
 export function mount(root, api) {
-  let sub = null;
-  return {
-    update(data) {
-      if (sub && sub.key === data.key) {
-        sub.update?.(data);
-        return;
-      }
-      sub?.destroy?.();
-      clear(root);
-      root.className = 'screen whoami';
-      const f = { intro, play, reveal }[data.screen];
-      if (!f) return;
-      sub = { key: data.key, ...f(root, data, api) };
-    },
-    onEvent(e) {
-      sub?.onEvent?.(e);
-    },
-    destroy() {
-      sub?.destroy?.();
-      api.audio.setIntensity(0);
-    },
-  };
+  return screenRouter(root, api, { intro, play, reveal }, { cls: 'whoami', onDestroy: () => api.audio.setIntensity(0) });
 }
 
 // ------------------------------------------------------------------ helpers

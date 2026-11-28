@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSets, pickQuestions } from './questions.js';
+import { RoundGame } from '../base.js';
 
 const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../questions');
 
@@ -54,10 +55,9 @@ export const QUIZ_VARIANT = {
   score: scoreRound,
 };
 
-export class Quiz {
+export class Quiz extends RoundGame {
   constructor(ctx, s, variant = QUIZ_VARIANT) {
-    this.ctx = ctx;
-    this.s = s;
+    super(ctx, s);
     this.v = variant;
     const sets = variant.loadSets(ctx.config).filter((x) => s.sets.includes(x.id));
     const data = ctx.data();
@@ -69,12 +69,8 @@ export class Quiz {
     }
     this.rounds = this.questions.length;
     this.round = 0;
-    this.scores = new Map();
     this.streak = new Map();
     this.roundWins = new Map();
-    this.phase = 'init';
-    this.cancel = null;
-    this.pending = null;
   }
 
   start() {
@@ -90,24 +86,7 @@ export class Quiz {
     return { screen: 'intro', key: 'intro', ns: this.v.ns, icon: this.v.icon, rounds: this.rounds, points: POINTS };
   }
 
-  after(ms, fn) {
-    this.cancel?.();
-    this.pending = fn;
-    this.cancel = this.ctx.timer(ms, () => {
-      this.pending = null;
-      this.cancel = null;
-      fn();
-    });
-  }
 
-  skip() {
-    if (!this.pending) return;
-    const fn = this.pending;
-    this.cancel?.();
-    this.pending = null;
-    this.cancel = null;
-    fn();
-  }
 
   // ------------------------------------------------------------------ question
 
@@ -173,10 +152,6 @@ export class Quiz {
     return true;
   }
 
-  onReconnect(pid) {
-    // views are kept by the room, nothing to do
-    return pid;
-  }
 
   onLeave() {
     if (this.phase !== 'question') return;
@@ -192,9 +167,6 @@ export class Quiz {
     }
   }
 
-  onHost(msg) {
-    if (msg.a === 'next') this.skip();
-  }
 
   // -------------------------------------------------------------------- reveal
 
@@ -256,18 +228,6 @@ export class Quiz {
     this.after(duration, () => this.showScores());
   }
 
-  standings() {
-    const arr = [...this.scores].map(([pid, score]) => ({ pid, score }));
-    arr.sort((a, b) => b.score - a.score);
-    let last = null;
-    let rank = 0;
-    arr.forEach((r, i) => {
-      if (r.score !== last) rank = i + 1;
-      r.rank = rank;
-      last = r.score;
-    });
-    return arr;
-  }
 
   showScores() {
     this.phase = 'scores';
@@ -298,9 +258,6 @@ export class Quiz {
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
   }
 
-  dispose() {
-    this.cancel?.();
-  }
 }
 
 export default {

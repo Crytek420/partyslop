@@ -214,7 +214,7 @@ class Durak extends RoundGame {
 
 export default {
   id: 'durak',
-  icon: '🃏',
+  icon: '🤡',
   minPlayers: 2,
   maxPlayers: 6,
   achievements: [

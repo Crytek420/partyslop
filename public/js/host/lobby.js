@@ -42,12 +42,14 @@ export function mountLobby(el, api) {
   const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), teamTools, playersCount), playersGrid);
 
   const picker = h('div.game-picker');
+  const pickedTag = h('div.picked-tag');
   const settingsEl = h('div.settings');
   const startHint = h('div.muted');
   const startBtn = h('button.btn.big.yellow', { onclick: start }, emojiImg('▶️', 28), t('lobby.start'));
   const gamePanel = h('div.panel.game-panel',
     h('h3', t('lobby.chooseGame')),
     picker,
+    pickedTag,
     settingsEl,
     h('div.start-row', startHint, startBtn));
 
@@ -84,7 +86,8 @@ export function mountLobby(el, api) {
         h('button.btn.ghost.small', { onclick: () => { audio.click(); api.send({ t: 'shuffleTeams' }); } }, emojiImg('🎲', 18), t('lobby.shuffleTeams')));
       const cols = teams.list.map((tm) => h('div.team-col', { style: { '--team': tm.color } }, h('div.team-name', tm.name)));
       const free = h('div.team-col.free', h('div.team-name', t('lobby.noTeam')));
-      const scale = n <= 6 ? 3 : 2;
+      const watchers = h('div.team-col.free', h('div.team-name', t('lobby.audience')));
+      const scale = n <= 3 ? 3 : 2;
       for (const p of list) {
         const a = playerAvatar(p, scale);
         // click moves a player to the next team
@@ -92,11 +95,13 @@ export function mountLobby(el, api) {
           audio.click();
           api.send({ t: 'setTeam', pid: p.id, team: p.team === null ? 0 : (p.team + 1) % teams.count });
         });
-        const col = p.watching ? free : cols[p.team] || free;
+        const col = p.watching ? watchers : cols[p.team] || free;
         col.append(a);
       }
       playersGrid.append(...cols);
+      // players without a team are balanced into the teams when the game starts
       if (free.childElementCount > 1) playersGrid.append(free);
+      if (watchers.childElementCount > 1) playersGrid.append(watchers);
     } else {
       playersGrid.classList.remove('teams');
       const scale = n <= 4 ? 4 : n <= 8 ? 3 : 2;
@@ -113,8 +118,11 @@ export function mountLobby(el, api) {
           audio.click();
           api.send({ t: 'select', gameId: g.id });
         },
-      }, emojiImg(g.icon, 36), h('div', h('div.gname', g.name), h('div.gtag', g.tagline))));
+      }, emojiImg(g.icon, 32), h('div.gname', g.name)));
     }
+    // many games: the cards only show icon + name, the selected game's tagline goes below
+    const sel = room.games.find((g) => g.id === room.selectedGame);
+    clear(pickedTag).append(sel ? h('span', h('b', sel.name), ` – ${sel.tagline}`, h('span.muted', ` · ${t('lobby.playerRange', { min: sel.minPlayers, max: sel.maxPlayers })}`)) : '');
   }
 
   function renderSettings() {

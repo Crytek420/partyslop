@@ -14,7 +14,7 @@ function intro(root, d, api) {
   const { t } = api;
   const rules = [1, 2, 3, 4].map((n) => t(`durak.intro.rule${n}`));
   if (d.cheating) rules.push(t('durak.intro.cheat'));
-  const r = hostIntro(root, api, { game: 'durak', icon: '🃏', endsAt: d.endsAt, rules, info: null });
+  const r = hostIntro(root, api, { game: 'durak', icon: '🤡', endsAt: d.endsAt, rules, info: null });
   root.querySelector('.g-intro').append(h('div.chip.info.dk-trump-info', t('durak.intro.info', { n: d.players }), cardEl(d.trumpCard, { w: '3.2vw' }), suitImg(d.trumpCard.slice(-1), 28), SUIT_NAME[d.trumpCard.slice(-1)]));
   return r;
 }
@@ -35,14 +35,25 @@ export function eventText(api, ev) {
   }
 }
 
-export function tableEl(d, { onTarget = null, cw = '6vw' } = {}) {
+/**
+ * The table: attack cards with the defense cards on top. `seen` (a Set kept by the screen)
+ * makes only newly played cards animate – the table is rebuilt on every update.
+ */
+export function tableEl(d, { onTarget = null, cw = '6vw', seen = null } = {}) {
   const el = h('div.dk-table', { style: { '--cw': cw } });
+  const anim = (c, cls) => {
+    if (seen?.has(c)) return '';
+    seen?.add(c);
+    return cls;
+  };
   d.table.forEach((tp, i) => {
     const pair = h(`div.dk-pair${!tp.d && onTarget ? '.target' : ''}`, { onclick: !tp.d && onTarget ? () => onTarget(i) : null },
-      cardEl(tp.a, { cls: 'slide-up' }),
-      tp.d ? cardEl(tp.d, { cls: 'dk-def pop-in' }) : null);
+      cardEl(tp.a, { cls: anim(tp.a, 'slide-up') }),
+      tp.d ? cardEl(tp.d, { cls: `dk-def ${anim(tp.d, 'pop-in')}` }) : null);
     el.append(pair);
   });
+  // cards that left the table may come back later (after taking) and animate again
+  if (seen) for (const c of [...seen]) if (!d.table.some((tp) => tp.a === c || tp.d === c)) seen.delete(c);
   for (let i = d.table.length; i < d.limit; i++) el.append(h('div.dk-pair.slot', h('div.pcard.empty')));
   return el;
 }
@@ -56,6 +67,7 @@ function table(root, d, api) {
   const side = h('div.dk-side');
   const ticker = h('div.dk-ticker');
   const flash = h('div.dk-flash');
+  const seen = new Set();
   root.append(seatsEl, h('div.dk-main', center, side), ticker, bar.el, flash);
 
   function draw(x) {
@@ -68,7 +80,8 @@ function table(root, d, api) {
       seatsEl.append(h(`div.panel.dk-seat${s.role ? `.${s.role}` : ''}${s.out ? '.isout' : ''}${s.online ? '' : '.offline'}`,
         faceEl(p, 40), h('div.dk-seat-name', p.name), h('div.dk-n', String(s.n)), backs, badge));
     }
-    clear(center).append(tableEl(x), x.taking ? h('div.dk-taking.blink', t('durak.taking', { name: api.player(x.defender).name })) : null);
+    clear(center).append(tableEl(x, { seen }));
+    if (x.taking) center.append(h('div.dk-taking.blink', t('durak.taking', { name: api.player(x.defender).name })));
     clear(side).append(
       h('div.dk-deck', x.deck ? cardEl(x.trumpCard, { cls: 'dk-trumpcard', w: '5vw' }) : null, pileEl(x.deck, { w: '5vw' }), h('div.muted', t('durak.deck'))),
       h('div.dk-trump', suitImg(x.trump, 36), t('durak.trump')),

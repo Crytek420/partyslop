@@ -24,3 +24,4 @@
 .tbp-btns { display: grid; grid-template-columns: 2fr 1fr; gap: 6px; margin-top: auto; }
 .tbp-buzz { font-size: 22px; padding: 26px 0; margin-top: auto; width: calc(100% - 8px); }
 .tbp-sum { display: flex; flex-direction: column; gap: 4px; font-size: 1.2em; }
+.tbp-btns .btn { min-width: 0; font-size: 13px; padding: 18px 4px; margin: 4px; white-space: normal; }

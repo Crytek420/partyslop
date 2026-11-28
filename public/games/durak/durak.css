@@ -58,6 +58,7 @@
 .dkp-hand { margin-top: auto; overflow-x: auto; overflow-y: visible; padding-bottom: 4px; }
 .dkp-hand .phand { justify-content: flex-start; min-width: min-content; margin: 0 auto; width: max-content; }
 .dkp-btns { display: flex; flex-wrap: wrap; gap: 4px; }
-.dkp-btns .btn { flex: 1; min-width: 28%; padding: 14px 6px; }
+.dkp-btns .btn { flex: 1; min-width: 28%; padding: 14px 6px; font-size: 11px; }
 .dkp-btns .btn .pcard { margin: 0 0 0 4px; }
 .dkp-accuse { flex-basis: 100% !important; }
+.dk-trump img, .dkp-trump img, .dk-trump-info img.suit { background: #fbf8ff; padding: 3px; box-shadow: 0 0 0 2px var(--line); }

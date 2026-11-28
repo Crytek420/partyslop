@@ -1,7 +1,6 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { shuffle } from '../../util.js';
+import { loadTextSets, pickFresh } from '../../content.js';
 import { norm, similarity } from '../songs/match.js';
 
 /**
@@ -98,58 +97,19 @@ export function parseFigureFile(text, fallbackTitle = 'Figuren') {
   };
 }
 
-function listTxt(dir) {
-  const out = [];
-  if (!dir || !fs.existsSync(dir)) return out;
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name.startsWith('.')) continue;
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) out.push(...listTxt(p));
-    else if (/\.txt$/i.test(e.name)) out.push(p);
-  }
-  return out.sort();
-}
-
 export const figureKey = (f) => crypto.createHash('sha1').update(f.name).digest('hex').slice(0, 12);
 
-export function loadFigureSets(builtinDir, customDir) {
-  const sets = [];
-  for (const [dir, custom] of [[builtinDir, false], [customDir, true]]) {
-    for (const file of listTxt(dir)) {
-      const rel = path.relative(dir, file).replace(/\.txt$/i, '');
-      try {
-        const parsed = parseFigureFile(fs.readFileSync(file, 'utf8'), path.basename(rel).replace(/[_-]+/g, ' '));
-        if (!parsed.figures.length && !parsed.errors.length) continue;
-        for (const f of parsed.figures) {
-          f.key = figureKey(f);
-          f.dir = path.dirname(file);
-        }
-        sets.push({ id: `${custom ? 'custom' : 'builtin'}/${rel}`, custom, file, ...parsed });
-        if (parsed.errors.length) console.warn(`[whoami] ${file}: ${parsed.errors.map((e) => `Zeile ${e.line}: ${e.msg}`).join('; ')}`);
-      } catch (e) {
-        console.warn(`[whoami] Konnte ${file} nicht lesen: ${e.message}`);
-      }
-    }
-  }
-  return sets.sort((a, b) => (a.custom - b.custom) || (a.order - b.order) || a.title.localeCompare(b.title, 'de'));
-}
+export const loadFigureSets = (builtinDir, customDir) => loadTextSets(builtinDir, customDir, parseFigureFile, {
+  field: 'figures',
+  tag: 'whoami',
+  onItem: (f, file) => {
+    f.key = figureKey(f);
+    f.dir = path.dirname(file);
+  },
+});
 
 /** Picks `count` figures, preferring ones that were not played recently. */
-export function pickFigures(sets, count, recent = []) {
-  const seen = new Set();
-  const pool = [];
-  for (const s of sets) {
-    for (const f of s.figures) {
-      if (seen.has(f.key)) continue;
-      seen.add(f.key);
-      pool.push({ ...f, setTitle: s.title, setIcon: s.icon });
-    }
-  }
-  const recentIdx = new Map(recent.map((k, i) => [k, i]));
-  const fresh = shuffle(pool.filter((f) => !recentIdx.has(f.key)));
-  const old = pool.filter((f) => recentIdx.has(f.key)).sort((a, b) => recentIdx.get(a.key) - recentIdx.get(b.key));
-  return [...fresh, ...old].slice(0, count);
-}
+export const pickFigures = (sets, count, recent = []) => pickFresh(sets, count, recent, { field: 'figures', key: figureKey });
 
 // --------------------------------------------------------------- answers
 

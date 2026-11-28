@@ -58,3 +58,4 @@
 .drp-feed .ok { color: var(--green); }
 .drp-wait { gap: 10px; }
 .draw-pad.disabled { opacity: .5; pointer-events: none; }
+.dr-head .chip.round { white-space: nowrap; }

@@ -29,4 +29,5 @@ services:
       - ./music:/music                       # heruntergeladene Songs (Song Quiz)
       - ./songs:/songs:ro                    # eigene Songlisten (*.txt)
       - ./figures:/figures:ro                # eigene Figuren für "Wer bin ich?" (*.txt + Bilder)
+      - ./content:/content:ro                # eigene Inhalte: luegenbaron/ preisfieber/ kritzeln/ wortverbot/ kartenraten/
       - ./config:/config:ro                  # optional: youtube-cookies.txt

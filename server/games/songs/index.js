@@ -1,5 +1,6 @@
 import { shuffle } from '../../util.js';
 import { matches } from './match.js';
+import { RoundGame } from '../base.js';
 
 const INTRO_MS = 14_000;
 const REVEAL_MS = 9_000;
@@ -25,10 +26,9 @@ export function yearPoints(diff) {
 
 const card = (s) => ({ key: s.key, artist: s.artist, title: s.title, year: s.year });
 
-class SongQuiz {
+class SongQuiz extends RoundGame {
   constructor(ctx, s, music) {
-    this.ctx = ctx;
-    this.s = s;
+    super(ctx, s);
     this.music = music;
     const lists = music.loadLists().filter((l) => s.sets.includes(l.id));
     const seen = new Set();
@@ -58,27 +58,9 @@ class SongQuiz {
     this.round = 0;
     this.played = [];
     this.players = new Map(); // pid -> state
-    this.phase = 'init';
-    this.cancel = null;
-    this.pending = null;
   }
 
-  after(ms, fn) {
-    this.cancel?.();
-    this.pending = fn;
-    this.cancel = this.ctx.timer(ms, () => {
-      this.pending = null;
-      fn();
-    });
-  }
 
-  skip() {
-    if (!this.pending) return;
-    const fn = this.pending;
-    this.cancel?.();
-    this.pending = null;
-    fn();
-  }
 
   draw() {
     // starting cards and round songs come from the same deck
