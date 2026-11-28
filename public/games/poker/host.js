@@ -76,10 +76,60 @@ function table(root, first, api) {
   });
   const potNum = h('div.pk-pot-num');
   const potChips = h('div.pk-pot-chips');
-  const centre = h('div.pk-centre', h('div.pk-cards', cards.map((c) => c.el)), h('div.pk-pot', potChips, h('div', h('div.pk-pot-label', t('poker.pot')), potNum)));
+  const potEl = h('div.pk-pot', potChips, h('div', h('div.pk-pot-label', t('poker.pot')), potNum));
+  const centre = h('div.pk-centre', h('div.pk-cards', cards.map((c) => c.el)), potEl);
   felt.append(centre);
   const banner = h('div.pk-banner.hidden');
-  tableEl.append(banner);
+  // flying chips (bets, pot collection, winnings)
+  const fx = h('div.pk-fx');
+  tableEl.append(banner, fx);
+  let potShown = first.pot;
+
+  /** Chips fly from one element to another; count grows with the amount. Resolves when they landed. */
+  function flyChips(fromEl, toEl, amount, { delay = 0, dur = 650 } = {}) {
+    const box = tableEl.getBoundingClientRect();
+    const a = fromEl.getBoundingClientRect();
+    const b = toEl.getBoundingClientRect();
+    if (!box.width || !a.width || !b.width) return Promise.resolve();
+    const n = Math.max(2, Math.min(14, Math.round(Math.log2(amount / Math.max(1, data.bb) + 1) * 3)));
+    const ax = a.left + a.width / 2 - box.left;
+    const ay = a.top + a.height / 2 - box.top;
+    const bx = b.left + b.width / 2 - box.left;
+    const by = b.top + b.height / 2 - box.top;
+    const done = [];
+    for (let i = 0; i < n; i++) {
+      const chip = chipStack(1, 3, 1);
+      chip.classList.add('pk-fly');
+      chip.style.left = `${ax + (Math.random() - 0.5) * 24}px`;
+      chip.style.top = `${ay + (Math.random() - 0.5) * 16}px`;
+      fx.append(chip);
+      const wait = delay + i * Math.min(70, 600 / n);
+      done.push(new Promise((resolve) => setTimeout(() => {
+        // a little arc: up first, then into the target
+        chip.animate([
+          { transform: 'translate(0, 0)' },
+          { transform: `translate(${(bx - ax) * 0.5}px, ${(by - ay) * 0.5 - 40}px)`, offset: 0.5 },
+          { transform: `translate(${bx - ax + (Math.random() - 0.5) * 18}px, ${by - ay + (Math.random() - 0.5) * 10}px)` },
+        ], { duration: dur, easing: 'steps(10, end)', fill: 'forwards' }).finished.then(() => {
+          chip.remove();
+          resolve();
+        }, resolve);
+      }, wait)));
+    }
+    return Promise.all(done);
+  }
+
+  function setPot(n) {
+    potShown = n;
+    potNum.textContent = fmt(n);
+    clear(potChips).append(chipStack(n, 4, data.bb));
+  }
+
+  function setStack(seat, chips, out) {
+    seat.shown = chips;
+    seat.chips.textContent = out ? t('poker.tags.out') : `${fmt(chips)}`;
+    clear(seat.stack).append(out ? '' : chipStack(chips, 3, data.bb * 2));
+  }
 
   // --- seats
   const seats = first.seats.map((s, i) => {
@@ -88,15 +138,16 @@ function table(root, first, api) {
     const face = faceEl(p, 64);
     const name = h('div.pk-name', p.name);
     const chips = h('div.pk-chips');
+    const stack = h('div.pk-stack');
     const tags = h('div.pk-tags');
     const guess = h('div.pk-guess.hidden');
     const timer = h('div.pk-timer', h('div'));
     const bubble = h('div.pk-bubble.hidden');
     const el = h('div.pk-seat', { style: { left: `${50 + pos.x * 46}%`, top: `${50 + pos.y * 41}%` } },
-      h('div.pk-face', face, tags), name, chips, guess, timer, bubble);
+      h('div.pk-face', face, tags), name, h('div.pk-money', stack, chips), guess, timer, bubble);
     const betEl = h('div.pk-bet', { style: { left: `${50 + pos.x * 29}%`, top: `${50 + pos.y * 24}%` } });
     tableEl.append(betEl, el);
-    return { pid: s.pid, el, chips, tags, guess, timer, bubble, betEl, face, lastBet: 0 };
+    return { pid: s.pid, el, chips, stack, tags, guess, timer, bubble, betEl, face, lastBet: 0, shown: null };
   });
 
   let data = first;
@@ -105,6 +156,8 @@ function table(root, first, api) {
   let lastPhase = null;
   let lastHand = null;
   let bubbleTimers = new Map();
+  let paidOut = false;
+  let holdWinners = new Set();
 
   function showBubble(seat, text, cls = '') {
     seat.bubble.textContent = text;
@@ -143,15 +196,47 @@ function table(root, first, api) {
       c.up = up;
     });
 
-    // pot
-    potNum.textContent = fmt(d.pot);
-    clear(potChips).append(chipStack(d.pot, 4, d.bb));
+    // ------------------------------------------------ chips on the move
+    // bets go in front of the seat, collected bets fly into the pot, the pot flies to the winners
+    // (after a result the server still reports the full pot – the TV empties it with the animation)
+    const collecting = !newHand && !d.result && d.pot > potShown;
+    const winners0 = Object.entries(d.result?.won || {});
+    const paying = winners0.length && !paidOut;
+    if (newHand) paidOut = false;
+    for (const [i, s] of d.seats.entries()) {
+      const seat = seats[i];
+      if (newHand) seat.lastBet = 0;
+      if (s.bet > seat.lastBet) {
+        flyChips(seat.el, seat.betEl, s.bet - seat.lastBet);
+        audio.chips(2);
+      } else if (s.bet < seat.lastBet && collecting) flyChips(seat.betEl, potEl, seat.lastBet, { delay: 150 });
+      seat.lastBet = s.bet;
+    }
+    if (paying) {
+      paidOut = true;
+      const total = winners0.reduce((a, [, n]) => a + n, 0);
+      // the pot empties into the winners' stacks, their counters tick up when the chips arrive
+      const flights = winners0.map(([pid, n], k) => {
+        const seat = seats.find((x) => x.pid === pid);
+        return seat ? flyChips(potEl, seat.el, n, { delay: 500 + k * 250, dur: 800 }).then(() => {
+          const sd = d.seats.find((x) => x.pid === pid);
+          setStack(seat, sd.chips, sd.out);
+          seat.el.classList.add('pk-cashin');
+          setTimeout(() => seat.el.classList.remove('pk-cashin'), 900);
+        }) : null;
+      });
+      setTimeout(() => audio.cashIn(total, d.bb), 700);
+      Promise.all(flights).then(() => setPot(0));
+      holdWinners = new Set(winners0.map(([pid]) => pid));
+      setTimeout(() => { holdWinners = new Set(); }, 3000);
+    } else if (!d.result && (collecting || newHand || d.pot < potShown || !potNum.textContent)) setTimeout(() => setPot(d.pot), collecting ? 750 : 0);
 
     // seats
     const winners = new Set(Object.keys(d.result?.won || {}));
     for (const [i, s] of d.seats.entries()) {
       const seat = seats[i];
-      seat.chips.textContent = s.out ? t('poker.tags.out') : `${fmt(s.chips)}`;
+      // a winner's stack updates when the flying chips arrive
+      if (!holdWinners.has(s.pid) || newHand) setStack(seat, s.chips, s.out);
       clear(seat.tags);
       if (s.dealer) seat.tags.append(h('span.pk-tag.d', 'D'));
       if (s.sb && !s.out) seat.tags.append(h('span.pk-tag.sb', 'SB'));
@@ -165,6 +250,7 @@ function table(root, first, api) {
       seat.el.classList.toggle('winner', winners.has(s.pid));
       // bet in front of the seat
       clear(seat.betEl);
+      if (newHand) seat.betEl.style.opacity = '';
       if (s.bet > 0) seat.betEl.append(chipStack(s.bet, 3, d.bb), h('span', fmt(s.bet)));
       if (s.allIn && !s.folded && s.bet > 0) seat.betEl.append(h('span.pk-allin-tag', t('poker.tags.allin')));
       // guess card at showdown
@@ -226,7 +312,6 @@ function table(root, first, api) {
       } else if (d.phase === 'win') {
         audio.stopMusic();
         audio.coin();
-        audio.chips(6);
       } else if (d.phase === 'runout') {
         audio.stopMusic();
         audio.alarm();

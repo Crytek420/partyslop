@@ -541,6 +541,36 @@ class Chip {
     }
   }
 
+  /**
+   * "Cashing in": coins pouring onto a pile of coins. The bigger the win (in big blinds), the
+   * longer it pours (0.7 … 4.5 s); it starts thin, gets dense, trickles out and ends with a ka-ching.
+   */
+  cashIn(amount, unit = 1) {
+    if (!this.ctx) return 0;
+    const sec = Math.max(0.7, Math.min(4.5, 0.6 + Math.log2(Math.max(1, amount / Math.max(1, unit))) * 0.45));
+    const t0 = this.ctx.currentTime + 0.02;
+    let t = 0;
+    while (t < sec) {
+      const p = t / sec;
+      // density: ramps up quickly, stays, then trickles out
+      const gap = 0.018 + 0.09 * (p < 0.15 ? 1 - p / 0.15 : p > 0.8 ? (p - 0.8) / 0.2 : 0) + Math.random() * 0.025;
+      const at = t0 + t;
+      const pitch = 2000 + Math.random() * 1600 - p * 400;
+      // a coin: short bright ping + metallic click, sometimes a second bounce
+      this.tone({ freq: pitch, t: at, dur: 0.045, vol: 0.035 + Math.random() * 0.02, wave: 'square' });
+      this.tone({ freq: pitch * 1.5, t: at + 0.004, dur: 0.03, vol: 0.015, wave: 'triangle' });
+      this.noise({ t: at, dur: 0.02, vol: 0.04, hp: 6000 });
+      if (Math.random() < 0.35) this.tone({ freq: pitch * 0.94, t: at + 0.05, dur: 0.025, vol: 0.018, wave: 'square' });
+      // the pile rustles underneath
+      if (Math.random() < 0.3) this.noise({ t: at, dur: 0.06, vol: 0.025, hp: 3000, lp: 9000 });
+      t += gap;
+    }
+    // ka-ching
+    this.tone({ freq: midi(91), t: t0 + sec + 0.05, dur: 0.12, vol: 0.09, wave: this.pulse25 });
+    this.tone({ freq: midi(96), t: t0 + sec + 0.14, dur: 0.45, vol: 0.09, wave: this.pulse25 });
+    return sec;
+  }
+
   knock() {
     if (!this.ctx) return;
     const t0 = this.ctx.currentTime;

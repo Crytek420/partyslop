@@ -132,3 +132,11 @@
 .pkp-timer div { height: 100%; background: var(--cyan); }
 .pkp-msg { text-align: center; color: var(--muted); }
 .pkp-err { color: var(--red); text-align: center; min-height: 1em; }
+
+/* chip stacks at the seats, flying chips, cash-in glow */
+.pk-money { display: flex; align-items: flex-end; gap: .4vw; }
+.pk-stack { min-height: 2vh; display: flex; align-items: flex-end; }
+.pk-fx { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: visible; }
+.pk-fly { position: absolute; transform: translate(-50%, -50%); filter: drop-shadow(2px 2px 0 rgba(13, 8, 32, .7)); }
+.pk-seat.pk-cashin .pk-chips { animation: pk-cashin .9s steps(6); }
+@keyframes pk-cashin { 0% { transform: scale(1); background: var(--line); } 40% { transform: scale(1.35); background: var(--yellow); color: var(--line); } 100% { transform: scale(1); } }
