@@ -58,10 +58,15 @@ export async function startServer({ env = {}, prepare = null } = {}) {
     H: `http://127.0.0.1:${HP}`,
     tmp,
     logs: () => logs,
-    stop() {
+    /** Stops the server and waits for it to exit before removing its files (it flushes db.json on shutdown). */
+    async stop() {
       if (process.env.E2E_LOGS) console.log(logs);
-      proc.kill('SIGTERM');
-      fs.rmSync(tmp, { recursive: true, force: true });
+      if (proc.exitCode === null && proc.signalCode === null) {
+        const exited = new Promise((r) => proc.once('exit', r));
+        proc.kill('SIGTERM');
+        await Promise.race([exited, new Promise((r) => setTimeout(r, 5000))]);
+      }
+      fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
     },
   };
 }

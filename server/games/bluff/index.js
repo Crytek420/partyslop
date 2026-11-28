@@ -5,7 +5,7 @@ import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameEr
 import { playerText, sameAnswer, norm } from '../../text.js';
 import { shuffle } from '../../util.js';
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/bluff');
+const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/luegenbaron');
 const INTRO_MS = 14_000;
 const SCORES_MS = 7_000;
 const MAX_LIE = 60;
