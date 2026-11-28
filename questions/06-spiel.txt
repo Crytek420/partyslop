@@ -3,19 +3,19 @@
 @icon: 🎲
 @reihenfolge: 6
 
-Wie viele Felder hat ein Schachbrett? | 64 | Felder
-Wie viele Augen hat ein normaler Spielwürfel insgesamt? | 21 | Augen
-Wie viele Karten hat ein Skatblatt? | 32 | Karten
-Wie viele Kugeln liegen beim 8-Ball-Pool zu Beginn auf dem Tisch (inklusive weißer Kugel)? | 16 | Kugeln
-Wie viele Felder hat ein klassisches Monopoly-Spielbrett? | 40 | Felder
-Wie viele Zeichen durfte ein Tweet ursprünglich lang sein? | 140 | Zeichen
-In welchem Jahr erschien der erste Harry-Potter-Roman im englischen Original? | 1997
-Wie viele Tasten hat ein klassisches Klavier? | 88 | Tasten | 52 weiße und 36 schwarze.
-Wie viele Minuten reine Spielzeit hat ein reguläres NBA-Basketballspiel? | 48 | Minuten | Vier Viertel à 12 Minuten.
-In welchem Jahr erschien der erste Game Boy in Japan? | 1989
-Wie viele Steine hat ein klassisches Domino-Spiel (Doppel-Sechs)? | 28 | Steine
-Wie viele Spielfiguren hat jeder Spieler bei „Mensch ärgere Dich nicht“? | 4 | Figuren
-Wie viele Meter ist der Elfmeterpunkt von der Torlinie entfernt? | 11 | m
-Wie hoch hängt ein Basketballkorb? | 305 | cm | Genau 10 Fuß.
-Wie viele Jahre lief „Wetten, dass..?“ in seiner ursprünglichen Ära (1981 bis 2014)? | 33 | Jahre
-Wie viele Quadrate (einzelne Sticker) hat ein klassischer 3×3-Zauberwürfel? | 54 | Sticker | Sechs Seiten mit je neun Feldern.
+Wie viele Felder hat ein Schachbrett? | 64 | Felder | | Das Brett ist quadratisch, die Felder abwechselnd hell und dunkel. | Zu Beginn belegen die 32 Figuren genau die Hälfte der Felder.
+Wie viele Augen hat ein normaler Spielwürfel insgesamt? | 21 | Augen | | Gegenüberliegende Seiten ergeben zusammen immer 7. | Ein Würfel hat drei Paare gegenüberliegender Seiten.
+Wie viele Karten hat ein Skatblatt? | 32 | Karten | | Vier Farben: Kreuz, Pik, Herz und Karo. | Pro Farbe gibt es die Karten von der Sieben bis zum Ass.
+Wie viele Kugeln liegen beim 8-Ball-Pool zu Beginn auf dem Tisch (inklusive weißer Kugel)? | 16 | Kugeln | | Es gibt Volle, Halbe und die schwarze 8 – dazu die weiße. | Die höchste Nummer auf einer Kugel ist die 15.
+Wie viele Felder hat ein klassisches Monopoly-Spielbrett? | 40 | Felder | | Vier Eckfelder: Los, Gefängnis, Frei Parken und „Gehe in das Gefängnis“. | Zwischen zwei Ecken liegen jeweils neun Felder.
+Wie viele Zeichen durfte ein Tweet ursprünglich lang sein? | 140 | Zeichen | | Das Limit orientierte sich an der SMS mit ihren 160 Zeichen. | 2017 wurde das Limit verdoppelt.
+In welchem Jahr erschien der erste Harry-Potter-Roman im englischen Original? | 1997 | | | Die Verfilmung kam 2001 ins Kino. | In den späten 1990ern – im selben Jahr starb Prinzessin Diana.
+Wie viele Tasten hat ein klassisches Klavier? | 88 | Tasten | 52 weiße und 36 schwarze. | Die Tastatur umfasst gut sieben Oktaven. | Davon sind 52 weiß.
+Wie viele Minuten reine Spielzeit hat ein reguläres NBA-Basketballspiel? | 48 | Minuten | Vier Viertel à 12 Minuten. | Gespielt wird in vier Vierteln. | Jedes Viertel ist länger als im europäischen Basketball (10 Minuten).
+In welchem Jahr erschien der erste Game Boy in Japan? | 1989 | | | Außerhalb Japans lag ihm Tetris bei. | Ende der 1980er – im selben Jahr fiel die Berliner Mauer.
+Wie viele Steine hat ein klassisches Domino-Spiel (Doppel-Sechs)? | 28 | Steine | | Jede Kombination zweier Augenzahlen von 0 bis 6 kommt genau einmal vor. | Sieben davon sind „Pasche“ mit zwei gleichen Hälften.
+Wie viele Spielfiguren hat jeder Spieler bei „Mensch ärgere Dich nicht“? | 4 | Figuren | | Das Spiel gibt es seit über 100 Jahren. | Genauso viele Figuren wie Spieler am klassischen Brett.
+Wie viele Meter ist der Elfmeterpunkt von der Torlinie entfernt? | 11 | m | | Der Strafraum ist 16,5 m tief – der Punkt liegt mittendrin. | Der Name ist wörtlich gemeint.
+Wie hoch hängt ein Basketballkorb? | 305 | cm | Genau 10 Fuß. | Die Höhe legte Erfinder James Naismith 1891 fest – sie wurde nie geändert. | Genau 10 Fuß (1 Fuß = 30,48 cm).
+Wie viele Jahre lief „Wetten, dass..?“ in seiner ursprünglichen Ära (1981 bis 2014)? | 33 | Jahre | | Moderiert haben u. a. Frank Elstner, Thomas Gottschalk und Markus Lanz. | Mehr als drei Jahrzehnte.
+Wie viele Quadrate (einzelne Sticker) hat ein klassischer 3×3-Zauberwürfel? | 54 | Sticker | Sechs Seiten mit je neun Feldern. | Jede Seite hat ihre eigene Farbe. | Sechs Seiten mit je 3 × 3 Feldern.

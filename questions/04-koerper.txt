@@ -3,18 +3,18 @@
 @icon: 💪
 @reihenfolge: 4
 
-Wie viele Knochen hat ein erwachsener Mensch? | 206 | Knochen
-Wie viele Knochen hat ein Neugeborenes ungefähr? | 300 | Knochen | Viele davon wachsen später zusammen.
-Wie viele Zähne hat ein Erwachsener inklusive Weisheitszähnen? | 32 | Zähne
-Wie viele Zähne hat ein vollständiges Milchgebiss? | 20 | Zähne
-Wie viele Liter Blut hat ein erwachsener Mensch ungefähr? | 5 | Liter | Etwa 7 bis 8 % des Körpergewichts.
-Wie viele Muskeln hat der menschliche Körper ungefähr? | 650 | Muskeln
-Wie oft blinzelt ein Mensch ungefähr pro Minute? | 15 | mal
-Wie viele Haare hat ein Mensch durchschnittlich auf dem Kopf? | 100000 | Haare | Blonde Menschen haben meist mehr, Rothaarige weniger.
-Wie viele Kilometer lang sind alle Blutgefäße eines Erwachsenen zusammen ungefähr? | 100000 | km | Das reicht rund zweieinhalb Mal um die Erde.
-Wie viele Gramm wiegt ein menschliches Gehirn ungefähr? | 1350 | g
-Wie viele Millimeter wachsen Kopfhaare ungefähr pro Monat? | 10 | mm | Etwa 0,3 bis 0,4 mm pro Tag.
-Wie oft schlägt ein menschliches Herz ungefähr pro Tag? | 100000 | mal
-Wie viele Quadratmeter Haut hat ein Erwachsener ungefähr? | 1,8 | m² | Die Haut ist das größte Organ des Menschen.
-Wie viele Atemzüge macht ein Erwachsener ungefähr pro Tag? | 20000 | Atemzüge
-Wie viele Rippen hat ein Mensch normalerweise insgesamt? | 24 | Rippen | Zwölf Paare.
+Wie viele Knochen hat ein erwachsener Mensch? | 206 | Knochen | | Allein jede Hand hat 27 Knochen, jeder Fuß 26. | Hände und Füße machen zusammen gut die Hälfte aller Knochen aus.
+Wie viele Knochen hat ein Neugeborenes ungefähr? | 300 | Knochen | Viele davon wachsen später zusammen. | Ein Baby hat mehr Knochen als ein Erwachsener. | Etwa ein Drittel davon verwächst später, z. B. im Schädel und im Becken.
+Wie viele Zähne hat ein Erwachsener inklusive Weisheitszähnen? | 32 | Zähne | | Vier davon sind Weisheitszähne. | Jede Kieferhälfte hat 2 Schneidezähne, 1 Eckzahn, 2 vordere und 3 hintere Backenzähne.
+Wie viele Zähne hat ein vollständiges Milchgebiss? | 20 | Zähne | | Weniger als bei Erwachsenen – vordere Backenzähne und Weisheitszähne fehlen ganz. | Jede Kieferhälfte hat 2 Schneidezähne, 1 Eckzahn und 2 Milchbackenzähne.
+Wie viele Liter Blut hat ein erwachsener Mensch ungefähr? | 5 | Liter | Etwa 7 bis 8 % des Körpergewichts. | Blut macht etwa 7 bis 8 % des Körpergewichts aus. | Bei einer Blutspende gibt man einen halben Liter – rund ein Zehntel davon.
+Wie viele Muskeln hat der menschliche Körper ungefähr? | 650 | Muskeln | | Allein im Gesicht sind es über 40. | Es gibt gut dreimal so viele Muskeln wie Knochen.
+Wie oft blinzelt ein Mensch ungefähr pro Minute? | 15 | mal | | Beim konzentrierten Lesen oder am Bildschirm blinzeln wir deutlich seltener. | Im Schnitt etwa alle drei bis sechs Sekunden.
+Wie viele Haare hat ein Mensch durchschnittlich auf dem Kopf? | 100000 | Haare | Blonde Menschen haben meist mehr, Rothaarige weniger. | Jeden Tag fallen 50 bis 100 Haare aus – das fällt bei der Menge gar nicht auf. | Die Zahl ist sechsstellig.
+Wie viele Kilometer lang sind alle Blutgefäße eines Erwachsenen zusammen ungefähr? | 100000 | km | Das reicht rund zweieinhalb Mal um die Erde. | Die allermeisten davon sind hauchdünne Kapillaren. | Aneinandergelegt reichen sie mehr als zweimal um die Erde (40.000 km).
+Wie viele Gramm wiegt ein menschliches Gehirn ungefähr? | 1350 | g | | Es macht nur rund 2 % des Körpergewichts aus, verbraucht aber ein Fünftel der Energie. | Mehr als ein Kilo, aber weniger als anderthalb.
+Wie viele Millimeter wachsen Kopfhaare ungefähr pro Monat? | 10 | mm | Etwa 0,3 bis 0,4 mm pro Tag. | Kopfhaare wachsen schneller als Fingernägel (ca. 3 mm im Monat). | Pro Tag etwa ein Drittel Millimeter.
+Wie oft schlägt ein menschliches Herz ungefähr pro Tag? | 100000 | mal | | In Ruhe schlägt das Herz etwa 60- bis 80-mal pro Minute. | Ein Tag hat 1.440 Minuten.
+Wie viele Quadratmeter Haut hat ein Erwachsener ungefähr? | 1,8 | m² | Die Haut ist das größte Organ des Menschen. | Die Haut ist das größte Organ des Menschen. | Etwas kleiner als die Liegefläche eines Einzelbetts (90 × 200 cm).
+Wie viele Atemzüge macht ein Erwachsener ungefähr pro Tag? | 20000 | Atemzüge | | In Ruhe atmen Erwachsene etwa 12- bis 16-mal pro Minute. | Fünfstellig – aber deutlich weniger als Herzschläge.
+Wie viele Rippen hat ein Mensch normalerweise insgesamt? | 24 | Rippen | Zwölf Paare. | Männer und Frauen haben gleich viele – auch wenn sich der Mythos hartnäckig hält. | Rippen gibt es paarweise, je eine pro Brustwirbel.

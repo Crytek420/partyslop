@@ -191,6 +191,11 @@ function table(root, first, api) {
       if (up && !c.up) {
         c.body.textContent = texts[i];
         c.el.className = `pk-card up flip${i === 2 ? ' answer' : ''}`;
+        // hand-written hints can be a full sentence – shrink the text until it fits the card
+        c.body.style.fontSize = '';
+        for (let k = 0; k < 8 && c.body.scrollHeight > c.body.clientHeight + 1; k++) {
+          c.body.style.fontSize = `${parseFloat(getComputedStyle(c.body).fontSize) * 0.88}px`;
+        }
         if (!newHand) audio.flip();
       }
       c.up = up;

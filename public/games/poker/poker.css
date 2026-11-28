@@ -61,7 +61,7 @@
 .pk-card.flip { animation: card-flip .45s steps(6); }
 @keyframes card-flip { 0% { transform: scaleX(1); } 40% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 .pk-card-title { font-family: var(--title); font-size: .45rem; color: #b8233a; }
-.pk-card-body { font-size: 1.15rem; line-height: 1.05; overflow: hidden; }
+.pk-card-body { font-size: 1.15rem; line-height: 1.05; overflow: hidden; flex: 1; min-height: 0; overflow-wrap: anywhere; hyphens: auto; }
 .pk-card.answer .pk-card-front { background: var(--yellow); }
 .pk-card.answer .pk-card-body { font-family: var(--title); font-size: 1rem; line-height: 1.4; }
 .pk-pot { display: flex; align-items: flex-end; gap: .8vw; background: rgba(13, 8, 32, .45); padding: .6vh 1vw; }

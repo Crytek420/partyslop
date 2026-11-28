@@ -9,8 +9,10 @@
 # Jede weitere Zeile ist eine Frage:
 #   Frage | Antwort | Einheit (optional) | Info / Fun-Fact (optional) | Hinweis 1 | Hinweis 2
 #
-# Die Hinweise werden nur von Quiz Poker benutzt. Fehlen sie, erzeugt das Spiel
-# automatisch Hinweise aus der Antwort (z.B. Zahlenbereiche).
+# Die Hinweise werden nur von Quiz Poker benutzt. Am besten schreibst du sie selbst:
+# Hinweis 1 gibt Kontext oder einen Vergleich ("Mehr als ein Mensch Zähne hat"),
+# Hinweis 2 grenzt deutlicher ein, ohne die Zahl zu verraten. Fehlen sie, erzeugt das
+# Spiel automatisch Zahlenbereiche aus der Antwort.
 #
 # Zahlen: Komma ist Dezimaltrennzeichen ("3,5"). Punkte vor genau drei Ziffern
 # gelten als Tausenderpunkte ("1.000.000"). Leerzeichen werden ignoriert.

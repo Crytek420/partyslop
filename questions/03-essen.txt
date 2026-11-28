@@ -3,18 +3,18 @@
 @icon: 🍕
 @reihenfolge: 3
 
-Wie viele Kilokalorien hat ein Liter klassische Cola ungefähr? | 420 | kcal | Etwa 42 kcal pro 100 ml.
-Wie viele Stück Würfelzucker (je 3 g) stecken in einem Liter klassischer Cola ungefähr? | 35 | Stück | Rund 106 g Zucker pro Liter.
-Wie viele Liter Wasser werden ungefähr für die Herstellung von 1 kg Rindfleisch benötigt? | 15400 | Liter | Der sogenannte Wasser-Fußabdruck laut Water Footprint Network.
-Wie viele Kaffeebohnen braucht man ungefähr für einen Espresso? | 50 | Bohnen | Ein Espresso braucht etwa 7 Gramm Kaffee.
-Wie viele Gramm wiegt ein Hühnerei der Größe M ungefähr? | 58 | g | Größe M liegt zwischen 53 und 63 Gramm.
-Bei wie viel Grad Celsius kocht Wasser auf dem Gipfel der Zugspitze ungefähr? | 90 | °C | Weniger Luftdruck, niedrigerer Siedepunkt.
-Wie viele Scoville-Einheiten erreicht die Carolina Reaper in Spitzenwerten ungefähr? | 2200000 | Scoville | Tabasco hat zum Vergleich etwa 2.500–5.000.
-Wie viele Liter Bier trinkt ein Mensch in Deutschland pro Jahr im Schnitt ungefähr? | 88 | Liter | Tendenz seit Jahren sinkend.
-Wie viele kleine Nüsschen (die eigentlichen Früchte) sitzen ungefähr auf einer Erdbeere? | 200 | Nüsschen | Botanisch ist die Erdbeere eine Sammelnussfrucht.
-Wie viel Prozent einer Salatgurke sind Wasser? | 96 | % | Je nach Quelle 95 bis 97 %.
-Wie viele Gramm Salz sollte ein Erwachsener laut WHO höchstens pro Tag essen? | 5 | g
-Wie viele Kilokalorien hat ein Gramm Fett? | 9 | kcal | Kohlenhydrate und Eiweiß haben nur etwa 4 kcal pro Gramm.
-Wie viele Kilogramm wog der schwerste Kürbis der Welt (Rekord von 2023)? | 1247 | kg | Gezüchtet von Travis Gienger in Kalifornien.
-Wie viele Kilogramm Nudeln isst ein Mensch in Deutschland ungefähr pro Jahr? | 8 | kg | In Italien sind es über 20 kg.
-Wie viele Erbsen passen ungefähr in eine Erbsenschote? | 8 | Erbsen | Meist sind es 5 bis 10.
+Wie viele Kilokalorien hat ein Liter klassische Cola ungefähr? | 420 | kcal | Etwa 42 kcal pro 100 ml. | Cola ist fast nur Zuckerwasser – ein Gramm Zucker hat rund 4 kcal. | Etwas weniger als eine Tafel Vollmilchschokolade (ca. 530 kcal).
+Wie viele Stück Würfelzucker (je 3 g) stecken in einem Liter klassischer Cola ungefähr? | 35 | Stück | Rund 106 g Zucker pro Liter. | Die WHO empfiehlt höchstens 50 g Zucker am Tag – ein Liter Cola liegt klar darüber. | In einem Liter stecken gut 100 g Zucker.
+Wie viele Liter Wasser werden ungefähr für die Herstellung von 1 kg Rindfleisch benötigt? | 15400 | Liter | Der sogenannte Wasser-Fußabdruck laut Water Footprint Network. | Mitgezählt wird das Wasser für das Futter der Rinder – und das ist der allergrößte Teil. | Etwa so viel wie 100 volle Badewannen.
+Wie viele Kaffeebohnen braucht man ungefähr für einen Espresso? | 50 | Bohnen | Ein Espresso braucht etwa 7 Gramm Kaffee. | Für einen Espresso nimmt man etwa 7 g gemahlenen Kaffee. | Eine geröstete Bohne wiegt etwas mehr als ein Zehntel Gramm.
+Wie viele Gramm wiegt ein Hühnerei der Größe M ungefähr? | 58 | g | Größe M liegt zwischen 53 und 63 Gramm. | Ab 63 g gilt ein Ei als Größe L. | Größe S endet bei 53 g – M liegt direkt darüber.
+Bei wie viel Grad Celsius kocht Wasser auf dem Gipfel der Zugspitze ungefähr? | 90 | °C | Weniger Luftdruck, niedrigerer Siedepunkt. | Je höher man ist, desto niedriger der Luftdruck – und desto früher kocht Wasser. | Pro 300 Höhenmeter sinkt der Siedepunkt um etwa 1 °C – die Zugspitze ist knapp 3.000 m hoch.
+Wie viele Scoville-Einheiten erreicht die Carolina Reaper in Spitzenwerten ungefähr? | 2200000 | Scoville | Tabasco hat zum Vergleich etwa 2.500–5.000. | Eine Jalapeño hat bis zu 8.000 Scoville, eine Habanero bis etwa 350.000. | Die Zahl ist siebenstellig – Polizei-Pfefferspray spielt in derselben Liga.
+Wie viele Liter Bier trinkt ein Mensch in Deutschland pro Jahr im Schnitt ungefähr? | 88 | Liter | Tendenz seit Jahren sinkend. | Weltmeister ist Tschechien mit rund 130 Litern pro Kopf. | Ungefähr eine Halbliterflasche alle zwei Tage.
+Wie viele kleine Nüsschen (die eigentlichen Früchte) sitzen ungefähr auf einer Erdbeere? | 200 | Nüsschen | Botanisch ist die Erdbeere eine Sammelnussfrucht. | Die kleinen gelben Punkte auf der Außenseite sind die eigentlichen Früchte. | Ungefähr so viele, wie ein erwachsener Mensch Knochen hat.
+Wie viel Prozent einer Salatgurke sind Wasser? | 96 | % | Je nach Quelle 95 bis 97 %. | Gurken gehören zu den wasserreichsten Lebensmitteln überhaupt. | Sogar wasserreicher als eine Wassermelone (ca. 92 %).
+Wie viele Gramm Salz sollte ein Erwachsener laut WHO höchstens pro Tag essen? | 5 | g | | Die meisten Deutschen essen etwa doppelt so viel wie empfohlen. | Ungefähr ein gestrichener Teelöffel.
+Wie viele Kilokalorien hat ein Gramm Fett? | 9 | kcal | Kohlenhydrate und Eiweiß haben nur etwa 4 kcal pro Gramm. | Fett ist der energiereichste Nährstoff – sogar Alkohol (7 kcal/g) liefert weniger. | Mehr als doppelt so viel wie Kohlenhydrate oder Eiweiß (je ca. 4 kcal).
+Wie viele Kilogramm wog der schwerste Kürbis der Welt (Rekord von 2023)? | 1247 | kg | Gezüchtet von Travis Gienger in Kalifornien. | Schwerer als ein Kleinwagen wie der alte Fiat 500 (ca. 500 kg). | Mehr als eine Tonne.
+Wie viele Kilogramm Nudeln isst ein Mensch in Deutschland ungefähr pro Jahr? | 8 | kg | In Italien sind es über 20 kg. | In Italien sind es über 20 kg pro Kopf – in Deutschland deutlich weniger. | Ungefähr eine 500-g-Packung alle drei Wochen.
+Wie viele Erbsen passen ungefähr in eine Erbsenschote? | 8 | Erbsen | Meist sind es 5 bis 10. | Man kann sie bequem an zwei Händen abzählen. | Meist sind es mehr als fünf.

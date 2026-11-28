@@ -29,11 +29,35 @@ export function hintRange(answer, rel, rnd, isInt, within = null) {
   return [Number(lo.toFixed(6)), Number(hi.toFixed(6))];
 }
 
+/**
+ * Natural limits implied by unit + question ("Stunden pro Tag" can't exceed 24, percentages 100 …).
+ * Returns [lo, hi] or null.
+ */
+export function answerBounds(q) {
+  const unit = String(q.unit || '').toLowerCase();
+  const text = String(q.q || '').toLowerCase();
+  const per = (re) => re.test(text) || re.test(unit);
+  if (unit === '%' || /prozent/.test(unit)) return [0, 100];
+  if (/^(stunde|std|h$)/.test(unit) && per(/(pro|am|je|im|an einem|des) tag|täglich|\/tag/)) return [0, 24];
+  if (/^(minute|min)/.test(unit) && per(/(pro|je|in einer) stunde|\/h\b/)) return [0, 60];
+  if (/^(sekunde|sek|s$)/.test(unit) && per(/(pro|je|in einer) minute|\/min/)) return [0, 60];
+  if (/^tag/.test(unit) && per(/(pro|im|je) monat/)) return [0, 31];
+  if (/^tag/.test(unit) && per(/(pro|im|je) jahr/)) return [0, 366];
+  if (/^monat/.test(unit) && per(/(pro|im|je) jahr/)) return [0, 12];
+  return null;
+}
+
 export function autoHints(q, t, rnd = Math.random) {
   const answer = q.a;
   const isInt = Number.isInteger(answer);
   const unit = q.unit ? ` ${q.unit}` : '';
-  const r1 = hintRange(answer, 1.4, rnd, isInt);
+  const bounds = answerBounds(q);
+  const inBounds = bounds && answer >= bounds[0] && answer <= bounds[1] ? bounds : null;
+  let r1 = hintRange(answer, 1.4, rnd, isInt, inBounds);
+  // a range covering (almost) everything that is possible anyway says nothing – tighten it
+  if (inBounds && r1[1] - r1[0] >= 0.6 * (inBounds[1] - inBounds[0])) {
+    r1 = hintRange(answer, Math.min(0.7, (0.5 * (inBounds[1] - inBounds[0])) / Math.max(Math.abs(answer), 1e-9)), rnd, isInt, inBounds);
+  }
   const hints = [t('poker.hints.range', { lo: nf.format(r1[0]), hi: nf.format(r1[1]), unit })];
   const abs = Math.abs(Math.trunc(answer));
   const digits = String(abs).length;

@@ -1,22 +1,23 @@
-# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+# Hinweis 1 gibt Kontext oder einen Vergleich, Hinweis 2 grenzt deutlicher ein (beide nur für Quiz Poker).
 @titel: Tierisch daneben
 @beschreibung: Rund ums Tierreich
 @icon: 🐘
 @reihenfolge: 1
 
-Wie viele Herzen hat ein Oktopus? | 3 | Herzen | Zwei Kiemenherzen und ein Hauptherz.
-Wie viele Mägen (Magenkammern) hat eine Kuh? | 4 | Mägen | Pansen, Netzmagen, Blättermagen und Labmagen.
-Wie viele Augen hat eine Honigbiene? | 5 | Augen | Zwei große Facettenaugen und drei kleine Punktaugen auf der Stirn.
-Wie viele Zähne hat ein ausgewachsener Hund normalerweise? | 42 | Zähne
-Wie viele Stunden schläft ein Koala ungefähr pro Tag? | 20 | Stunden | Je nach Quelle 18 bis 22 Stunden – Eukalyptus macht träge.
-Wie viele Tage dauert die Tragzeit eines Afrikanischen Elefanten ungefähr? | 660 | Tage | Rund 22 Monate – die längste aller Landtiere.
-Wie viele Kilogramm wiegt das Herz eines Blauwals ungefähr? | 180 | kg | 2014 wurde ein Blauwalherz mit rund 180 kg vermessen.
-Wie viele Stunden am Tag verbringt ein Großer Panda ungefähr mit Fressen? | 14 | Stunden | Bambus ist so nährstoffarm, dass Pandas 10 bis 16 Stunden täglich fressen.
-Wie viele Gramm wiegt ein Straußenei ungefähr? | 1500 | g | Das entspricht etwa 20 bis 25 Hühnereiern.
-Wie oft schlägt das Herz eines Kolibris maximal pro Minute? | 1200 | Schläge/min | Im Flug bis zu 1.200 Schläge pro Minute.
-Wie viele Kilometer legt eine Küstenseeschwalbe ungefähr pro Jahr auf ihrem Vogelzug zurück? | 70000 | km | Laut einer Studie von 2010 im Schnitt rund 70.900 km – Rekord im Tierreich.
-Wie viele Federn hat ein Schwan ungefähr? | 25000 | Federn | Bei einem Zwergschwan wurden über 25.000 Federn gezählt.
-Wie viele Beine hat ein Hummer (inklusive Scherenbeine)? | 10 | Beine | Fünf Beinpaare, das vorderste trägt die Scheren.
-Wie schnell kann ein Gepard maximal laufen? | 110 | km/h | Angaben schwanken zwischen 100 und 120 km/h – aber nur für ein paar hundert Meter.
-Wie viele Liter Wasser kann ein durstiges Kamel in etwa 15 Minuten trinken? | 100 | Liter
-Wie viele Jahre kann eine Riesenschildkröte ungefähr alt werden? | 150 | Jahre | Die Schildkröte Jonathan auf St. Helena ist sogar über 190 Jahre alt.
+Wie viele Herzen hat ein Oktopus? | 3 | Herzen | Zwei Kiemenherzen und ein Hauptherz. | Oktopusse haben blaues Blut – das Pumpen ist so anstrengend, dass das Hauptherz Unterstützung bekommt. | Jede der beiden Kiemen wird von einem eigenen Herz versorgt.
+Wie viele Mägen (Magenkammern) hat eine Kuh? | 4 | Mägen | Pansen, Netzmagen, Blättermagen und Labmagen. | Kühe sind Wiederkäuer – das Futter wandert mehrmals durch verschiedene Kammern. | Zwei der Kammern heißen Blättermagen und Labmagen.
+Wie viele Augen hat eine Honigbiene? | 5 | Augen | Zwei große Facettenaugen und drei kleine Punktaugen auf der Stirn. | Bienen haben zwei verschiedene Arten von Augen. | Die zwei großen Facettenaugen sieht man sofort – die anderen sitzen winzig klein auf der Stirn.
+Wie viele Zähne hat ein ausgewachsener Hund normalerweise? | 42 | Zähne | | Ein Hund hat mehr Zähne als ein erwachsener Mensch (32). | Es ist eine gerade Zahl unter 50.
+Wie viele Stunden schläft ein Koala ungefähr pro Tag? | 20 | Stunden | Je nach Quelle 18 bis 22 Stunden – Eukalyptus macht träge. | Eukalyptus ist giftig und liefert kaum Energie – Koalas sparen, wo sie nur können. | Wach ist ein Koala nur wenige Stunden – viel kürzer als ein Arbeitstag.
+Wie viele Tage dauert die Tragzeit eines Afrikanischen Elefanten ungefähr? | 660 | Tage | Rund 22 Monate – die längste aller Landtiere. | Länger als bei jedem anderen Landtier – und mehr als doppelt so lang wie beim Menschen (ca. 270 Tage). | Fast zwei Jahre.
+Wie viele Kilogramm wiegt das Herz eines Blauwals ungefähr? | 180 | kg | 2014 wurde ein Blauwalherz mit rund 180 kg vermessen. | Ein Blauwal wiegt bis zu 150 Tonnen – das Herz macht davon nicht einmal ein Prozent aus. | Schwerer als ein erwachsener Mensch, aber leichter als ein Klavier (ca. 250 kg).
+Wie viele Stunden am Tag verbringt ein Großer Panda ungefähr mit Fressen? | 14 | Stunden | Bambus ist so nährstoffarm, dass Pandas 10 bis 16 Stunden täglich fressen. | Bambus ist extrem nährstoffarm – ein Panda verputzt 12 bis 38 kg davon pro Tag. | Mehr als die Hälfte des Tages.
+Wie viele Gramm wiegt ein Straußenei ungefähr? | 1500 | g | Das entspricht etwa 20 bis 25 Hühnereiern. | Das größte Ei aller lebenden Vögel. | Ein Hühnerei wiegt rund 60 g – ein Straußenei mehr als zwanzigmal so viel.
+Wie oft schlägt das Herz eines Kolibris maximal pro Minute? | 1200 | Schläge/min | Im Flug bis zu 1.200 Schläge pro Minute. | Ein Menschenherz schlägt in Ruhe 60- bis 80-mal pro Minute – das Kolibriherz ist um ein Vielfaches schneller. | Im Flug sind es mehr als 15 Schläge pro Sekunde.
+Wie viele Kilometer legt eine Küstenseeschwalbe ungefähr pro Jahr auf ihrem Vogelzug zurück? | 70000 | km | Laut einer Studie von 2010 im Schnitt rund 70.900 km – Rekord im Tierreich. | Sie fliegt jedes Jahr von der Arktis bis in die Antarktis und wieder zurück. | Die Strecke entspricht fast zweimal dem Erdumfang (40.000 km).
+Wie viele Federn hat ein Schwan ungefähr? | 25000 | Federn | Bei einem Zwergschwan wurden über 25.000 Federn gezählt. | Kleine Singvögel haben 2.000 bis 4.000 Federn – Schwäne gehören zu den Rekordhaltern. | Die Zahl ist fünfstellig – und der Großteil sitzt am langen Hals.
+Wie viele Beine hat ein Hummer (inklusive Scherenbeine)? | 10 | Beine | Fünf Beinpaare, das vorderste trägt die Scheren. | Die Scheren sind umgebaute Beine – sie zählen hier mit. | Hummer gehören zur Ordnung der Zehnfußkrebse.
+Wie schnell kann ein Gepard maximal laufen? | 110 | km/h | Angaben schwanken zwischen 100 und 120 km/h – aber nur für ein paar hundert Meter. | Das schnellste Landtier – allerdings hält es das Tempo nur wenige hundert Meter durch. | Schneller als ein Auto auf der Landstraße (100 km/h).
+Wie viele Liter Wasser kann ein durstiges Kamel in etwa 15 Minuten trinken? | 100 | Liter | | Im Höcker speichern Kamele kein Wasser, sondern Fett – getrunken wird auf Vorrat. | Ungefähr eine halbvolle Badewanne.
+Wie viele Jahre kann eine Riesenschildkröte ungefähr alt werden? | 150 | Jahre | Die Schildkröte Jonathan auf St. Helena ist sogar über 190 Jahre alt. | Riesenschildkröten gehören zu den langlebigsten Wirbeltieren überhaupt. | Deutlich älter als der älteste Mensch aller Zeiten (122 Jahre).

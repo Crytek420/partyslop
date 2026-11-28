@@ -1,7 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PokerTable } from '../server/games/poker/engine.js';
-import { hintRange, hintsFor } from '../server/games/poker/hints.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { hintRange, hintsFor, autoHints, answerBounds } from '../server/games/poker/hints.js';
+import { parseQuestionFile, parseNumber } from '../server/games/quiz/questions.js';
 
 const mk = (n, chips = 1000) => new PokerTable(['a', 'b', 'c', 'd', 'e'].slice(0, n), { startChips: chips, smallBlind: 25, bigBlind: 50 });
 const chips = (t) => Object.fromEntries(t.seats.map((s) => [s.pid, s.chips]));
@@ -170,4 +174,42 @@ test('hint ranges contain the answer and are nested', () => {
   assert.deepEqual(hintsFor({ a: 1, hints: ['x', 'y'] }, t), ['x', 'y']);
   assert.equal(hintsFor({ a: 1, hints: ['x'] }, t)[0], 'x');
   assert.equal(hintsFor({ a: 100 }, t).length, 2);
+});
+
+test('auto hints respect natural limits (hours per day, percent)', () => {
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const t = (k, p) => JSON.stringify(p);
+  const panda = { q: 'Wie viele Stunden am Tag verbringt ein Großer Panda ungefähr mit Fressen?', a: 14, unit: 'Stunden' };
+  const gurke = { q: 'Wie viel Prozent einer Salatgurke sind Wasser?', a: 96, unit: '%' };
+  assert.deepEqual(answerBounds(panda), [0, 24]);
+  assert.deepEqual(answerBounds(gurke), [0, 100]);
+  assert.equal(answerBounds({ q: 'Wie hoch ist der Mount Everest?', a: 8849, unit: 'm' }), null);
+  for (let k = 0; k < 50; k++) {
+    for (const q of [panda, gurke]) {
+      const [lo0, hi0] = answerBounds(q);
+      const ranges = autoHints(q, t, rnd).map((h) => JSON.parse(h)).filter((h) => h.hi);
+      for (const h of ranges) {
+        const lo = parseNumber(h.lo);
+        const hi = parseNumber(h.hi);
+        assert.ok(lo >= lo0 && hi <= hi0 && lo <= q.a && q.a <= hi, `${q.a}: ${h.lo}-${h.hi}`);
+        assert.ok(hi - lo < 0.6 * (hi0 - lo0), `useless range ${h.lo}-${h.hi}`);
+      }
+    }
+  }
+});
+
+test('every built-in question has two hand-written hints that do not state the answer', () => {
+  const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../questions');
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.txt'))) {
+    const { questions } = parseQuestionFile(fs.readFileSync(path.join(dir, f), 'utf8'), f);
+    assert.ok(questions.length > 0, f);
+    for (const q of questions) {
+      assert.equal(q.hints?.length, 2, `${f}: ${q.q}`);
+      for (const h of q.hints) {
+        const nums = (h.match(/\d[\d.,]*/g) || []).map((s) => parseNumber(s.replace(/[.,]$/, '')));
+        assert.ok(!nums.includes(q.a), `${f}: hint states the answer – ${h}`);
+      }
+    }
+  }
 });

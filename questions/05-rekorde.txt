@@ -3,18 +3,18 @@
 @icon: 🏆
 @reihenfolge: 5
 
-Wie hoch ist der Mount Everest? | 8849 | m | Gemessen 2020: 8.848,86 m.
-Wie hoch ist der Burj Khalifa in Dubai? | 828 | m
-Wie viele Minuten dauerte das längste Tennismatch der Geschichte (Isner gegen Mahut, Wimbledon 2010)? | 665 | Minuten | Elf Stunden und fünf Minuten, verteilt auf drei Tage.
-Wie viele Sekunden brauchte Usain Bolt für seinen 100-m-Weltrekord? | 9,58 | Sekunden | Aufgestellt 2009 in Berlin.
-Wie viele Hotdogs aß Joey Chestnut bei seinem Rekord 2021 in 10 Minuten? | 76 | Hotdogs
-Wie viele Tage verbrachte Waleri Poljakow am Stück im Weltall? | 437 | Tage | Bis heute der längste ununterbrochene Raumflug.
-Wie weit ist der Mond durchschnittlich von der Erde entfernt? | 384400 | km
-Wie lang ist die Chinesische Mauer inklusive aller Abschnitte laut Vermessung von 2012? | 21196 | km
-Wie tief ist der Marianengraben an seiner tiefsten Stelle ungefähr? | 10994 | m
-Wie viele Sprachen werden auf der Welt ungefähr gesprochen? | 7000 | Sprachen
-Wie schnell war die stärkste je gemessene Windböe (Barrow Island, Australien, 1996)? | 408 | km/h
-Wie alt wurde Jeanne Calment, der älteste dokumentierte Mensch? | 122 | Jahre
-Wie viele Minuten dauerte der kürzeste Krieg der Geschichte (Britisch-Sansibarischer Krieg, 1896) ungefähr? | 38 | Minuten | Je nach Quelle 38 bis 45 Minuten.
-Wie hoch war die höchste je gemessene Lufttemperatur der Erde (Death Valley, 1913)? | 56,7 | °C
-Wie lang ist der Nil ungefähr? | 6650 | km | Ob Nil oder Amazonas länger ist, ist unter Forschenden umstritten.
+Wie hoch ist der Mount Everest? | 8849 | m | Gemessen 2020: 8.848,86 m. | Er ist einer von 14 Achttausendern – und der höchste. | Bis zur 9.000-m-Marke fehlt weniger als die Höhe des Berliner Fernsehturms (368 m).
+Wie hoch ist der Burj Khalifa in Dubai? | 828 | m | | Seit 2010 das höchste Gebäude der Welt. | Mehr als doppelt so hoch wie der Berliner Fernsehturm (368 m).
+Wie viele Minuten dauerte das längste Tennismatch der Geschichte (Isner gegen Mahut, Wimbledon 2010)? | 665 | Minuten | Elf Stunden und fünf Minuten, verteilt auf drei Tage. | Das Match zog sich über drei Tage. | Allein der letzte Satz (70:68) dauerte über acht Stunden.
+Wie viele Sekunden brauchte Usain Bolt für seinen 100-m-Weltrekord? | 9,58 | Sekunden | Aufgestellt 2009 in Berlin. | Unter 10 Sekunden laufen nur absolute Weltklasse-Sprinter. | Er verbesserte seinen eigenen Rekord aus Peking 2008 (9,69 s) um gut eine Zehntelsekunde.
+Wie viele Hotdogs aß Joey Chestnut bei seinem Rekord 2021 in 10 Minuten? | 76 | Hotdogs | | Gezählt werden Würstchen inklusive Brötchen beim berühmten Nathan's-Wettessen in New York. | Mehr als sieben pro Minute.
+Wie viele Tage verbrachte Waleri Poljakow am Stück im Weltall? | 437 | Tage | Bis heute der längste ununterbrochene Raumflug. | Er lebte 1994/95 auf der russischen Raumstation Mir. | Mehr als ein Jahr, aber weniger als anderthalb.
+Wie weit ist der Mond durchschnittlich von der Erde entfernt? | 384400 | km | | Licht braucht für die Strecke etwas mehr als eine Sekunde. | Etwa 30 Erden (Durchmesser 12.742 km) passen nebeneinander dazwischen.
+Wie lang ist die Chinesische Mauer inklusive aller Abschnitte laut Vermessung von 2012? | 21196 | km | | Mitgezählt werden alle Abschnitte aus über 2.000 Jahren, inklusive Gräben und natürlicher Barrieren. | Mehr als der halbe Erdumfang (40.000 km).
+Wie tief ist der Marianengraben an seiner tiefsten Stelle ungefähr? | 10994 | m | | Der Mount Everest würde komplett darin versinken. | Über dem Everest-Gipfel stünden noch gut 2 km Wasser.
+Wie viele Sprachen werden auf der Welt ungefähr gesprochen? | 7000 | Sprachen | | Die meisten haben weniger als 10.000 Sprecher, viele sind vom Aussterben bedroht. | Allein in Papua-Neuguinea werden über 800 gesprochen – etwa ein Neuntel aller Sprachen.
+Wie schnell war die stärkste je gemessene Windböe (Barrow Island, Australien, 1996)? | 408 | km/h | | Gemessen wurde sie in einem Zyklon, nicht in einem Tornado. | Deutlich schneller als ein ICE bei Höchstgeschwindigkeit (300 km/h).
+Wie alt wurde Jeanne Calment, der älteste dokumentierte Mensch? | 122 | Jahre | | Sie lebte in Arles und soll als Kind noch Vincent van Gogh begegnet sein. | Geboren wurde sie 1875 – gestorben ist sie in den späten 1990ern.
+Wie viele Minuten dauerte der kürzeste Krieg der Geschichte (Britisch-Sansibarischer Krieg, 1896) ungefähr? | 38 | Minuten | Je nach Quelle 38 bis 45 Minuten. | Großbritannien gegen das Sultanat Sansibar – es war nicht einmal ein ganzer Vormittag nötig. | Kürzer als eine Halbzeit Fußball (45 Minuten).
+Wie hoch war die höchste je gemessene Lufttemperatur der Erde (Death Valley, 1913)? | 56,7 | °C | | Der deutsche Rekord liegt bei 41,2 °C (2019). | Rund 15 °C heißer als der deutsche Rekord.
+Wie lang ist der Nil ungefähr? | 6650 | km | Ob Nil oder Amazonas länger ist, ist unter Forschenden umstritten. | Er fließt durch elf Länder bis ins Mittelmeer. | Mehr als fünfmal so lang wie der Rhein (1.233 km).

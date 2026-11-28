@@ -3,19 +3,19 @@
 @icon: 🥨
 @reihenfolge: 2
 
-Wie viele Bundesländer hat Deutschland? | 16 | Bundesländer
-Wie hoch ist die Zugspitze? | 2962 | m | Deutschlands höchster Berg.
-Wie lang ist der Rhein insgesamt ungefähr? | 1233 | km | Je nach Messung zwischen 1.230 und 1.240 km.
-In welchem Jahr fiel die Berliner Mauer? | 1989 | | Am 9. November 1989.
-Wie viele Stufen führen im Kölner Dom hinauf zur Aussichtsplattform? | 533 | Stufen
-Wie hoch ist der Berliner Fernsehturm? | 368 | m | Das höchste Bauwerk Deutschlands.
-Wie viele Brücken hat Hamburg ungefähr? | 2500 | Brücken | Mehr als Venedig und Amsterdam zusammen.
-Wie viele Sitze hat der Bundestag seit der Wahlrechtsreform (Wahl 2025)? | 630 | Sitze
-Wie viele Nachbarländer hat Deutschland? | 9 | Länder | Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien, Niederlande.
-In welchem Jahr wurde das Grundgesetz verkündet? | 1949
-Wie hoch ist der Turm des Ulmer Münsters? | 161,5 | m | Der höchste Kirchturm der Welt.
-Wie lang ist der Nord-Ostsee-Kanal ungefähr? | 98 | km | Die meistbefahrene künstliche Wasserstraße der Welt.
-Wie viele Jahre lagen zwischen der Grundsteinlegung (1248) und der Fertigstellung (1880) des Kölner Doms? | 632 | Jahre
-Wie viele Kilometer lang ist das deutsche Autobahnnetz ungefähr? | 13200 | km
-Wie viele Brotsorten sind im Deutschen Brotregister ungefähr eingetragen? | 3200 | Sorten | Die deutsche Brotkultur ist sogar immaterielles UNESCO-Kulturerbe.
-Wie viele Brauereien gibt es in Deutschland ungefähr? | 1500 | Brauereien | 2023 waren es rund 1.460 Braustätten.
+Wie viele Bundesländer hat Deutschland? | 16 | Bundesländer | | Drei davon sind Stadtstaaten. | Mit der Wiedervereinigung 1990 kamen fünf neue Länder dazu.
+Wie hoch ist die Zugspitze? | 2962 | m | Deutschlands höchster Berg. | Deutschlands höchster Berg, direkt an der Grenze zu Österreich. | Knapp unter 3.000 m.
+Wie lang ist der Rhein insgesamt ungefähr? | 1233 | km | Je nach Messung zwischen 1.230 und 1.240 km. | Er entspringt in den Schweizer Alpen und mündet in den Niederlanden in die Nordsee. | Länger als die Elbe (ca. 1.090 km), aber nicht einmal halb so lang wie die Donau (2.850 km).
+In welchem Jahr fiel die Berliner Mauer? | 1989 | | Am 9. November 1989. | Gebaut wurde sie im August 1961. | Die Wiedervereinigung folgte knapp ein Jahr später.
+Wie viele Stufen führen im Kölner Dom hinauf zur Aussichtsplattform? | 533 | Stufen | | Die Plattform liegt in rund 100 m Höhe im Südturm. | Ein Stockwerk hat etwa 17 Stufen – der Aufstieg entspricht gut 30 Stockwerken.
+Wie hoch ist der Berliner Fernsehturm? | 368 | m | Das höchste Bauwerk Deutschlands. | Das höchste Bauwerk Deutschlands, eröffnet 1969 in Ost-Berlin. | Höher als der Eiffelturm ohne Antennen (300 m), aber unter 400 m.
+Wie viele Brücken hat Hamburg ungefähr? | 2500 | Brücken | Mehr als Venedig und Amsterdam zusammen. | Hamburg gilt als brückenreichste Stadt Europas. | Mehr als Venedig (ca. 400) und Amsterdam (ca. 1.500) zusammen.
+Wie viele Sitze hat der Bundestag seit der Wahlrechtsreform (Wahl 2025)? | 630 | Sitze | | Vor der Reform war der Bundestag auf 736 Sitze angewachsen. | Es gibt 299 Wahlkreise – die Sitzzahl ist gut doppelt so groß.
+Wie viele Nachbarländer hat Deutschland? | 9 | Länder | Dänemark, Polen, Tschechien, Österreich, Schweiz, Frankreich, Luxemburg, Belgien, Niederlande. | Kein anderes Land der EU hat mehr Nachbarn. | Allein im Westen grenzen vier Länder an: die Niederlande, Belgien, Luxemburg und Frankreich.
+In welchem Jahr wurde das Grundgesetz verkündet? | 1949 | | | Die Bundesrepublik wurde im selben Jahr gegründet – die DDR ein paar Monate später. | Weniger als fünf Jahre nach Kriegsende (1945).
+Wie hoch ist der Turm des Ulmer Münsters? | 161,5 | m | Der höchste Kirchturm der Welt. | Der höchste Kirchturm der Welt – fertiggestellt erst 1890. | Er überragt die Türme des Kölner Doms (157 m) um wenige Meter.
+Wie lang ist der Nord-Ostsee-Kanal ungefähr? | 98 | km | Die meistbefahrene künstliche Wasserstraße der Welt. | Er führt quer durch Schleswig-Holstein, von Brunsbüttel an der Elbe bis nach Kiel. | Knapp unter 100 km.
+Wie viele Jahre lagen zwischen der Grundsteinlegung (1248) und der Fertigstellung (1880) des Kölner Doms? | 632 | Jahre | | Ab 1560 ruhten die Bauarbeiten fast 300 Jahre lang. | Mehr als sechs Jahrhunderte.
+Wie viele Kilometer lang ist das deutsche Autobahnnetz ungefähr? | 13200 | km | | Eines der dichtesten Netze der Welt – in Europa hat nur Spanien mehr Autobahnkilometer. | Einmal alles abfahren entspricht etwa einem Drittel des Erdumfangs (40.000 km).
+Wie viele Brotsorten sind im Deutschen Brotregister ungefähr eingetragen? | 3200 | Sorten | Die deutsche Brotkultur ist sogar immaterielles UNESCO-Kulturerbe. | Deutschland gilt als das Land mit der größten Brotvielfalt der Welt. | Wer jeden Tag ein neues Brot probiert, ist fast neun Jahre beschäftigt.
+Wie viele Brauereien gibt es in Deutschland ungefähr? | 1500 | Brauereien | 2023 waren es rund 1.460 Braustätten. | Fast die Hälfte davon steht in Bayern. | Vierstellig – aber deutlich unter 2.000.
