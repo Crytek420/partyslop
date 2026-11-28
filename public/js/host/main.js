@@ -2,7 +2,7 @@ import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
 import { audio } from '../common/audio.js';
-import { avatarEl, faceEl, emojiImg, emoteImg, crownEl, chipStack } from '../common/pixel.js';
+import { avatarEl, faceEl, emojiImg, emoteImg, crownEl, chipStack, reactAvatars, refreshChangedPlayers } from '../common/pixel.js';
 import { mountLobby } from './lobby.js';
 import { mountPodium, mountStats } from './results.js';
 import { confirmBtn } from '../common/ui.js';
@@ -191,6 +191,8 @@ function onMessage(m) {
   switch (m.t) {
     case 'room':
       state.room = m;
+      // somebody changed their look (e.g. new hat mid-game): repaint their avatars in place
+      refreshChangedPlayers(state.players, m.players);
       state.players = new Map(m.players.map((p) => [p.id, p]));
       state.emotes = new Map((m.emotes || []).map((e) => [e.id, e]));
       if (m.phase === 'lobby') state.view = null;
@@ -241,10 +243,13 @@ function spawnEmote({ id, pid }) {
   const p = api.player(pid);
   const el = h('div.emote-fly', {
     style: { left: `${3 + Math.random() * 90}vw`, '--dur': `${3 + Math.random() * 1.4}s` },
-  }, h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64), h('div.who', faceEl(p, 26))));
+  }, h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64), h('div.who', faceEl(p, 26, '', 'idle', { react: false }))));
   el.addEventListener('animationend', () => el.remove());
   emoteLayer.append(el);
   if (state.started) audio.pop();
+  // the sender's avatar acts the emotion out – if the screen shows it and doesn't opt out
+  // (a game module can return `reactions: false` from mount())
+  if (e.emotion && current.inst?.reactions !== false) reactAvatars(pid, e.emotion);
 }
 
 // ---------------------------------------------------------- achievements
@@ -253,7 +258,7 @@ const achLayer = document.getElementById('ach-layer');
 function showAchievement({ pid, ach }) {
   const p = api.player(pid);
   const el = h('div.ach-toast.panel',
-    faceEl(p, 44),
+    faceEl(p, 44, '', 'idle', { react: false }),
     emojiImg(ach.icon, 44),
     h('div', h('div.ach-name', ach.name), h('div.who', `${p.name}${ach.first ? '' : ' (×)'}`)));
   achLayer.append(el);

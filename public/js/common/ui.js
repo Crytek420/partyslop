@@ -12,9 +12,11 @@ export function useCss(href) {
  * The usual game module: views carry `screen` and `key`; a new key rebuilds the screen,
  * the same key calls the screen's update(). Screens are factories (root, data, api) => {update?, onEvent?, destroy?}.
  */
-export function screenRouter(root, api, screens, { cls = '', fallback = null, onDestroy = null } = {}) {
+export function screenRouter(root, api, screens, { cls = '', fallback = null, onDestroy = null, reactions = true } = {}) {
   let sub = null;
   return {
+    // false: avatars on this game's TV screens don't act out the emotions of emotes
+    reactions,
     update(data) {
       if (sub && sub.key === data.key && sub.screen === data.screen) {
         sub.update?.(data);

@@ -415,17 +415,25 @@ export function faceFor(player, pose = 'idle') {
  * @param {{name?:string,color:string,avatar?:string,faces?:object,equip?:object,title?:object}} player
  * pose: one of POSE_NAMES; name: show name (and title); hd: extra resolution for photo heads.
  */
-export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls = '', hd = 1, head = 'face', gear = true } = {}) {
+export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls = '', hd = 1, head = 'face', gear = true, react = true } = {}) {
   const canvas = h('canvas.px');
   canvas.style.width = `${AVATAR_W * scale}px`;
   canvas.style.height = `${AVATAR_H * scale}px`;
   const k = Math.max(K, hd);
-  const opts = { color: player?.color || '#ff4f9a', pose, k, head };
-  const src = head === 'mystery' ? null : faceFor(player, pose);
-  paintAvatar(canvas, opts, null);
-  if (src || (gear && hasGear(player))) {
-    Promise.all([loadImg(src), gear ? gearOf(player) : {}]).then(([img, g]) => paintAvatar(canvas, opts, img, g));
-  }
+  let current = pose;
+  /** (re)paints the avatar in a pose – the pixel body first, then selfie & items when loaded */
+  const draw = (p) => {
+    current = p;
+    const opts = { color: player?.color || '#ff4f9a', pose: p, k, head };
+    const src = head === 'mystery' ? null : faceFor(player, p);
+    paintAvatar(canvas, opts, null);
+    if (src || (gear && hasGear(player))) {
+      Promise.all([loadImg(src), gear ? gearOf(player) : {}]).then(([img, g]) => {
+        if (current === p) paintAvatar(canvas, opts, img, g);
+      });
+    }
+  };
+  draw(pose);
   const el = h(`div.avatar.pose-${pose}${cls ? `.${cls}` : ''}`, { style: { '--s': `${scale}px` } }, h('div.avatar-body', canvas));
   if (pose === 'sad') {
     const P = POSES.sad;
@@ -437,26 +445,109 @@ export function avatarEl(player, { pose = 'idle', scale = 4, name = false, cls =
     el.append(h('div.avatar-name', player?.name || '?'));
     if (player?.title) el.append(h('div.avatar-title', player.title.text));
   }
+  // live updates when the player changes their look (gear, selfies …), see refreshPlayer
+  if (player?.id && head !== 'mystery') {
+    el.dataset.look = player.id;
+    el.ppSetPlayer = (p) => {
+      player = { ...player, ...p };
+      draw(current);
+      const nameEl = el.querySelector('.avatar-name');
+      if (nameEl) {
+        nameEl.textContent = player.name || '?';
+        el.querySelector('.avatar-title')?.remove();
+        if (player.title) el.append(h('div.avatar-title', player.title.text));
+      }
+    };
+  }
+  // emote reactions (see reactAvatars): only real players, and only if the caller allows it
+  if (player?.id && react && head !== 'mystery') {
+    el.dataset.pid = player.id;
+    el.ppPose = (p) => {
+      el.classList.remove(`pose-${current}`);
+      draw(p || pose);
+      el.classList.add(`pose-${current}`);
+    };
+  }
   return el;
 }
 
 /** Just the pixelated head (for profile icons, lists). */
-export function faceEl(player, size = 40, cls = '', pose = 'idle') {
+export function faceEl(player, size = 40, cls = '', pose = 'idle', { react = true } = {}) {
   const canvas = h(`canvas.px.face${cls ? `.${cls}` : ''}`);
   canvas.width = 22 * K;
   canvas.height = 22 * K;
   canvas.style.width = `${size}px`;
   canvas.style.height = `${size}px`;
-  const paint = (img) => {
+  let current = pose;
+  const paint = (img, p) => {
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(drawHead(player?.color || '#ff4f9a', img, K, 'face', pose), K, K);
+    ctx.drawImage(drawHead(player?.color || '#ff4f9a', img, K, 'face', p), K, K);
     outline(ctx, canvas.width, canvas.height);
   };
-  paint(null);
-  const src = faceFor(player, pose);
-  if (src) loadImg(src).then((img) => img && paint(img));
+  const draw = (p) => {
+    current = p;
+    paint(null, p);
+    const src = faceFor(player, p);
+    if (src) loadImg(src).then((img) => img && current === p && paint(img, p));
+  };
+  draw(pose);
+  if (player?.id) {
+    canvas.dataset.look = player.id;
+    canvas.ppSetPlayer = (p) => {
+      player = { ...player, ...p };
+      draw(current);
+    };
+  }
+  if (player?.id && react) {
+    canvas.dataset.pid = player.id;
+    canvas.ppPose = (p) => draw(p || pose);
+  }
   return canvas;
+}
+
+/** Everything that changes how a player looks. */
+export const looksOf = (p) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.faces, p?.equip, p?.title]);
+
+/** Repaints every avatar and face of a player that is on screen (after a profile change). */
+export function refreshPlayer(player, root = document) {
+  for (const el of root.querySelectorAll(`[data-look="${CSS.escape(player.id)}"]`)) el.ppSetPlayer?.(player);
+}
+
+/** Room update: repaints the players whose look changed since `prev` (Map id → player). */
+export function refreshChangedPlayers(prev, players) {
+  for (const p of players) {
+    const old = prev.get(p.id);
+    if (old && looksOf(old) !== looksOf(p)) refreshPlayer(p);
+  }
+}
+
+// ------------------------------------------------------------ emote reactions
+
+/** How long an avatar acts out an emote's emotion. */
+export const REACT_MS = 2600;
+
+/**
+ * Lets every visible avatar/face of a player act out an emotion for REACT_MS, then return to its
+ * pose. While an avatar is still reacting it ignores further emotes – no queue: spamming 😂 then
+ * 😡 only shows the laugh. Returns the number of avatars that reacted.
+ */
+export function reactAvatars(pid, emotion, root = document) {
+  if (!pid || !emotion || !POSES[emotion]) return 0;
+  let n = 0;
+  for (const el of root.querySelectorAll(`[data-pid="${CSS.escape(pid)}"]`)) {
+    if (!el.ppPose || el.dataset.reacting || !el.isConnected || el.offsetParent === null) continue;
+    el.dataset.reacting = emotion;
+    el.classList.add('reacting');
+    el.ppPose(emotion);
+    n++;
+    setTimeout(() => {
+      if (el.isConnected) el.ppPose(null);
+      delete el.dataset.reacting;
+      el.classList.remove('reacting');
+    }, REACT_MS);
+  }
+  return n;
 }
 
 // ------------------------------------------------------------------ crown

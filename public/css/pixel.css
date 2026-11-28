@@ -293,3 +293,7 @@ h1, h2, h3, h4 { font-family: var(--title); font-weight: normal; margin: 0 0 .6e
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--line); }
 ::-webkit-scrollbar-thumb { background: var(--panel3); }
+
+/* emote reactions: faces hop, avatars play their pose animation */
+.face.reacting { animation: pop-in .35s steps(5); }
+.avatar.reacting .avatar-body { filter: drop-shadow(0 0 4px rgba(255, 210, 63, .7)); }

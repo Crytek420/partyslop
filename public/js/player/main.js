@@ -1,7 +1,7 @@
 import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
-import { avatarEl, faceEl, emojiImg, emoteImg } from '../common/pixel.js';
+import { avatarEl, faceEl, emojiImg, emoteImg, refreshChangedPlayers } from '../common/pixel.js';
 import { cutoutEditor } from './editor.js';
 import { createRemote } from './remote.js';
 import { emotionFaces, wardrobe } from './wardrobe.js';
@@ -184,8 +184,22 @@ function showVipLogin() {
 
 // ============================================================ profile editor
 
+/** In the profile editor during a game: a sticky bar back to the game (pulses on news). */
+const gameBar = h('button.btn.cyan.block.editor-game-bar.hidden', { onclick: () => resumeView() }, emojiImg('🎮', 20), t('player.backToGame'));
+function updateGameBar(news = false) {
+  const inGame = !!state.editing && !!state.room && state.room.phase !== 'lobby';
+  gameBar.classList.toggle('hidden', !inGame);
+  if (inGame && news) {
+    gameBar.classList.remove('pulse');
+    void gameBar.offsetWidth;
+    gameBar.classList.add('pulse');
+  }
+}
+
 function showProfileEditor(mode) {
   leaveView();
+  // room/game updates (e.g. after equipping an item) must not close the editor – see renderView
+  state.editing = mode === 'edit';
   setHeader(mode === 'edit');
   emoteBar.classList.add('hidden');
   const base = mode === 'edit' ? state.me : null;
@@ -300,6 +314,7 @@ function showProfileEditor(mode) {
   drawSwatches();
   drawPreview();
   screen(h('div.col',
+    mode === 'edit' ? gameBar : null,
     h('h2', t(mode === 'edit' ? 'player.editProfile' : 'player.createProfile')),
     previewBox,
     h('label.lbl', t('player.name')),
@@ -317,6 +332,7 @@ function showProfileEditor(mode) {
     saveBtn,
     ...extras,
     mode === 'edit' ? h('button.btn.block.ghost', { onclick: resumeView }, t('common.cancel')) : h('button.btn.block.ghost', { onclick: showProfilePicker }, t('common.back'))));
+  updateGameBar();
 }
 
 // ============================================================ profile sheet
@@ -371,6 +387,7 @@ async function openProfileSheet() {
 // ================================================================== playing
 
 function startPlaying() {
+  state.editing = false;
   setHeader(true);
   renderEmoteBar();
   state.view = null;
@@ -388,12 +405,17 @@ function startPlaying() {
   });
 }
 
+const looks = (p) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.vip, p?.faces, p?.equip, p?.title]);
+
 function onMessage(m) {
   switch (m.t) {
     case 'room': {
+      if (state.room) refreshChangedPlayers(new Map(state.room.players.map((p) => [p.id, p])), m.players);
       state.room = m;
+      updateGameBar();
       const me = m.players.find((p) => p.id === state.me?.id);
-      if (me && (me.name !== state.me.name || me.avatar !== state.me.avatar || me.color !== state.me.color || me.vip !== state.me.vip)) {
+      // everything that changes how I look (gear, title, emotion selfies …) updates right away
+      if (me && looks(me) !== looks(state.me)) {
         state.me = me;
         setHeader(true);
       }
@@ -433,6 +455,7 @@ function leaveView() {
 }
 
 function resumeView() {
+  state.editing = false;
   setHeader(true);
   renderEmoteBar();
   if (state.ws) renderView();
@@ -471,6 +494,12 @@ async function renderView() {
   const s = ++seq;
   const v = state.view;
   if (!v) return;
+  // the profile editor stays open until it is left – also during a game (changing your look
+  // while it isn't your turn). Game updates only make the "back to the game" bar pulse.
+  if (state.editing) {
+    updateGameBar(true);
+    return;
+  }
   if (v.screen === 'lobby') {
     current.inst?.destroy?.();
     current = { key: 'lobby', inst: {} };

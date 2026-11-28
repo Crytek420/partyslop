@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from './emotes.js';
 import { FACE_EMOTIONS, SLOTS, SLOT_FOLDERS, SLOT_MAX, customItemId } from '../public/js/common/items.js';
 
 const IMG_EXT = /\.(png|jpe?g|webp|gif|avif|tiff?)$/i;
@@ -46,8 +47,9 @@ export class Media {
     this.gallery = gallery.map((g) => ({ id: g.id, name: g.name, url: `/media/gallery/${g.id}.png` }));
     const imgEmotes = await this.processDir(this.config.emotesDir, path.join(this.cacheDir, 'emotes'), 32, 'contain');
     this.emotes = [
-      ...this.config.emotes.map((value, i) => ({ id: `e${i}`, type: 'emoji', value })),
-      ...imgEmotes.map((x) => ({ id: `img-${x.id}`, type: 'img', name: x.name, url: `/media/emotes/${x.id}.png` })),
+      // an emotion makes the sender's avatar act it out on the TV (see server/emotes.js)
+      ...this.config.emotes.map((spec, i) => ({ id: `e${i}`, type: 'emoji', ...parseEmojiEmote(spec) })),
+      ...imgEmotes.map((x) => ({ id: `img-${x.id}`, type: 'img', name: imageEmoteName(x.rel), emotion: imageEmoteEmotion(x.rel), url: `/media/emotes/${x.id}.png` })),
     ];
     console.log(`[media] ${this.gallery.length} Galerie-Bilder, ${imgEmotes.length} Bild-Emotes vorbereitet (${Date.now() - t0} ms)`);
   }
@@ -68,7 +70,7 @@ export class Media {
           .resize(size, size, { fit, background: TRANSPARENT })
           .png()
           .toFile(path.join(dest, `${id}.png`));
-        out.push({ id, name: path.basename(rel) });
+        out.push({ id, name: path.basename(rel), rel });
       } catch (e) {
         console.warn(`[media] Bild übersprungen: ${file} (${e.message})`);
       }

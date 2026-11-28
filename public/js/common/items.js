@@ -19,6 +19,8 @@
 export const SLOTS = ['hat', 'glasses', 'cape', 'boots'];
 /** Emotions a player can upload an own selfie for (idle = the normal profile picture). */
 export const FACE_EMOTIONS = ['happy', 'laughing', 'proud', 'thinking', 'surprised', 'angry', 'sad'];
+/** Emotions an emote can trigger on the sender's avatar (every pose except idle). */
+export const EMOTE_EMOTIONS = [...FACE_EMOTIONS, 'disappointed'];
 /** Folder names of custom items (in CONTENT_DIR/shop/) */
 export const SLOT_FOLDERS = { hat: 'hut', glasses: 'brille', cape: 'umhang', boots: 'schuhe' };
 /** Max size (logical pixels) of custom item images per slot */

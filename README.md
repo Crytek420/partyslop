@@ -38,7 +38,9 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
 - **Stats & achievements** per profile, defined by each game. Shown on the phone (profile
   icon top right) and after every game.
 - **Emote spam**: players tap emojis that float up on the host screen. Configurable emoji
-  list plus custom images.
+  list plus custom images. Emotes with an emotion make the sender's avatar act it out wherever
+  it is visible on the TV (lobby, podium, game screens) – one reaction at a time: while it plays,
+  further emotes of that player don't queue up.
 - **8-bit everything**: pixel fonts, pixel UI, and chiptune music/SFX synthesized live with
   WebAudio (no audio files).
 - **Teams** for team games: players pick a team color on their phone; the host changes the
@@ -100,7 +102,7 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `PUBLIC_URL` | – | Address phones use to reach the player port, e.g. `https://party.example.com`. Used for the QR code. If unset, it is derived from the address the host screen was opened with plus the player port. |
 | `PUBLIC_PLAYER_PORT` | `PLAYER_PORT` | Player port as seen from the LAN when Docker maps it to a different port (only without `PUBLIC_URL`). |
 | `PLAYER_PORT` / `HOST_PORT` | `8080` / `8081` | Ports inside the container. |
-| `EMOTES` | `😂,❤️,🔥,…` | Comma-separated emoji list for the emote bar. |
+| `EMOTES` | `😂,❤️,🔥,…` | Comma-separated emoji list for the emote bar. An emoji can carry an emotion that the sender's avatar acts out on the TV: `😎=proud`, `🔥=none` (common emojis like 😂 🤔 😡 😢 have defaults). Emotions: `happy`, `laughing`, `proud`, `thinking`, `surprised`, `angry`, `sad`, `disappointed`. |
 | `HOST_ALLOW` | `private` | Who may open the host port: `private` (RFC1918, loopback, link-local, CGNAT/Tailscale), `any`, or IPs/CIDRs, comma-separated (may include `private`). |
 | `TRUST_PROXY` | `0` | Set to `1` when a reverse proxy sits in front of the player port (uses `X-Forwarded-For/-Proto`, sets `Secure` cookies on HTTPS). |
 | `GAME_LANG` | `de` | UI language (file in `i18n/`). |
@@ -120,7 +122,7 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `/data` | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image cache. **Back this up.** The container fixes the owner of `/data` and `/music` on start and then runs as `PUID`:`PGID` (see below). |
 | `/questions` | Your own question files (`*.txt`, subfolders allowed), used by Schätzomat and Quiz Poker. Rescanned every time the lobby is opened, no restart needed. |
 | `/avatars` | Picture gallery for profile images (jpg/png/webp/gif/avif). Downscaled to 128×128 on start. |
-| `/emotes` | Custom emote images, added after the emoji emotes. Downscaled to 32×32 on start (pixel look). |
+| `/emotes` | Custom emote images, added after the emoji emotes. Downscaled to 32×32 on start (pixel look). Give one an emotion with a sub folder (`/emotes/laughing/lol.png`) or a suffix (`lol@laughing.png`). |
 | `/music` | Downloaded songs (~4 MB each) + `library.json`. Your own audio files (mp3/m4a/ogg/…) can be placed here as well. |
 | `/songs` | Your own song lists (`*.txt`). |
 | `/figures` | Your own figures for „Wer bin ich?“ (`*.txt`, pictures next to them). |

@@ -188,7 +188,8 @@
     "audience": "Du bist im Publikum. Lehn dich zurück!",
     "emotions": "Gesichter für Gefühle",
     "emotionsHint": "Optional: ein eigenes Selfie pro Gefühl. Ohne wird dein normales Gesicht benutzt – und ohne Selfie ein Pixelgesicht.",
-    "moreAfterCreate": "Gesichter für Gefühle, Hüte, Umhänge & Titel gibt's im Profil, sobald es erstellt ist."
+    "moreAfterCreate": "Gesichter für Gefühle, Hüte, Umhänge & Titel gibt's im Profil, sobald es erstellt ist.",
+    "backToGame": "Zurück zum Spiel"
   },
   "editor": {
     "title": "Gesicht ausschneiden",

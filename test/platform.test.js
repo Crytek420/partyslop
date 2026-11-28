@@ -1,13 +1,14 @@
 // End-to-end tests of the platform features: VIP profiles (PIN, remote control), teams, audience.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startServer, setupTable, Client, req, newDevice } from './helpers.js';
+import { startServer, setupTable, Client, req, newDevice, schemaOf } from './helpers.js';
 import { balanceTeams, shuffleTeams } from '../server/teams.js';
 import { hashPin, verifyPin } from '../server/auth.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS } from '../public/js/common/items.js';
+import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from '../server/emotes.js';
 
 let srv;
 before(async () => {
@@ -214,5 +215,63 @@ test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_0
   assert.equal(tt.json.profile.title.key, 'core:first_game');
   assert.ok(tt.json.profile.title.text.length > 2);
   ph.ws.close();
+  host.close();
+});
+
+test('emotes carry emotions for the avatars', async () => {
+  assert.deepEqual(parseEmojiEmote('😂'), { value: '😂', emotion: 'laughing' });
+  assert.deepEqual(parseEmojiEmote('❤️'), { value: '❤️', emotion: 'happy' });
+  assert.deepEqual(parseEmojiEmote('🦄'), { value: '🦄', emotion: null }, 'unknown emoji: no reaction');
+  assert.deepEqual(parseEmojiEmote('🦄=angry'), { value: '🦄', emotion: 'angry' });
+  assert.deepEqual(parseEmojiEmote('😂=none'), { value: '😂', emotion: null });
+  assert.equal(parseEmojiEmote('😂=dancing').emotion, null, 'unknown emotions are ignored');
+  assert.equal(imageEmoteEmotion('lol@laughing'), 'laughing');
+  assert.equal(imageEmoteEmotion('angry/grr'), 'angry');
+  assert.equal(imageEmoteEmotion('party parrot'), null);
+  assert.equal(imageEmoteName('angry/grr@angry'), 'grr');
+  // the room sends them to the TV (EMOTES in the tests: 😂,🔥)
+  const host = new Client(`ws://127.0.0.1:${srv.HP}/ws`);
+  await host.opened;
+  const room = await host.wait((m) => m.t === 'room');
+  assert.deepEqual(room.emotes.map((e) => e.emotion), ['laughing', 'proud']);
+  host.close();
+});
+
+test('changing the look mid-game (e.g. while waiting in Quiz Poker)', { timeout: 60_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['Pokerface', 'Zocker']);
+  const [a, b] = phones;
+  const sets = (await schemaOf(host, 'poker')).find((f) => f.key === 'sets').options.map((o) => o.value);
+  host.send({ t: 'start', gameId: 'poker', settings: { startChips: 1000, bigBlind: 50, blindEvery: 1, maxHands: 1, guessTime: 30, actionTime: 30, sets } });
+  await host.game('intro');
+  host.send({ t: 'next' });
+  await host.game('table', (d) => d.phase === 'guess', 10000, 'guess phase');
+  // Pokerface waits for the others: new selfie, a laughing selfie, a hat and boots
+  const png = await sharp({ create: { width: 160, height: 160, channels: 3, background: '#aa3366' } }).png().toBuffer();
+  assert.equal((await req('POST', `${srv.P}/api/profile/image`, { cookie: a.cookie, raw: true, body: png })).status, 200);
+  assert.equal((await req('POST', `${srv.P}/api/profile/image?face=laughing`, { cookie: a.cookie, raw: true, body: png })).status, 200);
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: a.cookie, body: { slot: 'hat', id: 'hat-top' } })).status, 200);
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: a.cookie, body: { slot: 'boots', id: 'boots-gold' } })).status, 200);
+  const upd = await host.wait((m) => m.t === 'room' && m.phase === 'game' && m.players.find((p) => p.id === a.pid)?.equip?.boots === 'boots-gold', 3000, 'looks on the TV mid-game');
+  const me = upd.players.find((p) => p.id === a.pid);
+  assert.equal(me.equip.hat, 'hat-top');
+  assert.match(me.avatar, /v=1$/);
+  assert.match(me.faces.laughing, /laughing\.png/);
+  assert.ok(me.playing, 'still a participant');
+  // the hand goes on as usual: both guess and call down to the showdown
+  a.ws.send({ t: 'game', a: 'guess', value: 10 });
+  b.ws.send({ t: 'game', a: 'guess', value: 20 });
+  const done = new Set();
+  for (;;) {
+    const d = await host.game('table', (x) => (x.phase === 'bet' && x.turn && !done.has(`${x.turn.pid}${x.turn.endsAt}`)) || x.phase === 'showdown' || x.phase === 'win', 15000, 'turn or result');
+    if (d.phase === 'showdown' || d.phase === 'win') break;
+    done.add(`${d.turn.pid}${d.turn.endsAt}`);
+    phones.find((p) => p.pid === d.turn.pid).ws.send({ t: 'game', a: 'act', action: 'call' });
+  }
+  // the hand was played to the end and the game carries on with the next one
+  host.send({ t: 'next' });
+  const next = await host.game('table', (x) => x.hand === 2 && x.phase === 'guess', 10000, 'hand 2');
+  assert.ok(next.seats.every((x) => x.inHand), 'both players are dealt in again');
+  host.send({ t: 'abort' });
+  for (const ph of phones) ph.ws.close();
   host.close();
 });
