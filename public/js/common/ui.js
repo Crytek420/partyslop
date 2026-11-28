@@ -178,6 +178,13 @@ export function standingsBoard(api, standings, { title = t('common.standings'), 
   return h('div.g-standings-wrap', h('h2.g-standings-title', title), list);
 }
 
+/** Team scoreboard for team games: teams = [{ id, name, color, members, score }] */
+export function teamsBar(api, teams, { active = null, faces = true } = {}) {
+  return h('div.g-teams', teams.map((tm) => h(`div.g-team${tm.id === active ? '.active' : ''}`, { style: { '--team': tm.color } },
+    h('div', h('div.tname', tm.name), faces ? h('div.row', tm.members.map((pid) => faceEl(api.player(pid), 22))) : null),
+    h('div.tscore', String(tm.score)))));
+}
+
 /** Row of player faces that light up once they are done (answered, voted, …). */
 export function doneFaces(api, pids, done) {
   const el = h('div.g-faces');

@@ -1,0 +1,53 @@
+{
+  "name": "Kritzeln",
+  "tagline": "Einer malt, alle raten!",
+  "settings": {
+    "rounds": "Runden",
+    "drawTime": "Zeit zum Malen",
+    "choices": "Wörter zur Auswahl",
+    "hints": "Buchstaben-Hinweise",
+    "sets": "Wortlisten"
+  },
+  "intro": {
+    "rule1": "Reihum malt einer ein geheimes Wort auf dem Handy – live auf dem Fernseher.",
+    "rule2": "Alle anderen tippen ihre Tipps ins Handy. Je schneller richtig, desto mehr Punkte!",
+    "rule3": "Der Maler bekommt Punkte für jeden, der das Wort errät.",
+    "rule4": "Mit der Zeit werden Buchstaben verraten. Das Publikum rät mit!",
+    "info": "{rounds} Runden · {time} Sekunden pro Bild"
+  },
+  "choosing": "{name} sucht sich ein Wort aus…",
+  "drawing": "{name} malt",
+  "guessedIt": "hat es erraten!",
+  "audienceGuessed": "(Publikum) hat es erraten!",
+  "wordWas": "Das Wort war:",
+  "nobody": "Niemand hat es erraten!",
+  "drawerGets": "{name} bekommt +{n}",
+  "player": {
+    "chooseWord": "Such dir ein Wort aus!",
+    "yourWord": "Male:",
+    "guessedBy": "{n} haben es erraten",
+    "placeholder": "Dein Tipp…",
+    "send": "Raten",
+    "close": "„{text}“ ist ganz knapp daneben!",
+    "solved": "Richtig! +{n}",
+    "isChoosing": "{name} sucht sich ein Wort aus…",
+    "turnEnd": "Du hast +{n} bekommen",
+    "audience": "Publikum: Rate mit (ohne Punkte)!"
+  },
+  "stats": {
+    "played": "Kritzeln gespielt",
+    "won": "Kritzeln gewonnen",
+    "guessed": "Bilder erraten",
+    "drawn": "Bilder gemalt"
+  },
+  "ach": {
+    "artist": { "name": "Liked By All", "desc": "Alle (mind. 2) haben dein Bild erraten." },
+    "eagle_eye": { "name": "Adlerauge", "desc": "Ein Bild in den ersten 10 Sekunden erraten." },
+    "sniper": { "name": "Scharfschütze", "desc": "In einem Spiel dreimal als Erste(r) richtig geraten." },
+    "abstract": { "name": "Abstrakte Kunst", "desc": "Niemand (von mind. 2) hat dein Bild erraten." },
+    "picasso": { "name": "Picasso", "desc": "Kritzeln gegen mindestens 2 Gegner allein gewonnen." }
+  },
+  "errors": {
+    "noWords": "Zu wenige Wörter. Wähle mindestens eine Wortliste."
+  }
+}

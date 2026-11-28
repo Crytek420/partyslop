@@ -1,0 +1,50 @@
+/* ================================================================ pixel playing cards */
+.pcard {
+  --cw: 56px;
+  position: relative;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.4);
+  flex: none;
+  background: #fbf8ff;
+  color: #1a1033;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--line),
+    0 var(--px) 0 0 var(--line),
+    calc(var(--px) * -1) 0 0 0 var(--line),
+    var(--px) 0 0 0 var(--line),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 rgba(0, 0, 0, .12);
+  margin: var(--px);
+  font-family: var(--title);
+  font-size: calc(var(--cw) * .22);
+  user-select: none;
+  transition: transform .08s steps(2);
+}
+.pcard.red { color: #e8323c; }
+.pc-corner { position: absolute; left: 6%; top: 4%; display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1; }
+.pc-corner.bottom { left: auto; top: auto; right: 6%; bottom: 4%; transform: rotate(180deg); }
+.pc-corner img { width: calc(var(--cw) * .17); height: calc(var(--cw) * .17); }
+.pc-suit { position: absolute; left: 50%; top: 50%; width: 46%; height: auto; transform: translate(-50%, -50%); }
+.pcard.back {
+  background:
+    repeating-linear-gradient(45deg, var(--pink) 0 calc(var(--cw) * .07), #c2306f calc(var(--cw) * .07) calc(var(--cw) * .14));
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--line), 0 var(--px) 0 0 var(--line), calc(var(--px) * -1) 0 0 0 var(--line), var(--px) 0 0 0 var(--line),
+    inset 0 0 0 calc(var(--cw) * .06) #fbf8ff;
+}
+.pcard.empty { background: transparent; box-shadow: inset 0 0 0 var(--px) var(--panel3); }
+.pcard.selected { transform: translateY(calc(var(--cw) * -.28)); box-shadow: 0 0 0 var(--px) var(--yellow), 0 0 0 calc(var(--px) * 2) var(--line); }
+.pcard.dim { filter: brightness(.6) saturate(.6); }
+.pcard.cheat { box-shadow: 0 0 0 var(--px) var(--red), 0 0 0 calc(var(--px) * 2) var(--line); }
+.pcard.trump-mark::after { content: ''; position: absolute; inset: -3px; box-shadow: 0 0 0 2px var(--yellow); pointer-events: none; }
+
+/* fanned hand: cards overlap more when there are many */
+.phand { display: flex; justify-content: center; padding-top: calc(var(--cw, 56px) * .32); --cw: 56px; }
+.phand .pcard { margin-left: calc(var(--cw) * -1 * clamp(0, (var(--n) - 5) / 12, .62)); cursor: pointer; }
+.phand .pcard:first-child { margin-left: var(--px); }
+
+.ppile { position: relative; width: var(--cw, 56px); height: calc(var(--cw, 56px) * 1.4); --cw: 56px; margin: var(--px); }
+.ppile .pcard { position: absolute; left: 0; top: 0; margin: 0; }
+.ppile .pcard.stacked:nth-child(2) { transform: translate(3px, -3px); }
+.ppile .pcard.stacked:nth-child(3) { transform: translate(6px, -6px); }
+.ppile .pcard.stacked:nth-child(4) { transform: translate(9px, -9px); }
+.ppile-n { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--title); font-size: calc(var(--cw) * .26); color: #fff; text-shadow: 2px 2px 0 var(--line), -2px -2px 0 var(--line); z-index: 2; }

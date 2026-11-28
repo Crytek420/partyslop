@@ -1,0 +1,29 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Gleiches Format wie die Schätzomat-Fragen. Richtwerte, Stand 2024/2025.
+@titel: Alltag & Amt
+@beschreibung: Gebühren, Tickets und was der Staat so kostet
+@icon: 🧾
+@reihenfolge: 1
+Ein Deutschlandticket pro Monat (2025) | 58 | € | Gestartet ist es 2023 als 49-Euro-Ticket.
+Eine Briefmarke für einen Standardbrief (2025) | 0,95 | € | Seit Januar 2025 – vorher 85 Cent.
+Der Rundfunkbeitrag pro Monat (2025) | 18,36 | € | Pro Wohnung, nicht pro Person.
+Ein Personalausweis (ab 24 Jahren) | 37 | € | Er ist dann zehn Jahre gültig.
+Ein Reisepass mit 32 Seiten (ab 24 Jahren, 2025) | 70 | € | 2025 wurde er teurer.
+Der gesetzliche Mindestlohn pro Stunde (2025) | 12,82 | € | 2015 lag er noch bei 8,50 €.
+Kindergeld pro Kind und Monat (2025) | 255 | € | Für jedes Kind gleich viel.
+Der Regelsatz Bürgergeld für Alleinstehende (2025) | 563 | € | Miete und Heizung kommen extra.
+Der BAföG-Höchstsatz pro Monat (ab Wintersemester 2024/25) | 992 | € | Mit Wohnpauschale und Zuschlägen.
+Ein Tipp beim Lotto 6aus49 | 1,20 | € | Dazu kommt noch die Bearbeitungsgebühr.
+Der Eintritt auf das Oktoberfest | 0 | € | Der Eintritt zur Wiesn ist kostenlos!
+Die teuerste Maß Bier auf dem Oktoberfest 2024 | 15,80 | € | Billig ist anders.
+Die BahnCard 50 für die 2. Klasse (2025) | 244 | € | Sie gilt ein Jahr.
+Die österreichische Jahresvignette (2025) | 103,8 | € | Für Pkw, gültig von Dezember bis Januar des Folgejahres.
+Die Schweizer Autobahnvignette | 40 | CHF | Seit Jahren unverändert.
+Schwarzfahren in Bus und Bahn (erhöhtes Beförderungsentgelt) | 60 | € | Wiederholungstäter müssen mit einer Anzeige rechnen.
+Bußgeld: Handy am Steuer (ohne Gefährdung) | 100 | € | Plus ein Punkt in Flensburg.
+Bußgeld: 21–25 km/h zu schnell innerorts | 115 | € | Plus ein Punkt in Flensburg.
+Bußgeld: Über eine rote Ampel (weniger als 1 Sekunde rot) | 90 | € | Plus ein Punkt in Flensburg.
+Bußgeld: Mit dem Fahrrad auf dem Gehweg fahren | 55 | € | Kinder bis 10 Jahre dürfen das.
+Bußgeld: Handy auf dem Fahrrad benutzen | 55 | € | Auch auf dem Rad ist das Handy tabu.
+Der Kaufpreis der Schlossallee bei Monopoly (Euro-Ausgabe) | 400 | € | Die Parkstraße kostet 350 €.
+Der Kaufpreis der Badstraße bei Monopoly (Euro-Ausgabe) | 60 | € | Die günstigste Straße im Spiel.

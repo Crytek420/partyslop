@@ -1,0 +1,35 @@
+/* ============================================================ Lügenbaron */
+/* TV */
+.bluff { gap: 2vh; }
+.bl-q { padding: 5vh 4vw; max-width: 80vw; --bc: var(--yellow); }
+.bl-hint { font-family: var(--title); font-size: 1rem; color: var(--cyan); }
+.bl-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 2vw; min-height: 11vh; }
+.bl-count { font-family: var(--title); font-size: .7rem; white-space: nowrap; }
+.bl-double { background: var(--orange); color: var(--line); font-family: var(--title); font-size: .7rem; }
+.bl-q-small { font-size: 1.7rem; color: var(--muted); padding-right: 22vw; flex: none; }
+.bl-options { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vh 1.5vw; align-content: center; min-height: 0; }
+.bl-options.many { grid-template-columns: 1fr 1fr 1fr; }
+.bl-option { display: flex; align-items: center; gap: 1.2vw; padding: 2vh 1.5vw; position: relative; --bc: var(--cyan); }
+.bl-letter { font-family: var(--title); font-size: 1.4rem; color: var(--yellow); text-shadow: 3px 3px 0 var(--line); }
+.bl-text { font-size: 1.9rem; line-height: 1.1; flex: 1; }
+.bl-text.big { font-family: var(--title); font-size: 1.6rem; line-height: 1.5; text-align: center; }
+.bl-censor { position: absolute; top: .4vh; right: .3vw; opacity: .35; }
+.bl-censor:hover { opacity: 1; }
+.bl-stage { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.bl-reveal-card { width: 70vw; min-height: 45vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5vh; padding: 4vh 3vw; --bc: var(--cyan); position: relative; }
+.bl-reveal-card.truth { --bc: var(--green); }
+.bl-fell { color: var(--muted); font-size: 1.4rem; }
+.bl-voters { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2vw; min-height: 9vh; }
+.bl-voter { display: flex; flex-direction: column; align-items: center; font-size: 1.1rem; }
+.bl-stamp { min-height: 9vh; display: flex; align-items: center; }
+.bl-stamp-truth { font-family: var(--title); font-size: 2.4rem; color: var(--green); text-shadow: 4px 4px 0 var(--line); transform: rotate(-4deg); }
+.bl-stamp-lie { display: flex; align-items: center; gap: 1vw; flex-wrap: wrap; justify-content: center; font-family: var(--title); font-size: 1.1rem; color: var(--red); background: var(--line); padding: 1.2vh 1.5vw; transform: rotate(-2deg); box-shadow: 0 0 0 var(--px) var(--red); }
+.bl-author { display: inline-flex; align-items: center; gap: .4vw; color: var(--text); font-family: var(--body); font-size: 1.6rem; }
+.bl-pts { color: var(--green); }
+.bl-done { min-height: 8vh; display: flex; justify-content: center; }
+.bl-info { display: flex; align-items: center; gap: 1vw; font-size: 1.5rem; --bc: var(--cyan); max-width: 80vw; }
+
+/* phone */
+.bl-p { gap: 10px; }
+.bl-x2 { color: var(--orange); }
+.bl-fell-p { color: var(--red); font-size: 1.15em; }

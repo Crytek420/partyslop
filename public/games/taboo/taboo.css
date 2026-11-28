@@ -1,0 +1,26 @@
+/* ============================================================ Wortverbot */
+/* TV */
+.taboo { gap: 2vh; }
+.taboo .g-teams { padding-right: 20vw; }
+.tb-who { display: flex; flex-direction: column; align-items: center; gap: 2vh; }
+.tb-name { font-family: var(--title); font-size: 1.4rem; text-shadow: 4px 4px 0 var(--line); }
+.tb-ready { font-family: var(--title); color: var(--yellow); }
+.tb-count { font-family: var(--title); font-size: 2.2rem; color: var(--green); text-shadow: 4px 4px 0 var(--line); min-height: 1.2em; }
+.tb-res-box { min-height: 7vh; display: flex; justify-content: center; }
+.tb-results { display: flex; flex-wrap: wrap; gap: 1vh 1.2vw; justify-content: center; }
+.tb-res { display: flex; align-items: center; gap: .5vw; background: var(--panel); padding: .6vh 1vw; font-size: 1.5rem; box-shadow: 0 0 0 var(--px) var(--line); }
+.tb-res.ok { color: var(--green); }
+.tb-res.buzz { color: var(--red); }
+.tb-res.skip { color: var(--muted); }
+.tb-sum-title { font-size: 2.4rem; text-shadow: 5px 5px 0 var(--line); }
+
+/* phone */
+.tbp { gap: 10px; }
+.tbp-card { text-align: center; --bc: var(--yellow); }
+.tbp-term { font-family: var(--title); font-size: 20px; color: var(--yellow); margin: 6px 0 14px; word-break: break-word; }
+.tbp-banned-label { font-family: var(--title); font-size: 9px; color: var(--red); }
+.tbp-banned { display: flex; flex-direction: column; gap: 4px; font-size: 1.35em; margin-top: 6px; }
+.tbp-banned div { border-bottom: 2px solid var(--panel2); padding-bottom: 2px; }
+.tbp-btns { display: grid; grid-template-columns: 2fr 1fr; gap: 6px; margin-top: auto; }
+.tbp-buzz { font-size: 22px; padding: 26px 0; margin-top: auto; width: calc(100% - 8px); }
+.tbp-sum { display: flex; flex-direction: column; gap: 4px; font-size: 1.2em; }

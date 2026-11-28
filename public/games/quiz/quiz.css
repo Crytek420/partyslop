@@ -70,6 +70,8 @@
 .guess-row.best .place { color: var(--yellow); }
 .guess-row.exact .gdiff { color: var(--yellow); font-family: var(--title); font-size: .65rem; animation: blink .6s steps(2) 6; }
 .guess-row.missing { opacity: .5; }
+.guess-row.over { opacity: .75; }
+.guess-row.over .place, .guess-row.over .gdiff { color: var(--red); }
 .quiz .info { display: flex; align-items: center; gap: 1vw; font-size: 1.5rem; --bc: var(--cyan); }
 
 /* scores */

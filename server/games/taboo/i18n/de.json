@@ -1,0 +1,53 @@
+{
+  "name": "Wortverbot",
+  "tagline": "Erklär's – aber nicht mit diesen Wörtern!",
+  "settings": {
+    "rounds": "Runden pro Team",
+    "turnTime": "Zeit pro Zug",
+    "skipPenalty": "Überspringen kostet 1 Punkt",
+    "sets": "Kartenstapel"
+  },
+  "intro": {
+    "rule1": "Zwei oder mehr Teams. Reihum erklärt einer einen Begriff, sein Team rät laut.",
+    "rule2": "Die verbotenen Wörter auf der Karte darf der Erklärer nicht sagen!",
+    "rule3": "Die anderen Teams sehen die Karte und drücken den Buzzer bei einem verbotenen Wort.",
+    "rule4": "Erraten: +1 · Gebuzzert: −1 · Das Team mit den meisten Punkten gewinnt.",
+    "info": "{rounds} Runden pro Team · {time} Sekunden pro Zug"
+  },
+  "explains": "{name} erklärt",
+  "getReady": "Bereit machen!",
+  "guessed": "{n} erraten",
+  "summary": "Zug vorbei!",
+  "open": "Offen geblieben: {term}",
+  "res": { "ok": "✔", "skip": "⏭", "buzz": "🚨" },
+  "player": {
+    "youExplain": "Du erklärst!",
+    "go": "Los geht's!",
+    "goHint": "Drück auf Los, wenn dein Team bereit ist.",
+    "teamExplains": "{name} erklärt – rate laut mit!",
+    "otherTeam": "{team} ist dran. Pass auf die verbotenen Wörter auf!",
+    "banned": "Verboten:",
+    "right": "Richtig!",
+    "skip": "Überspringen",
+    "buzz": "BUZZER!",
+    "buzzHint": "Verbotenes Wort gehört? Drücken!",
+    "waitTurn": "Gleich geht's los…",
+    "yourTeam": "Dein Team"
+  },
+  "stats": {
+    "played": "Wortverbot gespielt",
+    "won": "Wortverbot gewonnen",
+    "explained": "Begriffe erklärt",
+    "buzzed": "Gebuzzert"
+  },
+  "ach": {
+    "talker": { "name": "Plaudertasche", "desc": "In einem Zug mindestens 5 Begriffe erklärt." },
+    "clean": { "name": "Weste weiß", "desc": "Mind. 4 Begriffe in einem Zug, ohne Überspringen und ohne Buzzer." },
+    "referee": { "name": "Schiedsrichter", "desc": "In einem Spiel dreimal gebuzzert." },
+    "team_win": { "name": "Teamplayer", "desc": "Mit deinem Team Wortverbot gewonnen." }
+  },
+  "errors": {
+    "noCards": "Zu wenige Karten. Wähle mindestens einen Kartenstapel.",
+    "teams": "Wortverbot braucht mindestens 2 Teams."
+  }
+}

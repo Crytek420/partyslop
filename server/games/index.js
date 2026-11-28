@@ -4,5 +4,9 @@ import quiz from './quiz/index.js';
 import poker from './poker/index.js';
 import songs from './songs/index.js';
 import whoami from './whoami/index.js';
+import bluff from './bluff/index.js';
+import price from './price/index.js';
+import draw from './draw/index.js';
+import taboo from './taboo/index.js';
 
-export const games = new Map([quiz, poker, songs, whoami].map((g) => [g.id, g]));
+export const games = new Map([quiz, poker, songs, whoami, bluff, price, draw, taboo].map((g) => [g.id, g]));

@@ -32,16 +32,39 @@ export function scoreRound(correct, answers) {
   return guesses;
 }
 
-class Quiz {
-  constructor(ctx, s) {
+/**
+ * "Preisfieber" style scoring: the closest guess that is NOT higher than the real price wins.
+ * Over-bidders get nothing. Exported for tests.
+ */
+export function scorePrice(correct, answers) {
+  const eps = Math.max(1e-9, Math.abs(correct) * 1e-9);
+  const valid = answers.filter((a) => a.value <= correct + eps);
+  const scored = scoreRound(correct, valid).map((g) => ({ ...g, over: false, wayOff: g.value <= correct * 0.1 }));
+  const over = answers.filter((a) => a.value > correct + eps).map((a) => ({
+    ...a, diff: a.value - correct, over: true, place: null, points: 0, exact: false, closeCall: false, wayOff: a.value >= correct * 10,
+  })).sort((x, y) => x.diff - y.diff);
+  return [...scored, ...over];
+}
+
+/** The default variant: the Schätzomat. Other games reuse the engine with their own content and scoring. */
+export const QUIZ_VARIANT = {
+  ns: 'quiz',
+  icon: '🔢',
+  loadSets: (config) => loadSets(BUILTIN_DIR, config.questionsDir),
+  score: scoreRound,
+};
+
+export class Quiz {
+  constructor(ctx, s, variant = QUIZ_VARIANT) {
     this.ctx = ctx;
     this.s = s;
-    const sets = loadSets(BUILTIN_DIR, ctx.config.questionsDir).filter((x) => s.sets.includes(x.id));
+    this.v = variant;
+    const sets = variant.loadSets(ctx.config).filter((x) => s.sets.includes(x.id));
     const data = ctx.data();
     this.questions = pickQuestions(sets, s.rounds, data.recent || []);
     if (!this.questions.length) {
       const err = new Error('no questions');
-      err.i18nKey = 'quiz.errors.noQuestions';
+      err.i18nKey = `${variant.ns}.errors.noQuestions`;
       throw err;
     }
     this.rounds = this.questions.length;
@@ -58,13 +81,13 @@ class Quiz {
     for (const pid of this.ctx.participants()) this.scores.set(pid, 0);
     this.phase = 'intro';
     const endsAt = Date.now() + INTRO_MS;
-    this.ctx.host({ screen: 'intro', key: 'intro', rounds: this.rounds, answerTime: this.s.answerTime, endsAt, points: POINTS });
+    this.ctx.host({ screen: 'intro', key: 'intro', ns: this.v.ns, icon: this.v.icon, rounds: this.rounds, answerTime: this.s.answerTime, endsAt, points: POINTS });
     this.ctx.allPlayers(() => this.playerIntro());
     this.after(INTRO_MS, () => this.question());
   }
 
   playerIntro() {
-    return { screen: 'intro', key: 'intro', rounds: this.rounds, points: POINTS };
+    return { screen: 'intro', key: 'intro', ns: this.v.ns, icon: this.v.icon, rounds: this.rounds, points: POINTS };
   }
 
   after(ms, fn) {
@@ -179,7 +202,7 @@ class Quiz {
     if (this.phase !== 'question') return;
     this.phase = 'reveal';
     const { ctx, q } = this;
-    const guesses = scoreRound(q.a, [...this.answers].map(([pid, a]) => ({ pid, ...a })));
+    const guesses = this.v.score(q.a, [...this.answers].map(([pid, a]) => ({ pid, ...a })));
     const anyAnswer = guesses.length > 0;
 
     for (const g of guesses) {
@@ -214,7 +237,7 @@ class Quiz {
       unit: q.unit,
       info: q.info,
       correct: q.a,
-      guesses: guesses.map(({ pid, value, diff, points, place, exact }) => ({ pid, value, diff, points, place, exact })),
+      guesses: guesses.map(({ pid, value, diff, points, place, exact, over }) => ({ pid, value, diff, points, place, exact, over: !!over })),
       missing,
     });
     const byPid = new Map(guesses.map((g) => [g.pid, g]));
@@ -225,7 +248,7 @@ class Quiz {
         key: `r${this.round}`,
         correct: q.a,
         unit: q.unit,
-        mine: g ? { value: g.value, diff: g.diff, points: g.points, place: g.place, exact: g.exact } : null,
+        mine: g ? { value: g.value, diff: g.diff, points: g.points, place: g.place, exact: g.exact, over: !!g.over } : null,
         total: guesses.length,
       };
     });
@@ -250,7 +273,7 @@ class Quiz {
     this.phase = 'scores';
     const deltas = new Map();
     // points of the round just played
-    const guesses = scoreRound(this.q.a, [...this.answers].map(([pid, a]) => ({ pid, ...a })));
+    const guesses = this.v.score(this.q.a, [...this.answers].map(([pid, a]) => ({ pid, ...a })));
     for (const g of guesses) deltas.set(g.pid, g.points);
     const standings = this.standings().map((r) => ({ ...r, delta: deltas.get(r.pid) || 0 }));
     const last = this.round >= this.rounds;

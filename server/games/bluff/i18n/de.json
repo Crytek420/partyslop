@@ -1,0 +1,64 @@
+{
+  "name": "Lügenbaron",
+  "tagline": "Lüg so gut, dass alle dir glauben!",
+  "settings": {
+    "rounds": "Runden",
+    "writeTime": "Zeit zum Lügen",
+    "voteTime": "Zeit zum Abstimmen",
+    "doubleLast": "Letzte Runde doppelt",
+    "sets": "Fragenkategorien"
+  },
+  "intro": {
+    "rule1": "Auf jede Frage gibt es eine überraschende wahre Antwort.",
+    "rule2": "Denk dir eine Lüge aus, die glaubwürdig klingt, und tipp sie ins Handy.",
+    "rule3": "Dann such die Wahrheit unter allen Antworten: +{truth} Punkte.",
+    "rule4": "Für jeden, der auf deine Lüge hereinfällt: +{fooled} Punkte.",
+    "info": "{rounds} Runden · Das Publikum stimmt mit ab"
+  },
+  "writeNow": "Erfindet eine glaubwürdige Lüge!",
+  "voteNow": "Was ist die Wahrheit?",
+  "double": "DOPPELTE PUNKTE",
+  "lies": "{n}/{total} Lügen eingereicht",
+  "votes": "{n}/{total} haben abgestimmt",
+  "audienceVotes": "{n} aus dem Publikum",
+  "lieOf": "Lüge von",
+  "truth": "DIE WAHRHEIT",
+  "nobodyFell": "Niemand ist darauf hereingefallen",
+  "fellFor": "Darauf hereingefallen:",
+  "censor": "Zensieren",
+  "player": {
+    "placeholder": "Deine Lüge…",
+    "send": "Lüge abgeben",
+    "yourLie": "Deine Lüge:",
+    "isTruth": "Das ist ja die Wahrheit! Denk dir eine Lüge aus.",
+    "pickTruth": "Welche Antwort ist wahr?",
+    "mine": "deine Lüge",
+    "voted": "Stimme abgegeben!",
+    "noLie": "Du hast keine Lüge abgegeben.",
+    "foundTruth": "Wahrheit gefunden!",
+    "fellFor": "Reingefallen auf die Lüge von {names}",
+    "fooled": "Du hast {n} reingelegt!",
+    "fooledOne": "Du hast 1 Person reingelegt!",
+    "fooledNone": "Niemand ist auf dich hereingefallen.",
+    "truthWas": "Die Wahrheit:",
+    "audienceWrite": "Die Spieler denken sich gerade Lügen aus…",
+    "audienceVote": "Publikum: Was ist wahr?"
+  },
+  "stats": {
+    "played": "Lügenbaron gespielt",
+    "won": "Lügenbaron gewonnen",
+    "fooled": "Leute reingelegt",
+    "truths": "Wahrheiten gefunden",
+    "lies": "Lügen erfunden"
+  },
+  "ach": {
+    "pinocchio": { "name": "Pinocchio", "desc": "Alle anderen (mind. 2) sind auf deine Lüge hereingefallen." },
+    "detector": { "name": "Lügendetektor", "desc": "In jeder Runde die Wahrheit gefunden (mind. 3 Runden)." },
+    "honest": { "name": "Ehrliche Haut", "desc": "Aus Versehen die Wahrheit als Lüge eingetippt." },
+    "gullible": { "name": "Leichtgläubig", "desc": "In einem Spiel dreimal auf eine Lüge hereingefallen." },
+    "baron": { "name": "Baron von Münchhausen", "desc": "Lügenbaron gegen mindestens 2 Gegner allein gewonnen." }
+  },
+  "errors": {
+    "noQuestions": "Keine Fragen gefunden. Wähle mindestens eine Kategorie."
+  }
+}

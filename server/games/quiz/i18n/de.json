@@ -39,7 +39,8 @@
     "placeRound": "Platz {n} in dieser Runde",
     "rank": "Platz {rank} von {total}",
     "total": "{n} Punkte insgesamt",
-    "wait": "Gleich geht's weiter…"
+    "wait": "Gleich geht's weiter…",
+    "tooHigh": "Zu hoch – keine Punkte!"
   },
   "stats": {
     "played": "Schätzomat gespielt",
@@ -49,15 +50,37 @@
     "answers": "Schätzungen abgegeben"
   },
   "ach": {
-    "perfect_answer": { "name": "Volltreffer", "desc": "Eine Antwort exakt richtig geschätzt." },
-    "close_call": { "name": "Haarscharf", "desc": "Weniger als 1 % neben der richtigen Antwort." },
-    "quick_draw": { "name": "Schnellschuss", "desc": "Innerhalb von 5 Sekunden geantwortet und trotzdem am nächsten dran." },
-    "streak": { "name": "Serientäter", "desc": "Drei Runden hintereinander am nächsten dran." },
-    "quiz_master": { "name": "Schätzkönig", "desc": "Den Schätzomat gegen mindestens 2 Gegner allein gewonnen." },
-    "flawless": { "name": "Makellos", "desc": "In jeder Runde am nächsten dran (mind. 5 Runden)." },
-    "way_off": { "name": "Komplett daneben", "desc": "Um mehr als den Faktor 10 danebengelegen. Respekt!" }
+    "perfect_answer": {
+      "name": "Volltreffer",
+      "desc": "Eine Antwort exakt richtig geschätzt."
+    },
+    "close_call": {
+      "name": "Haarscharf",
+      "desc": "Weniger als 1 % neben der richtigen Antwort."
+    },
+    "quick_draw": {
+      "name": "Schnellschuss",
+      "desc": "Innerhalb von 5 Sekunden geantwortet und trotzdem am nächsten dran."
+    },
+    "streak": {
+      "name": "Serientäter",
+      "desc": "Drei Runden hintereinander am nächsten dran."
+    },
+    "quiz_master": {
+      "name": "Schätzkönig",
+      "desc": "Den Schätzomat gegen mindestens 2 Gegner allein gewonnen."
+    },
+    "flawless": {
+      "name": "Makellos",
+      "desc": "In jeder Runde am nächsten dran (mind. 5 Runden)."
+    },
+    "way_off": {
+      "name": "Komplett daneben",
+      "desc": "Um mehr als den Faktor 10 danebengelegen. Respekt!"
+    }
   },
   "errors": {
     "noQuestions": "Keine Fragen gefunden. Wähle mindestens eine Kategorie mit Fragen."
-  }
+  },
+  "over": "zu hoch um {n}"
 }

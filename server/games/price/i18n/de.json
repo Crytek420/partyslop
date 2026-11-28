@@ -1,0 +1,35 @@
+{
+  "name": "Preisfieber",
+  "tagline": "Am nächsten dran – aber bloß nicht drüber!",
+  "settings": {
+    "rounds": "Runden",
+    "answerTime": "Antwortzeit",
+    "sets": "Kategorien"
+  },
+  "intro": {
+    "rule1": "Errate den Preis – tipp deinen Tipp ins Handy.",
+    "rule2": "Wer über dem echten Preis liegt, geht leer aus!",
+    "rule3": "Am nächsten dran, ohne drüber: +{closest} Punkte. Zweitnächster: +{second}.",
+    "rule4": "Auf den Cent genau: +{exact} Bonus!",
+    "info": "{rounds} Runden · {time} Sekunden pro Preis"
+  },
+  "stats": {
+    "played": "Preisfieber gespielt",
+    "won": "Preisfieber gewonnen",
+    "roundsWon": "Runden gewonnen",
+    "perfect": "Auf den Cent genau",
+    "answers": "Preise geschätzt"
+  },
+  "ach": {
+    "perfect_answer": { "name": "Preisschild-Scanner", "desc": "Einen Preis exakt erraten." },
+    "close_call": { "name": "Knapp drunter", "desc": "Weniger als 1 % unter dem echten Preis." },
+    "quick_draw": { "name": "Schnäppchenjäger", "desc": "Innerhalb von 5 Sekunden getippt und trotzdem gewonnen." },
+    "streak": { "name": "Preisfuchs", "desc": "Drei Runden hintereinander gewonnen." },
+    "quiz_master": { "name": "Shopping-Queen", "desc": "Preisfieber gegen mindestens 2 Gegner allein gewonnen." },
+    "flawless": { "name": "Kassensturz", "desc": "Jede Runde gewonnen (mind. 5 Runden)." },
+    "way_off": { "name": "Weltfremd", "desc": "Um mehr als den Faktor 10 danebengelegen." }
+  },
+  "errors": {
+    "noQuestions": "Keine Preise gefunden. Wähle mindestens eine Kategorie."
+  }
+}

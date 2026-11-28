@@ -215,5 +215,9 @@
     "music": "Musik an/aus",
     "sfx": "Effekte an/aus",
     "pressForSound": "Für Ton einmal eine Taste drücken oder klicken"
+  },
+  "drawing": {
+    "undo": "Zurück",
+    "clear": "Alles weg"
   }
 }

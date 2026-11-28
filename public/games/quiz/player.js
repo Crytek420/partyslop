@@ -25,13 +25,14 @@ export function mount(root, api) {
 
 function intro(root, data, api) {
   const { t, emojiImg } = api;
+  const ns = data.ns || 'quiz';
   root.append(h('div.p-center.qp',
-    emojiImg('🔢', 80),
+    emojiImg(data.icon || '🔢', 80),
     h('div.qp-big', t('quiz.player.getReady')),
     h('div.panel', h('ol.qp-rules',
-      h('li', t('quiz.intro.rule1')),
-      h('li', t('quiz.intro.rule3', { closest: data.points.closest, second: data.points.second })),
-      h('li', t('quiz.intro.rule4', { exact: data.points.exactBonus })))),
+      h('li', t(`${ns}.intro.rule1`)),
+      h('li', t(`${ns}.intro.rule3`, { closest: data.points.closest, second: data.points.second })),
+      h('li', t(`${ns}.intro.rule4`, { exact: data.points.exactBonus })))),
     h('div.muted', t('quiz.player.watchScreen'))));
   return {};
 }
@@ -154,8 +155,8 @@ function reveal(root, data, api) {
       h('div.panel.qp-result',
         h('div', t('quiz.player.correct')), h('div.v', `${fmt(data.correct)}${unit}`),
         h('div', t('quiz.player.yourAnswer')), h('div.v', `${fmt(m.value)}${unit}`),
-        h('div', ''), h('div.muted', { style: { textAlign: 'right' } }, m.exact ? '' : t('quiz.off', { n: fmt(m.diff) }))),
-      h('div.chip', t('quiz.player.placeRound', { n: m.place })));
+        h('div', ''), h('div.muted', { style: { textAlign: 'right' } }, m.exact ? '' : t(m.over ? 'quiz.over' : 'quiz.off', { n: fmt(m.diff) }))),
+      h('div.chip', m.over ? t('quiz.player.tooHigh') : t('quiz.player.placeRound', { n: m.place })));
   }
   root.append(box);
   return {};

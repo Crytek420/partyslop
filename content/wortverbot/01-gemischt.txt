@@ -1,0 +1,81 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Gemischt
+@beschreibung: Alltag, Freizeit und Kurioses
+@icon: 🤐
+@reihenfolge: 1
+Zahnarzt | Zähne, Bohrer, Praxis, Karies, Termin
+Regenschirm | Regen, nass, aufspannen, Wetter, Schutz
+Fahrrad | Pedale, Reifen, fahren, Lenker, Klingel
+Kühlschrank | kalt, Küche, Lebensmittel, Tür, kühlen
+Weihnachten | Dezember, Geschenke, Baum, Fest, Christkind
+Geburtstag | Kuchen, Kerzen, Geschenk, Jahr, feiern
+Fußball | Tor, Ball, Mannschaft, kicken, Spiel
+Kino | Film, Leinwand, Popcorn, Saal, Ticket
+Urlaub | Reise, Ferien, Strand, Hotel, verreisen
+Hochzeit | heiraten, Braut, Ring, Kirche, Kleid
+Feuerwehr | Feuer, löschen, Sirene, rot, Wasser
+Bäckerei | Brot, Brötchen, backen, Laden, Kuchen
+Smartphone | Handy, telefonieren, App, Bildschirm, Apple
+Kaffee | Bohnen, Tasse, trinken, Koffein, Morgen
+Pizza | Italien, Käse, Teig, Tomate, Ofen
+Schnee | weiß, Winter, kalt, Flocken, Schneemann
+Zahnbürste | Zähne, putzen, Zahnpasta, Mund, Borsten
+Wecker | Uhr, klingeln, aufwachen, Morgen, Zeit
+Kopfschmerzen | Kopf, Tablette, Migräne, weh, Schmerz
+Bibliothek | Bücher, ausleihen, leise, lesen, Regal
+Supermarkt | einkaufen, Kasse, Lebensmittel, Regal, Wagen
+Flughafen | Flugzeug, fliegen, Koffer, Abflug, Terminal
+Zahnfee | Zahn, Kissen, Geld, Kind, Märchen
+Pinguin | Vogel, Eis, Antarktis, schwarz, weiß, watscheln
+Giraffe | Hals, lang, Afrika, Tier, Flecken
+Vampir | Blut, Zähne, Dracula, Nacht, Knoblauch
+Gespenst | Geist, Laken, spuken, Halloween, durchsichtig
+Ritter | Rüstung, Schwert, Burg, Pferd, Mittelalter
+Pirat | Schiff, Augenklappe, Schatz, Meer, Papagei
+Zauberer | Magie, Zauberstab, Hut, Kaninchen, Trick
+Astronaut | Weltall, Rakete, Mond, Raumanzug, NASA
+Detektiv | Lupe, ermitteln, Fall, Sherlock, Täter
+Muskelkater | Sport, Schmerzen, Training, Muskeln, nächster Tag
+Ohrwurm | Lied, Kopf, Musik, summen, nicht loswerden
+Sonnenbrand | Sonne, Haut, rot, Strand, Creme
+Stau | Autobahn, Autos, warten, Verkehr, stehen
+Schluckauf | hicksen, Zwerchfell, erschrecken, trinken, Luft
+Gartenzwerg | Garten, Zipfelmütze, klein, Figur, Bart
+Sandburg | Sand, Strand, bauen, Eimer, Schaufel
+Achterbahn | Freizeitpark, Looping, schnell, Wagen, schreien
+Riesenrad | Kirmes, drehen, Gondel, hoch, Rummel
+Karaoke | singen, Mikrofon, Lied, Text, Bar
+Selfie | Foto, Handy, selbst, Kamera, posten
+Fernbedienung | Fernseher, Knopf, Sofa, umschalten, Batterie
+Staubsauger | saugen, Staub, putzen, Teppich, Beutel
+Waschmaschine | Wäsche, waschen, Trommel, schleudern, Socken
+Schlafanzug | schlafen, Bett, Nacht, anziehen, Pyjama
+Hausaufgaben | Schule, Lehrer, machen, Heft, nachmittags
+Zeugnis | Schule, Noten, Halbjahr, sitzenbleiben, Eltern
+Mittagspause | essen, Arbeit, Kantine, Pause, zwölf
+Kater | Katze, männlich, Alkohol, Kopfschmerzen, Morgen
+Lottogewinn | Lotto, Millionen, Zahlen, reich, Jackpot
+Flohmarkt | verkaufen, alt, Stand, gebraucht, handeln
+Bauchredner | Puppe, sprechen, Mund, Stimme, Bühne
+Schneeballschlacht | Schnee, werfen, Winter, Kinder, kalt
+Kissenschlacht | Kissen, Bett, hauen, Federn, Pyjamaparty
+Wackelpudding | Götterspeise, wackeln, grün, Dessert, Gelatine
+Gummibärchen | Haribo, süß, bunt, Bär, Gelatine
+Brezel | Teig, Salz, Bayern, Laugen, Knoten
+Currywurst | Wurst, Ketchup, Pommes, Berlin, Gewürz
+Döner | Fleisch, Spieß, Brot, türkisch, Soße
+Spaghetti | Nudeln, Italien, Tomatensoße, lang, Bolognese
+Eiswürfel | Eis, Wasser, kalt, Getränk, Gefrierfach
+Regenbogen | Farben, Regen, Sonne, bunt, Himmel
+Gewitter | Blitz, Donner, Regen, Sturm, Wolken
+Vulkan | Lava, ausbrechen, Berg, heiß, Asche
+Wüste | Sand, heiß, Kamel, Sahara, trocken
+Dschungel | Urwald, Bäume, Affen, Lianen, Regenwald
+Leuchtturm | Licht, Küste, Schiff, Meer, Turm
+Iglu | Eis, Schnee, Haus, Inuit, kalt
+Hängematte | hängen, Garten, liegen, Bäume, schaukeln
+Trampolin | springen, hüpfen, Garten, Netz, hoch
+Rollschuhe | Rollen, fahren, Füße, Inliner, Skaten
+Monopoly | Brettspiel, Straßen, Geld, Hotel, Würfel
+Schach | König, Dame, Brett, matt, Bauer
+Zirkus | Clown, Manege, Zelt, Akrobaten, Elefant

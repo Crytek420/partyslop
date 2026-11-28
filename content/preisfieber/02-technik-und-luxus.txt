@@ -1,0 +1,18 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Unverbindliche Preisempfehlungen zum Marktstart bzw. Rekordpreise.
+@titel: Technik & Luxus
+@beschreibung: Listenpreise und Rekorde
+@icon: 💎
+@reihenfolge: 2
+Ein iPhone 16 mit 128 GB (UVP zum Start 2024) | 949 | € | Die Pro-Modelle kosten deutlich mehr.
+Die PlayStation 5 Pro (UVP zum Start 2024) | 799,99 | € | Ohne Laufwerk!
+Die Nintendo Switch 2 (UVP zum Start 2025) | 469,99 | € | Im Bundle mit Mario Kart World war sie teurer.
+Apple AirPods Pro 2 (UVP) | 279 | € | Mit USB-C-Ladecase.
+Der LEGO Millennium Falcon, Ultimate Collector Series (Set 75192) | 849,99 | € | Über 7.500 Teile.
+Ein Thermomix TM7 (UVP zum Start 2025) | 1549 | € | Der Nachfolger des TM6.
+Eintritt in den Louvre in Paris (Erwachsene, 2024) | 22 | € | Das meistbesuchte Museum der Welt.
+Mit dem Aufzug bis zur Spitze des Eiffelturms (Erwachsene, 2024) | 35,3 | € | Mit der Treppe bis zur 2. Etage ist es günstiger.
+Der teuerste Fußballtransfer aller Zeiten (Neymar zu Paris, 2017) | 222 | Mio. € | Von Barcelona nach Paris.
+Das teuerste je versteigerte Gemälde (Salvator Mundi, 2017) | 450,3 | Mio. $ | Es wird Leonardo da Vinci zugeschrieben.
+Elon Musks Kaufpreis für Twitter (2022) | 44 | Mrd. $ | Heute heißt es X.
+Ein 30-Sekunden-Werbespot beim Super Bowl 2024 | 7 | Mio. $ | Ungefähr – je nach Platzierung.

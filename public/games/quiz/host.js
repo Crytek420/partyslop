@@ -78,17 +78,18 @@ function intro(root, data, api) {
   const { t, audio, emojiImg } = api;
   audio.playMusic('thinking');
   const p = data.points;
+  const ns = data.ns || 'quiz';
   const bar = h('div.intro-bar-fill');
   root.append(h('div.intro.center-screen',
-    h('div.q-logo', emojiImg('🔢', 72), h('h1', t('quiz.name'))),
-    h('div.muted.tagline', t('quiz.tagline')),
+    h('div.q-logo', emojiImg(data.icon || '🔢', 72), h('h1', t(`${ns}.name`))),
+    h('div.muted.tagline', t(`${ns}.tagline`)),
     h('div.panel.rules',
       h('h2', t('quiz.intro.title')),
       h('ol',
-        h('li.slide-up', t('quiz.intro.rule1')),
-        h('li.slide-up', { style: { animationDelay: '.6s' } }, t('quiz.intro.rule2')),
-        h('li.slide-up', { style: { animationDelay: '1.2s' } }, t('quiz.intro.rule3', { closest: p.closest, second: p.second })),
-        h('li.slide-up', { style: { animationDelay: '1.8s' } }, t('quiz.intro.rule4', { exact: p.exactBonus })))),
+        h('li.slide-up', t(`${ns}.intro.rule1`)),
+        h('li.slide-up', { style: { animationDelay: '.6s' } }, t(`${ns}.intro.rule2`)),
+        h('li.slide-up', { style: { animationDelay: '1.2s' } }, t(`${ns}.intro.rule3`, { closest: p.closest, second: p.second })),
+        h('li.slide-up', { style: { animationDelay: '1.8s' } }, t(`${ns}.intro.rule4`, { exact: p.exactBonus })))),
     h('div.chip.info', t('quiz.intro.info', { rounds: data.rounds, time: data.answerTime })),
     h('div.intro-bar', bar),
     h('div.blink.title.ready', t('quiz.intro.ready'))));
@@ -240,12 +241,12 @@ function reveal(root, data, api) {
   // ------- list rows (best first, revealed worst → best)
   const rows = data.guesses.map((g) => {
     const p = api.player(g.pid);
-    return [g, h(`div.guess-row${g.place === 1 ? '.best' : ''}${g.exact ? '.exact' : ''}`,
-      h('div.place', `${g.place}.`),
+    return [g, h(`div.guess-row${g.place === 1 ? '.best' : ''}${g.exact ? '.exact' : ''}${g.over ? '.over' : ''}`,
+      h('div.place', g.over ? '✕' : `${g.place}.`),
       faceEl(p, 40),
       h('div.gname', p.name),
       h('div.gval', `${fmt(g.value)}${unit}`),
-      h('div.gdiff', g.exact ? t('quiz.exact') : t('quiz.off', { n: fmt(g.diff) })),
+      h('div.gdiff', g.exact ? t('quiz.exact') : g.over ? t('quiz.over', { n: fmt(g.diff) }) : t('quiz.off', { n: fmt(g.diff) })),
       h(`div.gpts${g.points ? '' : '.zero'}`, g.points ? `+${g.points}` : '0'))];
   });
   for (const pid of data.missing) {

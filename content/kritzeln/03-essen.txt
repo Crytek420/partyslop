@@ -1,0 +1,55 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Essen & Trinken
+@beschreibung: Lecker gekritzelt
+@icon: 🍕
+@reihenfolge: 3
+Pizza
+Burger | Hamburger
+Pommes | Pommes frites
+Banane
+Apfel
+Birne
+Erdbeere
+Kirsche
+Ananas
+Wassermelone | Melone
+Zitrone
+Karotte | Möhre, Mohrrübe
+Brokkoli
+Tomate
+Gurke
+Kartoffel
+Zwiebel
+Knoblauch
+Brezel
+Brot
+Croissant | Hörnchen
+Donut
+Torte | Kuchen
+Muffin
+Eis | Eiscreme, Eiswaffel
+Lolli | Lutscher
+Bonbon
+Schokolade
+Popcorn
+Spiegelei | Ei
+Würstchen | Wurst
+Hotdog
+Döner
+Sushi
+Spaghetti | Nudeln
+Suppe
+Käse
+Honig
+Kaffee | Kaffeetasse
+Tee
+Bier
+Wein
+Milch
+Limonade
+Cocktail
+Teekanne
+Pfanne
+Topf
+Gabel
+Löffel

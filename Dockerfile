@@ -11,6 +11,7 @@ ENV NODE_ENV=production \
     MUSIC_DIR=/music \
     SONGS_DIR=/songs \
     FIGURES_DIR=/figures \
+    CONTENT_DIR=/content \
     YTDLP_COOKIES=/config/youtube-cookies.txt \
     YTDLP_PATH=/opt/yt-dlp/yt-dlp
 
@@ -35,9 +36,10 @@ COPY questions ./questions
 COPY i18n ./i18n
 COPY songs ./songs
 COPY figures ./figures
+COPY content ./content
 
 COPY docker-entrypoint.sh /usr/local/bin/partypack-entrypoint
-RUN mkdir -p /data /questions /avatars /emotes /figures /music /songs /config && chown -R node:node /data /music
+RUN mkdir -p /data /questions /avatars /emotes /figures /content /music /songs /config && chown -R node:node /data /music
 
 # Starts as root only to fix the owner of /data and /music (bind mounts created by the host,
 # e.g. Unraid appdata), then runs as PUID:PGID (default 1000 = "node"; Unraid: 99/100).

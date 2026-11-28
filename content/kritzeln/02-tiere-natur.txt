@@ -1,0 +1,62 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Tiere & Natur
+@beschreibung: Von Ameise bis Vulkan
+@icon: 🦒
+@reihenfolge: 2
+Katze | Kater, Mieze
+Hund
+Maus
+Elefant
+Giraffe
+Schlange
+Schildkröte
+Schnecke
+Spinne
+Biene
+Schmetterling
+Ameise
+Fisch
+Hai | Haifisch
+Wal
+Krake | Oktopus, Tintenfisch
+Krabbe | Krebs
+Pinguin
+Eule
+Ente
+Huhn | Henne
+Schwein
+Kuh
+Pferd
+Schaf
+Hase | Kaninchen
+Igel
+Fuchs
+Bär
+Löwe
+Affe
+Krokodil
+Frosch
+Känguru
+Einhorn
+Drache
+Kaktus
+Palme
+Tannenbaum | Tanne, Weihnachtsbaum
+Pilz
+Blume
+Sonnenblume
+Rose
+Baum
+Berg
+Vulkan
+Insel
+Regenbogen
+Blitz | Gewitter
+Wolke
+Mond
+Sonne
+Stern
+Schneeflocke
+Welle
+Wasserfall
+Höhle

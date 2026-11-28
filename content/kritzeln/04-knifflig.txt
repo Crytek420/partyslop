@@ -1,0 +1,55 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Knifflig
+@beschreibung: Berufe, Begriffe und Zusammengesetztes
+@icon: 🧠
+@reihenfolge: 4
+Feuerwehr | Feuerwehrmann
+Polizist | Polizei
+Astronaut
+Zauberer | Magier
+Pirat
+Ritter
+Koch
+Arzt | Doktor
+Clown
+Detektiv
+Vampir
+Gespenst | Geist
+Roboter
+Außerirdischer | Alien
+Meerjungfrau
+Superheld
+Zahnarzt
+Gärtner
+Fallschirm
+Achterbahn
+Riesenrad
+Zirkus
+Pyramide
+Schatzkiste | Schatz
+Flaschenpost
+Sandburg
+Iglu
+Windmühle
+Schornstein
+Hochhaus | Wolkenkratzer
+Mondlandung
+Muskelkater
+Ohrwurm
+Schweinehund
+Hexenschuss
+Eselsbrücke
+Kopfkino
+Bücherwurm
+Stinkefinger
+Sonnenbrand
+Seifenblase
+Taschenlampe
+Wäscheleine
+Rasenmäher
+Fliegenpilz
+Gartenzwerg
+Weihnachtsmann | Nikolaus
+Osterhase
+Geburtstag
+Hochzeit

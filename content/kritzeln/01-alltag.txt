@@ -1,0 +1,66 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Alltag
+@beschreibung: Dinge aus Haus, Stadt und Freizeit
+@icon: 🏠
+@reihenfolge: 1
+Haus
+Auto | Wagen, PKW
+Fahrrad | Rad, Velo
+Brille
+Regenschirm | Schirm
+Zahnbürste
+Schlüssel
+Kerze
+Glühbirne | Lampe, Birne
+Toaster
+Kühlschrank
+Waschmaschine
+Sofa | Couch
+Bett
+Tisch
+Stuhl
+Uhr | Wecker
+Handy | Smartphone, Telefon
+Fernseher | TV, Fernsehen
+Kopfhörer
+Gitarre
+Klavier
+Schere
+Hammer
+Leiter
+Zelt
+Rakete
+Flugzeug
+Schiff | Boot
+Zug | Eisenbahn
+Ampel
+Brücke
+Leuchtturm
+Schneemann
+Drachen
+Ballon | Luftballon
+Geschenk | Paket
+Krone
+Anker
+Kamera | Fotoapparat
+Buch
+Briefumschlag | Brief, Umschlag
+Sonnenbrille
+Rucksack
+Koffer
+Badewanne
+Dusche
+Tür
+Fenster
+Treppe
+Zaun
+Briefkasten
+Mülleimer | Mülltonne, Tonne
+Kinderwagen
+Einkaufswagen
+Bügeleisen
+Staubsauger
+Hantel
+Fußball | Ball
+Schaukel
+Rutsche

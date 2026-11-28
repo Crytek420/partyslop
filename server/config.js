@@ -3,6 +3,8 @@ import path from 'node:path';
 const env = process.env;
 const list = (v, d) => String(v ?? d).split(',').map((s) => s.trim()).filter(Boolean);
 const int = (v, d) => (Number.isFinite(parseInt(v, 10)) ? parseInt(v, 10) : d);
+/** Custom content of the newer games: one folder with a sub folder per game. */
+const contentDir = path.resolve(env.CONTENT_DIR || 'mounts/content');
 
 export const config = {
   /** Port for players (smartphones). May be exposed to the internet. */
@@ -25,6 +27,13 @@ export const config = {
   figuresDir: path.resolve(env.FIGURES_DIR || 'mounts/figures'),
   /** Look up faces of "Wer bin ich?" figures on Wikipedia (cached in <dataDir>/cache/faces). */
   faceLookup: env.FACE_LOOKUP !== '0' && env.FACE_LOOKUP !== 'false',
+  contentDir,
+  /** Lügenbaron questions, Preisfieber products, Kartenraten places, Kritzeln words, Wortverbot cards (*.txt). */
+  bluffDir: path.join(contentDir, 'luegenbaron'),
+  pricesDir: path.join(contentDir, 'preisfieber'),
+  placesDir: path.join(contentDir, 'kartenraten'),
+  wordsDir: path.join(contentDir, 'kritzeln'),
+  tabooDir: path.join(contentDir, 'wortverbot'),
   /** Custom song lists (*.txt). */
   songsDir: path.resolve(env.SONGS_DIR || 'mounts/songs'),
   /** download | stream | auto (download, fall back to the YouTube embed) */
