@@ -26,6 +26,7 @@ export const DEMO_SETTINGS = {
   draw: { rounds: 1, drawTime: 30, choices: 3, hints: 2 },
   taboo: { rounds: 1, turnTime: 30, skipPenalty: false },
   durak: { cheating: true, actionTime: 10 },
+  quip: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
 };
 
 const BOTS = [

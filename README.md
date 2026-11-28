@@ -19,6 +19,7 @@ The UI is German, translations can be added (see [Translations](#translations)).
 | 🤐 | **Wortverbot**: team game. The explainer sees a term and the words they must not say; their team guesses out loud, the other teams watch the same card on their phones and hit the buzzer. | 4–24 |
 | 🗺️ | **Kartenraten**: where is that place (or: where was this photo taken)? Drop a pin on a pixel map of Germany, Europe or the world; up to 1000 points by distance. | 1–24 |
 | 🤡 | **Dummkopf**: the card game Durak (36 cards, throw-in variant). Get rid of your cards – the last one holding cards is the Dummkopf. Optional **Schummeln** mode: illegal cards are accepted, call "Schummel!" before the bout ends to catch the cheater. | 2–6 |
+| 🎤 | **Pointen Duell**: complete funny sentences. Every prompt goes to two players, their answers face off on the TV and everybody else votes for the funnier one (all votes = POINTE! bonus). The final round: everybody answers the same prompt. | 3–12 |
 | 🕵️ | **Wer bin ich?**: a mystery figure (pop culture, music, film, politics, fiction, sports legends) is described hint by hint while a question-mark avatar waits on the TV. Everybody has one guess per hint; the round always runs to the end, ending with the name popping in letter by letter. Earlier = more points, the quickest players get a bonus. At the end the figure's face is revealed on the avatar. | 1–24 |
 
 All games share the question/song pools, the pixel avatars, podium, stats and achievements.
@@ -32,7 +33,9 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
   disappointed, sad) with arm/body motion and a matching pixel face, a crown animation for the
   winner. Optionally an **own selfie per emotion**; without it the normal selfie is used, and
   without any selfie the pixel face.
-- **Accessory shop** in the profile editor: hats, glasses, capes and boots, plus **titles**
+- **Body builds** (slim, normal, fat) – torso, arms, legs and all gear adapt.
+- **Accessory shop** in the profile editor: hats, glasses, outfits (six-pack, knight armour,
+  fast-food uniform, pastor, straitjacket …), capes and boots, plus **titles**
   (any unlocked achievement shown under the name). Everything is free for now – items already
   support a gold price and achievement unlocks (`server/shop.js`). Own pixel art: see below.
 - **Stats & achievements** per profile, defined by each game. Shown on the phone (profile
@@ -130,7 +133,7 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `/music` | Downloaded songs (~4 MB each) + `library.json`. Your own audio files (mp3/m4a/ogg/…) can be placed here as well. |
 | `/songs` | Your own song lists (`*.txt`). |
 | `/figures` | Your own figures for „Wer bin ich?“ (`*.txt`, pictures next to them). |
-| `/content` | Your own content for the newer games: `luegenbaron/`, `preisfieber/`, `kritzeln/`, `wortverbot/`, `kartenraten/` (`*.txt` each), and own shop items in `shop/` (see below). |
+| `/content` | Your own content for the newer games: `luegenbaron/`, `preisfieber/`, `kritzeln/`, `wortverbot/`, `kartenraten/`, `pointenduell/` (`*.txt` each), and own shop items in `shop/` (see below). |
 | `/config` | `youtube-cookies.txt` (optional). |
 
 ### Unraid
@@ -256,6 +259,7 @@ rescanned whenever the lobby shows the game. Examples: [`mounts/content/`](mount
 | `preisfieber/` | `Produkt \| Preis \| Einheit \| Info` (same as the Schätzomat questions) |
 | `kritzeln/` | `Wort \| weitere richtige Antworten (Komma)` |
 | `wortverbot/` | `Begriff \| verbotenes Wort, verbotenes Wort, …` (3–6) |
+| `pointenduell/` | one sentence per line, `___` marks the gap |
 | `kartenraten/` | `Ort \| Breite \| Länge \| Info \| Wikipedia-Artikel für den Foto-Modus` plus a `@karte: de \| europe \| world` header |
 
 Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country borders
@@ -263,9 +267,9 @@ Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country b
 
 ## Own shop items
 
-Put PNG images (transparent background) into `/content/shop/hut/`, `brille/`, `umhang/` or
-`schuhe/`. They are scaled down to pixel size on start (hats max. 24×10, glasses 18×6, capes 26×24,
-boots 9×6 avatar pixels – one image pixel is one avatar pixel, so draw them that small for crisp
+Put PNG images (transparent background) into `/content/shop/hut/`, `brille/`, `kleidung/`,
+`umhang/` or `schuhe/`. They are scaled down to pixel size on start (hats max. 24×10, glasses 18×6,
+outfits 18×15 (drawn over the torso), capes 26×24, boots 9×6 avatar pixels – one image pixel is one avatar pixel, so draw them that small for crisp
 results) and appear in every profile's shop. The file name is the item name. Boots are drawn for
 the left foot (toe pointing left) and mirrored for the right one. Built-in items are pixel art in
 [`public/js/common/items.js`](public/js/common/items.js).

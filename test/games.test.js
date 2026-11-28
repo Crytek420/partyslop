@@ -10,6 +10,7 @@ import { guessPoints, drawerPoints, maskWord, parseWordFile } from '../server/ga
 import { parseTabooFile } from '../server/games/taboo/index.js';
 import { sanitizeOp, pushOp } from '../public/js/common/draw-core.js';
 import { playerText, isProfane, sameAnswer, closeAnswer } from '../server/text.js';
+import { assignPrompts, scoreDuel, parsePromptFile, POINTS as QUIP } from '../server/games/quip/index.js';
 
 let srv;
 before(async () => {
@@ -311,6 +312,96 @@ test('kartenraten: pins, distances, map image', { timeout: 30_000 }, async () =>
   assert.equal(rv.results[0].points, 1000);
   assert.ok(rv.results[1].km > 50 && rv.results[1].points < 600);
   host.send({ t: 'abort' });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});
+
+test('pointen duell: prompts, duels, scoring', () => {
+  const duels = assignPrompts(['a', 'b', 'c'], [{ prompt: 'x' }, { prompt: 'y' }, { prompt: 'z' }]);
+  assert.deepEqual(duels.map((d) => d.authors), [['a', 'b'], ['b', 'c'], ['c', 'a']], 'every player has two prompts');
+  const votes = (pairs) => new Map(pairs);
+  // 2:1 → votes + win bonus
+  let r = scoreDuel(['a', 'b'], { a: 'Witz A', b: 'Witz B' }, votes([['c', 'a'], ['d', 'a'], ['e', 'b']]));
+  assert.equal(r.points.a, 2 * QUIP.vote + QUIP.win);
+  assert.equal(r.points.b, QUIP.vote);
+  assert.equal(r.sweep, null);
+  // all votes → POINTE! bonus, round multiplier
+  r = scoreDuel(['a', 'b'], { a: 'A', b: 'B' }, votes([['c', 'b'], ['d', 'b']]), 2);
+  assert.equal(r.sweep, 'b');
+  assert.equal(r.points.b, (2 * QUIP.vote + QUIP.win + QUIP.sweep) * 2);
+  // the same answer twice: nobody scores
+  r = scoreDuel(['a', 'b'], { a: 'Ein Hamster', b: 'ein hamster!' }, votes([['c', 'a']]));
+  assert.ok(r.jinx);
+  assert.deepEqual(r.points, { a: 0, b: 0 });
+  // no answer: the other one wins by default
+  r = scoreDuel(['a', 'b'], { a: 'Witz', b: null }, votes([]));
+  assert.equal(r.winner, 'a');
+  assert.ok(r.forfeit);
+  const p = parsePromptFile('@titel: T\nDas ist ___.\nFrage ohne Lücke?\n');
+  assert.equal(p.prompts.length, 2);
+});
+
+test('pointen duell: write, duels, final round, audience', { timeout: 60_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['Qa', 'Qb', 'Qc', 'Qd']);
+  const [a, b, c, aud] = phones;
+  aud.ws.send({ t: 'watch', on: true });
+  await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === aud.pid)?.watching, 3000, 'watcher');
+  const schema = await schemaOf(host, 'quip');
+  host.send({ t: 'start', gameId: 'quip', settings: { rounds: 1, writeTime: 60, voteTime: 60, finalRound: true, sets: schema.find((f) => f.key === 'sets').options.map((o) => o.value) } });
+  await host.game('intro');
+  host.send({ t: 'next' });
+  // everybody answers both prompts
+  for (const ph of [a, b, c]) {
+    for (let k = 0; k < 2; k++) {
+      const v = await ph.ws.game('write', (d) => d.current && d.answered === k, 5000, `${ph.name} prompt ${k}`);
+      assert.equal(v.count, 2);
+      ph.ws.send({ t: 'game', a: 'answer', i: v.current.i, text: `${ph.name} Pointe ${v.current.i}` });
+    }
+  }
+  // three duels: the one player who isn't an author votes, the audience too
+  for (let n = 1; n <= 3; n++) {
+    const v = await host.game('vote', (d) => d.duel === n && !d.final, 8000, `duel ${n}`);
+    assert.equal(v.voters.length, 1);
+    assert.ok(v.options.every((o) => /Pointe/.test(o.text)), 'answers are shown without names');
+    assert.ok(!JSON.stringify(v.options).includes('"pid"'), 'authors stay secret during the vote');
+    const voter = phones.find((p) => p.pid === v.voters[0]);
+    const pv = await voter.ws.game('vote', (d) => d.duel === n, 5000);
+    assert.ok(pv.canVote);
+    aud.ws.send({ t: 'game', a: 'vote', id: 1 });
+    voter.ws.send({ t: 'game', a: 'vote', id: 0 });
+    const res = await host.game('result', (d) => !d.final, 5000, `result ${n}`);
+    const winner = res.options[0];
+    assert.equal(winner.voters.length, 1);
+    assert.equal(winner.points, QUIP.vote + QUIP.win);
+    assert.equal(res.options.reduce((x, o) => x + o.audience, 0), 1, 'audience vote shown');
+    host.send({ t: 'next' });
+  }
+  await host.game('scores');
+  host.send({ t: 'next' });
+  // final: everybody answers the same prompt and votes for somebody else
+  for (const ph of [a, b, c]) {
+    const v = await ph.ws.game('write', (d) => d.final && d.current, 5000, 'final write');
+    ph.ws.send({ t: 'game', a: 'answer', i: v.current.i, text: `${ph.name} Finale` });
+  }
+  const fv = await host.game('vote', (d) => d.final, 8000, 'final vote');
+  assert.equal(fv.options.length, 3);
+  assert.equal(fv.voters.length, 3);
+  for (const ph of [a, b, c]) {
+    const pv = await ph.ws.game('vote', (d) => d.final, 5000);
+    const other = pv.options.find((o, i) => i !== pv.mine);
+    ph.ws.send({ t: 'game', a: 'vote', id: pv.mine });
+    ph.ws.send({ t: 'game', a: 'vote', id: other.id });
+  }
+  const fr = await host.game('result', (d) => d.final, 5000, 'final result');
+  assert.equal(fr.options.reduce((x, o) => x + o.voters.length, 0), 3, 'own answers cannot be voted');
+  assert.equal(fr.options.reduce((x, o) => x + o.points, 0), 3 * QUIP.finalVote);
+  host.send({ t: 'next' });
+  await host.game('scores', (d) => d.last);
+  host.send({ t: 'next' });
+  const pod = await host.view('podium', 8000);
+  assert.equal(pod.view.ranking.length, 3);
+  host.send({ t: 'lobby' });
+  aud.ws.send({ t: 'watch', on: false });
   for (const ph of phones) ph.ws.close();
   host.close();
 });

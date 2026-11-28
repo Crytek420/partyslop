@@ -28,12 +28,13 @@ export const config = {
   /** Look up faces of "Wer bin ich?" figures on Wikipedia (cached in <dataDir>/cache/faces). */
   faceLookup: env.FACE_LOOKUP !== '0' && env.FACE_LOOKUP !== 'false',
   contentDir,
-  /** Lügenbaron questions, Preisfieber products, Kartenraten places, Kritzeln words, Wortverbot cards (*.txt). */
+  /** Lügenbaron questions, Preisfieber products, Kartenraten places, Kritzeln words, Wortverbot cards, Pointen Duell prompts (*.txt). */
   bluffDir: path.join(contentDir, 'luegenbaron'),
   pricesDir: path.join(contentDir, 'preisfieber'),
   placesDir: path.join(contentDir, 'kartenraten'),
   wordsDir: path.join(contentDir, 'kritzeln'),
   tabooDir: path.join(contentDir, 'wortverbot'),
+  quipDir: path.join(contentDir, 'pointenduell'),
   /** Custom song lists (*.txt). */
   songsDir: path.resolve(env.SONGS_DIR || 'mounts/songs'),
   /** download | stream | auto (download, fall back to the YouTube embed) */

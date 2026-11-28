@@ -10,5 +10,6 @@ import draw from './draw/index.js';
 import taboo from './taboo/index.js';
 import geo from './geo/index.js';
 import durak from './durak/index.js';
+import quip from './quip/index.js';
 
-export const games = new Map([quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak].map((g) => [g.id, g]));
+export const games = new Map([quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip].map((g) => [g.id, g]));

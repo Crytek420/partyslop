@@ -10,6 +10,7 @@
  */
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
 const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1873', 'Ein Hamster namens Kurt', 'Sauerkraut', 'Grönland', 'Mit Zahnseide'];
+const PUNCHLINES = ['Ein nasser Socken', 'Mein Steuerberater', 'Zu viel Senf', 'Ein Hamster mit Krawatte', 'Omas Geheimrezept', 'Ein singender Kühlschrank', 'Dreißig Gartenzwerge', 'Linkshändige Pinguine'];
 const WORDS = ['Haus', 'Katze', 'Auto', 'Baum', 'Pizza', 'Sonne', 'Hund', 'Rakete', 'Giraffe', 'Banane'];
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -149,6 +150,15 @@ export function createBotBrain({ send, speed = 1 }) {
     }
   }
 
+  // Pointen Duell: random punchlines, random votes
+  function quip(d, audience) {
+    if (d.screen === 'write' && d.current && !audience) once(`q${d.round}-${d.current.i}`, () => send({ a: 'answer', i: d.current.i, text: pick(PUNCHLINES) }), 2000, 8000);
+    if (d.screen === 'vote' && d.canVote && d.vote == null) {
+      const opts = d.options.filter((o, i) => o.text && !o.censored && i !== d.mine);
+      if (opts.length) once(d.key, () => send({ a: 'vote', id: pick(opts).id }), 1500, 6000);
+    }
+  }
+
   const GAMES = { poker, songs, whoami, draw, taboo, geo, durak };
 
   return {
@@ -156,6 +166,7 @@ export function createBotBrain({ send, speed = 1 }) {
       if (stopped || m.t !== 'view' || m.view?.screen !== 'game') return;
       const d = m.view.data;
       if (m.view.game === 'bluff') bluff(d, m.view.audience);
+      else if (m.view.game === 'quip') quip(d, m.view.audience);
       else (GAMES[m.view.game] || estimate)(d);
     },
     stop() {

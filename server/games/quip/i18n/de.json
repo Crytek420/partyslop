@@ -1,0 +1,58 @@
+{
+  "name": "Pointen Duell",
+  "tagline": "Vervollständige den Satz – witziger als die anderen!",
+  "settings": {
+    "rounds": "Runden",
+    "writeTime": "Zeit zum Schreiben",
+    "voteTime": "Zeit zum Abstimmen",
+    "finalRound": "Finalrunde",
+    "sets": "Satzsammlungen"
+  },
+  "intro": {
+    "rule1": "Jeder bekommt zwei Sätze mit einer Lücke – füll sie so witzig wie möglich.",
+    "rule2": "Jeder Satz geht an zwei Spieler. Im Duell stimmen alle anderen für die bessere Pointe.",
+    "rule3": "Jede Stimme bringt Punkte, alle Stimmen gibt's als POINTE!-Bonus.",
+    "rule4": "Im Finale beantworten alle denselben Satz – jede Stimme zählt dreifach.",
+    "info": "{rounds} Runden + Finale · Das Publikum stimmt mit ab",
+    "infoNoFinal": "{rounds} Runden · Das Publikum stimmt mit ab"
+  },
+  "writing": "Alle schreiben ihre Pointen…",
+  "final": "FINALE",
+  "duel": "Duell {n}/{total}",
+  "votes": "{n}/{total} haben abgestimmt",
+  "audienceVotes": "{n} aus dem Publikum",
+  "pointe": "POINTE!",
+  "jinx": "Doppelt gemoppelt! Gleiche Antwort – keine Punkte.",
+  "forfeit": "Keine Antwort – Sieg kampflos!",
+  "noAnswer": "(keine Antwort)",
+  "censored": "(zensiert)",
+  "censor": "Zensieren",
+  "player": {
+    "promptOf": "Satz {n} von {total}",
+    "placeholder": "Deine Pointe…",
+    "send": "Abschicken",
+    "allDone": "Alles abgeschickt! Warte auf die anderen…",
+    "yourDuel": "Deine Pointe tritt an – Daumen drücken!",
+    "pick": "Welche Pointe ist witziger?",
+    "pickFinal": "Welche Pointe ist die beste?",
+    "mine": "deine",
+    "voted": "Stimme abgegeben!",
+    "points": "+{n} Punkte",
+    "audienceWait": "Die Spieler schreiben gerade…"
+  },
+  "stats": {
+    "played": "Pointen Duell gespielt",
+    "won": "Pointen Duell gewonnen",
+    "duelsWon": "Duelle gewonnen",
+    "sweeps": "POINTEN (alle Stimmen)",
+    "answers": "Pointen geschrieben"
+  },
+  "ach": {
+    "pointe": { "name": "Pointe!", "desc": "Alle Stimmen eines Duells bekommen (mind. 2)." },
+    "jinx": { "name": "Doppelt gemoppelt", "desc": "Exakt dieselbe Antwort wie dein Gegner geschrieben." },
+    "comedian": { "name": "Stand-up-Legende", "desc": "Pointen Duell gegen mindestens 2 Gegner allein gewonnen." }
+  },
+  "errors": {
+    "noPrompts": "Zu wenige Sätze für so viele Spieler. Wähle mehr Satzsammlungen."
+  }
+}
