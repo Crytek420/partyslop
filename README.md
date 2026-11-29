@@ -15,7 +15,7 @@ The UI is German, translations can be added (see [Translations](#translations)).
 | 🎵 | **Song Quiz**: a song plays on the TV. **Zeitstrahl** mode: sort it into your own timeline (first to N cards wins, coins for naming title & artist, buy cards with coins). **Jahr schätzen** mode: guess the release year. Songs come from YouTube via yt-dlp or from your own audio files. | 1–16 |
 | 🤥 | **Lügenbaron**: an obscure question with a surprising true answer. Everyone types a believable lie, then everybody hunts for the truth among all answers. Points for finding the truth and for everyone who falls for your lie. The audience votes along, the host can censor answers. | 2–12 |
 | 🏷️ | **Preisfieber**: guess prices and fees – the closest guess *without going over* wins. | 1–24 |
-| 🖍️ | **Kritzeln**: one player draws a secret word on their phone, live on the TV and on everyone's phone; the others type guesses. Letter hints over time, the faster the more points, the drawer scores for every correct guess, "knapp daneben!" hints for almost-right guesses. Everyone draws once per round. | 2–16 |
+| 🖍️ | **Kritzeln**: one player draws a secret word on their phone, live on the TV and on everyone's phone; the others type guesses. Letter hints over time, the faster the more points, the drawer scores for every correct guess, "knapp daneben!" hints for almost-right guesses. Everyone draws once per round. VIPs can save the picture of a turn as PNG (`/drawings`, e.g. a NAS share). | 2–16 |
 | 🤐 | **Wortverbot**: team game. The explainer sees a term and the words they must not say; their team guesses out loud, the other teams watch the same card on their phones and hit the buzzer. | 4–24 |
 | 🗺️ | **Kartenraten**: where is that place (or: where was this photo taken)? Drop a pin on a pixel map of Germany, Europe or the world; up to 1000 points by distance. | 1–24 |
 | 🤡 | **Dummkopf**: the card game Durak (36 cards, throw-in variant). Get rid of your cards – the last one holding cards is the Dummkopf. Optional **Schummeln** mode: illegal cards are accepted, call "Schummel!" before the bout ends to catch the cheater. | 2–6 |
@@ -159,6 +159,7 @@ Players of a running game are never taken out (locking the phone while waiting i
 | `/avatars` | Picture gallery for profile images (jpg/png/webp/gif/avif). Downscaled to 128×128 on start. |
 | `/emotes` | Custom emote images, added after the emoji emotes. Downscaled to 32×32 on start (pixel look). Give one an emotion with a sub folder (`/emotes/laughing/lol.png`) or a suffix (`lol@laughing.png`). |
 | `/music` | Downloaded songs (~4 MB each) + `library.json`. Your own audio files (mp3/m4a/ogg/…) can be placed here as well. |
+| `/drawings` | Kritzeln pictures saved by VIPs (*Bild speichern* at the end of a turn): `2026-11-29_16-05_Giraffe_von-Anna.png`, 768×576 pixel art. Mount a NAS share here; must be writable (the container fixes the owner on start like `/data`). Env `DRAWINGS_DIR`. |
 | `/songs` | Your own song lists (`*.txt`). |
 | `/figures` | Your own figures for „Wer bin ich?“ (`*.txt`, pictures next to them). |
 | `/content` | Your own content for the newer games: `luegenbaron/`, `preisfieber/`, `kritzeln/`, `wortverbot/`, `kartenraten/`, `pointenduell/` (`*.txt` each), and own shop items in `shop/` (see below). |

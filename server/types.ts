@@ -13,6 +13,7 @@ import type { MusicLibrary } from './music.ts';
 import type { RoomManager } from './rooms.ts';
 import type { DemoManager } from './demo.ts';
 import type { AchievementDef } from './achievements.ts';
+import type { DrawOp } from '../shared/draw-core.ts';
 import type { ContentReport } from './report.ts';
 import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
 import type { GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
@@ -139,6 +140,8 @@ export interface GameCtx<G = {}> {
   /** Persistent per-game storage (e.g. recently asked questions). */
   data(): Record<string, any>;
   save(): void;
+  /** Saves a drawing as PNG in DRAWINGS_DIR; resolves with the file name. */
+  saveDrawing(ops: DrawOp[], meta: { word: string; artist: string }): Promise<string>;
   /** End the game → podium. `teams`: [{ id, score }] for team games. */
   finish(ranking: RankingInput[], extra?: { teams?: { id: number; score: number }[] }): void;
   dispose(): void;

@@ -79,3 +79,68 @@ export function linePixels(x0: number, y0: number, x1: number, y1: number, plot:
     if (e2 <= dx) { err += dx; y0 += sy; }
   }
 }
+
+// ------------------------------------------------------------------ rasterizing
+// One 32-bit value per pixel in ImageData byte order (R, G, B, A on little-endian machines) –
+// used by the live boards in the browser and by the server when a drawing is saved as PNG.
+
+/** The palette as 32-bit pixel values. */
+export const PALETTE_PX = PALETTE.map((hex) => {
+  const n = parseInt(hex.slice(1), 16);
+  return ((255 << 24) | ((n & 0xff) << 16) | (n & 0xff00) | (n >> 16)) >>> 0;
+});
+
+/** A square brush dot of size s centred on (x, y). */
+export function paintDot(px: Uint32Array, x: number, y: number, s: number, col: number) {
+  const o = s >> 1;
+  const x0 = Math.max(0, x - o);
+  const y0 = Math.max(0, y - o);
+  const x1 = Math.min(DRAW_W, x - o + s);
+  const y1 = Math.min(DRAW_H, y - o + s);
+  for (let yy = y0; yy < y1; yy++) px.fill(col, yy * DRAW_W + x0, yy * DRAW_W + Math.max(x0, x1));
+}
+
+/** Flood fill (scanline) from (x, y). */
+export function paintFill(px: Uint32Array, x: number, y: number, col: number) {
+  const target = px[y * DRAW_W + x];
+  if (target === col) return;
+  const stack = [x, y];
+  while (stack.length) {
+    const yy = stack.pop()!;
+    let xx = stack.pop()!;
+    let i = yy * DRAW_W + xx;
+    while (xx > 0 && px[i - 1] === target) { xx--; i--; }
+    let up = false;
+    let down = false;
+    for (; xx < DRAW_W && px[i] === target; xx++, i++) {
+      px[i] = col;
+      if (yy > 0) {
+        const t = px[i - DRAW_W] === target;
+        if (t && !up) stack.push(xx, yy - 1);
+        up = t;
+      }
+      if (yy < DRAW_H - 1) {
+        const t = px[i + DRAW_W] === target;
+        if (t && !down) stack.push(xx, yy + 1);
+        down = t;
+      }
+    }
+  }
+}
+
+/** Paints one line or fill op (undo/clear are handled by pushOp). */
+export function paintOp(px: Uint32Array, op: DrawOp) {
+  if (op.t === 'l') {
+    const col = PALETTE_PX[op.c];
+    const p = op.p;
+    if (p.length === 2) paintDot(px, p[0], p[1], op.s, col);
+    for (let i = 2; i < p.length; i += 2) linePixels(p[i - 2], p[i - 1], p[i], p[i + 1], (x, y) => paintDot(px, x, y, op.s, col));
+  } else if (op.t === 'f') paintFill(px, op.x, op.y, PALETTE_PX[op.c]);
+}
+
+/** The finished picture of a drawing on white (undo/clear applied). */
+export function rasterize(ops: DrawOp[]): Uint32Array {
+  const px = new Uint32Array(DRAW_W * DRAW_H).fill(PALETTE_PX[0]);
+  for (const op of ops.reduce<PaintOp[]>((list, op) => pushOp(list, op), [])) paintOp(px, op);
+  return px;
+}

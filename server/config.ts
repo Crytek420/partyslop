@@ -59,6 +59,8 @@ export const config = {
   /** Demo starts per minute and IP. */
   demoStarts: int(env.DEMO_STARTS, 8),
   /** GitHub repository for content reports from the VIP remote (empty = no report button). */
+  /** Kritzeln: VIPs can save drawings here as PNG (e.g. a NAS share). */
+  drawingsDir: path.resolve(env.DRAWINGS_DIR || 'mounts/drawings'),
   /** Gold every new profile starts with (default 0 – gold is won in games, see server/gold.ts). */
   startGold: int(env.START_GOLD, 0),
   reportUrl: (env.REPORT_URL ?? 'https://github.com/teasit/partypack').trim().replace(/\/+$/, ''),

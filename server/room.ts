@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { genCode, hashPin, PIN_RE } from './auth.ts';
 import { PALETTE } from './util.ts';
 import { payouts } from './gold.ts';
+import { saveDrawing } from './drawings.ts';
 import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
@@ -642,6 +643,7 @@ export class Room {
       getStat(pid, key) {
         return store.profile(pid)?.stats.games[gameId]?.[key] || 0;
       },
+      saveDrawing: (ops, meta) => saveDrawing(room.d.config.drawingsDir, ops, meta),
       /** Persistent per-game storage (e.g. recently asked questions) */
       data: () => store.gameData(gameId),
       save: () => store.save(),

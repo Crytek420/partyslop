@@ -93,6 +93,8 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
   order: number[] = [];
   shown = new Set<number>();
   hintTimers: (() => void)[] = [];
+  /** turn → saved file (VIP "save picture") */
+  savedFile: Map<number, Promise<string>> | null = null;
 
   constructor(ctx: Draw['ctx'], s: DrawSettings) {
     super(ctx, s);
@@ -222,6 +224,7 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
 
   onPlayer(pid: string, msg: DrawTypes['playerMsg']) {
     if (msg.a === 'sync') return this.ctx.playerEvent(pid, { e: 'sync', ops: this.ops });
+    if (msg.a === 'save') return this.save(pid);
     if (pid === this.drawer) {
       if (msg.a === 'choose') return this.choose(String(msg.key));
       if (msg.a === 'draw' && this.phase === 'draw' && Array.isArray(msg.ops)) return this.onOps(msg.ops);
@@ -233,8 +236,30 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
 
   onAudience(pid: string, msg: DrawTypes['playerMsg']) {
     if (msg.a === 'sync') return this.ctx.playerEvent(pid, { e: 'sync', ops: this.ops });
+    if (msg.a === 'save') return this.save(pid);
     if (msg.a === 'guess') return this.onGuess(pid, msg.text, true);
     return undefined;
+  }
+
+  /**
+   * A VIP keeps the picture of the turn that just ended (PNG in DRAWINGS_DIR, e.g. on the NAS).
+   * Once per turn – a second press answers with the same file.
+   */
+  save(pid: string) {
+    const { ctx } = this;
+    if (this.phase !== 'end' || !this.word || !this.ops.length || !ctx.profile(pid)?.vip) return;
+    const turn = this.turnNo;
+    this.savedFile ??= new Map();
+    const file = this.savedFile.get(turn) ?? ctx.saveDrawing(this.ops, { word: this.word.word, artist: ctx.profile(this.drawer)?.name || '?' });
+    this.savedFile.set(turn, file);
+    file.then(
+      (name) => ctx.playerEvent(pid, { e: 'saved', file: name }),
+      (e) => {
+        console.warn('[draw] Bild nicht gespeichert:', (e as Error).message);
+        this.savedFile?.delete(turn);
+        ctx.playerEvent(pid, { e: 'saveFailed' });
+      },
+    );
   }
 
   onOps(raw: unknown[]) {

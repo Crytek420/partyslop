@@ -76,7 +76,8 @@ export type DrawTypes = {
   player: DrawPlayerView;
   audience: DrawAudienceView;
   hostEvent: DrawStream | { e: 'hint' } | { e: 'solved'; pid: string; audience: boolean };
-  playerEvent: DrawStream | { e: 'close'; text: string };
-  playerMsg: { a: 'sync' } | { a: 'choose'; key: string } | { a: 'draw'; ops: unknown[] } | { a: 'guess'; text: string };
+  playerEvent: DrawStream | { e: 'close'; text: string } | { e: 'saved'; file: string } | { e: 'saveFailed' };
+  /** save: VIPs keep the picture of a finished turn (PNG in DRAWINGS_DIR) */
+  playerMsg: { a: 'sync' } | { a: 'choose'; key: string } | { a: 'draw'; ops: unknown[] } | { a: 'guess'; text: string } | { a: 'save' };
   hostMsg: { a: 'sync' };
 };

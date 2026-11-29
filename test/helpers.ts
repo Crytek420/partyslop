@@ -52,6 +52,7 @@ export async function startServer({ env = {}, prepare = null }: { env?: Record<s
       EMOTES_DIR: path.join(tmp, 'emotes'),
       EMOTES: '😂,🔥',
       MUSIC_DIR: path.join(tmp, 'music'),
+      DRAWINGS_DIR: path.join(tmp, 'drawings'),
       SONGS_DIR: path.join(tmp, 'songs'),
       FIGURES_DIR: path.join(tmp, 'figures'),
       CONTENT_DIR: path.join(tmp, 'content'),

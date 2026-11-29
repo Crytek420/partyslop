@@ -150,10 +150,31 @@ function guesserTurn(root: HTMLElement, d: WatcherTurn, api: Api) {
 }
 
 function end(root: HTMLElement, d: V<'end'>, api: Api) {
-  const { t } = api;
+  const { t, emojiImg, vibrate } = api;
+  // VIPs can keep the picture (saved as PNG on the server, e.g. on the NAS)
+  const status = h('div.muted.drp-saved');
+  const saveBtn = api.me()?.vip && d.word
+    ? h('button.btn.cyan.drp-save', {
+      onclick: () => {
+        vibrate(15);
+        saveBtn!.disabled = true;
+        status.textContent = t('common.loading');
+        api.send({ a: 'save' });
+      },
+    }, emojiImg('🖼️', 18), t('draw.player.save'))
+    : null;
   root.append(h('div.p-center',
     h('div.muted', t('draw.wordWas')),
     h('div.qp-big', d.word || '–'),
-    'mine' in d ? h(`div.qp-points.pop-in${d.mine ? '' : '.zero'}`, `+${d.mine || 0}`) : null));
-  return {};
+    'mine' in d ? h(`div.qp-points.pop-in${d.mine ? '' : '.zero'}`, `+${d.mine || 0}`) : null,
+    saveBtn, saveBtn ? status : null));
+  return {
+    onEvent(e: Ev) {
+      if (e.e === 'saved') status.textContent = t('draw.player.saved', { file: e.file });
+      else if (e.e === 'saveFailed') {
+        status.textContent = t('draw.player.saveFailed');
+        if (saveBtn) saveBtn.disabled = false;
+      }
+    },
+  };
 }

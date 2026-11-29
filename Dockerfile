@@ -27,6 +27,7 @@ ENV NODE_ENV=production \
     AVATARS_DIR=/avatars \
     EMOTES_DIR=/emotes \
     MUSIC_DIR=/music \
+    DRAWINGS_DIR=/drawings \
     SONGS_DIR=/songs \
     FIGURES_DIR=/figures \
     CONTENT_DIR=/content \
@@ -60,14 +61,14 @@ COPY figures ./figures
 COPY content ./content
 
 COPY docker-entrypoint.sh /usr/local/bin/partypack-entrypoint
-RUN mkdir -p /data /questions /avatars /emotes /figures /content /music /songs /config && chown -R node:node /data /music
+RUN mkdir -p /data /questions /avatars /emotes /figures /content /music /songs /config /drawings && chown -R node:node /data /music /drawings
 
-# Starts as root only to fix the owner of /data and /music (bind mounts created by the host,
+# Starts as root only to fix the owner of /data, /music and /drawings (bind mounts created by the host,
 # e.g. Unraid appdata), then runs as PUID:PGID (default 1000 = "node"; Unraid: 99/100).
 ENV PUID=1000 PGID=1000
 ENTRYPOINT ["partypack-entrypoint"]
 
-VOLUME ["/data", "/music"]
+VOLUME ["/data", "/music", "/drawings"]
 EXPOSE 8080 8081
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PLAYER_PORT+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

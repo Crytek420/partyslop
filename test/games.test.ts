@@ -8,7 +8,8 @@ import { scoreBluff, isTruth, parseBluffFile } from '../server/games/bluff/index
 import { scorePrice } from '../server/games/quiz/index.ts';
 import { guessPoints, drawerPoints, maskWord, parseWordFile } from '../server/games/draw/index.ts';
 import { parseTabooFile } from '../server/games/taboo/index.ts';
-import { sanitizeOp, pushOp } from '../shared/draw-core.ts';
+import { sanitizeOp, pushOp, rasterize, PALETTE_PX, DRAW_W } from '../shared/draw-core.ts';
+import sharp from 'sharp';
 import { playerText, isProfane, sameAnswer, closeAnswer } from '../server/text.ts';
 import { assignPrompts, scoreDuel, parsePromptFile, POINTS as QUIP } from '../server/games/quip/index.ts';
 
@@ -88,6 +89,16 @@ test('drawing ops and scoring', () => {
   assert.equal(ops.length, 1, 'undo removes the whole stroke');
   pushOp(ops, { t: 'c' });
   assert.equal(ops.length, 0);
+  // the picture (shared by browser boards and saved PNGs): a black line, a fill, undo
+  const px = rasterize([
+    { t: 'l', c: 1, s: 1, g: 1, p: [0, 0, 3, 0] },
+    { t: 'f', c: 4, x: 50, y: 50, g: 2 },
+    { t: 'l', c: 6, s: 2, g: 3, p: [9, 9, 9, 9] },
+    { t: 'u' },
+  ]);
+  assert.equal(px[3], PALETTE_PX[1], 'line');
+  assert.equal(px[5], PALETTE_PX[4], 'filled around the line');
+  assert.equal(px[9 * DRAW_W + 9], PALETTE_PX[4], 'undone stroke is gone');
   assert.ok(guessPoints(80_000, 80_000, 0) > guessPoints(10_000, 80_000, 0));
   assert.equal(guessPoints(0, 80_000, 1), 50);
   assert.equal(drawerPoints([], 3), 0);
@@ -208,6 +219,23 @@ test('kritzeln: choose, live drawing, close + correct guesses, audience', { time
   assert.equal(end.word, 'Giraffe');
   assert.ok(end.deltas[others[0].pid] > end.deltas[others[1].pid], 'faster guess, more points');
   assert.ok(end.drawerPoints > 0);
+  // VIPs can keep the picture: PNG in DRAWINGS_DIR (e.g. the NAS)
+  const saver = others[0];
+  saver.ws.send({ t: 'game', a: 'save' });
+  await new Promise((r) => setTimeout(r, 300));
+  assert.ok(!saver.ws.msgs.some((m) => m.t === 'gameEvent' && m.data.e === 'saved'), 'only VIPs');
+  host.send({ t: 'setVip', id: saver.pid, pin: '2468' });
+  await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === saver.pid)?.vip, 3000, 'vip');
+  saver.ws.send({ t: 'game', a: 'save' });
+  const saved = await saver.ws.event((e) => e.e === 'saved', 5000, 'saved');
+  assert.match(saved.file, /^\d{4}-\d\d-\d\d_\d\d-\d\d_Giraffe_von-.+\.png$/);
+  const file = path.join(srv.tmp, 'drawings', saved.file);
+  const meta = await sharp(file).metadata();
+  assert.deepEqual([meta.width, meta.height], [768, 576], 'scaled up 4×');
+  saver.ws.send({ t: 'game', a: 'save' });
+  assert.equal((await saver.ws.event((e) => e.e === 'saved', 5000, 'again')).file, saved.file, 'once per turn');
+  assert.equal(fs.readdirSync(path.join(srv.tmp, 'drawings')).length, 1);
+  host.send({ t: 'setVip', id: saver.pid, pin: null });
   host.send({ t: 'abort' });
   dex.ws.send({ t: 'watch', on: false });
   for (const ph of phones) ph.ws.close();

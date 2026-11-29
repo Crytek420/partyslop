@@ -27,6 +27,7 @@ services:
       - /mnt/nas/partypack/avatars:/avatars:ro  # Bilder-Galerie für Profilbilder
       - ./emotes:/emotes:ro                  # eigene Emote-Bilder
       - ./music:/music                       # heruntergeladene Songs (Song Quiz)
+      - /mnt/nas/partypack/kritzeln:/drawings  # gespeicherte Kritzeln-Bilder (VIPs: „Bild speichern“)
       - ./songs:/songs:ro                    # eigene Songlisten (*.txt)
       - ./figures:/figures:ro                # eigene Figuren für "Wer bin ich?" (*.txt + Bilder)
       - ./content:/content:ro                # eigene Inhalte: luegenbaron/ preisfieber/ kritzeln/ wortverbot/ kartenraten/

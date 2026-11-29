@@ -8,3 +8,4 @@ mounts/music/*
 mounts/config/*
 !mounts/music/.gitkeep
 dist/
+mounts/drawings/
