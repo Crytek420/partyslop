@@ -42,6 +42,12 @@ const auth = new Auth(store, config);
 const achievements = buildRegistry(games, i18n.t);
 const deps: Deps = { config, store, media, i18n, auth, games, achievements };
 deps.shop = new Shop(deps);
+// db version 2: gold – items somebody already wears count as bought
+if (store.data.version < 2) {
+  deps.shop.grandfather(store.profiles());
+  store.data.version = 2;
+  store.save();
+}
 const music = new MusicLibrary(config, () => deps.rooms?.settingsChanged('songs'));
 deps.music = music;
 // every TV opens its own lobby (see server/rooms.ts)

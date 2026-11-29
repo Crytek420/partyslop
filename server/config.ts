@@ -59,6 +59,8 @@ export const config = {
   /** Demo starts per minute and IP. */
   demoStarts: int(env.DEMO_STARTS, 8),
   /** GitHub repository for content reports from the VIP remote (empty = no report button). */
+  /** Gold every new profile starts with (default 0 – gold is won in games, see server/gold.ts). */
+  startGold: int(env.START_GOLD, 0),
   reportUrl: (env.REPORT_URL ?? 'https://github.com/teasit/partypack').trim().replace(/\/+$/, ''),
   /** Who may access the host port: "private" (LAN ranges), "any", or comma separated IPs/CIDRs (may include "private"). */
   hostAllow: list(env.HOST_ALLOW, 'private'),

@@ -5,8 +5,9 @@
  * An item: { id, slot, name, art: { rows, colors }, …slot specific anchor, price, unlock }
  *   rows    pixel rows, one character per logical avatar pixel ('.' = transparent)
  *   colors  character → color; 'C' is always the player's color, 'D' a darker shade of it
- *   price   gold (0 = free) – there is no gold yet, everything costs 0
- *   unlock  null, or a rule like { achievement: 'quiz:streak' } (see canUse in server/shop.ts)
+ *   price   gold to buy it (default ITEM_PRICE; 0 = free for everybody)
+ *   unlock  null, or { achievement: '<game>:<id>' }: not for sale – the item is a reward for that
+ *           achievement (hidden as "?" in the shop until then). See server/shop.ts.
  *
  * Anchors (logical pixels; the head is 20×20, the torso 12×14):
  *   hat      centred above the head, `sink` rows overlap the head
@@ -197,7 +198,8 @@ const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unl
     },
   },
   {
-    id: 'hat-propeller', slot: 'hat', name: 'Propellermütze', sink: 2,
+    // the reward for the first game
+    id: 'hat-propeller', slot: 'hat', name: 'Propellermütze', sink: 2, unlock: { achievement: 'core:first_game' },
     art: {
       rows: ['...kkkkkkkk...', '......kk......', '....rryybb....', '...rrryybbb...', '..rrrryybbbb..', '.rrrrryybbbbb.', 'gggggggggggggg'],
       colors: { k: '#c3c3c3', r: '#ff4057', y: '#ffd23f', b: '#4a8cff', g: '#6fdc4a' },
@@ -308,7 +310,11 @@ const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unl
   },
 ];
 
-export const BUILTIN_ITEMS: Item[] = ITEMS.map((it) => ({ ...it, price: it.price ?? 0, unlock: it.unlock ?? null }));
+/** What a buyable item costs (all items the same for now). One win ≈ one item (see server/gold.ts). */
+export const ITEM_PRICE = 30;
+
+/** Every item: bought with gold (price), or – with `unlock` – a reward for an achievement (never for sale). */
+export const BUILTIN_ITEMS: Item[] = ITEMS.map((it) => ({ ...it, price: it.unlock ? 0 : it.price ?? ITEM_PRICE, unlock: it.unlock ?? null }));
 export const BUILTIN_BY_ID = new Map(BUILTIN_ITEMS.map((it) => [it.id, it]));
 
 /** Custom item ids look like "c-<slot>-<name>" and are served as /media/items/<id>.png */

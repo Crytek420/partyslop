@@ -166,7 +166,7 @@ export function mountStats(el: HTMLElement, api: HostApi, view: Extract<HostView
         a.first ? h('span.badge-new', t('statsScreen.new')) : null));
     }
     grid.append(h('div.panel.stat-card.slide-up', { style: { animationDelay: `${i * 0.12}s` } },
-      h('div.head', h('div.rank', `#${c.rank}`), faceEl(p, 48), h('div.name', p.name), h('div.pts', c.label || api.points(c.score))),
+      h('div.head', h('div.rank', `#${c.rank}`), faceEl(p, 48), h('div.name', p.name), h('div.pts', c.label || api.points(c.score)), c.gold ? h('div.gold', emojiImg('🪙', 22), `+${c.gold}`) : null),
       lines,
       earned));
   });

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from './emotes.ts';
-import { FACE_EMOTIONS, SLOTS, SLOT_FOLDERS, SLOT_MAX, customItemId, type FaceEmotion, type Item } from '../shared/items.ts';
+import { FACE_EMOTIONS, SLOTS, SLOT_FOLDERS, SLOT_MAX, ITEM_PRICE, customItemId, type FaceEmotion, type Item } from '../shared/items.ts';
 import type { ServerResponse } from 'node:http';
 import type { Config } from './config.ts';
 import type { Store } from './store.ts';
@@ -165,7 +165,7 @@ export class Media {
             .resize(mw, mh, { fit: 'inside', kernel: 'nearest', withoutEnlargement: true })
             .png()
             .toFile(path.join(dest, `${id}.png`));
-          items.push({ id, slot, name: name.replace(/[_-]+/g, ' '), url: `/media/items/${id}.png`, price: 0, unlock: null, custom: true });
+          items.push({ id, slot, name: name.replace(/[_-]+/g, ' '), url: `/media/items/${id}.png`, price: ITEM_PRICE, unlock: null, custom: true });
         } catch (e) {
           console.warn(`[media] Shop-Bild übersprungen: ${file} (${(e as Error).message})`);
         }

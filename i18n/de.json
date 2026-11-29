@@ -284,7 +284,18 @@
     "noTitles": "Schalte Erfolge frei, um sie als Titel zu tragen.",
     "locked": "Noch nicht freigeschaltet.",
     "needsAchievement": "Erfolg „{name}“ nötig",
-    "price": "{n} Gold"
+    "price": "{n} Gold",
+    "gold": "{n} Gold",
+    "legend": "🪙 mit Gold kaufen (gibt es für jedes Spiel ab 2 Spielern) · 🏆 Belohnung für einen Erfolg",
+    "owned": "gekauft",
+    "reward": "Erfolg",
+    "rewardHint": "Belohnung für einen Erfolg – kann man nicht kaufen",
+    "secret": "Geheim",
+    "secretHint": "Wird durch einen Erfolg freigeschaltet",
+    "buyConfirm": "Kaufen für {n}?",
+    "notEnough": "Zu wenig Gold",
+    "bought": "Gekauft!",
+    "newItems": "Neu im Shop: {items}"
   },
   "demo": {
     "watch": "Demo ansehen",

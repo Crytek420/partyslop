@@ -5,14 +5,19 @@ import type { Deps, Profile } from './types.ts';
 /** An item as the shop lists it (built-in pixel art stays on the client). */
 export type ShopItem = Omit<Item, 'art'>;
 
+/** How an item is obtained. */
+export type ItemKind = 'achievement' | 'gold' | 'free';
+export const kindOf = (it: Pick<Item, 'unlock' | 'price'>): ItemKind => (it.unlock?.achievement ? 'achievement' : it.price > 0 ? 'gold' : 'free');
+
 /**
- * The accessory shop: hats, glasses, capes, boots (built-in pixel art + custom images from
+ * The accessory shop: hats, glasses, outfits, capes, boots (built-in pixel art + custom images from
  * <content>/shop/) and titles (unlocked achievements).
  *
- * Everything is free for now. Prepared for later:
- *   - gold:          item.price > 0 → the item must be bought first (profile.owned), paid with profile.gold
- *   - achievements:  item.unlock = { achievement: '<game>:<id>' } → only after that achievement
- * Both rules live in canUse() – the shop listing and equip() use it, so extending it is enough.
+ *   - gold items (item.price > 0): bought once with profile.gold (server/gold.ts), then owned
+ *     (profile.owned)
+ *   - achievement items (item.unlock = { achievement: '<game>:<id>' }): never for sale – the reward
+ *     for that achievement; hidden ("?") in the shop until it is unlocked
+ * The rules live in lockOf(); the listing, buy() and equip() use it.
  */
 export class Shop {
   media: Deps['media'];
@@ -42,6 +47,45 @@ export class Shop {
 
   canUse(profile: Profile, item: ShopItem | null): boolean {
     return !!item && !this.lockOf(profile, item);
+  }
+
+  owns(profile: Profile, item: ShopItem): boolean {
+    return (profile.owned || []).includes(item.id);
+  }
+
+  /** Buy a gold item. Returns an error code or null. */
+  buy(profile: Profile, id: unknown): string | null {
+    const it = typeof id === 'string' ? this.item(id) : null;
+    if (!it) return 'not_found';
+    if (kindOf(it) !== 'gold') return 'not_for_sale';
+    if (this.owns(profile, it)) return 'owned';
+    if ((profile.gold || 0) < it.price) return 'not_enough';
+    profile.gold = (profile.gold || 0) - it.price;
+    (profile.owned ??= []).push(it.id);
+    return null;
+  }
+
+  /** Names of the items an achievement unlocks (shown in the achievement toast). */
+  itemsFor(achKey: string): string[] {
+    return this.items().filter((it) => it.unlock?.achievement === achKey).map((it) => it.name);
+  }
+
+  /**
+   * One-time migration when gold came in: items somebody already wears count as bought – nobody
+   * loses their look.
+   */
+  grandfather(profiles: Profile[]): boolean {
+    let changed = false;
+    for (const p of profiles) {
+      for (const id of Object.values(p.equip || {})) {
+        const it = id ? this.item(id) : null;
+        if (it && kindOf(it) === 'gold' && !this.owns(p, it)) {
+          (p.owned ??= []).push(it.id);
+          changed = true;
+        }
+      }
+    }
+    return changed;
   }
 
   /** Titles a profile can show under its name: every unlocked achievement. */
@@ -76,7 +120,13 @@ export class Shop {
     return {
       slots: SLOTS,
       gold: profile.gold || 0,
-      items: this.items().map((it) => ({ ...it, lock: this.lockOf(profile, it) })),
+      items: this.items().map((it) => {
+        const lock = this.lockOf(profile, it);
+        const kind = kindOf(it);
+        // achievement rewards stay a secret ("?") until they are unlocked
+        const hidden = kind === 'achievement' && !!lock;
+        return { ...it, name: hidden ? '' : it.name, lock, kind, owned: kind !== 'gold' || this.owns(profile, it), hidden };
+      }),
       equip: this.equipOf(profile),
       titles: this.titles(profile),
       title: this.titleOf(profile)?.key || null,

@@ -63,6 +63,8 @@ export interface AchievementInfo {
   /** unlocked for the first time */
   first?: boolean;
   count?: number;
+  /** shop items this achievement unlocks */
+  items?: string[];
 }
 
 export interface ProfileAchievement extends AchievementInfo {
@@ -182,6 +184,8 @@ export interface StatsCard {
   id: string;
   rank: number;
   score: number;
+  /** gold won in this game */
+  gold: number;
   label?: string;
   stats: StatLine[];
   earned: AchievementInfo[];
@@ -215,6 +219,8 @@ export type PlayerView =
       pose: Pose;
       noWinner: boolean;
       earned: AchievementInfo[];
+      /** gold won in this game */
+      gold: number;
     };
 
 // ------------------------------------------------------------------ game types
@@ -371,7 +377,15 @@ export interface ItemLock {
 export interface ShopListing {
   slots: readonly Slot[];
   gold: number;
-  items: (Omit<Item, 'art'> & { lock: ItemLock | null })[];
+  items: (Omit<Item, 'art'> & {
+    lock: ItemLock | null;
+    /** how it is obtained: an achievement reward, bought with gold, or free */
+    kind: 'achievement' | 'gold' | 'free';
+    /** gold items: bought already (others: true) */
+    owned: boolean;
+    /** an achievement reward that is still a secret (name empty, shown as "?") */
+    hidden: boolean;
+  })[];
   equip: Partial<Record<Slot, string>>;
   titles: Title[];
   title: string | null;

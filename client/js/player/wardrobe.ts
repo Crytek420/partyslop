@@ -4,7 +4,7 @@ import { avatarEl, emojiImg, FACE_EMOTIONS } from '../common/pixel.js';
 import { cutoutEditor } from './editor.js';
 import type { ApiCall } from '../common/api.js';
 import type { Look } from '../common/pixel.js';
-import type { ItemLock, PublicProfile, ShopListing } from '/shared/protocol.js';
+import type { PublicProfile, ShopListing } from '/shared/protocol.js';
 import type { Slot } from '/shared/items.js';
 
 interface SectionOptions {
@@ -78,6 +78,8 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
   const box = h('div.col.wardrobe', h('div.muted.blink', t('common.loading')));
   let shop: ShopListing | null = null;
   let slot: Slot = 'hat';
+  /** a gold item tapped once – the second tap buys it */
+  let confirm: string | null = null;
 
   async function load() {
     const r = await call('GET', '/api/shop');
@@ -95,6 +97,21 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
     if (shop) shop.equip = r.profile.equip;
     onProfile(r.profile);
     draw();
+  }
+
+  async function buy(id: string) {
+    confirm = null;
+    const r = await call('POST', '/api/shop/buy', { id });
+    if (!r.ok) {
+      toast(t(r.error === 'not_enough' ? 'shop.notEnough' : 'shop.locked'), { cls: 'err' });
+      draw();
+      return;
+    }
+    shop = r.shop as ShopListing;
+    onProfile(r.profile);
+    toast(t('shop.bought'), { icon: emojiImg('🪙', 24) });
+    // put the new item on right away
+    await equip(id);
   }
 
   async function setTitle(key: string | null) {
@@ -121,27 +138,39 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
     const grid = h('div.shop-grid');
     grid.append(h(`button.card.shop-item${!s.equip[slot] ? '.on' : ''}`, { onclick: () => equip(null) }, tryOn(null), h('div.shop-name', t('shop.none'))));
     for (const it of s.items.filter((x) => x.slot === slot)) {
-      const locked = it.lock;
-      grid.append(h(`button.card.shop-item${s.equip[slot] === it.id ? '.on' : ''}${locked ? '.locked' : ''}`, {
-        disabled: !!locked,
-        title: locked ? lockText(locked) : it.name,
-        onclick: () => equip(it.id),
-      }, tryOn(it.id), h('div.shop-name', it.name),
-      it.custom ? h('span.chip.custom', t('lobby.custom')) : null,
-      locked ? h('div.shop-lock', emojiImg('🔒', 14), lockText(locked)) : null));
+      // achievement rewards stay a secret until they are unlocked
+      if (it.hidden) {
+        grid.append(h('div.card.shop-item.mystery', { title: t('shop.secretHint') },
+          h('div.shop-q', '?'), h('div.shop-name', '???'), h('span.shop-tag.ach', emojiImg('🏆', 14), t('shop.secret'))));
+        continue;
+      }
+      const forSale = it.kind === 'gold' && !it.owned;
+      const asking = confirm === it.id;
+      const tag = it.kind === 'achievement' ? h('span.shop-tag.ach', { title: t('shop.rewardHint') }, emojiImg('🏆', 14), t('shop.reward'))
+        : forSale ? h('span.shop-tag.price', emojiImg('🪙', 14), String(it.price))
+          : it.kind === 'gold' ? h('span.shop-tag.owned', '✔ ', t('shop.owned')) : null;
+      grid.append(h(`button.card.shop-item${s.equip[slot] === it.id ? '.on' : ''}${forSale ? '.for-sale' : ''}${asking ? '.asking' : ''}`, {
+        title: it.name,
+        onclick: () => {
+          if (!forSale) return equip(it.id);
+          if (asking) return buy(it.id);
+          confirm = it.id;
+          draw();
+          return undefined;
+        },
+      }, tryOn(it.id),
+      h('div.shop-name', asking ? (s.gold >= it.price ? t('shop.buyConfirm', { n: it.price }) : t('shop.notEnough')) : it.name),
+      tag,
+      it.custom ? h('span.chip.custom', t('lobby.custom')) : null));
     }
     const titles = h('div.title-list',
       h(`button.card.title-item${!s.title ? '.on' : ''}`, { onclick: () => setTitle(null) }, t('shop.noTitle')),
       s.titles.map((x) => h(`button.card.title-item${s.title === x.key ? '.on' : ''}`, { onclick: () => setTitle(x.key) }, emojiImg(x.icon, 18), h('span', x.text))));
-    box.append(tabs, grid, h('label.lbl', t('shop.titles')),
+    box.append(h('div.shop-gold', emojiImg('🪙', 20), h('b', t('shop.gold', { n: s.gold }))),
+      h('div.muted.small-hint', t('shop.legend')), tabs, grid, h('label.lbl', t('shop.titles')),
       s.titles.length ? titles : h('div.muted', t('shop.noTitles')));
   }
   load();
   return box;
 }
 
-function lockText(lock: ItemLock): string {
-  if (lock.reason === 'achievement') return t('shop.needsAchievement', { name: lock.name });
-  if (lock.reason === 'price') return t('shop.price', { n: lock.price });
-  return '';
-}

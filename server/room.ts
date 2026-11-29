@@ -3,6 +3,8 @@ import fs from 'node:fs';
 
 import { genCode, hashPin, PIN_RE } from './auth.ts';
 import { PALETTE } from './util.ts';
+import { payouts } from './gold.ts';
+import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
@@ -63,7 +65,8 @@ export class Room {
   playerViews = new Map<string, PlayerView>();
   /** pid → achievement key → { first, count } (this game) */
   earned = new Map<string, Map<string, { first: boolean; count: number }>>();
-  result: { gameId: string; ranking: RankEntry[] } | null = null;
+  /** the last finished game: ranking and the gold each player won */
+  result: { gameId: string; ranking: RankEntry[]; gold: Map<string, number> } | null = null;
   emoteBuckets = new Map<string, { tokens: number; at: number }>();
   teamCount = 2;
   /** pid → team index (lobby choice, kept between games) */
@@ -287,7 +290,10 @@ export class Room {
     } else if (this.game && fresh) {
       this.game.onReconnect?.(pid);
     }
-    if (fresh) this.toHosts({ t: 'joined', pid });
+    if (fresh) {
+      this.toHosts({ t: 'joined', pid });
+      this.grantRetroactive(pid);
+    }
     this.broadcastRoom();
     this.send(ws, { t: 'view', view: this.playerView(pid) });
     return ws;
@@ -746,9 +752,25 @@ export class Room {
     e.count++;
     mine.set(key, e);
     this.earned.set(pid, mine);
-    const info = { ...this.achInfo(key)!, first: !cur };
+    const items = this.d.shop?.itemsFor(key) || [];
+    const info = { ...this.achInfo(key)!, first: !cur, ...(items.length && !cur ? { items } : {}) };
     this.toPlayer(pid, { t: 'achievement', ach: info });
     this.toHosts({ t: 'achievement', pid, ach: info });
+  }
+
+  /**
+   * Core achievements a profile has earned by its stats but not received yet (e.g. a rule added in
+   * an update): granted when the phone connects – together with the items they unlock.
+   */
+  grantRetroactive(pid: string) {
+    const p = this.d.store.profile(pid);
+    if (!p) return;
+    for (const key of missingCoreAchievements(p)) {
+      p.achievements[key] = { at: Date.now(), count: 1 };
+      const items = this.d.shop?.itemsFor(key) || [];
+      this.toPlayer(pid, { t: 'achievement', ach: { ...this.achInfo(key)!, first: true, ...(items.length ? { items } : {}) } });
+    }
+    this.d.store.save();
   }
 
   finishGame(input: RankingInput[], extra: { teams?: { id: number; score: number }[] } = {}) {
@@ -789,15 +811,17 @@ export class Room {
         p.stats.gamesWon++;
         g.won++;
       }
-      this.unlock(r.id, 'core:first_game', { once: true });
-      if (p.stats.gamesPlayed >= 10) this.unlock(r.id, 'core:games_10', { once: true });
-      if (p.stats.gamesPlayed >= 50) this.unlock(r.id, 'core:games_50', { once: true });
-      if (won) this.unlock(r.id, 'core:first_win', { once: true });
-      if (p.stats.gamesWon >= 10) this.unlock(r.id, 'core:wins_10', { once: true });
+      for (const a of CORE_ACHIEVEMENTS) if (a.earned(p)) this.unlock(r.id, `core:${a.id}`, { once: true });
+    }
+    // the prize pool (from 2 players): split by place, everybody gets something
+    const gold = payouts(sorted);
+    for (const [pid, n] of gold) {
+      const p = store.profile(pid)!;
+      p.gold = (p.gold || 0) + n;
     }
     store.save();
     this.disposeGame();
-    this.result = { gameId: def.id, ranking: sorted };
+    this.result = { gameId: def.id, ranking: sorted, gold };
     this.phase = 'podium';
     this.hostView = {
       screen: 'podium',
@@ -818,6 +842,7 @@ export class Room {
         pose: r.pose,
         noWinner: allTied,
         earned: this.earnedList(r.id),
+        gold: gold.get(r.id) || 0,
       });
     }
     this.broadcastRoom();
@@ -871,7 +896,7 @@ export class Room {
       screen: 'stats',
       cards: this.result.ranking.flatMap((r): StatsCard[] => {
         const p = store.profile(r.id);
-        return p ? [{ id: r.id, rank: r.rank, score: r.score, label: r.label, stats: this.statLines(p), earned: this.earnedList(r.id) }] : [];
+        return p ? [{ id: r.id, rank: r.rank, score: r.score, label: r.label, stats: this.statLines(p), earned: this.earnedList(r.id), gold: this.result?.gold.get(r.id) || 0 }] : [];
       }),
     };
     this.broadcastRoom();

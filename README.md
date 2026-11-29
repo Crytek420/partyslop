@@ -36,8 +36,15 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
 - **Body builds** (slim, normal, fat) – torso, arms, legs and all gear adapt.
 - **Accessory shop** in the profile editor: hats, glasses, outfits (six-pack, knight armour,
   fast-food uniform, pastor, straitjacket …), capes and boots, plus **titles**
-  (any unlocked achievement shown under the name). Everything is free for now – items already
-  support a gold price and achievement unlocks (`server/shop.ts`). Own pixel art: see below.
+  (any unlocked achievement shown under the name). Own pixel art: see below.
+- **Gold**: every finished game with 2+ players pays out a prize pool of 25 gold per player,
+  split by final place (4 players: 36 / 29 / 21 / 14 – the last place always gets something,
+  ties share). Items cost 30 gold each (`ITEM_PRICE` in `shared/items.ts`): one win ≈ one item.
+  The shop shows 🪙 prices, ✔ bought items and 🏆 achievement rewards; rewards stay a secret „?“
+  until unlocked (the propeller hat: play your first game). An item is made a reward with
+  `unlock: { achievement: '<game>:<id>' }` or given an own price with `price: n` in
+  `shared/items.ts`. Achievements that follow from the stats (e.g. 10 games) are also granted
+  when a phone connects – so new ones reach old profiles, with their items.
 - **Stats & achievements** per profile, defined by each game. Shown on the phone (profile
   icon top right) and after every game.
 - **Emote spam**: players tap emojis that float up on the host screen. Configurable emoji
@@ -137,6 +144,7 @@ Players of a running game are never taken out (locking the phone while waiting i
 | `AWAY_TIMEOUT` | `120` | Seconds in the background (app not visible) after which a phone leaves the lobby (`0` = never). |
 | `DEMO` | `1` | Demo mode on the join page: watch bots play a 60 s demo of a game without a room code. `0` switches it off. |
 | `DEMO_STARTS` | `8` | Demo starts per minute and IP (at most 4 demos run at the same time, one per IP). |
+| `START_GOLD` | `0` | Gold every new profile starts with. |
 | `AUTH_LIMIT` | `10` | Wrong lobby codes per minute and IP before the IP has to wait (also: 40 per hour). |
 | `PROFILE_LIMIT` | `30` | New profiles per hour and IP. |
 | `REPORT_URL` | `https://github.com/teasit/partypack` | GitHub repository for problem reports from VIP phones (🚩). Empty = no report button. |

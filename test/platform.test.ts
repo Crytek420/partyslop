@@ -7,7 +7,7 @@ import { hashPin, verifyPin } from '../server/auth.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS } from '../shared/items.ts';
+import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS, ITEM_PRICE } from '../shared/items.ts';
 import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from '../server/emotes.ts';
 
 let srv;
@@ -206,7 +206,8 @@ test('built-in items are valid pixel art', () => {
     assert.ok(SLOTS.includes(it.slot), it.id);
     assert.ok(!ids.has(it.id), `duplicate ${it.id}`);
     ids.add(it.id);
-    assert.equal(it.price, 0, 'everything is free for now');
+    // achievement rewards are never for sale, everything else costs the same
+    assert.equal(it.price, it.unlock ? 0 : ITEM_PRICE, it.id);
     // outfits are generated for every torso width (slim 8, normal 12, fat 18 + wrap columns)
     const variants = it.art!.torso ? [8, 12, 18].map((w) => it.art!.torso!(w + 2 * (it.wrap || 0))) : [it.art!.rows];
     for (const rows of variants) {
@@ -236,10 +237,17 @@ test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_0
   const del = await req('DELETE', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie });
   assert.deepEqual(del.json.profile.faces, {});
 
-  // the shop: built-in + custom items, all free
+  // the shop: built-in + custom items for gold, the propeller hat is a secret achievement reward
   const shop = (await req('GET', `${srv.P}/api/shop`, { cookie: ph.cookie })).json;
   assert.deepEqual(shop.slots, SLOTS);
-  assert.ok(shop.items.every((it) => !it.lock));
+  assert.equal(shop.gold, 100, 'START_GOLD');
+  const prop = shop.items.find((it) => it.id === 'hat-propeller');
+  assert.equal(prop.kind, 'achievement');
+  assert.equal(prop.hidden, true);
+  assert.equal(prop.name, '', 'name is a secret');
+  assert.ok(shop.items.filter((it) => it.kind !== 'achievement').every((it) => it.kind === 'gold' && it.price === ITEM_PRICE && !it.owned));
+  assert.equal((await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: 'hat-propeller' } })).json.error, 'not_for_sale');
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'hat-propeller' } })).status, 403);
   const custom = shop.items.find((it) => it.custom);
   assert.equal(custom.id, 'c-hat-goldene-krone');
   assert.equal(custom.slot, 'hat');
@@ -250,8 +258,19 @@ test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_0
   // equip
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'boots-clown' } })).status, 400, 'wrong slot');
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'nope' } })).status, 400);
+  // not bought yet → can't wear it; buying costs ITEM_PRICE once
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: custom.id } })).status, 403);
+  const bought = await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: custom.id } });
+  assert.equal(bought.status, 200);
+  assert.equal(bought.json.shop.gold, 100 - ITEM_PRICE);
+  assert.equal(bought.json.shop.items.find((it) => it.id === custom.id).owned, true);
+  assert.equal((await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: custom.id } })).json.error, 'owned');
   const eq = await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: custom.id } });
   assert.equal(eq.json.profile.equip.hat, custom.id);
+  assert.equal((await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: 'boots-clown' } })).status, 200);
+  assert.equal((await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: 'boots-gold' } })).status, 200);
+  const broke = await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: 'hat-top' } });
+  assert.equal(broke.json.error, 'not_enough', '100 gold = three items');
   await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'boots', id: 'boots-clown' } });
   const r = await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === ph.pid)?.equip?.boots === 'boots-clown', 3000, 'equip on TV');
   assert.equal(r.players.find((p) => p.id === ph.pid).equip.hat, custom.id);
@@ -311,6 +330,7 @@ test('changing the look mid-game (e.g. while waiting in Quiz Poker)', { timeout:
   const png = await sharp({ create: { width: 160, height: 160, channels: 3, background: '#aa3366' } }).png().toBuffer();
   assert.equal((await req('POST', `${srv.P}/api/profile/image`, { cookie: a.cookie, raw: true, body: png })).status, 200);
   assert.equal((await req('POST', `${srv.P}/api/profile/image?face=laughing`, { cookie: a.cookie, raw: true, body: png })).status, 200);
+  for (const id of ['hat-top', 'boots-gold']) assert.equal((await req('POST', `${srv.P}/api/shop/buy`, { cookie: a.cookie, body: { id } })).status, 200);
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: a.cookie, body: { slot: 'hat', id: 'hat-top' } })).status, 200);
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: a.cookie, body: { slot: 'boots', id: 'boots-gold' } })).status, 200);
   const upd = await host.wait((m) => m.t === 'room' && m.phase === 'game' && m.players.find((p) => p.id === a.pid)?.equip?.boots === 'boots-gold', 3000, 'looks on the TV mid-game');

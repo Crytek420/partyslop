@@ -199,6 +199,7 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     const color = PALETTE.includes(body.color) ? body.color : PALETTE[0];
     const created = store.createProfile({ name, color });
     if (isBuild(body.build)) created.build = body.build;
+    if (deps.config.startGold > 0) created.gold = deps.config.startGold;
     store.bindDevice(dev.hash, created.id);
     return sendJson(res, 200, { profile: room.publicProfile(created) });
   }
@@ -293,6 +294,14 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
 
   // ------------------------------------------------------------ accessory shop & titles
   if (p === '/api/shop' && m === 'GET') return sendJson(res, 200, shop.listing(prof));
+
+  if (p === '/api/shop/buy' && m === 'POST') {
+    const body = await readJson(req);
+    const err = shop.buy(prof, body.id);
+    if (err) return sendJson(res, err === 'not_found' ? 404 : 409, { error: err });
+    store.save();
+    return sendJson(res, 200, { profile: room.publicProfile(prof), shop: shop.listing(prof) });
+  }
 
   if (p === '/api/profile/equip' && m === 'POST') {
     const body = await readJson(req);

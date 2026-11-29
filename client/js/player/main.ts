@@ -589,6 +589,8 @@ function onMessage(m: ServerToPlayer) {
       vibrate([60, 40, 60]);
       toast(m.ach.name, { icon: emojiImg(m.ach.icon, 32), ms: 4000, cls: 'ach-toast' })
         .querySelector('span')?.prepend(h('div.toast-kicker', t(m.ach.first ? 'player.achUnlocked' : 'player.achAgain')));
+      // achievements can unlock shop items
+      if (m.ach.items?.length) toast(t('shop.newItems', { items: m.ach.items.join(', ') }), { icon: emojiImg('🎁', 28), ms: 6000 });
       break;
     default:
   }
@@ -713,6 +715,7 @@ function showResult(v: Extract<PlayerView, { screen: 'result' }>) {
       : h('div.result-title', v.noWinner ? t('player.resultNoWinner') : t('player.resultPlace', { rank: v.rank, total: v.total })),
     avatarEl(state.me, { pose: v.pose, scale: 6 }),
     h('div.big', v.label || points(v.score)),
+    v.gold ? h('div.result-gold.pop-in', emojiImg('🪙', 28), t('shop.gold', { n: `+${v.gold}` })) : null,
     v.earned.length ? h('h3', t('player.earned')) : null,
     earned));
 }

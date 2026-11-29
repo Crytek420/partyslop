@@ -3,7 +3,7 @@
  * Each game module defines its own list in `achievements` with translations in its i18n file
  * under ach.<id>.name / ach.<id>.desc.
  */
-import type { GameAchievement, GameDef } from './types.ts';
+import type { GameAchievement, GameDef, Profile } from './types.ts';
 import type { Translate } from './i18n.ts';
 
 /** An achievement with its texts, keyed "<game>:<id>". */
@@ -16,13 +16,20 @@ export interface AchievementDef {
   desc: string;
 }
 
-export const CORE_ACHIEVEMENTS: GameAchievement[] = [
-  { id: 'first_game', icon: '🎈' },
-  { id: 'first_win', icon: '🥇' },
-  { id: 'games_10', icon: '🎮' },
-  { id: 'wins_10', icon: '👑' },
-  { id: 'games_50', icon: '🦉' },
+/**
+ * Core achievements that follow from a profile's stats. They are checked after every game and
+ * when a phone connects – so a rule added later is granted retroactively (with its items).
+ */
+export const CORE_ACHIEVEMENTS: (GameAchievement & { earned: (p: Profile) => boolean })[] = [
+  { id: 'first_game', icon: '🎈', earned: (p) => p.stats.gamesPlayed >= 1 },
+  { id: 'first_win', icon: '🥇', earned: (p) => p.stats.gamesWon >= 1 },
+  { id: 'games_10', icon: '🎮', earned: (p) => p.stats.gamesPlayed >= 10 },
+  { id: 'wins_10', icon: '👑', earned: (p) => p.stats.gamesWon >= 10 },
+  { id: 'games_50', icon: '🦉', earned: (p) => p.stats.gamesPlayed >= 50 },
 ];
+
+/** Keys of the core achievements a profile has earned by its stats but not unlocked yet. */
+export const missingCoreAchievements = (p: Profile) => CORE_ACHIEVEMENTS.filter((a) => a.earned(p) && !p.achievements[`core:${a.id}`]).map((a) => `core:${a.id}`);
 
 export function buildRegistry(games: Map<string, GameDef>, t: Translate): Map<string, AchievementDef> {
   const reg = new Map<string, AchievementDef>();
