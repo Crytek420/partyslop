@@ -107,6 +107,8 @@ export type Socket = WebSocket & {
   /** idle detection (see RoomManager.sweep) */
   lastHb?: number;
   hiddenSince?: number | null;
+  /** lobby bots (server/lobbybots.ts): in-process, no heartbeats */
+  bot?: boolean;
 };
 
 /** A player socket (always has a profile). */

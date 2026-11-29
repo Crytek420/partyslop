@@ -21,6 +21,10 @@
 .avatar .vip-badge { position: absolute; top: -.6vh; right: -.4vw; }
 .avatar .watch-badge { position: absolute; top: -.6vh; left: -.4vw; }
 .avatar.watching { opacity: .55; }
+/* lobby bots: ✕ removes one */
+.avatar .bot-remove { position: absolute; top: -.6vh; left: -.4vw; width: 1.6em; height: 1.6em; padding: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--panel); color: var(--muted); font: inherit; font-size: .8rem; line-height: 1; cursor: pointer; }
+.avatar .bot-remove:hover, .avatar .bot-remove:focus-visible { color: var(--text); border-color: currentColor; }
+.players-panel h3 .row { gap: .6em; align-items: center; }
 
 /* admin: VIP */
 .vip-ctl { gap: .4vw; }

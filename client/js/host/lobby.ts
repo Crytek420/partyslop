@@ -5,6 +5,9 @@ import type { HostApi } from '../common/api.js';
 import type { HostScreen } from './main.js';
 import type { HostRoomMsg, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
 
+/** keep in sync with MAX_BOTS in server/lobbybots.ts */
+const MAX_BOTS = 8;
+
 /**
  * Lobby: join info (QR + code) on the left, the connected players on the right and in between two
  * steps: 1. pick a game ("Next") → 2. its settings and – for team games – the teams ("Start").
@@ -48,7 +51,9 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const playersGrid = h('div.players-grid');
   const playersCount = h('span.muted');
   const teamTools = h('div.team-tools.hidden');
-  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), playersCount), teamTools, playersGrid);
+  // bots (server/lobbybots.ts) fill up the lobby to try out games
+  const addBotBtn = h('button.btn.ghost.small.add-bot', { title: t('lobby.addBotHint'), onclick: () => { audio.click(); api.send({ t: 'addBot' }); } }, emojiImg('🤖', 18), '+');
+  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), h('span.row', playersCount, addBotBtn)), teamTools, playersGrid);
 
   // ----------------------------------------------------- middle, step 1: pick a game
   const picker = h('div.game-picker');
@@ -91,6 +96,13 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     a.querySelector<HTMLElement>('.avatar-body')!.style.animationDelay = `${-Math.random() * 1.4}s`;
     if (p.vip) a.append(h('div.vip-badge', { title: t('lobby.vip') }, emojiImg('⭐', 18)));
     if (p.watching) a.append(h('div.watch-badge', { title: t('lobby.watching') }, emojiImg('👀', 20)));
+    if (p.bot) {
+      a.classList.add('bot');
+      a.append(h('button.bot-remove', {
+        title: t('lobby.removeBot'),
+        onclick: (e: Event) => { e.stopPropagation(); audio.click(); api.send({ t: 'removeBot', id: p.id }); },
+      }, '✕'));
+    }
     return a;
   }
 
@@ -99,6 +111,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     const list = room.players.filter((p) => p.online);
     const playing = list.filter((p) => !p.watching);
     playersCount.textContent = playing.length === list.length ? String(list.length) : `${playing.length} + ${list.length - playing.length} 👀`;
+    addBotBtn.disabled = list.filter((p) => p.bot).length >= MAX_BOTS;
     clear(playersGrid);
     clear(teamTools);
     teamTools.classList.add('hidden');

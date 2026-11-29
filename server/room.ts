@@ -7,6 +7,7 @@ import { payouts } from './gold.ts';
 import { saveDrawing } from './drawings.ts';
 import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
+import { LobbyBots } from './lobbybots.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
 import type { Deps, GameCtx, GameDef, GameInstance, PlayerSocket, Profile, Socket } from './types.ts';
@@ -83,6 +84,8 @@ export class Room {
   watchers = new Set<string>();
   audienceView: PlayerView | null = null;
   settingsTimer?: NodeJS.Timeout;
+  /** bots the host added to try out games */
+  bots: LobbyBots = new LobbyBots(this);
 
   /**
    * @param deps shared services (store, games, i18n, …); `manager` is the RoomManager (null for demo rooms)
@@ -195,6 +198,7 @@ export class Room {
         playing: this.participants.has(id),
         watching: this.watchers.has(id),
         team: this.teamOf.get(id) ?? null,
+        bot: this.bots.has(id),
       });
     }
     return out;
@@ -389,6 +393,12 @@ export class Room {
         if (!this.socks.has(msg.id) && !this.participants.has(msg.id)) return;
         auth.revokeProfile(msg.id);
         this.disconnectProfile(msg.id, 4002, 'kicked');
+        break;
+      case 'addBot':
+        if (this.phase !== 'game') this.bots.add();
+        break;
+      case 'removeBot':
+        this.bots.remove(msg.id);
         break;
       case 'revokeAll':
         // signs out every device of this lobby (they need the new code to come back)
@@ -714,6 +724,7 @@ export class Room {
     this.phase = 'lobby';
     this.gameId = null;
     this.participants = new Set();
+    this.bots.prune();
     this.playerViews = new Map();
     this.audienceView = null;
     this.hostView = null;

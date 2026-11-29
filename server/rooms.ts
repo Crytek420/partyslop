@@ -82,6 +82,7 @@ export class RoomManager {
     if (this.rooms.get(room.code) !== room) return;
     this.rooms.delete(room.code);
     room.disposeGame();
+    room.bots.removeAll();
     this.deps.auth.forgetRoom(room.code);
     for (const pid of [...room.socks.keys()]) room.disconnectProfile(pid, 4004, reason);
     for (const ws of [...room.hosts]) ws.close(4004, reason);
@@ -200,12 +201,13 @@ export class RoomManager {
         // players of a running game may lock their phone while waiting – leave them alone
         if (room.phase === 'game' && room.participants.has(pid)) continue;
         for (const ws of set) {
+          if (ws.bot) continue;
           if (idleTimeout && now - (ws.lastHb ?? now) > idleTimeout * 1000) ws.close(4003, 'idle');
           else if (awayTimeout && ws.hiddenSince && now - ws.hiddenSince > awayTimeout * 1000) ws.close(4003, 'away');
         }
       }
       // forgotten lobbies (no TV, no phone) are closed after a while
-      if (room.hosts.size || room.socks.size) room.lastActive = now;
+      if (room.hosts.size || room.socks.size > room.bots.size) room.lastActive = now;
       else if (now - room.lastActive > ABANDONED_MS) this.close(room, 'abandoned');
     }
   }

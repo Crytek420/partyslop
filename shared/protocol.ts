@@ -38,6 +38,8 @@ export interface RoomPlayer extends PublicProfile {
   playing: boolean;
   watching: boolean;
   team: number | null;
+  /** a bot the host added (server/lobbybots.ts) */
+  bot: boolean;
 }
 
 /** A profile on the admin page. */
@@ -383,6 +385,8 @@ export type HostToServer =
   | { t: 'start'; gameId: string; settings?: Settings }
   | { t: 'again' | 'next' | 'lobby' | 'abort' | 'newCode' | 'closeLobby' | 'revokeAll' | 'shuffleTeams' }
   | { t: 'kick'; id: string }
+  | { t: 'addBot' }
+  | { t: 'removeBot'; id: string }
   | { t: 'teamCount'; n: number }
   | { t: 'teamMode'; on: boolean }
   | { t: 'setTeam'; pid: string; team: number }

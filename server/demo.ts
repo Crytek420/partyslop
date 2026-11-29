@@ -1,7 +1,7 @@
 import { Room } from './room.ts';
 import { createBotBrain, type BotBrain } from './botbrain.ts';
 import { Store } from './store.ts';
-import { BUILTIN_ITEMS, SLOTS, type Slot } from '../shared/items.ts';
+import { randomOutfit } from './lobbybots.ts';
 import type { Auth } from './auth.ts';
 import type { Deps, PlayerSocket, Profile, Socket } from './types.ts';
 import type { HostToServer, Settings } from '../shared/protocol.ts';
@@ -50,11 +50,7 @@ class MemoryStore extends Store {
 
   addBot(i: number, { name, color }: { name: string; color: string }): Profile {
     // every bot gets a random outfit – the demo shows off the shop too
-    const equip: Partial<Record<Slot, string>> = {};
-    for (const slot of SLOTS) {
-      const items = BUILTIN_ITEMS.filter((it) => it.slot === slot);
-      if (Math.random() < 0.6) equip[slot] = items[Math.floor(Math.random() * items.length)].id;
-    }
+    const equip = randomOutfit();
     const p: Profile = { id: `demo-bot-${i}`, name, color, image: 0, equip, createdAt: Date.now(), stats: { gamesPlayed: 0, gamesWon: 0, games: {} }, achievements: {} };
     this.data.profiles[p.id] = p;
     return p;

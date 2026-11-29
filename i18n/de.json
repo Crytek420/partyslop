@@ -69,6 +69,8 @@
     "noTeam": "Noch ohne Team",
     "vip": "VIP – steuert per Handy",
     "watching": "schaut nur zu",
+    "addBotHint": "Bot hinzufügen – zum Ausprobieren der Spiele",
+    "removeBot": "Bot entfernen",
     "audience": "Zuschauer",
     "playerRange": "{min}–{max} Spieler",
     "close": "Lobby schließen",

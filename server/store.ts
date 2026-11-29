@@ -12,6 +12,8 @@ export class Store {
   file: string | null;
   data: DbData = { version: 1, profiles: {}, devices: {}, hostSessions: {}, gameData: {} };
   timer: NodeJS.Timeout | null = null;
+  /** profiles that only live in memory (lobby bots): never saved and not in profiles() */
+  transient = new Map<string, Profile>();
 
   constructor(dir: string | null) {
     this.dir = dir;
@@ -44,7 +46,7 @@ export class Store {
   }
 
   profile(id: string | null | undefined): Profile | null {
-    return (id && this.data.profiles[id]) || null;
+    return (id && (this.data.profiles[id] || this.transient.get(id))) || null;
   }
 
   profiles(): Profile[] {
