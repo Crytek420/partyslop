@@ -1,0 +1,65 @@
+import { h, clear } from '/js/common/dom.js';
+import { useCss, screenRouter, playerIntro, playerMessage } from '/js/common/ui.js';
+import { memoryBoard } from './board.js';
+import type { GamePart } from '/shared/protocol.js';
+import type { PlayerApi } from '/js/common/api.js';
+import type { MemoryPlayerView, MemoryTypes } from '/shared/games/memory.js';
+
+type Api = PlayerApi<MemoryTypes>;
+/** Fire-and-forget events of the game. */
+type Ev = GamePart<MemoryTypes, 'playerEvent'>;
+type View = MemoryPlayerView;
+/** The view data of one screen. */
+type V<S extends View['screen']> = Extract<View, { screen: S }>;
+
+useCss('/games/memory/memory.css');
+
+/** Phone of "Pärchenjagd": the same card grid as the TV – tap a card to flip it when it's your turn. */
+export function mount(root: HTMLElement, api: Api) {
+  return screenRouter<View, Api, Ev>(root, api, { intro, board }, { fallback: (r) => playerMessage(r, api.t('common.getReady')) });
+}
+
+function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
+  const { t } = api;
+  const rules = d.mode === 'teams'
+    ? [t('memory.intro.rule1'), t('memory.intro.rule3teams'), t('memory.intro.rule4teams')]
+    : [t('memory.intro.rule1'), t('memory.intro.rule2'), t('memory.intro.rule3ffa')];
+  const r = playerIntro(root, api, { icon: '🃏', rules });
+  const tm = d.teams.find((x) => x.id === d.myTeam);
+  if (tm) root.querySelector('.p-center')?.prepend(h('span.team-chip', { style: { '--team': tm.color } }, tm.name));
+  return r;
+}
+
+function board(root: HTMLElement, d: V<'board'>, api: Api) {
+  const { t, vibrate } = api;
+  const status = h('div.mmp-status');
+  const score = h('div.g-top');
+  const grid = memoryBoard(api, d.cards.length, { aspect: 0.75, size: 32, onFlip: (i) => { vibrate(15); api.send({ a: 'flip', i }); } });
+  root.append(h('div.g-col.mmp', score, status, h('div.mm-board-wrap', grid.el)));
+  function draw(x: V<'board'>) {
+    grid.update(x.cards, x.teams);
+    grid.setActive(x.myTurn);
+    const me = api.me();
+    const mine = x.players.find((p) => p.pid === me?.id)?.score || 0;
+    const myTeam = x.teams.find((tm) => tm.id === x.myTeam);
+    clear(score).append(
+      myTeam ? h('span.team-chip', { style: { '--team': myTeam.color } }, `${myTeam.name}: ${myTeam.score}`) : h('span'),
+      h('span', t('memory.player.pairs', { n: mine })));
+    const turnTeam = x.teams.find((tm) => tm.id === x.turnTeam);
+    let text: string;
+    if (x.done) text = t('memory.allFound');
+    else if (x.myTurn) text = x.mode === 'teams' ? t('memory.player.teamTurn') : t('memory.player.yourTurn');
+    else if (x.mode === 'teams') text = t('memory.player.waitTeam', { team: turnTeam?.name || '' });
+    else text = x.turnPid ? t('memory.player.wait', { name: api.player(x.turnPid).name }) : '';
+    status.textContent = text;
+    status.classList.toggle('on', x.myTurn);
+    status.style.color = x.mode === 'teams' ? turnTeam?.color || '' : '';
+  }
+  draw(d);
+  return {
+    update: draw,
+    onEvent(e: Ev) {
+      if (e.e === 'yourTurn') vibrate([60, 40, 60]);
+    },
+  };
+}

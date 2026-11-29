@@ -20,6 +20,7 @@ import type { GeoPlayerView } from '../shared/games/geo.ts';
 import type { DurakPlayerView } from '../shared/games/durak.ts';
 import type { QuipAudienceView, QuipPlayerView } from '../shared/games/quip.ts';
 import type { KaraokePlayerView } from '../shared/games/karaoke.ts';
+import type { MemoryPlayerView } from '../shared/games/memory.ts';
 
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
 const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1873', 'Ein Hamster namens Kurt', 'Sauerkraut', 'Grönland', 'Mit Zahnseide'];
@@ -147,6 +148,32 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
     if (d.role === 'watcher' && d.phase === 'play' && card && Math.random() < 0.1) once(`b${card.key}`, () => send({ a: 'buzz', key: card.key }), 1000, 4000);
   }
 
+  // Pärchenjagd: bots remember most of the cards they have seen
+  const seenCards = new Map<number, string>();
+  function memory(d: MemoryPlayerView) {
+    if (d.screen === 'intro') seenCards.clear();
+    if (d.screen !== 'board') return;
+    d.cards.forEach((c, i) => {
+      if (c.state === 'gone') seenCards.delete(i);
+      else if (c.sym && Math.random() < 0.7) seenCards.set(i, c.sym);
+    });
+    const up = d.cards.map((c, i) => (c.state === 'up' ? i : -1)).filter((i) => i >= 0);
+    if (!d.myTurn || up.length >= 2) return;
+    const down = d.cards.map((c, i) => (c.state === 'down' ? i : -1)).filter((i) => i >= 0);
+    if (!down.length) return;
+    const known = (sym: string, not: number) => down.find((i) => i !== not && seenCards.get(i) === sym);
+    let target: number | undefined;
+    if (up.length === 1) target = known(d.cards[up[0]].sym!, up[0]);
+    // a pair it remembers: flip its first card
+    else target = down.find((i) => seenCards.has(i) && known(seenCards.get(i)!, i) !== undefined);
+    if (target === undefined) {
+      const unknown = down.filter((i) => !seenCards.has(i));
+      target = pick(unknown.length ? unknown : down);
+    }
+    const i = target;
+    once(`m${d.cards.map((c) => c.state[0]).join('')}`, () => send({ a: 'flip', i }), 900, 2200);
+  }
+
   function geo(d: GeoPlayerView) {
     if (d.screen === 'guess' && !d.pin) once(`g${d.key}`, () => send({ a: 'pin', x: 0.2 + Math.random() * 0.6, y: 0.2 + Math.random() * 0.6 }), 2000, 12000);
   }
@@ -221,7 +248,7 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
   }
 
   // the view data is typed by the game it belongs to
-  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke };
+  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke, memory };
 
   return {
     onMessage(m) {

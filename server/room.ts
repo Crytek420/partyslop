@@ -24,7 +24,7 @@ type PlayerOut = Unstamped<ServerToPlayer>;
 const IN_DOCKER = fs.existsSync('/.dockerenv');
 
 /** Host commands a VIP may send from their phone. */
-const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'shuffleTeams', 'setTeam', 'closeLobby']);
+const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby']);
 /** Remote commands that only the TV can execute (sound toggles). */
 const REMOTE_ONLY = new Set<string>(['music', 'sfx']);
 
@@ -75,6 +75,10 @@ export class Room {
   teamCount = 2;
   /** pid → team index (lobby choice, kept between games) */
   teamOf = new Map<string, number>();
+  /** game id → played in teams (only for games with optional teams) */
+  teamMode: Record<string, boolean> = {};
+  /** the running game is played in teams */
+  teamsActive = false;
   /** players who chose to only watch (audience) */
   watchers = new Set<string>();
   audienceView: PlayerView | null = null;
@@ -98,7 +102,9 @@ export class Room {
   }
 
   isTeamGame(id?: string): boolean {
-    return !!this.gameDef(id)?.teams;
+    const def = this.gameDef(id);
+    if (!def?.teams) return false;
+    return !def.teams.optional || !!this.teamMode[def.id];
   }
 
   teamName(i: number): string {
@@ -107,12 +113,17 @@ export class Room {
 
   teamsInfo(): TeamsInfo {
     const def = this.gameDef(this.selectedGame);
+    const min = def?.teams?.min || 2;
+    const max = Math.min(MAX_TEAMS, def?.teams?.max || MAX_TEAMS);
+    // the room keeps its team count between games; a game may allow fewer teams
+    const count = Math.max(min, Math.min(max, this.teamCount));
     return {
-      enabled: !!def?.teams,
-      count: this.teamCount,
-      min: def?.teams?.min || 2,
-      max: Math.min(MAX_TEAMS, def?.teams?.max || MAX_TEAMS),
-      list: TEAM_COLORS.slice(0, this.teamCount).map((color, id) => ({ id, color, name: this.teamName(id) })),
+      enabled: this.isTeamGame(this.selectedGame),
+      optional: !!def?.teams?.optional,
+      count,
+      min,
+      max,
+      list: TEAM_COLORS.slice(0, count).map((color, id) => ({ id, color, name: this.teamName(id) })),
       of: Object.fromEntries(this.teamOf),
     };
   }
@@ -294,7 +305,7 @@ export class Room {
     const full = def && this.participants.size >= def.maxPlayers;
     if (def && this.game && !this.participants.has(pid) && this.phase === 'game' && !this.watchers.has(pid) && !full) {
       this.participants.add(pid);
-      if (def.teams) this.teamOf = balanceTeams([...this.participants], this.teamOf, this.teamCount);
+      if (this.teamsActive) this.teamOf = balanceTeams([...this.participants], this.teamOf, this.teamCount);
       if (this.game.onJoin?.(pid) === false) this.participants.delete(pid);
     } else if (this.game && fresh) {
       this.game.onReconnect?.(pid);
@@ -390,21 +401,28 @@ export class Room {
       case 'teamCount': {
         const info = this.teamsInfo();
         const n = Math.max(info.min, Math.min(info.max, Number(msg.n) || 2));
-        if (n === this.teamCount || this.phase === 'game') return;
+        if (n === info.count || this.phase === 'game') return;
         this.teamCount = n;
         for (const [pid, team] of this.teamOf) if (team >= n) this.teamOf.delete(pid);
         this.broadcastRoom();
         break;
       }
+      case 'teamMode': {
+        const def = this.gameDef(this.selectedGame);
+        if (this.phase === 'game' || !def?.teams?.optional) return;
+        this.teamMode[def.id] = !!msg.on;
+        this.broadcastRoom();
+        break;
+      }
       case 'shuffleTeams':
         if (this.phase === 'game') return;
-        this.teamOf = shuffleTeams([...this.socks.keys()].filter((pid) => !this.watchers.has(pid)), this.teamCount);
+        this.teamOf = shuffleTeams([...this.socks.keys()].filter((pid) => !this.watchers.has(pid)), this.teamsInfo().count);
         this.broadcastRoom();
         break;
       case 'setTeam': {
         if (this.phase === 'game' || !store.profile(msg.pid)) return;
         const team = Number(msg.team);
-        if (Number.isInteger(team) && team >= 0 && team < this.teamCount) this.teamOf.set(msg.pid, team);
+        if (Number.isInteger(team) && team >= 0 && team < this.teamsInfo().count) this.teamOf.set(msg.pid, team);
         this.broadcastRoom();
         break;
       }
@@ -493,7 +511,7 @@ export class Room {
       case 'team': {
         // lobby: pick a team for the selected team game
         const team = Number(msg.team);
-        if (this.phase === 'game' || !Number.isInteger(team) || team < 0 || team >= this.teamCount) return;
+        if (this.phase === 'game' || !Number.isInteger(team) || team < 0 || team >= this.teamsInfo().count) return;
         this.teamOf.set(pid, team);
         this.broadcastRoom();
         break;
@@ -588,8 +606,8 @@ export class Room {
         for (const pid of room.audienceMembers()) room.sendPlayerView(pid);
       },
       // ------------------------------------------------ teams (game modules opt in with `teams: {min,max}`)
-      teams: () => room.teamsList(),
-      teamOf: (pid) => room.teamOf.get(pid) ?? null,
+      teams: () => (room.teamsActive ? room.teamsList() : []),
+      teamOf: (pid) => (room.teamsActive ? room.teamOf.get(pid) ?? null : null),
       timer(ms, fn) {
         const h = setTimeout(() => {
           timers.delete(h);
@@ -642,7 +660,8 @@ export class Room {
     this.lastSettings[gameId] = settings;
     this.disposeGame();
     this.participants = new Set(online.slice(0, def.maxPlayers));
-    if (def.teams) {
+    this.teamsActive = this.isTeamGame(gameId);
+    if (def.teams && this.teamsActive) {
       const info = this.teamsInfo();
       this.teamCount = Math.max(info.min, Math.min(info.max, this.teamCount));
       if (this.participants.size < this.teamCount * (def.teams.minPerTeam || 1)) {

@@ -107,12 +107,19 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     }
     const n = list.length;
     const teams = room.teams;
+    // games with optional teams: free-for-all or teams
+    if (step === 'setup' && teams?.optional) {
+      teamTools.classList.remove('hidden');
+      teamTools.append(h('div.stepper.wrap', [false, true].map((on) => h(`button.btn.small${teams.enabled === on ? '.selected' : '.ghost'}`, {
+        onclick: () => { audio.click(); api.send({ t: 'teamMode', on }); },
+      }, t(on ? 'lobby.modeTeams' : 'lobby.modeFfa')))));
+    }
     // teams are decided on the settings page (step 2)
     if (step === 'setup' && teams?.enabled && list.length) {
       playersGrid.classList.add('teams');
       teamTools.classList.remove('hidden');
       teamTools.append(
-        h('div.stepper',
+        teams.min === teams.max ? '' : h('div.stepper',
           h('button.btn.ghost.icon.small', { onclick: () => api.send({ t: 'teamCount', n: teams.count - 1 }), disabled: teams.count <= teams.min }, '−'),
           h('span.val', t('lobby.teamCount', { n: teams.count })),
           h('button.btn.ghost.icon.small', { onclick: () => api.send({ t: 'teamCount', n: teams.count + 1 }), disabled: teams.count >= teams.max }, '+')),

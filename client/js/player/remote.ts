@@ -76,6 +76,9 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       }
       refresh();
       const teams = r.teams;
+      const teamMode = teams?.optional ? h('div.row.wrap', [false, true].map((on) => h(`button.btn.small${teams.enabled === on ? '.selected' : '.ghost'}`, {
+        onclick: () => vip({ t: 'teamMode', on }),
+      }, t(on ? 'lobby.modeTeams' : 'lobby.modeFfa')))) : null;
       const teamTools = teams?.enabled ? h('div.row.wrap',
         h('button.btn.small.ghost', { onclick: () => vip({ t: 'teamCount', n: teams.count - 1 }), disabled: teams.count <= teams.min }, '−'),
         h('span', t('lobby.teamCount', { n: teams.count })),
@@ -85,7 +88,7 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       append(body, [
         h('div.remote-code', h('span.muted', t('lobby.code')), h('b', remote.code),
           h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode'))),
-        h('h3', t('lobby.chooseGame')), games, teamTools,
+        h('h3', t('lobby.chooseGame')), games, teamMode, teamTools,
         h('h3', t('lobby.settings')), form, startBtn,
         confirmBtn('btn.block.red', t('lobby.close'), () => vip({ t: 'closeLobby' }))]);
     } else if (r.phase === 'game') {

@@ -1,0 +1,39 @@
+{
+  "name": "Pärchenjagd",
+  "tagline": "Karten umdrehen, Paare finden – wer merkt sich am meisten?",
+  "settings": {
+    "pairs": "Anzahl Paare",
+    "turnTime": "Zeit pro Karte"
+  },
+  "intro": {
+    "rule1": "Tippe auf deinem Handy zwei Karten an – sie werden auf dem Fernseher aufgedeckt.",
+    "rule2": "Gleiches Bild: Das Paar gehört dir und du bist gleich nochmal dran.",
+    "rule3ffa": "Kein Paar: Die Karten werden wieder umgedreht und der Nächste ist dran.",
+    "rule3teams": "Kein Paar: Das andere Team ist dran.",
+    "rule4teams": "Im Team darf jeder jede Karte antippen – sprecht euch ab, wer drückt!",
+    "info": "{pairs} Paare · {time} Sekunden pro Karte"
+  },
+  "turn": "{name} ist dran",
+  "turnTeam": "{team} ist dran",
+  "streak": "{n} Paare in Folge!",
+  "miss": "Leider kein Paar",
+  "allFound": "Alle Paare gefunden!",
+  "pairsLabel": "{n} Paare",
+  "player": {
+    "yourTurn": "Du bist dran!",
+    "teamTurn": "Euer Team ist dran – sprecht euch ab!",
+    "wait": "{name} ist dran",
+    "waitTeam": "{team} ist dran",
+    "pairs": "Deine Paare: {n}"
+  },
+  "stats": {
+    "played": "Pärchenjagd gespielt",
+    "won": "Pärchenjagd gewonnen",
+    "pairs": "Paare gefunden"
+  },
+  "ach": {
+    "streak": { "name": "Elefantengedächtnis", "desc": "Drei Paare in Folge in einem Zug gefunden." },
+    "lucky": { "name": "Glückspilz", "desc": "Ein Paar aus zwei Karten gefunden, die vorher noch nie aufgedeckt waren." },
+    "team_win": { "name": "Gemeinsam stark", "desc": "Mit deinem Team Pärchenjagd gewonnen." }
+  }
+}

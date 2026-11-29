@@ -63,6 +63,8 @@
     "sfxOff": "Soundeffekte sind aus – klicken zum Einschalten",
     "musicOff": "Musik ist aus – klicken zum Einschalten",
     "teamCount": "{n} Teams",
+    "modeFfa": "Jeder gegen jeden",
+    "modeTeams": "In Teams",
     "shuffleTeams": "Mischen",
     "noTeam": "Noch ohne Team",
     "vip": "VIP – steuert per Handy",

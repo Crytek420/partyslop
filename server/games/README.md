@@ -103,7 +103,7 @@ erased – no `enum`, `namespace` or constructor parameter properties.
 | `ctx.playerEvent(pid, data)` / `ctx.broadcastEvent(data)` | Fire-and-forget events to phones |
 | `ctx.timer(ms, fn)` | Timer that is cleared automatically when the game ends; returns a cancel function |
 | `ctx.participants()` / `ctx.onlineParticipants()` / `ctx.isOnline(pid)` | Players |
-| `ctx.teams()` / `ctx.teamOf(pid)` | Teams (`teams: { min, max }` in the game definition) |
+| `ctx.teams()` / `ctx.teamOf(pid)` | Teams (`teams: { min, max }` in the game definition; with `optional: true` the lobby chooses free-for-all or teams, and in free-for-all `teams()` is `[]` / `teamOf()` is `null`) |
 | `ctx.profile(pid)` | The public profile (name, color, avatar …) |
 | `ctx.unlock(pid, achId)` | Unlock an achievement (shows toasts on TV + phone) |
 | `ctx.stat(pid, key, n=1)` / `ctx.getStat(pid, key)` | Persistent per-game stats |

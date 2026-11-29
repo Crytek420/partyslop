@@ -114,6 +114,8 @@ export interface TeamRule {
   min?: number;
   max?: number;
   minPerTeam?: number;
+  /** teams are a lobby choice: free-for-all (default) or teams */
+  optional?: boolean;
 }
 
 export interface GameInfo {
@@ -138,7 +140,10 @@ export interface Team extends TeamRef {
 }
 
 export interface TeamsInfo {
+  /** the selected game is played in teams (lobby shows the team tools) */
   enabled: boolean;
+  /** the selected game can be played free-for-all or in teams (TeamRule.optional) */
+  optional: boolean;
   count: number;
   min: number;
   max: number;
@@ -379,6 +384,7 @@ export type HostToServer =
   | { t: 'again' | 'next' | 'lobby' | 'abort' | 'newCode' | 'closeLobby' | 'revokeAll' | 'shuffleTeams' }
   | { t: 'kick'; id: string }
   | { t: 'teamCount'; n: number }
+  | { t: 'teamMode'; on: boolean }
   | { t: 'setTeam'; pid: string; team: number }
   | GameMsg;
 
