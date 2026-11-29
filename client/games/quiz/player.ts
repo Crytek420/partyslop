@@ -2,6 +2,7 @@ import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter , type Screens } from '/js/common/ui.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { PlayerApi } from '/js/common/api.js';
+import { fmtAnswer } from '/js/common/i18n.js';
 import type { QuizPlayerView, QuizTypes } from '/shared/games/quiz.js';
 
 type Api = PlayerApi<QuizTypes>;
@@ -55,7 +56,7 @@ function question(root: HTMLElement, data: V<'question'>, api: Api) {
   const pretty = () => {
     if (!input) return '';
     const [int, dec] = input.split(',');
-    const intFmt = fmt(Number(int || '0'));
+    const intFmt = data.year ? (int || '0') : fmt(Number(int || '0'));
     return `${negative ? '−' : ''}${intFmt}${dec !== undefined ? `,${dec}` : ''}`;
   };
   const press = (k: string) => {
@@ -87,7 +88,7 @@ function question(root: HTMLElement, data: V<'question'>, api: Api) {
       h('div.qp-timer', timerFill),
       h('div.qp-question', data.text));
     if (submitted) {
-      const shown = data.submitted && data.value != null ? fmt(data.value) : pretty();
+      const shown = data.submitted && data.value != null ? fmtAnswer(data.value, data.year) : pretty();
       wrap.append(h('div.p-center.qp-sent',
         h('div.qp-big.pop-in', t('quiz.player.sent')),
         h('div.panel.center', h('div.muted', t('quiz.player.yourGuess')), h('div.title', `${shown}${data.unit ? ` ${data.unit}` : ''}`)),
@@ -138,7 +139,7 @@ function reveal(root: HTMLElement, data: V<'reveal'>, api: Api) {
   const box = h('div.p-center.qp');
   if (!m) {
     box.append(h('div.qp-big', t('quiz.player.noAnswer')), h('div.panel.qp-result',
-      h('div', t('quiz.player.correct')), h('div.v', `${fmt(data.correct)}${unit}`)));
+      h('div', t('quiz.player.correct')), h('div.v', `${fmtAnswer(data.correct, data.year)}${unit}`)));
   } else {
     if (m.exact) {
       vibrate([80, 40, 80, 40, 200]);
@@ -149,8 +150,8 @@ function reveal(root: HTMLElement, data: V<'reveal'>, api: Api) {
       h(`div.qp-points.pop-in${m.points ? '' : '.zero'}`, `+${m.points}`),
       h('div.muted', points(m.points)),
       h('div.panel.qp-result',
-        h('div', t('quiz.player.correct')), h('div.v', `${fmt(data.correct)}${unit}`),
-        h('div', t('quiz.player.yourAnswer')), h('div.v', `${fmt(m.value)}${unit}`),
+        h('div', t('quiz.player.correct')), h('div.v', `${fmtAnswer(data.correct, data.year)}${unit}`),
+        h('div', t('quiz.player.yourAnswer')), h('div.v', `${fmtAnswer(m.value, data.year)}${unit}`),
         h('div', ''), h('div.muted', { style: { textAlign: 'right' } }, m.exact ? '' : t(m.over ? 'quiz.over' : 'quiz.off', { n: fmt(m.diff) }))),
       h('div.chip', m.over ? t('quiz.player.tooHigh') : t('quiz.player.placeRound', { n: m.place })));
   }

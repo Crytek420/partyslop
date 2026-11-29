@@ -81,7 +81,7 @@ export type PokerHostView =
       bb: number;
       nextBlindsIn: number | null;
       phase: PokerPhase;
-      question: { text: string; unit: string; set: { title: string; icon: string } };
+      question: { text: string; unit: string; year?: boolean; set: { title: string; icon: string } };
       hints: string[];
       answer: number | null;
       info: string | null;
@@ -101,6 +101,8 @@ export interface PokerHandInfo {
   pot: number;
   question: string;
   unit: string;
+  /** the answer is a year: format without thousands separator */
+  year?: boolean;
   hints: string[];
   guess: number | null;
   folded: boolean;

@@ -31,6 +31,8 @@ export type QuizHostView =
       rounds: number;
       text: string;
       unit: string;
+      /** the answer is a year: format without thousands separator */
+      year?: boolean;
       set: { title: string; icon: string };
       startedAt: number;
       endsAt: number;
@@ -44,6 +46,7 @@ export type QuizHostView =
       rounds: number;
       text: string;
       unit: string;
+      year?: boolean;
       info: string;
       correct: number;
       guesses: QuizGuess[];
@@ -53,9 +56,9 @@ export type QuizHostView =
 
 export type QuizPlayerView =
   | { screen: 'intro'; key: string; ns: string; icon: string; rounds: number; points: QuizPoints }
-  | { screen: 'question'; key: string; round: number; rounds: number; text: string; unit: string; endsAt: number; submitted: boolean; value: number | null }
+  | { screen: 'question'; key: string; round: number; rounds: number; text: string; unit: string; year?: boolean; endsAt: number; submitted: boolean; value: number | null }
   | { screen: 'wait'; key: string }
-  | { screen: 'reveal'; key: string; correct: number; unit: string; mine: Omit<QuizGuess, 'pid'> | null; total: number }
+  | { screen: 'reveal'; key: string; correct: number; unit: string; year?: boolean; mine: Omit<QuizGuess, 'pid'> | null; total: number }
   | { screen: 'scores'; key: string; rank: number | null; score: number; delta: number; players: number; last: boolean };
 
 export type QuizTypes = {

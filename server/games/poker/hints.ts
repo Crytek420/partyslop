@@ -7,7 +7,7 @@ import type { Translate } from '../../i18n.ts';
 import type { Question } from '../quiz/questions.ts';
 
 /** What the hints need of a question (text and unit help to find natural limits). */
-type HintQuestion = Pick<Question, 'a'> & Partial<Pick<Question, 'q' | 'unit' | 'hints'>>;
+type HintQuestion = Pick<Question, 'a'> & Partial<Pick<Question, 'q' | 'unit' | 'hints' | 'year'>>;
 
 const nf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 });
 type Range = [number, number];
@@ -58,6 +58,7 @@ export function autoHints(q: HintQuestion, t: Translate, rnd = Math.random): str
   const answer = q.a;
   const isInt = Number.isInteger(answer);
   const unit = q.unit ? ` ${q.unit}` : '';
+  const num = (n: number) => (q.year ? String(n) : nf.format(n));
   const bounds = answerBounds(q);
   const inBounds = bounds && answer >= bounds[0] && answer <= bounds[1] ? bounds : null;
   let r1 = hintRange(answer, 1.4, rnd, isInt, inBounds);
@@ -65,14 +66,14 @@ export function autoHints(q: HintQuestion, t: Translate, rnd = Math.random): str
   if (inBounds && r1[1] - r1[0] >= 0.6 * (inBounds[1] - inBounds[0])) {
     r1 = hintRange(answer, Math.min(0.7, (0.5 * (inBounds[1] - inBounds[0])) / Math.max(Math.abs(answer), 1e-9)), rnd, isInt, inBounds);
   }
-  const hints = [t('poker.hints.range', { lo: nf.format(r1[0]), hi: nf.format(r1[1]), unit })];
+  const hints = [t('poker.hints.range', { lo: num(r1[0]), hi: num(r1[1]), unit })];
   const abs = Math.abs(Math.trunc(answer));
   const digits = String(abs).length;
   if (isInt && abs >= 100 && rnd() < 0.35) {
     hints.push(t('poker.hints.firstDigit', { d: String(abs)[0], n: digits }));
   } else {
     const r2 = hintRange(answer, 0.4, rnd, isInt, r1);
-    hints.push(t('poker.hints.range', { lo: nf.format(r2[0]), hi: nf.format(r2[1]), unit }));
+    hints.push(t('poker.hints.range', { lo: num(r2[0]), hi: num(r2[1]), unit }));
   }
   return hints;
 }

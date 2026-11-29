@@ -1,6 +1,7 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter , type Screens } from '/js/common/ui.js';
 import { numberPad } from '/js/common/keypad.js';
+import { fmtAnswer } from '/js/common/i18n.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { PlayerApi } from '/js/common/api.js';
 import type { PokerAction, PokerHandInfo, PokerPlayerView, PokerTypes } from '/shared/games/poker.js';
@@ -72,11 +73,12 @@ function guess(root: HTMLElement, data: V<'guess'>, api: Api) {
     if (d.guess != null) {
       wrap.append(h('div.p-center',
         h('div.qp-big.pop-in', t('poker.player.guessSent')),
-        h('div.pkp-hand', h('div.l', t('poker.player.yourGuess')), h('div.v', `${fmt(d.guess)}${d.unit ? ` ${d.unit}` : ''}`))));
+        h('div.pkp-hand', h('div.l', t('poker.player.yourGuess')), h('div.v', `${fmtAnswer(d.guess, d.year)}${d.unit ? ` ${d.unit}` : ''}`))));
       return;
     }
     const pad = numberPad({
       unit: d.unit,
+      grouping: !d.year,
       sendLabel: t('quiz.player.send'),
       vibrate,
       onSubmit: (v) => {
@@ -109,7 +111,7 @@ function bet(root: HTMLElement, data: V<'bet'>, api: Api) {
     }
     wrap.append(
       h('div.pkp-q', d.question),
-      h('div.pkp-hand', h('div.l', t('poker.player.yourGuess')), h('div.v', d.guess != null ? `${fmt(d.guess)}${d.unit ? ` ${d.unit}` : ''}` : '–')),
+      h('div.pkp-hand', h('div.l', t('poker.player.yourGuess')), h('div.v', d.guess != null ? `${fmtAnswer(d.guess, d.year)}${d.unit ? ` ${d.unit}` : ''}` : '–')),
       hintList(d, api));
     if (d.error) wrap.append(h('div.pkp-err', t(`poker.player.errors.${d.error}`)));
 
@@ -183,8 +185,8 @@ function result(root: HTMLElement, data: V<'result'>, api: Api) {
     data.won > 0 ? h('div.qp-points.pop-in', `+${fmt(data.won)}`) : null,
     h('div.qp-big', data.won > 0 ? t('poker.player.won', { n: fmt(data.won) }) : t('poker.player.lost')),
     h('div.panel.qp-result',
-      h('div', t('poker.answer')), h('div.v', `${fmt(data.answer)}${data.unit ? ` ${data.unit}` : ''}`),
-      h('div', t('poker.player.yourGuess')), h('div.v', data.guess != null ? fmt(data.guess) : '–'),
+      h('div', t('poker.answer')), h('div.v', `${fmtAnswer(data.answer, data.year)}${data.unit ? ` ${data.unit}` : ''}`),
+      h('div', t('poker.player.yourGuess')), h('div.v', data.guess != null ? fmtAnswer(data.guess, data.year) : '–'),
       h('div', t('poker.player.chips')), h('div.v', fmt(data.chips)))));
   return {};
 }

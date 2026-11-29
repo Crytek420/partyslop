@@ -18,6 +18,17 @@ test('parseNumber handles German and plain formats', () => {
   for (const bad of ['', 'abc', '1,2,3', '1e5', '--1', '12a']) assert.ok(Number.isNaN(parseNumber(bad)), bad);
 });
 
+test('parseQuestionFile marks year questions (shown without thousands separator)', () => {
+  const qs = parseQuestionFile([
+    'In welchem Jahr fiel die Berliner Mauer? | 1989',
+    'In which year did Apollo 11 land? | 1969 | | info',
+    'Wie viele Liter Bier pro Jahr? | 88 | Liter',
+    'Wie viele Menschen sterben pro Jahr? | 1000000',
+    'Wie hoch ist die Zugspitze? | 2962',
+  ].join('\n')).questions;
+  assert.deepEqual(qs.map((q) => !!q.year), [true, true, false, false, false]);
+});
+
 test('parseQuestionFile reads meta, questions and reports errors', () => {
   const txt = '﻿# Kommentar\n@titel: Test\n@icon: 🐘\n\nWie viele? | 3 | Stück | Info\nOhne Einheit | 1.000\nKaputt\nFalsch | abc\n';
   const s = parseQuestionFile(txt, 'fallback');

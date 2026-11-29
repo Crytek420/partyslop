@@ -2,6 +2,7 @@ import { h, clear, sleep } from '/js/common/dom.js';
 import { useCss, screenRouter , type Screens } from '/js/common/ui.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { HostApi } from '/js/common/api.js';
+import { fmtAnswer } from '/js/common/i18n.js';
 import type { QuizGuess, QuizHostView, QuizTypes } from '/shared/games/quiz.js';
 import type { Child } from '/js/common/dom.js';
 
@@ -228,7 +229,7 @@ function reveal(root: HTMLElement, data: V<'reveal'>, api: Api) {
     markers.push([g, m]);
     line.append(m);
   });
-  const flag = h('div.flag', { style: { left: `${pos(data.correct)}%` } }, h('div.flag-label', `★ ${fmt(data.correct)}`), h('div.flag-pole'));
+  const flag = h('div.flag', { style: { left: `${pos(data.correct)}%` } }, h('div.flag-label', `★ ${fmtAnswer(data.correct, data.year)}`), h('div.flag-pole'));
 
   // ------- list rows (best first, revealed worst → best)
   const rows: [QuizGuess | null, HTMLElement][] = data.guesses.map((g): [QuizGuess, HTMLElement] => {
@@ -237,7 +238,7 @@ function reveal(root: HTMLElement, data: V<'reveal'>, api: Api) {
       h('div.place', g.over ? '✕' : `${g.place}.`),
       faceEl(p, 40),
       h('div.gname', p.name),
-      h('div.gval', `${fmt(g.value)}${unit}`),
+      h('div.gval', `${fmtAnswer(g.value, data.year)}${unit}`),
       h('div.gdiff', g.exact ? t('quiz.exact') : g.over ? t('quiz.over', { n: fmt(g.diff) }) : t('quiz.off', { n: fmt(g.diff) })),
       h(`div.gpts${g.points ? '' : '.zero'}`, g.points ? `+${g.points}` : '0'))];
   });
@@ -258,7 +259,7 @@ function reveal(root: HTMLElement, data: V<'reveal'>, api: Api) {
     await sleep(1600);
     if (!alive) return;
     answerBox.classList.add('revealed');
-    await animateNumber(answerNum, data.correct, fmt, 800);
+    await animateNumber(answerNum, data.correct, (n) => fmtAnswer(n, data.year), 800);
     if (!alive) return;
     audio.ding();
     line.append(flag);

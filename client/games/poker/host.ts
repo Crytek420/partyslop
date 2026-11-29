@@ -1,6 +1,7 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, type SubScreen } from '/js/common/ui.js';
 import { chipStack } from '/js/common/pixel.js';
+import { fmtAnswer } from '/js/common/i18n.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { HostApi } from '/js/common/api.js';
 import type { PokerHostView, PokerTypes } from '/shared/games/poker.js';
@@ -213,7 +214,7 @@ function table(root: HTMLElement, first: TableData, api: Api) {
     qUnit.textContent = d.question.unit ? t('quiz.answerIn', { unit: d.question.unit }) : '';
 
     // cards
-    const texts = [d.hints[0], d.hints[1], d.answer != null ? `${fmt(d.answer)}${d.question.unit ? ` ${d.question.unit}` : ''}` : null];
+    const texts = [d.hints[0], d.hints[1], d.answer != null ? `${fmtAnswer(d.answer, d.question.year)}${d.question.unit ? ` ${d.question.unit}` : ''}` : null];
     cards.forEach((c, i) => {
       const text = texts[i];
       const up = text != null;
@@ -293,7 +294,7 @@ function table(root: HTMLElement, first: TableData, api: Api) {
       if (s.allIn && !s.folded && s.bet > 0) seat.betEl.append(h('span.pk-allin-tag', t('poker.tags.allin')));
       // guess card at showdown
       if (s.guess != null) {
-        seat.guess.textContent = `${fmt(s.guess)}`;
+        seat.guess.textContent = fmtAnswer(s.guess, d.question.year);
         seat.guess.className = `pk-guess pop-in${winners.has(s.pid) ? ' best' : ''}`;
       } else seat.guess.className = 'pk-guess hidden';
       if (winners.has(s.pid) && d.result && !seat.wonShown) {

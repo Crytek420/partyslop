@@ -9,7 +9,13 @@ export interface Question {
   info: string;
   /** Quiz Poker hints (generated when missing) */
   hints?: string[];
+  /** the answer is a year – shown without thousands separator ("1989", not "1.989") */
+  year?: boolean;
 }
+
+/** A year question: no unit, a whole number below 10000 and "Jahr"/"year" in the question. */
+export const isYearQuestion = (q: Pick<Question, 'q' | 'a' | 'unit'>) =>
+  !q.unit && Number.isInteger(q.a) && Math.abs(q.a) < 10000 && /\b(jahr|year)\b/i.test(q.q);
 
 export type QuestionFile = LineFile<Question> & { questions: Question[] };
 
@@ -50,6 +56,7 @@ export function parseQuestionFile(text: string, fallbackTitle = 'Fragen'): Quest
     const item: Question = { q, a: answer, unit, info };
     // optional hints (used by Quiz Poker); generated automatically when missing
     if (hint1 || hint2) item.hints = [hint1, hint2].filter(Boolean);
+    if (isYearQuestion(item)) item.year = true;
     return item;
   });
   return { ...r, questions: r.items };

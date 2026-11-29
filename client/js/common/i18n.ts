@@ -21,5 +21,7 @@ export function t(key: string, params: TParams = {}): string {
 }
 
 export const fmt = (n: number | null | undefined) => (n == null || Number.isNaN(n) ? '–' : nf.format(n));
+/** Formats a quiz answer/guess; years are shown without thousands separator ("1989", not "1.989"). */
+export const fmtAnswer = (n: number | null | undefined, year?: boolean) => (year && n != null && !Number.isNaN(n) ? String(n) : fmt(n));
 export const locale = () => (typeof dict._locale === 'string' ? dict._locale : 'de-DE');
 export const points = (n: number) => (Math.abs(n) === 1 ? t('common.point') : t('common.points', { n: fmt(n) }));
