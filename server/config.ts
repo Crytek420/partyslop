@@ -1,15 +1,35 @@
+import fs from 'node:fs';
 import path from 'node:path';
 
 const env = process.env;
 const list = (v: string | undefined, d: string) => String(v ?? d).split(',').map((s) => s.trim()).filter(Boolean);
 const int = (v: string | undefined, d: number) => (Number.isFinite(parseInt(v ?? '', 10)) ? parseInt(v ?? '', 10) : d);
+/**
+ * The running version: the release (APP_VERSION, set by CI for v* tags), otherwise the commit the
+ * Docker image was built from (GIT_SHA), otherwise the package.json version of a dev checkout.
+ */
+function appVersion(): string {
+  if (env.APP_VERSION) return env.APP_VERSION;
+  if (env.GIT_SHA) return env.GIT_SHA.slice(0, 7);
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', 'package.json'), 'utf8'));
+    return `${pkg.version}-dev`;
+  } catch {
+    return 'dev';
+  }
+}
+
 /** Custom content of the newer games: one folder with a sub folder per game. */
 const contentDir = path.resolve(env.CONTENT_DIR || 'mounts/content');
 
 export const config = {
   /** Port for players (smartphones). May be exposed to the internet. */
   playerPort: int(env.PLAYER_PORT, 8080),
-  /** Port for the host screen / admin. Keep this LAN-only. */
+  /** release version or git commit (shown on the admin page) */
+  version: appVersion(),
+  /** full commit the image was built from (empty outside of CI builds) */
+  gitSha: env.GIT_SHA || '',
+  /** Port for the admin page. Keep this LAN-only. */
   hostPort: int(env.HOST_PORT, 8081),
   /** Public base URL players use to join, e.g. https://party.example.com (used for QR code). */
   publicUrl: (env.PUBLIC_URL || '').replace(/\/+$/, ''),
@@ -75,7 +95,7 @@ export const config = {
   /** Gold every new profile starts with (default 0 – gold is won in games, see server/gold.ts). */
   startGold: int(env.START_GOLD, 0),
   reportUrl: (env.REPORT_URL ?? 'https://github.com/teasit/partypack').trim().replace(/\/+$/, ''),
-  /** Who may access the host port: "private" (LAN ranges), "any", or comma separated IPs/CIDRs (may include "private"). */
+  /** Who may access the admin port: "private" (LAN ranges), "any", or comma separated IPs/CIDRs (may include "private"). */
   hostAllow: list(env.HOST_ALLOW, 'private'),
   /** Trust X-Forwarded-For / X-Forwarded-Proto from a reverse proxy in front of the player port. */
   trustProxy: env.TRUST_PROXY === '1' || env.TRUST_PROXY === 'true',

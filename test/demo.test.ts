@@ -1,7 +1,7 @@
 // Demo mode: isolated bot games that anybody can watch without a room code.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startServer, Client, req } from './helpers.ts';
+import { startServer, Client, req, openHost } from './helpers.ts';
 import { DEMO_SETTINGS, DEMO_MS } from '../server/demo.ts';
 
 let srv;
@@ -41,7 +41,7 @@ test('every demo game starts and is played by four bots', { timeout: 120_000 }, 
     await new Promise((r) => setTimeout(r, 200));
   }
   // the real room never saw any of it
-  const host = new Client(`ws://127.0.0.1:${srv.HP}/ws`);
+  const host = await openHost(srv);
   await host.opened;
   const real = await host.wait((m) => m.t === 'room');
   assert.equal(real.players.length, 0);

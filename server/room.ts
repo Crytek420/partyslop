@@ -1,7 +1,7 @@
 import os from 'node:os';
 import fs from 'node:fs';
 
-import { genCode, hashPin, PIN_RE } from './auth.ts';
+import { genCode } from './auth.ts';
 import { PALETTE } from './util.ts';
 import { payouts } from './gold.ts';
 import { saveDrawing } from './drawings.ts';
@@ -11,7 +11,7 @@ import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
 import type { Deps, GameCtx, GameDef, GameInstance, PlayerSocket, Profile, Socket } from './types.ts';
 import type {
-  AchievementInfo, AdminProfile, GameInfo, HostRoomMsg, HostToServer, HostView, Phase, PlayerRoomMsg, PlayerToServer,
+  AchievementInfo, GameInfo, HostRoomMsg, HostToServer, HostView, Phase, PlayerRoomMsg, PlayerToServer,
   PlayerView, ProfileDetails, PublicProfile, RankEntry, RankingInput, RoomPlayer, SchemaField, ServerToHost, ServerToPlayer,
   Settings, StatLine, StatsCard, Team, TeamsInfo,
 } from '../shared/protocol.ts';
@@ -50,6 +50,9 @@ export class Room {
   /** the lobby code, also the URL (/<code>) */
   code: string;
   manager: RoomManager | null;
+  /** the VIP profile that opened the lobby – only it may show the host screen */
+  owner: string | null = null;
+  createdAt = Date.now();
   lastActive = Date.now();
   hosts = new Set<Socket>();
   /** profileId → its sockets (a phone may be connected twice for a moment) */
@@ -328,7 +331,7 @@ export class Room {
   // --------------------------------------------------------------- messages
 
   async onHostMessage(ws: Socket, msg: HostToServer) {
-    const { store, games, auth, media } = this.d;
+    const { store, games, auth } = this.d;
     switch (msg.t) {
       case 'settings': {
         const g = games.get(msg.gameId);
@@ -370,26 +373,11 @@ export class Room {
       case 'closeLobby':
         this.manager?.close(this);
         break;
-      case 'profiles':
-        this.sendProfiles(ws);
-        break;
-      case 'deleteProfile': {
-        const p = store.profile(msg.id);
-        if (!p) return;
-        this.disconnectProfile(p.id, 4001, 'deleted');
-        media.removeAvatar(p, null, { all: true });
-        store.deleteProfile(p.id);
-        this.participants.delete(p.id);
-        this.teamOf.delete(p.id);
-        this.watchers.delete(p.id);
-        this.broadcastRoom();
-        for (const h of this.hosts) this.sendProfiles(h);
-        break;
-      }
       case 'kick':
+        // only players of this lobby (the profile has to enter the code again)
+        if (!this.socks.has(msg.id) && !this.participants.has(msg.id)) return;
         auth.revokeProfile(msg.id);
         this.disconnectProfile(msg.id, 4002, 'kicked');
-        for (const h of this.hosts) this.sendProfiles(h);
         break;
       case 'revokeAll':
         // signs out every device of this lobby (they need the new code to come back)
@@ -399,18 +387,6 @@ export class Room {
         else this.code = genCode();
         this.broadcastRoom();
         break;
-      case 'setVip': {
-        // VIP profiles can remote-control the game from their phone and are protected by a PIN
-        const p = store.profile(msg.id);
-        if (!p) return;
-        if (msg.pin === null) delete p.vip;
-        else if (PIN_RE.test(String(msg.pin ?? ''))) p.vip = hashPin(msg.pin);
-        else return this.send(ws, { t: 'error', key: 'admin.badPin' });
-        store.save();
-        this.broadcastRoom();
-        for (const h of this.hosts) this.sendProfiles(h);
-        break;
-      }
       case 'teamCount': {
         const info = this.teamsInfo();
         const n = Math.max(info.min, Math.min(info.max, Number(msg.n) || 2));
@@ -486,18 +462,6 @@ export class Room {
   settingsChanged(gameId: string) {
     clearTimeout(this.settingsTimer);
     this.settingsTimer = setTimeout(() => this.toHosts({ t: 'settingsChanged', gameId }), 1500);
-  }
-
-  sendProfiles(ws: Socket) {
-    const list = this.d.store.profiles().map((p): AdminProfile => ({
-      ...this.publicProfile(p),
-      online: this.isOnline(p.id),
-      vip: !!p.vip,
-      gamesPlayed: p.stats.gamesPlayed,
-      gamesWon: p.stats.gamesWon,
-      devices: Object.values(this.d.store.data.devices).filter((d) => d.profileId === p.id).length,
-    }));
-    this.send(ws, { t: 'profiles', list });
   }
 
   onPlayerMessage(ws: PlayerSocket, msg: PlayerToServer) {

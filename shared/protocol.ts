@@ -40,12 +40,39 @@ export interface RoomPlayer extends PublicProfile {
   team: number | null;
 }
 
-/** A profile in the host's admin list. */
+/** A profile on the admin page. */
 export interface AdminProfile extends PublicProfile {
   online: boolean;
   gamesPlayed: number;
   gamesWon: number;
   devices: number;
+  /** the lobby the profile plays in right now */
+  lobby: string | null;
+  /** lobbies this (VIP) profile hosts */
+  hosting: string[];
+}
+
+/** An open lobby on the admin page. */
+export interface AdminLobby {
+  code: string;
+  owner: { id: string; name: string } | null;
+  phase: Phase;
+  /** the running game (or the one selected in the lobby) */
+  gameId: string | null;
+  selectedGame: string;
+  players: { id: string; name: string; online: boolean; playing: boolean }[];
+  /** connected host screens */
+  hosts: number;
+  createdAt: number;
+  lastActive: number;
+}
+
+/** GET /api/admin/overview (admin port). */
+export interface AdminOverview {
+  version: string;
+  startedAt: number;
+  profiles: AdminProfile[];
+  lobbies: AdminLobby[];
 }
 
 export interface StatLine {
@@ -298,7 +325,6 @@ export type ServerToHost = Stamped<
   | { t: 'joined'; pid: string }
   | SettingsMsg
   | { t: 'settingsChanged'; gameId: string }
-  | { t: 'profiles'; list: AdminProfile[] }
   | { t: 'emote'; id: string; pid: string }
   | { t: 'remote'; cmd: 'music' | 'sfx' | 'wake' }
   /** demo mode (the viewer is a host screen) */
@@ -350,9 +376,8 @@ export type HostToServer =
   | { t: 'settings'; gameId: string }
   | { t: 'select'; gameId: string }
   | { t: 'start'; gameId: string; settings?: Settings }
-  | { t: 'again' | 'next' | 'lobby' | 'abort' | 'newCode' | 'closeLobby' | 'profiles' | 'revokeAll' | 'shuffleTeams' }
-  | { t: 'deleteProfile' | 'kick'; id: string }
-  | { t: 'setVip'; id: string; pin: string | null }
+  | { t: 'again' | 'next' | 'lobby' | 'abort' | 'newCode' | 'closeLobby' | 'revokeAll' | 'shuffleTeams' }
+  | { t: 'kick'; id: string }
   | { t: 'teamCount'; n: number }
   | { t: 'setTeam'; pid: string; team: number }
   | GameMsg;

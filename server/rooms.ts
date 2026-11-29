@@ -1,7 +1,7 @@
 import { Room } from './room.ts';
-import { genCode } from './auth.ts';
+import { genCode, hashPin, PIN_RE } from './auth.ts';
 import type { Deps, Profile } from './types.ts';
-import type { ProfileDetails, PublicProfile } from '../shared/protocol.ts';
+import type { AdminLobby, AdminProfile, ProfileDetails, PublicProfile } from '../shared/protocol.ts';
 
 export const CODE_RE = /^[A-Z]{5}$/;
 /** Lobbies without any connection are removed after this long. */
@@ -9,9 +9,9 @@ const ABANDONED_MS = 30 * 60_000;
 const SWEEP_MS = 2_000;
 
 /**
- * All lobbies of the server. Every TV opens its own lobby; the lobby code is its address
- * (host: http://…:8081/<CODE>, phones: http://…:8080/<CODE>). Profiles are shared – but a
- * profile can only be online in one lobby at a time.
+ * All lobbies of the server. A VIP opens a lobby from the start page (HOST); the lobby code is its
+ * address (host screen: /host/<CODE>, phones: /join/<CODE>). Only the VIP that opened a lobby may
+ * show its host screen. Profiles are shared – but a profile can only be online in one lobby at a time.
  *
  * Idle detection (sweep): phones send heartbeats with their visibility. Outside of a running
  * game (lobby, podium, audience) a phone that stopped answering (no heartbeat for IDLE_TIMEOUT)
@@ -42,18 +42,29 @@ export class RoomManager {
     return code;
   }
 
-  /** Opens a lobby – with the given code when it is free (a TV reloading /<code> after a restart). */
-  create(code: string | null = null): Room {
+  /** Opens a lobby for a VIP – with the given code when it is free (a TV reloading /host/<code> after a restart). */
+  create(owner: string | null, code: string | null = null): Room {
     const c = code && CODE_RE.test(code) && !this.rooms.has(code) ? code : this.newCode();
     const room = new Room(this.deps, c, this);
+    room.owner = owner;
     this.rooms.set(c, room);
     console.log(`[partypack] Lobby ${c} geöffnet (${this.rooms.size} offen)`);
     return room;
   }
 
-  /** The lobby for a host screen: the one in the URL, or a new one. */
-  forHost(code: string | null): Room {
-    return this.get(code) || this.create(String(code || '').toUpperCase());
+  /**
+   * The lobby for a host screen of `owner`: the one in the URL – or, when it doesn't exist (any
+   * more, e.g. after a restart), a new one with that code. Null: the lobby belongs to another VIP.
+   */
+  forHost(code: string | null, owner: string): Room | null {
+    const room = this.get(code);
+    if (room) return room.owner === owner ? room : null;
+    return this.create(owner, String(code || '').toUpperCase());
+  }
+
+  /** Closes the host screens of a VIP (it was deleted or lost its VIP status). */
+  disconnectHosts(owner: string, code = 4401, reason = 'host_revoked') {
+    for (const r of this.rooms.values()) for (const ws of [...r.hosts]) if (ws.hostPid === owner) ws.close(code, reason);
   }
 
   /** New code for a lobby (the paired phones move along). */
@@ -107,6 +118,77 @@ export class RoomManager {
 
   settingsChanged(gameId: string) {
     for (const r of this.rooms.values()) r.settingsChanged(gameId);
+  }
+
+  // ------------------------------------------------------------ admin (admin port)
+
+  adminProfiles(): AdminProfile[] {
+    const { store } = this.deps;
+    const devices = Object.values(store.data.devices);
+    return store.profiles().map((p) => ({
+      ...this.publicProfile(p),
+      online: this.isOnline(p.id),
+      vip: !!p.vip,
+      gamesPlayed: p.stats.gamesPlayed,
+      gamesWon: p.stats.gamesWon,
+      devices: devices.filter((d) => d.profileId === p.id).length,
+      lobby: this.roomOf(p.id)?.code ?? null,
+      hosting: [...this.rooms.values()].filter((r) => r.owner === p.id).map((r) => r.code),
+    }));
+  }
+
+  adminLobbies(): AdminLobby[] {
+    const { store } = this.deps;
+    return [...this.rooms.values()].map((r) => {
+      const owner = r.owner ? store.profile(r.owner) : null;
+      const ids = new Set([...r.socks.keys(), ...r.participants]);
+      return {
+        code: r.code,
+        owner: owner ? { id: owner.id, name: owner.name } : null,
+        phase: r.phase,
+        gameId: r.gameId,
+        selectedGame: r.selectedGame,
+        players: [...ids].map((id) => ({ id, name: store.profile(id)?.name ?? '?', online: r.isOnline(id), playing: r.participants.has(id) })),
+        hosts: r.hosts.size,
+        createdAt: r.createdAt,
+        lastActive: r.lastActive,
+      };
+    });
+  }
+
+  /** Deletes a profile everywhere (its phones go back to the profile choice, its host screens close). */
+  deleteProfile(id: string): boolean {
+    const { store, media } = this.deps;
+    const p = store.profile(id);
+    if (!p) return false;
+    this.disconnectProfile(id, 4001, 'deleted');
+    this.disconnectHosts(id);
+    media.removeAvatar(p, null, { all: true });
+    store.deleteProfile(id);
+    for (const r of this.rooms.values()) {
+      r.participants.delete(id);
+      r.teamOf.delete(id);
+      r.watchers.delete(id);
+      r.broadcastRoom();
+    }
+    return true;
+  }
+
+  /** Makes a profile VIP with this PIN (4–8 digits) – or, with null, a normal profile again. */
+  setVip(id: string, pin: string | null): 'ok' | 'not_found' | 'bad_pin' {
+    const { store, auth } = this.deps;
+    const p = store.profile(id);
+    if (!p) return 'not_found';
+    if (pin === null) {
+      delete p.vip;
+      auth.revokeHostSessions(id);
+      this.disconnectHosts(id);
+    } else if (PIN_RE.test(String(pin))) p.vip = hashPin(pin);
+    else return 'bad_pin';
+    store.save();
+    // the ⭐ shows in every lobby list (also offline players), the VIP phone gets its remote
+    for (const r of this.rooms.values()) r.broadcastRoom();
+    return 'ok';
   }
 
   // ------------------------------------------------------------ idle detection

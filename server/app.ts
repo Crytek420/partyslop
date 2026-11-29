@@ -4,7 +4,8 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
-import { sendJson, readJson, readBody, clientIp, hostAllowed, cleanName, PALETTE, type HttpError } from './util.ts';
+import { sendJson, readJson, readBody, clientIp, cleanName, PALETTE, type HttpError } from './util.ts';
+import { createAdminApp } from './admin.ts';
 import { verifyPin, LOCK_RULES, failDelay } from './auth.ts';
 import { isBuild, isFaceEmotion } from '../shared/items.ts';
 import type { Deps } from './types.ts';
@@ -76,32 +77,43 @@ function notFound(res: ServerResponse) {
   res.end('Nicht gefunden');
 }
 
-/** /ABCDE – the address of a lobby (host screen and phones). */
-const LOBBY_PATH = /^\/[A-Za-z]{5}$/;
+/** /join/ABCDE – a phone joins the lobby (the QR code), /host/ABCDE – the host screen of its VIP. */
+const JOIN_PATH = /^\/join\/[A-Za-z]{5}$/;
+const HOST_PATH = /^\/host\/[A-Za-z]{5}$/;
+/** /ABCDE – the old lobby address (QR codes printed before /join/…). */
+const OLD_LOBBY_PATH = /^\/([A-Za-z]{5})$/;
 
+/**
+ * The HTTP app of a port: "player" is the public app (start page with HOST/JOIN, phones, host
+ * screens of VIPs), "host" the LAN-only admin page (see server/admin.ts).
+ */
 export function createApp(role: 'player' | 'host', deps: Deps) {
-  const { config, media, i18n } = deps;
+  if (role === 'host') return createAdminApp(deps, { serveFile, serveStatic, notFound });
+  const { config, media, i18n, auth } = deps;
   return async (req: IncomingMessage, res: ServerResponse) => {
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
       const p = url.pathname;
-      const ip = clientIp(req, role === 'player' && config.trustProxy);
-      if (role === 'host' && !hostAllowed(ip, config.hostAllow)) {
-        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('Der Host-Bereich ist nur im lokalen Netzwerk erreichbar.');
-        return;
-      }
+      const ip = clientIp(req, config.trustProxy);
       if (req.method === 'GET' || req.method === 'HEAD') {
-        if (p === '/' || p === '/index.html' || LOBBY_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, role === 'host' ? 'host.html' : 'player.html'));
+        if (p === '/' || p === '/index.html' || JOIN_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, 'player.html'));
+        if (HOST_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, 'host.html'));
+        const old = p.match(OLD_LOBBY_PATH);
+        if (old) {
+          res.writeHead(302, { Location: `/join/${old[1].toUpperCase()}` });
+          res.end();
+          return;
+        }
         if (p === '/i18n.json') return sendJson(res, 200, i18n.bundle());
         if (p === '/healthz') return sendJson(res, 200, { ok: true });
-        // songs only on the LAN-only host port
-        if (role === 'host' && p.startsWith('/media/songs/')) {
+        // songs, karaoke audio and the QR code only for host screens (a VIP's host login)
+        const hostMedia = p.startsWith('/media/songs/') || p.startsWith('/media/karaoke/') || p === '/api/host/qr.svg';
+        if (hostMedia && !auth.hostSession(req)) return sendJson(res, 401, { error: 'host_login' });
+        if (p.startsWith('/media/songs/')) {
           if (deps.music?.serve(req, res, p)) return;
           return notFound(res);
         }
-        // karaoke audio, also host only
-        if (role === 'host' && p.startsWith('/media/karaoke/')) {
+        if (p.startsWith('/media/karaoke/')) {
           if (serveKaraokeAudio(req, res, p)) return;
           return notFound(res);
         }
@@ -109,17 +121,19 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
           if (media.serve(res, p)) return;
           return notFound(res);
         }
-        if (role === 'host' && p === '/api/host/qr.svg') {
+        if (p === '/api/host/qr.svg') {
           const target = String(url.searchParams.get('url') || '').slice(0, 500);
           const svg = await QRCode.toString(target, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#140c1c', light: '#ffffff' } });
           res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' });
           res.end(svg);
           return;
         }
-        const hostOnly = p === '/host.html' || p.startsWith('/js/host/');
-        if (!p.startsWith('/api/') && !(role === 'player' && hostOnly) && serveStatic(res, p)) return;
+        // the admin page only lives on the admin port
+        const adminOnly = p === '/admin.html' || p.startsWith('/js/admin/');
+        if (!p.startsWith('/api/') && !adminOnly && serveStatic(res, p)) return;
       }
-      if (role === 'player' && p.startsWith('/api/')) return await playerApi(req, res, p, deps, ip, url.searchParams);
+      if (p.startsWith('/api/host/')) return await hostApi(req, res, p, deps, ip);
+      if (p.startsWith('/api/')) return await playerApi(req, res, p, deps, ip, url.searchParams);
       notFound(res);
     } catch (e) {
       const err = e as HttpError;
@@ -128,6 +142,58 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
       else res.end();
     }
   };
+}
+
+/**
+ * HOST on the start page: the VIP profiles, the host login (PIN – or a session that is still valid)
+ * and opening a lobby. The host login is separate from the player login of the device, so a VIP
+ * can host on the TV and play on their phone at the same time.
+ */
+async function hostApi(req: IncomingMessage, res: ServerResponse, p: string, deps: Deps, ip: string) {
+  const { auth, store } = deps;
+  const rooms = deps.rooms!;
+  const m = req.method;
+  const session = auth.hostSession(req);
+
+  if (p === '/api/host/vips' && m === 'GET') {
+    const vips = store.profiles().filter((x) => x.vip).map((x) => rooms.publicProfile(x));
+    return sendJson(res, 200, { vips, current: session?.rec.profileId ?? null });
+  }
+
+  if (p === '/api/host/login' && m === 'POST') {
+    const body = await readJson(req);
+    const target = store.profile(String(body.id || ''));
+    if (!target?.vip) return sendJson(res, 404, { error: 'not_found' });
+    const profile = rooms.publicProfile(target);
+    if (session?.rec.profileId === target.id) {
+      // still logged in – a session from the player login gets its own host cookie
+      if (session.hash) return sendJson(res, 200, { profile });
+      return sendJson(res, 200, { profile }, { 'Set-Cookie': auth.issueHost(req, target.id) });
+    }
+    // same brute force protection as the VIP login on phones
+    const wait = Math.max(auth.lockedFor(`pin:${target.id}`), auth.lockedFor(`pin-ip:${ip}`));
+    if (wait) return sendJson(res, 429, { error: 'locked', retry: Math.ceil(wait / 1000) });
+    if (!verifyPin(body.pin, target.vip)) {
+      auth.fail(`pin:${target.id}`, LOCK_RULES.pinProfile);
+      auth.fail(`pin-ip:${ip}`, LOCK_RULES.pinIp);
+      await failDelay();
+      return sendJson(res, 403, { error: 'bad_pin' });
+    }
+    auth.clearFailures(`pin:${target.id}`);
+    if (session?.hash) auth.endHost(req);
+    return sendJson(res, 200, { profile }, { 'Set-Cookie': auth.issueHost(req, target.id) });
+  }
+
+  if (p === '/api/host/logout' && m === 'POST') return sendJson(res, 200, { ok: true }, { 'Set-Cookie': auth.endHost(req) });
+
+  if (!session) return sendJson(res, 401, { error: 'host_login' });
+
+  if (p === '/api/host/lobby' && m === 'POST') {
+    const room = rooms.create(session.rec.profileId);
+    return sendJson(res, 200, { code: room.code });
+  }
+
+  return sendJson(res, 404, { error: 'not_found' });
 }
 
 async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, deps: Deps, ip: string, query = new URLSearchParams()) {

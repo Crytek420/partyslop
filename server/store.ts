@@ -10,7 +10,7 @@ import type { DbData, Profile } from './types.ts';
 export class Store {
   dir: string | null;
   file: string | null;
-  data: DbData = { version: 1, profiles: {}, devices: {}, gameData: {} };
+  data: DbData = { version: 1, profiles: {}, devices: {}, hostSessions: {}, gameData: {} };
   timer: NodeJS.Timeout | null = null;
 
   constructor(dir: string | null) {
@@ -74,6 +74,7 @@ export class Store {
   deleteProfile(id: string) {
     delete this.data.profiles[id];
     for (const d of Object.values(this.data.devices)) if (d.profileId === id) d.profileId = null;
+    for (const [h, s] of Object.entries(this.data.hostSessions)) if (s.profileId === id) delete this.data.hostSessions[h];
     this.save();
   }
 

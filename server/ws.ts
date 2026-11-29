@@ -1,6 +1,6 @@
 import type { Server } from 'node:http';
 import { WebSocketServer, type RawData } from 'ws';
-import { clientIp, hostAllowed } from './util.ts';
+import { clientIp } from './util.ts';
 import type { Deps, Socket } from './types.ts';
 import type { HostToServer, PlayerToServer } from '../shared/protocol.ts';
 
@@ -12,9 +12,11 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
   server.on('upgrade', (req, socket, head) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
     // demo mode (player port only): no login, an isolated room with bots – see server/demo.ts
-    const demo = role === 'player' && url.pathname === '/ws/demo';
-    if (url.pathname !== '/ws' && !demo) return socket.destroy();
-    if (role === 'host' && !hostAllowed(clientIp(req, false), config.hostAllow)) return socket.destroy();
+    const demo = url.pathname === '/ws/demo';
+    // the host screen of a lobby (/host/<CODE>) – needs a VIP host login, see Auth.hostSession
+    const hosting = url.pathname === '/ws/host';
+    // the admin port has no websockets (the admin page polls its overview)
+    if (role !== 'player' || (url.pathname !== '/ws' && !demo && !hosting)) return socket.destroy();
     // Block cross-site websocket hijacking
     const origin = req.headers.origin;
     if (origin && !config.trustProxy) {
@@ -45,14 +47,19 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
         try {
           await fn(msg);
         } catch (e) {
-          console.error(`[ws:${role}]`, e);
+          console.error(`[ws:${hosting ? 'host' : 'player'}]`, e);
         }
       };
 
-      if (role === 'host') {
+      if (hosting) {
+        const session = auth.hostSession(req);
+        if (!session) return ws.close(4401, 'host_login');
+        // the lobby in the URL (/host/ABCDE) – only its VIP may show it
+        const room = rooms.forHost(url.searchParams.get('room'), session.rec.profileId);
+        if (!room) return ws.close(4403, 'not_owner');
+        session.rec.lastSeen = Date.now();
         ws.hostHeader = req.headers.host;
-        // the lobby in the URL (/ABCDE) – or a new one (the TV then shows its address)
-        const room = rooms.forHost(url.searchParams.get('room'));
+        ws.hostPid = session.rec.profileId;
         room.addHost(ws);
         ws.on('message', handle((msg: HostToServer) => room.onHostMessage(ws, msg)));
         ws.on('close', () => room.removeHost(ws));

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import https from 'node:https';
-import { startServer, setupTable, schemaOf, req } from './helpers.ts';
+import { startServer, setupTable, schemaOf, req, hostCookie } from './helpers.ts';
 import { detectPitch, hzToMidi, pitchDistance, midiToHz } from '../shared/pitch.ts';
 import { parseUltraStar, pickWindow, splitForDuet, decodeText } from '../server/games/karaoke/ultrastar.ts';
 import { scoreTrack, bestOffset, duetRounds, cleanFrames, TOLERANCE } from '../server/games/karaoke/scoring.ts';
@@ -207,10 +207,12 @@ test('karaoke: solo stage – mic check, singing, live lines, stars, points', { 
     const tv = await host.game('sing');
     if (turn === 0) {
       assert.match(tv.song.audio, /^\/media\/karaoke\/\w+$/);
-      const r = await fetch(`${srv.H}${tv.song.audio}`, { headers: { Range: 'bytes=0-3' } });
+      // the audio is for host screens only (a VIP's host login)
+      const { cookie } = await hostCookie(srv);
+      const r = await fetch(`${srv.P}${tv.song.audio}`, { headers: { Range: 'bytes=0-3', Cookie: cookie } });
       assert.equal(r.status, 206);
       assert.equal(await r.text(), 'RIFF');
-      assert.equal((await req('GET', `${srv.P}${tv.song.audio}`)).status, 404, 'not on the player port');
+      assert.equal((await req('GET', `${srv.P}${tv.song.audio}`)).status, 401, 'not for phones');
     }
     // first singer: perfect (an octave up), second: a tritone off
     sendFrames(singer.ws, frames(sing.lines, turn === 0 ? 12 : 6));

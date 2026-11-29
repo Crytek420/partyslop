@@ -58,11 +58,20 @@ export interface Device {
   lastSeen: number;
 }
 
+/** A device that is logged in as a VIP to host lobbies (separate from its player login). */
+export interface HostSession {
+  profileId: string;
+  createdAt: number;
+  lastSeen: number;
+}
+
 export interface DbData {
   version: number;
   profiles: Record<string, Profile>;
   /** sha256(device token) → device */
   devices: Record<string, Device>;
+  /** sha256(host token) → host session */
+  hostSessions: Record<string, HostSession>;
   /** persistent storage of each game (`ctx.data()`) */
   gameData: Record<string, Record<string, any>>;
 }
@@ -91,6 +100,8 @@ export type Socket = WebSocket & {
   isAlive?: boolean;
   /** host sockets: the Host header (for the join URL) */
   hostHeader?: string;
+  /** host sockets: the VIP profile that hosts */
+  hostPid?: string;
   /** player sockets: the profile */
   pid?: string;
   /** idle detection (see RoomManager.sweep) */

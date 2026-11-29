@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { payouts, GOLD_PER_PLAYER } from '../server/gold.ts';
-import { startServer, setupTable, Client, req, newDevice, schemaOf, type TestServer } from './helpers.ts';
+import { startServer, setupTable, Client, req, newDevice, schemaOf, openHost, type TestServer } from './helpers.ts';
 
 const servers: TestServer[] = [];
 after(() => Promise.all(servers.map((s) => s.stop())));
@@ -75,7 +75,7 @@ test('achievements earned by stats are granted on login (with their items); worn
     },
   });
   servers.push(srv);
-  const host = new Client(`ws://127.0.0.1:${srv.HP}/ws`);
+  const host = await openHost(srv);
   await host.opened;
   const room = await host.wait((m) => m.t === 'room');
   const cookie = await newDevice(srv, room.code);

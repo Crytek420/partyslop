@@ -51,7 +51,7 @@
     "next": "Weiter",
     "needPlayers": "Mindestens {n} Spieler nötig",
     "newCode": "Neuer Code",
-    "admin": "Profile",
+    "manage": "Spieler",
     "localhostWarn": "Achtung: Die Join-Adresse zeigt auf localhost. Öffne den Host über die LAN-IP oder setze PUBLIC_URL.",
     "all": "Alle",
     "none": "Keine",
@@ -71,23 +71,53 @@
     "playerRange": "{min}–{max} Spieler",
     "close": "Lobby schließen",
     "closed": "Diese Lobby wurde geschlossen.",
-    "openNew": "Neue Lobby öffnen"
-  },
-  "admin": {
-    "title": "Profile verwalten",
+    "openNew": "Neue Lobby öffnen",
+    "manageTitle": "Spieler dieser Lobby",
     "online": "online",
     "offline": "offline",
-    "games": "{n} Spiele",
-    "delete": "Löschen",
     "kick": "Abmelden",
     "revokeAll": "Alle Geräte abmelden",
     "revokeAllHint": "Alle Handys müssen sich danach mit dem neuen Code neu anmelden. Profile bleiben erhalten.",
+    "notYours": "Diese Lobby gehört einem anderen VIP."
+  },
+  "admin": {
+    "title": "Admin",
+    "version": "Version",
+    "uptime": "läuft seit {since}",
+    "lobbies": "Offene Lobbys",
+    "noLobbies": "Keine offenen Lobbys.",
+    "host": "Host",
+    "phase": "Status",
+    "players": "Spieler",
+    "screens": "{n} Bildschirm(e)",
+    "noScreen": "kein Bildschirm",
+    "kill": "Lobby beenden",
+    "phases": {
+      "lobby": "Lobby",
+      "game": "Spiel läuft",
+      "podium": "Siegerehrung",
+      "stats": "Statistik"
+    },
+    "profiles": "Profile",
     "empty": "Noch keine Profile.",
+    "online": "online",
+    "offline": "offline",
+    "inLobby": "in {code}",
+    "hosting": "hostet {codes}",
+    "games": "{n} Spiele",
+    "delete": "Löschen",
     "vipMake": "VIP",
     "vipRemove": "VIP entfernen",
     "pin": "PIN",
     "badPin": "Die PIN muss aus 4 bis 8 Ziffern bestehen.",
-    "vipHint": "VIP-Profile steuern das Spiel per Handy (Spiel wählen, starten, überspringen). Sie sind durch eine PIN geschützt: Wer das Profil in der Profilauswahl antippt, muss die PIN eingeben."
+    "vipHint": "Nur VIPs können auf der Startseite eine Lobby hosten (HOST). Auf dem Handy steuern sie das Spiel als Fernbedienung. VIP-Profile sind durch eine PIN geschützt.",
+    "newVip": "Neuer VIP",
+    "name": "Name",
+    "create": "Anlegen",
+    "nameTaken": "Dieser Name ist schon vergeben.",
+    "nameEmpty": "Bitte gib einen Namen ein.",
+    "error": "Das hat nicht geklappt.",
+    "offlineServer": "Server nicht erreichbar …"
   },
   "game": {
     "abort": "Spiel abbrechen",
@@ -180,7 +210,7 @@
     "uploadFailed": "Bild konnte nicht gespeichert werden.",
     "kicked": "Du wurdest abgemeldet.",
     "vipLogin": "VIP-Login",
-    "vipHint": "VIP-Profile sind mit einer PIN geschützt. Der Host vergibt sie im Profil-Menü am Fernseher.",
+    "vipHint": "VIP-Profile sind mit einer PIN geschützt. VIPs werden auf der Admin-Seite vergeben.",
     "pin": "PIN",
     "badPin": "PIN falsch.",
     "pinLocked": "Zu viele falsche Versuche – bitte in {min} Min. noch einmal probieren.",
@@ -255,7 +285,12 @@
     "off": "Melden ist auf diesem Server ausgeschaltet.",
     "nothing": "Gerade ist kein Inhalt zu sehen, den man melden kann.",
     "custom": "„{set}“ ist ein eigenes Set dieses Servers – bitte direkt in der eigenen Datei korrigieren. Nur mitgelieferte Inhalte werden auf GitHub gemeldet.",
-    "phase": { "lobby": "Lobby", "game": "Spiel", "podium": "Siegerehrung", "stats": "Statistik" }
+    "phase": {
+      "lobby": "Lobby",
+      "game": "Spiel",
+      "podium": "Siegerehrung",
+      "stats": "Statistik"
+    }
   },
   "drawing": {
     "undo": "Zurück",
@@ -313,5 +348,19 @@
     "tooMany": "Zu viele Demos hintereinander – warte kurz.",
     "failed": "Die Demo konnte nicht gestartet werden.",
     "off": "Der Demo-Modus ist auf diesem Server ausgeschaltet."
+  },
+  "landing": {
+    "join": "MITSPIELEN",
+    "joinHint": "Mit dem Code vom großen Bildschirm einer Lobby beitreten.",
+    "backTo": "Du bist noch in Lobby {code}.",
+    "host": "HOSTEN",
+    "hostHint": "Eine neue Lobby für den Fernseher öffnen (nur VIPs)."
+  },
+  "host": {
+    "title": "Lobby hosten",
+    "hint": "Wähle dein VIP-Profil. Nur VIPs können eine Lobby öffnen.",
+    "loggedIn": "angemeldet",
+    "noVips": "Noch keine VIP-Profile. Lege auf der Admin-Seite (Port 8081, nur im LAN) einen VIP an.",
+    "open": "Lobby öffnen"
   }
 }

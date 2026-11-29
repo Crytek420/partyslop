@@ -165,6 +165,50 @@ export async function req(method: string, url: string, { body, cookie, raw }: { 
   return { status: res.status, json, text, headers: res.headers };
 }
 
+/** A request to the admin API (admin port) – JSON like the admin page sends it. */
+export async function adminReq(srv: TestServer, method: string, p: string, body?: unknown) {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  const res = await fetch(`${srv.H}${p}`, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+  const text = await res.text();
+  let json: Msg = null;
+  try { json = JSON.parse(text); } catch { /* not json */ }
+  return { status: res.status, json, text };
+}
+
+/** Makes a profile VIP (pin) or a normal profile again (null) – on the admin page. */
+export async function setVip(srv: TestServer, id: string, pin: string | null) {
+  return adminReq(srv, 'POST', '/api/admin/vip', { id, pin });
+}
+
+let hostSeq = 0;
+const hostCookies = new WeakMap<TestServer, Promise<{ cookie: string; id: string }>>();
+
+/** Creates a VIP on the admin page and logs in as it for hosting; returns its pp_host cookie. */
+export async function newHost(srv: TestServer, name = `TV${++hostSeq}`, pin = '1357'): Promise<{ cookie: string; id: string }> {
+  const created = await adminReq(srv, 'POST', '/api/admin/profiles', { name, pin });
+  assert.equal(created.status, 200, created.text);
+  const r = await req('POST', `${srv.P}/api/host/login`, { body: { id: created.json.profile.id, pin } });
+  assert.equal(r.status, 200, r.text);
+  const cookie = (r.headers.get('set-cookie') || '').split(';')[0];
+  assert.match(cookie, /^pp_host=/);
+  return { cookie, id: created.json.profile.id };
+}
+
+/** The host login every test of a server shares (one VIP "TV…"). */
+export function hostCookie(srv: TestServer): Promise<{ cookie: string; id: string }> {
+  let p = hostCookies.get(srv);
+  if (!p) hostCookies.set(srv, (p = newHost(srv)));
+  return p;
+}
+
+/** A host screen: the lobby `code` (/host/<code>) – or, without, a new lobby. */
+export async function openHost(srv: TestServer, code: string | null = null, cookie?: string): Promise<Client> {
+  const c = cookie ?? (await hostCookie(srv)).cookie;
+  const host = new Client(`ws://127.0.0.1:${srv.PP}/ws/host${code ? `?room=${code}` : ''}`, c);
+  await host.opened;
+  return host;
+}
+
 export async function newDevice(srv: TestServer, code: string): Promise<string> {
   const r = await req('POST', `${srv.P}/api/auth`, { body: { code } });
   assert.equal(r.status, 200);
@@ -183,8 +227,7 @@ export interface Phone {
 }
 
 export async function setupTable(srv: TestServer, names: string[]) {
-  const host = new Client(`ws://127.0.0.1:${srv.HP}/ws`);
-  await host.opened;
+  const host = await openHost(srv);
   const room = await host.wait((m) => m.t === 'room');
   const phones: Phone[] = [];
   for (const name of names) {

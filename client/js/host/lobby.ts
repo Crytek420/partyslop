@@ -3,12 +3,12 @@ import { settingsForm, initialValues, settingsValid } from '../common/settings.j
 import { confirmBtn } from '../common/ui.js';
 import type { HostApi } from '../common/api.js';
 import type { HostScreen } from './main.js';
-import type { AdminProfile, HostRoomMsg, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
+import type { HostRoomMsg, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
 
 /**
  * Lobby: join info (QR + code) on the left, the connected players on the right and in between two
  * steps: 1. pick a game ("Next") → 2. its settings and – for team games – the teams ("Start").
- * Plus the admin modal.
+ * Plus the players modal (sign out players of this lobby). Profiles are managed on the admin page.
  */
 export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const { t, audio, avatarEl, faceEl, emojiImg } = api;
@@ -28,7 +28,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const codeEl = h('div.code');
   const warnEl = h('div.warn.hidden', t('lobby.localhostWarn'));
   const newCodeBtn = h('button.btn.ghost.small', { onclick: () => { audio.click(); api.send({ t: 'newCode' }); } }, t('lobby.newCode'));
-  const adminBtn = h('button.btn.ghost.small', { onclick: () => openAdmin() }, emojiImg('👥', 20), t('lobby.admin'));
+  const manageBtn = h('button.btn.ghost.small', { onclick: () => openManage() }, emojiImg('👥', 20), t('lobby.manage'));
   // closes this lobby: all phones are sent back to the code entry
   const closeBtn = confirmBtn('btn.red.small', t('lobby.close'), () => api.send({ t: 'closeLobby' }));
 
@@ -42,7 +42,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       h('div.code-label', t('lobby.code')),
       codeEl,
       warnEl,
-      h('div.row.wrap', newCodeBtn, adminBtn, closeBtn)));
+      h('div.row.wrap', newCodeBtn, manageBtn, closeBtn)));
 
   // ------------------------------------------------------------ right: players (or teams)
   const playersGrid = h('div.players-grid');
@@ -200,48 +200,40 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     api.send({ t: 'start', gameId: room.selectedGame, settings: values[room.selectedGame] });
   }
 
-  // ------------------------------------------------------------- admin
-  let adminModal: HTMLElement | null = null;
-  let adminBody: HTMLElement | null = null;
-  function openAdmin() {
+  // ----------------------------------------------------------- players modal
+  let manageModal: HTMLElement | null = null;
+  let manageBody: HTMLElement | null = null;
+  function openManage() {
     audio.click();
-    const body = h('div.modal-body', h('div.muted.blink', t('common.loading')));
-    const modal = h('div.modal-bg', { onclick: (e) => { if (e.target === modal) closeAdmin(); } },
+    const body = h('div.modal-body');
+    const modal = h('div.modal-bg', { onclick: (e) => { if (e.target === modal) closeManage(); } },
       h('div.panel.modal',
-        h('div.modal-head', h('h2', t('admin.title')), h('button.btn.ghost.small', { onclick: closeAdmin }, t('common.close'))),
+        h('div.modal-head', h('h2', t('lobby.manageTitle')), h('button.btn.ghost.small', { onclick: closeManage }, t('common.close'))),
         body,
-        h('div.muted.admin-vip-hint', emojiImg('⭐', 18), t('admin.vipHint')),
         h('div.row', { style: { marginTop: '1.5vh' } },
-          confirmBtn('btn.red.small', t('admin.revokeAll'), () => api.send({ t: 'revokeAll' })),
-          h('div.muted', { style: { fontSize: '1rem' } }, t('admin.revokeAllHint')))));
-    adminModal = modal;
-    adminBody = body;
+          confirmBtn('btn.red.small', t('lobby.revokeAll'), () => api.send({ t: 'revokeAll' })),
+          h('div.muted', { style: { fontSize: '1rem' } }, t('lobby.revokeAllHint')))));
+    manageModal = modal;
+    manageBody = body;
     document.body.append(modal);
-    api.send({ t: 'profiles' });
+    renderManage();
   }
-  function closeAdmin() {
-    adminModal?.remove();
-    adminModal = null;
+  function closeManage() {
+    manageModal?.remove();
+    manageModal = null;
+    manageBody = null;
   }
-
-  /** VIP: a PIN protects the profile, the phone becomes a remote control. */
-  function vipControls(p: AdminProfile) {
-    if (p.vip) {
-      return h('div.row.vip-ctl', h('span.chip.vip', emojiImg('⭐', 16), 'VIP'),
-        confirmBtn('btn.ghost.small', t('admin.vipRemove'), () => api.send({ t: 'setVip', id: p.id, pin: null })));
+  function renderManage() {
+    if (!manageBody || !room) return;
+    const body = clear(manageBody);
+    if (!room.players.length) body.append(h('div.muted', t('lobby.noPlayers')));
+    for (const p of room.players) {
+      body.append(h('div.profile-row',
+        faceEl(p, 44),
+        h('div.pname', p.name, p.vip ? emojiImg('⭐', 16) : ''),
+        h('div', h('span', { class: `dot${p.online ? ' on' : ''}` }), p.online ? t('lobby.online') : t('lobby.offline')),
+        confirmBtn('btn.ghost.small', t('lobby.kick'), () => api.send({ t: 'kick', id: p.id }))));
     }
-    const pin = h('input.input.pin-input', { inputmode: 'numeric', maxlength: '8', placeholder: t('admin.pin'), autocomplete: 'off' });
-    pin.addEventListener('input', () => { pin.value = pin.value.replace(/\D/g, ''); });
-    return h('div.row.vip-ctl', pin, h('button.btn.small.yellow', {
-      onclick: () => {
-        if (!/^\d{4,8}$/.test(pin.value)) {
-          pin.classList.add('shake');
-          setTimeout(() => pin.classList.remove('shake'), 400);
-          return;
-        }
-        api.send({ t: 'setVip', id: p.id, pin: pin.value });
-      },
-    }, emojiImg('⭐', 16), t('admin.vipMake')));
   }
 
   return {
@@ -252,8 +244,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       if (r.joinUrl !== lastQrUrl) {
         lastQrUrl = `${r.joinUrl}`;
       }
-      // the QR code leads straight into this lobby: <joinUrl>/<code>
-      const joinWithCode = `${r.joinUrl}/${r.code}`;
+      // the QR code leads straight into this lobby: <joinUrl>/join/<code>
+      const joinWithCode = `${r.joinUrl}/join/${r.code}`;
       if (qrImg.dataset.url !== joinWithCode) {
         qrImg.dataset.url = joinWithCode;
         qrImg.src = `/api/host/qr.svg?url=${encodeURIComponent(joinWithCode)}`;
@@ -263,6 +255,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       warnEl.classList.toggle('hidden', !/\/\/(localhost|127\.)/.test(r.joinUrl));
       renderPlayers();
       renderPicker();
+      renderManage();
       if (first || prevGame !== r.selectedGame) {
         if (!schemas[r.selectedGame]) api.send({ t: 'settings', gameId: r.selectedGame });
         renderSettings();
@@ -280,23 +273,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       } else values[m.gameId] = initialValues(m.schema, m.values);
       if (room?.selectedGame === m.gameId) renderSettings();
     },
-    onProfiles(list) {
-      if (!adminBody) return;
-      const body = clear(adminBody);
-      if (!list.length) body.append(h('div.muted', t('admin.empty')));
-      for (const p of list) {
-        body.append(h('div.profile-row',
-          faceEl(p, 44),
-          h('div.pname', p.name),
-          h('div', h('span', { class: `dot${p.online ? ' on' : ''}` }), p.online ? t('admin.online') : t('admin.offline')),
-          h('div.muted', t('admin.games', { n: p.gamesPlayed })),
-          vipControls(p),
-          confirmBtn('btn.ghost.small', t('admin.kick'), () => api.send({ t: 'kick', id: p.id })),
-          confirmBtn('btn.red.small', t('admin.delete'), () => api.send({ t: 'deleteProfile', id: p.id }))));
-      }
-    },
     destroy() {
-      closeAdmin();
+      closeManage();
     },
   };
 }

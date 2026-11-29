@@ -1,0 +1,28 @@
+/* ================================================================ admin page (admin port, LAN only) */
+body.admin { --px: 3px; font-size: 20px; }
+body.admin #app { max-width: 1100px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.admin-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.admin-head .logo { font-size: 1.4rem; margin: 0; }
+.admin-head h1 { font-family: var(--title); font-size: .9rem; margin: 0; flex: 1; }
+.admin-version { font-size: 1rem; }
+.admin h2 { font-family: var(--title); font-size: .8rem; margin: 0 0 12px; }
+.admin .err { color: var(--red); min-height: 1em; }
+.admin .grow { flex: 1; min-width: 0; }
+.admin .row.wrap { flex-wrap: wrap; }
+.admin-hint { margin-bottom: 12px; }
+.admin-new { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--panel2); }
+.admin-new .input { font-size: 1rem; padding: calc(var(--px) * 2); width: 12em; }
+.admin-new .pin-input { width: 6em; }
+
+.admin-lobby { display: flex; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 2px solid var(--panel2); flex-wrap: wrap; }
+.admin-code { font-family: var(--title); font-size: 1rem; color: var(--yellow); letter-spacing: .1em; }
+.admin-players { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.admin-player.off { color: var(--muted); text-decoration: line-through; }
+
+.profile-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 2px solid var(--panel2); flex-wrap: wrap; }
+.profile-row .pname { flex: 1; min-width: 8em; font-size: 1.2rem; }
+.dot { width: .7em; height: .7em; display: inline-block; background: var(--muted); margin-right: .3em; }
+.dot.on { background: var(--green); }
+.vip-ctl { gap: 6px; }
+.pin-input { width: 6em; font-size: 1rem; padding: calc(var(--px) * 2); }
+.chip.vip { background: var(--yellow); color: var(--line); font-family: var(--title); font-size: .55rem; }

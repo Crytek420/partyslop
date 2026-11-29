@@ -3,7 +3,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startServer, setupTable, schemaOf } from './helpers.ts';
+import { startServer, setupTable, schemaOf, setVip } from './helpers.ts';
 import { scoreBluff, isTruth, parseBluffFile } from '../server/games/bluff/index.ts';
 import { scorePrice } from '../server/games/quiz/index.ts';
 import { guessPoints, drawerPoints, maskWord, parseWordFile } from '../server/games/draw/index.ts';
@@ -224,7 +224,7 @@ test('kritzeln: choose, live drawing, close + correct guesses, audience', { time
   saver.ws.send({ t: 'game', a: 'save' });
   await new Promise((r) => setTimeout(r, 300));
   assert.ok(!saver.ws.msgs.some((m) => m.t === 'gameEvent' && m.data.e === 'saved'), 'only VIPs');
-  host.send({ t: 'setVip', id: saver.pid, pin: '2468' });
+  await setVip(srv, saver.pid, '2468');
   await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === saver.pid)?.vip, 3000, 'vip');
   saver.ws.send({ t: 'game', a: 'save' });
   const saved = await saver.ws.event((e) => e.e === 'saved', 5000, 'saved');
@@ -235,7 +235,7 @@ test('kritzeln: choose, live drawing, close + correct guesses, audience', { time
   saver.ws.send({ t: 'game', a: 'save' });
   assert.equal((await saver.ws.event((e) => e.e === 'saved', 5000, 'again')).file, saved.file, 'once per turn');
   assert.equal(fs.readdirSync(path.join(srv.tmp, 'drawings')).length, 1);
-  host.send({ t: 'setVip', id: saver.pid, pin: null });
+  await setVip(srv, saver.pid, null);
   host.send({ t: 'abort' });
   dex.ws.send({ t: 'watch', on: false });
   for (const ph of phones) ph.ws.close();

@@ -1,0 +1,121 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import { sendJson, readJson, clientIp, hostAllowed, cleanName, PALETTE, type HttpError } from './util.ts';
+import { PIN_RE } from './auth.ts';
+import type { Deps } from './types.ts';
+import type { AdminOverview } from '../shared/protocol.ts';
+
+const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
+
+interface StaticHelpers {
+  serveFile(res: ServerResponse, file: string): boolean;
+  serveStatic(res: ServerResponse, pathname: string): boolean;
+  notFound(res: ServerResponse): void;
+}
+
+/**
+ * Changing requests must come from the admin page itself: JSON (a cross-site form can't send it
+ * without a preflight) and – when the browser says where it comes from – from this very host.
+ */
+function sameOrigin(req: IncomingMessage): boolean {
+  if (!String(req.headers['content-type'] || '').startsWith('application/json')) return false;
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  try {
+    return new URL(origin).host === req.headers.host;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The admin page (admin port, LAN only – see HOST_ALLOW): profiles (VIP on/off, delete, new VIP),
+ * the open lobbies with their games (close them) and the running version. Hosting itself happens
+ * on the start page of the player port (HOST → VIP login).
+ */
+export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }: StaticHelpers) {
+  const { config, i18n, store } = deps;
+  const rooms = deps.rooms!;
+  const startedAt = Date.now();
+
+  async function api(req: IncomingMessage, res: ServerResponse, p: string) {
+    const m = req.method;
+    if (p === '/api/admin/overview' && m === 'GET') {
+      const overview: AdminOverview = {
+        version: config.version,
+        startedAt,
+        profiles: rooms.adminProfiles(),
+        lobbies: rooms.adminLobbies(),
+      };
+      return sendJson(res, 200, overview);
+    }
+    if (m !== 'GET' && !sameOrigin(req)) return sendJson(res, 403, { error: 'forbidden' });
+
+    // a new VIP profile – the first one can only be made here (phones need a lobby to make profiles)
+    if (p === '/api/admin/profiles' && m === 'POST') {
+      const body = await readJson(req);
+      const name = cleanName(body.name);
+      if (!name) return sendJson(res, 400, { error: 'name_empty' });
+      if (store.findByName(name)) return sendJson(res, 409, { error: 'name_taken' });
+      if (!PIN_RE.test(String(body.pin ?? ''))) return sendJson(res, 400, { error: 'bad_pin' });
+      const created = store.createProfile({ name, color: PALETTE[Math.floor(Math.random() * PALETTE.length)] });
+      if (config.startGold > 0) created.gold = config.startGold;
+      rooms.setVip(created.id, String(body.pin));
+      return sendJson(res, 200, { profile: rooms.publicProfile(created) });
+    }
+
+    if (p === '/api/admin/vip' && m === 'POST') {
+      const body = await readJson(req);
+      const r = rooms.setVip(String(body.id || ''), body.pin === null ? null : String(body.pin ?? ''));
+      if (r !== 'ok') return sendJson(res, r === 'not_found' ? 404 : 400, { error: r });
+      return sendJson(res, 200, { ok: true });
+    }
+
+    const prof = p.match(/^\/api\/admin\/profiles\/([\w-]+)$/);
+    if (prof && m === 'DELETE') {
+      if (!rooms.deleteProfile(prof[1])) return sendJson(res, 404, { error: 'not_found' });
+      return sendJson(res, 200, { ok: true });
+    }
+
+    const close = p.match(/^\/api\/admin\/lobbies\/([A-Za-z]{5})\/close$/);
+    if (close && m === 'POST') {
+      const room = rooms.get(close[1]);
+      if (!room) return sendJson(res, 404, { error: 'not_found' });
+      rooms.close(room, 'killed');
+      return sendJson(res, 200, { ok: true });
+    }
+
+    return sendJson(res, 404, { error: 'not_found' });
+  }
+
+  return async (req: IncomingMessage, res: ServerResponse) => {
+    try {
+      const url = new URL(req.url ?? '/', 'http://localhost');
+      const p = url.pathname;
+      if (!hostAllowed(clientIp(req, false), config.hostAllow)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Die Admin-Seite ist nur im lokalen Netzwerk erreichbar.');
+        return;
+      }
+      if (p.startsWith('/api/admin/')) return await api(req, res, p);
+      if (req.method === 'GET' || req.method === 'HEAD') {
+        if (p === '/' || p === '/index.html') return void serveFile(res, path.join(PUBLIC, 'admin.html'));
+        if (p === '/i18n.json') return sendJson(res, 200, i18n.bundle());
+        if (p === '/healthz') return sendJson(res, 200, { ok: true });
+        // avatars etc. for the profile list
+        if (p.startsWith('/media/') && !p.startsWith('/media/songs/') && !p.startsWith('/media/karaoke/')) {
+          if (deps.media.serve(res, p)) return;
+          return notFound(res);
+        }
+        if (!p.startsWith('/api/') && serveStatic(res, p)) return;
+      }
+      notFound(res);
+    } catch (e) {
+      const err = e as HttpError;
+      if (!err.status) console.error(e);
+      if (!res.headersSent) sendJson(res, err.status || 500, { error: err.status ? err.message : 'server_error' });
+      else res.end();
+    }
+  };
+}

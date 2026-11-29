@@ -19,6 +19,12 @@ RUN npm run build
 # ---------------------------------------------------------------- runtime
 FROM node:24-slim
 
+# shown on the admin page: the release (CI sets it for v* tags) or the commit the image was built from
+ARG APP_VERSION=""
+ARG GIT_SHA=""
+ENV APP_VERSION=$APP_VERSION \
+    GIT_SHA=$GIT_SHA
+
 ENV NODE_ENV=production \
     PLAYER_PORT=8080 \
     HOST_PORT=8081 \

@@ -60,10 +60,11 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
 - **Audience mode**: players can choose *Nur zuschauen* in the lobby, and everyone above a game's
   player limit (or joining a running card game) watches. Games can let the audience vote or
   guess along without points.
-- **VIP remote control**: the host gives a profile a PIN in the profile dialog. That phone can
-  then pick the game, change settings, start, skip, abort and toggle the TV's sound – so the TV
-  browser needs no mouse. VIP profiles show up in the profile picker with a ⭐ but can only be
-  taken with their PIN (stored as a salted scrypt hash).
+- **VIPs host and remote-control**: VIP profiles (made on the admin page, protected by a PIN
+  stored as a salted scrypt hash) are the only ones that can open a lobby (**HOST** on the start
+  page). On their phone they pick the game, change settings, start, skip, abort and toggle the TV's
+  sound – so the TV browser needs no mouse. VIP profiles show up in the profile picker with a ⭐
+  but can only be taken with their PIN.
 - **Brute force protection** (bots guessing lobby codes or PINs): only failed attempts count, so
   a whole party behind one IP joins without trouble. Too many wrong codes lock the IP (1 min /
   1 h), 5 wrong PINs lock that profile's PIN login for 15 minutes (from any IP), too many wrong
@@ -71,7 +72,8 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
   profiles per IP are limited.
 - **Demo mode**: on the join page anybody can watch a 60-second demo of any game, played by
   four bots in an isolated room (no room code, nothing is stored; `DEMO=0` switches it off).
-- One Docker image, **two ports**: player port (internet OK) and host port (LAN only).
+- One Docker image, **two ports**: the app (start page, phones, host screens – internet OK) and
+  the admin page (LAN only).
 
 ## Quick start
 
@@ -91,8 +93,10 @@ docker run -d --name partypack \
   ghcr.io/teasit/partypack:main
 ```
 
-Then open `http://<server-lan-ip>:8081` on the TV/laptop, click **PRESS START** (browsers
-only allow audio after a click) and let everyone scan the QR code. On a TV browser without a
+First run: open the admin page `http://<server-lan-ip>:8081` and create a **VIP** (name + 4–8
+digit PIN). Then open `http://<server>:8080` on the TV/laptop, choose **HOSTEN**, tap your VIP
+and enter the PIN – the TV shows the new lobby at `/host/ABCDE`. Click **PRESS START** (browsers
+only allow audio after a click) and let everyone scan the QR code (`/join/ABCDE`). On a TV browser without a
 mouse, a [VIP phone](#vip-remote-control) can run everything; press any key on the TV remote
 once to enable sound.
 
@@ -102,23 +106,32 @@ See [`docker-compose.yml`](docker-compose.yml) for a complete example.
 
 | Port | Purpose | Exposure |
 |------|---------|----------|
-| `8080` | Player app (phones), REST + WebSocket | may be published to the internet (ideally behind a TLS reverse proxy) |
-| `8081` | Host screen & admin (profiles, kick, new code) | **LAN only** |
+| `8080` | The app: start page (HOST / JOIN), phones (`/join/<code>`), host screens of VIPs (`/host/<code>`), REST + WebSocket | may be published to the internet (ideally behind a TLS reverse proxy) |
+| `8081` | Admin page: profiles (VIP on/off, delete, new VIP), open lobbies & games (end them), version | **LAN only** |
 | `HTTPS_PORT` (e.g. `8443`) | Optional: the player app over HTTPS (needed for the Karaoke microphone) | like `8080` |
 
-The host port is protected twice:
+The admin port is protected twice:
 1. Only publish it on your LAN interface (`-p 192.168.1.10:8081:8081`) and don't forward it in your router.
-2. The app itself rejects host requests from non-private IP addresses (`HOST_ALLOW`).
+2. The app itself rejects admin requests from non-private IP addresses (`HOST_ALLOW`); changes
+   must be JSON requests from the admin page itself (no cross-site forms).
 
-**Lobbies:** every TV that opens the host page gets its own lobby – several game nights can run
-on one server at the same time. The 5-letter **lobby code** is the lobby's address: the TV shows
-`http://<server>:8081/ABCDE` in its address bar (a reload returns to the same lobby, even after a
-server restart) and the QR code leads phones to `http://<server>:8080/ABCDE`. Players can also
-type the code. After that, a long-lived HttpOnly cookie identifies the device (one lobby at a
-time). Code attempts are rate-limited. "Neuer Code" gives the lobby a new code (paired phones
-stay), **"Lobby schließen"** ends it: all phones go back to the code entry. Lobbies nobody is
-connected to are closed after 30 minutes. In the admin dialog the host can sign out single
-profiles or all devices of the lobby.
+**Hosting:** the start page offers **HOSTEN** and **MITSPIELEN**. *Hosten* lists the VIP profiles;
+after the PIN (or straight away while the host login of that browser is still valid – 30 days, or
+when the device is logged in as that VIP on the phone side) a new lobby opens. The host login is
+separate from playing: a VIP can host on the TV and play along on their phone. Only the VIP that
+opened a lobby can show its host screen (on any device logged in as that VIP); others get
+*Diese Lobby gehört einem anderen VIP*. Removing the VIP status or deleting the profile closes its
+host screens.
+
+**Lobbies:** several game nights can run on one server at the same time. The 5-letter **lobby
+code** is the lobby's address: the TV shows `http://<server>:8080/host/ABCDE` (a reload returns to
+the same lobby, even after a server restart) and the QR code leads phones to
+`http://<server>:8080/join/ABCDE` (old `/ABCDE` links redirect there). Players can also type the
+code. After that, a long-lived HttpOnly cookie identifies the device (one lobby at a time). Code
+attempts are rate-limited. "Neuer Code" gives the lobby a new code (paired phones stay),
+**"Lobby schließen"** ends it: all phones go back to the code entry. Lobbies nobody is connected
+to are closed after 30 minutes; the admin page can end any lobby. In the *Spieler* dialog the host
+can sign out single players or all devices of the lobby.
 
 **Idle detection:** phones send a heartbeat every 10 seconds. Outside of a running game (lobby,
 podium, audience) a phone that stops answering (`IDLE_TIMEOUT`, e.g. it fell asleep) or stays in
@@ -129,14 +142,15 @@ Players of a running game are never taken out (locking the phone while waiting i
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `PUBLIC_URL` | – | Address phones use to reach the player port, e.g. `https://party.example.com`. Used for the QR code. If unset, it is derived from the address the host screen was opened with plus the player port. |
+| `PUBLIC_URL` | – | Address phones use to reach the player port, e.g. `https://party.example.com`. Used for the QR code. If unset, it is derived from the address the host screen was opened with. |
 | `PUBLIC_PLAYER_PORT` | `PLAYER_PORT` | Player port as seen from the LAN when Docker maps it to a different port (only without `PUBLIC_URL`). |
 | `HTTPS_PORT` | `0` (off) | Serves the player app on this port over HTTPS as well; the QR code then points there. Phones only allow the microphone (Karaoke) on HTTPS. |
 | `PUBLIC_HTTPS_PORT` | `HTTPS_PORT` | HTTPS port as seen from the LAN when Docker maps it differently. |
 | `TLS_CERT` / `TLS_KEY` | – | Own certificate + key (PEM files). Without them a self-signed certificate is created once in `/data/tls`. |
-| `PLAYER_PORT` / `HOST_PORT` | `8080` / `8081` | Ports inside the container. |
+| `PLAYER_PORT` / `HOST_PORT` | `8080` / `8081` | Ports inside the container (app / admin page). |
+| `APP_VERSION` / `GIT_SHA` | set by CI | Shown on the admin page: the release (`v*` tags), otherwise the commit of the image. |
 | `EMOTES` | `😂,❤️,🔥,…` | Comma-separated emoji list for the emote bar. An emoji can carry an emotion that the sender's avatar acts out on the TV: `😎=proud`, `🔥=none` (common emojis like 😂 🤔 😡 😢 have defaults). Emotions: `happy`, `laughing`, `proud`, `thinking`, `surprised`, `angry`, `sad`, `disappointed`. |
-| `HOST_ALLOW` | `private` | Who may open the host port: `private` (RFC1918, loopback, link-local, CGNAT/Tailscale), `any`, or IPs/CIDRs, comma-separated (may include `private`). |
+| `HOST_ALLOW` | `private` | Who may open the admin port: `private` (RFC1918, loopback, link-local, CGNAT/Tailscale), `any`, or IPs/CIDRs, comma-separated (may include `private`). |
 | `TRUST_PROXY` | `0` | Set to `1` when a reverse proxy sits in front of the player port (uses `X-Forwarded-For/-Proto`, sets `Secure` cookies on HTTPS). |
 | `GAME_LANG` | `de` | UI language (file in `i18n/`). |
 | `MUSIC_MODE` | `auto` | Song Quiz audio source: `download` (yt-dlp downloads audio into `/music`), `stream` (play via the YouTube embed in the host browser, only video ids are resolved), `auto` (download, stream if a download fails). |
@@ -176,7 +190,8 @@ Players of a running game are never taken out (locking the phone while waiting i
 Add the container with repository `ghcr.io/teasit/partypack:main`, paths `/data`, `/music` (and
 optionally `/questions`, `/avatars`, `/emotes`, `/songs`, `/figures`, `/content`, `/config`) under
 `/mnt/user/appdata/partypack/…`, and the variables `PUID=99`, `PGID=100`. With a custom `br0`
-network and its own IP, open `http://<ip>:8081` for the host screen and set
+network and its own IP, open `http://<ip>:8081` for the admin page (create a VIP first),
+`http://<ip>:8080` → *Hosten* for the host screen, and set
 `PUBLIC_URL` to the address phones use (e.g. `http://<ip>:8080` or your reverse-proxy URL).
 
 ### Reverse proxy (optional)
@@ -235,7 +250,7 @@ Unsere Band | Proberaum-Hit | 2019 | proberaum/hit.mp3
   (usually the chorus), or at the beginning/randomly depending on the game setting.
 - Two built-in lists ship with the image (~90 international and German hits with release years).
 - The lobby shows how many songs are playable per list (`ready/total`) and the download progress.
-- Downloaded audio is only served on the LAN host port, never on the public player port.
+- Downloaded audio is only served to host screens (a VIP's host login), never to phones.
 
 ### YouTube Premium / cookies
 
@@ -354,7 +369,8 @@ the left foot (toe pointing left) and mirrored for the right one. Built-in items
 
 ## VIP remote control
 
-1. Host screen → **Profile** → enter a 4–8 digit PIN next to a profile → **VIP**.
+1. Admin page (`:8081`) → enter a 4–8 digit PIN next to a profile → **VIP** (or create a new VIP
+   with name + PIN). VIPs can also host lobbies (start page → *Hosten*).
 2. On the phone, that profile now has a 🎮 button: game selection, settings, start, skip, abort,
    *Nochmal*, sound on the TV.
 3. To use the VIP profile on another phone: *Profil wechseln* → tap the profile with the ⭐ →
@@ -414,7 +430,8 @@ Without VS Code and without Node:
 server/            Node.js server (no framework): HTTP, WebSockets (ws), JSON store
   types.ts         stored data, services (deps) and the game module contract (GameDef, GameCtx)
   room.ts          room / game orchestration, teams, audience, VIP, achievements, results
-  rooms.ts         all lobbies, idle detection, closing lobbies
+  rooms.ts         all lobbies (owned by the VIP that opened them), idle detection, admin actions
+  admin.ts         the admin page's HTTP API (admin port, LAN only)
   content.ts       loader for the *.txt content files (shared by all games)
   text.ts          cleaning, profanity filter and forgiving matching of typed answers
   cards.ts         decks, hands and cheat tracking for card games
@@ -432,7 +449,8 @@ client/            browser code (compiled to dist/web, served as /js/… and /ga
                    ui.ts (screens, timers, intros, standings), api.ts (what game screens get),
                    drawing pad, cards, text input, settings form
   js/host/         host screen: lobby, podium, stats
-  js/player/       phone app: auth, profiles, selfie editor, emote bar
+  js/player/       start page (HOST / JOIN, host login), phone app: auth, profiles, selfie editor, emote bar
+  js/admin/        admin page: lobbies, profiles, version
   games/<id>/      host.ts + player.ts of each game
 public/            static files: HTML, CSS (incl. games/<id>/*.css), images
 types/             declarations for the untyped bits of packages (qrcode)

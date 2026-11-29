@@ -21,7 +21,7 @@ const state = {
   room: null as PlayerRoomMsg | null,
   view: null as PlayerView | null,
   ws: null as Connection<PlayerToServer> | null,
-  /** the lobby code (also the address: /ABCDE) */
+  /** the lobby code (also the address: /join/ABCDE) */
   code: null as string | null,
   /** the profile editor is open (game updates don't close it) */
   editing: false,
@@ -88,9 +88,14 @@ function screen(...children: Node[]) {
 // ===================================================================== boot
 
 async function boot() {
-  // the lobby code comes from the address (/ABCDE, e.g. from the QR code) or ?k=ABCDE
+  // the lobby code comes from the address (/join/ABCDE, e.g. from the QR code) or ?k=ABCDE
   const params = new URLSearchParams(location.search);
-  const k = (location.pathname.match(/^\/([A-Za-z]{5})$/)?.[1] || params.get('k') || '').toUpperCase() || null;
+  const k = (location.pathname.match(/^\/join\/([A-Za-z]{5})$/)?.[1] || params.get('k') || '').toUpperCase() || null;
+  // /?host: straight to the host login (a host screen whose login expired sends us here)
+  if (!k && params.has('host')) {
+    history.replaceState(null, '', '/');
+    return showHostLogin();
+  }
   let me = await call('GET', '/api/me');
   let codeError: string | null = null;
   if (k && (!me.authed || me.room !== k)) {
@@ -100,16 +105,105 @@ async function boot() {
   }
   if (!me.authed) {
     history.replaceState(null, '', '/');
-    return showCodeEntry(codeError);
+    return k ? showCodeEntry(codeError) : showLanding();
   }
+  // the start page offers HOST / JOIN – also to a phone that is still in a lobby
+  if (!k) return showLanding(me.room);
   // the address bar shows the lobby
   state.code = me.room;
-  history.replaceState(null, '', `/${me.room}`);
+  history.replaceState(null, '', `/join/${me.room}`);
   state.emotes = me.emotes || [];
   state.palette = me.palette || [];
   if (!me.profile) return showProfilePicker();
   state.me = me.profile;
   startPlaying();
+}
+
+// ================================================================ start page
+
+/** The start page: HOST (a VIP opens a lobby for the TV) or JOIN (enter a lobby code). */
+function showLanding(room: string | null = null) {
+  setHeader(false);
+  emoteBar.classList.add('hidden');
+  history.replaceState(null, '', '/');
+  const join = () => {
+    // still in an open lobby: straight back into it
+    if (room) {
+      history.replaceState(null, '', `/join/${room}`);
+      return boot();
+    }
+    showCodeEntry();
+  };
+  screen(h('div.p-center',
+    h('div.big-logo', t('app.name')),
+    h('div.col.landing',
+      h('button.btn.block.big.yellow.landing-btn', { onclick: join }, emojiImg('📱', 28), ` ${t('landing.join')}`),
+      room ? h('div.muted.center', t('landing.backTo', { code: room })) : h('div.muted.center', t('landing.joinHint')),
+      h('button.btn.block.big.cyan.landing-btn', { onclick: () => showHostLogin() }, emojiImg('📺', 28), ` ${t('landing.host')}`),
+      h('div.muted.center', t('landing.hostHint'))),
+    h('button.btn.block.ghost.demo-btn', { onclick: showDemoPicker }, emojiImg('🎬', 20), t('demo.watch'))));
+}
+
+// ================================================================ host login
+
+/** HOST: pick your VIP profile – a host login that is still valid needs no PIN. */
+async function showHostLogin() {
+  setHeader(false);
+  emoteBar.classList.add('hidden');
+  screen(h('div.muted.blink.center', t('common.loading')));
+  const r = await call('GET', '/api/host/vips');
+  const vips = (r.vips || []) as PublicProfile[];
+  const list = h('div.profile-list');
+  for (const p of vips) {
+    const current = p.id === r.current;
+    list.append(h('button.card.profile-item', { onclick: () => (current ? openLobbyAs(p) : showHostPin(p)) },
+      faceEl(p, 44), h('span', p.name),
+      current ? h('span.chip.host-current', t('host.loggedIn')) : h('span.vip-star', { title: 'VIP' }, emojiImg('⭐', 18))));
+  }
+  if (!vips.length) list.append(h('div.muted', t('host.noVips')));
+  screen(h('div.col',
+    h('h2', emojiImg('📺', 22), ` ${t('host.title')}`),
+    h('div.muted', t('host.hint')),
+    list,
+    h('button.btn.block.ghost', { onclick: () => showLanding() }, t('common.back'))));
+}
+
+/** Logs in as the VIP (with the PIN, unless the session is still valid) and opens a new lobby. */
+async function openLobbyAs(p: PublicProfile, pin?: string): Promise<{ ok: boolean; error?: string; retry?: number }> {
+  const r = await call('POST', '/api/host/login', { id: p.id, pin });
+  if (!r.ok) return r;
+  const l = await call('POST', '/api/host/lobby');
+  if (!l.ok) {
+    toast(t('errors.generic'), { cls: 'err' });
+    return l;
+  }
+  location.href = `/host/${l.code}`;
+  return l;
+}
+
+function showHostPin(p: PublicProfile) {
+  const pin = h('input.input.code-input', { type: 'password', inputmode: 'numeric', maxlength: '8', placeholder: '••••', autocomplete: 'current-password' });
+  const err = h('div.err');
+  const submit = async () => {
+    err.textContent = '';
+    const r = await openLobbyAs(p, pin.value);
+    if (!r.ok) {
+      err.textContent = r.error === 'locked' || r.error === 'too_many'
+        ? t('player.pinLocked', { min: Math.max(1, Math.ceil((r.retry || 60) / 60)) })
+        : t('player.badPin');
+      pin.value = '';
+      vibrate(120);
+    }
+  };
+  pin.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+  screen(h('div.col',
+    h('h2', emojiImg('📺', 22), ` ${t('host.title')}`),
+    h('div.vip-who', faceEl(p, 56), h('b', p.name)),
+    h('label.lbl', t('player.pin')), pin,
+    err,
+    h('button.btn.block.yellow', { onclick: submit }, t('host.open')),
+    h('button.btn.block.ghost', { onclick: () => showHostLogin() }, t('common.back'))));
+  setTimeout(() => pin.focus(), 100);
 }
 
 // =============================================================== code entry
@@ -145,7 +239,7 @@ function showCodeEntry(error: string | null = null, prefill = '') {
       err,
       h('button.btn.block.yellow', { onclick: submit }, t('player.join')),
       h('div.muted', t('player.codeHint'))),
-    h('button.btn.block.ghost.demo-btn', { onclick: showDemoPicker }, emojiImg('🎬', 20), t('demo.watch'))));
+    h('button.btn.block.ghost', { onclick: () => showLanding() }, t('common.back'))));
   setTimeout(() => input.focus(), 100);
 }
 
@@ -167,7 +261,7 @@ async function showDemoPicker() {
     h('h2', emojiImg('🎬', 22), ` ${t('demo.title')}`),
     h('div.muted', t('demo.hint')),
     list,
-    h('button.btn.block.ghost', { onclick: () => showCodeEntry() }, t('common.back'))));
+    h('button.btn.block.ghost', { onclick: () => showLanding() }, t('common.back'))));
 }
 
 interface DemoGame {

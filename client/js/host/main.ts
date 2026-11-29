@@ -7,7 +7,7 @@ import { mountLobby } from './lobby.js';
 import { mountPodium, mountStats } from './results.js';
 import { confirmBtn } from '../common/ui.js';
 import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
-import type { AchievementMsg, AdminProfile, Emote, HostRoomMsg, HostToServer, HostView, RoomPlayer, SchemaField, ServerToHost, Settings } from '/shared/protocol.js';
+import type { AchievementMsg, Emote, HostRoomMsg, HostToServer, HostView, RoomPlayer, SchemaField, ServerToHost, Settings } from '/shared/protocol.js';
 
 /** A mounted TV screen: the lobby, a game, the podium … (every hook is optional). */
 export interface HostScreen {
@@ -17,7 +17,6 @@ export interface HostScreen {
   reactions?: boolean;
   onSettings?(m: { gameId: string; schema: SchemaField[]; values: Settings | null }): void;
   onSettingsChanged?(gameId: string): void;
-  onProfiles?(list: AdminProfile[]): void;
 }
 
 await loadI18n();
@@ -31,19 +30,39 @@ const state = {
   started: false,
   connected: false,
   closed: false,
-  // every TV has its own lobby; its code is the address (/ABCDE) – a reload returns to it
-  code: (location.pathname.match(/^\/([A-Za-z]{5})$/)?.[1] || '').toUpperCase() || null,
+  // every lobby has its own address (/host/ABCDE) – a reload returns to it
+  code: (location.pathname.match(/^\/host\/([A-Za-z]{5})$/)?.[1] || '').toUpperCase() || null,
 };
 
+// without a lobby in the address: open one on the start page (HOST)
+if (!state.code) location.replace('/?host');
+
 const ws = connect<ServerToHost, HostToServer>(onMessage, {
+  path: '/ws/host',
   query: () => (state.code ? `room=${state.code}` : ''),
   onOpen: () => { state.connected = true; },
   onClose: () => {
     if (state.connected) toast(t('common.reconnecting'), { cls: 'err', ms: 2000 });
     state.connected = false;
   },
-  onFinal: () => showClosed(),
+  onFinal: (code) => {
+    // the host login expired (or the VIP status was removed): log in again on the start page
+    if (code === 4401) return location.replace('/?host');
+    if (code === 4403) return showForeign();
+    showClosed();
+  },
 });
+
+/** The lobby belongs to another VIP. */
+function showForeign() {
+  state.closed = true;
+  current.inst?.destroy?.();
+  current = { key: 'closed', inst: {} };
+  clear(app).append(h('div.screen.center-screen.closed-screen',
+    h('div.logo', t('app.name')),
+    h('h2', t('lobby.notYours')),
+    h('button.btn.big.yellow', { onclick: () => { location.href = '/?host'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
+}
 
 /** The lobby was closed (here or from a VIP phone): offer a new one. */
 function showClosed() {
@@ -55,7 +74,7 @@ function showClosed() {
   clear(app).append(h('div.screen.center-screen.closed-screen',
     h('div.logo', t('app.name')),
     h('h2', t('lobby.closed')),
-    h('button.btn.big.yellow', { onclick: () => { location.href = '/'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
+    h('button.btn.big.yellow', { onclick: () => { location.href = '/?host'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
 }
 
 /** API handed to screens and game modules */
@@ -226,7 +245,7 @@ function onMessage(m: ServerToHost) {
       // the address bar shows the lobby code
       if (m.code && m.code !== state.code) {
         state.code = m.code;
-        history.replaceState(null, '', `/${m.code}`);
+        history.replaceState(null, '', `/host/${m.code}`);
       }
       state.room = m;
       // somebody changed their look (e.g. new hat mid-game): repaint their avatars in place
@@ -246,9 +265,6 @@ function onMessage(m: ServerToHost) {
       break;
     case 'settingsChanged':
       current.inst?.onSettingsChanged?.(m.gameId);
-      break;
-    case 'profiles':
-      current.inst?.onProfiles?.(m.list);
       break;
     case 'emote':
       spawnEmote(m);

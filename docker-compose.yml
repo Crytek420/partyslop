@@ -1,6 +1,8 @@
 # Beispiel – ein Container, zwei Ports:
-#   8080 = Spieler (darf ins Internet, z.B. über Reverse Proxy)
-#   8081 = Host/Admin (NUR im LAN freigeben!)
+#   8080 = App: Startseite (HOSTEN / MITSPIELEN), Handys, Host-Bildschirme der VIPs
+#          (darf ins Internet, z.B. über Reverse Proxy)
+#   8081 = Admin-Seite: Profile, VIPs, offene Lobbys, Version (NUR im LAN freigeben!)
+# Erster Start: auf der Admin-Seite einen VIP anlegen, dann auf :8080 → Hosten.
 services:
   partypack:
     image: ghcr.io/teasit/partypack:main
@@ -8,7 +10,7 @@ services:
     restart: unless-stopped
     ports:
       - "8080:8080"
-      # Host-Port nur an die LAN-IP des Servers binden (Beispiel-IP anpassen)
+      # Admin-Port nur an die LAN-IP des Servers binden (Beispiel-IP anpassen)
       # oder gar nicht weiterleiten, wenn der Router Port 8081 nicht freigibt.
       - "192.168.1.10:8081:8081"
       # HTTPS für Handys (Karaoke-Mikrofon), siehe HTTPS_PORT

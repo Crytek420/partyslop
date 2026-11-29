@@ -60,8 +60,9 @@ music.init().catch((e) => console.error('[music]', e));
 const servers: (http.Server | https.Server)[] = [];
 for (const [role, port] of [['player', config.playerPort], ['host', config.hostPort]] as const) {
   const server = http.createServer(createApp(role, deps));
-  attachWs(server, role, deps);
-  server.listen(port, () => console.log(`[partypack] ${role === 'host' ? 'Host (nur LAN)' : 'Spieler'} auf Port ${port}`));
+  // websockets (phones, host screens, demo) only on the player port – the admin page polls
+  if (role === 'player') attachWs(server, role, deps);
+  server.listen(port, () => console.log(`[partypack] ${role === 'host' ? 'Admin (nur LAN)' : 'Spieler & Host'} auf Port ${port}`));
   servers.push(server);
 }
 if (config.httpsPort) {
@@ -71,7 +72,7 @@ if (config.httpsPort) {
   server.listen(config.httpsPort, () => console.log(`[partypack] Spieler (HTTPS) auf Port ${config.httpsPort}`));
   servers.push(server);
 }
-console.log(`[partypack] Host-Bildschirm öffnen: http://<server>:${config.hostPort}/ (jede Lobby hat ihre eigene Adresse)`);
+console.log(`[partypack] Lobby öffnen: http://<server>:${config.playerPort}/ → HOST (VIP-Login) · Admin: http://<server>:${config.hostPort}/ (Version ${config.version})`);
 
 function shutdown() {
   console.log('[partypack] Beende…');

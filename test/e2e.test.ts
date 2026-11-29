@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { loadSets } from '../server/games/quiz/questions.ts';
-import { ROOT, startServer, Client, req, newDevice as newDev, setupTable as setupTab, type Msg, type TestServer } from './helpers.ts';
+import { ROOT, startServer, Client, req, openHost, hostCookie, newDevice as newDev, setupTable as setupTab, type Msg, type TestServer } from './helpers.ts';
 
 let srv: TestServer;
 let P: string;
@@ -75,26 +75,30 @@ test('static files & i18n are served', async () => {
   const player = await req('GET', `${P}/`);
   assert.equal(player.status, 200);
   assert.match(player.text, /js\/player\/main\.js/);
-  const host = await req('GET', `${H}/`);
-  assert.match(host.text, /js\/host\/main\.js/);
+  // the admin port serves the admin page, the host screen lives on the player port (/host/<code>)
+  const admin = await req('GET', `${H}/`);
+  assert.match(admin.text, /js\/admin\/main\.js/);
+  assert.match((await req('GET', `${P}/host/ABCDE`)).text, /js\/host\/main\.js/);
   assert.equal((await req('GET', `${P}/fonts/press-start-2p-latin-400-normal.woff2`)).status, 200);
-  assert.equal((await req('GET', `${P}/host.html`)).status, 404, 'host page not on player port');
-  assert.equal((await req('GET', `${P}/js/host/main.js`)).status, 404);
-  assert.equal((await req('GET', `${H}/js/host/main.js`)).status, 200);
+  assert.equal((await req('GET', `${P}/admin.html`)).status, 404, 'admin page not on player port');
+  assert.equal((await req('GET', `${P}/js/admin/main.js`)).status, 404);
+  assert.equal((await req('GET', `${H}/js/admin/main.js`)).status, 200);
+  assert.equal((await req('GET', `${P}/js/host/main.js`)).status, 200);
   assert.equal((await req('GET', `${P}/games/quiz/player.js`)).status, 200);
   assert.equal((await req('GET', `${P}/../package.json`)).status, 404);
   assert.equal((await req('GET', `${P}/%2e%2e/package.json`)).status, 404);
   const i18n = (await req('GET', `${P}/i18n.json`)).json;
   assert.equal(i18n.quiz.name, 'Schätzomat');
   assert.equal(i18n.app.name, 'PARTYPACK');
-  // host-only API must not exist on the player port
-  assert.notEqual((await req('GET', `${P}/api/host/qr.svg?url=x`)).status, 200);
-  const qr = await req('GET', `${H}/api/host/qr.svg?url=${encodeURIComponent('http://x:8080/?k=ABCDE')}`);
+  // the QR code needs a host login
+  assert.equal((await req('GET', `${P}/api/host/qr.svg?url=x`)).status, 401);
+  const { cookie } = await hostCookie(srv);
+  const qr = await req('GET', `${P}/api/host/qr.svg?url=${encodeURIComponent('http://x:8080/join/ABCDE')}`, { cookie });
   assert.match(qr.text, /<svg/);
 });
 
 test('full game flow', { timeout: 60_000 }, async () => {
-  const host = new Client(`ws://127.0.0.1:${HP}/ws`);
+  const host = await openHost(srv);
   await host.opened;
   const room = await host.wait((m) => m.t === 'room');
   assert.match(room.code, /^[A-Z]{5}$/);
@@ -265,11 +269,13 @@ test('full game flow', { timeout: 60_000 }, async () => {
 
   // --- lost cookie: new device sees only offline profiles and can claim one
   const c4 = await newDevice(room.code);
-  let free = (await req('GET', `${P}/api/profiles/free`, { cookie: c4 })).json.profiles;
+  // (the VIP that hosts is listed too – it doesn't play)
+  const players = (list: Msg[]) => list.filter((p) => !p.vip);
+  let free = players((await req('GET', `${P}/api/profiles/free`, { cookie: c4 })).json.profiles);
   assert.equal(free.length, 0, 'all profiles online');
   ws3.close();
   await host.wait((m) => m.t === 'room' && m.players.filter((p) => p.online).length === 2, 3000, 'cleo offline');
-  free = (await req('GET', `${P}/api/profiles/free`, { cookie: c4 })).json.profiles;
+  free = players((await req('GET', `${P}/api/profiles/free`, { cookie: c4 })).json.profiles);
   assert.deepEqual(free.map((p) => p.id), [p3.id]);
   const claim = await req('POST', `${P}/api/profile/claim`, { cookie: c4, body: { id: p3.id } });
   assert.equal(claim.json.profile.name, 'Cleoscript');
@@ -407,12 +413,15 @@ test('song quiz: timeline mode with local files, tokens, buying', { timeout: 90_
     assert.equal(d.startAt, 0);
     const song = byFile.get(decodeURIComponent(d.source.url.split('/').pop()));
     if (round === 1) {
-      const audio = await fetch(`${H}${d.source.url}`, { headers: { Range: 'bytes=0-99' } });
+      // songs only for host screens (a VIP's host login)
+      const { cookie } = await hostCookie(srv);
+      const audio = await fetch(`${P}${d.source.url}`, { headers: { Range: 'bytes=0-99', Cookie: cookie } });
       assert.equal(audio.status, 206);
       assert.equal(audio.headers.get('content-type'), 'audio/wav');
       assert.equal((await audio.arrayBuffer()).byteLength, 100);
-      assert.equal((await fetch(`${P}${d.source.url}`)).status, 404, 'songs are not served on the player port');
-      assert.equal((await fetch(`${H}/media/songs/..%2F..%2Fetc%2Fpasswd`)).status, 404);
+      assert.equal((await fetch(`${P}${d.source.url}`)).status, 401, 'songs are not served to phones');
+      assert.equal((await fetch(`${H}${d.source.url}`)).status, 404, 'nor on the admin port');
+      assert.equal((await fetch(`${P}/media/songs/..%2F..%2Fetc%2Fpasswd`, { headers: { Cookie: cookie } })).status, 404);
     }
     for (const [i, ph] of phones.entries()) {
       const v = (await ph.ws.wait((m) => m.t === 'view' && m.view?.data?.screen === 'place' && m.view.data.round === round, 5000, 'place')).view.data;

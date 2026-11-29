@@ -6,8 +6,11 @@ export const serverNow = () => Date.now() + offset;
 /** Updates the clock offset from a server message's `now` (for sockets not made with connect). */
 export const syncClock = (now: number | undefined) => { if (now) offset = now - Date.now(); };
 
-/** Close codes that end the connection for good: 4001 profile, 4002 auth, 4003 idle, 4004 lobby closed. */
-export const FINAL_CODES = [4001, 4002, 4003, 4004];
+/**
+ * Close codes that end the connection for good: 4001 profile, 4002 auth, 4003 idle, 4004 lobby
+ * closed, 4401 host login needed, 4403 the lobby belongs to another VIP.
+ */
+export const FINAL_CODES = [4001, 4002, 4003, 4004, 4401, 4403];
 
 export interface ConnectOptions {
   onOpen?: () => void;
@@ -15,6 +18,8 @@ export interface ConnectOptions {
   /** the server ended the connection for good (see FINAL_CODES) */
   onFinal?: (code: number, reason: string) => void;
   query?: (() => string | null) | null;
+  /** websocket path (default /ws; host screens use /ws/host) */
+  path?: string;
 }
 
 export interface Connection<Out> {
@@ -26,7 +31,7 @@ export interface Connection<Out> {
  * Auto-reconnecting websocket. `query()` returns the query string (e.g. "room=ABCDE") – asked
  * on every (re)connect. In: what the server sends, Out: what we send.
  */
-export function connect<In extends { now?: number }, Out = unknown>(onMsg: (m: In) => void, { onOpen, onClose, onFinal, query = null }: ConnectOptions = {}): Connection<Out> {
+export function connect<In extends { now?: number }, Out = unknown>(onMsg: (m: In) => void, { onOpen, onClose, onFinal, query = null, path = '/ws' }: ConnectOptions = {}): Connection<Out> {
   let ws: WebSocket;
   let retry = 0;
   let stopped = false;
@@ -34,7 +39,7 @@ export function connect<In extends { now?: number }, Out = unknown>(onMsg: (m: I
 
   function open() {
     const q = query?.();
-    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws${q ? `?${q}` : ''}`);
+    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${path}${q ? `?${q}` : ''}`);
     ws.onopen = () => {
       retry = 0;
       while (queue.length) ws.send(queue.shift()!);

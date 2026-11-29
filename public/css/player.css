@@ -156,3 +156,9 @@ h3 { font-size: 12px; color: var(--cyan); margin-top: 18px; }
 .shop-item.mystery { opacity: .75; }
 .shop-q { font-size: 3rem; line-height: 4.5rem; color: #8f7fc8; text-align: center; }
 .result-gold { display: flex; align-items: center; gap: .4rem; font-size: 1.4rem; color: var(--yellow); }
+
+/* start page: HOST / JOIN */
+.landing { width: 100%; max-width: 420px; gap: 10px; }
+.landing-btn { justify-content: center; align-items: center; gap: 10px; }
+.landing-btn + .muted { margin-bottom: 14px; }
+.profile-item .host-current { margin-left: auto; background: var(--green); color: var(--line); font-size: .8em; }

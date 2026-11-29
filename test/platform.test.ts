@@ -1,7 +1,7 @@
 // End-to-end tests of the platform features: VIP profiles (PIN, remote control), teams, audience.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startServer, setupTable, Client, req, newDevice, schemaOf } from './helpers.ts';
+import { startServer, setupTable, Client, req, newDevice, schemaOf, openHost, setVip } from './helpers.ts';
 import { balanceTeams, shuffleTeams } from '../server/teams.ts';
 import { hashPin, verifyPin } from '../server/auth.ts';
 import fs from 'node:fs';
@@ -48,9 +48,10 @@ test('PIN hashing', () => {
 test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, async () => {
   const { host, phones, room } = await setupTable(srv, ['Vera', 'Nils']);
   const [vera, nils] = phones;
-  host.send({ t: 'setVip', id: vera.pid, pin: '12' });
-  assert.equal((await host.wait((m) => m.t === 'error')).key, 'admin.badPin');
-  host.send({ t: 'setVip', id: vera.pid, pin: '2468' });
+  // VIPs are made on the admin page
+  assert.equal((await setVip(srv, vera.pid, '12')).status, 400, 'PIN too short');
+  assert.equal((await setVip(srv, 'nobody', '2468')).status, 404);
+  assert.equal((await setVip(srv, vera.pid, '2468')).status, 200);
   const r = await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === vera.pid)?.vip, 3000, 'vip flag');
   assert.ok(r.players.find((p) => p.id === vera.pid).vip);
   // the VIP phone gets the remote data (code, games), normal phones don't
@@ -147,7 +148,7 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   assert.equal(ok.json.profile.id, vera.pid);
   assert.equal(ok.json.profile.vip, true);
   // removing VIP makes the profile normal again
-  host.send({ t: 'setVip', id: vera.pid, pin: null });
+  assert.equal((await setVip(srv, vera.pid, null)).status, 200);
   await host.wait((m) => m.t === 'room' && m.players.every((p) => !p.vip), 3000, 'vip removed');
   nils.ws.close();
   host.close();
@@ -156,7 +157,7 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
 test('VIP PIN guessing locks the profile', async () => {
   const { host, phones } = await setupTable(srv, ['Karla']);
   const [karla] = phones;
-  host.send({ t: 'setVip', id: karla.pid, pin: '9753' });
+  await setVip(srv, karla.pid, '9753');
   await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === karla.pid)?.vip, 3000, 'vip');
   karla.ws.close();
   const dev = karla.cookie;
@@ -314,7 +315,7 @@ test('emotes carry emotions for the avatars', async () => {
   assert.equal(imageEmoteEmotion('party parrot'), null);
   assert.equal(imageEmoteName('angry/grr@angry'), 'grr');
   // the room sends them to the TV (EMOTES in the tests: 😂,🔥)
-  const host = new Client(`ws://127.0.0.1:${srv.HP}/ws`);
+  const host = await openHost(srv);
   await host.opened;
   const room = await host.wait((m) => m.t === 'room');
   assert.deepEqual(room.emotes.map((e) => e.emotion), ['laughing', 'proud']);
