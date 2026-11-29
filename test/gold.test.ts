@@ -37,6 +37,8 @@ test('a finished game pays out gold (from 2 players)', { timeout: 60_000 }, asyn
   const q = await phones[0].ws.game('question');
   phones[0].ws.send({ t: 'game', a: 'answer', value: 1 });
   phones[1].ws.send({ t: 'game', a: 'answer', value: 2 });
+  // both answers are in (the reveal comes by itself once everybody answered) – only then skip on
+  await host.game('reveal', (d) => d.guesses.length === 2, 8000, 'reveal with both answers');
   for (let i = 0; i < 4 && !host.msgs.some((m) => m.view?.screen === 'podium'); i++) {
     host.send({ t: 'next' });
     await new Promise((r) => setTimeout(r, 400));
