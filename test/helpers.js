@@ -40,6 +40,9 @@ export async function startServer({ env = {}, prepare = null } = {}) {
       YTDLP_PATH: '/nonexistent/yt-dlp',
       MUSIC_PRELOAD: '0',
       AUTH_LIMIT: '40',
+      // test clients don't send heartbeats – idle detection is tested separately
+      IDLE_TIMEOUT: '0',
+      AWAY_TIMEOUT: '0',
       ...env,
     },
     stdio: ['ignore', 'pipe', 'pipe'],

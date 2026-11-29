@@ -70,7 +70,8 @@ export function createRemote({ send, room }) {
         h('div.remote-code', h('span.muted', t('lobby.code')), h('b', r.vip.code),
           h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode'))),
         h('h3', t('lobby.chooseGame')), games, teamTools,
-        h('h3', t('lobby.settings')), form, startBtn);
+        h('h3', t('lobby.settings')), form, startBtn,
+        confirmBtn('btn.block.red', t('lobby.close'), () => vip({ t: 'closeLobby' })));
     } else if (r.phase === 'game') {
       body.append(
         h('button.btn.block.cyan', { onclick: () => vip({ t: 'next' }) }, t('game.skip')),

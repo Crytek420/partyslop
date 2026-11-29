@@ -64,17 +64,23 @@ function screen(...children) {
 // ===================================================================== boot
 
 async function boot() {
+  // the lobby code comes from the address (/ABCDE, e.g. from the QR code) or ?k=ABCDE
   const params = new URLSearchParams(location.search);
-  const k = params.get('k');
+  const k = (location.pathname.match(/^\/([A-Za-z]{5})$/)?.[1] || params.get('k') || '').toUpperCase() || null;
   let me = await call('GET', '/api/me');
   let codeError = null;
-  if (!me.authed && k) {
+  if (k && (!me.authed || me.room !== k)) {
     const r = await call('POST', '/api/auth', { code: k });
     if (r.ok) me = await call('GET', '/api/me');
     else codeError = r.error;
   }
-  if (k) history.replaceState(null, '', '/');
-  if (!me.authed) return showCodeEntry(codeError);
+  if (!me.authed) {
+    history.replaceState(null, '', '/');
+    return showCodeEntry(codeError);
+  }
+  // the address bar shows the lobby
+  state.code = me.room;
+  history.replaceState(null, '', `/${me.room}`);
   state.emotes = me.emotes || [];
   state.palette = me.palette || [];
   if (!me.profile) return showProfilePicker();
@@ -458,16 +464,54 @@ function startPlaying() {
   state.view = null;
   screen(h('div.muted.blink.center', t('common.connecting')));
   state.ws?.close();
+  state.idle = false;
   state.ws = connect(onMessage, {
+    query: () => (state.code ? `room=${state.code}` : ''),
+    onOpen: () => sendHeartbeat(),
     onClose: () => toast(t('common.reconnecting'), { cls: 'err', ms: 1500 }),
-    onFinal: (code) => {
+    onFinal: (code, reason) => {
       state.ws = null;
-      if (code === 4002) {
-        toast(t('player.kicked'), { cls: 'err' });
+      if (code === 4003) showIdle();
+      else if (code === 4004) {
+        toast(t('player.lobbyClosed'), { cls: 'err' });
+        history.replaceState(null, '', '/');
+        showCodeEntry();
+      } else if (code === 4002) {
+        toast(t(reason === 'other_lobby' ? 'player.otherLobby' : 'player.kicked'), { cls: 'err' });
         showCodeEntry();
       } else showProfilePicker();
     },
   });
+}
+
+// ------------------------------------------------------------------ presence
+// Heartbeats tell the server that this phone is really there (and whether the app is visible).
+// A phone that sleeps or stays in the background too long is taken out of the lobby.
+function sendHeartbeat() {
+  state.ws?.send({ t: 'hb', v: document.visibilityState === 'visible' });
+}
+setInterval(sendHeartbeat, 10_000);
+document.addEventListener('visibilitychange', () => {
+  sendHeartbeat();
+  // back from the background after being taken out: rejoin right away
+  if (document.visibilityState === 'visible' && state.idle) rejoin();
+});
+
+function rejoin() {
+  if (!state.idle) return;
+  state.idle = false;
+  boot();
+}
+
+function showIdle() {
+  state.idle = true;
+  setHeader(false);
+  emoteBar.classList.add('hidden');
+  screen(h('div.p-center',
+    emojiImg('💤', 80),
+    h('h2', t('player.idleTitle')),
+    h('div.muted', t('player.idleText')),
+    h('button.btn.big.yellow', { onclick: rejoin }, t('player.rejoin'))));
 }
 
 const looks = (p) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.build, p?.vip, p?.faces, p?.equip, p?.title]);

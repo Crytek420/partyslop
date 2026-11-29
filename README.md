@@ -95,10 +95,20 @@ The host port is protected twice:
 1. Only publish it on your LAN interface (`-p 192.168.1.10:8081:8081`) and don't forward it in your router.
 2. The app itself rejects host requests from non-private IP addresses (`HOST_ALLOW`).
 
-Players authenticate with the **room code** shown on the host screen (5 letters, a new one on
-each server start or via the "Neuer Code" button) or with the QR code, which contains the code.
-After that, a long-lived HttpOnly cookie identifies the device. Code attempts are rate-limited.
-In the admin dialog the host can sign out single profiles or **all devices**.
+**Lobbies:** every TV that opens the host page gets its own lobby – several game nights can run
+on one server at the same time. The 5-letter **lobby code** is the lobby's address: the TV shows
+`http://<server>:8081/ABCDE` in its address bar (a reload returns to the same lobby, even after a
+server restart) and the QR code leads phones to `http://<server>:8080/ABCDE`. Players can also
+type the code. After that, a long-lived HttpOnly cookie identifies the device (one lobby at a
+time). Code attempts are rate-limited. "Neuer Code" gives the lobby a new code (paired phones
+stay), **"Lobby schließen"** ends it: all phones go back to the code entry. Lobbies nobody is
+connected to are closed after 30 minutes. In the admin dialog the host can sign out single
+profiles or all devices of the lobby.
+
+**Idle detection:** phones send a heartbeat every 10 seconds. Outside of a running game (lobby,
+podium, audience) a phone that stops answering (`IDLE_TIMEOUT`, e.g. it fell asleep) or stays in
+the background (`AWAY_TIMEOUT`) is taken out of the lobby – it rejoins by itself when it's back.
+Players of a running game are never taken out (locking the phone while waiting is fine).
 
 ### Environment variables
 
@@ -118,6 +128,8 @@ In the admin dialog the host can sign out single profiles or **all devices**.
 | `YTDLP_ARGS` | – | Extra yt-dlp arguments, e.g. `--extractor-args youtube:player_client=web`. |
 | `PUID` / `PGID` | `1000` / `1000` | User/group the server runs as. On start the container makes `/data` and `/music` belong to them. **Unraid: `99` / `100`** (nobody:users). Don't combine with `--user`. |
 | `FACE_LOOKUP` | `1` | Fetch pictures from Wikipedia (once, cached in `/data/cache`): faces for „Wer bin ich?“ and photos for the Kartenraten photo mode. `0` = no internet lookups; figures without a local picture get a plain head, places are shown by name. |
+| `IDLE_TIMEOUT` | `30` | Seconds without a heartbeat after which a phone leaves the lobby (`0` = never). |
+| `AWAY_TIMEOUT` | `120` | Seconds in the background (app not visible) after which a phone leaves the lobby (`0` = never). |
 | `DEMO` | `1` | Demo mode on the join page: watch bots play a 60 s demo of a game without a room code. `0` switches it off. |
 | `DEMO_STARTS` | `8` | Demo starts per minute and IP (at most 4 demos run at the same time, one per IP). |
 | `CONTENT_DIR` | `/content` | Folder with your own content for the newer games (one sub folder per game, see [Content files](#content-files-of-the-newer-games)). |

@@ -67,7 +67,10 @@
     "vip": "VIP – steuert per Handy",
     "watching": "schaut nur zu",
     "audience": "Zuschauer",
-    "playerRange": "{min}–{max} Spieler"
+    "playerRange": "{min}–{max} Spieler",
+    "close": "Lobby schließen",
+    "closed": "Diese Lobby wurde geschlossen.",
+    "openNew": "Neue Lobby öffnen"
   },
   "admin": {
     "title": "Profile verwalten",
@@ -195,7 +198,12 @@
       "slim": "Schlank",
       "normal": "Normal",
       "fat": "Kräftig"
-    }
+    },
+    "lobbyClosed": "Die Lobby wurde geschlossen.",
+    "idleTitle": "Du warst eine Weile weg",
+    "idleText": "Damit nur echte Mitspieler in der Lobby stehen, wurdest du kurz rausgenommen.",
+    "rejoin": "Zurück in die Lobby",
+    "otherLobby": "Du bist jetzt in einer anderen Lobby."
   },
   "editor": {
     "title": "Gesicht ausschneiden",

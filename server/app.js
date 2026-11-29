@@ -68,8 +68,11 @@ function notFound(res) {
   res.end('Nicht gefunden');
 }
 
+/** /ABCDE – the address of a lobby (host screen and phones). */
+const LOBBY_PATH = /^\/[A-Za-z]{5}$/;
+
 export function createApp(role, deps) {
-  const { config, room, media, i18n } = deps;
+  const { config, media, i18n } = deps;
   return async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
@@ -81,7 +84,7 @@ export function createApp(role, deps) {
         return;
       }
       if (req.method === 'GET' || req.method === 'HEAD') {
-        if (p === '/' || p === '/index.html') return void serveFile(res, path.join(PUBLIC, role === 'host' ? 'host.html' : 'player.html'));
+        if (p === '/' || p === '/index.html' || LOBBY_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, role === 'host' ? 'host.html' : 'player.html'));
         if (p === '/i18n.json') return sendJson(res, 200, i18n.bundle());
         if (p === '/healthz') return sendJson(res, 200, { ok: true });
         // songs only on the LAN-only host port
@@ -114,16 +117,21 @@ export function createApp(role, deps) {
 }
 
 async function playerApi(req, res, p, deps, ip, query = new URLSearchParams()) {
-  const { auth, store, media, room, shop } = deps;
+  const { auth, store, media, rooms, shop } = deps;
+  // profile helpers work across all lobbies
+  const room = rooms;
   const m = req.method;
   const dev = auth.device(req);
 
   if (p === '/api/me' && m === 'GET') {
-    if (!dev) return sendJson(res, 200, { authed: false });
+    // a device counts as signed in while the lobby it joined is open
+    const lobby = dev?.rec.room ? rooms.get(dev.rec.room) : null;
+    if (!dev || !lobby) return sendJson(res, 200, { authed: false });
     dev.rec.lastSeen = Date.now();
     const prof = store.profile(dev.rec.profileId);
     return sendJson(res, 200, {
       authed: true,
+      room: lobby.code,
       profile: prof ? room.publicProfile(prof) : null,
       emotes: media.emotes,
       palette: PALETTE,
@@ -137,9 +145,16 @@ async function playerApi(req, res, p, deps, ip, query = new URLSearchParams()) {
     if (auth.limited(ip)) return sendJson(res, 429, { error: 'too_many' });
     const body = await readJson(req);
     const code = String(body.code || '').toUpperCase().replace(/[^A-Z]/g, '');
-    if (!code || code !== room.code) return sendJson(res, 403, { error: 'bad_code' });
-    if (dev) return sendJson(res, 200, { ok: true });
-    return sendJson(res, 200, { ok: true }, { 'Set-Cookie': auth.issue(req) });
+    const lobby = code && rooms.get(code);
+    if (!lobby) return sendJson(res, 403, { error: 'bad_code' });
+    if (dev) {
+      // the device switches to this lobby (a profile can only be in one lobby at a time)
+      if (dev.rec.room !== lobby.code && dev.rec.profileId) rooms.disconnectProfile(dev.rec.profileId, 4002, 'other_lobby');
+      dev.rec.room = lobby.code;
+      store.save();
+      return sendJson(res, 200, { ok: true, room: lobby.code });
+    }
+    return sendJson(res, 200, { ok: true, room: lobby.code }, { 'Set-Cookie': auth.issue(req, lobby.code) });
   }
 
   if (!dev) return sendJson(res, 401, { error: 'unauthorized' });

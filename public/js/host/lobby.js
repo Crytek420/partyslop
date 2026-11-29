@@ -22,6 +22,8 @@ export function mountLobby(el, api) {
   const warnEl = h('div.warn.hidden', t('lobby.localhostWarn'));
   const newCodeBtn = h('button.btn.ghost.small', { onclick: () => { audio.click(); api.send({ t: 'newCode' }); } }, t('lobby.newCode'));
   const adminBtn = h('button.btn.ghost.small', { onclick: () => openAdmin() }, emojiImg('👥', 20), t('lobby.admin'));
+  // closes this lobby: all phones are sent back to the code entry
+  const closeBtn = confirmBtn('btn.red.small', t('lobby.close'), () => api.send({ t: 'closeLobby' }));
 
   const left = h('div.left',
     h('div', h('div.logo', t('app.name')), h('div.tagline', t('app.tagline'))),
@@ -33,7 +35,7 @@ export function mountLobby(el, api) {
       h('div.code-label', t('lobby.code')),
       codeEl,
       warnEl,
-      h('div.row', newCodeBtn, adminBtn)));
+      h('div.row.wrap', newCodeBtn, adminBtn, closeBtn)));
 
   // ------------------------------------------------------------- right
   const playersGrid = h('div.players-grid');
@@ -204,7 +206,8 @@ export function mountLobby(el, api) {
       if (r.joinUrl !== lastQrUrl) {
         lastQrUrl = `${r.joinUrl}`;
       }
-      const joinWithCode = `${r.joinUrl}/?k=${r.code}`;
+      // the QR code leads straight into this lobby: <joinUrl>/<code>
+      const joinWithCode = `${r.joinUrl}/${r.code}`;
       if (qrImg.dataset.url !== joinWithCode) {
         qrImg.dataset.url = joinWithCode;
         qrImg.src = `/api/host/qr.svg?url=${encodeURIComponent(joinWithCode)}`;

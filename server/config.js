@@ -50,6 +50,10 @@ export const config = {
   ytdlpUpdate: env.YTDLP_UPDATE === '1' || env.YTDLP_UPDATE === 'true',
   /** Comma separated list of emoji emotes. */
   emotes: list(env.EMOTES, '😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀'),
+  /** Seconds without a heartbeat after which a phone leaves the lobby (0 = never). */
+  idleTimeout: int(env.IDLE_TIMEOUT, 30),
+  /** Seconds in the background (app hidden) after which a phone leaves the lobby (0 = never). */
+  awayTimeout: int(env.AWAY_TIMEOUT, 120),
   /** Demo mode on the join page (bots play a short demo of a game). DEMO=0 switches it off. */
   demo: env.DEMO !== '0' && env.DEMO !== 'false',
   /** Demo starts per minute and IP. */

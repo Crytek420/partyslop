@@ -2,7 +2,7 @@ import { WebSocketServer } from 'ws';
 import { clientIp, hostAllowed } from './util.js';
 
 export function attachWs(server, role, deps) {
-  const { config, room, auth, store } = deps;
+  const { config, auth, store } = deps;
   const wss = new WebSocketServer({ noServer: true, maxPayload: 64 * 1024 });
 
   server.on('upgrade', (req, socket, head) => {
@@ -45,6 +45,8 @@ export function attachWs(server, role, deps) {
 
       if (role === 'host') {
         ws.hostHeader = req.headers.host;
+        // the lobby in the URL (/ABCDE) – or a new one (the TV then shows its address)
+        const room = deps.rooms.forHost(url.searchParams.get('room'));
         room.addHost(ws);
         ws.on('message', handle((msg) => room.onHostMessage(ws, msg)));
         ws.on('close', () => room.removeHost(ws));
@@ -55,6 +57,11 @@ export function attachWs(server, role, deps) {
       if (!dev) return ws.close(4002, 'unauthorized');
       const pid = dev.rec.profileId;
       if (!pid || !store.profile(pid)) return ws.close(4001, 'no_profile');
+      // phones join the lobby they entered the code for
+      const code = String(url.searchParams.get('room') || dev.rec.room || '').toUpperCase();
+      const room = deps.rooms.get(code);
+      if (!room) return ws.close(4004, 'closed');
+      if (dev.rec.room !== room.code) return ws.close(4002, 'unauthorized');
       room.addPlayer(ws, pid);
       ws.on('message', handle((msg) => room.onPlayerMessage(ws, msg)));
       ws.on('close', () => room.removePlayer(ws));
@@ -70,7 +77,7 @@ export function attachWs(server, role, deps) {
       ws.isAlive = false;
       ws.ping();
     }
-  }, 25_000);
+  }, 10_000);
   iv.unref();
   return wss;
 }

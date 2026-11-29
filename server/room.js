@@ -8,7 +8,7 @@ import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.js';
 const IN_DOCKER = fs.existsSync('/.dockerenv');
 
 /** Host commands a VIP may send from their phone. */
-const VIP_COMMANDS = new Set(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'shuffleTeams', 'setTeam']);
+const VIP_COMMANDS = new Set(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'shuffleTeams', 'setTeam', 'closeLobby']);
 /** Remote commands that only the TV can execute (sound toggles). */
 const REMOTE_ONLY = new Set(['music', 'sfx']);
 
@@ -30,9 +30,15 @@ function lanAddress() {
  * (see server/games/README.md).
  */
 export class Room {
-  constructor(deps) {
+  /**
+   * @param deps shared services (store, games, i18n, …); `manager` is the RoomManager (null for demo rooms)
+   * @param code the lobby code (also the URL: /<code>)
+   */
+  constructor(deps, code = genCode(), manager = null) {
     this.d = deps; // { store, media, games, i18n, config, auth, achievements }
-    this.code = genCode();
+    this.code = code;
+    this.manager = manager;
+    this.lastActive = Date.now();
     this.hosts = new Set();
     this.socks = new Map(); // profileId -> Set<ws>
     this.phase = 'lobby'; // lobby | game | podium | stats
@@ -239,6 +245,10 @@ export class Room {
 
   addPlayer(ws, pid) {
     ws.pid = pid;
+    // idle detection (see RoomManager.sweep): phones send heartbeats with their visibility
+    ws.lastHb = Date.now();
+    ws.hiddenSince = null;
+    this.lastActive = Date.now();
     let set = this.socks.get(pid);
     const fresh = !set;
     if (!set) this.socks.set(pid, (set = new Set()));
@@ -314,8 +324,13 @@ export class Room {
         this.toLobby();
         break;
       case 'newCode':
-        this.code = genCode();
+        // the code is also the lobby's address – the manager re-registers it
+        if (this.manager) this.manager.rekey(this);
+        else this.code = genCode();
         this.broadcastRoom();
+        break;
+      case 'closeLobby':
+        this.manager?.close(this);
         break;
       case 'profiles':
         this.sendProfiles(ws);
@@ -339,9 +354,11 @@ export class Room {
         for (const h of this.hosts) this.sendProfiles(h);
         break;
       case 'revokeAll':
-        auth.revokeAll();
+        // signs out every device of this lobby (they need the new code to come back)
+        auth.revokeRoom(this.code);
         for (const pid of [...this.socks.keys()]) this.disconnectProfile(pid, 4002, 'revoked');
-        this.code = genCode();
+        if (this.manager) this.manager.rekey(this);
+        else this.code = genCode();
         this.broadcastRoom();
         break;
       case 'setVip': {
@@ -414,7 +431,14 @@ export class Room {
 
   onPlayerMessage(ws, msg) {
     const pid = ws.pid;
+    ws.lastHb = Date.now();
+    this.lastActive = ws.lastHb;
     switch (msg.t) {
+      case 'hb':
+        // heartbeat: is the app in the foreground?
+        if (msg.v === false) ws.hiddenSince ??= Date.now();
+        else ws.hiddenSince = null;
+        break;
       case 'emote': {
         if (!this.d.media.emotes.some((e) => e.id === msg.id)) return;
         const now = Date.now();

@@ -42,10 +42,13 @@ export class Auth {
     return a.n > (Number(process.env.AUTH_LIMIT) || 10);
   }
 
-  /** Creates a new device token and returns the Set-Cookie header value. */
-  issue(req) {
+  /**
+   * Creates a new device token and returns the Set-Cookie header value.
+   * `room` is the lobby the device joined (a device is in one lobby at a time).
+   */
+  issue(req, room = null) {
     const tok = randomId(32);
-    this.store.data.devices[sha256(tok)] = { profileId: null, createdAt: Date.now(), lastSeen: Date.now() };
+    this.store.data.devices[sha256(tok)] = { profileId: null, room, createdAt: Date.now(), lastSeen: Date.now() };
     this.store.save();
     const secure = isHttps(req, this.config.trustProxy) ? '; Secure' : '';
     return `${COOKIE}=${tok}; Path=/; Max-Age=${400 * 86400}; HttpOnly; SameSite=Lax${secure}`;
@@ -53,6 +56,24 @@ export class Auth {
 
   revokeAll() {
     this.store.data.devices = {};
+    this.store.save();
+  }
+
+  /** Signs out every device of one lobby. */
+  revokeRoom(code) {
+    for (const [h, d] of Object.entries(this.store.data.devices)) if (d.room === code) delete this.store.data.devices[h];
+    this.store.save();
+  }
+
+  /** Moves the devices of a lobby to its new code (when the host picks a new code, nobody is thrown out). */
+  renameRoom(from, to) {
+    for (const d of Object.values(this.store.data.devices)) if (d.room === from) d.room = to;
+    this.store.save();
+  }
+
+  /** A lobby was closed: its devices have to enter a code again. */
+  forgetRoom(code) {
+    for (const d of Object.values(this.store.data.devices)) if (d.room === code) d.room = null;
     this.store.save();
   }
 

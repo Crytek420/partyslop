@@ -6,17 +6,22 @@ export const serverNow = () => Date.now() + offset;
 /** Updates the clock offset from a server message's `now` (for sockets not made with connect). */
 export const syncClock = (now) => { if (now) offset = now - Date.now(); };
 
+/** Close codes that end the connection for good: 4001 profile, 4002 auth, 4003 idle, 4004 lobby closed. */
+export const FINAL_CODES = [4001, 4002, 4003, 4004];
+
 /**
- * Auto-reconnecting websocket. Close codes 4001/4002 are final (profile/auth problems).
+ * Auto-reconnecting websocket. `query()` returns the query string (e.g. "room=ABCDE") – asked
+ * on every (re)connect.
  */
-export function connect(onMsg, { onOpen, onClose, onFinal } = {}) {
+export function connect(onMsg, { onOpen, onClose, onFinal, query = null } = {}) {
   let ws;
   let retry = 0;
   let stopped = false;
   const queue = [];
 
   function open() {
-    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+    const q = query?.();
+    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws${q ? `?${q}` : ''}`);
     ws.onopen = () => {
       retry = 0;
       while (queue.length) ws.send(queue.shift());
@@ -34,7 +39,7 @@ export function connect(onMsg, { onOpen, onClose, onFinal } = {}) {
     };
     ws.onclose = (e) => {
       if (stopped) return;
-      if (e.code === 4001 || e.code === 4002) {
+      if (FINAL_CODES.includes(e.code)) {
         stopped = true;
         onFinal?.(e.code, e.reason);
         return;

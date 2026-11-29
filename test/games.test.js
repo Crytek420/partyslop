@@ -21,7 +21,7 @@ before(async () => {
       fs.writeFileSync(path.join(c, 'luegenbaron', 't.txt'), '@titel: Test-Lügen\nWas isst der Testhamster am liebsten? | Gurkenchips | Gurken-Chips | Wirklich.\n');
       fs.writeFileSync(path.join(c, 'preisfieber', 't.txt'), '@titel: Test-Preise\nEin Testprodukt | 10 | €\n');
       fs.writeFileSync(path.join(c, 'kritzeln', 't.txt'), '@titel: Test-Wörter\nKaktus\nGiraffe | Giraffen\nBanane\n');
-      fs.writeFileSync(path.join(c, 'wortverbot', 't.txt'), '@titel: Test-Karten\nA1 | x, y, z\nA2 | x, y, z\nA3 | x, y, z\nA4 | x, y, z\nA5 | x, y, z\nA6 | x, y, z\n');
+      fs.writeFileSync(path.join(c, 'wortverbot', 't.txt'), '@titel: Test-Karten\nZitronenfalter | x, y, z\nBahnhofsuhr | x, y, z\nWanderdüne | x, y, z\nKaffeemühle | x, y, z\nLeuchtkäfer | x, y, z\nGartenschlauch | x, y, z\n');
     },
   });
 });

@@ -30,6 +30,8 @@ async function bot(i) {
   const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/ws`, { headers: { Cookie: cookie } });
   const brain = createBotBrain({ send: (o) => ws.send(JSON.stringify({ t: 'game', ...o })) });
   ws.on('message', (raw) => brain.onMessage(JSON.parse(raw)));
+  // heartbeats keep the bot in the lobby (see the idle detection in server/rooms.js)
+  setInterval(() => ws.readyState === 1 && ws.send(JSON.stringify({ t: 'hb', v: true })), 10_000);
   setInterval(() => {
     if (Math.random() < 0.3 && emotes.length) {
       const e = emotes[Math.floor(Math.random() * emotes.length)];

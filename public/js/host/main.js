@@ -19,13 +19,30 @@ const state = {
   connected: false,
 };
 
+// every TV has its own lobby; its code is the address (/ABCDE) – a reload returns to it
+state.code = (location.pathname.match(/^\/([A-Za-z]{5})$/)?.[1] || '').toUpperCase() || null;
 const ws = connect(onMessage, {
+  query: () => (state.code ? `room=${state.code}` : ''),
   onOpen: () => { state.connected = true; },
   onClose: () => {
     if (state.connected) toast(t('common.reconnecting'), { cls: 'err', ms: 2000 });
     state.connected = false;
   },
+  onFinal: () => showClosed(),
 });
+
+/** The lobby was closed (here or from a VIP phone): offer a new one. */
+function showClosed() {
+  state.closed = true;
+  current.inst?.destroy?.();
+  current = { key: 'closed', inst: {} };
+  audio.fadeOutMusic(0.5);
+  try { sessionStorage.removeItem('pp_started'); } catch { /* ignore */ }
+  clear(app).append(h('div.screen.center-screen.closed-screen',
+    h('div.logo', t('app.name')),
+    h('h2', t('lobby.closed')),
+    h('button.btn.big.yellow', { onclick: () => { location.href = '/'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
+}
 
 /** API handed to screens and game modules */
 const api = {
@@ -89,6 +106,7 @@ function mountScreen(key, factory) {
 let renderSeq = 0;
 async function render() {
   const seq = ++renderSeq;
+  if (state.closed) return;
   if (!state.started) {
     mountScreen('start', mountStart);
     return;
@@ -190,6 +208,11 @@ function onRemote(cmd) {
 function onMessage(m) {
   switch (m.t) {
     case 'room':
+      // the address bar shows the lobby code
+      if (m.code && m.code !== state.code) {
+        state.code = m.code;
+        history.replaceState(null, '', `/${m.code}`);
+      }
       state.room = m;
       // somebody changed their look (e.g. new hat mid-game): repaint their avatars in place
       refreshChangedPlayers(state.players, m.players);

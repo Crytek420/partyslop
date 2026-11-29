@@ -5,7 +5,7 @@ import { Store } from './store.js';
 import { Media } from './media.js';
 import { I18n } from './i18n.js';
 import { Auth } from './auth.js';
-import { Room } from './room.js';
+import { RoomManager } from './rooms.js';
 import { games } from './games/index.js';
 import { buildRegistry } from './achievements.js';
 import { createApp } from './app.js';
@@ -40,8 +40,9 @@ const auth = new Auth(store, config);
 const achievements = buildRegistry(games, i18n.t);
 const deps = { config, store, media, i18n, auth, games, achievements };
 deps.shop = new Shop(deps);
-deps.music = new MusicLibrary(config, () => deps.room?.settingsChanged('songs'));
-deps.room = new Room(deps);
+deps.music = new MusicLibrary(config, () => deps.rooms?.settingsChanged('songs'));
+// every TV opens its own lobby (see server/rooms.js)
+deps.rooms = new RoomManager(deps);
 deps.demos = new DemoManager(deps);
 deps.music.init().catch((e) => console.error('[music]', e));
 
@@ -52,7 +53,7 @@ for (const [role, port] of [['player', config.playerPort], ['host', config.hostP
   server.listen(port, () => console.log(`[partypack] ${role === 'host' ? 'Host (nur LAN)' : 'Spieler'} auf Port ${port}`));
   servers.push(server);
 }
-console.log(`[partypack] Raum-Code: ${deps.room.code}`);
+console.log(`[partypack] Host-Bildschirm öffnen: http://<server>:${config.hostPort}/ (jede Lobby hat ihre eigene Adresse)`);
 
 function shutdown() {
   console.log('[partypack] Beende…');
