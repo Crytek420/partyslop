@@ -230,12 +230,15 @@ test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_0
   assert.equal((await req('POST', `${srv.P}/api/profile/image?face=evil`, { cookie: ph.cookie, raw: true, body: png })).status, 400);
   const up = await req('POST', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie, raw: true, body: png });
   assert.equal(up.status, 200);
-  assert.match(up.json.profile.faces.laughing, /\/media\/avatars\/.+-laughing\.png\?v=1/);
+  assert.match(up.json.profile.faces.laughing, /\/media\/avatars\/.+-laughing\.png\?v=\d+$/);
   assert.equal(up.json.profile.avatar, null, 'the normal face is untouched');
   assert.equal((await fetch(`${srv.P}${up.json.profile.faces.laughing}`)).status, 200);
   assert.ok(FACE_EMOTIONS.includes('laughing'));
   const del = await req('DELETE', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie });
   assert.deepEqual(del.json.profile.faces, {});
+  const again = await req('POST', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie, raw: true, body: png });
+  assert.notEqual(again.json.profile.faces.laughing, up.json.profile.faces.laughing, 'no cached URL reused after removal');
+  await req('DELETE', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie });
 
   // the shop: built-in + custom items for gold, the propeller hat is a secret achievement reward
   const shop = (await req('GET', `${srv.P}/api/shop`, { cookie: ph.cookie })).json;
@@ -336,7 +339,7 @@ test('changing the look mid-game (e.g. while waiting in Quiz Poker)', { timeout:
   const upd = await host.wait((m) => m.t === 'room' && m.phase === 'game' && m.players.find((p) => p.id === a.pid)?.equip?.boots === 'boots-gold', 3000, 'looks on the TV mid-game');
   const me = upd.players.find((p) => p.id === a.pid);
   assert.equal(me.equip.hat, 'hat-top');
-  assert.match(me.avatar, /v=1$/);
+  assert.match(me.avatar, /v=\d+$/);
   assert.match(me.faces.laughing, /laughing\.png/);
   assert.ok(me.playing, 'still a participant');
   // the hand goes on as usual: both guess and call down to the showdown

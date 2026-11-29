@@ -100,11 +100,17 @@ export class Media {
     return path.join(this.avatarDir, `${profileId}${emotion ? `-${emotion}` : ''}.png`);
   }
 
+  /**
+   * New picture version (the ?v= of its URL). Never reuses a value – removing a picture resets
+   * the counter to 0, so a plain +1 would hand out ?v=1 again and browsers (max-age, plus the
+   * client's in-memory image cache) would keep showing the old picture.
+   */
   bump(profile: Profile, emotion: FaceEmotion | null) {
+    const next = (prev = 0) => Math.max(Date.now(), prev + 1);
     if (emotion) {
       profile.faces ??= {};
-      profile.faces[emotion] = (profile.faces[emotion] || 0) + 1;
-    } else profile.image = (profile.image || 0) + 1;
+      profile.faces[emotion] = next(profile.faces[emotion]);
+    } else profile.image = next(profile.image);
     this.store.save();
   }
 

@@ -130,17 +130,27 @@ test('full game flow', { timeout: 60_000 }, async () => {
   // avatar upload + gallery
   const up = await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: await png('#ff0000') });
   assert.equal(up.status, 200);
-  assert.match(up.json.profile.avatar, /\/media\/avatars\/.+\.png\?v=1/);
+  assert.match(up.json.profile.avatar, /\/media\/avatars\/.+\.png\?v=\d+$/);
   const img = await fetch(`${P}${up.json.profile.avatar}`);
   assert.equal(img.headers.get('content-type'), 'image/png');
   const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
   assert.equal(meta.width, 128);
   assert.equal((await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: Buffer.from('garbage') })).status, 400);
+  // replacing the picture – also after removing it – must never reuse an URL (browsers cache them)
+  const seen = new Set([up.json.profile.avatar]);
+  const up2 = await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: await png('#00ff00') });
+  assert.ok(!seen.has(up2.json.profile.avatar), 'replaced picture gets a new URL');
+  seen.add(up2.json.profile.avatar);
+  assert.equal((await req('DELETE', `${P}/api/profile/image`, { cookie: c1 })).json.profile.avatar, null);
+  const up3 = await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: await png('#0000ff') });
+  assert.ok(!seen.has(up3.json.profile.avatar), 're-upload after removal gets a new URL');
+  const px = await sharp(Buffer.from(await (await fetch(`${P}${up3.json.profile.avatar}`)).arrayBuffer())).raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([...px.data.subarray(64 * 128 * px.info.channels + 64 * px.info.channels, 64 * 128 * px.info.channels + 64 * px.info.channels + 3)], [0, 0, 255], 'serves the new picture');
   const gal = (await req('GET', `${P}/api/gallery`, { cookie: c2 })).json.gallery;
   assert.equal(gal.length, 1);
   assert.equal(gal[0].name, 'Katze');
   const g2 = await req('POST', `${P}/api/profile/gallery`, { cookie: c2, body: { id: gal[0].id } });
-  assert.match(g2.json.profile.avatar, /v=1/);
+  assert.match(g2.json.profile.avatar, /v=\d+$/);
   assert.equal((await req('POST', `${P}/api/profile/gallery`, { cookie: c2, body: { id: '../../etc/passwd' } })).status, 404);
   const ren = await req('PATCH', `${P}/api/profile`, { cookie: c3, body: { name: 'Cleo<script>' } });
   assert.equal(ren.json.profile.name, 'Cleoscript');

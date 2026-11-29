@@ -307,7 +307,8 @@ function showProfileEditor(mode: 'create' | 'edit') {
   const previewBox = h('div.editor-preview-box');
   const drawPreview = () => {
     const live = state.me;
-    clear(previewBox).append(avatarEl({ name: draft.name, color: draft.color, build: draft.build, avatar: draft.previewUrl, faces: live?.faces, equip: live?.equip, title: live?.title }, { pose: 'happy', scale: 4, name: true }));
+    // no emotion selfies here: the "happy" one would hide the main picture being edited
+    clear(previewBox).append(avatarEl({ name: draft.name, color: draft.color, build: draft.build, avatar: draft.previewUrl, equip: live?.equip, title: live?.title }, { pose: 'happy', scale: 4, name: true }));
   };
   // emotion selfies and the wardrobe save at once (they need an existing profile)
   const onProfile = (p: PublicProfile) => {
