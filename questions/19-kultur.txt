@@ -1,0 +1,50 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kunst & Kultur
+@beschreibung: Museen, Bauwerke, Bücher und Sprache
+@icon: 🎨
+@reihenfolge: 19
+
+Wie viele Zentimeter ist die Mona Lisa hoch? | 77 | cm | Sie ist nur 77 × 53 cm groß – viele Besucher sind enttäuscht. | Kleiner, als die meisten denken. | Weniger als 80 cm.
+In welchem Jahr wurde die Mona Lisa aus dem Louvre gestohlen? | 1911 | | Erst danach wurde sie richtig weltberühmt – zurück kam sie 1913. | Anfang des 20. Jahrhunderts. | Drei Jahre vor dem Ersten Weltkrieg.
+Wie viele Besucher hatte der Louvre 2024 ungefähr (in Millionen)? | 8,7 | Millionen | Das meistbesuchte Kunstmuseum der Welt. | Mehr als acht Millionen. | Weniger als neun Millionen.
+Wie viele Bilder malte Vincent van Gogh ungefähr? | 860 | Gemälde | Zu Lebzeiten verkaufte er angeblich nur ein einziges. | Dreistellig. | Mehr als 800.
+Wie viele Gemälde verkaufte Vincent van Gogh zu Lebzeiten nachweislich? | 1 | Gemälde | „Der rote Weinberg“ – für 400 Francs. | Ein trauriger Rekord. | Weniger als zwei.
+Wie viele Jahre arbeitete Michelangelo ungefähr an der Decke der Sixtinischen Kapelle? | 4 | Jahre | Von 1508 bis 1512 – meist im Stehen, nicht im Liegen. | Einstellig. | Weniger als fünf Jahre.
+Wie viele Meter hoch ist die Freiheitsstatue (ohne Sockel) ungefähr? | 46 | m | Mit Sockel sind es 93 Meter – sie war ein Geschenk Frankreichs. | Mit Sockel ist sie etwa doppelt so hoch. | Weniger als 50 Meter.
+Wie viele Meter hoch ist die Christusstatue in Rio de Janeiro (ohne Sockel) ungefähr? | 30 | m | Mit Sockel sind es 38 Meter. | Eine runde Zahl. | Weniger als die Freiheitsstatue.
+Wie viele Meter hoch ist der Schiefe Turm von Pisa ungefähr? | 56 | m | Er neigt sich um knapp vier Grad. | Mehr als 50 Meter. | Weniger als 60 Meter.
+Wie viele Jahre wurde am Taj Mahal ungefähr gebaut? | 22 | Jahre | Rund 20.000 Arbeiter bauten das Grabmal für die Frau des Großmoguls. | Mehr als 20 Jahre. | Weniger als 25 Jahre.
+Seit wie vielen Jahren wird ungefähr an der Sagrada Família in Barcelona gebaut (Stand 2025)? | 143 | Jahre | Baubeginn war 1882 – fertig sein soll sie etwa 2026. | Mehr als 100 Jahre. | Baubeginn 1882.
+Wie viele Meter hoch wird die Sagrada Família nach Fertigstellung des Mittelturms? | 172,5 | m | Gaudí wollte bewusst etwas niedriger bleiben als der Montjuïc-Hügel. | Mehr als 170 Meter. | Höher als das Ulmer Münster (162 m).
+Wie viele Stufen hat die Spanische Treppe in Rom? | 135 | Stufen | Seit 2019 ist das Sitzen auf den Stufen verboten. | Dreistellig. | Weniger als 150.
+Wie viele Münzen werden ungefähr pro Tag in den Trevi-Brunnen in Rom geworfen (Wert in Euro)? | 3000 | € | Das Geld geht an die Caritas. | Vierstellig. | Eine runde Zahl.
+Wie viele Stockwerke hat das Empire State Building? | 102 | Stockwerke | Eröffnet 1931 nach nur 410 Tagen Bauzeit. | Mehr als 100. | Knapp über 100.
+Wie viele Tage dauerte der Bau des Empire State Buildings ungefähr? | 410 | Tage | Rund vier Stockwerke pro Woche. | Mehr als ein Jahr. | Weniger als anderthalb Jahre.
+Wie viele Werke komponierte Johann Sebastian Bach ungefähr (laut BWV-Verzeichnis)? | 1100 | Werke | Das Bach-Werke-Verzeichnis umfasst über 1.000 Nummern. | Vierstellig. | Knapp über 1.000.
+Wie viele Kinder hatte Johann Sebastian Bach? | 20 | Kinder | Nur zehn davon erreichten das Erwachsenenalter. | Zweistellig. | Eine runde Zahl.
+Wie viele Opern schrieb Richard Wagner für den „Ring des Nibelungen“? | 4 | Opern | Zusammen dauern sie rund 15 Stunden. | Der Zyklus ist eine Tetralogie. | Einstellig.
+Wie viele Stunden dauert der komplette „Ring des Nibelungen“ ungefähr? | 15 | Stunden | Aufgeführt an vier Abenden. | Verteilt auf vier Abende. | Zweistellig.
+Wie viele Theaterstücke schrieb William Shakespeare ungefähr? | 37 | Stücke | Dazu kommen 154 Sonette. | Mehr als 30. | Weniger als 40.
+Wie viele Sonette schrieb Shakespeare? | 154 | Sonette | Das berühmteste beginnt mit „Shall I compare thee to a summer's day?“ | Dreistellig. | Mehr als 150.
+Wie viele Märchen enthält die letzte Ausgabe der Grimm'schen Kinder- und Hausmärchen (1857)? | 200 | Märchen | Dazu kommen zehn Kinderlegenden. | Dreistellig und rund. | Mehr als 150.
+Wie viele Bücher hat die Bibel (evangelische Ausgabe, ohne Apokryphen)? | 66 | Bücher | 39 im Alten und 27 im Neuen Testament. | Mehr als 60. | Weniger als 70.
+Wie viele Seiten hat „Krieg und Frieden“ von Tolstoi in einer üblichen Ausgabe ungefähr? | 1500 | Seiten | Je nach Ausgabe 1.200 bis 2.000 Seiten. | Vierstellig. | Weniger als 2.000.
+Wie viele Exemplare wurden vom „Kleinen Prinzen“ ungefähr verkauft (in Millionen)? | 200 | Millionen | Übersetzt in über 500 Sprachen – mehr als jedes andere Buch außer der Bibel. | Dreistellig. | Eine runde Zahl.
+In wie viele Sprachen wurde „Der kleine Prinz“ ungefähr übersetzt? | 600 | Sprachen und Dialekte | Das meistübersetzte Buch nach der Bibel. | Dreistellig. | Mehr als 500.
+Wie viele Bände hat die Brockhaus Enzyklopädie in ihrer letzten gedruckten Auflage (21. Auflage)? | 30 | Bände | Gedruckt 2005/2006 – danach gab es nur noch digitale Ausgaben. | Eine runde Zahl. | Zweistellig.
+Wie viele Artikel hat die deutschsprachige Wikipedia ungefähr (Stand 2025, in Millionen)? | 3 | Millionen | Die englische Wikipedia hat mehr als doppelt so viele. | Weniger als die englische (7 Millionen). | Einstellig.
+Wie viele Artikel hat die englischsprachige Wikipedia ungefähr (Stand 2025, in Millionen)? | 7 | Millionen | Die größte Sprachversion. | Mehr als doppelt so viele wie die deutsche. | Einstellig.
+Wie viele Muttersprachler hat Deutsch weltweit ungefähr (in Millionen)? | 95 | Millionen | Vor allem in Deutschland, Österreich, der Schweiz, Liechtenstein und Luxemburg. | Mehr als Einwohner in Deutschland. | Knapp unter 100 Millionen.
+Wie viele Schriftzeichen muss man in China ungefähr kennen, um eine Zeitung lesen zu können? | 3000 | Zeichen | Insgesamt gibt es über 50.000 Zeichen. | Vierstellig. | Eine runde Zahl.
+Wie viele Buchstaben hat das hawaiische Alphabet? | 13 | Buchstaben | Fünf Vokale und acht Konsonanten (inklusive Glottisschlag). | Halb so viele wie das deutsche. | Eine Unglückszahl.
+Wie viele Buchstaben hat der längste Ortsname der Welt (in Neuseeland, Kurzform)? | 85 | Buchstaben | Taumatawhakatangihangakoauauotamateaturipukakapikimaungahoronukupokaiwhenuakitanatahu. | Zweistellig. | Mehr als 80.
+Wie viele Noten hat eine Oktave in der westlichen Musik (Halbtöne)? | 12 | Halbtöne | Auf dem Klavier: sieben weiße und fünf schwarze Tasten. | Sieben weiße plus fünf schwarze Tasten. | Ein Dutzend.
+Wie viele Linien hat ein Notensystem? | 5 | Linien | Die Noten sitzen auf und zwischen den Linien. | Einstellig. | Mehr als vier.
+Wie viele Oscars hat Meryl Streep gewonnen? | 3 | Oscars | Bei 21 Nominierungen – Rekord. | Einstellig. | Weniger als fünf.
+Wie oft wurde Meryl Streep für den Oscar nominiert? | 21 | Nominierungen | Mehr als jede andere Schauspielerin oder jeder Schauspieler. | Mehr als 20. | Gewonnen hat sie nur dreimal.
+Wie viele Oscars hat Katharine Hepburn als Hauptdarstellerin gewonnen? | 4 | Oscars | Rekord für Schauspielerinnen und Schauspieler. | Einstellig. | Einer mehr als Meryl Streep.
+Wie viele Kilogramm wiegt eine Oscar-Statuette ungefähr? | 3,9 | kg | Sie ist 34 cm hoch und vergoldet. | Fast vier Kilogramm. | Mehr als 3,5 kg.
+Wie viele Zentimeter ist eine Oscar-Statuette hoch? | 34 | cm | Sie wiegt fast vier Kilogramm. | Etwa so hoch wie ein Lineal lang ist – etwas mehr. | Weniger als 40 cm.
+Wie viele Vorstellungen hatte „Das Phantom der Oper“ am Broadway insgesamt? | 13981 | Vorstellungen | Von 1988 bis 2023 – das am längsten gespielte Broadway-Musical. | Fünfstellig. | Weniger als 15.000.
+Wie viele Besucher hat die Documenta in Kassel ungefähr (2022)? | 738000 | Besucher | Die Weltkunstausstellung findet alle fünf Jahre statt. | Sechsstellig. | Weniger als eine Million.
+Alle wie viele Jahre findet die Documenta in Kassel statt? | 5 | Jahre | Die erste war 1955. | Einstellig. | Seltener als alle vier Jahre.

@@ -1,0 +1,46 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Küchengeflüster
+@beschreibung: Essen, Trinken und was in der Küche passiert
+@icon: 🍳
+@reihenfolge: 18
+
+Wie viele Kilokalorien hat eine Banane mittlerer Größe ungefähr? | 100 | kcal | Etwa 90 bis 110 kcal – je nach Größe. | Ein beliebter Sportler-Snack. | Dreistellig und rund.
+Wie viele Kilokalorien hat ein Big Mac ungefähr? | 500 | kcal | Laut McDonald's Deutschland rund 500 kcal. | Etwa ein Viertel des Tagesbedarfs. | Eine runde Zahl.
+Wie viele Kilokalorien hat eine 100-Gramm-Tafel Vollmilchschokolade ungefähr? | 530 | kcal | Rund ein Viertel des Tagesbedarfs einer Erwachsenen. | Mehr als ein Big Mac. | Mehr als 500 kcal.
+Wie viele Kilokalorien hat ein Glas Bier (0,5 Liter) ungefähr? | 210 | kcal | Etwa so viel wie zwei Scheiben Brot. | Etwa so viel wie zwei Scheiben Brot. | Mehr als 200 kcal.
+Wie viele Stück Zucker (je 3 g) stecken in einem Glas Apfelsaft (0,2 Liter) ungefähr? | 7 | Stück | Rund 20 Gramm Fruchtzucker – auch ohne Zuckerzusatz. | Ganz schön viel für Obst. | Einstellig.
+Wie viele Liter Milch braucht man ungefähr für ein Kilogramm Gouda? | 10 | Liter | Hartkäse wie Parmesan braucht noch mehr Milch. | Zweistellig und rund. | So viel wie ein kleiner Eimer.
+Wie viele Liter Milch gibt eine Hochleistungskuh in Deutschland ungefähr pro Tag? | 30 | Liter | Im Jahr sind das rund 8.500 bis 9.000 Liter. | Viel mehr als eine Kuh vor 100 Jahren. | Eine runde Zahl.
+Wie viele Tassen Kaffee kann man aus einem 500-Gramm-Paket ungefähr kochen? | 70 | Tassen | Bei etwa 7 Gramm Pulver pro Tasse. | Zweistellig. | Weniger als 100.
+Wie viel Milligramm Koffein hat eine Tasse Filterkaffee ungefähr? | 90 | mg | Ein Espresso hat etwa 60 bis 80 mg. | Mehr als ein Espresso. | Weniger als 100 mg.
+Wie viel Milligramm Koffein hat eine Dose Red Bull (250 ml)? | 80 | mg | Etwa so viel wie eine Tasse Kaffee. | Ungefähr so viel wie eine Tasse Kaffee. | Weniger als 100 mg.
+Wie viele Gramm Zucker stecken in einer Dose Red Bull (250 ml) ungefähr? | 27 | g | Das sind etwa neun Würfelzucker. | Etwa neun Würfelzucker. | Zwischen 25 und 30 Gramm.
+Wie viele Minuten muss ein Frühstücksei der Größe M ungefähr kochen, damit es wachsweich ist? | 6 | Minuten | Hart wird es nach etwa 9 bis 10 Minuten. | Einstellig. | Mehr als fünf Minuten.
+Bei wie viel Grad Celsius kocht Zucker zu Karamell? | 160 | °C | Ab 180 Grad wird es bitter. | Deutlich heißer als kochendes Wasser. | Dreistellig.
+Bei wie viel Grad Celsius wird eine Pizza im neapolitanischen Holzofen gebacken? | 450 | °C | Deshalb ist sie in nur 60 bis 90 Sekunden fertig. | Mehr als doppelt so heiß wie ein Küchenbackofen. | Mehr als 400 Grad.
+Wie viele Sekunden backt eine echte neapolitanische Pizza ungefähr? | 90 | Sekunden | Bei rund 450 Grad im Holzofen. | Weniger als zwei Minuten. | Anderthalb Minuten.
+Wie viele Nudelsorten (Formen) gibt es in Italien ungefähr? | 350 | Formen | Viele haben je nach Region unterschiedliche Namen. | Dreistellig. | Mehr als 300.
+Wie viele Käsesorten gibt es in Frankreich ungefähr? | 1200 | Sorten | Charles de Gaulle sagte, man könne kein Land mit 246 Käsesorten regieren. | De Gaulle zählte nur einen Bruchteil davon. | Vierstellig.
+Wie viele Kakaobohnen stecken ungefähr in einer Kakaofrucht? | 40 | Bohnen | Je nach Sorte 30 bis 60 Bohnen. | Zweistellig. | Zwischen 30 und 50.
+Wie viele Jahre braucht ein Olivenbaum ungefähr, bis er die ersten Früchte trägt? | 5 | Jahre | Dafür kann er über 1.000 Jahre alt werden. | Einstellig. | Ungefähr so lange wie die Grundschule plus ein Jahr.
+Wie viele Kilogramm Oliven braucht man ungefähr für einen Liter Olivenöl? | 6 | kg | Je nach Sorte und Reife 5 bis 8 kg. | Einstellig. | Mehr als fünf Kilogramm.
+Wie viele Kilogramm Trauben braucht man ungefähr für eine Flasche Wein (0,75 l)? | 1,2 | kg | Etwa 600 bis 800 Weinbeeren pro Flasche. | Etwas mehr als ein Kilo. | Weniger als 1,5 kg.
+Wie viele Weinbaugebiete gibt es in Deutschland? | 13 | Gebiete | Das größte ist Rheinhessen. | Zweistellig. | Eine Unglückszahl.
+Wie viele Prozent Alkohol darf ein Getränk höchstens haben, um in Deutschland als alkoholfrei zu gelten? | 0,5 | % | Deshalb steht auf manchem alkoholfreien Bier „< 0,5 %“. | Weniger als ein Prozent. | Ein halbes Prozent.
+Wie viel Prozent Alkohol hat ein typisches Pils ungefähr? | 4,9 | % | Weizenbier hat meist etwas mehr, rund 5,4 %. | Knapp unter fünf. | Mehr als 4,5 Prozent.
+Wie viele Kilogramm Bananen isst ein Mensch in Deutschland ungefähr pro Jahr? | 12 | kg | Nach dem Apfel das beliebteste Obst der Deutschen. | Zweistellig. | Etwa ein Kilogramm pro Monat.
+Wie viele Apfelsorten gibt es weltweit ungefähr? | 30000 | Sorten | In deutschen Supermärkten findet man meist nur ein Dutzend davon. | Fünfstellig. | Eine runde Zahl.
+Wie viele Kilogramm Äpfel isst ein Mensch in Deutschland ungefähr pro Jahr? | 20 | kg | Der Apfel ist das Lieblingsobst der Deutschen. | Mehr als bei Bananen (12 kg). | Eine runde Zahl.
+Wie viele Sesamkörner hat ein Big-Mac-Brötchen ungefähr? | 180 | Körner | Laut McDonald's durchschnittlich rund 178. | Dreistellig. | Weniger als 200.
+Wie viele Liter Wasser braucht man ungefähr, um eine Tasse Kaffee herzustellen (inklusive Anbau)? | 130 | Liter | Das meiste Wasser wird für den Anbau der Bohnen gebraucht. | Mehr als 100 Liter. | Mehr als eine volle Badewanne.
+Wie viele Liter Wasser stecken ungefähr in der Herstellung einer Tafel Schokolade (100 g)? | 1700 | Liter | Vor allem der Kakaoanbau braucht viel Wasser. | Vierstellig. | Weniger als 2.000 Liter.
+Wie viele Erdnüsse braucht man ungefähr für ein Glas Erdnussbutter (340 g)? | 540 | Erdnüsse | So rechnet es der US-Erdnussverband vor. | Dreistellig. | Mehr als 500.
+Wie viele Körner hat ein Maiskolben ungefähr? | 800 | Körner | Immer in einer geraden Zahl von Reihen angeordnet. | Dreistellig. | Weniger als 1.000.
+Wie viele Kilogramm Reis isst ein Mensch weltweit im Schnitt pro Jahr ungefähr? | 54 | kg | In Deutschland sind es nur etwa 6 kg. | In Asien deutlich mehr, in Europa viel weniger. | Mehr als 50 kg.
+Wie viele Liter Tee trinkt ein Mensch in Ostfriesland ungefähr pro Jahr? | 300 | Liter | Die Ostfriesen gelten als Tee-Weltmeister – rund 300 Liter pro Kopf. | Deutlich mehr als der deutsche Schnitt (ca. 70 Liter). | Dreistellig und rund.
+Wie viele Gramm Mehl braucht man für einen klassischen Rührkuchen ungefähr? | 250 | g | Klassisches Verhältnis: je 250 g Mehl, Butter und Zucker plus vier bis fünf Eier. | Ein Viertel Kilo. | Dreistellig.
+Wie viele Kilogramm wog die größte Pizza der Welt ungefähr (Rekord 2012 in Rom)? | 23250 | kg | Sie hatte eine Fläche von über 1.260 m² und war glutenfrei. | Fünfstellig. | Mehr als 20 Tonnen.
+Wie viele Schokoladenweihnachtsmänner werden in Deutschland ungefähr pro Jahr hergestellt (in Millionen)? | 150 | Millionen | Etwas mehr als Osterhasen. | Fast zwei pro Einwohner. | Dreistellig.
+Wie viele Schokoladen-Osterhasen werden in Deutschland ungefähr pro Jahr hergestellt (in Millionen)? | 230 | Millionen | Ein großer Teil wird exportiert. | Mehr als 200 Millionen. | Weniger als 250 Millionen.
+Wie viele Kilogramm Spargel isst ein Mensch in Deutschland ungefähr pro Jahr? | 1,5 | kg | Die Spargelsaison endet traditionell am 24. Juni. | Weniger als zwei Kilogramm. | Mehr als ein Kilogramm.
+Wie viele Kilogramm Fleisch isst ein Mensch in Deutschland ungefähr pro Jahr (Stand 2024)? | 53 | kg | Rund ein Kilo pro Woche – Tendenz sinkend. | Vor 20 Jahren waren es noch rund 60 kg. | Ungefähr ein Kilogramm pro Woche.
