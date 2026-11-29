@@ -11,7 +11,8 @@ import taboo from './taboo/index.ts';
 import geo from './geo/index.ts';
 import durak from './durak/index.ts';
 import quip from './quip/index.ts';
+import karaoke from './karaoke/index.ts';
 import type { GameDef } from '../types.ts';
 
-const all: GameDef[] = [quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip];
+const all: GameDef[] = [quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip, karaoke];
 export const games = new Map(all.map((g) => [g.id, g]));

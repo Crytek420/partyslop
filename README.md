@@ -22,6 +22,8 @@ The UI is German, translations can be added (see [Translations](#translations)).
 | 🎤 | **Pointen Duell**: complete funny sentences. Every prompt goes to two players, their answers face off on the TV and everybody else votes for the funnier one (all votes = POINTE! bonus). The final round: everybody answers the same prompt. | 3–12 |
 | 🕵️ | **Wer bin ich?**: a mystery figure (pop culture, music, film, politics, fiction, sports legends) is described hint by hint while a question-mark avatar waits on the TV. Everybody has one guess per hint; the round always runs to the end, ending with the name popping in letter by letter. Earlier = more points, the quickest players get a bonus. At the end the figure's face is revealed on the avatar. | 1–24 |
 
+| 🎙️ | **Karaoke**: the phone is the microphone, the TV shows scrolling notes (SingStar style) and lyrics with a syllable wipe. Scored by pitch (octave independent, golden notes, line bonus, automatic latency calibration) and/or by the audience with 1–5 stars. Modes: **Bühne frei** (solo, the others rate), **Duett** (pairs change every round; with an odd number one player is jury chair and counts double), **Battle** (everyone sings at once). UltraStar songs from `/content/karaoke`; the original vocals are turned down live. Needs [HTTPS](#karaoke--microphone--https) for the microphone. | 2–12 |
+
 All games share the question/song pools, the pixel avatars, podium, stats and achievements.
 
 ## Features
@@ -102,6 +104,7 @@ See [`docker-compose.yml`](docker-compose.yml) for a complete example.
 |------|---------|----------|
 | `8080` | Player app (phones), REST + WebSocket | may be published to the internet (ideally behind a TLS reverse proxy) |
 | `8081` | Host screen & admin (profiles, kick, new code) | **LAN only** |
+| `HTTPS_PORT` (e.g. `8443`) | Optional: the player app over HTTPS (needed for the Karaoke microphone) | like `8080` |
 
 The host port is protected twice:
 1. Only publish it on your LAN interface (`-p 192.168.1.10:8081:8081`) and don't forward it in your router.
@@ -128,6 +131,9 @@ Players of a running game are never taken out (locking the phone while waiting i
 |----------|---------|-------------|
 | `PUBLIC_URL` | – | Address phones use to reach the player port, e.g. `https://party.example.com`. Used for the QR code. If unset, it is derived from the address the host screen was opened with plus the player port. |
 | `PUBLIC_PLAYER_PORT` | `PLAYER_PORT` | Player port as seen from the LAN when Docker maps it to a different port (only without `PUBLIC_URL`). |
+| `HTTPS_PORT` | `0` (off) | Serves the player app on this port over HTTPS as well; the QR code then points there. Phones only allow the microphone (Karaoke) on HTTPS. |
+| `PUBLIC_HTTPS_PORT` | `HTTPS_PORT` | HTTPS port as seen from the LAN when Docker maps it differently. |
+| `TLS_CERT` / `TLS_KEY` | – | Own certificate + key (PEM files). Without them a self-signed certificate is created once in `/data/tls`. |
 | `PLAYER_PORT` / `HOST_PORT` | `8080` / `8081` | Ports inside the container. |
 | `EMOTES` | `😂,❤️,🔥,…` | Comma-separated emoji list for the emote bar. An emoji can carry an emotion that the sender's avatar acts out on the TV: `😎=proud`, `🔥=none` (common emojis like 😂 🤔 😡 😢 have defaults). Emotions: `happy`, `laughing`, `proud`, `thinking`, `surprised`, `angry`, `sad`, `disappointed`. |
 | `HOST_ALLOW` | `private` | Who may open the host port: `private` (RFC1918, loopback, link-local, CGNAT/Tailscale), `any`, or IPs/CIDRs, comma-separated (may include `private`). |
@@ -290,6 +296,49 @@ rescanned whenever the lobby shows the game. Examples: [`mounts/content/`](mount
 | `wortverbot/` | `Begriff \| verbotenes Wort, verbotenes Wort, …` (3–6) |
 | `pointenduell/` | one sentence per line, `___` marks the gap |
 | `kartenraten/` | `Ort \| Breite \| Länge \| Info \| Wikipedia-Artikel für den Foto-Modus` plus a `@karte: de \| europe \| world` header |
+
+## Karaoke
+
+**Songs** are [UltraStar](https://usdx.eu/format) files – the open format of the SingStar clones,
+thousands of them exist for almost every song. One folder per song with the `.txt` and the audio
+file (`#MP3:` / `#AUDIO:`, mp3/ogg/m4a/…), below `/content/karaoke/`. Every top level folder is a
+song list in the settings, loose songs go to "Meine Songs":
+
+```
+/content/karaoke/
+  80er/
+    Nena - 99 Luftballons/  Nena - 99 Luftballons.txt, Nena - 99 Luftballons.mp3
+  Schlager/ …
+```
+
+Supported: normal, golden (`*`, double points), freestyle (`F`), rap (`R`/`G`) notes, line
+breaks, `#GAP`, `#START`/`#END`, `#RELATIVE`, duets (`P1`/`P2` with `#P1`/`#P2` names), the
+chorus markers `#MEDLEYSTARTBEAT`/`#MEDLEYENDBEAT` (used for the ~75 s excerpts), UTF-8 and old
+Windows-1252 files. Without an audio file the TV plays a chiptune version of the melody – the
+three built-in demo songs (folk songs, public domain) work that way. No songs are shipped
+otherwise (copyright).
+
+**How it is scored:** every phone detects the pitch of its singer ~40 times per second (McLeod
+pitch method on the phone, nothing but the note goes over the network). The server compares it
+with the notes octave independently – men and women can sing everything – with ±1.6 / 1 / 0.6
+semitones (easy / medium / hard): 9 000 points for the notes (by how long they were hit, golden
+notes double), 1 000 for well sung lines. The delay of TV speaker (Bluetooth!) and phone mic is
+measured automatically while singing. Lyrics are not checked (like SingStar).
+
+**Vocals off:** the TV lowers the lead vocals live with Web Audio (the middle of the stereo
+image in the voice band, bass and highs stay) – *Originalgesang leiser* in the settings. Works
+best with studio mixes with centred vocals.
+
+### Karaoke – microphone & HTTPS
+
+Browsers only allow the microphone on secure pages. Either:
+- set `HTTPS_PORT=8443` (and publish the port): the server creates a self-signed certificate,
+  the QR code leads to `https://<server>:8443/ABCDE`, every phone confirms the browser warning
+  once ("Erweitert → Weiter zu …"); or
+- use a reverse proxy with a real certificate (`PUBLIC_URL=https://…`, see below), or pass your own
+  certificate with `TLS_CERT`/`TLS_KEY`.
+
+Without HTTPS the game still works with *Bewertung: Nur Publikum* (no microphone).
 
 Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country borders
 (public domain, via the `world-atlas` package) and cached in `/data/cache/maps`.

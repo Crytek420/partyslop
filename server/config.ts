@@ -15,6 +15,15 @@ export const config = {
   publicUrl: (env.PUBLIC_URL || '').replace(/\/+$/, ''),
   /** If PUBLIC_URL is not set: the player port as reachable from the LAN (when docker maps it differently). */
   publicPlayerPort: int(env.PUBLIC_PLAYER_PORT, 0),
+  /**
+   * Optional HTTPS port for players (0 = off). Phones only allow the microphone (Karaoke) on
+   * HTTPS; without own certificate (TLS_CERT/TLS_KEY) a self-signed one is created in DATA_DIR.
+   */
+  httpsPort: int(env.HTTPS_PORT, 0),
+  /** If HTTPS_PORT is mapped differently by docker: the port as reachable from the LAN. */
+  publicHttpsPort: int(env.PUBLIC_HTTPS_PORT, 0),
+  tlsCert: env.TLS_CERT || '',
+  tlsKey: env.TLS_KEY || '',
   /** UI language (translation file in /i18n). */
   lang: env.GAME_LANG || 'de',
   dataDir: path.resolve(env.DATA_DIR || 'data'),
@@ -35,6 +44,8 @@ export const config = {
   wordsDir: path.join(contentDir, 'kritzeln'),
   tabooDir: path.join(contentDir, 'wortverbot'),
   quipDir: path.join(contentDir, 'pointenduell'),
+  /** Karaoke: UltraStar songs (folders with song.txt + audio) */
+  karaokeDir: path.join(contentDir, 'karaoke'),
   /** Custom song lists (*.txt). */
   songsDir: path.resolve(env.SONGS_DIR || 'mounts/songs'),
   /** download | stream | auto (download, fall back to the YouTube embed) */

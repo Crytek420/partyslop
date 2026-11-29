@@ -206,6 +206,11 @@ export class Room {
     let hostname = String(ws?.hostHeader || 'localhost').replace(/:\d+$/, '');
     // outside of docker we can guess the LAN address; inside a container we would only see the container IP
     if (/^(localhost|127\.|\[::1\])/.test(hostname) && !IN_DOCKER) hostname = lanAddress() || hostname;
+    // built-in HTTPS: phones only allow the microphone (Karaoke) on secure pages
+    if (config.httpsPort) {
+      const sp = config.publicHttpsPort || config.httpsPort;
+      return `https://${hostname}${sp === 443 ? '' : `:${sp}`}`;
+    }
     const port = config.publicPlayerPort || config.playerPort;
     return `http://${hostname}${port === 80 ? '' : `:${port}`}`;
   }

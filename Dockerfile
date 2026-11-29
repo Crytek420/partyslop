@@ -69,7 +69,7 @@ ENV PUID=1000 PGID=1000
 ENTRYPOINT ["partypack-entrypoint"]
 
 VOLUME ["/data", "/music", "/drawings"]
-EXPOSE 8080 8081
+EXPOSE 8080 8081 8443
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PLAYER_PORT+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 CMD ["node", "server/index.ts"]

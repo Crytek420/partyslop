@@ -1,0 +1,110 @@
+/* Karaoke – TV */
+/* left aligned: the host buttons (Weiter, abbrechen, sound) sit top right */
+.karaoke .k-head { display: flex; align-items: center; gap: 14px; justify-content: flex-start; flex-wrap: wrap; align-self: stretch; padding: 4px 540px 0 12px; min-height: 52px; }
+.karaoke .k-song { font-size: 28px; }
+.karaoke .k-song b { color: var(--yellow); }
+.karaoke .center-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; height: 100%; }
+.karaoke .k-nextup { color: var(--cyan); margin: 0; }
+.karaoke .k-singers { display: flex; gap: 48px; align-items: flex-end; justify-content: center; flex-wrap: wrap; }
+.karaoke .k-singer { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.karaoke .k-name { font-size: 26px; }
+.karaoke .k-ready-state { display: flex; gap: 8px; align-items: center; font-size: 22px; min-height: 30px; }
+.karaoke .k-ok { color: var(--green); }
+.karaoke .k-sitout { font-size: 20px; min-height: 24px; }
+.karaoke .part0 .chip, .karaoke .part0 .k-live-name { border-color: #3ee0d0; }
+.karaoke .part1 .chip, .karaoke .part1 .k-live-name { border-color: #ff4f9a; }
+.karaoke .k-ready .tbar, .karaoke .k-rate .tbar { width: min(800px, 80%); }
+
+.karaoke .k-sing { display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px; height: 100%; padding: 12px 18px; }
+.karaoke .k-live { display: flex; gap: 18px; justify-content: center; }
+.karaoke .k-live-singer { position: relative; display: flex; align-items: center; gap: 10px; background: var(--panel); border: 4px solid var(--line); padding: 6px 14px; }
+.karaoke .k-live-singer.part0 { box-shadow: inset 0 -4px 0 #3ee0d0; }
+.karaoke .k-live-singer.part1 { box-shadow: inset 0 -4px 0 #ff4f9a; }
+.karaoke .k-live-name { font-size: 22px; }
+.karaoke .k-live-score { font-family: var(--title); font-size: 14px; color: var(--yellow); min-width: 70px; text-align: right; }
+.karaoke .k-stage { position: relative; background: rgba(0, 0, 0, 0.35); border: 4px solid var(--line); min-height: 0; }
+.karaoke .kh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.karaoke .k-count { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--title); font-size: 120px; color: var(--yellow); text-shadow: 6px 6px 0 var(--pink); pointer-events: none; }
+.karaoke .k-lyrics { display: flex; flex-direction: column; gap: 6px; min-height: 130px; }
+.karaoke .k-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 40px; z-index: 5; }
+
+/* lyrics with a wipe over the sung part of each syllable */
+.kl { text-align: center; white-space: pre-wrap; }
+.kl .kl-cur { font-size: 46px; line-height: 1.2; min-height: 1.2em; transition: opacity 0.2s; }
+.kl .kl-cur.soon { opacity: 0.6; }
+.kl .kl-next { font-size: 28px; color: var(--muted); min-height: 1.2em; }
+.kl .kl-syl {
+  --p: 0%;
+  background: linear-gradient(90deg, var(--kl-sung, #3ee0d0) var(--p), var(--text) var(--p));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.kl .kl-syl.gold { --kl-sung: #ffd23f; text-shadow: 0 0 8px rgba(255, 210, 63, 0.35); }
+.kl.part1 { --kl-sung: #ff4f9a; }
+.kl.part1 .kl-cur { font-size: 38px; }
+
+/* "Perfekt!" popups */
+.k-pop { position: absolute; left: 50%; top: -6px; transform: translate(-50%, -100%); font-family: var(--title); font-size: 14px; white-space: nowrap; opacity: 0; pointer-events: none; }
+.k-pop.show { animation: k-pop 1.3s ease-out; }
+.k-pop.perfect { color: var(--yellow); text-shadow: 2px 2px 0 var(--pink); }
+.k-pop.great { color: var(--cyan); }
+.k-pop.good { color: var(--green); }
+.k-pop.meh { color: var(--muted); }
+@keyframes k-pop {
+  0% { opacity: 0; transform: translate(-50%, -60%) scale(0.6); }
+  15% { opacity: 1; transform: translate(-50%, -100%) scale(1.15); }
+  70% { opacity: 1; transform: translate(-50%, -120%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -160%) scale(1); }
+}
+
+.karaoke .k-rate-title { color: var(--yellow); font-family: var(--title); font-size: 30px; text-shadow: 4px 4px 0 var(--pink); margin: 0; }
+.karaoke .k-big-stars { font-size: 64px; color: var(--yellow); letter-spacing: 12px; animation: k-twinkle 1.2s steps(2) infinite; }
+@keyframes k-twinkle { 50% { opacity: 0.6; } }
+.karaoke .k-voted { font-size: 26px; }
+
+.karaoke .k-result { display: flex; flex-direction: column; gap: 16px; padding: 14px; height: 100%; align-items: center; }
+.karaoke .k-res-row { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+.karaoke .k-res { display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--panel); border: 4px solid var(--line); padding: 16px 26px; min-width: 280px; }
+.karaoke .k-res.part1 { box-shadow: inset 0 -5px 0 #ff4f9a; }
+.karaoke .k-res.part0 { box-shadow: inset 0 -5px 0 #3ee0d0; }
+.karaoke .k-res-label { color: var(--muted); font-size: 18px; }
+.karaoke .k-res-pitch, .karaoke .k-res-stars { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; }
+.karaoke .k-meter { width: 100%; height: 18px; background: var(--line); }
+.karaoke .k-meter-fill { --w: 0%; height: 100%; width: var(--w); background: linear-gradient(90deg, var(--cyan), var(--yellow)); animation: k-fill 1.6s ease-out; }
+@keyframes k-fill { from { width: 0; } }
+.karaoke .k-res-num { font-family: var(--title); font-size: 18px; }
+.karaoke .k-rank { color: var(--yellow); font-size: 22px; }
+.karaoke .k-res-points { font-family: var(--title); font-size: 22px; color: var(--green); }
+.k-stars { color: var(--yellow); letter-spacing: 3px; }
+.k-stars.big { font-size: 30px; }
+.k-stars .k-stars-n { color: var(--text); font-size: 20px; margin-left: 8px; letter-spacing: 0; }
+
+/* Karaoke – phone */
+.karaoke-p .kp-song { text-align: center; }
+.karaoke-p .kp-song b { color: var(--yellow); font-size: 22px; }
+.karaoke-p .kp-faces { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.karaoke-p .kp-part.part0 { border-color: #3ee0d0; }
+.karaoke-p .kp-part.part1 { border-color: #ff4f9a; }
+.karaoke-p .kp-ready .btn.block { width: 100%; }
+.karaoke-p .kp-err { color: var(--orange); min-height: 1em; }
+.karaoke-p .kp-check { width: 100%; text-align: center; }
+.karaoke-p .kp-note { font-family: var(--title); font-size: 28px; color: var(--cyan); margin: 8px 0; }
+.karaoke-p .kp-level { height: 12px; background: var(--line); }
+.karaoke-p .kp-level-fill { height: 100%; width: 0; background: var(--green); transition: width 0.08s; }
+.karaoke-p .kp-sitout { color: var(--yellow); }
+.karaoke-p .kp-sing { display: flex; flex-direction: column; gap: 8px; }
+.karaoke-p .kp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.karaoke-p .kp-top .kp-song { text-align: left; }
+.karaoke-p .kp-score { font-family: var(--title); font-size: 13px; color: var(--yellow); text-align: right; }
+.karaoke-p .kp-stage { position: relative; height: 38dvh; min-height: 170px; background: rgba(0, 0, 0, 0.35); border: 3px solid var(--line); }
+.karaoke-p .kp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.karaoke-p .kp-stage .k-pop { top: 30px; transform: translate(-50%, 0); }
+.karaoke-p .kp-hint { position: absolute; right: 8px; top: 6px; font-family: var(--title); font-size: 11px; }
+.karaoke-p .kp-hint.ok { color: var(--green); }
+.karaoke-p .kp-hint.off { color: var(--orange); }
+.karaoke-p .kp-lyrics .kl-cur { font-size: 30px; }
+.karaoke-p .kp-lyrics .kl-next { font-size: 20px; }
+.karaoke-p .kp-stars { display: flex; gap: 6px; }
+.karaoke-p .kp-star { font-size: 44px; background: none; border: none; color: var(--panel3); cursor: pointer; padding: 2px; line-height: 1; }
+.karaoke-p .kp-star.on { color: var(--yellow); text-shadow: 3px 3px 0 var(--pink); }
+.karaoke-p .kp-res { display: flex; flex-direction: column; align-items: center; gap: 2px; background: var(--panel); padding: 8px 12px; border: 3px solid var(--line); }
+.karaoke-p .kp-res-pts { color: var(--green); font-family: var(--title); font-size: 12px; }

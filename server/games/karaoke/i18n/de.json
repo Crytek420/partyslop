@@ -1,0 +1,99 @@
+{
+  "name": "Karaoke",
+  "tagline": "Sing um die Wette – das Handy ist dein Mikro!",
+  "settings": {
+    "mode": "Modus",
+    "judge": "Bewertung",
+    "difficulty": "Schwierigkeit",
+    "length": "Länge",
+    "rounds": "Runden",
+    "vocals": "Originalgesang leiser",
+    "mic": "Mikrofon",
+    "sets": "Songs"
+  },
+  "modes": {
+    "stage": "Bühne frei",
+    "stageDesc": "Reihum singt jeder solo – die anderen vergeben Sterne.",
+    "duet": "Duett",
+    "duetDesc": "Paare singen zusammen – jede Runde neue Paare.",
+    "battle": "Battle",
+    "battleDesc": "Alle singen gleichzeitig denselben Song – nur die Töne zählen."
+  },
+  "judge": {
+    "both": "Töne + Publikum",
+    "pitch": "Nur Töne (Mikro)",
+    "audience": "Nur Publikum (ohne Mikro)"
+  },
+  "difficulty": {
+    "easy": "Leicht",
+    "medium": "Mittel",
+    "hard": "Schwer"
+  },
+  "length": {
+    "excerpt": "Ausschnitt (~75 s)",
+    "full": "Ganzer Song"
+  },
+  "noHttps": "Handys erlauben das Mikrofon nur über HTTPS. Setze HTTPS_PORT (siehe README) – sonst geht nur „Nur Publikum“.",
+  "errors": {
+    "noSongs": "Keine Karaoke-Songs ausgewählt.",
+    "duet": "Ein Duett braucht mindestens 2 Spieler."
+  },
+  "ach": {
+    "superstar": { "name": "Superstar", "desc": "Über 9.000 Punkte für die Töne" },
+    "ovation": { "name": "Standing Ovations", "desc": "Nur 5-Sterne-Bewertungen bekommen (mindestens 2)" },
+    "harmony": { "name": "Traumpaar", "desc": "Im Duett fast alles zusammen gut getroffen" }
+  },
+  "stats": {
+    "sung": "Songs gesungen",
+    "perfectLines": "Perfekte Zeilen"
+  },
+  "intro": {
+    "rule1": "Dein Handy ist dein Mikrofon – halte es nah an den Mund.",
+    "rule2": "Triff die Töne! Die Oktave ist egal: Männer und Frauen können alles singen.",
+    "stage": "Reihum singt jeder solo, danach vergeben alle anderen 1–5 Sterne.",
+    "duet": "Immer zwei singen zusammen – jede Runde mit neuen Partnern.",
+    "battle": "Alle singen gleichzeitig denselben Song. Wer trifft die meisten Töne?",
+    "audience": "Heute ohne Mikro: Nach jedem Song vergibt das Publikum 1–5 Sterne."
+  },
+  "rating": {
+    "perfect": "Perfekt!",
+    "great": "Super!",
+    "good": "Gut",
+    "meh": "Daneben"
+  },
+  "ranks": { "r0": "Brummbär", "r1": "Duschsänger", "r2": "Talent", "r3": "Star", "r4": "Superstar" },
+  "turnOf": "Runde {round} · Song {turn} von {turns}",
+  "nextUp": "Gleich auf der Bühne:",
+  "part": "Stimme {n}",
+  "sitOut": "{name} setzt aus und ist Jurychef (zählt doppelt)",
+  "getReady": "Mikros an! Gleich geht's los…",
+  "melody": "Melodie-Version",
+  "rateTitle": "Publikum, eure Sterne!",
+  "voted": "{n} von {m} haben bewertet",
+  "pitch": "Töne",
+  "stars": "Sterne",
+  "points": "+{n}",
+  "player": {
+    "micOn": "Mikro an & bereit",
+    "noMic": "Ohne Mikro singen",
+    "letsGo": "Ich bin bereit",
+    "micCheck": "Sing einen Ton!",
+    "micDenied": "Kein Zugriff aufs Mikrofon. Erlaube es in den Browser-Einstellungen.",
+    "micInsecure": "Das Mikrofon geht nur über HTTPS – frag den Gastgeber nach dem sicheren Link.",
+    "ready": "Bereit! Gleich geht's los.",
+    "yourTurn": "Du bist dran!",
+    "duetWith": "Duett mit {name}",
+    "yourPart": "Du singst Stimme {n}",
+    "sitOut": "Du setzt diese Runde aus – deine Sterne zählen doppelt!",
+    "waitFor": "Gleich singt {names}",
+    "listen": "Hör gut zu – gleich darfst du bewerten.",
+    "listenPitch": "Hör gut zu!",
+    "rate": "Wie war's?",
+    "rated": "Danke! Du hast {n} ★ gegeben.",
+    "rateWait": "Das Publikum bewertet dich…",
+    "higher": "höher",
+    "lower": "tiefer",
+    "noMicHint": "Ohne Mikro: Nur die Sterne zählen.",
+    "yourPoints": "Deine Punkte"
+  }
+}

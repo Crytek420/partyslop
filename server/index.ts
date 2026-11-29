@@ -1,4 +1,5 @@
 import http from 'node:http';
+import https from 'node:https';
 import fs from 'node:fs';
 import { config } from './config.ts';
 import { Store } from './store.ts';
@@ -13,6 +14,7 @@ import { attachWs } from './ws.ts';
 import { MusicLibrary } from './music.ts';
 import { Shop } from './shop.ts';
 import { DemoManager } from './demo.ts';
+import { tlsOptions } from './https.ts';
 import type { Deps } from './types.ts';
 
 /** Fails early with a helpful message instead of a stack trace when a folder isn't writable. */
@@ -55,11 +57,18 @@ deps.rooms = new RoomManager(deps);
 deps.demos = new DemoManager(deps);
 music.init().catch((e) => console.error('[music]', e));
 
-const servers: http.Server[] = [];
+const servers: (http.Server | https.Server)[] = [];
 for (const [role, port] of [['player', config.playerPort], ['host', config.hostPort]] as const) {
   const server = http.createServer(createApp(role, deps));
   attachWs(server, role, deps);
   server.listen(port, () => console.log(`[partypack] ${role === 'host' ? 'Host (nur LAN)' : 'Spieler'} auf Port ${port}`));
+  servers.push(server);
+}
+if (config.httpsPort) {
+  // the player app once more over HTTPS (microphone for Karaoke)
+  const server = https.createServer(tlsOptions(config), createApp('player', deps));
+  attachWs(server, 'player', deps);
+  server.listen(config.httpsPort, () => console.log(`[partypack] Spieler (HTTPS) auf Port ${config.httpsPort}`));
   servers.push(server);
 }
 console.log(`[partypack] Host-Bildschirm öffnen: http://<server>:${config.hostPort}/ (jede Lobby hat ihre eigene Adresse)`);

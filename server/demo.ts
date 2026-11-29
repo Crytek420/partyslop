@@ -31,6 +31,7 @@ export const DEMO_SETTINGS: Record<string, Settings> = {
   taboo: { rounds: 1, turnTime: 30, skipPenalty: false },
   durak: { cheating: true, actionTime: 10 },
   quip: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
+  karaoke: { mode: 'battle', judge: 'pitch', difficulty: 'medium', length: 'excerpt', rounds: 1, vocals: 80 },
 };
 
 const BOTS = [

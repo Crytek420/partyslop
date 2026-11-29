@@ -19,6 +19,7 @@ import type { TabooPlayerView } from '../shared/games/taboo.ts';
 import type { GeoPlayerView } from '../shared/games/geo.ts';
 import type { DurakPlayerView } from '../shared/games/durak.ts';
 import type { QuipAudienceView, QuipPlayerView } from '../shared/games/quip.ts';
+import type { KaraokePlayerView } from '../shared/games/karaoke.ts';
 
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
 const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1873', 'Ein Hamster namens Kurt', 'Sauerkraut', 'Grönland', 'Mit Zahnseide'];
@@ -186,8 +187,41 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
     }
   }
 
+  // Karaoke: sings with a "microphone" – mostly the right notes (sometimes an octave up), with
+  // wobbles and missed bits depending on the bot's talent; rates with 3–5 stars
+  const talent = 0.45 + Math.random() * 0.5;
+  function karaoke(d: KaraokePlayerView) {
+    if (d.screen === 'ready' && d.role === 'singer' && !d.ready) once(`r${d.key}`, () => send({ a: 'ready', mic: d.usesMic }), 1500, 5000);
+    if (d.screen === 'rate' && d.role === 'rater' && d.stars == null) once(`s${d.key}`, () => send({ a: 'rate', stars: 3 + Math.floor(Math.random() * 3) }), 2000, 8000);
+    if (d.screen !== 'sing' || d.role !== 'singer' || !d.mic || lastKey === d.key) return;
+    lastKey = d.key;
+    const notes = d.lines.flatMap((l) => l.n);
+    const octave = Math.random() < 0.5 ? 12 : 0;
+    let t = d.song.from;
+    let miss = 0;
+    // real time, independent of the bot speed
+    const h = setInterval(() => {
+      const now = d.song.from + (Date.now() - d.startAt);
+      if (stopped || now > d.song.to) {
+        clearInterval(h);
+        timers.delete(h);
+        return;
+      }
+      const f: number[] = [];
+      for (; t < now; t += 25) {
+        const n = notes.find((x) => x.t <= t && t < x.t + x.d);
+        if (miss > 0) miss -= 25;
+        else if (Math.random() > talent + 0.04) miss = 150 + Math.random() * 400;
+        const off = miss > 0 ? 2 + Math.random() * 4 : (Math.random() - 0.5) * 0.8;
+        f.push(t, n ? Math.round((n.p + octave + off) * 10) : 0);
+      }
+      if (f.length) send({ a: 'pitch', f });
+    }, 100);
+    timers.add(h);
+  }
+
   // the view data is typed by the game it belongs to
-  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip };
+  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke };
 
   return {
     onMessage(m) {

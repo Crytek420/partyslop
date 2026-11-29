@@ -11,9 +11,12 @@ services:
       # Host-Port nur an die LAN-IP des Servers binden (Beispiel-IP anpassen)
       # oder gar nicht weiterleiten, wenn der Router Port 8081 nicht freigibt.
       - "192.168.1.10:8081:8081"
+      # HTTPS für Handys (Karaoke-Mikrofon), siehe HTTPS_PORT
+      - "8443:8443"
     environment:
       # Adresse, unter der Handys den Spieler-Port erreichen (für QR-Code):
       # PUBLIC_URL: "https://party.example.com"
+      HTTPS_PORT: "8443"        # Spieler-App auch über HTTPS (selbst signiert; Karaoke-Mikrofon)
       EMOTES: "😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀"
       # HOST_ALLOW: "private"   # oder z.B. "192.168.1.0/24"
       # TRUST_PROXY: "1"        # wenn ein Reverse Proxy vor Port 8080 steht
@@ -28,6 +31,7 @@ services:
       - ./emotes:/emotes:ro                  # eigene Emote-Bilder
       - ./music:/music                       # heruntergeladene Songs (Song Quiz)
       - /mnt/nas/partypack/kritzeln:/drawings  # gespeicherte Kritzeln-Bilder (VIPs: „Bild speichern“)
+      # Karaoke-Songs (UltraStar): ./content/karaoke/<Liste>/<Song>/song.txt + mp3
       - ./songs:/songs:ro                    # eigene Songlisten (*.txt)
       - ./figures:/figures:ro                # eigene Figuren für "Wer bin ich?" (*.txt + Bilder)
       - ./content:/content:ro                # eigene Inhalte: luegenbaron/ preisfieber/ kritzeln/ wortverbot/ kartenraten/

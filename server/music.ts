@@ -59,7 +59,7 @@ interface RunResult {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const BUILTIN_SONGS_DIR = path.join(ROOT, 'songs');
-const AUDIO_EXT = /\.(mp3|m4a|mp4|aac|ogg|oga|opus|webm|wav|flac)$/i;
+export const AUDIO_EXT = /\.(mp3|m4a|mp4|aac|ogg|oga|opus|webm|wav|flac)$/i;
 const MIME: Record<string, string> = {
   '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.mp4': 'audio/mp4', '.aac': 'audio/aac', '.ogg': 'audio/ogg', '.oga': 'audio/ogg',
   '.opus': 'audio/ogg', '.webm': 'audio/webm', '.wav': 'audio/wav', '.flac': 'audio/flac',
@@ -389,6 +389,14 @@ export class MusicLibrary {
     }
     const file = path.resolve(this.dir, rel);
     if (!file.startsWith(this.dir + path.sep) || !AUDIO_EXT.test(file) || !fs.existsSync(file)) return false;
+    sendAudio(req, res, file);
+    return true;
+  }
+}
+
+/** Streams an audio file with HTTP range support (seeking in <audio>). */
+export function sendAudio(req: IncomingMessage, res: ServerResponse, file: string) {
+  {
     const size = fs.statSync(file).size;
     const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
     const range = String(req.headers.range || '').match(/bytes=(\d*)-(\d*)/);
@@ -400,7 +408,7 @@ export class MusicLibrary {
       if (start > end) {
         res.writeHead(416, { 'Content-Range': `bytes */${size}` });
         res.end();
-        return true;
+        return;
       }
       res.writeHead(206, { 'Content-Type': type, 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
       fs.createReadStream(file, { start, end }).pipe(res);
@@ -408,6 +416,5 @@ export class MusicLibrary {
       res.writeHead(200, { 'Content-Type': type, 'Content-Length': size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
       fs.createReadStream(file).pipe(res);
     }
-    return true;
   }
 }

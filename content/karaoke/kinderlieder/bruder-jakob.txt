@@ -1,0 +1,88 @@
+#TITLE:Bruder Jakob (Kanon)
+#ARTIST:Volkslied
+#LANGUAGE:Deutsch
+#BPM:110
+#GAP:2000
+#P1:Stimme 1
+#P2:Stimme 2
+P1
+: 0 3 0 Bru
+: 4 3 2 der
+: 8 3 4  Ja
+: 12 3 0 kob,
+- 16
+: 16 3 0 Bru
+: 20 3 2 der
+: 24 3 4  Ja
+: 28 3 0 kob,
+- 32
+: 32 3 4 schläfst
+: 36 3 5  du
+: 40 7 7  noch?
+- 48
+: 48 3 4 Schläfst
+: 52 3 5  du
+: 56 7 7  noch?
+- 64
+: 64 2 7 Hörst
+: 66 2 9  du
+: 68 2 7  nicht
+: 70 2 5  die
+: 72 3 4  Glo
+: 76 3 0 cken?
+- 80
+: 80 2 7 Hörst
+: 82 2 9  du
+: 84 2 7  nicht
+: 86 2 5  die
+: 88 3 4  Glo
+: 92 3 0 cken?
+- 96
+: 96 3 0 Ding,
+: 100 3 -5  dang,
+* 104 7 0  dong!
+- 112
+: 112 3 0 Ding,
+: 116 3 -5  dang,
+* 120 7 0  dong!
+P2
+: 32 3 0 Bru
+: 36 3 2 der
+: 40 3 4  Ja
+: 44 3 0 kob,
+- 48
+: 48 3 0 Bru
+: 52 3 2 der
+: 56 3 4  Ja
+: 60 3 0 kob,
+- 64
+: 64 3 4 schläfst
+: 68 3 5  du
+: 72 7 7  noch?
+- 80
+: 80 3 4 Schläfst
+: 84 3 5  du
+: 88 7 7  noch?
+- 96
+: 96 2 7 Hörst
+: 98 2 9  du
+: 100 2 7  nicht
+: 102 2 5  die
+: 104 3 4  Glo
+: 108 3 0 cken?
+- 112
+: 112 2 7 Hörst
+: 114 2 9  du
+: 116 2 7  nicht
+: 118 2 5  die
+: 120 3 4  Glo
+: 124 3 0 cken?
+- 128
+: 128 3 0 Ding,
+: 132 3 -5  dang,
+* 136 7 0  dong!
+- 144
+: 144 3 0 Ding,
+: 148 3 -5  dang,
+* 152 7 0  dong!
+E

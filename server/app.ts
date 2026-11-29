@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { serveKaraokeAudio } from './games/karaoke/library.ts';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -97,6 +98,11 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
         // songs only on the LAN-only host port
         if (role === 'host' && p.startsWith('/media/songs/')) {
           if (deps.music?.serve(req, res, p)) return;
+          return notFound(res);
+        }
+        // karaoke audio, also host only
+        if (role === 'host' && p.startsWith('/media/karaoke/')) {
+          if (serveKaraokeAudio(req, res, p)) return;
           return notFound(res);
         }
         if (p.startsWith('/media/')) {
