@@ -1,0 +1,53 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Wilde Tierwelt
+@beschreibung: Noch mehr Rekorde aus dem Tierreich
+@icon: 🦒
+@reihenfolge: 15
+
+Wie viele Meter groß kann eine Giraffe ungefähr werden? | 5,5 | m | Allein der Hals ist bis zu zwei Meter lang. | Das höchste Tier der Welt. | Mehr als fünf Meter.
+Wie viele Halswirbel hat eine Giraffe? | 7 | Wirbel | Genauso viele wie fast alle Säugetiere – auch der Mensch. | Genauso viele wie ein Mensch. | Einstellig.
+Wie viele Tonnen wiegt ein ausgewachsener Afrikanischer Elefantenbulle ungefähr? | 6 | Tonnen | Das schwerste Landtier der Erde. | So viel wie vier bis fünf Autos. | Einstellig.
+Wie viele Liter Wasser trinkt ein Elefant ungefähr pro Tag? | 150 | Liter | An heißen Tagen auch deutlich mehr. | Mehr als eine volle Badewanne. | Dreistellig.
+Wie viele Muskeln hat ein Elefantenrüssel ungefähr? | 40000 | Muskeln | Der Mensch hat im ganzen Körper nur etwa 650 Muskeln. | Viel mehr als der ganze menschliche Körper. | Fünfstellig.
+Wie lang ist ein Blauwal ungefähr (große Exemplare)? | 30 | m | Das größte Tier, das je gelebt hat. | Länger als ein Basketballfeld (28 m). | Eine runde Zahl.
+Wie viele Tonnen wiegt ein Blauwal höchstens ungefähr? | 150 | Tonnen | Seine Zunge allein wiegt so viel wie ein Elefant. | Schwerer als jeder Dinosaurier. | Dreistellig.
+Wie viele Jahre kann ein Grönlandwal ungefähr alt werden? | 200 | Jahre | Das langlebigste Säugetier. | Älter als jeder Mensch und jede Schildkröte im Zoo. | Dreistellig und rund.
+Wie viele Jahre kann ein Grönlandhai ungefähr alt werden? | 400 | Jahre | Das langlebigste bekannte Wirbeltier – er wird erst mit etwa 150 Jahren geschlechtsreif. | Älter als der Dreißigjährige Krieg. | Dreistellig, rund.
+Wie viele Zähne kann ein Weißer Hai im Laufe seines Lebens ungefähr verbrauchen? | 30000 | Zähne | Zähne wachsen ständig nach – in mehreren Reihen hintereinander. | Fünfstellig. | Eine runde Zahl.
+Wie schnell kann ein Wanderfalke im Sturzflug ungefähr werden? | 320 | km/h | Das schnellste Tier der Welt. | Schneller als ein Formel-1-Auto auf der Geraden. | Mehr als 300 km/h.
+Wie schnell kann ein Strauß ungefähr laufen? | 70 | km/h | Der schnellste Vogel zu Fuß. | Schneller als ein Pferd im Galopp. | Mehr als 60 km/h.
+Wie viele Kilogramm wiegt ein ausgewachsener Strauß ungefähr? | 130 | kg | Der größte und schwerste lebende Vogel. | Schwerer als die meisten Menschen. | Dreistellig.
+Wie viele Eier legt eine Bienenkönigin ungefähr pro Tag (in der Hochsaison)? | 2000 | Eier | Das ist mehr als ihr eigenes Körpergewicht. | Mehr als ihr eigenes Körpergewicht. | Vierstellig, rund.
+Wie viele Bienen leben ungefähr in einem Bienenvolk im Sommer? | 50000 | Bienen | Im Winter sind es nur etwa 10.000. | Fünfstellig. | Eine runde Zahl.
+Wie viele Blüten muss eine Biene ungefähr anfliegen für einen Teelöffel Honig? | 7500 | Blüten | Eine Arbeiterin produziert in ihrem Leben nur etwa einen Teelöffel Honig. | Vierstellig. | Mehr als 5.000.
+Wie viele Kilometer fliegen Bienen ungefähr für 500 Gramm Honig? | 120000 | km | Das sind drei Erdumrundungen. | Mehr als zweimal um die Erde. | Sechsstellig.
+Wie viele Ameisen leben ungefähr auf der Erde (laut Schätzung von 2022, in Billiarden)? | 20 | Billiarden | Zusammen wiegen sie mehr als alle wildlebenden Vögel und Säugetiere. | Mehr als 2 Millionen pro Mensch. | Zweistellig.
+Wie viele Beine hat eine Spinne? | 8 | Beine | Insekten haben sechs. | Mehr als ein Insekt. | Einstellig.
+Wie viele Augen haben die meisten Spinnen? | 8 | Augen | Manche Arten haben auch sechs oder weniger. | Genauso viele wie Beine. | Einstellig.
+Wie viele Beine hat der Tausendfüßer mit den meisten Beinen (Eumillipes persephone)? | 1306 | Beine | 2021 in Australien entdeckt – der erste echte „Tausendfüßer“. | Mehr als tausend – endlich wird der Name wahr. | Weniger als 1.500.
+Wie viele Jahre alt kann ein Koi-Karpfen ungefähr werden? | 50 | Jahre | Der berühmte Koi „Hanako“ soll sogar 226 Jahre alt geworden sein. | Älter als die meisten Hunde und Katzen zusammen. | Ein halbes Jahrhundert.
+Wie viele Stunden am Tag schläft eine Hauskatze ungefähr? | 15 | Stunden | Junge und alte Katzen auch mehr. | Mehr als die Hälfte des Tages. | Zwischen 12 und 18 Stunden.
+Wie viele Schnurrhaare hat eine Katze ungefähr (insgesamt)? | 24 | Schnurrhaare | Etwa zwölf auf jeder Seite der Schnauze. | Zwölf auf jeder Seite. | Zwei Dutzend.
+Wie viele Zehen hat eine Katze normalerweise insgesamt? | 18 | Zehen | Vorne je fünf, hinten je vier. | Vorne haben sie mehr als hinten. | Weniger als 20.
+Wie oft besser riecht ein Hund ungefähr als ein Mensch (Spürhund, Faktor)? | 10000 | -mal | Hunde haben bis zu 300 Millionen Riechzellen, Menschen etwa 5 Millionen. | Je nach Rasse und Quelle zwischen 1.000- und 100.000-mal. | Fünfstellig.
+Wie viele Hunderassen erkennt die FCI ungefähr an? | 360 | Rassen | Die Fédération Cynologique Internationale ist der größte Dachverband. | Dreistellig. | Mehr als 300.
+Wie viele Hunde leben ungefähr in deutschen Haushalten (Stand 2024, in Millionen)? | 10,5 | Millionen | Katzen sind mit rund 15,7 Millionen noch beliebter. | Weniger als Katzen. | Mehr als 10 Millionen.
+Wie viele Katzen leben ungefähr in deutschen Haushalten (Stand 2024, in Millionen)? | 15,7 | Millionen | Das beliebteste Haustier der Deutschen. | Mehr als Hunde (10,5 Millionen). | Zwischen 15 und 16 Millionen.
+Wie viele Kilogramm wiegt ein Eisbär-Männchen ungefähr? | 500 | kg | Das größte an Land lebende Raubtier. | Mehr als ein Klavier. | Eine runde Zahl.
+Wie viel Prozent der Haare eines Eisbären sind eigentlich durchsichtig statt weiß? | 100 | % | Die hohlen Haare streuen das Licht – die Haut darunter ist sogar schwarz. | Das Fell sieht nur weiß aus. | Kein einziges Haar ist wirklich weiß.
+Wie viele Höcker hat ein Dromedar? | 1 | Höcker | Das Trampeltier (Baktrisches Kamel) hat zwei. | Weniger als ein Trampeltier. | Weniger als zwei.
+Wie viele Kilogramm Bambus frisst ein Großer Panda ungefähr pro Tag? | 20 | kg | Je nach Jahreszeit 12 bis 38 kg. | Mehr als 10 kg. | Eine runde Zahl.
+Wie viele Große Pandas leben ungefähr noch in freier Wildbahn? | 1860 | Pandas | Laut chinesischer Zählung von 2014 – seit 2016 gilt der Panda nicht mehr als „stark gefährdet“. | Vierstellig. | Knapp unter 2.000.
+Wie viele Arme hat ein Seestern normalerweise? | 5 | Arme | Manche Arten haben 20 oder sogar 40 Arme. | Einstellig. | Wie eine Hand Finger hat.
+Wie viele Herzen hat ein Tintenfisch (Kalmar)? | 3 | Herzen | Wie der Oktopus – zwei Kiemenherzen und ein Hauptherz. | Genauso viele wie ein Oktopus. | Mehr als zwei.
+Wie viele Jahre kann ein Papagei (Ara) ungefähr alt werden? | 60 | Jahre | Manche überleben ihre Besitzer. | Älter als die meisten Hunde – viel älter. | Zwischen 50 und 80 Jahren.
+Wie viele Kilometer kann ein Ren (Rentier) pro Jahr ungefähr wandern? | 5000 | km | Die längste Wanderung eines Landsäugetiers. | Vierstellig. | Eine runde Zahl.
+Wie viele Stunden schläft eine Giraffe ungefähr pro Tag? | 2 | Stunden | Meist in vielen kurzen Nickerchen im Stehen. | Weniger als jedes andere Säugetier im Zoo. | Einstellig, kleiner als drei.
+Wie viele Meter tief kann ein Pottwal ungefähr tauchen? | 2000 | m | Er jagt in der Tiefsee nach Riesenkalmaren. | Mehr als einen Kilometer. | Vierstellig, rund.
+Wie viele Minuten kann ein Pottwal ungefähr die Luft anhalten? | 90 | Minuten | Der Cuvier-Schnabelwal schafft sogar über zwei Stunden. | Mehr als eine Stunde. | Anderthalb Stunden.
+Wie viele Mal pro Sekunde schlägt eine Stubenfliege ungefähr mit den Flügeln? | 200 | Mal | Daher das typische Summen. | Dreistellig. | Eine runde Zahl.
+Wie viele Mal pro Sekunde schlägt ein Kolibri ungefähr mit den Flügeln (im Schwirrflug)? | 50 | Mal | Kleine Arten schaffen bis zu 80 Schläge. | Zweistellig. | Ein halbes Hundert.
+Wie viele Federn hat ein Pfau in seinem Rad ungefähr? | 200 | Federn | Nur die Männchen haben das prächtige Rad. | Dreistellig. | Eine runde Zahl.
+Wie viele Jahre alt kann ein Krokodil ungefähr werden? | 70 | Jahre | Manche Salzwasserkrokodile in Zoos wurden über 100. | Etwa so alt wie ein Mensch. | Zwischen 60 und 80.
+Wie viel Prozent ihres Lebens verbringen Löwen ungefähr mit Schlafen und Dösen? | 85 | % | Bis zu 20 Stunden am Tag. | Fast den ganzen Tag. | Mehr als 80 Prozent.
+Wie viele Kilometer weit ist das Brüllen eines Löwen ungefähr zu hören? | 8 | km | Bei Windstille und in der Nacht. | Einstellig. | Weiter als fünf Kilometer.

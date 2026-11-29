@@ -1,0 +1,50 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Typisch deutsch
+@beschreibung: Städte, Bräuche und Kurioses zwischen Flensburg und Garmisch
+@icon: 🥨
+@reihenfolge: 17
+
+Wie viele Einwohner hat Berlin ungefähr (Stand 2024, in Millionen)? | 3,7 | Millionen | Die größte Stadt der EU. | Mehr als Hamburg und München zusammen. | Zwischen 3,5 und 4 Millionen.
+Wie viele Einwohner hat Hamburg ungefähr (in Millionen)? | 1,9 | Millionen | Die zweitgrößte Stadt Deutschlands. | Weniger als zwei Millionen. | Mehr als München (1,5 Millionen).
+Wie viele Städte in Deutschland haben mehr als eine Million Einwohner? | 4 | Städte | Berlin, Hamburg, München und Köln. | Einstellig. | Mit Köln als kleinster davon.
+Wie viele Großstädte (über 100.000 Einwohner) gibt es in Deutschland ungefähr? | 80 | Städte | Die kleinste wechselt immer mal wieder. | Zweistellig. | Eine runde Zahl.
+Wie viele Gemeinden gibt es in Deutschland ungefähr? | 10750 | Gemeinden | Durch Zusammenlegungen werden es jedes Jahr etwas weniger. | Fünfstellig. | Etwas mehr als 10.000.
+Wie viele Kilometer misst Deutschland ungefähr von Nord nach Süd (Luftlinie, List auf Sylt bis Oberstdorf)? | 876 | km | Von Ost nach West sind es etwa 640 km. | Weniger als 1.000 km. | Mehr als 850 km.
+Wie viele Quadratkilometer ist Rügen ungefähr groß? | 926 | km² | Deutschlands größte Insel. | Kleiner als 1.000 km². | Mehr als 900 km².
+Wie viele Meter lang ist die Seebrücke Heringsdorf auf Usedom? | 508 | m | Die längste Seebrücke Deutschlands. | Weniger als ein Kilometer. | Ungefähr ein halber Kilometer.
+Wie viele Jahre alt ist das Oktoberfest ungefähr (2025)? | 215 | Jahre | Es begann 1810 mit der Hochzeit von Kronprinz Ludwig und Therese. | Seit einer königlichen Hochzeit 1810. | Mehr als 200 Jahre.
+Wie viele Besucher hatte das Oktoberfest 2025 ungefähr (in Millionen)? | 6,5 | Millionen | Das größte Volksfest der Welt. | Mehr als sechs Millionen. | Weniger als sieben Millionen.
+Wie viele Liter Bier wurden auf dem Oktoberfest 2024 ungefähr ausgeschenkt (in Millionen)? | 7 | Millionen Liter | Eine Maß kostete 2024 bis zu 15,30 €. | Etwa so viel wie Besucher. | Einstellig, in Millionen.
+Wie viel kostete eine Maß Bier auf dem Oktoberfest 2025 höchstens ungefähr? | 15,80 | € | 1950 kostete die Maß umgerechnet rund 0,87 €. | Mehr als 15 Euro. | Weniger als 16 Euro.
+Wie viele Weihnachtsmärkte gibt es in Deutschland ungefähr? | 3000 | Märkte | Der älteste ist wohl der Dresdner Striezelmarkt von 1434. | Vierstellig. | Eine runde Zahl.
+Seit welchem Jahr gibt es den Dresdner Striezelmarkt? | 1434 | | Einer der ältesten Weihnachtsmärkte Deutschlands. | Im 15. Jahrhundert. | Weniger als 20 Jahre vor der Eroberung Konstantinopels.
+Wie viele Sorten Wurst gibt es in Deutschland ungefähr? | 1500 | Sorten | Je nach Zählweise auch mehr. | Vierstellig. | Mehr als 1.000.
+Wie viele Currywürste werden in Deutschland ungefähr pro Jahr gegessen (in Millionen)? | 800 | Millionen | Die Erfindung wird Herta Heuwer 1949 in Berlin zugeschrieben. | Etwa zehn pro Einwohner. | Dreistellig.
+Wie viele Kleingärten gibt es in Deutschland ungefähr? | 900000 | Gärten | Organisiert in rund 13.000 Vereinen. | Sechsstellig. | Knapp unter einer Million.
+Wie viele Vereine gibt es in Deutschland ungefähr? | 600000 | Vereine | Die Deutschen lieben ihre Vereine. | Sechsstellig. | Mehr als eine halbe Million.
+Wie viele Mitglieder hat der Deutsche Fußball-Bund ungefähr (in Millionen)? | 7,7 | Millionen | Der größte Sportfachverband der Welt. | Mehr als sieben Millionen. | Weniger als acht Millionen.
+Wie viele Schlösser und Burgen gibt es in Deutschland ungefähr? | 25000 | Bauten | Viele davon sind nur noch Ruinen. | Fünfstellig. | Zwischen 20.000 und 30.000.
+Wie viele UNESCO-Welterbestätten hat Deutschland ungefähr (Stand 2025)? | 55 | Stätten | Zuletzt kamen 2025 die Schlösser König Ludwigs II. dazu. | Mehr als 50. | Weniger als 60.
+Wie viele Brücken hat Berlin ungefähr? | 1700 | Brücken | Mehr als Venedig (rund 400). | Vierstellig. | Weniger als Hamburg (ca. 2.500).
+Wie viele Meter hoch ist der Kölner Dom? | 157 | m | Von 1880 bis 1884 war er das höchste Gebäude der Welt. | Mehr als 150 Meter. | Weniger als das Ulmer Münster (162 m).
+Wie viele Meter hoch ist der Brocken im Harz? | 1141 | m | Der höchste Berg Norddeutschlands – Treffpunkt der Hexen in der Walpurgisnacht. | Mehr als 1.000 Meter. | Weniger als 1.200 Meter.
+Wie viele Meter hoch ist der Feldberg im Schwarzwald? | 1493 | m | Der höchste Berg Deutschlands außerhalb der Alpen. | Knapp unter 1.500 Meter. | Höher als der Brocken (1.141 m).
+Wie viele Meter tief ist der Bodensee an seiner tiefsten Stelle ungefähr? | 251 | m | Er versorgt rund vier Millionen Menschen mit Trinkwasser. | Mehr als 200 Meter. | Etwas über 250 Meter.
+Wie viele Kilometer lang ist die Romantische Straße ungefähr? | 460 | km | Von Würzburg bis Füssen. | Von Würzburg bis Füssen. | Weniger als 500 km.
+Wie viele Kilometer lang ist die längste Autobahn Deutschlands, die A7? | 963 | km | Von Flensburg an der dänischen Grenze bis Füssen. | Fast 1.000 km. | Mehr als 950 km.
+Wie viele Autobahn-Raststätten (bewirtschaftet) gibt es in Deutschland ungefähr? | 430 | Raststätten | Die meisten betreibt Tank & Rast. | Dreistellig. | Mehr als 400.
+Wie viele Ampeln gibt es in Deutschland ungefähr? | 100000 | Ampelanlagen | Das Ost-Ampelmännchen mit Hut ist Kult geworden. | Sechsstellig. | Eine sehr runde Zahl.
+Wie viele Jahre gibt es das Ampelmännchen der DDR schon (Stand 2025)? | 64 | Jahre | Entworfen 1961 von Karl Peglau. | Entworfen im Jahr des Mauerbaus. | Mehr als 60 Jahre.
+Wie viele Postfilialen und Partnerfilialen gibt es in Deutschland ungefähr? | 12500 | Filialen | Die Post ist gesetzlich verpflichtet, ein dichtes Netz zu betreiben. | Fünfstellig. | Mehr als 12.000.
+Wie viele Bahnhöfe und Haltepunkte hat die Deutsche Bahn ungefähr? | 5400 | Stationen | Der größte ist der Hamburger Hauptbahnhof (nach Fahrgästen). | Vierstellig. | Mehr als 5.000.
+Wie viele Fahrgäste nutzen den Hamburger Hauptbahnhof ungefähr pro Tag? | 550000 | Reisende | Der meistfrequentierte Bahnhof Deutschlands. | Sechsstellig. | Mehr als eine halbe Million.
+Wie viele Minuten Verspätung darf ein Fernzug haben, um bei der DB noch als pünktlich zu gelten? | 5 | Minuten | Genau genommen: weniger als sechs Minuten. | Einstellig. | Weniger als sechs Minuten.
+Wie viel Prozent der Fernzüge der Deutschen Bahn waren 2024 ungefähr pünktlich? | 62 | % | Ein Tiefstwert der letzten Jahrzehnte. | Knapp zwei Drittel. | Zwischen 60 und 65 Prozent.
+Wie viele verschiedene Biersorten gibt es in Deutschland ungefähr? | 6000 | Sorten | Gebraut von rund 1.500 Brauereien. | Vierstellig. | Mehr als 5.000.
+In welchem Jahr wurde das Bayerische Reinheitsgebot erlassen? | 1516 | | Erlaubt waren nur Gerste, Hopfen und Wasser – Hefe kannte man noch nicht. | Anfang des 16. Jahrhunderts. | Ein Jahr vor Luthers Thesen.
+Wie viele Zutaten erlaubte das ursprüngliche Reinheitsgebot von 1516? | 3 | Zutaten | Gerste, Hopfen und Wasser. | Hefe war noch nicht dabei. | Einstellig, weniger als vier.
+Wie viele Kilometer lang ist die Berliner Mauer gewesen (Grenze um West-Berlin) ungefähr? | 155 | km | Davon rund 43 km mitten durch die Stadt. | Mehr als 150 km. | Weniger als 160 km.
+Wie viele Meter hoch ist die Kuppel des Reichstagsgebäudes ungefähr? | 23,5 | m | Besucher können über eine Rampe bis nach oben laufen. | Mehr als 20 Meter. | Weniger als 25 Meter.
+Wie viele Abgeordnete hatte der Bundestag nach der Wahl 2021 (Rekord)? | 736 | Abgeordnete | Durch Überhang- und Ausgleichsmandate – deshalb kam die Wahlrechtsreform. | Mehr als 700. | Weniger als 750.
+Wie viele Sitze hat der Bundesrat? | 69 | Sitze | Jedes Land hat je nach Einwohnerzahl drei bis sechs Stimmen. | Jedes Land hat mindestens drei. | Weniger als 70.
+Wie viele Stimmen hat Bayern im Bundesrat? | 6 | Stimmen | Das Maximum – genau wie NRW, Baden-Württemberg und Niedersachsen. | Das Maximum. | Einstellig.

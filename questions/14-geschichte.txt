@@ -1,0 +1,60 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Zeitreise
+@beschreibung: Jahreszahlen und Zahlen aus der Geschichte
+@icon: ⏳
+@reihenfolge: 14
+
+In welchem Jahr entdeckte Christoph Kolumbus Amerika? | 1492 | | Er landete auf einer Insel der Bahamas und glaubte, in Indien zu sein. | Ende des 15. Jahrhunderts. | Acht Jahre vor 1500.
+In welchem Jahr schlug Martin Luther der Überlieferung nach seine 95 Thesen an? | 1517 | | Daran erinnert der Reformationstag am 31. Oktober. | Anfang des 16. Jahrhunderts. | 500 Jahre später war 2017 ein bundesweiter Feiertag.
+In welchem Jahr wurde Karl der Große zum Kaiser gekrönt? | 800 | | In Rom, am ersten Weihnachtstag. | Am Weihnachtstag in Rom. | Eine sehr runde Zahl.
+In welchem Jahr brach der Vesuv aus und begrub Pompeji? | 79 | | Die Stadt wurde erst im 18. Jahrhundert wiederentdeckt. | Im ersten Jahrhundert nach Christus. | Zweistellig.
+In welchem Jahr endete der Dreißigjährige Krieg? | 1648 | | Mit dem Westfälischen Frieden in Münster und Osnabrück. | Er begann 1618. | Mitte des 17. Jahrhunderts.
+In welchem Jahr begann die Französische Revolution mit dem Sturm auf die Bastille? | 1789 | | Der 14. Juli ist bis heute Frankreichs Nationalfeiertag. | Ende des 18. Jahrhunderts. | Elf Jahre vor 1800.
+In welchem Jahr unterzeichneten die USA ihre Unabhängigkeitserklärung? | 1776 | | Am 4. Juli – dem heutigen Nationalfeiertag. | Im letzten Viertel des 18. Jahrhunderts. | 13 Jahre vor der Französischen Revolution.
+In welchem Jahr wurde das Deutsche Kaiserreich gegründet? | 1871 | | Wilhelm I. wurde im Spiegelsaal von Versailles zum Kaiser ausgerufen. | Nach dem Deutsch-Französischen Krieg. | Im letzten Drittel des 19. Jahrhunderts.
+In welchem Jahr begann der Erste Weltkrieg? | 1914 | | Auslöser war das Attentat von Sarajevo im Juni. | Vor über 100 Jahren. | Kurz nach 1910.
+In welchem Jahr endete der Zweite Weltkrieg in Europa? | 1945 | | Am 8. Mai mit der bedingungslosen Kapitulation Deutschlands. | Mitte des 20. Jahrhunderts. | Kurz vor 1950.
+In welchem Jahr trat die DDR der Bundesrepublik bei? | 1990 | | Am 3. Oktober – dem Tag der Deutschen Einheit. | Ein Jahr nach dem Mauerfall. | Eine runde Zahl.
+In welchem Jahr wurde die DDR gegründet? | 1949 | | Am 7. Oktober, wenige Monate nach der Bundesrepublik. | Im selben Jahr wie die Bundesrepublik. | Kurz vor 1950.
+In welchem Jahr begann der Bau der Berliner Mauer? | 1961 | | In der Nacht zum 13. August. | Anfang der 1960er. | Ein Jahr nach 1960.
+In welchem Jahr wurde John F. Kennedy ermordet? | 1963 | | Am 22. November in Dallas. | Wenige Monate nach seiner Berlin-Rede („Ich bin ein Berliner“). | Anfang der 1960er.
+In welchem Jahr fiel die Atombombe auf Hiroshima? | 1945 | | Am 6. August, drei Tage später folgte Nagasaki. | Kurz vor dem Ende des Zweiten Weltkriegs. | Mitte des 20. Jahrhunderts.
+In welchem Jahr ereignete sich die Reaktorkatastrophe von Tschernobyl? | 1986 | | Am 26. April in der heutigen Ukraine. | Mitte der 1980er. | Im selben Jahr war der Halleysche Komet zu sehen.
+In welchem Jahr ereignete sich die Atomkatastrophe von Fukushima? | 2011 | | Ausgelöst durch ein Erdbeben und einen Tsunami am 11. März. | Danach beschloss Deutschland den Atomausstieg. | Anfang der 2010er.
+In welchem Jahr wurden die letzten drei deutschen Atomkraftwerke abgeschaltet? | 2023 | | Am 15. April: Isar 2, Emsland und Neckarwestheim 2. | Später als ursprünglich geplant (Ende 2022). | Im 2020er-Jahrzehnt.
+In welchem Jahr wurde Angela Merkel zum ersten Mal Bundeskanzlerin? | 2005 | | Sie regierte 16 Jahre lang bis Dezember 2021. | Mitte der 2000er. | Sie regierte 16 Jahre.
+Wie viele Jahre war Helmut Kohl Bundeskanzler? | 16 | Jahre | Von 1982 bis 1998 – länger als alle anderen. | Genauso lang wie Angela Merkel. | Mehr als 15.
+Wie viele Bundeskanzler hatte die Bundesrepublik Deutschland bis Friedrich Merz (einschließlich)? | 10 | Kanzler | Adenauer, Erhard, Kiesinger, Brandt, Schmidt, Kohl, Schröder, Merkel, Scholz und Merz. | Die erste Kanzlerin war die achte Person im Amt. | Zweistellig.
+Wie viele Jahre war Konrad Adenauer bei seinem Amtsantritt als Bundeskanzler alt? | 73 | Jahre | Er blieb 14 Jahre im Amt, bis er 87 war. | Älter als jeder spätere Kanzler beim Amtsantritt. | Über 70.
+Wie viele Tage dauerte die Berliner Luftbrücke ungefähr? | 462 | Tage | Vom Juni 1948 bis September 1949 versorgten „Rosinenbomber“ West-Berlin aus der Luft. | Mehr als ein Jahr. | Etwa 15 Monate.
+Wie viele Menschen starben ungefähr beim Untergang der Titanic? | 1500 | Menschen | Von rund 2.200 Menschen an Bord überlebten etwa 700. | Mehr als 1.000. | Etwa zwei Drittel der Menschen an Bord.
+Wie viele Rettungsboote hatte die Titanic? | 20 | Boote | Platz für nur etwa 1.180 Menschen – das war damals sogar legal. | Zu wenig für alle an Bord. | Eine runde Zahl.
+Wie viele Meter lang war die Titanic ungefähr? | 269 | m | Damals das größte bewegliche von Menschen gebaute Objekt. | Länger als zweieinhalb Fußballfelder. | Weniger als 300 Meter.
+Wie viele Jahre dauerte der Bau der Cheops-Pyramide ungefähr? | 20 | Jahre | So schätzte es schon der griechische Geschichtsschreiber Herodot. | Weniger als ein Vierteljahrhundert. | Eine runde Zahl.
+Wie viele Jahre regierte Ludwig XIV., der „Sonnenkönig“? | 72 | Jahre | Länger als jeder andere Monarch eines großen europäischen Staates. | Er wurde schon mit vier Jahren König. | Mehr als 70 Jahre.
+Wie viele Jahre regierte Kaiser Franz Joseph I. von Österreich? | 68 | Jahre | Von 1848 bis zu seinem Tod 1916 – „Sisi“ war seine Frau. | Mehr als 60 Jahre. | Weniger als Ludwig XIV. (72).
+Wie viele Frauen hatte König Heinrich VIII. von England? | 6 | Frauen | Zwei davon ließ er hinrichten. | Merkspruch: geschieden, geköpft, gestorben, geschieden, geköpft, überlebt. | Einstellig.
+In welchem Jahr fand die Schlacht von Waterloo statt? | 1815 | | Napoleons endgültige Niederlage gegen Wellington und Blücher. | Anfang des 19. Jahrhunderts. | Im selben Jahr endete der Wiener Kongress.
+In welchem Jahr landeten die Alliierten in der Normandie (D-Day)? | 1944 | | Am 6. Juni – die größte Landungsoperation der Geschichte. | Ein Jahr vor Kriegsende. | Mitte der 1940er.
+In welchem Jahr wurde die UNO gegründet? | 1945 | | Gründungsmitglieder waren 51 Staaten. | Direkt nach dem Zweiten Weltkrieg. | Mitte des 20. Jahrhunderts.
+In welchem Jahr wurde die Europäische Union mit dem Vertrag von Maastricht gegründet? | 1993 | | Der Vertrag wurde 1992 unterschrieben und trat im November 1993 in Kraft. | Anfang der 1990er. | Im selben Jahr bekam Deutschland fünfstellige Postleitzahlen.
+In welchem Jahr endete die Apartheid in Südafrika mit der Wahl Nelson Mandelas zum Präsidenten? | 1994 | | Mandela hatte zuvor 27 Jahre im Gefängnis gesessen. | Mitte der 1990er. | Vier Jahre nach Mandelas Freilassung.
+Wie viele Jahre saß Nelson Mandela im Gefängnis? | 27 | Jahre | Davon 18 Jahre auf der Gefängnisinsel Robben Island. | Mehr als ein Vierteljahrhundert. | Weniger als 30.
+In welchem Jahr endete der Vietnamkrieg mit dem Fall Saigons? | 1975 | | Saigon heißt heute Ho-Chi-Minh-Stadt. | Mitte der 1970er. | Im selben Jahrzehnt wie der erste Star-Wars-Film.
+In welchem Jahr brach die Sowjetunion auseinander? | 1991 | | Am 25. Dezember trat Michail Gorbatschow zurück. | Kurz nach der deutschen Wiedervereinigung. | Anfang der 1990er.
+In welchem Jahr wurde Rom der Legende nach gegründet (vor Christus)? | 753 | v. Chr. | Merkspruch: „Sieben-fünf-drei – Rom schlüpft aus dem Ei.“ | Es gibt einen bekannten Merkspruch mit einem Ei. | Dreistellig.
+In welchem Jahr wurde Julius Caesar ermordet (vor Christus)? | 44 | v. Chr. | An den Iden des März – dem 15. März. | Weniger als 50 Jahre vor Christi Geburt. | Zweistellig.
+In welchem Jahr fand die Varusschlacht im Teutoburger Wald statt? | 9 | n. Chr. | Germanen unter Arminius besiegten drei römische Legionen. | Kurz nach Christi Geburt. | Einstellig.
+Wie viele Kilometer lang war der Limes, die Grenze des Römischen Reichs in Deutschland, ungefähr? | 550 | km | Der Obergermanisch-Raetische Limes ist heute UNESCO-Welterbe. | Mehr als 500 km. | Ungefähr von Koblenz bis Regensburg.
+Wie viele Jahre bestand das Weströmische Reich nach der Reichsteilung von 395 noch? | 81 | Jahre | 476 setzte Odoaker den letzten Kaiser Romulus Augustulus ab. | Weniger als ein Jahrhundert. | 476 war Schluss.
+In welchem Jahr eroberten die Osmanen Konstantinopel? | 1453 | | Das Ende des Byzantinischen Reichs – heute heißt die Stadt Istanbul. | Mitte des 15. Jahrhunderts. | Kurz bevor Gutenberg seine Bibel fertig druckte.
+Wie viele Jahre dauerte der Siebenjährige Krieg tatsächlich? | 7 | Jahre | Von 1756 bis 1763 – anders als beim Hundertjährigen Krieg passt der Name. | Hier stimmt der Name ausnahmsweise. | Einstellig.
+In welchem Jahr wurde die erste Eisenbahnstrecke Deutschlands eröffnet (Nürnberg–Fürth)? | 1835 | | Die Lok hieß „Adler“. | Die Lok hieß „Adler“. | In den 1830ern.
+Wie viele Kilometer lang war die erste deutsche Eisenbahnstrecke von Nürnberg nach Fürth ungefähr? | 6 | km | Die Fahrt dauerte etwa neun Minuten. | Weniger als zehn Kilometer. | Einstellig.
+In welchem Jahr fuhr Bertha Benz die erste Fernfahrt mit einem Automobil? | 1888 | | Von Mannheim nach Pforzheim – rund 106 km, Benzin kaufte sie in der Apotheke. | Zwei Jahre nach dem Patent ihres Mannes Carl (1886). | Ende der 1880er.
+In welchem Jahr fand der erste Flug eines Zeppelins statt? | 1900 | | Am Bodensee bei Friedrichshafen. | Genau zur Jahrhundertwende. | Eine sehr runde Zahl.
+In welchem Jahr explodierte das Luftschiff „Hindenburg“ in Lakehurst? | 1937 | | Das Unglück beendete die Ära der großen Passagier-Luftschiffe. | In den 1930ern. | Zwei Jahre vor dem Zweiten Weltkrieg.
+In welchem Jahr flog Juri Gagarin als erster Mensch ins All? | 1961 | | Am 12. April – sein Flug dauerte 108 Minuten. | Acht Jahre vor der Mondlandung. | Im selben Jahr wie der Mauerbau.
+Wie viele Minuten dauerte Juri Gagarins Flug um die Erde? | 108 | Minuten | Eine einzige Erdumrundung. | Weniger als zwei Stunden. | Etwas mehr als 100 Minuten.
+In welchem Jahr wurde das Brandenburger Tor fertiggestellt? | 1791 | | Die Quadriga kam 1793 dazu. | Ende des 18. Jahrhunderts. | Zwei Jahre nach dem Sturm auf die Bastille.
+In welchem Jahr begann der Bau von Schloss Neuschwanstein? | 1869 | | König Ludwig II. erlebte die Fertigstellung nicht mehr. | Zwei Jahre vor der Reichsgründung. | Ende der 1860er.

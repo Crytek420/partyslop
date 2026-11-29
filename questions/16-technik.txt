@@ -1,0 +1,56 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Bits & Maschinen
+@beschreibung: Technik, Computer, Internet und Verkehr
+@icon: 💾
+@reihenfolge: 16
+
+Wie viele Bit hat ein Byte? | 8 | Bit | Ein Bit ist eine einzelne 0 oder 1. | Einstellig. | Eine Zweierpotenz.
+Wie viele Megabyte passten auf eine 3,5-Zoll-Diskette (HD)? | 1,44 | MB | Das Diskettensymbol ist bis heute das „Speichern“-Zeichen. | Weniger als zwei Megabyte. | Mehr als ein Megabyte.
+Wie viele Minuten Musik passen auf eine normale Audio-CD? | 74 | Minuten | Angeblich, damit Beethovens Neunte komplett draufpasst. | Angeblich wegen Beethovens Neunter. | Mehr als 70 Minuten.
+Wie viele Megabyte passen ungefähr auf eine CD-ROM? | 700 | MB | Frühe Rohlinge hatten 650 MB. | Dreistellig. | Weniger als ein Gigabyte.
+Wie viele Gigabyte passen auf eine einseitige, einlagige DVD? | 4,7 | GB | Doppellagig sind es 8,5 GB. | Weniger als fünf Gigabyte. | Mehr als vier Gigabyte.
+Wie viele Gigabyte passen auf eine einlagige Blu-ray Disc? | 25 | GB | Doppelschichtig sind es 50 GB. | Mehr als fünfmal so viel wie eine DVD. | Ein Vierteljahrhundert in Gigabyte.
+In welchem Jahr kam die erste Version von Windows auf den Markt? | 1985 | | Windows 1.0 war noch eine grafische Oberfläche für MS-DOS. | Mitte der 1980er. | Im selben Jahr erschien Super Mario Bros.
+In welchem Jahr wurde Google gegründet? | 1998 | | Von Larry Page und Sergey Brin in einer Garage in Kalifornien. | Ende der 1990er. | Zwei Jahre vor der Jahrtausendwende.
+In welchem Jahr ging Facebook online? | 2004 | | Zuerst nur für Studierende der Harvard-Universität. | Mitte der 2000er. | Drei Jahre vor dem ersten iPhone.
+In welchem Jahr wurde das erste YouTube-Video hochgeladen? | 2005 | | „Me at the zoo“ – 19 Sekunden vor dem Elefantengehege. | Mitte der 2000er. | Zwei Jahre vor dem ersten iPhone.
+Wie viele Sekunden dauert das erste YouTube-Video „Me at the zoo“? | 19 | Sekunden | Hochgeladen von Mitgründer Jawed Karim. | Weniger als eine halbe Minute. | Knapp unter 20.
+In welchem Jahr wurde die erste SMS verschickt? | 1992 | | Der Text lautete „Merry Christmas“. | Anfang der 1990er. | Der Inhalt war ein Weihnachtsgruß.
+Wie viele Zeichen darf eine klassische SMS lang sein? | 160 | Zeichen | Längere Nachrichten werden in mehrere SMS aufgeteilt. | Mehr als ein ursprünglicher Tweet (140). | Dreistellig.
+In welchem Jahr wurde die erste E-Mail in Deutschland empfangen? | 1984 | | Am 3. August in Karlsruhe – sie kam aus den USA. | Mitte der 1980er. | Im selben Jahr kam der erste Apple Macintosh heraus.
+In welchem Jahr kam der erste Commodore C64 auf den Markt? | 1982 | | Der meistverkaufte Heimcomputer aller Zeiten. | Anfang der 1980er. | Im selben Jahr wie „Thriller“.
+Wie viele Kilobyte Arbeitsspeicher hatte der Commodore 64? | 64 | KB | Der Name verrät es. | Steht im Namen. | Eine Zweierpotenz.
+Wie viele Exemplare wurden vom Commodore 64 ungefähr verkauft (in Millionen)? | 15 | Millionen | Je nach Quelle 12,5 bis 17 Millionen. | Zweistellig. | Weniger als 20 Millionen.
+Wie viele Exemplare wurden von der PlayStation 2 ungefähr verkauft (in Millionen)? | 160 | Millionen | Die meistverkaufte Spielkonsole aller Zeiten. | Mehr als 150 Millionen. | Dreistellig.
+In welchem Jahr kam die Nintendo Switch auf den Markt? | 2017 | | Ihre Nachfolgerin, die Switch 2, erschien 2025. | Ende der 2010er. | Zehn Jahre nach dem ersten iPhone.
+Wie viele Smartphones werden weltweit ungefähr pro Jahr verkauft (in Milliarden)? | 1,2 | Milliarden | Der Markt wächst seit Jahren kaum noch. | Mehr als eine Milliarde. | Weniger als zwei Milliarden.
+Wie viele Menschen nutzen ungefähr das Internet (Stand 2024, in Milliarden)? | 5,5 | Milliarden | Laut ITU rund zwei Drittel der Weltbevölkerung. | Etwa zwei Drittel der Menschheit. | Mehr als fünf Milliarden.
+Wie viele Suchanfragen verarbeitet Google ungefähr pro Tag (in Milliarden)? | 14 | Milliarden | Laut Google über 5 Billionen pro Jahr. | Zweistellig. | Mehr als 10 Milliarden.
+Wie viele E-Mails werden weltweit ungefähr pro Tag verschickt (in Milliarden)? | 360 | Milliarden | Ein großer Teil davon ist Spam. | Dreistellig. | Mehr als 300 Milliarden.
+Wie viele Transistoren hatte der erste Mikroprozessor Intel 4004 (1971)? | 2300 | Transistoren | Heutige Chips haben über 100 Milliarden. | Vierstellig. | Weniger als 2.500.
+Wie viele Meter lang ist der ICE 4 in der langen Version (13 Wagen) ungefähr? | 374 | m | Die längste Variante bietet über 900 Sitzplätze. | Mehr als 350 m. | Etwas länger als der Berliner Fernsehturm hoch ist.
+Wie schnell darf ein ICE in Deutschland maximal fahren (planmäßig)? | 300 | km/h | Zum Beispiel auf der Strecke Köln–Frankfurt. | Dreistellig. | Eine runde Zahl.
+Wie schnell fuhr der Magnetschwebezug „Transrapid“ bei seiner Rekordfahrt 1993 ungefähr? | 450 | km/h | Gebaut wurde er in Deutschland – fahren tut er nur in Shanghai. | Viel schneller als ein ICE. | Mehr als 400 km/h.
+Wie viele Passagiere passen maximal in einen Airbus A380? | 853 | Passagiere | In der Praxis sind es mit mehreren Klassen meist rund 500. | Mehr als 800. | Weniger als 900.
+Wie viele Liter Kerosin fasst der Tank eines Airbus A380 ungefähr? | 320000 | Liter | Das reicht für etwa 15.000 km. | Sechsstellig. | Mehr als 300.000 Liter.
+Wie hoch fliegt ein Verkehrsflugzeug auf Reiseflughöhe ungefähr? | 11000 | m | Das sind etwa 36.000 Fuß. | Höher als der Mount Everest (8.849 m). | Fünfstellig.
+Wie viele Flugzeuge sind ungefähr gleichzeitig weltweit in der Luft (zu Spitzenzeiten)? | 20000 | Flugzeuge | Inklusive Privat- und Frachtflugzeugen. | Fünfstellig. | Eine runde Zahl.
+Wie viele Flugbewegungen hatte der Frankfurter Flughafen 2024 ungefähr pro Tag? | 1200 | Starts und Landungen | Rund 440.000 im ganzen Jahr. | Vierstellig. | Weniger als 1.500.
+Wie viele Kilometer lang ist der längste Eisenbahntunnel der Welt, der Gotthard-Basistunnel? | 57 | km | Eröffnet 2016. | Mehr als 50 km. | Weniger als 60 km.
+Wie viele Meter hoch ist das höchste Riesenrad der Welt, das „Ain Dubai“? | 250 | m | Eröffnet 2021 – und schon 2022 wieder geschlossen. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilometer hat ein Tesla Model 3 (Long Range) nach WLTP ungefähr Reichweite? | 630 | km | Je nach Modelljahr und Ausstattung etwas mehr oder weniger. | Mehr als 500 km. | Weniger als 700 km.
+Wie viele Elektroautos waren Anfang 2025 in Deutschland ungefähr zugelassen (in Millionen)? | 1,65 | Millionen | Rund 3 Prozent aller Pkw. | Mehr als eine Million. | Weniger als zwei Millionen.
+Wie viele Ladepunkte für E-Autos gab es Anfang 2025 in Deutschland ungefähr (öffentlich)? | 150000 | Ladepunkte | Laut Bundesnetzagentur – die Zahl wächst schnell. | Sechsstellig. | Weniger als 200.000.
+Wie viele Windräder an Land gibt es in Deutschland ungefähr (Stand 2024)? | 28000 | Windräder | Dazu kommen rund 1.600 Windräder auf See. | Fünfstellig. | Zwischen 25.000 und 30.000.
+Wie viele Meter Durchmesser hat der Rotor einer großen modernen Windkraftanlage an Land ungefähr? | 160 | m | Die Spitzen erreichen damit über 250 Meter Höhe. | Länger als ein Fußballfeld. | Mehr als 150 Meter.
+Wie viel Prozent des deutschen Stroms kamen 2024 ungefähr aus erneuerbaren Energien? | 59 | % | Wind war die wichtigste Quelle. | Mehr als die Hälfte. | Weniger als 60 Prozent.
+Wie viele Satelliten hat Starlink ungefähr im Orbit (Stand Ende 2025)? | 9000 | Satelliten | Mehr als alle anderen aktiven Satelliten zusammen. | Vierstellig. | Weniger als 10.000.
+Wie viele Kilometer über der Erde fliegen geostationäre Satelliten? | 35786 | km | Dort brauchen sie genau einen Tag für eine Umrundung. | Fünfstellig. | Knapp unter 36.000 km.
+Wie viele GPS-Satelliten braucht ein Empfänger mindestens für eine genaue 3D-Position? | 4 | Satelliten | Drei für die Position, einer für die genaue Uhrzeit. | Einer kümmert sich um die Uhrzeit. | Einstellig.
+Wie viele Minuten Laufzeit hatte eine VHS-Kassette (E-180) im Normalmodus? | 180 | Minuten | Im Longplay-Modus doppelt so lang. | Steht auf der Kassette. | Drei Stunden.
+In welchem Jahr kam der Sony Walkman auf den Markt? | 1979 | | Musik zum Mitnehmen wurde zum Massenphänomen. | Ende der 1970er. | Ein Jahr vor 1980.
+Wie viele Songs passten laut Apple auf den ersten iPod (2001)? | 1000 | Songs | „1.000 Songs in deiner Tasche“ – auf 5 GB. | Der Werbeslogan nannte eine runde Zahl. | Vierstellig.
+Wie viele Pixel hat ein Full-HD-Bild ungefähr (in Millionen)? | 2,07 | Millionen | 1.920 × 1.080 Pixel. | Etwas mehr als zwei Millionen. | 1.920 mal 1.080.
+Wie viele Pixel hat ein 4K-Bild (UHD) ungefähr (in Millionen)? | 8,3 | Millionen | 3.840 × 2.160 – genau viermal Full HD. | Viermal so viele wie Full HD. | Mehr als acht Millionen.
+Wie viele Zeichen kennt der Unicode-Standard ungefähr (Version 16, 2024)? | 155000 | Zeichen | Darunter rund 3.800 Emojis. | Sechsstellig. | Mehr als 150.000.
+Wie viele Emojis gibt es ungefähr im Unicode-Standard (Stand 2025)? | 3800 | Emojis | Hautfarben und Kombinationen mitgezählt. | Vierstellig. | Weniger als 4.000.
