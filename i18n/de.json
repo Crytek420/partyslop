@@ -234,14 +234,26 @@
     "sound": "Ton am Fernseher",
     "music": "Musik an/aus",
     "sfx": "Effekte an/aus",
-    "pressForSound": "Für Ton einmal eine Taste drücken oder klicken",
-    "report": "Inhalt melden",
-    "reportHint": "Frage falsch oder verrät die Lösung? Melde, was gerade zu sehen ist – als GitHub-Issue.",
-    "reportBtn": "Aktuellen Inhalt melden",
-    "reportReady": "Vorlage ist fertig – auf GitHub nur noch kurz beschreiben, was falsch ist.",
-    "reportOpen": "Auf GitHub öffnen",
-    "nothingToReport": "Gerade gibt es nichts zu melden.",
-    "customContent": "„{set}“ ist ein eigenes Set – bitte direkt in deiner Datei korrigieren (nur mitgelieferte Inhalte gehen an GitHub)."
+    "pressForSound": "Für Ton einmal eine Taste drücken oder klicken"
+  },
+  "report": {
+    "title": "Problem melden",
+    "button": "Problem melden",
+    "hint": "Was stimmt nicht? Die Meldung wird als Vorlage auf GitHub geöffnet – du beschreibst nur noch kurz das Problem.",
+    "kinds": {
+      "ui": "Darstellung",
+      "uiDesc": "Etwas sieht falsch aus: abgeschnittener Text, verdeckte Knöpfe …",
+      "bug": "Fehler im Ablauf",
+      "bugDesc": "Etwas funktioniert nicht: Spiel hängt, Knopf reagiert nicht …",
+      "content": "Inhalt",
+      "contentDesc": "Frage, Antwort, Figur oder Satz ist falsch oder verrät die Lösung."
+    },
+    "ready": "Vorlage ist fertig – auf GitHub nur noch kurz beschreiben, was nicht stimmt.",
+    "open": "Auf GitHub öffnen",
+    "off": "Melden ist auf diesem Server ausgeschaltet.",
+    "nothing": "Gerade ist kein Inhalt zu sehen, den man melden kann.",
+    "custom": "„{set}“ ist ein eigenes Set dieses Servers – bitte direkt in der eigenen Datei korrigieren. Nur mitgelieferte Inhalte werden auf GitHub gemeldet.",
+    "phase": { "lobby": "Lobby", "game": "Spiel", "podium": "Siegerehrung", "stats": "Statistik" }
   },
   "drawing": {
     "undo": "Zurück",

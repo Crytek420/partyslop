@@ -303,6 +303,24 @@ export type ServerToHost = Stamped<
   | GameEventMsg
 >;
 
+export type ReportKind = 'ui' | 'bug' | 'content';
+
+/** 🚩 on VIP phones: the category and what the phone shows (for display and function reports). */
+export interface ReportRequest {
+  t: 'report';
+  kind: ReportKind;
+  client?: { screen: string; ua: string; size: string };
+}
+
+export type ReportResult = {
+  t: 'report';
+  kind: ReportKind;
+  url?: string;
+  /** off: reporting switched off, nothing: no content on screen, custom: an own set */
+  problem?: 'off' | 'nothing' | 'custom';
+  set?: string;
+};
+
 export type SettingsMsg = { t: 'settings'; gameId: string; schema: SchemaField[]; values: Settings | null };
 
 export type ServerToPlayer = Stamped<
@@ -310,8 +328,8 @@ export type ServerToPlayer = Stamped<
   | { t: 'view'; view: PlayerView }
   /** VIP phones: the settings of a game (remote control) */
   | SettingsMsg
-  /** VIP phones: link to a prefilled GitHub issue about the current content */
-  | { t: 'report'; url: string }
+  /** VIP phones: the link to a prefilled GitHub issue, or why there is none */
+  | ReportResult
   | ErrorMsg
   | AchievementMsg
   | GameEventMsg
@@ -338,7 +356,7 @@ export type PlayerToServer =
   | { t: 'emote'; id: string }
   | { t: 'team'; team: number }
   | { t: 'watch'; on: boolean }
-  | { t: 'vip'; cmd: HostToServer | { t: 'music' | 'sfx' | 'report' } }
+  | { t: 'vip'; cmd: HostToServer | { t: 'music' | 'sfx' } | ReportRequest }
   | GameMsg;
 
 // ------------------------------------------------------------------ shop

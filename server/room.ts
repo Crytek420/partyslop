@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 import { genCode, hashPin, PIN_RE } from './auth.ts';
 import { PALETTE } from './util.ts';
-import { issueUrl } from './report.ts';
+import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
 import type { Deps, GameCtx, GameDef, GameInstance, PlayerSocket, Profile, Socket } from './types.ts';
@@ -432,25 +432,42 @@ export class Room {
       this.toHosts({ t: 'remote', cmd: cmd.t as 'music' | 'sfx' });
       return;
     }
-    if (cmd.t === 'report') return this.sendReport(ws);
+    if (cmd.t === 'report') return this.sendReport(ws, cmd);
     if (!VIP_COMMANDS.has(cmd.t)) return;
     this.toHosts({ t: 'remote', cmd: 'wake' });
     await this.onHostMessage(ws, cmd as HostToServer);
   }
 
-  /** Content report: a link to a prefilled GitHub issue about what the game shows right now. */
-  sendReport(ws: PlayerSocket) {
-    const r = this.d.config.reportUrl && this.gameId ? this.game?.report?.() : null;
-    if (!r || !this.gameId) {
-      this.send(ws, { t: 'error', key: 'remote.nothingToReport' });
-      return;
+  /**
+   * Problem report (🚩 on VIP phones): a link to a prefilled GitHub issue. Display and function
+   * reports get the context (screen, game, device); content reports what the game shows right now
+   * – only if it is shipped with partypack (own sets are fixed in their own files).
+   */
+  sendReport(ws: PlayerSocket, cmd: { kind?: unknown; client?: { screen?: unknown; ua?: unknown; size?: unknown } }) {
+    const kind = isReportKind(cmd.kind) ? cmd.kind : 'bug';
+    const repo = this.d.config.reportUrl;
+    if (!repo) return this.send(ws, { t: 'report', kind, problem: 'off' });
+    const t = this.d.i18n.t;
+    const gameName = this.gameId ? t(`${this.gameId}.name`) : null;
+    if (kind === 'content') {
+      const r = this.gameId ? this.game?.report?.() : null;
+      if (!r || !gameName) return this.send(ws, { t: 'report', kind, problem: 'nothing' });
+      if (r.custom) return this.send(ws, { t: 'report', kind, problem: 'custom', set: r.set || '' });
+      return this.send(ws, { t: 'report', kind, url: issueUrl(repo, kind, gameName, r) });
     }
-    // only content shipped with partypack goes to GitHub – own sets are fixed in their own files
-    if (r.custom) {
-      this.send(ws, { t: 'error', key: 'remote.customContent', params: { set: r.set || '' } });
-      return;
-    }
-    this.send(ws, { t: 'report', url: issueUrl(this.d.config.reportUrl, this.d.i18n.t(`${this.gameId}.name`), r) });
+    const where = gameName || t(`report.phase.${this.phase}`);
+    const c = cmd.client || {};
+    const r: ContentReport = {
+      lines: [
+        ['Phase', this.phase],
+        ['Ausgewähltes Spiel', this.phase === 'lobby' ? t(`${this.selectedGame}.name`) : null],
+        ['Ansicht', typeof c.screen === 'string' ? c.screen : null],
+        ['Gerät', typeof c.ua === 'string' ? c.ua : null],
+        ['Bildschirm', typeof c.size === 'string' ? c.size : null],
+        ['Spieler online', this.socks.size],
+      ],
+    };
+    this.send(ws, { t: 'report', kind, url: issueUrl(repo, kind, where, r) });
   }
 
   /** Tell host screens that the settings schema of a game changed (e.g. download progress). */

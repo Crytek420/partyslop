@@ -132,7 +132,7 @@ Players of a running game are never taken out (locking the phone while waiting i
 | `AWAY_TIMEOUT` | `120` | Seconds in the background (app not visible) after which a phone leaves the lobby (`0` = never). |
 | `DEMO` | `1` | Demo mode on the join page: watch bots play a 60 s demo of a game without a room code. `0` switches it off. |
 | `DEMO_STARTS` | `8` | Demo starts per minute and IP (at most 4 demos run at the same time, one per IP). |
-| `REPORT_URL` | `https://github.com/teasit/partypack` | GitHub repository for content reports from the VIP remote. Empty = no report button. |
+| `REPORT_URL` | `https://github.com/teasit/partypack` | GitHub repository for problem reports from VIP phones (🚩). Empty = no report button. |
 | `CONTENT_DIR` | `/content` | Folder with your own content for the newer games (one sub folder per game, see [Content files](#content-files-of-the-newer-games)). |
 
 ### Volumes
@@ -294,7 +294,7 @@ the left foot (toe pointing left) and mirrored for the right one. Built-in items
    *Nochmal*, sound on the TV.
 3. To use the VIP profile on another phone: *Profil wechseln* → **VIP-Login** → name + PIN.
    The profile never shows up in the normal profile list.
-4. **Report bad content:** during a game the remote has *Inhalt melden*. It opens a prefilled GitHub issue with what is on screen (question + answer, figure + hints, prompt, card …) – just describe what is wrong and submit.
+4. **Report problems:** VIP phones always have a 🚩 button in the header. Pick a category – *Darstellung* (something looks wrong), *Fehler im Ablauf* (something does not work) or *Inhalt* (question, figure, prompt …) – and a prefilled GitHub issue opens: context (screen, game, device) or the content on screen are already filled in, you only describe the problem. Content reports only work for content shipped with partypack; for own sets the phone says to fix the own file.
 
 ## Scoring (Schätzomat)
 

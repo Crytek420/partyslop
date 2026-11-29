@@ -4,6 +4,7 @@ import { connect, serverNow } from '../common/ws.js';
 import { avatarEl, faceEl, emojiImg, emoteImg, refreshChangedPlayers } from '../common/pixel.js';
 import { cutoutEditor } from './editor.js';
 import { createRemote } from './remote.js';
+import { createReporter } from './report.js';
 import { emotionFaces, wardrobe } from './wardrobe.js';
 import { BUILDS, type Build } from '/shared/items.js';
 import { unknownPlayer, type ApiCall, type GameScreen, type PlayerApi, type PlayerModule } from '../common/api.js';
@@ -56,11 +57,24 @@ const emoteBar = h('nav.emote-bar.hidden');
 app.append(header, main, emoteBar);
 
 const remote = createRemote({ send: (m) => state.ws?.send(m), room: () => state.room });
+// 🚩 for VIPs: problem reports as prefilled GitHub issues (the screen goes into the report)
+const reporter = createReporter({
+  send: (m) => state.ws?.send({ t: 'vip', cmd: m }),
+  screen: () => {
+    const v = state.view;
+    if (state.editing) return 'Profil-Editor';
+    if (!v) return 'Verbinden';
+    if (v.screen !== 'game') return v.screen;
+    const d = v.data as { screen?: string } | null;
+    return `${v.game}/${d?.screen ?? '?'}${v.audience ? ' (Zuschauer)' : ''}`;
+  },
+});
 
 function setHeader(withProfile: boolean) {
   clear(header).append(h('div.p-logo', t('app.name')));
   if (withProfile && state.me) {
     header.append(h('div.row',
+      state.me.vip ? h('button.btn.ghost.small.report-btn', { onclick: () => reporter.open(), 'aria-label': t('report.button'), title: t('report.button') }, emojiImg('🚩', 22)) : null,
       state.me.vip ? h('button.btn.yellow.small.remote-btn', { onclick: () => remote.open(), 'aria-label': t('remote.title') }, emojiImg('🎮', 22)) : null,
       h('button.profile-btn', { onclick: openProfileSheet, 'aria-label': t('player.stats') }, faceEl(state.me, 40))));
   }
@@ -563,7 +577,7 @@ function onMessage(m: ServerToPlayer) {
       remote.onSettings(m);
       break;
     case 'report':
-      remote.onReport(m.url);
+      reporter.onResult(m);
       break;
     case 'error':
       toast(t(m.key, m.params || {}), { cls: 'err', icon: emojiImg('⚠️', 24) });

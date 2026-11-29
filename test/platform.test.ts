@@ -61,6 +61,18 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   assert.equal(nr.vip, undefined);
   assert.equal(nr.code, undefined, 'normal phones never see the room code');
 
+  // 🚩 problem report in the lobby: display issue with the phone's context
+  const client = { screen: 'lobby', ua: 'TestPhone/1.0', size: '390×844 @3x' };
+  vera.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'ui', client } });
+  const ui = new URL((await vera.ws.wait((m) => m.t === 'report' && m.kind === 'ui', 3000, 'ui report')).url);
+  assert.equal(ui.searchParams.get('labels'), 'darstellung');
+  assert.match(ui.searchParams.get('title') || '', /^\[Darstellung\] Lobby/);
+  const uiBody = ui.searchParams.get('body') || '';
+  assert.ok(uiBody.includes('TestPhone/1.0') && uiBody.includes('390×844') && uiBody.includes('### Was sieht falsch aus?'));
+  // content in the lobby: nothing to report
+  vera.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'content', client } });
+  assert.equal((await vera.ws.wait((m) => m.t === 'report' && m.kind === 'content', 3000, 'lobby content')).problem, 'nothing');
+
   // the remote: select a game and start it
   vera.ws.send({ t: 'vip', cmd: { t: 'select', gameId: 'quiz' } });
   await host.wait((m) => m.t === 'remote' && m.cmd === 'wake', 3000, 'wake');
@@ -78,19 +90,25 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   await host.view('intro');
   assert.equal(vr.vip.canReport, true);
   // content report: nothing on screen yet during the intro
-  vera.ws.send({ t: 'vip', cmd: { t: 'report' } });
-  assert.equal((await vera.ws.wait((m) => m.t === 'error', 3000, 'nothing to report')).key, 'remote.nothingToReport');
+  vera.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'content' } });
+  assert.equal((await vera.ws.wait((m) => m.t === 'report', 3000, 'nothing to report')).problem, 'nothing');
   host.send({ t: 'next' });
   const q = await host.game('question', () => true, 5000);
-  vera.ws.send({ t: 'vip', cmd: { t: 'report' } });
-  const rep = await vera.ws.wait((m) => m.t === 'report', 3000, 'report link');
+  // a function bug during the game names the game
+  vera.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'bug', client: { ...client, screen: 'quiz/question' } } });
+  const bug = new URL((await vera.ws.wait((m) => m.t === 'report' && m.kind === 'bug', 3000, 'bug report')).url);
+  assert.equal(bug.searchParams.get('labels'), 'fehler');
+  assert.match(bug.searchParams.get('title') || '', /^\[Fehler\] Schätzomat$/);
+  assert.ok((bug.searchParams.get('body') || '').includes('quiz/question'));
+  vera.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'content' } });
+  const rep = await vera.ws.wait((m) => m.t === 'report' && m.kind === 'content', 3000, 'report link');
   const url = new URL(rep.url);
   assert.equal(`${url.origin}${url.pathname}`, 'https://github.com/teasit/partypack/issues/new');
   assert.match(url.searchParams.get('title') || '', /^\[Inhalt\] Schätzomat: /);
   const body = url.searchParams.get('body') || '';
   assert.ok(body.includes('**Antwort:**') && body.includes('### Was ist falsch?'));
   assert.ok(body.replace(/\\/g, '').includes(q.text.replace(/\s+/g, ' ').slice(0, 30)), 'the question is in the issue');
-  nils.ws.send({ t: 'vip', cmd: { t: 'report' } });
+  nils.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'bug' } });
   await new Promise((res) => setTimeout(res, 300));
   assert.ok(!nils.ws.msgs.some((m) => m.t === 'report'), 'only VIPs can report');
   vera.ws.send({ t: 'vip', cmd: { t: 'abort' } });
@@ -103,9 +121,13 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   await host.view('intro');
   host.send({ t: 'next' });
   await host.game('question', () => true, 5000);
-  vera.ws.send({ t: 'vip', cmd: { t: 'report' } });
-  const refused = await vera.ws.wait((m) => m.t === 'error' || m.t === 'report', 3000, 'custom report');
-  assert.equal(refused.key, 'remote.customContent');
+  vera.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'content' } });
+  const refused = await vera.ws.wait((m) => m.t === 'report', 3000, 'custom report');
+  assert.equal(refused.problem, 'custom');
+  assert.equal(refused.url, undefined);
+  // display and function reports still work with an own set
+  vera.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'ui' } });
+  assert.ok((await vera.ws.wait((m) => m.t === 'report' && m.kind === 'ui', 3000, 'ui with own set')).url);
   vera.ws.send({ t: 'vip', cmd: { t: 'abort' } });
   await host.wait((m) => m.t === 'room' && m.phase === 'lobby', 3000, 'aborted');
   const left = (await req('GET', `${srv.P}/api/profile/details`, { cookie: nils.cookie }));

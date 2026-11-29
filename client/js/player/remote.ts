@@ -14,8 +14,6 @@ export interface Remote {
   /** a room message arrived */
   onRoom(): void;
   onSettings(m: SettingsMsg): void;
-  /** the link to a prefilled GitHub issue arrived */
-  onReport(url: string): void;
 }
 
 /**
@@ -30,8 +28,6 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
   let body: HTMLElement = h('div');
   let lastPhase: string | null = null;
   let lastGame: string | null = null;
-  /** the report link (shown until the next screen change) */
-  const reportBox = h('div.remote-report');
 
   function close() {
     sheet?.remove();
@@ -96,13 +92,6 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       body.append(
         h('button.btn.block.cyan', { onclick: () => vip({ t: 'next' }) }, t('game.skip')),
         confirmBtn('btn.block.red', t('game.abort'), () => vip({ t: 'abort' })));
-      // bad question? report what is on screen right now as a GitHub issue
-      if (remote.canReport) {
-        clear(reportBox);
-        body.append(h('h3', t('remote.report')), h('div.muted', t('remote.reportHint')),
-          h('button.btn.block.ghost', { onclick: () => { clear(reportBox).append(h('div.muted.blink', t('common.loading'))); vip({ t: 'report' }); } }, emojiImg('🚩', 18), t('remote.reportBtn')),
-          reportBox);
-      }
     } else {
       append(body, [
         h('button.btn.block.cyan', { onclick: () => vip({ t: 'next' }) }, t('common.next')),
@@ -122,12 +111,6 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       if (!sheet) return;
       if (!r?.vip) return close();
       if (r.phase !== lastPhase || r.selectedGame !== lastGame || r.phase === 'lobby') render();
-    },
-    onReport(url: string) {
-      if (!sheet) return;
-      clear(reportBox).append(
-        h('div.muted', t('remote.reportReady')),
-        h('a.btn.block.yellow', { href: url, target: '_blank', rel: 'noopener' }, emojiImg('🐙', 18), t('remote.reportOpen')));
     },
     onSettings(m: SettingsMsg) {
       schemas[m.gameId] = m.schema;
