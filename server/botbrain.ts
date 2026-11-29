@@ -20,6 +20,7 @@ import type { GeoPlayerView } from '../shared/games/geo.ts';
 import type { DurakPlayerView } from '../shared/games/durak.ts';
 import type { QuipAudienceView, QuipPlayerView } from '../shared/games/quip.ts';
 import type { KaraokePlayerView } from '../shared/games/karaoke.ts';
+import { MILLS_AT, type MuehlePlayerView } from '../shared/games/muehle.ts';
 import type { MemoryPlayerView } from '../shared/games/memory.ts';
 
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
@@ -247,8 +248,31 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
     timers.add(h);
   }
 
+  // Mühle: closes a mill when it can, blocks the opponent's when placing, otherwise random
+  function muehle(d: MuehlePlayerView) {
+    if (d.screen !== 'play' || !d.act) return;
+    const b = d.board;
+    const sig = `${b.id}|${b.cells.join()}|${b.removing}|${b.turn}`;
+    if (sig === lastKey) return;
+    lastKey = sig;
+    const act = d.act;
+    const opp = d.me === 0 ? 1 : 0;
+    /** would `side` close a mill by putting a piece on p (coming from `from`)? */
+    const closes = (p: number, side: number, from = -1) => MILLS_AT[p].some((m) => m.every((q) => q === p || (q !== from && b.cells[q] === side)));
+    later(() => {
+      if (act.kind === 'remove') return send({ a: 'remove', p: pick(act.from) });
+      if (act.kind === 'place') {
+        const p = act.to.find((q) => closes(q, d.me)) ?? act.to.find((q) => closes(q, opp)) ?? pick(act.to);
+        return send({ a: 'place', p });
+      }
+      const moves = Object.entries(act.moves).flatMap(([f, ts]) => ts.map((to) => ({ from: Number(f), to })));
+      const m = moves.find((x) => closes(x.to, d.me, x.from)) ?? pick(moves);
+      return send({ a: 'move', from: m.from, to: m.to });
+    }, 900, 3000);
+  }
+
   // the view data is typed by the game it belongs to
-  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke, memory };
+  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke, muehle, memory };
 
   return {
     onMessage(m) {

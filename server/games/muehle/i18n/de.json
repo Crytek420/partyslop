@@ -1,0 +1,83 @@
+{
+  "name": "Mühle",
+  "tagline": "Drei in einer Reihe – und schon ist ein Stein weg!",
+  "settings": {
+    "flying": "Springen mit drei Steinen",
+    "moveTime": "Zeit pro Zug",
+    "pairsInfo": "Immer zu zweit: Paare werden ausgelost, bis zu {n} Partien laufen gleichzeitig. Bei ungerader Spielerzahl setzt einer aus."
+  },
+  "intro": {
+    "rule1": "Jeder hat 9 Steine. Abwechselnd setzt ihr sie auf die freien Punkte. Weiß beginnt.",
+    "rule2": "Danach zieht ihr eure Steine entlang der Linien auf einen freien Nachbarpunkt.",
+    "rule3": "Drei eigene Steine in einer Reihe sind eine Mühle: Du nimmst dem Gegner einen Stein weg (nicht aus einer Mühle, außer es geht nicht anders).",
+    "rule4": "Wer nur noch zwei Steine hat oder nicht mehr ziehen kann, verliert.",
+    "flying": "Mit nur noch drei Steinen darfst du springen – auf jeden freien Punkt.",
+    "pairs": "Die Paarungen",
+    "bench": "{name} setzt diesmal aus"
+  },
+  "side": {
+    "0": "Weiß",
+    "1": "Schwarz"
+  },
+  "phase": {
+    "place": "setzt",
+    "move": "zieht",
+    "fly": "springt",
+    "remove": "nimmt einen Stein!"
+  },
+  "inHand": "{n} zu setzen",
+  "taken": "{n} verloren",
+  "quiet": "{n}/{max} Züge ohne Schlagen",
+  "result": {
+    "win": "{name} gewinnt!",
+    "draw": "Unentschieden",
+    "reason": {
+      "pieces": "nur noch zwei Steine",
+      "blocked": "zugunfähig",
+      "quiet": "{max} Züge ohne Schlagen",
+      "repeat": "dreimal dieselbe Stellung"
+    }
+  },
+  "running": "{n} von {total} Partien laufen noch",
+  "allDone": "Alle Partien sind entschieden!",
+  "benchList": "Setzt aus:",
+  "label": {
+    "win": "Sieg gegen {name}",
+    "draw": "Remis gegen {name}",
+    "loss": "Niederlage gegen {name}"
+  },
+  "player": {
+    "you": "Du spielst {side} gegen {name}",
+    "place": "Tippe auf einen freien Punkt, um einen Stein zu setzen.",
+    "move": "Tippe einen deiner Steine an, dann das Ziel.",
+    "fly": "Du springst! Stein antippen, dann einen beliebigen freien Punkt.",
+    "remove": "Mühle! Tippe einen gegnerischen Stein an, um ihn wegzunehmen.",
+    "wait": "{name} ist am Zug…",
+    "won": "Gewonnen! 🎉",
+    "lost": "Verloren …",
+    "draw": "Unentschieden",
+    "waitOthers": "Warte, bis die anderen Partien fertig sind.",
+    "bench": "Du setzt diese Runde aus – schau auf den Fernseher!",
+    "errors": {
+      "occupied": "Der Punkt ist schon besetzt.",
+      "illegal": "Dieser Zug geht nicht.",
+      "protected": "Dieser Stein steht in einer Mühle.",
+      "not_your_turn": "Du bist nicht dran.",
+      "must_remove": "Erst einen Stein wegnehmen!",
+      "must_place": "Erst alle Steine setzen.",
+      "must_move": "Alle Steine sind gesetzt – jetzt wird gezogen."
+    }
+  },
+  "stats": {
+    "played": "Mühle gespielt",
+    "won": "Mühle gewonnen",
+    "mills": "Mühlen geschlossen",
+    "taken": "Steine geschlagen"
+  },
+  "ach": {
+    "zwickmuehle": { "name": "Zwickmühle", "desc": "Dreimal hintereinander beim Ziehen eine Mühle geschlossen." },
+    "flawless": { "name": "Ohne Kratzer", "desc": "Eine Partie gewonnen, ohne einen Stein zu verlieren." },
+    "blockade": { "name": "Eingemauert", "desc": "Gewonnen, weil der Gegner nicht mehr ziehen konnte." },
+    "three_legs": { "name": "Auf drei Beinen", "desc": "Mit nur noch drei Steinen gewonnen." }
+  }
+}
