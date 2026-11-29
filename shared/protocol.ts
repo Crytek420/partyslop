@@ -52,6 +52,28 @@ export interface AdminProfile extends PublicProfile {
   lobby: string | null;
   /** lobbies this (VIP) profile hosts */
   hosting: string[];
+  /** content tracking of the lobbies this VIP hosted (null: nothing tracked yet) */
+  content: AdminContent | null;
+}
+
+/** Content tracking of one VIP on the admin page. */
+export interface AdminContent {
+  /** how often the admin reset it */
+  adminResets: number;
+  lastAdminReset: number | null;
+  games: AdminContentGame[];
+}
+
+export interface AdminContentGame {
+  /** content namespace = game id (Quiz Poker shares 'quiz') */
+  ns: string;
+  /** content used in the current cycle */
+  used: number;
+  /** size of the content pool of the last game (the selected sets) */
+  total: number;
+  /** how often everything was used up and a new cycle started */
+  cycles: number;
+  updatedAt: number | null;
 }
 
 /** An open lobby on the admin page. */

@@ -2,7 +2,7 @@ import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t } from '../common/i18n.js';
 import { faceEl, emojiImg } from '../common/pixel.js';
 import { confirmBtn } from '../common/ui.js';
-import type { AdminLobby, AdminOverview, AdminProfile } from '/shared/protocol.js';
+import type { AdminContent, AdminLobby, AdminOverview, AdminProfile } from '/shared/protocol.js';
 
 /**
  * The admin page (admin port, LAN only): open lobbies and games (end them), profiles (VIP on/off,
@@ -119,6 +119,40 @@ async function setVip(id: string, pin: string | null) {
   refresh();
 }
 
+/** Content tracking of a VIP: how much of each game's content their lobbies have used. */
+const openContent = new Set<string>();
+async function resetTracking(id: string, ns?: string) {
+  const r = await call('POST', '/api/admin/tracking/reset', { id, ns });
+  if (!r.ok) toast(t('admin.error'), { cls: 'err' });
+  refresh();
+}
+
+function contentPanel(p: AdminProfile, c: AdminContent | null) {
+  const used = c ? c.games.reduce((n, g) => n + g.used, 0) : 0;
+  const total = c ? c.games.reduce((n, g) => n + g.total, 0) : 0;
+  const cycles = c ? c.games.reduce((n, g) => n + g.cycles, 0) : 0;
+  const summary = h('summary', emojiImg('📚', 14), ` ${t('admin.content.title')}: `,
+    h('b', t('admin.content.summary', { used, total, pct: total ? Math.round((used / total) * 100) : 0 })),
+    h('span.muted', ` · ${t('admin.content.cycles', { n: cycles })} · ${t('admin.content.adminResets', { n: c?.adminResets ?? 0 })}`));
+  const box = h('details.admin-content', summary);
+  if (openContent.has(p.id)) box.open = true;
+  box.addEventListener('toggle', () => { if (box.open) openContent.add(p.id); else openContent.delete(p.id); });
+  if (!c || !c.games.length) box.append(h('div.muted', t('admin.content.none')));
+  for (const g of c?.games ?? []) {
+    const pct = g.total ? Math.min(100, Math.round((g.used / g.total) * 100)) : 0;
+    box.append(h('div.admin-content-row',
+      h('div.admin-content-game', t(`${g.ns}.name`)),
+      h('div.admin-bar', h('div', { style: { width: `${pct}%` } })),
+      h('div.admin-content-num', t('admin.content.used', { used: g.used, total: g.total })),
+      h('div.muted', t('admin.content.cycles', { n: g.cycles })),
+      confirmBtn('btn.ghost.small', t('admin.content.resetGame'), () => resetTracking(p.id, g.ns))));
+  }
+  box.append(h('div.row.admin-content-foot',
+    c?.lastAdminReset ? h('span.muted', t('admin.content.lastReset', { since: since(c.lastAdminReset) })) : '',
+    confirmBtn('btn.red.small', t('admin.content.resetAll'), () => resetTracking(p.id))));
+  return box;
+}
+
 function renderProfiles(list: AdminProfile[]) {
   const el = clear(profilesEl);
   if (!list.length) return void el.append(h('div.muted', t('admin.empty')));
@@ -135,7 +169,8 @@ function renderProfiles(list: AdminProfile[]) {
         const r = await call('DELETE', `/api/admin/profiles/${encodeURIComponent(p.id)}`);
         if (!r.ok) toast(t('admin.error'), { cls: 'err' });
         refresh();
-      })));
+      }),
+      p.vip || p.content ? contentPanel(p, p.content) : ''));
   }
 }
 

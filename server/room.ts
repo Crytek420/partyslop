@@ -9,6 +9,7 @@ import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
 import { ARCADE_GAMES } from './arcade.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { LobbyBots } from './lobbybots.ts';
+import { ContentTrack } from './tracking.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
 import type { Deps, GameCtx, GameDef, GameInstance, PlayerSocket, Profile, Socket } from './types.ts';
@@ -569,6 +570,7 @@ export class Room {
     const timers = new Set<NodeJS.Timeout>();
     const room = this;
     const { store, i18n } = this.d;
+    const tracks = new Map<string, ContentTrack>();
     const ctx: GameCtx = {
       gameId,
       t: i18n.t,
@@ -644,6 +646,12 @@ export class Room {
       saveDrawing: (ops, meta) => saveDrawing(room.d.config.drawingsDir, ops, meta),
       /** Persistent per-game storage (e.g. recently asked questions) */
       data: () => store.gameData(gameId),
+      /** Content tracking of the VIP hosting this lobby (one tracker per namespace and game) */
+      content(ns = gameId) {
+        let tr = tracks.get(ns);
+        if (!tr) tracks.set(ns, (tr = new ContentTrack(store, room.owner, ns)));
+        return tr;
+      },
       save: () => store.save(),
       /** extra.teams: [{ id, score }] for team games (shown on the podium) */
       finish: (ranking, extra = {}) => {

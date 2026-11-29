@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked, type SetSource } from '../../content.ts';
+import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked, type SetSource } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { DrawAudienceView, DrawHostView, DrawPlayerView, DrawSettings, DrawTypes, FeedEntry, TurnBase, TurnEnd } from '../../../shared/games/draw.ts';
@@ -125,9 +125,7 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     if (!this.ctx.isOnline(this.drawer)) return this.nextTurn();
     this.turnNo++;
     this.phase = 'choose';
-    const exclude = new Set(this.used);
-    this.choices = pickFresh<Word>(this.sets, 12, [...(this.ctx.data().recent || []), ...this.used], { field: 'words' })
-      .filter((w) => !exclude.has(w.key)).slice(0, this.s.choices);
+    this.choices = pickFresh<Word>(this.sets, this.s.choices, this.ctx.content(), { field: 'words', exclude: new Set(this.used) });
     // small custom lists run out: then words may repeat
     if (!this.choices.length) this.choices = pickFresh<Word>(this.sets, this.s.choices, [], { field: 'words' });
     this.word = null;
@@ -376,7 +374,7 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     const standings = this.standings();
     const winners = standings.filter((r) => r.rank === 1 && r.score > 0);
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'picasso');
-    rememberUsed(ctx.data(), this.used, 800);
+    ctx.content().markUsed(this.used);
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
   }

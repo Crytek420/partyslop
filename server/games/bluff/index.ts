@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { BluffAudienceView, BluffHostView, BluffPlayerView, BluffSettings, BluffTypes } from '../../../shared/games/bluff.ts';
@@ -105,7 +105,7 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
   constructor(ctx: Bluff['ctx'], s: BluffSettings) {
     super(ctx, s);
     const sets = loadBluffSets(ctx.config.bluffDir).filter((x) => s.sets.includes(x.id));
-    this.questions = pickFresh<BluffQuestion>(sets, s.rounds, ctx.data().recent || [], { field: 'questions' });
+    this.questions = pickFresh<BluffQuestion>(sets, s.rounds, ctx.content(), { field: 'questions' });
     if (!this.questions.length) throw gameError('bluff.errors.noQuestions');
     this.rounds = this.questions.length;
   }
@@ -344,7 +344,7 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
     const winners = standings.filter((r) => r.rank === 1 && r.score > 0);
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'baron');
     if (this.rounds >= 3) for (const [pid, n] of this.truthCount) if (n === this.rounds) ctx.unlock(pid, 'detector');
-    rememberUsed(ctx.data(), this.questions.map((q) => q.key));
+    ctx.content().markUsed(this.questions.map((q) => q.key));
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
   }

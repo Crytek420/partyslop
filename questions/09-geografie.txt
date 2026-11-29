@@ -1,0 +1,60 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Einmal um die Welt
+@beschreibung: Länder, Flüsse, Berge und Meere
+@icon: 🌍
+@reihenfolge: 9
+
+Wie viele Länder gibt es auf der Welt (UN-Mitgliedstaaten)? | 193 | Länder | Dazu kommen zwei Beobachterstaaten: der Vatikan und Palästina. | Der jüngste Mitgliedstaat ist der Südsudan (2011). | Knapp unter 200.
+Wie viele Länder gehören zur Europäischen Union (Stand 2025)? | 27 | Länder | Seit dem Brexit 2020 sind es 27. | Bis Anfang 2020 waren es 28. | Mehr als 25, weniger als 30.
+Wie viele Länder haben den Euro als offizielle Währung (Stand 2025)? | 20 | Länder | Zuletzt kam 2023 Kroatien dazu, Bulgarien folgt 2026. | Nicht alle EU-Länder – Dänemark, Schweden und Polen zum Beispiel nicht. | Eine runde Zahl.
+Wie viele Zeitzonen hat Russland? | 11 | Zeitzonen | Von Kaliningrad bis Kamtschatka. | Russland hat mehr Zeitzonen als jedes andere zusammenhängende Land. | Zweistellig.
+Wie viele Zeitzonen nutzt China offiziell? | 1 | Zeitzone | Ganz China läuft nach Pekinger Zeit – obwohl das Land fünf geografische Zeitzonen überspannt. | Die Antwort ist überraschend niedrig. | Weniger als drei.
+Wie hoch ist der Kilimandscharo ungefähr? | 5895 | m | Der höchste Berg Afrikas. | Der höchste freistehende Berg der Welt. | Knapp unter 6.000 Meter.
+Wie hoch ist der Mont Blanc ungefähr? | 4806 | m | Die Höhe schwankt je nach Schneeauflage um ein paar Meter. | Der höchste Berg der Alpen. | Etwas mehr als doppelt so hoch wie die Zugspitze (2.962 m).
+Wie hoch ist der Aconcagua in Argentinien ungefähr? | 6961 | m | Der höchste Berg außerhalb Asiens. | Der höchste Berg Amerikas. | Knapp unter 7.000 Meter.
+Wie viele Achttausender gibt es auf der Erde? | 14 | Berge | Alle liegen im Himalaya oder im Karakorum. | Reinhold Messner bestieg 1986 als Erster alle. | Zweistellig, weniger als 20.
+Wie lang ist der Amazonas ungefähr? | 6400 | km | Ob er länger ist als der Nil, ist unter Forschern umstritten. | Er führt mehr Wasser als die nächsten sieben größten Flüsse zusammen. | Mehr als 6.000 km.
+Wie lang ist die Donau ungefähr? | 2850 | km | Sie fließt durch zehn Länder – mehr als jeder andere Fluss. | Sie entspringt im Schwarzwald und mündet ins Schwarze Meer. | Mehr als doppelt so lang wie der Rhein.
+Wie lang ist die Elbe ungefähr? | 1094 | km | Sie entspringt im Riesengebirge in Tschechien. | Sie mündet bei Cuxhaven in die Nordsee. | Etwas mehr als 1.000 km.
+Wie viele Quadratkilometer ist der Bodensee ungefähr groß? | 536 | km² | Deutschland, Österreich und die Schweiz grenzen an ihn. | Der größte See, der (auch) zu Deutschland gehört. | Mehr als 500 km².
+Wie tief ist der Baikalsee an seiner tiefsten Stelle ungefähr? | 1642 | m | Der tiefste See der Erde – er enthält rund ein Fünftel des flüssigen Süßwassers der Welt. | Er liegt in Sibirien. | Mehr als 1,5 Kilometer.
+Wie viele Quadratkilometer ist das Kaspische Meer ungefähr groß? | 371000 | km² | Trotz des Namens ist es der größte See der Erde. | Größer als Deutschland (357.000 km²). | Sechsstellig.
+Wie viele Quadratkilometer ist Deutschland ungefähr groß? | 357000 | km² | Genau sind es rund 357.600 km². | Kleiner als Frankreich, größer als Italien. | Mehr als 350.000 km².
+Wie viele Quadratkilometer ist Russland ungefähr groß (in Millionen)? | 17,1 | Mio. km² | Das größte Land der Erde – fast doppelt so groß wie Kanada. | Russland ist fast 50-mal so groß wie Deutschland. | Mehr als 15 Millionen.
+Wie viele Quadratkilometer ist der Vatikanstaat ungefähr groß? | 0,44 | km² | Der kleinste Staat der Welt – kleiner als viele Stadtparks. | Weniger als ein Quadratkilometer. | Etwas weniger als ein halber Quadratkilometer.
+Wie viele Inseln gehören ungefähr zu Indonesien? | 17000 | Inseln | Je nach Zählweise 13.000 bis 18.000 Inseln. | Der größte Inselstaat der Welt. | Fünfstellig.
+Wie viele Seen gibt es in Finnland ungefähr? | 188000 | Seen | Gezählt werden alle Seen ab 5 Ar Fläche. | Finnland wird „Land der tausend Seen“ genannt – die Untertreibung des Jahrhunderts. | Sechsstellig.
+Wie viele Kilometer Küste hat Norwegen ungefähr (mit allen Fjorden und Inseln)? | 100000 | km | Ohne Fjorde und Inseln wären es nur etwa 2.500 km. | Die Fjorde machen die Küste sehr lang. | Sechsstellig – mehr als zweimal um die Erde.
+Wie viele Einwohner hat Indien ungefähr (Stand 2025, in Milliarden)? | 1,46 | Milliarden | Seit 2023 hat Indien China als bevölkerungsreichstes Land überholt. | Mehr Menschen als in China. | Knapp unter 1,5 Milliarden.
+Wie viele Einwohner hat Deutschland ungefähr (in Millionen, Stand 2024)? | 83,6 | Millionen | Das bevölkerungsreichste Land der EU. | Mehr als 80 Millionen. | Weniger als 85 Millionen.
+Wie viele Einwohner hat Island ungefähr? | 390000 | Einwohner | Rund zwei Drittel davon leben im Großraum Reykjavík. | Weniger Einwohner als Bochum. | Knapp unter 400.000.
+Wie viele Einwohner hat Tokio im Großraum ungefähr (in Millionen)? | 37 | Millionen | Der Großraum Tokio-Yokohama gilt als größte Metropolregion der Welt. | Fast halb so viele Menschen wie in ganz Deutschland. | Mehr als 30 Millionen.
+Wie viele Kilometer lang ist die Transsibirische Eisenbahn von Moskau nach Wladiwostok ungefähr? | 9288 | km | Die Fahrt dauert ohne Unterbrechung rund sieben Tage. | Die längste Eisenbahnstrecke der Welt. | Knapp unter 10.000 km.
+Wie viele Meter liegt das Ufer des Toten Meeres ungefähr unter dem Meeresspiegel? | 430 | m | Der tiefste Punkt an Land – und er sinkt jedes Jahr um etwa einen Meter. | Mehr als 400 Meter unter Null. | Ungefähr so tief wie der Fernsehturm in Berlin hoch ist, plus 60 Meter.
+Wie viel Prozent der Fläche Ägyptens ist ungefähr Wüste? | 95 | % | Fast alle Ägypter leben im schmalen Niltal und im Delta. | Bewohnt ist fast nur der Streifen entlang des Nils. | Mehr als 90 Prozent.
+Wie viele Quadratkilometer ist die Sahara ungefähr groß (in Millionen)? | 9,2 | Mio. km² | Die größte Trockenwüste der Erde – fast so groß wie die USA. | Die Antarktis ist als Kältewüste noch größer. | Zwischen 9 und 10 Millionen.
+Wie viele Meter hoch sind die Victoriafälle ungefähr? | 108 | m | Sie liegen an der Grenze zwischen Sambia und Simbabwe. | Die Einheimischen nennen sie „Rauch, der donnert“. | Etwas mehr als 100 Meter.
+Wie hoch ist der Salto Ángel in Venezuela, der höchste Wasserfall der Welt, ungefähr? | 979 | m | Er stürzt von einem Tafelberg im Regenwald. | Fast einen Kilometer. | Knapp unter 1.000 Meter.
+Wie viele Meter hoch sind die Niagarafälle (Horseshoe Falls) ungefähr? | 57 | m | Berühmt sind sie eher für ihre Breite und Wassermenge als für ihre Höhe. | Niedriger als die Victoriafälle. | Etwas über 50 Meter.
+Wie viele Länder grenzen an China? | 14 | Länder | Gleichauf mit Russland – zusammen die meisten Nachbarn der Welt. | Darunter Indien, Russland, die Mongolei und Vietnam. | Mehr als Deutschland (9).
+Wie viele Bundesstaaten haben die USA? | 50 | Bundesstaaten | Zuletzt kamen 1959 Alaska und Hawaii dazu. | Für jeden gibt es einen Stern auf der Flagge. | Eine runde Zahl.
+Wie viele Kantone hat die Schweiz? | 26 | Kantone | Darunter sechs sogenannte Halbkantone. | Mehr als 20. | Weniger als 30.
+Wie viele Bundesländer hat Österreich? | 9 | Bundesländer | Das größte ist Niederösterreich, das kleinste Wien. | Weniger als Deutschland (16). | Einstellig.
+Wie viele Kilometer misst die Grenze zwischen den USA und Kanada ungefähr? | 8891 | km | Die längste Grenze zwischen zwei Staaten der Welt. | Dabei ist die Grenze zu Alaska mitgezählt. | Knapp unter 9.000 km.
+Wie lang ist der Panamakanal ungefähr? | 82 | km | Ein Schiff braucht für die Durchfahrt etwa 8 bis 10 Stunden. | Er verbindet Atlantik und Pazifik. | Kürzer als der Nord-Ostsee-Kanal (98 km).
+Wie lang ist der Suezkanal ungefähr? | 193 | km | 1869 eröffnet – er verbindet Mittelmeer und Rotes Meer. | Etwa doppelt so lang wie der Nord-Ostsee-Kanal. | Knapp unter 200 km.
+Wie viele Meter tief ist der Pazifik im Durchschnitt ungefähr? | 4000 | m | Der größte und tiefste Ozean – er ist größer als alle Landflächen zusammen. | Die tiefste Stelle liegt bei fast 11 km, der Durchschnitt deutlich darunter. | Vierstellig, eine runde Zahl.
+Wie viel Prozent der Erdoberfläche bedeckt der Pazifische Ozean ungefähr? | 30 | % | Er ist größer als alle Kontinente zusammen. | Etwa die Hälfte der Wasserfläche der Erde. | Weniger als ein Drittel.
+Wie viele Meter dick ist das Eis der Antarktis im Durchschnitt ungefähr? | 2000 | m | An der dicksten Stelle sind es fast 4.800 Meter. | Würde es schmelzen, stiege der Meeresspiegel um rund 58 Meter. | Etwa zwei Kilometer.
+Wie viel Prozent des Süßwassers der Erde sind ungefähr im Eis der Antarktis gebunden? | 70 | % | Würde das ganze Eis schmelzen, stiege der Meeresspiegel um rund 58 Meter. | Mehr als die Hälfte. | Mehr als zwei Drittel.
+Auf welcher Höhe liegt La Paz, der Regierungssitz Boliviens, ungefähr? | 3640 | m | Der höchstgelegene Regierungssitz der Welt – Neuankömmlinge kämpfen oft mit Höhenkrankheit. | Höher als die Zugspitze. | Mehr als 3.500 Meter.
+Wie viele Sprachen sind in Indien ungefähr als Muttersprache verbreitet (laut Volkszählung 2011)? | 121 | Sprachen | Die Verfassung erkennt 22 Sprachen offiziell an. | Nur 22 davon sind in der Verfassung als Amtssprachen gelistet. | Dreistellig, aber weniger als 150.
+Wie viele Amtssprachen hat die Schweiz? | 4 | Sprachen | Deutsch, Französisch, Italienisch und Rätoromanisch. | Mehr als Belgien (3). | Weniger als fünf.
+Wie viele Amtssprachen hat die Europäische Union? | 24 | Sprachen | Alle Dokumente werden in jede davon übersetzt. | Weniger als es Mitgliedsländer gibt (27). | Mehr als 20.
+Wie viele Amtssprachen hat Südafrika (Stand 2023)? | 12 | Sprachen | 2023 kam die Gebärdensprache als zwölfte dazu. | Mehr als jedes andere Land Afrikas. | Zweistellig.
+Wie viele Länder gibt es in Afrika? | 54 | Länder | So viele Länder wie auf keinem anderen Kontinent. | Mehr als in Europa. | Mehr als 50.
+Wie viele Kilometer ist Sylt von Nord nach Süd ungefähr lang? | 38 | km | Die größte nordfriesische Insel. | Vom Lister Ellenbogen bis zur Hörnum-Odde. | Weniger als 40 km.
+Wie viel Grad Celsius betrug die tiefste je gemessene natürliche Temperatur der Erde (Wostok, 1983)? | -89,2 | °C | Gemessen an der russischen Forschungsstation Wostok in der Antarktis. | Deutlich kälter als ein Gefrierfach (-18 °C). | Fast -90 Grad.
+Wie viele Meter hoch ist der höchste Punkt der Niederlande (Vaalserberg)? | 322 | m | Er liegt im Dreiländereck mit Deutschland und Belgien. | Die Niederlande sind sehr flach – aber nicht ganz. | Mehr als 300 Meter.
+Wie viel Prozent der Niederlande liegen ungefähr unter dem Meeresspiegel? | 26 | % | Ohne Deiche stünden große Teile des Landes regelmäßig unter Wasser. | Etwa ein Viertel. | Mehr als 20, weniger als 30 Prozent.
+Wie viele Vulkane gibt es auf Island ungefähr, die als aktiv gelten? | 32 | Vulkansysteme | Im Schnitt bricht alle vier bis fünf Jahre einer aus. | Island liegt auf dem Mittelatlantischen Rücken. | Etwas mehr als 30.

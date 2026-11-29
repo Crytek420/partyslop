@@ -1,6 +1,7 @@
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { loadTextSets, pickFresh, type ParseError } from '../../content.ts';
+import type { ContentTrack } from '../../tracking.ts';
 import { norm, similarity } from '../songs/match.ts';
 
 export interface Figure {
@@ -137,7 +138,7 @@ export const loadFigureSets = (builtinDir: string, customDir: string | null) => 
 });
 
 /** Picks `count` figures, preferring ones that were not played recently. */
-export const pickFigures = (sets: FigureFile[], count: number, recent: string[] = []) => pickFresh<Figure>(sets, count, recent, { field: 'figures', key: figureKey });
+export const pickFigures = (sets: FigureFile[], count: number, recent: string[] | ContentTrack = []) => pickFresh<Figure>(sets, count, recent, { field: 'figures', key: figureKey });
 
 // --------------------------------------------------------------- answers
 

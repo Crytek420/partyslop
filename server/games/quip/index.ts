@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { QuipResult, QuipSettings, QuipTypes, VoteOption } from '../../../shared/games/quip.ts';
@@ -113,7 +113,7 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     const sets = loadPromptSets(ctx.config.quipDir).filter((x) => s.sets.includes(x.id));
     const n = ctx.participants().length;
     const need = n * s.rounds + (s.finalRound ? 1 : 0);
-    this.prompts = pickFresh<Prompt>(sets, need, ctx.data().recent || [], { field: 'prompts' });
+    this.prompts = pickFresh<Prompt>(sets, need, ctx.content(), { field: 'prompts' });
     if (this.prompts.length < need) throw gameError('quip.errors.noPrompts');
     this.usedKeys = this.prompts.map((p) => p.key);
     this.totalRounds = s.rounds + (s.finalRound ? 1 : 0);
@@ -360,7 +360,7 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     const standings = this.standings();
     const winners = standings.filter((r) => r.rank === 1 && r.score > 0);
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'comedian');
-    rememberUsed(ctx.data(), this.usedKeys);
+    ctx.content().markUsed(this.usedKeys);
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
   }

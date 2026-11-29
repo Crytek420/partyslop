@@ -1,0 +1,57 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Alltag in Zahlen
+@beschreibung: Haushalt, Verkehr, Geld und Gewohnheiten
+@icon: 🏠
+@reihenfolge: 13
+
+Wie viele Minuten verbringt ein Mensch in Deutschland im Schnitt pro Tag mit Zähneputzen (laut Zahnärzten empfohlen)? | 4 | Minuten | Empfohlen sind zweimal täglich zwei Minuten. | Zweimal am Tag. | Einstellig.
+Wie viele Blätter hat eine handelsübliche Rolle Toilettenpapier in Deutschland ungefähr? | 150 | Blatt | Je nach Marke 120 bis 250 Blatt. | Dreistellig. | Zwischen 100 und 200.
+Wie viele Rollen Toilettenpapier verbraucht ein Mensch in Deutschland ungefähr pro Jahr? | 46 | Rollen | Etwa 134 Blatt pro Tag und Haushalt – je nach Studie. | Fast eine Rolle pro Woche. | Mehr als 40.
+Wie viele Liter Wasser verbraucht ein Mensch in Deutschland ungefähr pro Tag im Haushalt? | 125 | Liter | Das meiste geht für Duschen, Baden und die Toilettenspülung drauf. | Mehr als 100 Liter. | Etwas mehr als eine volle Badewanne (ca. 120 Liter).
+Wie viele Liter fasst eine normale Badewanne ungefähr? | 150 | Liter | Je nach Größe 120 bis 200 Liter. | Dreistellig. | Weniger als 200 Liter.
+Wie viele Liter Wasser verbraucht eine Toilettenspülung (große Taste) ungefähr? | 6 | Liter | Ältere Spülkästen brauchen bis zu 14 Liter. | Moderne Spülkästen sparen Wasser. | Einstellig.
+Wie viele Kilowattstunden Strom verbraucht ein Zwei-Personen-Haushalt in Deutschland ungefähr pro Jahr? | 2500 | kWh | Ohne Elektroheizung und Wärmepumpe. | Vierstellig. | Zwischen 2.000 und 3.000.
+Wie viele Kilometer fährt ein Pkw in Deutschland im Schnitt pro Jahr ungefähr? | 12500 | km | Laut Kraftfahrt-Bundesamt ist der Wert in den letzten Jahren leicht gesunken. | Fünfstellig. | Mehr als 10.000 km.
+Wie viele Pkw sind in Deutschland ungefähr zugelassen (Stand 2025, in Millionen)? | 49 | Millionen | Mehr als je zuvor – auf jeden zweiten Einwohner kommt ein Auto. | Fast jeder zweite Einwohner hat einen. | Knapp unter 50 Millionen.
+Wie viele Stunden steht ein Auto in Deutschland im Schnitt pro Tag ungefähr still? | 23 | Stunden | Gefahren wird im Schnitt weniger als eine Stunde am Tag. | Fast den ganzen Tag. | Mehr als 22.
+Wie viele Tage im Jahr hat ein Vollzeit-Arbeitnehmer in Deutschland gesetzlich mindestens Urlaub (bei einer 5-Tage-Woche)? | 20 | Tage | Das Gesetz spricht von 24 Werktagen bei einer 6-Tage-Woche. | Vier Wochen. | Eine runde Zahl.
+Wie viele gesetzliche Feiertage gibt es in Bayern ungefähr (je nach Ort)? | 13 | Feiertage | In Augsburg kommt noch das Friedensfest dazu – das macht 14. | Mehr als in Berlin (10). | Die meisten in Deutschland.
+Wie viele Stunden schläft ein Erwachsener in Deutschland im Schnitt pro Nacht ungefähr? | 7 | Stunden | Empfohlen werden sieben bis neun Stunden. | Etwas weniger als empfohlen. | Einstellig.
+Wie viele Minuten braucht ein Erwachsener im Schnitt ungefähr zum Einschlafen? | 15 | Minuten | Wer sofort einschläft, hat oft Schlafmangel. | Eine Viertelstunde. | Weniger als 20.
+Wie oft schaut ein Mensch durchschnittlich pro Tag ungefähr auf sein Smartphone? | 80 | Mal | Je nach Studie 50- bis 150-mal am Tag. | Mehr als 50-mal. | Weniger als 100-mal.
+Wie viele Stunden verbringt ein Mensch in Deutschland im Schnitt pro Tag ungefähr vor dem Fernseher (linear)? | 3 | Stunden | Ältere schauen deutlich mehr, Jüngere viel weniger. | Ältere Menschen ziehen den Schnitt hoch. | Einstellig, weniger als vier.
+Wie viele Tassen Kaffee trinkt ein Mensch in Deutschland im Schnitt ungefähr pro Tag? | 3 | Tassen | Damit trinken die Deutschen mehr Kaffee als Wasser oder Bier. | Mehr Kaffee als Mineralwasser. | Einstellig, weniger als fünf.
+Wie viele Kilogramm Schokolade isst ein Mensch in Deutschland ungefähr pro Jahr? | 9 | kg | Deutschland liegt damit europaweit weit vorne. | Fast eine Tafel pro Woche – eher mehr. | Einstellig.
+Wie viele Eier isst ein Mensch in Deutschland ungefähr pro Jahr? | 240 | Eier | Auch die Eier in Kuchen, Nudeln und Fertiggerichten zählen mit. | Mehr als 200. | Etwa zwei Drittel eines Eis pro Tag.
+Wie viele Kilogramm Kartoffeln isst ein Mensch in Deutschland ungefähr pro Jahr? | 55 | kg | Pommes und Chips zählen mit. | Vor 70 Jahren war es mehr als das Dreifache. | Mehr als 50 kg.
+Wie viele Kilogramm Lebensmittel wirft ein Mensch in Deutschland ungefähr pro Jahr im Haushalt weg? | 78 | kg | Laut Statistischem Bundesamt rund 6 Millionen Tonnen in allen Haushalten zusammen. | Mehr als ein Kilo pro Woche. | Zwischen 70 und 80 kg.
+Wie viel Euro geben die Deutschen pro Kopf ungefähr im Jahr für Weihnachtsgeschenke aus? | 300 | € | Je nach Umfrage zwischen 250 und 500 Euro. | Dreistellig. | Eine runde Zahl.
+Wie viele Weihnachtsbäume werden in Deutschland pro Jahr ungefähr verkauft (in Millionen)? | 24 | Millionen | Die meisten sind Nordmanntannen. | Mehr als 20 Millionen. | Etwa zwei Dutzend Millionen.
+Wie viele Jahre wächst eine Nordmanntanne ungefähr, bis sie als Weihnachtsbaum verkauft wird? | 10 | Jahre | Für einen zwei Meter hohen Baum braucht es 8 bis 12 Jahre. | Länger als ein Grundschulkind alt ist. | Zweistellig, rund.
+Wie viele Gramm wiegt ein 2-Euro-Stück? | 8,5 | g | Die schwerste Euromünze. | Weniger als zehn Gramm. | Mehr als acht Gramm.
+Wie viele Gramm wiegt ein 1-Cent-Stück? | 2,3 | g | Die Herstellung kostet in manchen Ländern mehr als einen Cent. | Weniger als drei Gramm. | Mehr als zwei Gramm.
+Wie viele Millimeter dick ist eine 1-Euro-Münze ungefähr? | 2,33 | mm | Zehn übereinander gestapelt sind etwa 2,3 cm hoch. | Mehr als zwei Millimeter. | Weniger als 2,5 Millimeter.
+Wie viele verschiedene Euro-Banknoten-Werte gibt es (inklusive der nicht mehr gedruckten 500er)? | 7 | Scheine | 5, 10, 20, 50, 100, 200 und 500 Euro. | Der größte ist der 500er. | Einstellig.
+Wie viele Euro-Münzen-Werte gibt es? | 8 | Münzen | 1, 2, 5, 10, 20 und 50 Cent sowie 1 und 2 Euro. | Von 1 Cent bis 2 Euro. | Einstellig.
+Wie viele Ziffern hat eine deutsche IBAN? | 22 | Zeichen | DE, zwei Prüfziffern und 18 Stellen für Bankleitzahl und Kontonummer. | Mehr als 20. | Zweistellig.
+Wie viele Stellen hat eine deutsche Postleitzahl? | 5 | Stellen | Seit 1993 – vorher waren es vier. | Einstellig. | Mehr als vier.
+Wie viele Ziffern hat eine Barcode-Nummer (EAN) auf normalen Produkten? | 13 | Ziffern | Die ersten Ziffern geben das Land der Registrierung an – 40 bis 44 steht für Deutschland. | Zweistellig. | Eine Unglückszahl.
+Wie viele Felder hat ein Sudoku? | 81 | Felder | 9 mal 9. | Neun mal neun. | Mehr als 80.
+Wie viele Tasten hat eine normale deutsche PC-Tastatur ungefähr? | 105 | Tasten | Mit Ziffernblock. | Dreistellig. | Etwas mehr als 100.
+Wie viele Buchstaben hat das deutsche Alphabet (ohne Umlaute und ß)? | 26 | Buchstaben | Mit Ä, Ö, Ü und ß sind es 30. | Genau wie im Englischen. | Mehr als 25.
+Wie viele Wörter umfasst der aktuelle Rechtschreib-Duden ungefähr (29. Auflage, 2024)? | 151000 | Wörter | Mit jeder Auflage kommen Tausende neue Wörter dazu. | Sechsstellig. | Etwas mehr als 150.000.
+Wie viele Wörter benutzt ein Mensch im Alltag im aktiven Wortschatz ungefähr? | 12000 | Wörter | Verstehen kann man ein Vielfaches davon. | Fünfstellig. | Mehr als 10.000.
+Wie viele Wörter spricht ein Mensch im Schnitt ungefähr pro Tag? | 16000 | Wörter | Laut einer Studie von 2007 sprechen Frauen und Männer etwa gleich viel. | Fünfstellig. | Mehr als 15.000.
+Wie viele Schritte geht ein Mensch in Deutschland im Schnitt ungefähr pro Tag? | 5000 | Schritte | Empfohlen sind oft 7.000 bis 10.000. | Deutlich weniger als die oft empfohlenen 10.000. | Vierstellig und rund.
+Wie viele Treppenstufen hat eine durchschnittliche Etage im Mehrfamilienhaus ungefähr? | 18 | Stufen | Bei etwa 17 cm Stufenhöhe und 3 m Geschosshöhe. | Zwei Treppenläufe zu je etwa neun Stufen. | Weniger als 20.
+Wie viele Zentimeter hoch ist eine normale Zimmertür in Deutschland? | 201 | cm | Das Rohbaumaß liegt bei 2,01 m, die Tür selbst bei 1,985 m. | Etwas mehr als zwei Meter – im Rohbau. | Knapp über 200.
+Wie viele Zentimeter hoch ist eine normale Küchenarbeitsplatte ungefähr? | 90 | cm | Ergonomen empfehlen, sie an die Körpergröße anzupassen. | Weniger als einen Meter. | Eine runde Zahl.
+Wie viele Millimeter misst ein DIN-A4-Blatt in der Breite? | 210 | mm | Die Höhe beträgt 297 mm. | Mehr als 20 Zentimeter. | Die Länge ist 297 mm.
+Wie viele DIN-A4-Blätter ergeben zusammen ein DIN-A0-Blatt? | 16 | Blätter | A0 hat genau einen Quadratmeter. | Bei jeder Stufe verdoppelt sich die Fläche. | Zwei hoch vier.
+Wie viele Gramm wiegt ein normales Blatt Druckerpapier (DIN A4, 80 g/m²) ungefähr? | 5 | g | 80 g pro Quadratmeter, ein A4-Blatt ist 1/16 Quadratmeter. | Ein A4-Blatt ist ein Sechzehntel Quadratmeter. | Einstellig.
+Wie viele Blatt Papier enthält ein normales Paket Druckerpapier? | 500 | Blatt | Ein solches Paket heißt auch „Ries“. | Dreistellig und rund. | Ein halbes Tausend.
+Wie viele Minuten muss man in Deutschland ungefähr arbeiten, um sich einen Liter Milch leisten zu können (Durchschnittslohn)? | 3 | Minuten | 1960 waren es noch etwa 11 Minuten. | Weniger als fünf Minuten. | Einstellig.
+Wie viele Kilogramm Verpackungsmüll erzeugt ein Mensch in Deutschland ungefähr pro Jahr (alle Verpackungen)? | 230 | kg | Deutschland liegt damit deutlich über dem EU-Schnitt. | Mehr als 200 kg. | Weniger als 250 kg.
+Wie viele Pfandflaschen und -dosen werden in Deutschland ungefähr pro Jahr zurückgegeben (in Milliarden)? | 18 | Milliarden | Die Rücklaufquote liegt bei rund 98 Prozent. | Mehr als 200 pro Einwohner. | Zweistellig.
+Wie viele Cent Pfand gibt es in Deutschland auf eine Einwegflasche? | 25 | Cent | Seit 2003 gibt es das Einwegpfand. | Mehr als bei Mehrwegflaschen (8 oder 15 Cent). | Ein Viertel Euro.
+Wie viele Paketsendungen werden in Deutschland ungefähr pro Jahr verschickt (in Milliarden)? | 4,2 | Milliarden | Rund 50 pro Einwohner. | Mehr als vier Milliarden. | Weniger als fünf Milliarden.

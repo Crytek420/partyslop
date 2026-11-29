@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSets, pickQuestions, type Question, type QuestionFile } from './questions.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, rememberUsed, type Picked, type SetSource } from '../../content.ts';
+import { gameError, type Picked, type SetSource } from '../../content.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
@@ -107,8 +107,7 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     super(ctx, s);
     this.v = variant;
     const sets = variant.loadSets(ctx.config).filter((x) => s.sets.includes(x.id));
-    const data = ctx.data();
-    this.questions = pickQuestions(sets, s.rounds, data.recent || []);
+    this.questions = pickQuestions(sets, s.rounds, ctx.content());
     if (!this.questions.length) throw gameError(`${variant.ns}.errors.noQuestions`, 'no questions');
     this.rounds = this.questions.length;
   }
@@ -304,7 +303,7 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     if (this.rounds >= 5) {
       for (const [pid, wins] of this.roundWins) if (wins === this.rounds) ctx.unlock(pid, 'flawless');
     }
-    rememberUsed(ctx.data(), this.questions.map((q) => q.key));
+    ctx.content().markUsed(this.questions.map((q) => q.key));
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
   }

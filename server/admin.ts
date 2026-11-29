@@ -78,6 +78,15 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
       return sendJson(res, 200, { ok: true });
     }
 
+    // content tracking of a VIP: reset everything or one game (ns)
+    if (p === '/api/admin/tracking/reset' && m === 'POST') {
+      const body = await readJson(req);
+      const id = String(body.id || '');
+      if (!store.profile(id)) return sendJson(res, 404, { error: 'not_found' });
+      store.resetTracking(id, typeof body.ns === 'string' && body.ns ? body.ns : undefined);
+      return sendJson(res, 200, { ok: true });
+    }
+
     const close = p.match(/^\/api\/admin\/lobbies\/([A-Za-z]{5})\/close$/);
     if (close && m === 'POST') {
       const room = rooms.get(close[1]);

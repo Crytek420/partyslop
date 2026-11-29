@@ -107,7 +107,8 @@ erased – no `enum`, `namespace` or constructor parameter properties.
 | `ctx.profile(pid)` | The public profile (name, color, avatar …) |
 | `ctx.unlock(pid, achId)` | Unlock an achievement (shows toasts on TV + phone) |
 | `ctx.stat(pid, key, n=1)` / `ctx.getStat(pid, key)` | Persistent per-game stats |
-| `ctx.data()` / `ctx.save()` | Persistent per-game storage (e.g. recently used prompts) |
+| `ctx.data()` / `ctx.save()` | Persistent per-game storage, shared by all lobbies |
+| `ctx.content(ns?)` | Content tracking of the hosting VIP: pass it to `pickFresh` (unused content first) and call `.markUsed(keys)` at the end – a new cycle starts once everything was used (admin page shows progress) |
 | `ctx.finish([{ id, score, rank?, label? }])` | End the game → podium, stats, core achievements. Optional `rank` (e.g. elimination order) and `label` ("1.200 Chips") |
 | `ctx.music` | Song library (Song Quiz) |
 | `ctx.t(key, params)` | Server-side translation |

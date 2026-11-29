@@ -1,0 +1,57 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Labor & Formeln
+@beschreibung: Physik, Chemie und Naturwissenschaft zum Schätzen
+@icon: 🧪
+@reihenfolge: 12
+
+Wie viele Kilometer legt das Licht ungefähr in einer Sekunde zurück? | 300000 | km | Genau sind es 299.792,458 km pro Sekunde. | Damit käme man in einer Sekunde mehr als siebenmal um die Erde. | Sechsstellig und rund.
+Wie schnell breitet sich Schall in Luft (bei 20 °C) ungefähr aus? | 343 | m/s | Daher die Faustregel: drei Sekunden zwischen Blitz und Donner ≈ ein Kilometer. | Rund ein Kilometer in drei Sekunden. | Mehr als 300 m/s.
+Wie schnell breitet sich Schall im Wasser ungefähr aus? | 1480 | m/s | Mehr als viermal so schnell wie in Luft. | Mehrfach schneller als in Luft (343 m/s). | Knapp unter 1.500 m/s.
+Wie viele chemische Elemente kennt man bisher (Stand 2025)? | 118 | Elemente | Das schwerste ist Oganesson (Ordnungszahl 118). | Die letzten vier wurden 2016 benannt. | Etwas weniger als 120.
+Welche Ordnungszahl hat Gold im Periodensystem? | 79 | | Das chemische Symbol „Au“ kommt vom lateinischen „aurum“. | Weniger als 80. | Silber hat die 47, Quecksilber die 80.
+Welche Ordnungszahl hat Sauerstoff im Periodensystem? | 8 | | Sauerstoff macht rund 21 % der Luft aus. | Einstellig. | Kohlenstoff hat die 6, Stickstoff die 7.
+Wie viel Prozent der Luft besteht ungefähr aus Stickstoff? | 78 | % | Sauerstoff macht etwa 21 % aus, Argon knapp 1 %. | Mehr als drei Viertel. | Weniger als 80 %.
+Wie viel Prozent der Luft besteht ungefähr aus Kohlendioxid? | 0,04 | % | Rund 420 ppm (Teile pro Million) – Tendenz steigend. | Deutlich weniger als ein Prozent. | Weniger als ein Zehntel Prozent.
+Bei wie viel Grad Celsius schmilzt Eisen? | 1538 | °C | Stahl schmilzt je nach Legierung etwas früher. | Mehr als 1.000 Grad. | Mehr als 1.500 Grad.
+Bei wie viel Grad Celsius schmilzt Gold? | 1064 | °C | Gold ist so weich, dass man es zu hauchdünner Folie schlagen kann. | Mehr als 1.000 Grad. | Weniger als Eisen (1.538 °C).
+Bei wie viel Grad Celsius siedet flüssiger Stickstoff? | -196 | °C | Er wird zum Kühlen und für Eis in der Molekularküche verwendet. | Viel kälter als die kälteste Temperatur auf der Erde (-89 °C). | Knapp unter -190 Grad.
+Wie viel Grad Celsius entsprechen dem absoluten Nullpunkt? | -273,15 | °C | Das ist 0 Kelvin – kälter geht es nicht. | Bei 0 Kelvin. | Etwas kälter als -273 Grad.
+Wie viel Gramm wiegt ein Liter Wasser (bei 4 °C)? | 1000 | g | Bei 4 °C ist Wasser am dichtesten. | Ein Kilogramm. | Vierstellig.
+Wie viel Gramm wiegt ein Liter Luft auf Meereshöhe ungefähr? | 1,2 | g | Ein Zimmer mit 50 m³ Luft enthält damit rund 60 kg Luft. | Mehr als ein Gramm. | Weniger als zwei Gramm.
+Wie viele Kilogramm wiegt ein Kubikmeter Gold ungefähr? | 19300 | kg | So viel wie ein voll beladener Lkw. | Fast zwanzigmal so schwer wie Wasser. | Knapp unter 20 Tonnen.
+Wie viele Tonnen Gold wurden in der Geschichte der Menschheit ungefähr gefördert? | 216000 | Tonnen | Alles zusammen würde in einen Würfel mit rund 22 Metern Kantenlänge passen. | Geschmolzen ergäbe das einen Würfel von gut 20 Metern Kantenlänge. | Sechsstellig.
+Wie viele Kilometer pro Stunde sind ein Knoten? | 1,852 | km/h | Ein Knoten ist eine Seemeile pro Stunde. | Eine Seemeile pro Stunde. | Knapp unter zwei.
+Wie viele Meter hat eine Seemeile? | 1852 | m | Das entspricht einer Bogenminute auf dem Erdmeridian. | Länger als eine normale Meile (1.609 m). | Knapp unter 1.900 Meter.
+Wie viele Meter hat eine englische Meile ungefähr? | 1609 | m | Die „Meile“ kommt vom lateinischen „mille passus“ – tausend Doppelschritte. | Etwas mehr als anderthalb Kilometer. | Mehr als 1.600 Meter.
+Wie viele Zentimeter hat ein Zoll (Inch)? | 2,54 | cm | Bildschirmdiagonalen werden in Zoll angegeben. | Mehr als zwei Zentimeter. | Ungefähr eine Daumenbreite.
+Wie viele Gramm hat ein englisches Pfund (lb) ungefähr? | 454 | g | Das deutsche Pfund hat dagegen 500 Gramm. | Etwas weniger als ein deutsches Pfund (500 g). | Mehr als 450 Gramm.
+Wie viele Liter hat eine US-Gallone ungefähr? | 3,79 | Liter | Die britische Gallone ist größer (4,55 Liter). | Weniger als vier Liter. | Mehr als 3,5 Liter.
+Wie viele Volt hat eine normale Steckdose in Deutschland? | 230 | Volt | Bis 1987 waren es offiziell 220 Volt. | In den USA sind es nur 120 Volt. | Mehr als 200 Volt.
+Wie viele Volt hat eine normale AA-Batterie (Mignon)? | 1,5 | Volt | Akkus in derselben Größe liefern meist nur 1,2 Volt. | Weniger als zwei Volt. | Mehr als ein Volt.
+Wie viele Volt hat eine Blockbatterie? | 9 | Volt | Sie steckt oft in Rauchmeldern. | Einstellig. | Mehr als sechs Volt.
+Wie viele Hertz hat das Stromnetz in Deutschland? | 50 | Hertz | In den USA sind es 60 Hertz. | Weniger als in den USA (60). | Eine runde Zahl.
+Wie viele Hertz hat der Kammerton A? | 440 | Hertz | Danach stimmen Orchester ihre Instrumente. | Mehr als 400 Hertz. | Weniger als 450 Hertz.
+Bis zu welcher Frequenz kann ein junger Mensch ungefähr hören? | 20000 | Hertz | Mit dem Alter sinkt die Grenze deutlich. | Fünfstellig. | Eine runde Zahl.
+Wie viele Dezibel hat ungefähr ein startendes Düsenflugzeug in 100 Metern Entfernung? | 120 | dB | Ab etwa 120 dB beginnt die Schmerzschwelle. | Ab dieser Lautstärke tut Lärm weh. | Mehr als 100 dB.
+Wie viele Kilometer pro Sekunde fliegt die Erde ungefähr um die Sonne? | 30 | km/s | Das sind über 100.000 km/h. | Mehr als 100.000 km/h. | Eine runde Zahl.
+Mit wie vielen Kilometern pro Stunde dreht sich die Erdoberfläche am Äquator ungefähr? | 1670 | km/h | In Deutschland sind es nur rund 1.000 km/h. | Schneller als ein Verkehrsflugzeug. | Erdumfang durch 24 Stunden.
+Wie viele Prozent der Masse des Sonnensystems vereint die Sonne ungefähr? | 99,86 | % | Jupiter hat den Großteil des Rests. | Fast alles. | Mehr als 99,8 %.
+Wie viele Kilogramm wiegt ein Mensch von 80 kg auf dem Mond ungefähr (gemessen mit einer Federwaage)? | 13 | kg | Die Schwerkraft auf dem Mond ist etwa ein Sechstel der irdischen. | Die Schwerkraft beträgt etwa ein Sechstel. | Zwischen 10 und 15.
+Wie viel Prozent des menschlichen Körpers bestehen ungefähr aus Wasser (Erwachsener)? | 60 | % | Bei Babys sind es bis zu 75 %. | Mehr als die Hälfte. | Weniger als zwei Drittel.
+Wie viele Basenpaare hat das menschliche Erbgut ungefähr (in Milliarden)? | 3,1 | Milliarden | Ausgedruckt füllte es rund 200 Telefonbücher. | Mehr als drei Milliarden. | Etwas mehr als drei.
+Wie viele Gene hat der Mensch ungefähr (proteinkodierend)? | 20000 | Gene | Weniger als manche Pflanzen – Reis hat zum Beispiel mehr. | Fünfstellig. | Eine runde Zahl.
+Wie viele Chromosomen hat ein Mensch normalerweise? | 46 | Chromosomen | 23 Paare – je eins von Mutter und Vater. | 23 Paare. | Mehr als 40.
+Wie viele Chromosomen hat ein Hund? | 78 | Chromosomen | Deutlich mehr als der Mensch (46). | Mehr als der Mensch. | Knapp unter 80.
+Wie viele Meter DNA stecken ungefähr in einer einzigen menschlichen Zelle (ausgerollt)? | 2 | m | Und das in einem Zellkern von wenigen Mikrometern. | Mehr als ein Mensch groß ist. | Einstellig.
+Wie viele Bakterien leben ungefähr im menschlichen Darm (in Billionen)? | 38 | Billionen | Etwa so viele wie der Körper eigene Zellen hat. | Ungefähr so viele wie der Körper eigene Zellen hat. | Zweistellig.
+Wie viele Jahre beträgt die Halbwertszeit von Kohlenstoff-14 ungefähr? | 5730 | Jahre | Darauf beruht die Radiokarbon-Datierung. | Vierstellig. | Knapp unter 6.000.
+In welchem Jahr entdeckte Wilhelm Conrad Röntgen die Röntgenstrahlen? | 1895 | | In Würzburg – er bekam dafür 1901 den ersten Physik-Nobelpreis. | Ende des 19. Jahrhunderts. | Ein Jahr vor den ersten modernen Olympischen Spielen.
+In welchem Jahr veröffentlichte Albert Einstein die spezielle Relativitätstheorie? | 1905 | | Sein „Wunderjahr“ mit vier bahnbrechenden Arbeiten. | Anfang des 20. Jahrhunderts. | Fünf Jahre nach 1900.
+In welchem Jahr entdeckte Alexander Fleming das Penicillin? | 1928 | | Zufällig – auf einer vergessenen Bakterienkultur wuchs Schimmel. | Ende der 1920er. | Ein Jahr vor dem großen Börsencrash.
+In welchem Jahr wurde das Schaf Dolly geboren, das erste geklonte Säugetier? | 1996 | | Es lebte sechseinhalb Jahre. | Mitte der 1990er. | Ein Jahr vor dem Kinostart von „Titanic“.
+Wie viele Kilokalorien hat ein Gramm Kohlenhydrate ungefähr? | 4 | kcal | Genauso viel wie Eiweiß – Fett hat 9. | Weniger als die Hälfte von Fett (9 kcal). | Einstellig, weniger als fünf.
+Wie viele Kilokalorien hat ein Gramm reiner Alkohol ungefähr? | 7 | kcal | Fast so viel wie Fett. | Mehr als Zucker (4), weniger als Fett (9). | Einstellig.
+Wie viel Prozent der Energie einer klassischen Glühbirne wird ungefähr zu Licht? | 5 | % | Der Rest wird zu Wärme – deshalb wurde sie in der EU ab 2009 schrittweise verboten. | Eigentlich ist sie eher eine Heizung. | Einstellig.
+Bei wie viel Grad Celsius ist Fahrenheit gleich Celsius? | -40 | °C | -40 °C sind genau -40 °F. | Ziemlich kalt. | Ein glatter Wert unter -30.
+Wie viel Grad Fahrenheit sind 100 Grad Celsius? | 212 | °F | Der Siedepunkt von Wasser. | Mehr als 200. | Der Gefrierpunkt liegt bei 32 °F.
+Wie viele Sekunden braucht das Licht ungefähr vom Mond zur Erde? | 1,3 | s | Funksignale der Apollo-Astronauten kamen deshalb leicht verzögert an. | Etwas mehr als eine Sekunde. | Weniger als zwei Sekunden.

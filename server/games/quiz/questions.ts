@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { parseLineFile, loadTextSets, pickFresh, type LineFile } from '../../content.ts';
+import type { ContentTrack } from '../../tracking.ts';
 
 export interface Question {
   q: string;
@@ -71,4 +72,4 @@ export const questionKey = (q: Pick<Question, 'q'>) => crypto.createHash('sha1')
  * Picks `count` questions from the given sets. Questions that were asked recently are only used
  * when everything else is exhausted.
  */
-export const pickQuestions = <Q extends Pick<Question, 'q'>>(sets: { title: string; icon: string; questions: Q[] }[], count: number, recent: string[] = []) => pickFresh<Q>(sets, count, recent, { field: 'questions', key: questionKey });
+export const pickQuestions = <Q extends Pick<Question, 'q'>>(sets: { title: string; icon: string; questions: Q[] }[], count: number, recent: string[] | ContentTrack = []) => pickFresh<Q>(sets, count, recent, { field: 'questions', key: questionKey });

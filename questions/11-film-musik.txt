@@ -1,0 +1,52 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Popcorn & Plattenteller
+@beschreibung: Film, Fernsehen, Musik und Bücher
+@icon: 🎬
+@reihenfolge: 11
+
+In welchem Jahr kam der erste „Star Wars“-Film in die Kinos? | 1977 | | Heute heißt er „Episode IV – Eine neue Hoffnung“. | Ende der 1970er. | Drei Jahre vor 1980.
+In welchem Jahr kam „Titanic“ von James Cameron in die Kinos? | 1997 | | Er gewann 11 Oscars – Rekord, gemeinsam mit „Ben Hur“ und „Der Herr der Ringe: Die Rückkehr des Königs“. | Ende der 1990er. | Im selben Jahr erschien der erste Harry-Potter-Band.
+Wie viele Oscars gewann „Titanic“? | 11 | Oscars | Rekord – gemeinsam mit „Ben Hur“ und „Die Rückkehr des Königs“. | Mehr als zehn. | Ein Rekord, den sich drei Filme teilen.
+Wie viele Minuten dauert „Titanic“ ungefähr? | 194 | Minuten | Mehr als drei Stunden – die Titanic selbst sank in 2 Stunden 40 Minuten. | Länger als drei Stunden. | Länger als das echte Sinken der Titanic (160 Minuten).
+Wie viele Minuten dauern alle drei „Der Herr der Ringe“-Kinofassungen zusammen ungefähr? | 558 | Minuten | Die Extended Editions kommen auf über 11 Stunden. | Mehr als neun Stunden. | Zwischen 500 und 600 Minuten.
+Wie viele Harry-Potter-Bücher gibt es in der Hauptreihe? | 7 | Bücher | Verfilmt wurden sie in acht Filmen – der letzte Band wurde geteilt. | Für jedes Schuljahr in Hogwarts eins. | Einstellig.
+Wie viele James-Bond-Filme der offiziellen Eon-Reihe gibt es (Stand 2025)? | 25 | Filme | Der letzte war „Keine Zeit zu sterben“ (2021) mit Daniel Craig. | Seit „James Bond jagt Dr. No“ von 1962. | Ein Vierteljahrhundert.
+Wie viele Schauspieler haben James Bond in der offiziellen Filmreihe gespielt? | 6 | Schauspieler | Connery, Lazenby, Moore, Dalton, Brosnan und Craig. | Roger Moore spielte ihn am häufigsten (7-mal). | Einstellig, mehr als fünf.
+Wie viele Folgen hat die Serie „Friends“? | 236 | Folgen | Verteilt auf zehn Staffeln von 1994 bis 2004. | Zehn Staffeln. | Mehr als 200.
+Wie viele Staffeln hat „Die Simpsons“ ungefähr (Stand 2025)? | 37 | Staffeln | Die am längsten laufende Zeichentrickserie der USA – seit 1989. | Seit 1989 im Fernsehen. | Mehr als 35.
+Wie viele Folgen „Tatort“ gibt es ungefähr (Stand 2025)? | 1300 | Folgen | Seit 1970 – die langlebigste Krimireihe im deutschen Fernsehen. | Seit 1970, rund 30 neue Folgen pro Jahr. | Vierstellig.
+In welchem Jahr lief die erste Folge der „Sendung mit der Maus“? | 1971 | | Damals noch unter dem Titel „Lach- und Sachgeschichten“. | Anfang der 1970er. | Ein Jahr nach dem ersten Tatort.
+In welchem Jahr lief die erste „Tagesschau“? | 1952 | | Am 26. Dezember 1952 – damals sahen nur wenige Tausend Haushalte zu. | Anfang der 1950er. | Drei Jahre nach der Gründung der Bundesrepublik.
+Wie viele Minuten dauert die 20-Uhr-Tagesschau normalerweise? | 15 | Minuten | Seit 1961 beginnt sie um 20 Uhr. | Eine Viertelstunde. | Weniger als 20.
+Wie viele Exemplare wurden von „Thriller“ (Michael Jackson) ungefähr verkauft (in Millionen)? | 70 | Millionen | Das meistverkaufte Album aller Zeiten. | Mehr als 50 Millionen. | Weniger als 100 Millionen.
+In welchem Jahr erschien das Album „Thriller“ von Michael Jackson? | 1982 | | Sieben Singles daraus kamen in die US-Top-10. | Anfang der 1980er. | Ein Jahr nach dem Start von MTV (1981).
+Wie viele Nummer-1-Hits hatten die Beatles in den US-Charts? | 20 | Hits | Rekord bis heute. | Mehr als Elvis (18). | Eine runde Zahl.
+In welchem Jahr lösten sich die Beatles auf? | 1970 | | Paul McCartney gab im April 1970 die Trennung bekannt. | Gerade noch rechtzeitig vor einem neuen Jahrzehnt – oder knapp danach? | Anfang eines Jahrzehnts.
+Wie alt wurde Wolfgang Amadeus Mozart? | 35 | Jahre | Er starb 1791 in Wien. | Er komponierte trotzdem über 600 Werke. | Mitte dreißig.
+Wie viele Sinfonien hat Ludwig van Beethoven komponiert? | 9 | Sinfonien | Die Neunte mit der „Ode an die Freude“ ist heute die Europahymne. | Die letzte enthält die Europahymne. | Einstellig.
+Wie viele Saiten hat eine normale Gitarre? | 6 | Saiten | Es gibt auch 7-, 8- und 12-saitige Gitarren. | Weniger als eine Harfe, mehr als eine Geige. | Einstellig.
+Wie viele Saiten hat eine Konzertharfe ungefähr? | 47 | Saiten | Dazu kommen sieben Pedale zum Umstimmen. | Mehr als 40. | Weniger als 50.
+Wie viele Saiten hat eine Geige? | 4 | Saiten | G, D, A und E. | Weniger als eine Gitarre. | Einstellig, weniger als fünf.
+Wie viele Musiker spielen in einem großen Sinfonieorchester ungefähr? | 100 | Musiker | Je nach Werk 80 bis über 100. | Die Streicher machen etwa zwei Drittel aus. | Dreistellig und rund.
+Wie viele Länder nahmen am Eurovision Song Contest 2025 teil? | 37 | Länder | Gewonnen hat JJ aus Österreich mit „Wasted Love“. | Weniger als 40. | Mehr als 35.
+In welchem Jahr gewann Lena für Deutschland den Eurovision Song Contest? | 2010 | | Mit „Satellite“ in Oslo. | Der Song hieß „Satellite“. | Im ersten Jahr eines neuen Jahrzehnts.
+In welchem Jahr gewann Nicole für Deutschland den Grand Prix Eurovision mit „Ein bißchen Frieden“? | 1982 | | Der erste deutsche Sieg überhaupt. | Anfang der 1980er. | Im selben Jahr erschien „Thriller“.
+Wie viele Punkte bekam Deutschland beim ESC 2015 in Wien? | 0 | Punkte | Ann Sophie mit „Black Smoke“ – gemeinsam mit Österreich auf dem letzten Platz. | Ein trauriger Rekord. | Kleiner geht es nicht.
+Wie viele Exemplare wurden von „Harry Potter“ weltweit ungefähr verkauft (alle Bände, in Millionen)? | 600 | Millionen | Die Bücher wurden in über 80 Sprachen übersetzt. | Mehr als eine halbe Milliarde. | Dreistellig und rund.
+Wie viele Bände hat die Asterix-Hauptreihe ungefähr (Stand 2025)? | 41 | Bände | Der erste Band erschien 1961. | Seit 1961. | Etwas mehr als 40.
+Wie viele Zwerge kommen in „Der Hobbit“ mit Bilbo auf die Reise? | 13 | Zwerge | Angeführt von Thorin Eichenschild. | Eine Unglückszahl. | Mehr als bei Schneewittchen (7).
+Wie viele Dalmatiner gibt es im Disney-Klassiker? | 101 | Hunde | Der Film kam 1961 ins Kino. | Steht im Titel. | Dreistellig.
+In welchem Jahr kam „Schneewittchen und die sieben Zwerge“, Disneys erster abendfüllender Zeichentrickfilm, in die Kinos? | 1937 | | Viele hielten das Projekt damals für Wahnsinn. | In den 1930ern. | Zwei Jahre vor Beginn des Zweiten Weltkriegs.
+Wie viele Bilder pro Sekunde zeigt ein klassischer Kinofilm? | 24 | Bilder | Der Standard stammt aus der Tonfilmzeit Ende der 1920er. | Weniger als 30. | Zwei Dutzend.
+Wie viele Oscars gewann Walt Disney persönlich? | 22 | Oscars | Dazu vier Ehren-Oscars – Rekord. | Rekord für eine einzelne Person. | Mehr als 20.
+Wie viele Minuten lang ist „Avatar“ (2009) ungefähr? | 162 | Minuten | Lange der erfolgreichste Film aller Zeiten. | Mehr als zweieinhalb Stunden. | Zwischen 150 und 170 Minuten.
+Wie viele Milliarden US-Dollar spielte „Avatar“ (2009) weltweit ungefähr ein? | 2,9 | Mrd. $ | Der erfolgreichste Film aller Zeiten (nach Einspielergebnis). | Knapp unter drei Milliarden. | Mehr als „Avengers: Endgame“ (2,8).
+Wie viele Filme hat das Marvel Cinematic Universe ungefähr (Stand Ende 2025)? | 37 | Filme | Angefangen hat alles 2008 mit „Iron Man“. | Seit „Iron Man“ 2008. | Mehr als 35.
+Wie viele Pokémon gab es in der allerersten Generation (Rot/Blau)? | 151 | Pokémon | Mew war eine geheime Nummer 151. | Mew war das letzte. | Etwas mehr als 150.
+In welchem Jahr erschien „Super Mario Bros.“ für das NES? | 1985 | | In Japan im September 1985. | Mitte der 1980er. | Im selben Jahr wurde Boris Becker Wimbledonsieger.
+Wie viele Exemplare wurden von „Minecraft“ ungefähr verkauft (Stand 2025, in Millionen)? | 350 | Millionen | Das meistverkaufte Videospiel aller Zeiten. | Mehr als 300 Millionen. | Weniger als 400 Millionen.
+Wie viele Exemplare wurden vom „Tetris“-Spiel für den Game Boy ungefähr verkauft (in Millionen)? | 35 | Millionen | Es lag vielen Game Boys bei. | Es lag in vielen Ländern dem Game Boy bei. | Mehr als 30.
+Welche Abonnentenzahl knackte „MrBeast“ im Juni 2025 als erster YouTuber (in Millionen)? | 400 | Millionen | Der Kanal mit den meisten Abonnenten der Welt. | Mehr als 300 Millionen. | Dreistellig und rund.
+Wie viele Stunden Video werden pro Minute ungefähr auf YouTube hochgeladen? | 500 | Stunden | Diese Zahl nennt YouTube seit etwa 2019. | Mehr als ein Mensch in einem Monat anschauen könnte. | Dreistellig und rund.
+Wie viele Sekunden lang ist „Bohemian Rhapsody“ von Queen ungefähr? | 355 | Sekunden | Rund 5:55 Minuten – zu lang fürs Radio, dachte die Plattenfirma. | Fast sechs Minuten. | Mehr als 300 Sekunden.
+Wie alt war Heintje bei seinem Hit „Mama“ (1967)? | 12 | Jahre | Der Kinderstar aus den Niederlanden verkaufte Millionen Platten. | Noch ein Kind. | Zwölf.

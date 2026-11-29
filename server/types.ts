@@ -15,6 +15,7 @@ import type { DemoManager } from './demo.ts';
 import type { AchievementDef } from './achievements.ts';
 import type { DrawOp } from '../shared/draw-core.ts';
 import type { ContentReport } from './report.ts';
+import type { ContentTrack } from './tracking.ts';
 import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
 import type { GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
 
@@ -76,6 +77,27 @@ export interface DbData {
   hostSessions: Record<string, HostSession>;
   /** persistent storage of each game (`ctx.data()`) */
   gameData: Record<string, Record<string, any>>;
+  /** per-VIP content tracking (server/tracking.ts): VIP profile id → tracking */
+  contentTracking?: Record<string, VipContentTracking>;
+}
+
+/** Content used in the lobbies of one VIP, per content namespace (usually the game id). */
+export interface ContentTrackData {
+  /** keys of the used content in the current cycle */
+  used: string[];
+  /** how often everything was used up and a new cycle started */
+  resets: number;
+  /** size of the pool the last game picked from (the selected sets) */
+  total?: number;
+  lastReset?: number;
+  updatedAt?: number;
+}
+
+export interface VipContentTracking {
+  games: Record<string, ContentTrackData>;
+  /** how often the admin reset the tracking of this VIP */
+  adminResets: number;
+  lastAdminReset?: number;
 }
 
 // ------------------------------------------------------------------ services
@@ -152,8 +174,13 @@ export interface GameCtx<G = {}> {
   unlock(pid: string, achId: string): void;
   stat(pid: string, key: string, n?: number): void;
   getStat(pid: string, key: string): number;
-  /** Persistent per-game storage (e.g. recently asked questions). */
+  /** Persistent per-game storage (shared by all lobbies). */
   data(): Record<string, any>;
+  /**
+   * Content tracking of the VIP that hosts the lobby: which content was already used
+   * (`ns` defaults to the game id; games sharing content share a namespace).
+   */
+  content(ns?: string): ContentTrack;
   save(): void;
   /** Saves a drawing as PNG in DRAWINGS_DIR; resolves with the file name. */
   saveDrawing(ops: DrawOp[], meta: { word: string; artist: string }): Promise<string>;

@@ -26,3 +26,13 @@ body.admin #app { max-width: 1100px; margin: 0 auto; padding: 16px; display: fle
 .vip-ctl { gap: 6px; }
 .pin-input { width: 6em; font-size: 1rem; padding: calc(var(--px) * 2); }
 .chip.vip { background: var(--yellow); color: var(--line); font-family: var(--title); font-size: .55rem; }
+
+.admin-content { flex-basis: 100%; margin: 2px 0 4px 52px; }
+.admin-content summary { cursor: pointer; }
+.admin-content-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; flex-wrap: wrap; }
+.admin-content-game { min-width: 9em; }
+.admin-bar { width: 140px; height: 10px; background: var(--panel2); }
+.admin-bar > div { height: 100%; background: var(--yellow); }
+.admin-content-num { min-width: 7em; }
+.admin-content-foot { gap: 12px; margin-top: 4px; }
+@media (max-width: 600px) { .admin-content { margin-left: 0; } }

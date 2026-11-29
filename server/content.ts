@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { shuffle } from './util.ts';
+import { ContentTrack } from './tracking.ts';
 import type { SchemaField } from '../shared/protocol.ts';
 
 export type Meta = Record<string, string>;
@@ -126,14 +127,16 @@ export function loadTextSets<S extends Parsed>(
 }
 
 /**
- * Picks `count` items from the sets. Items that were used recently (keys in `recent`, oldest
- * first) are only used when everything else is exhausted.
+ * Picks `count` items from the sets. With a content tracker (`ctx.content()`), content the VIP
+ * has not seen yet comes first, then the used content in random order (and the tracker learns
+ * the pool, so it can start a new cycle once everything was used). With a list of keys
+ * (oldest first), those are only used when everything else is exhausted.
  */
 export function pickFresh<T extends object>(
   sets: ({ title: string; icon: string; custom?: boolean } & Record<string, any>)[],
   count: number,
-  recent: string[] = [],
-  { field = 'items', key = (it: T) => contentKey(JSON.stringify(it)) }: { field?: string; key?: (it: T) => string } = {},
+  recent: string[] | ContentTrack = [],
+  { field = 'items', key = (it: T) => contentKey(JSON.stringify(it)), exclude }: { field?: string; key?: (it: T) => string; exclude?: Set<string> } = {},
 ): Picked<T>[] {
   const seen = new Set<string>();
   const pool: Picked<T>[] = [];
@@ -146,10 +149,21 @@ export function pickFresh<T extends object>(
       pool.push({ ...it, key: k, setTitle: s.title || it.setTitle || '', setIcon: s.icon || it.setIcon || '', setCustom: s.custom ?? it.setCustom ?? false });
     }
   }
+  const avail = exclude ? pool.filter((it) => !exclude.has(it.key)) : pool;
+  if (recent instanceof ContentTrack) {
+    recent.addPool(seen);
+    return [...shuffle(avail.filter((it) => !recent.isUsed(it.key))), ...shuffle(avail.filter((it) => recent.isUsed(it.key)))].slice(0, count);
+  }
   const recentIdx = new Map(recent.map((k, i) => [k, i]));
-  const fresh = shuffle(pool.filter((it) => !recentIdx.has(it.key)));
-  const old = pool.filter((it) => recentIdx.has(it.key)).sort((a, b) => recentIdx.get(a.key)! - recentIdx.get(b.key)!);
+  const fresh = shuffle(avail.filter((it) => !recentIdx.has(it.key)));
+  const old = avail.filter((it) => recentIdx.has(it.key)).sort((a, b) => recentIdx.get(a.key)! - recentIdx.get(b.key)!);
   return [...fresh, ...old].slice(0, count);
+}
+
+/** Orders items for a tracked game: unused first, then used ones – both shuffled. */
+export function freshFirst<T extends { key: string }>(items: T[], track: ContentTrack): T[] {
+  track.addPool(items.map((x) => x.key));
+  return [...shuffle(items.filter((x) => !track.isUsed(x.key))), ...shuffle(items.filter((x) => track.isUsed(x.key)))];
 }
 
 /** Remembers the used keys (most recent last) in the persistent game data. */

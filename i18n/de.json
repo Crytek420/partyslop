@@ -121,7 +121,18 @@
     "nameTaken": "Dieser Name ist schon vergeben.",
     "nameEmpty": "Bitte gib einen Namen ein.",
     "error": "Das hat nicht geklappt.",
-    "offlineServer": "Server nicht erreichbar …"
+    "offlineServer": "Server nicht erreichbar …",
+    "content": {
+      "title": "Inhalte",
+      "summary": "{used} von {total} gesehen ({pct} %)",
+      "used": "{used} / {total}",
+      "cycles": "{n}× komplett durch",
+      "adminResets": "{n}× vom Admin zurückgesetzt",
+      "none": "Noch keine Spiele in den Lobbys dieses VIPs.",
+      "resetGame": "Zurücksetzen",
+      "resetAll": "Alles zurücksetzen",
+      "lastReset": "zuletzt zurückgesetzt vor {since}"
+    }
   },
   "game": {
     "abort": "Spiel abbrechen",

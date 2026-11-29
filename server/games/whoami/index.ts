@@ -4,7 +4,7 @@ import { loadFigureSets, pickFigures, matchesFigure, nameMask, maskView } from '
 import { FaceCache } from './faces.ts';
 import { shuffle } from '../../util.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, rememberUsed, type Picked } from '../../content.ts';
+import { gameError, type Picked } from '../../content.ts';
 import type { Figure } from './figures.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
@@ -68,8 +68,7 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
   constructor(ctx: WhoAmI['ctx'], s: WhoAmISettings) {
     super(ctx, s);
     const sets = loadFigureSets(BUILTIN_DIR, ctx.config.figuresDir).filter((x) => s.sets.includes(x.id));
-    const data = ctx.data();
-    this.figures = pickFigures(sets, s.figures, data.recent || []);
+    this.figures = pickFigures(sets, s.figures, ctx.content());
     if (!this.figures.length) throw gameError('whoami.errors.noFigures', 'no figures');
     this.faces = faces(ctx.config);
     // look the faces up while the intro and the hints run
@@ -321,7 +320,7 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
     const standings = this.standings();
     const winners = standings.filter((r) => r.rank === 1 && r.score > 0);
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'whoami_champ');
-    rememberUsed(ctx.data(), this.figures.map((f) => f.key), 300);
+    ctx.content().markUsed(this.figures.map((f) => f.key));
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
   }

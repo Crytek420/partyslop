@@ -1,7 +1,7 @@
 import { Room } from './room.ts';
 import { genCode, hashPin, PIN_RE } from './auth.ts';
 import type { Deps, Profile } from './types.ts';
-import type { AdminLobby, AdminProfile, ProfileDetails, PublicProfile } from '../shared/protocol.ts';
+import type { AdminContent, AdminLobby, AdminProfile, ProfileDetails, PublicProfile } from '../shared/protocol.ts';
 
 export const CODE_RE = /^[A-Z]{5}$/;
 /** Lobbies without any connection are removed after this long. */
@@ -135,7 +135,21 @@ export class RoomManager {
       devices: devices.filter((d) => d.profileId === p.id).length,
       lobby: this.roomOf(p.id)?.code ?? null,
       hosting: [...this.rooms.values()].filter((r) => r.owner === p.id).map((r) => r.code),
+      content: this.adminContent(p.id),
     }));
+  }
+
+  /** The content tracking of a VIP for the admin page. */
+  adminContent(id: string): AdminContent | null {
+    const v = this.deps.store.data.contentTracking?.[id];
+    if (!v) return null;
+    return {
+      adminResets: v.adminResets,
+      lastAdminReset: v.lastAdminReset ?? null,
+      games: Object.entries(v.games)
+        .map(([ns, g]) => ({ ns, used: g.used.length, total: Math.max(g.total || 0, g.used.length), cycles: g.resets, updatedAt: g.updatedAt ?? null }))
+        .sort((a, b) => a.ns.localeCompare(b.ns)),
+    };
   }
 
   adminLobbies(): AdminLobby[] {

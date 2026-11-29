@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import { REGIONS, projection, distanceKm, geoPoints, mapInfo, type Projection } from '../../geo.ts';
 import { WikiImageCache } from '../../wikiimg.ts';
 import type { Config } from '../../config.ts';
@@ -96,7 +96,7 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
   constructor(ctx: Geo['ctx'], s: GeoSettings) {
     super(ctx, s);
     const sets = loadPlaceSets(ctx.config.placesDir).filter((x) => s.sets.includes(x.id));
-    this.places = pickFresh<Place>(sets, s.rounds, ctx.data().recent || [], { field: 'places' });
+    this.places = pickFresh<Place>(sets, s.rounds, ctx.content(), { field: 'places' });
     if (!this.places.length) throw gameError('geo.errors.noPlaces');
     this.rounds = this.places.length;
     const regions = [...new Set(this.places.map((p) => p.region))];
@@ -208,7 +208,7 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     const winners = standings.filter((r) => r.rank === 1 && r.score > 0);
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'globetrotter');
     if (this.rounds >= 5) for (const [pid, n] of this.good) if (n === this.rounds) ctx.unlock(pid, 'cartographer');
-    rememberUsed(ctx.data(), this.places.map((p) => p.key));
+    ctx.content().markUsed(this.places.map((p) => p.key));
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
   }

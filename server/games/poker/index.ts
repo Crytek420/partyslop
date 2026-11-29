@@ -4,7 +4,7 @@ import { loadSets, pickQuestions, type Question } from '../quiz/questions.ts';
 import { RoundGame } from '../base.ts';
 import { PokerTable, type Seat } from './engine.ts';
 import { hintsFor } from './hints.ts';
-import { gameError, rememberUsed, type Picked } from '../../content.ts';
+import { gameError, type Picked } from '../../content.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { RankingInput } from '../../../shared/protocol.ts';
@@ -47,9 +47,8 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
   constructor(ctx: QuizPoker['ctx'], s: PokerSettings) {
     super(ctx, s);
     const sets = loadSets(BUILTIN_DIR, ctx.config.questionsDir).filter((x) => s.sets.includes(x.id));
-    const data = ctx.data();
     // enough questions for every hand plus some spare
-    this.questions = pickQuestions(sets, s.maxHands + 5, data.recent || []);
+    this.questions = pickQuestions(sets, s.maxHands + 5, ctx.content('quiz'));
     if (this.questions.length < 1) throw gameError('poker.errors.noQuestions', 'no questions');
     this.phase = 'init';
   }
@@ -260,7 +259,7 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       ctx.unlock(winners[0].id, 'poker_champ');
       if ((this.minChips.get(winners[0].id) ?? Infinity) <= this.s.startChips * 0.2) ctx.unlock(winners[0].id, 'comeback');
     }
-    rememberUsed(ctx.data(), this.questions.slice(0, this.qIdx).map((q) => q.key));
+    ctx.content('quiz').markUsed(this.questions.slice(0, this.qIdx).map((q) => q.key));
     ctx.save();
     ctx.finish(ranking);
   }

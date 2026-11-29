@@ -1,0 +1,60 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Sport frei!
+@beschreibung: Rekorde, Regeln und Kurioses aus dem Sport
+@icon: ⚽
+@reihenfolge: 10
+
+Wie lang ist eine Marathonstrecke? | 42,195 | km | Die krumme Zahl stammt von den Olympischen Spielen 1908 in London. | Etwas mehr als 42 km. | Die Nachkommastellen stammen aus London 1908.
+Wie viele Meter ist ein olympisches Schwimmbecken lang? | 50 | m | Die Kurzbahn misst 25 Meter. | Doppelt so lang wie eine Kurzbahn. | Eine runde Zahl.
+Wie viele Spieler stehen bei einer Rugby-Union-Mannschaft auf dem Feld? | 15 | Spieler | In der Variante Rugby League sind es 13, beim 7er-Rugby sieben. | Mehr als beim Fußball. | Weniger als 20.
+Wie viele Spieler hat eine Volleyballmannschaft auf dem Feld? | 6 | Spieler | Beim Beachvolleyball sind es zwei. | Weniger als beim Handball (7). | Einstellig.
+Wie viele Minuten dauert ein Eishockeyspiel (reine Spielzeit, ohne Verlängerung)? | 60 | Minuten | Drei Drittel zu je 20 Minuten. | Gespielt wird in Dritteln. | Eine Stunde.
+Wie viele Minuten dauert ein Handballspiel bei den Erwachsenen? | 60 | Minuten | Zwei Halbzeiten zu je 30 Minuten. | Kürzer als ein Fußballspiel. | Eine Stunde.
+Wie viele Punkte sind beim Darts mit drei Pfeilen maximal möglich? | 180 | Punkte | Dreimal die Triple-20. | Das höchste Feld ist die Triple-20. | „One hundred and eightyyy!“
+Wie viele Punkte bringt das Bullseye (das innerste Feld) beim Darts? | 50 | Punkte | Der grüne Ring drumherum zählt 25. | Mehr als die einfache 20, weniger als die Triple-20 (60). | Eine runde Zahl.
+Wie viele Löcher hat eine normale Golfrunde? | 18 | Löcher | Die Zahl wurde 1764 in St Andrews festgelegt. | Eine Runde besteht aus zwei „Neunen“. | Zweimal neun.
+Wie viele Dimples (Dellen) hat ein Golfball ungefähr? | 350 | Dellen | Je nach Modell 300 bis 500 – sie lassen den Ball weiter fliegen. | Die Dellen verringern den Luftwiderstand. | Dreistellig, zwischen 300 und 400.
+Wie viele Gramm wiegt ein Tischtennisball? | 2,7 | g | Seit 2000 sind die Bälle 40 mm groß (vorher 38 mm). | Weniger als drei Gramm. | Mehr als zwei Gramm.
+Wie viele Gramm wiegt ein offizieller Fußball (Größe 5) ungefähr? | 430 | g | Erlaubt sind 410 bis 450 Gramm. | Weniger als ein halbes Kilo. | Mehr als 400 Gramm.
+Wie viele Meter ist ein Fußball-Tor breit? | 7,32 | m | Das sind genau 8 Yards. | Mehr als sieben Meter. | Die Maße stammen aus England: 8 Yards.
+Wie viele Meter ist ein Fußball-Tor hoch? | 2,44 | m | Das sind genau 8 Fuß. | Höher als zwei Meter. | Ein Drittel der Torbreite (7,32 m).
+Wie viele Meter hoch hängt das Volleyballnetz bei den Männern? | 2,43 | m | Bei den Frauen sind es 2,24 Meter. | Fast so hoch wie ein Fußballtor. | Knapp unter 2,50 m.
+Wie viele Kilometer lang ist die Tour de France ungefähr (Gesamtstrecke)? | 3400 | km | Gefahren in 21 Etappen über drei Wochen. | Die Strecke ändert sich jedes Jahr. | Mehr als 3.000 km.
+Wie viele Etappen hat die Tour de France normalerweise? | 21 | Etappen | Dazu kommen zwei Ruhetage. | Drei Wochen lang. | Etwas mehr als 20.
+In welchem Jahr fanden die ersten Olympischen Spiele der Neuzeit statt? | 1896 | | In Athen, organisiert von Pierre de Coubertin. | Ende des 19. Jahrhunderts. | Vier Jahre vor 1900.
+Wie viele Ringe hat das olympische Symbol? | 5 | Ringe | Sie stehen für die fünf Kontinente. | Sie stehen für Kontinente. | Einstellig.
+In welchem Jahr wurde Deutschland zum ersten Mal Fußball-Weltmeister? | 1954 | | Das „Wunder von Bern“ – 3:2 gegen Ungarn. | Das „Wunder von Bern“. | Mitte der 1950er.
+Wie viele Fußball-WM-Titel hat Brasilien gewonnen (Stand 2025)? | 5 | Titel | 1958, 1962, 1970, 1994 und 2002 – Rekord. | Rekordweltmeister – einer mehr als Deutschland und Italien. | Deutschland hat vier.
+Wie viele Tore schoss Miroslav Klose bei Fußball-Weltmeisterschaften insgesamt? | 16 | Tore | WM-Rekord, verteilt auf vier Turniere (2002 bis 2014). | Er löste 2014 Ronaldo (Brasilien, 15 Tore) als Rekordhalter ab. | Mehr als 15.
+Wie viele Tore schoss Gerd Müller in der Bundesliga-Saison 1971/72? | 40 | Tore | Der Rekord hielt fast 50 Jahre, bis Robert Lewandowski 2020/21 41 Tore schoss. | Lewandowski brach den Rekord mit einem Tor mehr. | Eine runde Zahl.
+Wie viele Mannschaften spielen in der Fußball-Bundesliga? | 18 | Mannschaften | Jede spielt 34 Spiele pro Saison. | Pro Saison gibt es 34 Spieltage. | Weniger als 20.
+Wie viele Spieltage hat eine Bundesliga-Saison? | 34 | Spieltage | Hin- und Rückrunde mit je 17 Spieltagen. | Zweimal 17. | Mehr als 30.
+Wie viele Mannschaften nehmen an der Fußball-WM 2026 teil? | 48 | Mannschaften | Erstmals – vorher waren es seit 1998 32 Teams. | Mehr als bei der WM 2022 (32). | Anderthalbmal so viele wie früher.
+Wie viele Meter misst eine Runde auf der Leichtathletik-Bahn (Innenbahn)? | 400 | m | Gemessen 30 cm von der Innenkante. | Eine Stadionrunde. | Dreistellig und rund.
+Wie viele Meter weit sprang Mike Powell 1991 beim noch gültigen Weitsprung-Weltrekord? | 8,95 | m | Er übertraf damit Bob Beamons legendären Sprung von 1968 (8,90 m). | Fast neun Meter. | Knapp unter neun Meter.
+Wie hoch liegt der Hochsprung-Weltrekord der Männer (Javier Sotomayor, 1993)? | 2,45 | m | Der Rekord hält seit über 30 Jahren. | Höher als jede normale Zimmerdecke. | Ein Zentimeter höher als ein Fußballtor (2,44 m).
+Wie hoch liegt der Stabhochsprung-Weltrekord der Männer (Mondo Duplantis, Stand 2025)? | 6,30 | m | Duplantis verbessert ihn gern zentimeterweise – 2025 bei der WM in Tokio. | Mehr als sechs Meter. | Zwischen 6,20 und 6,40 m.
+Wie viele Sekunden lief Florence Griffith-Joyner 1988 beim 100-m-Weltrekord der Frauen? | 10,49 | s | Der Rekord steht bis heute. | Weniger als 10,5 Sekunden. | Mehr als 10,4 Sekunden.
+Wie viele Sekunden blieb Eliud Kipchoge 2019 in Wien unter der Zwei-Stunden-Marke im Marathon? | 20 | Sekunden | 1:59:40 – mit wechselnden Tempomachern, daher kein offizieller Rekord. | Der erste Marathon unter zwei Stunden – aber knapp. | Weniger als eine halbe Minute.
+Wie viele olympische Goldmedaillen gewann Michael Phelps insgesamt? | 23 | Goldmedaillen | Dazu 3 Silber und 2 Bronze – 28 Medaillen insgesamt. | Allein 2008 in Peking gewann er acht. | Mehr als 20.
+Wie viele Grand-Slam-Einzeltitel gewann Novak Djokovic (Stand 2025)? | 24 | Titel | Rekord bei den Männern. | Mehr als Rafael Nadal (22) und Roger Federer (20). | Zwei mehr als Nadal.
+Wie viele Wimbledon-Einzeltitel gewann Steffi Graf? | 7 | Titel | Insgesamt gewann sie 22 Grand-Slam-Turniere. | 1988 gewann sie den „Golden Slam“. | Einstellig, mehr als fünf.
+Wie alt war Boris Becker bei seinem ersten Wimbledonsieg 1985? | 17 | Jahre | Er war damals der jüngste Wimbledonsieger der Geschichte. | Er war noch nicht volljährig. | Jünger als 18.
+Wie viele Formel-1-Weltmeistertitel gewann Michael Schumacher? | 7 | Titel | Lewis Hamilton zog 2020 mit ihm gleich. | Fünf davon in Folge mit Ferrari (2000 bis 2004). | Einstellig, mehr als fünf.
+Wie viele Runden hat der Große Preis von Monaco in der Formel 1 ungefähr? | 78 | Runden | Die Strecke ist nur 3,3 km lang – die kürzeste im Kalender. | Mehr Runden als bei fast allen anderen Rennen. | Knapp unter 80.
+Wie viele Meter ist eine Kegelbahn (Bowling) von der Foullinie bis zum ersten Pin lang? | 18,29 | m | Das sind 60 Fuß. | Etwas mehr als 18 Meter. | 60 Fuß.
+Wie viele Pins stehen beim Bowling? | 10 | Pins | Beim Kegeln sind es nur neun. | Im Dreieck aufgestellt. | Zweistellig.
+Wie viele Punkte sind beim Bowling in einem Spiel maximal möglich? | 300 | Punkte | Das „Perfect Game“: zwölf Strikes in Folge. | Zwölf Strikes hintereinander. | Dreistellig und rund.
+Wie viele Felder hat ein Go-Brett (19×19)? | 361 | Schnittpunkte | Gespielt wird auf den Schnittpunkten der Linien. | 19 mal 19. | Etwas mehr als 350.
+Wie lang ist ein Sumo-Kampf im Durchschnitt ungefähr? | 10 | Sekunden | Viele Kämpfe sind nach wenigen Sekunden vorbei – die Rituale davor dauern viel länger. | Die Rituale vor dem Kampf dauern deutlich länger als der Kampf selbst. | Weniger als eine halbe Minute.
+Wie viele Kilogramm wog der Rekord im Gewichtheben im Stoßen der Männer ungefähr (Lasha Talakhadze, 2021)? | 267 | kg | Im Zweikampf kam er auf 492 kg. | Mehr als das Dreifache eines durchschnittlichen Mannes. | Mehr als 250 kg.
+Wie viele Meter weit warf Jan Železný 1996 beim Speerwurf-Weltrekord? | 98,48 | m | Der Rekord gilt seit fast 30 Jahren. | Fast 100 Meter. | Knapp unter 100 Meter.
+Wie viele Sekunden dauerte der 400-m-Weltrekord von Wayde van Niekerk 2016? | 43,03 | s | Er lief damals auf der Außenbahn 8 – ohne Sichtkontakt zur Konkurrenz. | Knapp über 43 Sekunden. | Michael Johnson lief 1999 noch 43,18.
+Nach wie vielen Stunden ist bei einem Ironman-Triathlon normalerweise Zielschluss? | 17 | Stunden | 3,86 km Schwimmen, 180,2 km Radfahren und ein Marathon. | Die Profis brauchen weniger als die Hälfte der Zeit. | Weniger als ein Tag, mehr als 15 Stunden.
+Wie viele Kilometer Radstrecke hat ein Ironman-Triathlon? | 180 | km | Genau sind es 180,2 km. | Die Strecke zwischen Schwimmen und Laufen. | Weniger als 200 km.
+Wie viele Zuschauer passen ungefähr in den Signal Iduna Park in Dortmund (bei Ligaspielen)? | 81000 | Plätze | Das größte Fußballstadion Deutschlands. | Die Südtribüne allein fasst rund 25.000 Menschen. | Mehr als 80.000.
+Wie viele Zuschauer fasst ungefähr das größte Stadion der Welt, das Rungrado-Stadion in Pjöngjang (offiziell)? | 114000 | Plätze | Offiziell nach Umbau 2014 – frühere Angaben lagen bei 150.000. | Mehr als 100.000. | Sechsstellig.
+In welchem Jahr wurde der FC Bayern München gegründet? | 1900 | | Im Café Gisela in München. | Um die Jahrhundertwende. | Genau zur Jahrhundertwende.
+Wie viele Deutsche Meisterschaften hat der FC Bayern München ungefähr gewonnen (Stand Saison 2024/25)? | 34 | Titel | Rekordmeister mit großem Abstand. | Allein von 2013 bis 2023 elf in Folge. | Mehr als 30.
+Wie viele Kilometer läuft ein Bundesliga-Profi im Schnitt pro Spiel ungefähr? | 11 | km | Mittelfeldspieler laufen am meisten, Torhüter am wenigsten. | Etwas mehr als ein Viertel Marathon. | Zweistellig, knapp über 10.
+Wie viele Kilometer pro Stunde erreichte der schnellste gemessene Aufschlag im Tennis (Sam Groth, 2012) ungefähr? | 263 | km/h | Offiziell anerkannt ist nur der schnellste ATP-Aufschlag von John Isner mit 253 km/h. | Schneller als ein ICE auf vielen Strecken. | Mehr als 250 km/h.

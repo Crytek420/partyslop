@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RoundGame, rankScores } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { RankingInput, Team } from '../../../shared/protocol.ts';
@@ -56,7 +56,7 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
   constructor(ctx: Taboo['ctx'], s: TabooSettings) {
     super(ctx, s);
     const sets = loadTabooSets(ctx.config.tabooDir).filter((x) => s.sets.includes(x.id));
-    this.deck = pickFresh<TabooCard>(sets, 400, ctx.data().recent || [], { field: 'cards' });
+    this.deck = pickFresh<TabooCard>(sets, 400, ctx.content(), { field: 'cards' });
     if (this.deck.length < 5) throw gameError('taboo.errors.noCards');
     this.teams = ctx.teams();
     if (this.teams.length < 2) throw gameError('taboo.errors.teams');
@@ -203,7 +203,7 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     const ranked = rankScores(teams.map((tm) => ({ pid: tm.id, score: tm.score })));
     const best = ranked.filter((r) => r.rank === 1);
     if (best.length === 1) for (const pid of teams.find((tm) => tm.id === best[0].pid)!.members) ctx.unlock(pid, 'team_win');
-    rememberUsed(ctx.data(), this.used, 800);
+    ctx.content().markUsed(this.used);
     ctx.save();
     // every player gets the score of their team
     const ranking: RankingInput[] = [];

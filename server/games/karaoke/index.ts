@@ -1,6 +1,6 @@
 import { shuffle } from '../../util.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, rememberUsed } from '../../content.ts';
+import { gameError, freshFirst } from '../../content.ts';
 import { loadSongSets, audioUrl, type KaraokeSong } from './library.ts';
 import { linesBetween, pickWindow, splitForDuet } from './ultrastar.ts';
 import { TOLERANCE, bestOffset, cleanFrames, duetRounds, rateLine, scoreTrack } from './scoring.ts';
@@ -89,10 +89,7 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
 
   drawSong(): KaraokeSong {
     if (!this.deck.length) {
-      const recent = new Map(((this.ctx.data().recent || []) as string[]).map((k, i) => [k, i]));
-      const fresh = shuffle(this.pool.filter((x) => !recent.has(x.key)));
-      const old = this.pool.filter((x) => recent.has(x.key)).sort((a, b) => recent.get(a.key)! - recent.get(b.key)!);
-      this.deck = [...fresh, ...old];
+      this.deck = freshFirst(this.pool, this.ctx.content());
     }
     // duets prefer real duet songs
     if (this.s.mode === 'duet') {
@@ -320,7 +317,7 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
   finish() {
     this.phase = 'done';
     this.stopTick?.();
-    rememberUsed(this.ctx.data(), this.played, 300);
+    this.ctx.content().markUsed(this.played);
     this.ctx.save();
     this.ctx.finish(this.standings().map((r) => ({ id: r.pid, score: r.score, label: `${r.score.toLocaleString('de-DE')}` })));
   }

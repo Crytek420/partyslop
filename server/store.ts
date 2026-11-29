@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomId } from './util.ts';
-import type { DbData, Profile } from './types.ts';
+import type { ContentTrackData, DbData, Profile, VipContentTracking } from './types.ts';
 
 /**
  * Tiny JSON-file database. Everything lives in memory and is flushed (debounced) to <dataDir>/db.json.
@@ -75,6 +75,7 @@ export class Store {
 
   deleteProfile(id: string) {
     delete this.data.profiles[id];
+    if (this.data.contentTracking) delete this.data.contentTracking[id];
     for (const d of Object.values(this.data.devices)) if (d.profileId === id) d.profileId = null;
     for (const [h, s] of Object.entries(this.data.hostSessions)) if (s.profileId === id) delete this.data.hostSessions[h];
     this.save();
@@ -86,6 +87,26 @@ export class Store {
       if (h !== hash && profileId && d.profileId === profileId) d.profileId = null;
     }
     if (this.data.devices[hash]) this.data.devices[hash].profileId = profileId;
+    this.save();
+  }
+
+  /** The content tracking of one VIP (created on demand). */
+  vipTracking(owner: string): VipContentTracking {
+    const all = (this.data.contentTracking ??= {});
+    return (all[owner] ??= { games: {}, adminResets: 0 });
+  }
+
+  contentTrack(owner: string, ns: string): ContentTrackData {
+    return (this.vipTracking(owner).games[ns] ??= { used: [], resets: 0 });
+  }
+
+  /** Admin: forget what a VIP has seen (one namespace or everything). */
+  resetTracking(owner: string, ns?: string) {
+    const v = this.vipTracking(owner);
+    if (ns) delete v.games[ns];
+    else v.games = {};
+    v.adminResets++;
+    v.lastAdminReset = Date.now();
     this.save();
   }
 

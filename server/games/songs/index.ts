@@ -1,7 +1,6 @@
-import { shuffle } from '../../util.ts';
 import { matches } from './match.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, rememberUsed } from '../../content.ts';
+import { gameError, freshFirst } from '../../content.ts';
 import type { MusicLibrary, Song } from '../../music.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
@@ -84,11 +83,8 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
       if (music.version) music.ensure(missing);
       throw gameError(music.version && music.info().queued ? 'songs.errors.downloading' : 'songs.errors.notEnough', 'not enough songs');
     }
-    // recently played songs last
-    const recent = new Map(((ctx.data().recent || []) as string[]).map((k, i) => [k, i]));
-    const fresh = shuffle(pool.filter((x) => !recent.has(x.key)));
-    const old = pool.filter((x) => recent.has(x.key)).sort((a, b) => recent.get(a.key)! - recent.get(b.key)!);
-    this.deck = [...fresh, ...old];
+    // songs this VIP has not heard yet first
+    this.deck = freshFirst(pool, ctx.content());
   }
 
 
@@ -247,7 +243,7 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
       if (ranking.length >= 3) ctx.unlock(best.id, 'song_champ');
       if (timeline && this.players.get(best.id)!.timeline.length >= this.s.target) ctx.unlock(best.id, 'historian');
     }
-    rememberUsed(ctx.data(), this.played, 800);
+    ctx.content().markUsed(this.played);
     ctx.save();
     ctx.finish(ranking);
   }
