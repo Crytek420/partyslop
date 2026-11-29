@@ -1,0 +1,30 @@
+@titel: Geschichte & Technik
+@beschreibung: Erfindungen, Bauwerke und große Momente in Zahlen
+@icon: 🏛️
+@reihenfolge: 8
+
+In welchem Jahr sank die Titanic? | 1912 | | Sie sank in der Nacht zum 15. April auf ihrer Jungfernfahrt. | Vor dem Ersten Weltkrieg. | Zwischen 1910 und 1915.
+Wie hoch ist der Eiffelturm ungefähr (mit Antennen)? | 330 | m | Bei seiner Eröffnung 1889 war er das höchste Bauwerk der Welt. | Mehr als 300 m. | Etwas niedriger als der Berliner Fernsehturm (368 m).
+Wie viele Jahre dauerte der Hundertjährige Krieg zwischen England und Frankreich tatsächlich? | 116 | Jahre | Von 1337 bis 1453 – mit langen Pausen. | Mehr als 100 Jahre. | Weniger als 120 Jahre.
+In welchem Jahr druckte Gutenberg seine berühmte Bibel ungefähr fertig? | 1454 | | Rund 180 Exemplare wurden gedruckt, knapp 50 existieren noch. | Im 15. Jahrhundert. | Wenige Jahrzehnte vor der Entdeckung Amerikas (1492).
+Wie viele Jahre stand die Berliner Mauer? | 28 | Jahre | Vom 13. August 1961 bis zum 9. November 1989. | Weniger als 30 Jahre. | Mehr als 25 Jahre.
+Wie hoch war die Cheops-Pyramide ursprünglich ungefähr? | 147 | m | Heute misst sie noch etwa 139 m. | Fast 4.000 Jahre lang das höchste Bauwerk der Welt. | Knapp 150 m.
+Wie viele Steinblöcke wurden für die Cheops-Pyramide ungefähr verbaut? | 2300000 | Blöcke | Im Schnitt wiegt jeder Block rund 2,5 Tonnen. | Mehr als eine Million. | Weniger als drei Millionen.
+In welchem Jahr wurde das erste iPhone vorgestellt? | 2007 | | Steve Jobs präsentierte es im Januar auf der Macworld. | Im ersten Jahrzehnt der 2000er. | Ein Jahr vor der Finanzkrise 2008.
+Wie viele Gigabyte Speicher hatte das teuerste Modell des ersten iPhones? | 8 | GB | Das Einstiegsmodell hatte 4 GB. | Weniger als 10 GB. | Doppelt so viel wie das kleinste Modell.
+In welchem Jahr ging die erste Website der Welt online? | 1991 | | Tim Berners-Lee veröffentlichte sie am CERN. | Anfang der 1990er. | Zwei Jahre nach dem Mauerfall.
+Wie viele Kilogramm wog der erste Laptop „Osborne 1“ von 1981 ungefähr? | 11 | kg | Er hatte einen 5-Zoll-Bildschirm. | Mehr als 10 kg. | Weniger als 15 kg.
+Wie viele Tage dauerte die Reise von Kolumbus' erster Überfahrt nach Amerika (von den Kanaren bis zur Landung)? | 36 | Tage | Er legte am 6. September 1492 auf La Gomera ab und landete am 12. Oktober. | Mehr als ein Monat. | Weniger als sechs Wochen.
+Wie viele Kilometer lang ist der Gotthard-Basistunnel? | 57 | km | Seit 2016 der längste Eisenbahntunnel der Welt. | Mehr als 50 km. | Weniger als 60 km.
+Wie viele Jahre dauerte der Bau des Berliner Flughafens BER (vom Spatenstich 2006 bis zur Eröffnung)? | 14 | Jahre | Die Eröffnung war ursprünglich für 2011 geplant. | Mehr als ein Jahrzehnt. | Eröffnet wurde 2020.
+Wie viele Meter flog die Wright Flyer beim ersten Motorflug 1903? | 37 | m | Der Flug dauerte 12 Sekunden. | Weniger als 50 m. | Kürzer als die Spannweite einer Boeing 747 (64 m).
+Wie schnell flog die Concorde maximal ungefähr? | 2180 | km/h | Doppelte Schallgeschwindigkeit: Paris–New York in etwa 3,5 Stunden. | Mehr als 2.000 km/h. | Etwa Mach 2.
+In welchem Jahr wurde der Euro als Bargeld in Deutschland eingeführt? | 2002 | | Als Buchgeld gab es ihn schon seit 1999. | Anfang der 2000er. | Am 1. Januar.
+Wie viele Jahre regierte Queen Elizabeth II.? | 70 | Jahre | Von 1952 bis 2022 – die längste Regentschaft der britischen Geschichte. | Mehr als 60 Jahre. | Genau sieben Jahrzehnte.
+Wie viele Sitzplätze hat das Kolosseum in Rom ungefähr gehabt? | 50000 | Plätze | Fertiggestellt im Jahr 80 n. Chr. | Mehr als 30.000. | Etwa so viele wie ein großes Fußballstadion heute.
+In welchem Jahr wurde der erste Fußball-Weltmeister gekürt? | 1930 | | Uruguay gewann im eigenen Land. | Zwischen den beiden Weltkriegen. | Rund 15 Jahre vor dem Ende des Zweiten Weltkriegs.
+Wie viele Tasten hat ein normales Klavier? | 88 | Tasten | 52 weiße und 36 schwarze. | Weniger als 100. | Mehr als 80.
+In welchem Jahr kam der erste Harry-Potter-Band auf Englisch heraus? | 1997 | | „Harry Potter and the Philosopher's Stone“. | Ende der 1990er. | Drei Jahre vor der Jahrtausendwende.
+Wie viele Exemplare wurden vom VW Käfer insgesamt ungefähr gebaut? | 21500000 | Stück | Der letzte lief 2003 in Mexiko vom Band. | Mehr als 20 Millionen. | Weniger als 25 Millionen.
+Wie viele Kilometer lang ist die Golden Gate Bridge ungefähr (Gesamtlänge)? | 2,7 | km | Bei ihrer Eröffnung 1937 hatte sie die größte Spannweite der Welt. | Mehr als 2 km. | Weniger als 3 km.
+Wie viele Menschen leben ungefähr auf der Erde (Stand 2025, in Milliarden)? | 8,2 | Milliarden | Die 8-Milliarden-Marke wurde laut UN im November 2022 überschritten. | Mehr als 8 Milliarden. | Weniger als 9 Milliarden.

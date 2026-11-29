@@ -1,0 +1,174 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Film, Serien & Kult
+@beschreibung: Kultfiguren aus Kino, Fernsehen und Märchen
+@icon: 📺
+@reihenfolge: 8
+
+= Mickey Mouse
+nachname: nein
+auch: Micky Maus, Mickey
+wiki: en:Mickey Mouse
+- Mein erster großer Auftritt war 1928 auf einem Dampfschiff.
+- Meine Stimme sprach anfangs mein Erfinder selbst.
+- Ich trage weiße Handschuhe und rote Shorts.
+- Meine Freundin heißt Minnie.
+- Ich bin das Maskottchen von Walt Disney.
+
+= Shrek
+wiki: en:Shrek (character)
+- Mein Zuhause ist ein Sumpf, und ich mag es, wenn man mich in Ruhe lässt.
+- Ein sprechender Esel ist mein bester Freund.
+- Ich rettete eine Prinzessin aus einem Turm, den ein Drache bewachte.
+- Zwiebeln und ich haben etwas gemeinsam: Schichten.
+- Ich bin ein grüner Oger.
+
+= Forrest Gump
+auch: Forrest
+wiki: en:Forrest Gump (character)
+- Als Kind trug ich Beinschienen.
+- Ich habe drei amerikanische Präsidenten getroffen.
+- Ich lief einfach los und joggte über drei Jahre lang quer durch Amerika.
+- Ich wurde mit einer Shrimps-Firma reich.
+- „Das Leben ist wie eine Schachtel Pralinen …“ – das hat meine Mama immer gesagt.
+
+= Indiana Jones
+auch: Indy
+wiki: en:Indiana Jones (character)
+- Eigentlich heiße ich Henry, meinen Spitznamen habe ich vom Hund der Familie.
+- Ich bin Archäologieprofessor.
+- Ich habe schreckliche Angst vor Schlangen.
+- Einmal rannte ich vor einer riesigen rollenden Steinkugel davon.
+- Ich trage Hut und Peitsche und jage nach verlorenen Schätzen.
+
+= Jack Sparrow
+auch: Captain Jack Sparrow
+wiki: en:Jack Sparrow
+- Mein Schiff wurde mir von meiner eigenen Mannschaft gestohlen.
+- Ich trage einen Kompass, der nicht nach Norden zeigt.
+- Mein Schiff heißt Black Pearl.
+- Ich bestehe darauf, dass man mich „Captain“ nennt.
+- Ich bin der Pirat aus „Fluch der Karibik“.
+
+= Walter White
+auch: Heisenberg
+wiki: en:Walter White (Breaking Bad)
+- Ich war einmal Mitgründer einer erfolgreichen Firma – und verkaufte meinen Anteil viel zu früh.
+- Ich unterrichtete Chemie an einer Highschool in Albuquerque.
+- Nach einer Krebsdiagnose suchte ich mir einen ehemaligen Schüler als Partner.
+- Mein Deckname ist der Name eines berühmten Physikers.
+- Ich bin die Hauptfigur von „Breaking Bad“.
+
+= Sheldon Cooper
+auch: Sheldon
+- Ich habe einen festen Platz auf dem Sofa – niemand sonst darf dort sitzen.
+- Ich klopfe immer dreimal und sage den Namen der Person, bei der ich klopfe.
+- Ich wohne mit Leonard zusammen in Pasadena.
+- „Bazinga!“ ist mein Spruch.
+- Ich bin der hochbegabte Physiker aus „The Big Bang Theory“.
+
+= Daenerys Targaryen
+auch: Daenerys, Khaleesi
+- Ich wurde auf einer Insel während eines Sturms geboren.
+- Mein Bruder verheiratete mich mit einem Reiterkönig.
+- Ich gehe unverbrannt aus einem Feuer.
+- Man nennt mich auch Mutter der Drachen.
+- Ich will den Eisernen Thron in „Game of Thrones“.
+
+= Yoda
+- Ich bin ungefähr 900 Jahre alt geworden.
+- Ich lebte zuletzt im Exil auf einem Sumpfplaneten.
+- Ich bilde seit Jahrhunderten Ritter aus.
+- Ich bin klein und grün, und meine Sätze ich verdrehe.
+- Ich bin ein Jedi-Meister aus „Star Wars“.
+
+= Elsa
+wiki: en:Elsa (Frozen)
+- Ich habe eine jüngere Schwester namens Anna.
+- Jahrelang versteckte ich meine Kräfte hinter verschlossenen Türen.
+- Ein Schneemann, den ich erschaffen habe, liebt warme Umarmungen.
+- Bei meiner Krönung kam mein Geheimnis ans Licht.
+- Ich bin die Eiskönigin und singe „Lass jetzt los“.
+
+= Winnetou
+- Mein Vater heißt Intschu tschuna, meine Schwester Nscho-tschi.
+- Mein Gewehr ist eine mit silbernen Nägeln beschlagene Silberbüchse.
+- Mein bester Freund heißt Old Shatterhand.
+- Pierre Brice spielte mich in vielen Filmen.
+- Ich bin der Häuptling der Apachen aus den Büchern von Karl May.
+
+= Pumuckl
+wiki: en:Pumuckl
+- Ich blieb an einem Leimtopf kleben und wurde dadurch sichtbar.
+- Ich wohne in einer Schreinerwerkstatt in München.
+- Ich dichte gern und reime ständig.
+- Mein Meister Eder ist der Einzige, der mich sehen kann.
+- Ich bin ein kleiner Kobold mit roten Haaren.
+
+= Biene Maja
+auch: Maja
+wiki: en:Maya the Bee
+- Ein Buch über mich erschien schon 1912.
+- Ich bin früh aus meinem Stock ausgeflogen, um die Welt zu sehen.
+- Mein bester Freund ist eine etwas faule Drohne namens Willi.
+- Ein Grashüpfer namens Flip ist mein Freund.
+- Ich bin eine kleine, freche Biene mit eigener Zeichentrickserie.
+
+= Spider-Man
+auch: Spiderman, Peter Parker
+wiki: en:Spider-Man
+- Meine Tante May hat mich großgezogen.
+- Ich arbeite nebenher als Fotograf für eine Zeitung.
+- „Aus großer Kraft folgt große Verantwortung.“
+- Ein radioaktiver Biss hat mich verändert.
+- Ich schwinge an Netzen durch New York.
+
+= Superman
+auch: Clark Kent
+- Mein Heimatplanet heißt Krypton.
+- Ich wuchs auf einer Farm in Kansas auf.
+- Ich arbeite als Reporter beim „Daily Planet“ und trage eine Brille.
+- Kryptonit ist meine einzige Schwäche.
+- Ich trage einen roten Umhang und ein großes S auf der Brust.
+
+= Dracula
+auch: Graf Dracula
+wiki: en:Count Dracula
+- Mein Schöpfer war ein irischer Schriftsteller.
+- Ich lebe in einem Schloss in Transsilvanien.
+- Knoblauch und Kreuze kann ich nicht ausstehen.
+- Ich schlafe tagsüber in einem Sarg.
+- Ich bin der berühmteste Vampir der Welt.
+
+= Mr. Bean
+auch: Mister Bean
+wiki: en:Mr. Bean (character)
+- Ich spreche fast nie ein Wort.
+- Mein bester Freund ist ein Teddybär.
+- Ich fahre einen kleinen grünen Mini.
+- Ich gerate ständig in absurde Missgeschicke.
+- Rowan Atkinson spielt mich.
+
+= Lara Croft
+wiki: en:Lara Croft
+- Ich bin die Tochter eines britischen Adeligen.
+- Ich trage gern zwei Pistolen am Gürtel.
+- Ich bin Archäologin und Abenteurerin.
+- Angelina Jolie hat mich im Kino gespielt.
+- Ich bin die Heldin von „Tomb Raider“.
+
+= Gollum
+auch: Sméagol, Smeagol
+- Früher war ich ein Hobbit-ähnlicher Fischer.
+- Ich lebte jahrhundertelang in einer Höhle unter dem Nebelgebirge.
+- Ich spreche mit mir selbst.
+- Ich verlor mein Liebstes an Bilbo Beutlin.
+- „Mein Schatzzz!“ – ich will den Einen Ring zurück.
+
+= Hermine Granger
+auch: Hermine, Hermione Granger
+wiki: en:Hermione Granger
+- Meine Eltern sind Zahnärzte.
+- Ich gründete eine Organisation für die Rechte von Hauselfen.
+- Ich benutzte einen Zeitumkehrer, um mehr Unterricht besuchen zu können.
+- Meine besten Freunde sind Harry und Ron.
+- Ich bin die klügste Hexe meines Jahrgangs in Hogwarts.

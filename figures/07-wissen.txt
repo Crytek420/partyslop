@@ -1,0 +1,167 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Wissenschaft & Entdecker
+@beschreibung: Forscher, Erfinder, Künstler und Pioniere
+@icon: 🔬
+@reihenfolge: 7
+
+= Isaac Newton
+auch: Newton
+- Ich wurde 1643 in England geboren, mein Vater starb noch vor meiner Geburt.
+- Ich leitete jahrelang die königliche Münze und jagte Falschmünzer.
+- Ich entwickelte die Infinitesimalrechnung – und stritt mit Leibniz, wer zuerst da war.
+- Ich erklärte, warum Licht aus vielen Farben besteht.
+- Ein fallender Apfel soll mich auf das Gravitationsgesetz gebracht haben.
+
+= Leonardo da Vinci
+auch: Da Vinci, Leonardo
+- Ich wurde 1452 in einem kleinen Ort in der Toskana geboren.
+- Meine Notizen schrieb ich oft in Spiegelschrift.
+- Ich zeichnete Flugmaschinen, Panzer und Taucheranzüge – Jahrhunderte zu früh.
+- Mein Wandgemälde „Das Abendmahl“ ist in Mailand zu sehen.
+- Ich malte die Mona Lisa.
+
+= Charles Darwin
+auch: Darwin
+- Ich sollte eigentlich Arzt oder Pfarrer werden.
+- Fünf Jahre lang reiste ich auf der HMS Beagle um die Welt.
+- Die Finken der Galapagosinseln haben mich berühmt gemacht.
+- Mein Buch „Über die Entstehung der Arten“ erschien 1859.
+- Ich begründete die Evolutionstheorie – „Survival of the fittest“.
+
+= Galileo Galilei
+auch: Galilei, Galileo
+- Ich wurde 1564 in Pisa geboren.
+- Ich entdeckte die vier größten Monde des Jupiter.
+- Die Kirche zwang mich, meine Lehre zu widerrufen, und stellte mich unter Hausarrest.
+- Angeblich murmelte ich danach: „Und sie bewegt sich doch!“
+- Ich richtete als einer der Ersten ein Fernrohr auf den Himmel und verteidigte, dass sich die Erde um die Sonne dreht.
+
+= Stephen Hawking
+auch: Hawking
+- Ich wurde genau 300 Jahre nach Galileis Tod geboren.
+- Ärzte gaben mir mit 21 Jahren nur noch wenige Jahre zu leben – ich wurde 76.
+- Ich hatte Gastauftritte bei den Simpsons und in „The Big Bang Theory“.
+- Mein Buch „Eine kurze Geschichte der Zeit“ wurde ein Weltbestseller.
+- Ich saß im Rollstuhl und sprach mit einer Computerstimme über Schwarze Löcher.
+
+= Nikola Tesla
+auch: Tesla
+- Ich wurde 1856 im heutigen Kroatien geboren.
+- Ich arbeitete kurz für Thomas Edison – danach waren wir erbitterte Rivalen.
+- Ich setzte mich im „Stromkrieg“ für den Wechselstrom ein.
+- Eine physikalische Einheit für die magnetische Flussdichte trägt meinen Namen.
+- Ein Elektroauto-Hersteller von Elon Musk ist nach mir benannt.
+
+= Thomas Edison
+auch: Edison
+- Ich bekam als Kind nur wenige Monate Schulunterricht.
+- Mein Labor in Menlo Park nannte man eine „Erfindungsfabrik“.
+- Ich meldete über 1.000 Patente an, darunter den Phonographen.
+- „Genie ist 1 % Inspiration und 99 % Transpiration“ soll von mir stammen.
+- Ich gelte als Erfinder der praktischen Glühbirne.
+
+= Alexander von Humboldt
+auch: Humboldt
+- Ich wurde 1769 in Berlin geboren; mein Bruder gründete eine Universität.
+- Ich bestieg den Chimborazo höher als jeder Europäer vor mir.
+- Ein kalter Meeresstrom vor Südamerika trägt meinen Namen.
+- Mein Spätwerk heißt „Kosmos“.
+- Ich gelte als zweiter Entdecker Südamerikas – nach mir ist auch das Berliner Humboldt Forum benannt.
+
+= Ludwig van Beethoven
+auch: Beethoven
+- Ich wurde 1770 in Bonn getauft.
+- Ein Brief an meine „Unsterbliche Geliebte“ gibt bis heute Rätsel auf.
+- Ich komponierte weiter, obwohl ich fast völlig taub war.
+- Mein Stück „Für Elise“ kennt jedes Kind am Klavier.
+- Die „Ode an die Freude“ aus meiner 9. Sinfonie ist die Europahymne.
+
+= Wolfgang Amadeus Mozart
+auch: Mozart
+- Ich wurde 1756 in Salzburg geboren.
+- Mein Vater reiste mit mir schon als Kind als Wunderkind durch Europa.
+- Ich starb mit nur 35 Jahren und schrieb zuletzt an einem Requiem.
+- Eine Schokoladenkugel ist nach mir benannt.
+- Ich komponierte „Die Zauberflöte“ und „Eine kleine Nachtmusik“.
+
+= Johann Wolfgang von Goethe
+auch: Goethe
+- Ich wurde 1749 in Frankfurt am Main geboren.
+- Ich war Minister in Weimar und beschäftigte mich auch mit Farbenlehre.
+- Mein Briefroman über einen unglücklich verliebten jungen Mann löste eine Selbstmordwelle aus.
+- Das wichtigste Kulturinstitut Deutschlands im Ausland trägt meinen Namen.
+- Ich schrieb den „Faust“.
+
+= Vincent van Gogh
+auch: Van Gogh
+- Ich arbeitete als Kunsthändler und Prediger, bevor ich zu malen begann.
+- Zu Lebzeiten habe ich angeblich nur ein einziges Bild verkauft.
+- Mein Bruder Theo unterstützte mich mein Leben lang mit Geld.
+- Nach einem Streit mit Paul Gauguin schnitt ich mir ein Stück meines Ohres ab.
+- Ich malte die „Sternennacht“ und Sonnenblumen.
+
+= Frida Kahlo
+auch: Frida
+- Ich wurde 1907 in Coyoacán, Mexiko, geboren; mein Vater stammte aus Deutschland.
+- Nach einem schweren Busunfall malte ich im Bett mit einem Spiegel über mir.
+- Ich war zweimal mit dem Maler Diego Rivera verheiratet.
+- Mein blaues Haus in Mexiko-Stadt ist heute ein Museum.
+- Ich bin für meine Selbstporträts und meine zusammengewachsenen Augenbrauen berühmt.
+
+= Neil Armstrong
+auch: Armstrong
+- Ich war Testpilot und flog das Raketenflugzeug X-15.
+- Bei Gemini 8 rettete ich mein Raumschiff aus einer gefährlichen Drehung.
+- Mein Begleiter hieß Buzz Aldrin.
+- Ich landete mit Apollo 11 auf dem Mond.
+- „Ein kleiner Schritt für einen Menschen …“ – ich war der Erste dort oben.
+
+= Juri Gagarin
+auch: Gagarin, Yuri Gagarin
+wiki: en:Yuri Gagarin
+- Ich war Sohn eines Zimmermanns und lernte Gießer, bevor ich Pilot wurde.
+- Ich wurde nur 34 Jahre alt und starb bei einem Übungsflug.
+- Mein Raumschiff hieß Wostok 1.
+- Am 12. April 1961 sagte ich beim Start: „Pojechali!“ – „Los geht's!“
+- Ich war der erste Mensch im Weltall.
+
+= Amelia Earhart
+auch: Earhart
+- Ich wurde 1897 in Kansas geboren und arbeitete als Krankenschwester im Ersten Weltkrieg.
+- Ich entwarf eine eigene Modelinie und schrieb Bücher übers Fliegen.
+- 1932 flog ich als erste Frau allein über den Atlantik.
+- 1937 verschwand ich spurlos über dem Pazifik.
+- Ich bin die berühmteste Flugpionierin der Welt.
+
+= Steve Jobs
+auch: Jobs
+- Ich wurde als Baby adoptiert und brach mein Studium nach einem Semester ab.
+- Ich wurde aus meiner eigenen Firma geworfen und kaufte später ein Animationsstudio namens Pixar.
+- Meine Präsentationen endeten oft mit „One more thing …“.
+- Ich trug fast immer einen schwarzen Rollkragenpullover und Jeans.
+- Ich gründete Apple und stellte das iPhone vor.
+
+= Bill Gates
+auch: Gates
+- Ich brach mein Studium in Harvard ab.
+- Ich gründete das Unternehmen 1975 zusammen mit meinem Schulfreund Paul Allen.
+- Mit meiner damaligen Frau gründete ich eine der größten Stiftungen der Welt.
+- Jahrelang war ich der reichste Mensch der Welt.
+- Ich gründete Microsoft – Windows kennt jeder.
+
+= Christoph Kolumbus
+auch: Kolumbus, Columbus
+wiki: en:Christopher Columbus
+- Ich stammte aus Genua.
+- Mein Plan wurde zunächst von mehreren Königshöfen abgelehnt.
+- Meine Schiffe hießen Santa María, Niña und Pinta.
+- Ich glaubte bis zu meinem Tod, ich hätte einen Seeweg nach Indien gefunden.
+- 1492 erreichte ich Amerika.
+
+= Sigmund Freud
+auch: Freud
+- Ich wurde 1856 in Mähren geboren und lebte die meiste Zeit in Wien.
+- Ich floh 1938 vor den Nazis nach London.
+- Ich beschrieb das „Es“, das „Ich“ und das „Über-Ich“.
+- Eine Verwechslung beim Sprechen wird nach mir benannt.
+- Ich bin der Vater der Psychoanalyse – mit der berühmten Couch.

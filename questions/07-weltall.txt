@@ -1,0 +1,30 @@
+@titel: Weltall & Erde
+@beschreibung: Planeten, Sterne und unser Heimatplanet in Zahlen
+@icon: 🪐
+@reihenfolge: 7
+
+Wie viele Tage dauert ein Jahr auf dem Mars ungefähr (in Erdtagen)? | 687 | Tage | Der Mars braucht fast zwei Erdjahre für eine Runde um die Sonne. | Länger als ein Erdjahr, aber kürzer als zwei. | Knapp 1,9 Erdjahre.
+Wie viele Minuten braucht das Licht der Sonne ungefähr bis zur Erde? | 8 | Minuten | Genauer: etwa 8 Minuten und 20 Sekunden. | Weniger als eine Viertelstunde. | Eine einstellige Zahl.
+Wie viele Monde hat der Mars? | 2 | Monde | Sie heißen Phobos und Deimos – griechisch für Furcht und Schrecken. | Weniger als die Erde Kontinente hat. | Mehr als die Erde Monde hat.
+Wie viele Planeten hat unser Sonnensystem seit 2006 offiziell? | 8 | Planeten | Pluto wurde 2006 zum Zwergplaneten herabgestuft. | Seit 2006 einer weniger als vorher. | So viele Beine hat eine Spinne.
+Wie heiß ist die Oberfläche der Sonne ungefähr? | 5500 | °C | Im Kern sind es rund 15 Millionen Grad. | Mehr als 1.000 °C, aber weniger als 10.000 °C. | Etwa fünfmal so heiß wie Lava (ca. 1.100 °C).
+Wie viele Erden würden ungefähr in die Sonne passen? | 1300000 | Erden | Die Sonne vereint rund 99,8 % der Masse des Sonnensystems. | Mehr als eine Million. | Weniger als zwei Millionen.
+In welchem Jahr betrat Neil Armstrong als erster Mensch den Mond? | 1969 | | Apollo 11 landete am 20. Juli. | In den 1960er-Jahren. | Im selben Jahr wie das Woodstock-Festival.
+Wie viele Menschen haben bisher den Mond betreten? | 12 | Menschen | Alle zwischen 1969 und 1972 mit dem Apollo-Programm. | Weniger als 20. | So viele, wie ein Jahr Monate hat.
+Wie viele Kilometer pro Stunde fliegt die Internationale Raumstation ISS ungefähr? | 28000 | km/h | Sie umkreist die Erde etwa alle 90 Minuten – rund 16-mal am Tag. | Mehr als 10.000 km/h. | Etwa 23-mal so schnell wie der Schall.
+In welcher Höhe kreist die ISS ungefähr über der Erde? | 400 | km | Ungefähr die Entfernung von Berlin nach Hamburg – nur nach oben. | Weniger als 1.000 km. | Mehr als 300 km.
+Wie viele Stunden dauert ein Tag auf der Venus ungefähr (eine Drehung um sich selbst)? | 5832 | Stunden | Ein Venustag (243 Erdtage) ist länger als ihr Jahr (225 Erdtage). | Mehr als ein Erdjahr hat Tage (365). | Rund 243 Erdtage.
+Wie viele Kilometer misst der Erdumfang am Äquator ungefähr? | 40075 | km | Die Meter-Definition basierte ursprünglich auf dem Erdumfang. | Mehr als 30.000 km. | Weniger als 50.000 km.
+Wie viel Prozent der Erdoberfläche sind ungefähr mit Wasser bedeckt? | 71 | % | | Mehr als die Hälfte. | Etwa sieben Zehntel.
+Wie viele Jahre ist die Erde ungefähr alt (in Milliarden)? | 4,5 | Milliarden Jahre | Bestimmt anhand radioaktiver Zerfallsreihen in Gesteinen und Meteoriten. | Älter als 3 Milliarden Jahre. | Etwa ein Drittel des Alters des Universums.
+Wie viele Jahre ist das Universum ungefähr alt (in Milliarden)? | 13,8 | Milliarden Jahre | Berechnet aus der kosmischen Hintergrundstrahlung. | Älter als 10 Milliarden Jahre. | Etwa dreimal so alt wie die Erde.
+Wie viele Lichtjahre ist Proxima Centauri, der nächste Stern nach der Sonne, entfernt? | 4,2 | Lichtjahre | | Weniger als 10 Lichtjahre. | Zwischen 4 und 5.
+Wie viele Monde hat der Saturn ungefähr (Stand 2025)? | 274 | Monde | 2025 wurden auf einen Schlag 128 neue Saturnmonde bekannt gegeben. | Mehr als 100. | Mehr als doppelt so viele wie Jupiter (ca. 95).
+Wie viele Grad Celsius hat es durchschnittlich auf der Oberfläche der Venus? | 464 | °C | Heißer als auf dem Merkur, obwohl die Venus weiter von der Sonne entfernt ist – wegen des Treibhauseffekts. | Heiß genug, um Blei zu schmelzen (327 °C). | Zwischen 400 und 500 °C.
+Wie viele Sterne kann man mit bloßem Auge am Nachthimmel ungefähr sehen (bei perfekter Dunkelheit, eine Halbkugel)? | 2500 | Sterne | Insgesamt sind es auf beiden Halbkugeln rund 5.000 bis 9.000. | Mehr als 1.000. | Weniger als 5.000.
+Wie viele Kilometer hoch ist der Olympus Mons auf dem Mars ungefähr? | 22 | km | Der höchste bekannte Vulkan im Sonnensystem. | Mehr als doppelt so hoch wie der Mount Everest. | Zwischen 20 und 25 km.
+Wie viele Erdbeben werden weltweit pro Jahr ungefähr registriert? | 500000 | Erdbeben | Nur etwa 100.000 davon sind spürbar. | Mehr als 100.000. | Etwa eine halbe Million.
+Wie viele aktive Vulkane gibt es an Land ungefähr (in historischer Zeit ausgebrochen)? | 1350 | Vulkane | Die meisten liegen am pazifischen „Feuerring“. | Mehr als 1.000. | Weniger als 2.000.
+Wie viele Kilometer dick ist die Erdkruste unter den Kontinenten im Schnitt ungefähr? | 35 | km | Unter den Ozeanen ist sie nur etwa 7 km dick. | Weniger als 100 km. | Zwischen 30 und 40 km.
+Wie viel Grad Celsius hat es im Erdkern ungefähr? | 5500 | °C | Etwa so heiß wie die Oberfläche der Sonne. | Mehr als 3.000 °C. | Weniger als 7.000 °C.
+Wie viel Prozent des Wassers auf der Erde sind ungefähr Süßwasser? | 2,5 | % | Und davon ist der größte Teil in Gletschern und Eis gebunden. | Weniger als 10 %. | Zwischen 2 und 3 %.
