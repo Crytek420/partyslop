@@ -65,7 +65,7 @@ body {
   background-size: 32px 32px;
   background-position: -1px -1px;
 }
-button, input, select { font: inherit; color: inherit; font-variant-ligatures: none; }
+button, input, select, textarea { font: inherit; color: inherit; font-variant-ligatures: none; }
 h1, h2, h3, h4 { font-family: var(--title); font-weight: normal; margin: 0 0 .6em; line-height: 1.35; letter-spacing: .02em; }
 .title { font-family: var(--title); }
 .muted { color: var(--muted); }
