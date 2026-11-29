@@ -379,6 +379,14 @@ const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unl
     id: 'glasses-3d', slot: 'glasses', name: '3D-Brille', y: 7,
     art: { rows: ['wwwwwwwwwwwwww', 'wrrrrrwwbbbbbw', 'wrrrrrwwbbbbbw', 'wwwwwwwwwwwwww'], colors: { w: '#f4f0ff', r: '#ff4057', b: '#3ee0d0' } },
   },
+  {
+    // night-vision goggles: two dark housings on a head strap, glowing green lenses
+    id: 'glasses-nightvision', slot: 'glasses', name: 'Nachtsichtbrille', y: 7,
+    art: {
+      rows: ['..mmmmmm..mmmmmm..', 'ssmgGWgmkkmgGWgmss', 'ssmgGGgmkkmgGGgmss', '..mmmmmm..mmmmmm..'],
+      colors: { s: '#26262c', m: '#3c4148', k: '#1a1c20', g: '#2f8f3a', G: '#7dff6a', W: '#e6ffe0' },
+    },
+  },
   // ------------------------------------------------------------- hairstyles
   { id: 'hair-afro', slot: 'hair', name: 'Afro', sink: AFRO.sink, art: { rows: AFRO.rows, colors: { a: '#3b2416', b: '#5a3a24' } } },
   { id: 'hair-spikes', slot: 'hair', name: 'Goldene Stachelfrisur', sink: SPIKES.sink, art: { rows: SPIKES.rows, colors: { y: '#ffe14a', o: '#e8a915' } } },
