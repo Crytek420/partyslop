@@ -10,7 +10,7 @@ import type {
   Named, SongCard, SongHostView, SongPlayerView, SongResult, SongSettings, SongSource, SongTypes,
 } from '../../../shared/games/songs.ts';
 
-type DeckSong = Song & { listTitle: string; listIcon: string };
+type DeckSong = Song & { listTitle: string; listIcon: string; listCustom: boolean };
 
 /** A player's state during the game. */
 interface SongPlayer {
@@ -73,7 +73,7 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
       for (const song of l.songs) {
         if (seen.has(song.key) || !music.playable(song)) continue;
         seen.add(song.key);
-        pool.push({ ...song, listTitle: l.title, listIcon: l.icon });
+        pool.push({ ...song, listTitle: l.title, listIcon: l.icon, listCustom: l.custom });
       }
     }
     const players = ctx.participants().length;
@@ -255,7 +255,7 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
   report() {
     const s = this.song;
     if (!s) return null;
-    return { set: s.listTitle, lines: [['Song', `${s.artist} – ${s.title}`], ['Jahr', s.year], ['Quelle', s.source]] as ContentReport['lines'] };
+    return { set: s.listTitle, custom: s.listCustom, lines: [['Song', `${s.artist} – ${s.title}`], ['Jahr', s.year], ['Quelle', s.source]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

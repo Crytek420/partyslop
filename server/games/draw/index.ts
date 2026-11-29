@@ -371,7 +371,7 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
   report() {
     const w = this.word;
     if (!w) return null;
-    return { set: w.setTitle, lines: [['Wort', w.word], ['Auch richtig', w.alt.join(', ')]] as ContentReport['lines'] };
+    return { set: w.setTitle, custom: w.setCustom, lines: [['Wort', w.word], ['Auch richtig', w.alt.join(', ')]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

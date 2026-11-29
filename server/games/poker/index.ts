@@ -286,7 +286,7 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
 
   report() {
     if (!this.q) return null;
-    return { set: this.q.setTitle, lines: [['Frage', this.q.q], ['Antwort', `${this.q.a} ${this.q.unit}`.trim()], ['Hinweis 1', this.hints[0]], ['Hinweis 2', this.hints[1]], ['Info', this.q.info]] as ContentReport['lines'] };
+    return { set: this.q.setTitle, custom: this.q.setCustom, lines: [['Frage', this.q.q], ['Antwort', `${this.q.a} ${this.q.unit}`.trim()], ['Hinweis 1', this.hints[0]], ['Hinweis 2', this.hints[1]], ['Info', this.q.info]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

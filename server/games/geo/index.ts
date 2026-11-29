@@ -216,7 +216,7 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
   report() {
     const p = this.place;
     if (!p) return null;
-    return { set: p.setTitle, lines: [['Ort', p.name], ['Koordinaten', `${p.lat}, ${p.lon}`], ['Karte', p.region], ['Info', p.info]] as ContentReport['lines'] };
+    return { set: p.setTitle, custom: p.setCustom, lines: [['Ort', p.name], ['Koordinaten', `${p.lat}, ${p.lon}`], ['Karte', p.region], ['Info', p.info]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

@@ -95,6 +95,19 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   assert.ok(!nils.ws.msgs.some((m) => m.t === 'report'), 'only VIPs can report');
   vera.ws.send({ t: 'vip', cmd: { t: 'abort' } });
   await host.wait((m) => m.t === 'room' && m.phase === 'lobby', 3000, 'aborted');
+  // own (mounted) question sets are not reported to GitHub
+  const own = s.schema.find((f) => f.key === 'sets').options.filter((o) => o.custom).map((o) => o.value);
+  assert.ok(own.length, 'the test server has a custom question set');
+  vera.ws.msgs = [];
+  vera.ws.send({ t: 'vip', cmd: { t: 'start', gameId: 'quiz', settings: { rounds: 1, answerTime: 10, sets: own } } });
+  await host.view('intro');
+  host.send({ t: 'next' });
+  await host.game('question', () => true, 5000);
+  vera.ws.send({ t: 'vip', cmd: { t: 'report' } });
+  const refused = await vera.ws.wait((m) => m.t === 'error' || m.t === 'report', 3000, 'custom report');
+  assert.equal(refused.key, 'remote.customContent');
+  vera.ws.send({ t: 'vip', cmd: { t: 'abort' } });
+  await host.wait((m) => m.t === 'room' && m.phase === 'lobby', 3000, 'aborted');
   const left = (await req('GET', `${srv.P}/api/profile/details`, { cookie: nils.cookie }));
   assert.equal(left.status, 200, 'nils still exists');
 

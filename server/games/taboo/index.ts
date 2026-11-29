@@ -221,7 +221,7 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
   report() {
     const c = this.card;
     if (!c) return null;
-    return { set: c.setTitle, lines: [['Begriff', c.term], ['Verboten', c.banned.join(', ')]] as ContentReport['lines'] };
+    return { set: c.setTitle, custom: c.setCustom, lines: [['Begriff', c.term], ['Verboten', c.banned.join(', ')]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

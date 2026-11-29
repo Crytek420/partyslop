@@ -353,7 +353,7 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
 
   report() {
     if (!this.q) return null;
-    return { set: this.q.setTitle, lines: [['Frage', this.q.q], ['Wahrheit', this.q.a], ['Info', this.q.info]] as ContentReport['lines'] };
+    return { set: this.q.setTitle, custom: this.q.setCustom, lines: [['Frage', this.q.q], ['Wahrheit', this.q.a], ['Info', this.q.info]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

@@ -7,6 +7,8 @@
 /** What a game reports about the current content: the set it came from and label/value lines. */
 export interface ContentReport {
   set?: string;
+  /** from a custom (mounted) set – not reported to GitHub, the owner fixes their own file */
+  custom?: boolean;
   lines: [label: string, value: string | number | null | undefined][];
 }
 

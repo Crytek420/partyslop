@@ -368,8 +368,11 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
   report() {
     // during a vote: the prompt on screen; while writing: all prompts of the round
     const d = this.duels[this.duelNo];
-    const prompts = d ? [d.prompt] : this.duels.map((x) => x.prompt);
-    if (!prompts.length) return null;
+    const all = d ? [d.prompt] : this.duels.map((x) => x.prompt);
+    if (!all.length) return null;
+    // own prompts are not reported; if only own prompts are on screen, say so
+    const prompts = all.filter((p) => !p.setCustom);
+    if (!prompts.length) return { set: all[0].setTitle, custom: true, lines: [] };
     return { set: prompts[0].setTitle, lines: prompts.map((p, i): [string, string] => [prompts.length > 1 ? `Satz ${i + 1}` : 'Satz', p.prompt]) as ContentReport['lines'] };
   }
 

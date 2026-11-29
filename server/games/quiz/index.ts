@@ -187,7 +187,7 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
 
   report() {
     if (!this.q) return null;
-    return { set: this.q.setTitle, lines: [['Frage', this.q.q], ['Antwort', `${this.q.a} ${this.q.unit}`.trim()], ['Info', this.q.info]] as ContentReport['lines'] };
+    return { set: this.q.setTitle, custom: this.q.setCustom, lines: [['Frage', this.q.q], ['Antwort', `${this.q.a} ${this.q.unit}`.trim()], ['Info', this.q.info]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

@@ -330,7 +330,7 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
 
   report() {
     if (!this.fig) return null;
-    return { set: this.fig.setTitle, lines: [['Figur', this.fig.name], ...this.fig.hints.map((h, i): [string, string] => [`Hinweis ${i + 1}`, h])] as ContentReport['lines'] };
+    return { set: this.fig.setTitle, custom: this.fig.setCustom, lines: [['Figur', this.fig.name], ...this.fig.hints.map((h, i): [string, string] => [`Hinweis ${i + 1}`, h])] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

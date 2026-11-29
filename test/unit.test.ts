@@ -124,3 +124,17 @@ test('content report: prefilled GitHub issue, markdown in the content is escaped
   assert.ok(!body.includes('**Leer:**'), 'empty lines are left out');
   assert.ok(body.includes('**Antwort:** 4'));
 });
+
+test('pickFresh remembers whether an entry comes from a custom set (also when picked again)', async () => {
+  const { pickFresh } = await import('../server/content.ts');
+  const picked = pickFresh<{ q: string }>([
+    { title: 'Mitgeliefert', icon: 'x', custom: false, items: [{ q: 'a' }] },
+    { title: 'Eigenes', icon: 'y', custom: true, items: [{ q: 'b' }] },
+  ], 10);
+  assert.equal(picked.find((p) => p.q === 'a')!.setCustom, false);
+  assert.equal(picked.find((p) => p.q === 'b')!.setCustom, true);
+  // reshuffled into a set without metadata (Wortverbot does that): origin is kept
+  const again = pickFresh<{ q: string }>([{ title: '', icon: '', items: picked }], 10);
+  assert.equal(again.find((p) => p.q === 'b')!.setCustom, true);
+  assert.equal(again.find((p) => p.q === 'b')!.setTitle, 'Eigenes');
+});

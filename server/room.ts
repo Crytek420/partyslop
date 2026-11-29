@@ -445,6 +445,11 @@ export class Room {
       this.send(ws, { t: 'error', key: 'remote.nothingToReport' });
       return;
     }
+    // only content shipped with partypack goes to GitHub – own sets are fixed in their own files
+    if (r.custom) {
+      this.send(ws, { t: 'error', key: 'remote.customContent', params: { set: r.set || '' } });
+      return;
+    }
     this.send(ws, { t: 'report', url: issueUrl(this.d.config.reportUrl, this.d.i18n.t(`${this.gameId}.name`), r) });
   }
 

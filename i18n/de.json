@@ -240,7 +240,8 @@
     "reportBtn": "Aktuellen Inhalt melden",
     "reportReady": "Vorlage ist fertig – auf GitHub nur noch kurz beschreiben, was falsch ist.",
     "reportOpen": "Auf GitHub öffnen",
-    "nothingToReport": "Gerade gibt es nichts zu melden."
+    "nothingToReport": "Gerade gibt es nichts zu melden.",
+    "customContent": "„{set}“ ist ein eigenes Set – bitte direkt in deiner Datei korrigieren (nur mitgelieferte Inhalte gehen an GitHub)."
   },
   "drawing": {
     "undo": "Zurück",

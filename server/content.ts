@@ -36,7 +36,7 @@ export interface SetSource {
 export type Parsed = Omit<SetMeta, 'meta'> & { errors: ParseError[] };
 
 /** An entry picked by pickFresh: plus its key and the set it came from. */
-export type Picked<T> = T & { key: string; setTitle: string; setIcon: string };
+export type Picked<T> = T & { key: string; setTitle: string; setIcon: string; /** from a custom (mounted) set */ setCustom: boolean };
 
 /**
  * Shared loader for the text content files of the games (questions, figures, songs, words, …).
@@ -130,7 +130,7 @@ export function loadTextSets<S extends Parsed>(
  * first) are only used when everything else is exhausted.
  */
 export function pickFresh<T extends object>(
-  sets: ({ title: string; icon: string } & Record<string, any>)[],
+  sets: ({ title: string; icon: string; custom?: boolean } & Record<string, any>)[],
   count: number,
   recent: string[] = [],
   { field = 'items', key = (it: T) => contentKey(JSON.stringify(it)) }: { field?: string; key?: (it: T) => string } = {},
@@ -138,11 +138,12 @@ export function pickFresh<T extends object>(
   const seen = new Set<string>();
   const pool: Picked<T>[] = [];
   for (const s of sets) {
-    for (const it of (s as Record<string, any>)[field] as (T & { key?: string })[]) {
+    for (const it of (s as Record<string, any>)[field] as (T & { key?: string; setTitle?: string; setIcon?: string; setCustom?: boolean })[]) {
       const k = it.key || key(it);
       if (seen.has(k)) continue;
       seen.add(k);
-      pool.push({ ...it, key: k, setTitle: s.title, setIcon: s.icon });
+      // entries that are picked again (e.g. reshuffled cards) keep where they came from
+      pool.push({ ...it, key: k, setTitle: s.title || it.setTitle || '', setIcon: s.icon || it.setIcon || '', setCustom: s.custom ?? it.setCustom ?? false });
     }
   }
   const recentIdx = new Map(recent.map((k, i) => [k, i]));
