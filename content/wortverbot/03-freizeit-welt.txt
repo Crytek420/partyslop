@@ -1,0 +1,85 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Freizeit & weite Welt
+@beschreibung: Sport, Reisen, Tiere, Essen und Feste
+@icon: 🎡
+@reihenfolge: 3
+Campingplatz | Zelt, Wohnwagen, Urlaub, schlafen, draußen
+Zelt | Camping, schlafen, draußen, Heringe, aufbauen
+Wohnmobil | Camping, fahren, Urlaub, Auto, Bett
+Kreuzfahrt | Schiff, Meer, Urlaub, Reise, Kabine
+Strandkorb | Strand, Ostsee, Nordsee, sitzen, Korb
+Sonnencreme | Sonne, eincremen, Sonnenbrand, Schutz, Strand
+Luftmatratze | Luft, aufblasen, schwimmen, liegen, Pool
+Koffer | Reise, packen, Urlaub, Gepäck, Rollen
+Reisepass | Ausweis, Grenze, Reise, Foto, Land
+Jetlag | müde, Zeitzone, Flug, Zeit, Reise
+Souvenir | Andenken, Urlaub, kaufen, Erinnerung, mitbringen
+Postkarte | Urlaub, schreiben, Grüße, Briefmarke, Bild
+Wanderung | laufen, Berg, Wald, Rucksack, Natur
+Gipfelkreuz | Berg, oben, Kreuz, wandern, Gipfel
+Seilbahn | Berg, Gondel, hoch, Seil, Skifahren
+Skifahren | Schnee, Berg, Piste, Ski, Winter
+Schlittschuhlaufen | Eis, Winter, gleiten, Kufen, Halle
+Schlitten | Schnee, Winter, rodeln, Berg, Kinder
+Schneemann | Schnee, Karotte, Nase, Winter, rollen
+Eisdiele | Eis, Kugel, Waffel, Sommer, Italien
+Freibad | schwimmen, Sommer, Becken, Pommes, Sprungturm
+Sprungturm | springen, Schwimmbad, hoch, Wasser, Brett
+Tauchen | Wasser, unter, Flossen, Meer, Sauerstoff
+Surfen | Welle, Brett, Meer, Strand, Wasser
+Segelboot | Wind, Segel, Wasser, See, Boot
+Angeln | Fisch, Rute, Haken, Wurm, See
+Marathon | laufen, 42, Kilometer, rennen, Ziel
+Fitnessstudio | Sport, Gewichte, trainieren, Muskeln, Mitglied
+Yoga | Matte, Dehnen, entspannen, Übung, Atmen
+Tischtennis | Platte, Schläger, Ball, Netz, Ping-Pong
+Bowling | Kugel, Pins, Kegel, Strike, Bahn
+Minigolf | Golf, Schläger, Ball, Loch, Bahn
+Elfmeter | Fußball, Tor, Torwart, schießen, Punkt
+Schiedsrichter | Pfeife, Spiel, Regeln, Fußball, Karte
+Weltmeister | WM, gewinnen, Titel, Fußball, beste
+Olympische Spiele | Olympia, Sport, Medaille, Ringe, Gold
+Medaille | Gold, Silber, Bronze, gewinnen, Sieger
+Pokal | Gewinner, Sieg, Trophäe, Gold, Meister
+Fanmeile | Fans, Fußball, Leinwand, gucken, feiern
+Konzert | Musik, Band, Bühne, Tickets, live
+Festival | Musik, Zelt, Bühne, Sommer, Bands
+Oktoberfest | München, Bier, Wiesn, Dirndl, Lederhosen
+Karneval | Fasching, Kostüm, Köln, Umzug, Helau
+Silvester | Neujahr, Feuerwerk, Raketen, Mitternacht, Dezember
+Ostern | Eier, Hase, Frühling, suchen, Feiertag
+Osterhase | Ostern, Eier, verstecken, Hase, Schokolade
+Adventskalender | Dezember, Türchen, Weihnachten, Schokolade, 24
+Nikolaus | Stiefel, Dezember, Bart, rot, Geschenke
+Weihnachtsmarkt | Glühwein, Buden, Weihnachten, Dezember, Lebkuchen
+Lebkuchen | Weihnachten, Gewürz, Nürnberg, Herz, süß
+Halloween | Kürbis, Kostüm, Süßigkeiten, Oktober, gruselig
+Kürbis | orange, Halloween, Suppe, Herbst, schnitzen
+Laterne | Licht, Sankt Martin, Kerze, Kinder, singen
+Popcorn | Kino, Mais, platzen, süß, salzig
+Zuckerwatte | Kirmes, Zucker, rosa, Stab, süß
+Pommes | Kartoffeln, Ketchup, Mayo, frittiert, Imbiss
+Hamburger | Brötchen, Fleisch, Fast Food, McDonalds, Käse
+Sushi | Fisch, Reis, Japan, Stäbchen, roh
+Schnitzel | Fleisch, paniert, Wien, Kalb, Pommes
+Bratwurst | grillen, Wurst, Senf, Thüringen, Brötchen
+Sauerkraut | Kohl, sauer, deutsch, Weißkohl, Beilage
+Knödel | Kartoffeln, rund, Klöße, Bayern, Beilage
+Käsefondue | Käse, Schweiz, Brot, Topf, schmelzen
+Raclette | Käse, Pfännchen, Silvester, Kartoffeln, Grill
+Schwarzwälder Kirschtorte | Kirschen, Sahne, Schokolade, Kuchen, Torte
+Apfelstrudel | Apfel, Teig, Österreich, Vanillesoße, Kuchen
+Smoothie | Obst, mixen, trinken, gesund, Saft
+Milchshake | Milch, Eis, Strohhalm, mixen, Erdbeere
+Glühwein | Wein, warm, Weihnachtsmarkt, Tasse, Winter
+Cocktail | Alkohol, Bar, mixen, Glas, Schirmchen
+Elefant | Rüssel, groß, grau, Afrika, Stoßzähne
+Krokodil | Zähne, Fluss, Reptil, grün, Alligator
+Känguru | Australien, Beutel, springen, Baby, hüpfen
+Faultier | langsam, Baum, hängen, faul, schlafen
+Eichhörnchen | Nüsse, Baum, Schwanz, rot, sammeln
+Igel | Stacheln, Herbst, Laub, Winterschlaf, klein
+Biene | Honig, summen, stechen, Blume, gelb
+Schmetterling | Flügel, Raupe, bunt, fliegen, Blume
+Delfin | Meer, schlau, springen, Flipper, Säugetier
+Hai | Zähne, Meer, Flosse, gefährlich, Weißer

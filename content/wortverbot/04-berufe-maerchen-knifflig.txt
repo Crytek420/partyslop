@@ -1,0 +1,85 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Berufe, Märchen & Knifflig
+@beschreibung: Wer macht was, wer war wer – und ein paar harte Brocken
+@icon: 🧩
+@reihenfolge: 4
+Polizist | Polizei, Uniform, Verbrecher, Blaulicht, festnehmen
+Krankenschwester | Krankenhaus, Pflege, Patient, Arzt, Spritze
+Tierarzt | Tier, Hund, Katze, krank, Praxis
+Friseur | Haare, schneiden, Schere, Salon, färben
+Bäcker | Brot, Brötchen, backen, früh, Mehl
+Metzger | Fleisch, Wurst, Fleischer, schlachten, Theke
+Koch | Küche, kochen, Restaurant, Mütze, Essen
+Kellner | Restaurant, bedienen, Trinkgeld, Bestellung, Tablett
+Pilot | Flugzeug, fliegen, Cockpit, Kapitän, Flughafen
+Lokführer | Zug, Bahn, fahren, Lok, Schienen
+Briefträger | Post, Briefe, austragen, Fahrrad, Pakete
+Müllabfuhr | Müll, Tonne, Wagen, morgens, abholen
+Schornsteinfeger | Schornstein, schwarz, Glück, Kamin, Zylinder
+Gärtner | Garten, Pflanzen, Blumen, gießen, Rasen
+Bauer | Hof, Kühe, Feld, Traktor, Landwirt
+Lehrer | Schule, unterrichten, Klasse, Tafel, Schüler
+Richter | Gericht, Urteil, Hammer, Anwalt, schuldig
+Anwalt | Gericht, verteidigen, Recht, Klient, Jura
+Journalist | Zeitung, schreiben, Nachrichten, Reporter, Artikel
+Fotograf | Kamera, Foto, Bilder, knipsen, Objektiv
+Clown | Zirkus, rote Nase, lustig, Schminke, lachen
+Zahnarzthelferin | Zahnarzt, Praxis, Zähne, Assistentin, Termin
+Influencer | Instagram, Follower, Werbung, Social Media, Videos
+Hausfrau | Haushalt, putzen, kochen, Kinder, zuhause
+Rentner | Rente, alt, Ruhestand, arbeiten, Senior
+Bürgermeister | Stadt, Rathaus, Gemeinde, Chef, gewählt
+Bundeskanzler | Regierung, Deutschland, Politik, Berlin, Chef
+König | Krone, Thron, Schloss, Königin, herrschen
+Prinzessin | Krone, Prinz, Schloss, Kleid, König
+Hexe | Besen, zaubern, Hut, Kessel, böse
+Drache | Feuer, fliegen, Ritter, Schuppen, speien
+Einhorn | Horn, Pferd, Regenbogen, weiß, Fabelwesen
+Meerjungfrau | Meer, Fisch, Schwanz, Arielle, schwimmen
+Rotkäppchen | rot, Wolf, Großmutter, Korb, Märchen
+Aschenputtel | Schuh, Prinz, Ball, Stiefmutter, Märchen
+Hänsel und Gretel | Hexe, Lebkuchenhaus, Wald, Geschwister, Ofen
+Dornröschen | schlafen, hundert, Kuss, Prinz, Spindel
+Schneewittchen | Zwerge, Apfel, Spiegel, Königin, Sarg
+Rumpelstilzchen | Name, Stroh, Gold, Müllerstochter, Märchen
+Froschkönig | Frosch, Kuss, Prinz, Brunnen, Kugel
+Weihnachtsmann | Weihnachten, Geschenke, Bart, Rentiere, Schlitten
+Superheld | Kräfte, retten, Umhang, Comic, Bösewicht
+Zombie | tot, Untote, Gehirn, Horror, laufen
+Werwolf | Vollmond, Wolf, verwandeln, Mensch, heulen
+Außerirdischer | Alien, UFO, Weltall, grün, fremd
+Roboter | Maschine, Metall, programmieren, künstlich, Computer
+Zeitmaschine | Zeit, reisen, Vergangenheit, Zukunft, Maschine
+Schatzkarte | Schatz, Pirat, Kreuz, Karte, suchen
+Flaschenpost | Flasche, Meer, Brief, Nachricht, treiben
+Geheimgang | geheim, versteckt, Tunnel, Schloss, Tür
+Gänsehaut | Haut, kalt, Angst, Haare, Pickel
+Lampenfieber | Bühne, Angst, aufgeregt, Auftritt, nervös
+Heimweh | zuhause, Sehnsucht, vermissen, Ferne, Familie
+Fernweh | Reise, Sehnsucht, weg, Urlaub, Ferne
+Schadenfreude | freuen, Pech, andere, lachen, gemein
+Ausrede | Lüge, Grund, zu spät, entschuldigen, erfinden
+Geheimnis | verraten, niemand, versteckt, Wissen, still
+Gerücht | erzählen, Klatsch, wahr, hören, Tratsch
+Déjà-vu | schon, erlebt, Gefühl, wieder, kennen
+Bauchgefühl | Bauch, Gefühl, Intuition, Entscheidung, Instinkt
+Mutprobe | Mut, Angst, trauen, Aufgabe, beweisen
+Ohrfeige | Gesicht, schlagen, Backe, Hand, Wange
+Seifenblase | Seife, Blase, pusten, platzen, rund
+Fingerabdruck | Finger, Polizei, Spur, Abdruck, Linien
+Echo | Ruf, zurück, Berg, Schall, wiederholen
+Schatten | Licht, dunkel, Sonne, Umriss, folgen
+Spiegelbild | Spiegel, Bild, sehen, selbst, umgekehrt
+Zeitzone | Uhr, Stunden, Land, Flug, Unterschied
+Schaltjahr | Februar, 29, vier, Tag, Jahr
+Sternschnuppe | Himmel, Wunsch, Nacht, fallen, Stern
+Mondfinsternis | Mond, Schatten, Erde, Sonne, dunkel
+Ebbe und Flut | Meer, Wasser, Gezeiten, Mond, Watt
+Polarlicht | Nordlicht, Himmel, grün, Norden, leuchten
+Fata Morgana | Wüste, Trugbild, Luft, sehen, Wasser
+Dominoeffekt | Domino, umfallen, Kette, Steine, nacheinander
+Kettenbrief | Brief, weiterleiten, Pech, Freunde, schicken
+Zungenbrecher | Zunge, schnell, sprechen, Fischers Fritz, schwer
+Kreuzworträtsel | Rätsel, Kästchen, Buchstaben, waagerecht, senkrecht
+Zauberwürfel | Würfel, drehen, Farben, Rubik, Seiten
+Puzzle | Teile, legen, Bild, zusammensetzen, Stück

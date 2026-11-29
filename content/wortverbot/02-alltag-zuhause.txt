@@ -1,0 +1,80 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Alltag & Zuhause
+@beschreibung: Haushalt, Familie, Arbeit und Nachbarschaft
+@icon: 🏡
+@reihenfolge: 2
+Spülmaschine | Geschirr, Küche, Teller, sauber, Tab
+Bügeleisen | Hemd, Falten, heiß, Wäsche, glatt
+Mülltonne | Abfall, Müll, gelb, Deckel, leeren
+Briefkasten | Post, Brief, Briefträger, Schlitz, Zeitung
+Türklingel | Tür, läuten, Besuch, Knopf, Ding-Dong
+Treppenhaus | Stufen, Mehrfamilienhaus, Nachbarn, Geländer, Etage
+Hausmeister | Haus, reparieren, Mieter, Schlüssel, kümmern
+Nachbar | nebenan, wohnen, Haus, Zaun, Tür
+Umzug | Kartons, Wohnung, neu, Möbel, Kisten
+Mietvertrag | Wohnung, Vermieter, unterschreiben, Miete, Kaution
+Steuererklärung | Finanzamt, Geld, Formular, Jahr, Belege
+Kontoauszug | Bank, Geld, Konto, Überweisung, Papier
+Wäscheleine | Wäsche, trocknen, Klammer, aufhängen, Garten
+Kleiderschrank | Kleidung, Schrank, Bügel, Tür, Schlafzimmer
+Bettdecke | Bett, schlafen, warm, Kissen, zudecken
+Kopfkissen | Bett, Kopf, schlafen, weich, Bezug
+Schublade | Schrank, aufziehen, Fach, Besteck, Kommode
+Toaster | Brot, Frühstück, warm, knusprig, springen
+Wasserkocher | Wasser, heiß, Tee, kochen, Strom
+Mikrowelle | warm, Essen, aufwärmen, Küche, Sekunden
+Backofen | backen, Kuchen, heiß, Küche, Pizza
+Kaffeemaschine | Kaffee, Filter, Bohnen, morgens, Tasse
+Einkaufswagen | Supermarkt, schieben, Münze, Chip, einkaufen
+Kassenzettel | Kasse, Bon, bezahlen, Supermarkt, Papier
+Pfandautomat | Flaschen, Pfand, Supermarkt, Bon, zurückgeben
+Hausschuhe | Schuhe, Pantoffeln, Haus, Füße, warm
+Gummistiefel | Regen, Schuhe, Pfütze, nass, Gummi
+Wärmflasche | warm, Bett, Bauch, Wasser, Winter
+Taschenlampe | Licht, dunkel, Batterie, leuchten, Strom
+Glühbirne | Licht, Lampe, Edison, Fassung, hell
+Steckdose | Strom, Stecker, Wand, Kabel, laden
+Verlängerungskabel | Strom, Steckdose, Kabel, lang, Stecker
+Ladekabel | Handy, Akku, Strom, Stecker, aufladen
+Akku | Batterie, laden, leer, Handy, Prozent
+Passwort | geheim, Login, Computer, vergessen, Buchstaben
+WLAN | Internet, Router, Passwort, kabellos, Netz
+Drucker | Papier, drucken, Tinte, Computer, Patrone
+Videoanruf | Kamera, Bildschirm, telefonieren, Zoom, Internet
+Großeltern | Oma, Opa, Eltern, Enkel, alt
+Schwiegermutter | Mutter, Ehe, Partner, Familie, Schwiegersohn
+Zwillinge | gleich, Geschwister, zwei, Geburt, ähnlich
+Babysitter | Baby, Kind, aufpassen, Eltern, Abend
+Kindergarten | Kinder, spielen, Erzieherin, klein, Schule
+Elternabend | Eltern, Schule, Lehrer, Abend, Klasse
+Klassenfahrt | Schule, Reise, Lehrer, Klasse, Jugendherberge
+Schultüte | Einschulung, Süßigkeiten, erster, Tag, Schule
+Pausenbrot | Schule, Brot, Pause, Brotdose, essen
+Nachhilfe | Schule, lernen, Note, Mathe, Lehrer
+Führerschein | Auto, Prüfung, fahren, Fahrschule, Karte
+Fahrschule | Auto, lernen, Führerschein, Lehrer, Prüfung
+Tankstelle | Benzin, tanken, Auto, Diesel, Zapfsäule
+Parkplatz | Auto, parken, Lücke, Parkhaus, abstellen
+Strafzettel | Polizei, parken, Knöllchen, falsch, zahlen
+Blitzer | schnell, Foto, Auto, Geschwindigkeit, Strafe
+Bushaltestelle | Bus, warten, Fahrplan, Station, einsteigen
+Fahrkartenautomat | Ticket, Bahn, Geld, Fahrschein, kaufen
+Schwarzfahrer | Ticket, Bahn, Kontrolle, Strafe, ohne
+Feierabend | Arbeit, Ende, nach Hause, Büro, Schluss
+Montag | Woche, Wochenende, Arbeit, Tag, Anfang
+Homeoffice | Arbeit, zuhause, Laptop, Büro, Videokonferenz
+Kantine | Essen, Mittag, Arbeit, Tablett, Firma
+Bewerbung | Job, Lebenslauf, Arbeit, Stelle, Vorstellungsgespräch
+Gehaltserhöhung | Geld, Chef, mehr, Lohn, Arbeit
+Kaffeeklatsch | Kaffee, Kuchen, reden, Freundinnen, Nachmittag
+Grillabend | grillen, Würstchen, Sommer, Garten, Kohle
+Spieleabend | Brettspiel, Freunde, spielen, Karten, würfeln
+Wecker stellen | Uhr, morgen, aufstehen, Handy, klingeln
+Frühjahrsputz | putzen, sauber, Frühling, Fenster, aufräumen
+Staubwedel | Staub, Federn, putzen, wischen, sauber
+Putzlappen | putzen, Tuch, wischen, sauber, nass
+Klopapier | Toilette, Rolle, Papier, Hintern, Klo
+Zahnpasta | Zähne, Tube, putzen, Zahnbürste, Minze
+Rasierer | Bart, rasieren, Haare, Klinge, Gesicht
+Föhn | Haare, trocknen, warm, Luft, Fön
+Pflaster | Wunde, kleben, Verletzung, Blut, Arzt

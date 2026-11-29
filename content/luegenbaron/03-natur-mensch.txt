@@ -1,0 +1,38 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Natur & Mensch
+@beschreibung: Tiere, Körper und die Welt – unglaublich, aber wahr
+@icon: 🦥
+@reihenfolge: 3
+Welches Tier schläft im Stehen und hat dabei ein Bein eingerastet? | Das Pferd | Pferd, Pferde | Eine Art Sperrmechanismus in den Beinen hält das Pferd aufrecht.
+Welches Tier hat eckigen Kot? | Der Wombat | Wombat, Wombats | Die würfelförmigen Häufchen markieren das Revier – sie rollen nicht weg.
+Was machen Seeotter beim Schlafen, damit sie nicht wegtreiben? | Sie halten sich an den Pfoten | Händchen halten, Pfoten halten, an den Händen halten | Manche wickeln sich auch in Seetang ein.
+Welches Tier ist in der Lage, seine eigenen Organe wieder nachwachsen zu lassen – sogar Teile des Gehirns? | Der Axolotl | Axolotl | Der mexikanische Schwanzlurch regeneriert Beine, Herz und Rückenmark.
+Welches Tier gilt als biologisch unsterblich? | Eine Qualle | Qualle, Unsterbliche Qualle, Turritopsis | Turritopsis dohrnii kann sich in ein Jugendstadium zurückverwandeln.
+Welche Farbe hat die Milch eines Nilpferds? | Weiß | Weiss | Der Mythos von rosa Nilpferdmilch kommt von einem rötlichen Hautsekret.
+Was haben Flamingos von Natur aus für eine Farbe, wenn sie nicht genug Krebstiere fressen? | Weiß | Weißlich, grau, blass | Die rosa Farbe kommt von Farbstoffen in der Nahrung.
+Welches Tier hat drei Augenlider? | Die Katze | Katze, Katzen | Das dritte Lid, die Nickhaut, liegt im inneren Augenwinkel.
+Welches Tier kann seinen Magen aus dem Körper stülpen, um zu fressen? | Der Seestern | Seestern, Seesterne | Er verdaut seine Beute außerhalb des Körpers.
+Welcher Vogel legt die größten Eier im Verhältnis zu seiner Körpergröße? | Der Kiwi | Kiwi, Kiwis | Ein Kiwi-Ei wiegt etwa ein Fünftel des Muttertiers.
+Welches Insekt kann bis zu eine Woche ohne Kopf überleben? | Die Kakerlake | Kakerlake, Schabe, Küchenschabe | Sie atmet über Öffnungen am Körper – sterben wird sie am Ende an Durst.
+Wie verständigen sich Bienen über Futterquellen? | Durch Tanzen | Tanz, Schwänzeltanz, tanzen | Der Schwänzeltanz verrät Richtung und Entfernung.
+Welche Tiere haben einen besten Freund und werden gestresst, wenn sie getrennt werden? | Kühe | Kuh, Rinder | Studien zeigen: Mit Lieblingsgefährtin sinkt bei Kühen die Herzfrequenz.
+Was können Ratten nicht, was Menschen ständig tun? | Sich übergeben | Erbrechen, Kotzen, sich erbrechen | Deshalb wirkt Rattengift so zuverlässig.
+Welcher Körperteil des Menschen wächst nach einer Verletzung als einziges inneres Organ fast komplett nach? | Die Leber | Leber | Schon ein Viertel der Leber reicht, um sie wieder nachwachsen zu lassen.
+Welcher Muskel ist im Verhältnis zu seiner Größe der stärkste des Menschen? | Der Kaumuskel | Kaumuskel, Masseter | Er kann einen Beißdruck von rund 70 kg erzeugen.
+Welcher ist der kleinste Knochen des Menschen? | Der Steigbügel | Steigbügel, Stapes | Er sitzt im Mittelohr und ist nur etwa 3 mm groß.
+Welcher Teil des menschlichen Körpers hat keine Blutversorgung? | Die Hornhaut des Auges | Hornhaut, Cornea, Augenhornhaut | Sie bekommt Sauerstoff direkt aus der Luft.
+Welcher Planet dreht sich andersherum als fast alle anderen? | Die Venus | Venus | Auf der Venus geht die Sonne im Westen auf.
+Auf welchem Planeten regnet es vermutlich Diamanten? | Auf Neptun | Neptun, Uranus, Neptun und Uranus | Hoher Druck verwandelt Kohlenstoff in Diamanten.
+Was riecht man angeblich, wenn man im Weltall die Raumanzüge auszieht? | Verbranntes Steak | Steak, verbranntes Fleisch, Schweißen | Astronauten beschreiben den Geruch nach Außeneinsätzen als metallisch und angebrannt.
+Wie heißt der einzige Kontinent ohne einheimische Ameisen? | Antarktis | Die Antarktis | Dort ist es selbst für Ameisen zu kalt.
+Welches Land hat keine einzige Schlange in freier Wildbahn? | Irland | Irland, Neuseeland, Island | Der Legende nach hat sie der heilige Patrick vertrieben – tatsächlich kamen sie nach der Eiszeit nie dorthin.
+Welches Land hat die meisten Inseln der Welt? | Schweden | Schweden | Rund 267.000 Inseln – die meisten davon unbewohnt.
+In welchem Land gibt es mehr Schafe als Menschen – etwa fünfmal so viele? | Neuseeland | Neuseeland | Zeitweise waren es sogar zwanzigmal so viele Schafe wie Einwohner.
+Welche Hauptstadt liegt am höchsten über dem Meeresspiegel? | Quito | Quito, Ecuador | Quito (2.850 m) ist die höchste offizielle Hauptstadt – La Paz ist nur Regierungssitz.
+Wo befindet sich der trockenste Ort der Welt? | In der Antarktis | Antarktis, Trockentäler, McMurdo Dry Valleys | In den Trockentälern hat es seit Millionen Jahren nicht geregnet.
+Welches Tier hat den Menschen statistisch am häufigsten getötet? | Die Stechmücke | Mücke, Mücken, Moskito | Durch Malaria und andere Krankheiten – mit großem Abstand vor dem Menschen selbst.
+Welches Tier bekommt einen Sonnenbrand? | Das Schwein | Schwein, Schweine, Hausschwein | Deshalb wälzen sich Schweine gern im Schlamm.
+Welche Frucht ist botanisch eine Beere – Erdbeere oder Banane? | Banane | Die Banane, Bananen | Die Erdbeere ist eine Sammelnussfrucht – die Banane eine echte Beere.
+Was ist botanisch gesehen eine Nuss – die Erdnuss oder die Haselnuss? | Die Haselnuss | Haselnuss | Die Erdnuss ist eine Hülsenfrucht, verwandt mit der Erbse.
+Welche Pflanze wächst am schnellsten auf der Welt? | Bambus | Der Bambus | Manche Arten wachsen bis zu einem Meter am Tag.
+Welches Gemüse besteht zu rund 96 Prozent aus Wasser? | Die Gurke | Gurke, Salatgurke | Damit ist sie fast so wasserhaltig wie eine Wassermelone – sogar mehr.
