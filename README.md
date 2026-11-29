@@ -34,7 +34,7 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
   winner. Optionally an **own selfie per emotion**; without it the normal selfie is used, and
   without any selfie the pixel face.
 - **Body builds** (slim, normal, fat) – torso, arms, legs and all gear adapt.
-- **Accessory shop** in the profile editor: hats, glasses, outfits (six-pack, knight armour,
+- **Accessory shop** in the profile editor: hats (incl. halo, devil horns, unicorn horn), hairstyles (afro, golden spikes, mohawk, mullet …), glasses, outfits (six-pack, knight armour,
   fast-food uniform, pastor, straitjacket …), capes and boots, plus **titles**
   (any unlocked achievement shown under the name). Own pixel art: see below.
 - **Gold**: every finished game with 2+ players pays out a prize pool of 25 gold per player,
@@ -296,7 +296,7 @@ Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country b
 
 ## Own shop items
 
-Put PNG images (transparent background) into `/content/shop/hut/`, `brille/`, `kleidung/`,
+Put PNG images (transparent background) into `/content/shop/hut/`, `frisur/`, `brille/`, `kleidung/`,
 `umhang/` or `schuhe/`. They are scaled down to pixel size on start (hats max. 24×10, glasses 18×6,
 outfits 18×15 (drawn over the torso), capes 26×24, boots 9×6 avatar pixels – one image pixel is one avatar pixel, so draw them that small for crisp
 results) and appear in every profile's shop. The file name is the item name. Boots are drawn for

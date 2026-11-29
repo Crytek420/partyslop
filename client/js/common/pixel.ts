@@ -474,6 +474,11 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
   }
   if (!outfit?.noArms) P.arms(rArm, outfit?.arms || shade(color, -0.12));
   ctx.drawImage(drawHead(color, faceImg, k, head, pose), (hx + OX) * k, (hy + OY) * k);
+  // hair: over the head, under glasses and hats (not on the mystery head)
+  if (gear.hair?.img && head !== 'mystery') {
+    const { img, item } = gear.hair;
+    put(img, hx + Math.floor((20 - img.width) / 2), hy - img.height + (item.sink ?? 6));
+  }
   if (gear.glasses?.img && head !== 'mystery') {
     const { img, item } = gear.glasses;
     put(img, hx + Math.floor((20 - img.width) / 2), hy + (item.y ?? 7));

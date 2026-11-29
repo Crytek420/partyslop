@@ -72,7 +72,7 @@ export function emotionFaces({ call, me, onProfile }: SectionOptions): HTMLEleme
   return h('div.col', h('div.muted.small-hint', t('player.emotionsHint')), grid, fileInput);
 }
 
-const SLOT_ICON: Record<Slot, string> = { hat: '🎩', glasses: '🕶️', outfit: '👕', cape: '🦸', boots: '👢' };
+const SLOT_ICON: Record<Slot, string> = { hat: '🎩', hair: '💇', glasses: '🕶️', outfit: '👕', cape: '🦸', boots: '👢' };
 
 export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
   const box = h('div.col.wardrobe', h('div.muted.blink', t('common.loading')));

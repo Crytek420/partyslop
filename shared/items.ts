@@ -10,7 +10,8 @@
  *           achievement (hidden as "?" in the shop until then). See server/shop.ts.
  *
  * Anchors (logical pixels; the head is 20×20, the torso 12×14):
- *   hat      centred above the head, `sink` rows overlap the head
+ *   hat      centred above the head, `sink` rows overlap the head (negative: floats above it)
+ *   hair     like hats, drawn over the head and under glasses and hats
  *   glasses  centred on the head, top row at head + `y`
  *   cape     centred behind the torso, top row at torso + `y`
  *   outfit   drawn over the torso: art.torso(width) returns the rows for the torso width of the
@@ -21,7 +22,7 @@
  *            the left boot relative to the foot so the toe can stick out
  * Custom items (PNG files in <content>/shop/<slot folder>/) use the same anchors with defaults.
  */
-export const SLOTS = ['hat', 'glasses', 'outfit', 'cape', 'boots'] as const;
+export const SLOTS = ['hat', 'hair', 'glasses', 'outfit', 'cape', 'boots'] as const;
 export type Slot = (typeof SLOTS)[number];
 /** Body builds a profile can choose. */
 export const BUILDS = ['slim', 'normal', 'fat'] as const;
@@ -81,10 +82,10 @@ export interface Item extends ItemAnchors {
 }
 
 /** Folder names of custom items (in CONTENT_DIR/shop/) */
-export const SLOT_FOLDERS: Record<Slot, string> = { hat: 'hut', glasses: 'brille', outfit: 'kleidung', cape: 'umhang', boots: 'schuhe' };
+export const SLOT_FOLDERS: Record<Slot, string> = { hat: 'hut', hair: 'frisur', glasses: 'brille', outfit: 'kleidung', cape: 'umhang', boots: 'schuhe' };
 /** Max size (logical pixels) of custom item images per slot */
-export const SLOT_MAX: Record<Slot, [number, number]> = { hat: [24, 10], glasses: [18, 6], outfit: [18, 15], cape: [26, 24], boots: [9, 6] };
-export const SLOT_DEFAULTS: Record<Slot, ItemAnchors> = { hat: { sink: 2 }, glasses: { y: 7 }, outfit: {}, cape: { y: -1 }, boots: { dx: null } };
+export const SLOT_MAX: Record<Slot, [number, number]> = { hat: [24, 10], hair: [28, 22], glasses: [18, 6], outfit: [18, 15], cape: [26, 24], boots: [9, 6] };
+export const SLOT_DEFAULTS: Record<Slot, ItemAnchors> = { hat: { sink: 2 }, hair: { sink: 6 }, glasses: { y: 7 }, outfit: {}, cape: { y: -1 }, boots: { dx: null } };
 
 /** A cape that widens towards the bottom, with fold lines. */
 function capeRows(w: number, h: number, fold = 'f', trim: string | null = null): string[] {
@@ -158,6 +159,123 @@ const straitjacket = (w: number) => {
   for (const y of [3, 10]) { hline(g, 0, w - 1, y, 'b'); put(g, Math.floor(w / 2), y, 'y'); }
   return toRows(g);
 };
+
+
+// ------------------------------------------------------------- hairstyle art
+// Hair is drawn over the head (under glasses and hats). A hair grid is `w` wide and centred on
+// the 20 px head; `above` rows stick out above the head, the rest covers the head from its top
+// row on. The face (eyes from head row 6) stays free – only fringes and the sides cover the head.
+
+/** Fills an ellipse. */
+const ellipse = (g: Grid, cx: number, cy: number, rx: number, ry: number, ch: string) => {
+  for (let y = 0; y < g.length; y++) for (let x = 0; x < g[0].length; x++) {
+    if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1) put(g, x, y, ch);
+  }
+};
+/** Clears the face: head rows `from`…`to`, `inset` pixels in from the head's sides. */
+const clearFace = (g: Grid, above: number, from: number, inset = 2, to = 99) => {
+  const h0 = (g[0].length - 20) / 2;
+  for (let y = above + from; y < Math.min(g.length, above + to + 1); y++) hline(g, h0 + inset, h0 + 19 - inset, y, '.');
+};
+/** A pointed spike with its tip at (x, y) and the given height. */
+const spike = (g: Grid, x: number, y: number, hgt: number, ch: string) => {
+  for (let i = 0; i <= hgt; i++) hline(g, x - Math.floor(i / 2.5), x + Math.floor(i / 2.5), y + i, ch);
+};
+/** Hair item art: rows from a painter on a w × (above + rows) grid; sink = rows over the head. */
+const hair = (w: number, above: number, rows: number, paint: (g: Grid) => void) => {
+  const g = grid(w, above + rows, '.');
+  paint(g);
+  return { rows: toRows(g), sink: rows };
+};
+
+const AFRO = hair(26, 6, 12, (g) => {
+  ellipse(g, 13, 8, 13, 9.5, 'a');
+  clearFace(g, 6, 3, 2);
+  for (const [x, y] of [[6, 3], [11, 1], [17, 2], [21, 6], [4, 8], [9, 5], [15, 4]]) put(g, x, y, 'b');
+});
+const SPIKES = hair(28, 7, 6, (g) => {
+  hline(g, 3, 24, 7, 'y'); hline(g, 3, 24, 8, 'y'); hline(g, 4, 23, 9, 'y');
+  for (const [x, top] of [[4, 2], [7, 0], [11, 1], [14, 0], [17, 1], [21, 0], [24, 2]]) spike(g, x, top, 7 - top, 'y');
+  for (const [x, top] of [[1, 6], [26, 6]]) spike(g, x, top, 4, 'y');
+  // fringe: two strands over the forehead
+  for (const x of [8, 12, 15, 19]) spike(g, x, 9, 3, 'y');
+  for (let y = 0; y < g.length; y++) for (let x = 0; x < g[0].length; x++) if (g[y][x] === 'y' && (g[y][x - 1] ?? '.') === '.') g[y][x] = 'o';
+});
+const MOHAWK = hair(24, 7, 4, (g) => {
+  for (let y = 0; y < 10; y++) hline(g, y < 2 ? 10 : 9, y < 2 ? 13 : 14, y, 'k');
+  hline(g, 10, 13, 0, 'g');
+  for (let y = 7; y < 11; y++) { put(g, 2, y, 's'); put(g, 21, y, 's'); }
+});
+const SIDE_PART = hair(22, 2, 7, (g) => {
+  ellipse(g, 11, 5, 11, 6, 'k');
+  clearFace(g, 2, 4, 1);
+  // the part on the left, the hair combed over to the right
+  vline(g, 7, 1, 3, 'p');
+  hline(g, 8, 18, 5, 'k'); hline(g, 12, 18, 6, 'k');
+});
+const LONG = hair(24, 2, 22, (g) => {
+  ellipse(g, 12, 5, 12, 6, 'b');
+  for (let y = 5; y < 24; y++) { hline(g, 0, 3, y, 'b'); hline(g, 20, 23, y, 'b'); }
+  clearFace(g, 2, 4, 2);
+  for (let y = 8; y < 24; y += 3) { put(g, 1, y, 'l'); put(g, 22, y, 'l'); }
+  put(g, 0, 23, '.'); put(g, 23, 23, '.');
+});
+const BUN = hair(22, 6, 6, (g) => {
+  ellipse(g, 11, 3, 4.5, 3.2, 'k');
+  ellipse(g, 11, 9, 11, 5, 'k');
+  hline(g, 8, 13, 5, 'r');
+  clearFace(g, 6, 3, 1);
+});
+const HAIR_RING = hair(24, 0, 12, (g) => {
+  for (let y = 4; y < 11; y++) { hline(g, 1, 3, y, 'g'); hline(g, 20, 22, y, 'g'); }
+  for (const x of [8, 11, 14]) { put(g, x, 0, 'g'); put(g, x + 1, 1, 'g'); }
+});
+const BOWL = hair(24, 2, 10, (g) => {
+  ellipse(g, 12, 6, 12, 8, 'k');
+  for (let y = 0; y < g.length; y++) if (y > 2 + 5) hline(g, 4, 19, y, '.');
+  for (let y = 8; y < 12; y++) { hline(g, 0, 3, y, 'k'); hline(g, 20, 23, y, 'k'); }
+  for (let x = 3; x < 21; x += 3) put(g, x, 7, 'h');
+});
+const QUIFF = hair(22, 7, 8, (g) => {
+  ellipse(g, 13, 4, 9, 4.5, 'k');
+  ellipse(g, 11, 9, 11, 4, 'k');
+  for (let y = 9; y < 15; y++) { hline(g, 1, 2, y, 'k'); hline(g, 19, 20, y, 'k'); }
+  clearFace(g, 7, 3, 3);
+  hline(g, 9, 16, 2, 'h'); hline(g, 8, 12, 3, 'h');
+});
+const CURLS = hair(24, 4, 9, (g) => {
+  for (const [x, y] of [[4, 4], [8, 2], [12, 1.5], [16, 2], [20, 4], [2, 8], [22, 8], [2, 11], [22, 11], [12, 5]]) ellipse(g, x, y, 3.2, 3, 'r');
+  clearFace(g, 4, 3, 2);
+  for (const [x, y] of [[4, 4], [12, 2], [20, 4], [8, 2], [16, 2]]) put(g, x, y, 'o');
+});
+const PIGTAILS = hair(30, 2, 14, (g) => {
+  ellipse(g, 15, 5, 11, 6, 'b');
+  clearFace(g, 2, 4, 2);
+  hline(g, 11, 19, 5, 'b');
+  for (const side of [0, 1]) {
+    const x0 = side ? 25 : 0;
+    for (let y = 8; y < 16; y++) hline(g, x0 + (y % 2), x0 + 4 - (y % 2 ? 0 : 1), y, 'b');
+    hline(g, x0 + 1, x0 + 3, 8, 'r');
+  }
+});
+const LIBERTY = hair(24, 7, 4, (g) => {
+  ellipse(g, 12, 9, 10, 3, 'g');
+  for (const x of [4, 8, 12, 16, 20]) spike(g, x, 0, 7, 'g');
+  for (const x of [4, 8, 12, 16, 20]) put(g, x, 0, 'l');
+  clearFace(g, 7, 3, 2);
+});
+const DREADS = hair(24, 3, 20, (g) => {
+  ellipse(g, 12, 5, 12, 6, 'k');
+  clearFace(g, 3, 4, 2);
+  for (const x of [0, 2, 21, 23]) for (let y = 6; y < 23; y++) put(g, x, y, y % 4 === 0 ? 'm' : 'k');
+  for (const x of [0, 2, 21, 23]) put(g, x, 15 + (x % 3), 'y');
+});
+const MULLET = hair(24, 2, 21, (g) => {
+  ellipse(g, 12, 5, 11, 5, 'k');
+  for (let y = 6; y < 23; y++) { hline(g, 0, 3, y, 'k'); hline(g, 20, 23, y, 'k'); }
+  for (let y = 6; y < 23; y++) { if (y < 9) continue; hline(g, 2, 3, y, '.'); hline(g, 20, 21, y, '.'); }
+  clearFace(g, 2, 3, 2);
+});
 
 /** Built-in items; price and unlock are filled in below. */
 const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unlock'>>)[] = [
@@ -261,6 +379,35 @@ const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unl
     id: 'glasses-3d', slot: 'glasses', name: '3D-Brille', y: 7,
     art: { rows: ['wwwwwwwwwwwwww', 'wrrrrrwwbbbbbw', 'wrrrrrwwbbbbbw', 'wwwwwwwwwwwwww'], colors: { w: '#f4f0ff', r: '#ff4057', b: '#3ee0d0' } },
   },
+  // ------------------------------------------------------------- hairstyles
+  { id: 'hair-afro', slot: 'hair', name: 'Afro', sink: AFRO.sink, art: { rows: AFRO.rows, colors: { a: '#3b2416', b: '#5a3a24' } } },
+  { id: 'hair-spikes', slot: 'hair', name: 'Goldene Stachelfrisur', sink: SPIKES.sink, art: { rows: SPIKES.rows, colors: { y: '#ffe14a', o: '#e8a915' } } },
+  { id: 'hair-mohawk', slot: 'hair', name: 'Irokese', sink: MOHAWK.sink, art: { rows: MOHAWK.rows, colors: { k: '#1d1720', g: '#4a3f52', s: '#5c5160' } } },
+  { id: 'hair-sidepart', slot: 'hair', name: 'Seitenscheitel', sink: SIDE_PART.sink, art: { rows: SIDE_PART.rows, colors: { k: '#2b1d14', p: '#5a3a24' } } },
+  { id: 'hair-long', slot: 'hair', name: 'Lange Mähne', sink: LONG.sink, art: { rows: LONG.rows, colors: { b: '#f2cf63', l: '#d8ad3c' } } },
+  { id: 'hair-bun', slot: 'hair', name: 'Dutt', sink: BUN.sink, art: { rows: BUN.rows, colors: { k: '#4a2a1a', r: '#ff4f9a' } } },
+  { id: 'hair-ring', slot: 'hair', name: 'Haarkranz', sink: HAIR_RING.sink, art: { rows: HAIR_RING.rows, colors: { g: '#b8b4bf' } } },
+  { id: 'hair-bowl', slot: 'hair', name: 'Pilzkopf', sink: BOWL.sink, art: { rows: BOWL.rows, colors: { k: '#3a2a20', h: '#5a4434' } } },
+  { id: 'hair-quiff', slot: 'hair', name: 'Rock-’n’-Roll-Tolle', sink: QUIFF.sink, art: { rows: QUIFF.rows, colors: { k: '#15121c', h: '#3c3a5a' } } },
+  { id: 'hair-curls', slot: 'hair', name: 'Feuerrote Locken', sink: CURLS.sink, art: { rows: CURLS.rows, colors: { r: '#e0482c', o: '#ff8a4a' } } },
+  { id: 'hair-pigtails', slot: 'hair', name: 'Zöpfe', sink: PIGTAILS.sink, art: { rows: PIGTAILS.rows, colors: { b: '#c8602a', r: '#3ea0ff' } } },
+  { id: 'hair-liberty', slot: 'hair', name: 'Punk-Stacheln', sink: LIBERTY.sink, art: { rows: LIBERTY.rows, colors: { g: '#3ed05a', l: '#c6ff7a' } } },
+  { id: 'hair-dreads', slot: 'hair', name: 'Rastas', sink: DREADS.sink, art: { rows: DREADS.rows, colors: { k: '#3a2414', m: '#5a3a20', y: '#ffd23f' } } },
+  { id: 'hair-mullet', slot: 'hair', name: 'Vokuhila', sink: MULLET.sink, art: { rows: MULLET.rows, colors: { k: '#6a4426' } } },
+  // ------------------------------------------------------------------ more hats
+  {
+    // floats above the head (negative sink)
+    id: 'hat-halo', slot: 'hat', name: 'Heiligenschein', sink: -2,
+    art: { rows: ['...wyyyyyyw...', '.yy........yy.', '...wyyyyyyw...'], colors: { y: '#ffe866', w: '#fff8c8' } },
+  },
+  {
+    id: 'hat-devil', slot: 'hat', name: 'Teufelshörner', sink: 2,
+    art: { rows: ['r................r', 'rr..............rr', '.rr............rr.', '.rrd..........drr.', '..rrd........drr..'], colors: { r: '#e8323c', d: '#9a1520' } },
+  },
+  {
+    id: 'hat-unicorn', slot: 'hat', name: 'Einhorn-Horn', sink: 1,
+    art: { rows: ['...y...', '...w...', '..yw...', '..wwy..', '..yww..', '.wwyw..', '.yywww.', 'pppyppp'], colors: { y: '#ffd23f', w: '#fff6d8', p: '#ff7ac8' } },
+  },
   // ----------------------------------------------------------------- capes
   { id: 'cape-hero', slot: 'cape', name: 'Heldenumhang', y: -1, art: { rows: capeRows(26, 23), colors: { m: '#d01c3a', f: '#a3122a' } } },
   { id: 'cape-royal', slot: 'cape', name: 'Königsmantel', y: -1, art: { rows: capeRows(26, 24, 'f', 'w'), colors: { m: '#7b2fbf', f: '#5a1f8f', w: '#f4f0ff' } } },
@@ -319,5 +466,5 @@ export const BUILTIN_BY_ID = new Map(BUILTIN_ITEMS.map((it) => [it.id, it]));
 
 /** Custom item ids look like "c-<slot>-<name>" and are served as /media/items/<id>.png */
 export const customItemId = (slot: Slot, name: string) => `c-${slot}-${name}`;
-export const isCustomItem = (id: unknown): id is string => typeof id === 'string' && /^c-(hat|glasses|cape|boots)-[\w-]+$/.test(id);
+export const isCustomItem = (id: unknown): id is string => typeof id === 'string' && /^c-(hat|hair|glasses|outfit|cape|boots)-[\w-]+$/.test(id);
 export const slotOfCustom = (id: string) => id.split('-')[1] as Slot;
