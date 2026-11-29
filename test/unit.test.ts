@@ -111,3 +111,16 @@ test('cleanName and parseCookies', () => {
   assert.equal(cleanName('\u0000\u0007'), '');
   assert.deepEqual(parseCookies('a=1; pp_token=abc%3D; x'), { a: '1', pp_token: 'abc=' });
 });
+
+test('content report: prefilled GitHub issue, markdown in the content is escaped', async () => {
+  const { issueUrl } = await import('../server/report.ts');
+  const u = new URL(issueUrl('https://github.com/a/b', 'Quiz', { set: 'Set *1*', lines: [['Frage', 'Was ist <b>2</b>?'], ['Leer', ''], ['Antwort', 4]] }));
+  assert.equal(u.pathname, '/a/b/issues/new');
+  assert.equal(u.searchParams.get('title'), '[Inhalt] Quiz: Was ist <b>2</b>?');
+  assert.equal(u.searchParams.get('labels'), 'inhalt');
+  const body = u.searchParams.get('body') || '';
+  assert.ok(body.includes('**Set:** Set \\*1\\*'));
+  assert.ok(body.includes('**Frage:** Was ist \\<b\\>2\\</b\\>?'));
+  assert.ok(!body.includes('**Leer:**'), 'empty lines are left out');
+  assert.ok(body.includes('**Antwort:** 4'));
+});

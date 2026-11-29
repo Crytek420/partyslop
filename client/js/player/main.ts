@@ -562,6 +562,9 @@ function onMessage(m: ServerToPlayer) {
     case 'settings':
       remote.onSettings(m);
       break;
+    case 'report':
+      remote.onReport(m.url);
+      break;
     case 'error':
       toast(t(m.key, m.params || {}), { cls: 'err', icon: emojiImg('⚠️', 24) });
       break;

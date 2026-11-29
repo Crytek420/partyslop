@@ -7,6 +7,7 @@ import { REGIONS, projection, distanceKm, geoPoints, mapInfo, type Projection } 
 import { WikiImageCache } from '../../wikiimg.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { GeoSettings, GeoTypes, MapInfo, RegionId, XY } from '../../../shared/games/geo.ts';
 
 export interface Place {
@@ -210,6 +211,12 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     rememberUsed(ctx.data(), this.places.map((p) => p.key));
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
+  }
+
+  report() {
+    const p = this.place;
+    if (!p) return null;
+    return { set: p.setTitle, lines: [['Ort', p.name], ['Koordinaten', `${p.lat}, ${p.lon}`], ['Karte', p.region], ['Info', p.info]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

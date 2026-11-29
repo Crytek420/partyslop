@@ -274,7 +274,7 @@ export interface PlayerRoomMsg {
   players: RoomPlayer[];
   teams: TeamsInfo;
   /** VIP phones: what the TV lobby shows (remote control) */
-  vip?: { code: string; games: GameInfo[]; canAgain: boolean };
+  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean };
 }
 
 export interface GameEventMsg<D = unknown> {
@@ -310,6 +310,8 @@ export type ServerToPlayer = Stamped<
   | { t: 'view'; view: PlayerView }
   /** VIP phones: the settings of a game (remote control) */
   | SettingsMsg
+  /** VIP phones: link to a prefilled GitHub issue about the current content */
+  | { t: 'report'; url: string }
   | ErrorMsg
   | AchievementMsg
   | GameEventMsg
@@ -336,7 +338,7 @@ export type PlayerToServer =
   | { t: 'emote'; id: string }
   | { t: 'team'; team: number }
   | { t: 'watch'; on: boolean }
-  | { t: 'vip'; cmd: HostToServer | { t: 'music' | 'sfx' } }
+  | { t: 'vip'; cmd: HostToServer | { t: 'music' | 'sfx' | 'report' } }
   | GameMsg;
 
 // ------------------------------------------------------------------ shop

@@ -5,6 +5,7 @@ import { RoundGame } from '../base.ts';
 import { gameError, rememberUsed, type Picked, type SetSource } from '../../content.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { QuizHostView, QuizPlayerView, QuizTypes } from '../../../shared/games/quiz.ts';
 
 export interface QuizSettings {
@@ -182,6 +183,11 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     this.ctx.hostEvent({ e: 'answered', pid });
     const waitingFor = this.ctx.onlineParticipants().filter((p) => !this.answers.has(p));
     if (waitingFor.length === 0) this.after(900, () => this.reveal());
+  }
+
+  report() {
+    if (!this.q) return null;
+    return { set: this.q.setTitle, lines: [['Frage', this.q.q], ['Antwort', `${this.q.a} ${this.q.unit}`.trim()], ['Info', this.q.info]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

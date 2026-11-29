@@ -76,6 +76,23 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   assert.ok(!host.msgs.some((m) => m.t === 'view' && m.view?.screen === 'game'), 'nils could not start');
   vera.ws.send({ t: 'vip', cmd: { t: 'start', gameId: 'quiz', settings: { rounds: 1, answerTime: 10, sets } } });
   await host.view('intro');
+  assert.equal(vr.vip.canReport, true);
+  // content report: nothing on screen yet during the intro
+  vera.ws.send({ t: 'vip', cmd: { t: 'report' } });
+  assert.equal((await vera.ws.wait((m) => m.t === 'error', 3000, 'nothing to report')).key, 'remote.nothingToReport');
+  host.send({ t: 'next' });
+  const q = await host.game('question', () => true, 5000);
+  vera.ws.send({ t: 'vip', cmd: { t: 'report' } });
+  const rep = await vera.ws.wait((m) => m.t === 'report', 3000, 'report link');
+  const url = new URL(rep.url);
+  assert.equal(`${url.origin}${url.pathname}`, 'https://github.com/teasit/partypack/issues/new');
+  assert.match(url.searchParams.get('title') || '', /^\[Inhalt\] Schätzomat: /);
+  const body = url.searchParams.get('body') || '';
+  assert.ok(body.includes('**Antwort:**') && body.includes('### Was ist falsch?'));
+  assert.ok(body.replace(/\\/g, '').includes(q.text.replace(/\s+/g, ' ').slice(0, 30)), 'the question is in the issue');
+  nils.ws.send({ t: 'vip', cmd: { t: 'report' } });
+  await new Promise((res) => setTimeout(res, 300));
+  assert.ok(!nils.ws.msgs.some((m) => m.t === 'report'), 'only VIPs can report');
   vera.ws.send({ t: 'vip', cmd: { t: 'abort' } });
   await host.wait((m) => m.t === 'room' && m.phase === 'lobby', 3000, 'aborted');
   const left = (await req('GET', `${srv.P}/api/profile/details`, { cookie: nils.cookie }));

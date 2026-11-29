@@ -58,6 +58,8 @@ export const config = {
   demo: env.DEMO !== '0' && env.DEMO !== 'false',
   /** Demo starts per minute and IP. */
   demoStarts: int(env.DEMO_STARTS, 8),
+  /** GitHub repository for content reports from the VIP remote (empty = no report button). */
+  reportUrl: (env.REPORT_URL ?? 'https://github.com/teasit/partypack').trim().replace(/\/+$/, ''),
   /** Who may access the host port: "private" (LAN ranges), "any", or comma separated IPs/CIDRs (may include "private"). */
   hostAllow: list(env.HOST_ALLOW, 'private'),
   /** Trust X-Forwarded-For / X-Forwarded-Proto from a reverse proxy in front of the player port. */

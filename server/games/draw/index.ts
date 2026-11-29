@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
 import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked, type SetSource } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { DrawAudienceView, DrawHostView, DrawPlayerView, DrawSettings, DrawTypes, FeedEntry, TurnBase, TurnEnd } from '../../../shared/games/draw.ts';
 import type { PaintOp } from '../../../shared/draw-core.ts';
 
@@ -365,6 +366,12 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
       return this.skip();
     }
     return undefined;
+  }
+
+  report() {
+    const w = this.word;
+    if (!w) return null;
+    return { set: w.setTitle, lines: [['Wort', w.word], ['Auch richtig', w.alt.join(', ')]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

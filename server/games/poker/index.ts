@@ -6,6 +6,7 @@ import { PokerTable, type Seat } from './engine.ts';
 import { hintsFor } from './hints.ts';
 import { gameError, rememberUsed, type Picked } from '../../content.ts';
 import type { GameDef } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { RankingInput } from '../../../shared/protocol.ts';
 import type {
   ActionLog, HandResult, PokerAction, PokerHostView, PokerPhase, PokerPlayerView, PokerSettings, PokerTypes, SeatView,
@@ -281,6 +282,11 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       if (!ACTIONS.includes(msg.action)) return;
       this.apply(pid, msg.action, msg.amount);
     }
+  }
+
+  report() {
+    if (!this.q) return null;
+    return { set: this.q.setTitle, lines: [['Frage', this.q.q], ['Antwort', `${this.q.a} ${this.q.unit}`.trim()], ['Hinweis 1', this.hints[0]], ['Hinweis 2', this.hints[1]], ['Info', this.q.info]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

@@ -4,6 +4,7 @@ import { RoundGame } from '../base.ts';
 import { gameError, rememberUsed } from '../../content.ts';
 import type { MusicLibrary, Song } from '../../music.ts';
 import type { GameDef } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { SchemaField, SettingOption } from '../../../shared/protocol.ts';
 import type {
   Named, SongCard, SongHostView, SongPlayerView, SongResult, SongSettings, SongSource, SongTypes,
@@ -249,6 +250,12 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
     rememberUsed(ctx.data(), this.played, 800);
     ctx.save();
     ctx.finish(ranking);
+  }
+
+  report() {
+    const s = this.song;
+    if (!s) return null;
+    return { set: s.listTitle, lines: [['Song', `${s.artist} – ${s.title}`], ['Jahr', s.year], ['Quelle', s.source]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

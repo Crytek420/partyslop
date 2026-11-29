@@ -3,6 +3,7 @@ import fs from 'node:fs';
 
 import { genCode, hashPin, PIN_RE } from './auth.ts';
 import { PALETTE } from './util.ts';
+import { issueUrl } from './report.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
 import type { Deps, GameCtx, GameDef, GameInstance, PlayerSocket, Profile, Socket } from './types.ts';
@@ -226,7 +227,7 @@ export class Room {
       selectedName: this.d.i18n.t(`${this.selectedGame}.name`), players, teams,
     };
     // the VIP remote control needs what the TV lobby shows
-    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result };
+    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl };
     return msg;
   }
 
@@ -431,9 +432,20 @@ export class Room {
       this.toHosts({ t: 'remote', cmd: cmd.t as 'music' | 'sfx' });
       return;
     }
+    if (cmd.t === 'report') return this.sendReport(ws);
     if (!VIP_COMMANDS.has(cmd.t)) return;
     this.toHosts({ t: 'remote', cmd: 'wake' });
     await this.onHostMessage(ws, cmd as HostToServer);
+  }
+
+  /** Content report: a link to a prefilled GitHub issue about what the game shows right now. */
+  sendReport(ws: PlayerSocket) {
+    const r = this.d.config.reportUrl && this.gameId ? this.game?.report?.() : null;
+    if (!r || !this.gameId) {
+      this.send(ws, { t: 'error', key: 'remote.nothingToReport' });
+      return;
+    }
+    this.send(ws, { t: 'report', url: issueUrl(this.d.config.reportUrl, this.d.i18n.t(`${this.gameId}.name`), r) });
   }
 
   /** Tell host screens that the settings schema of a game changed (e.g. download progress). */

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { RoundGame, rankScores } from '../base.ts';
 import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { RankingInput, Team } from '../../../shared/protocol.ts';
 import type {
   CardResult, TabooCard, TabooHostView, TabooPlayerView, TabooResult, TabooSettings, TabooSummary, TabooTurn, TabooTypes, TeamScore,
@@ -215,6 +216,12 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     if (this.phase === 'ready') this.go();
     else if (this.phase === 'play') this.endTurn();
     else this.skip();
+  }
+
+  report() {
+    const c = this.card;
+    if (!c) return null;
+    return { set: c.setTitle, lines: [['Begriff', c.term], ['Verboten', c.banned.join(', ')]] as ContentReport['lines'] };
   }
 
   onJoin(pid: string) {

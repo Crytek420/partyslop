@@ -234,7 +234,13 @@
     "sound": "Ton am Fernseher",
     "music": "Musik an/aus",
     "sfx": "Effekte an/aus",
-    "pressForSound": "Für Ton einmal eine Taste drücken oder klicken"
+    "pressForSound": "Für Ton einmal eine Taste drücken oder klicken",
+    "report": "Inhalt melden",
+    "reportHint": "Frage falsch oder verrät die Lösung? Melde, was gerade zu sehen ist – als GitHub-Issue.",
+    "reportBtn": "Aktuellen Inhalt melden",
+    "reportReady": "Vorlage ist fertig – auf GitHub nur noch kurz beschreiben, was falsch ist.",
+    "reportOpen": "Auf GitHub öffnen",
+    "nothingToReport": "Gerade gibt es nichts zu melden."
   },
   "drawing": {
     "undo": "Zurück",

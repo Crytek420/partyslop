@@ -13,6 +13,7 @@ import type { MusicLibrary } from './music.ts';
 import type { RoomManager } from './rooms.ts';
 import type { DemoManager } from './demo.ts';
 import type { AchievementDef } from './achievements.ts';
+import type { ContentReport } from './report.ts';
 import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
 import type { GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
 
@@ -154,6 +155,8 @@ export interface GameInstance<G = {}> {
   onLeave?(pid: string): void;
   onReconnect?(pid: string): void;
   dispose?(): void;
+  /** What is on screen right now (question, figure …) – for content reports from the VIP remote. */
+  report?(): ContentReport | null;
 }
 
 export interface GameAchievement {

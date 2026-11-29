@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
 import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { QuipResult, QuipSettings, QuipTypes, VoteOption } from '../../../shared/games/quip.ts';
 
 export interface Prompt {
@@ -362,6 +363,14 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     rememberUsed(ctx.data(), this.usedKeys);
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
+  }
+
+  report() {
+    // during a vote: the prompt on screen; while writing: all prompts of the round
+    const d = this.duels[this.duelNo];
+    const prompts = d ? [d.prompt] : this.duels.map((x) => x.prompt);
+    if (!prompts.length) return null;
+    return { set: prompts[0].setTitle, lines: prompts.map((p, i): [string, string] => [prompts.length > 1 ? `Satz ${i + 1}` : 'Satz', p.prompt]) as ContentReport['lines'] };
   }
 
   onJoin() {

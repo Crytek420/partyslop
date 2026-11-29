@@ -8,6 +8,7 @@ import { gameError, rememberUsed, type Picked } from '../../content.ts';
 import type { Figure } from './figures.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { Guess, Solved, WhoAmIHostView, WhoAmIPhase, WhoAmIPlayerView, WhoAmISettings, WhoAmITypes } from '../../../shared/games/whoami.ts';
 
 const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../figures');
@@ -326,6 +327,11 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
   }
 
   // ------------------------------------------------------------------ plumbing
+
+  report() {
+    if (!this.fig) return null;
+    return { set: this.fig.setTitle, lines: [['Figur', this.fig.name], ...this.fig.hints.map((h, i): [string, string] => [`Hinweis ${i + 1}`, h])] as ContentReport['lines'] };
+  }
 
   onJoin(pid: string) {
     if (!this.scores.has(pid)) this.scores.set(pid, 0);

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
 import { loadTextSets, parseLineFile, pickFresh, rememberUsed, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
+import type { ContentReport } from '../../report.ts';
 import type { BluffAudienceView, BluffHostView, BluffPlayerView, BluffSettings, BluffTypes } from '../../../shared/games/bluff.ts';
 
 export interface BluffQuestion {
@@ -349,6 +350,11 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
   }
 
   // ---------------------------------------------------------------- plumbing
+
+  report() {
+    if (!this.q) return null;
+    return { set: this.q.setTitle, lines: [['Frage', this.q.q], ['Wahrheit', this.q.a], ['Info', this.q.info]] as ContentReport['lines'] };
+  }
 
   onJoin(pid: string) {
     if (!this.scores.has(pid)) this.scores.set(pid, 0);
