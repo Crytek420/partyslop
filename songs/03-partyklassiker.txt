@@ -1,0 +1,70 @@
+@titel: Partyklassiker
+@beschreibung: Was auf jeder Feier irgendwann läuft
+@icon: 🪩
+@reihenfolge: 3
+
+Chubby Checker | The Twist | 1960
+The Isley Brothers | Shout | 1959
+The Kingsmen | Louie Louie | 1963
+The Beatles | Twist and Shout | 1963
+The Supremes | You Can't Hurry Love | 1966
+Nancy Sinatra | These Boots Are Made for Walkin' | 1966
+The Monkees | I'm a Believer | 1966
+Van Morrison | Brown Eyed Girl | 1967
+Creedence Clearwater Revival | Proud Mary | 1969
+The Jackson 5 | ABC | 1970
+The Sweet | Ballroom Blitz | 1973
+ABBA | Waterloo | 1974
+KC and the Sunshine Band | That's the Way (I Like It) | 1975
+ABBA | Mamma Mia | 1975
+Earth, Wind & Fire | September | 1978
+Queen | Don't Stop Me Now | 1978
+Sister Sledge | We Are Family | 1979
+Kool & the Gang | Celebration | 1980
+Queen | Another One Bites the Dust | 1980
+AC/DC | Highway to Hell | 1979
+Dexys Midnight Runners | Come On Eileen | 1982
+Michael Jackson | Billie Jean | 1983
+Michael Jackson | Beat It | 1983
+Irene Cara | Flashdance... What a Feeling | 1983
+Cyndi Lauper | Girls Just Want to Have Fun | 1983
+Kenny Loggins | Footloose | 1984
+Wham! | Wake Me Up Before You Go-Go | 1984
+Bruce Springsteen | Born in the U.S.A. | 1984
+a-ha | Take On Me | 1985
+Opus | Live Is Life | 1985
+Bonnie Tyler | Total Eclipse of the Heart | 1983
+Bill Medley & Jennifer Warnes | (I've Had) The Time of My Life | 1987
+Guns N' Roses | Sweet Child o' Mine | 1987
+Kylie Minogue | The Loco-Motion | 1987
+Roxette | It Must Have Been Love | 1990
+Vanilla Ice | Ice Ice Baby | 1990
+MC Hammer | U Can't Touch This | 1990
+Snap! | Rhythm Is a Dancer | 1992
+Whitney Houston | I Will Always Love You | 1992
+Dr. Alban | It's My Life | 1992
+Culture Beat | Mr. Vain | 1993
+Ace of Base | All That She Wants | 1992
+Coolio | Gangsta's Paradise | 1995
+Fugees | Killing Me Softly | 1996
+Chumbawamba | Tubthumping | 1997
+Aqua | Barbie Girl | 1997
+Hanson | MMMBop | 1997
+Eiffel 65 | Blue (Da Ba Dee) | 1998
+Vengaboys | Boom, Boom, Boom, Boom!! | 1998
+Bloodhound Gang | The Bad Touch | 1999
+Bomfunk MC's | Freestyler | 1999
+Shaggy | It Wasn't Me | 2000
+Modjo | Lady (Hear Me Tonight) | 2000
+Black Eyed Peas | Where Is the Love? | 2003
+The Killers | Mr. Brightside | 2003
+Black Eyed Peas | I Gotta Feeling | 2009
+Kesha | TiK ToK | 2009
+Lady Gaga | Bad Romance | 2009
+LMFAO | Party Rock Anthem | 2011
+Carly Rae Jepsen | Call Me Maybe | 2011
+Macklemore & Ryan Lewis | Thrift Shop | 2012
+Robin Thicke | Blurred Lines | 2013
+Justin Timberlake | Can't Stop the Feeling! | 2016
+Lizzo | Juice | 2019
+Dua Lipa | Don't Start Now | 2019

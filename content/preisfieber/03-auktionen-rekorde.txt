@@ -1,0 +1,30 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Zuschlagspreise inklusive Aufgeld, gerundet.
+@titel: Unterm Hammer
+@beschreibung: Rekordpreise bei Auktionen und Transfers
+@icon: 🔨
+@reihenfolge: 3
+Andy Warhols „Shot Sage Blue Marilyn“ (Auktion 2022) | 195 | Mio. $ | Das teuerste Werk eines amerikanischen Künstlers.
+Picassos „Les Femmes d'Alger (Version O)“ (Auktion 2015) | 179,4 | Mio. $ | Damals das teuerste je versteigerte Gemälde.
+Ein unbetiteltes Schädelbild von Jean-Michel Basquiat (Auktion 2017) | 110,5 | Mio. $ | Gekauft vom japanischen Unternehmer Yusaku Maezawa.
+Gustav Klimts „Bildnis Fräulein Lieser“ (Auktion in Wien, 2024) | 30 | Mio. € | Das Bild galt fast 100 Jahre als verschollen.
+Banksys „Love is in the Bin“ – das halb geschredderte Bild (Auktion 2021) | 18,6 | Mio. £ | 2018 zerschredderte es sich direkt nach dem Zuschlag für 1 Mio. £ selbst.
+Ein Mercedes 300 SLR „Uhlenhaut-Coupé“ von 1955 (Auktion 2022) | 135 | Mio. € | Das teuerste je verkaufte Auto.
+Ein Ferrari 250 GTO von 1962 (Auktion 2018) | 48,4 | Mio. $ | Nur 36 Exemplare wurden gebaut.
+Das Stegosaurus-Skelett „Apex“ (Auktion 2024) | 44,6 | Mio. $ | Das teuerste je versteigerte Fossil.
+Das NFT „Everydays: The First 5000 Days“ von Beeple (Auktion 2021) | 69,3 | Mio. $ | Ein digitales Bild – ohne physisches Original.
+Babe Ruths Trikot aus der World Series 1932 (Auktion 2024) | 24,1 | Mio. $ | Das teuerste Sport-Erinnerungsstück aller Zeiten.
+Maradonas Trikot aus dem „Hand Gottes“-Spiel 1986 (Auktion 2022) | 7,1 | Mio. £ | Der englische Spieler Steve Hodge hatte es nach dem Spiel getauscht.
+Michael Jordans Trikot aus den NBA-Finals 1998 (Auktion 2022) | 10,1 | Mio. $ | Aus der Saison, die durch „The Last Dance“ berühmt wurde.
+Eine Mickey-Mantle-Baseballkarte von 1952 (Auktion 2022) | 12,6 | Mio. $ | Die teuerste Sammelkarte aller Zeiten.
+Ein Heft „Action Comics #1“ von 1938 mit dem ersten Superman (Auktion 2024) | 6 | Mio. $ | Damals kostete das Heft 10 Cent.
+Eine Flasche Macallan 1926 (Auktion 2023) | 2,1 | Mio. £ | Die teuerste je versteigerte Flasche Whisky.
+Die Stradivari-Geige „Lady Blunt“ von 1721 (Auktion 2011) | 15,9 | Mio. $ | Der Erlös ging an die Opfer des Tsunamis in Japan.
+Der rosa Diamant „Pink Star“ (Auktion 2017) | 71,2 | Mio. $ | 59,6 Karat – der teuerste je versteigerte Edelstein.
+Leonardo da Vincis Notizbuch „Codex Leicester“ (gekauft von Bill Gates, 1994) | 30,8 | Mio. $ | Das teuerste Buch der Welt.
+Der erste Tweet von Twitter-Gründer Jack Dorsey als NFT (2021) | 2,9 | Mio. $ | „just setting up my twttr“ – ein Jahr später war das NFT fast nichts mehr wert.
+Zwei Pizzen, die 2010 mit Bitcoin bezahlt wurden | 10000 | Bitcoin | Der 22. Mai ist seitdem der „Bitcoin Pizza Day“ – heute wäre das ein Milliardenbetrag.
+Cristiano Ronaldos Wechsel von Real Madrid zu Juventus Turin (2018) | 100 | Mio. € | Mit 33 Jahren der teuerste Transfer eines über 30-Jährigen.
+Die WM-Prämie für jeden deutschen Spieler beim Titel 2014 | 300000 | € | Pro Spieler, ausgezahlt vom DFB.
+Ein 30-Sekunden-Werbespot beim Super Bowl 2025 | 8 | Mio. $ | Ein Jahr zuvor waren es noch rund 7 Millionen.
+Ein Ticket für den ersten Weltraumflug mit Virgin Galactic (Preis 2023) | 450000 | $ | Die ersten Kunden hatten 2005 noch 200.000 $ bezahlt.

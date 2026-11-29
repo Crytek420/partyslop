@@ -1,0 +1,31 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Bußgelder nach dem Bußgeldkatalog (Stand 2025), Monopoly in der Euro-Ausgabe.
+@titel: Knöllchen & Monopoly
+@beschreibung: Was Verkehrssünden kosten – und was die Straßen auf dem Spielbrett
+@icon: 🚓
+@reihenfolge: 4
+Bußgeld: Keine Rettungsgasse bilden | 200 | € | Dazu kommen zwei Punkte in Flensburg und ein Monat Fahrverbot.
+Bußgeld: 31–40 km/h zu schnell innerorts | 400 | € | Dazu ein Monat Fahrverbot und zwei Punkte.
+Bußgeld: Autofahren mit 0,5 Promille (erstmals) | 500 | € | Dazu ein Monat Fahrverbot und zwei Punkte.
+Bußgeld: Parken auf dem Gehweg | 55 | € | Mit Behinderung anderer wird es teurer.
+Bußgeld: Parken im absoluten Halteverbot | 25 | € | Wer andere behindert, zahlt mehr.
+Bußgeld: Ohne grüne Plakette in die Umweltzone | 100 | € | Punkte gibt es dafür keine.
+Bußgeld: Keine Warnweste im Auto | 15 | € | Seit 2014 ist eine Warnweste im Pkw Pflicht.
+Bußgeld: Mit Sommerreifen bei Glatteis unterwegs | 60 | € | Dazu ein Punkt in Flensburg.
+Bußgeld: Mit dem Fahrrad ohne Licht im Dunkeln | 20 | € | Auch ein abgeschaltetes Licht zählt.
+Bußgeld: Mit dem Fahrrad über eine rote Ampel | 60 | € | Ist sie länger als eine Sekunde rot, wird es teurer.
+Bußgeld: Zu zweit auf einem E-Scooter fahren | 25 | € | E-Scooter sind nur für eine Person zugelassen.
+Die Hundesteuer in Berlin für den ersten Hund pro Jahr | 120 | € | Für jeden weiteren Hund sind es 180 €.
+Der Umtausch eines alten Papier-Führerscheins in den Kartenführerschein | 25,30 | € | Die Umtauschfristen richten sich nach dem Geburtsjahr.
+Der Mindestlohn pro Stunde ab Januar 2026 | 13,90 | € | 2027 soll er auf 14,60 € steigen.
+Kindergeld pro Kind und Monat ab 2026 | 259 | € | Vier Euro mehr als 2025.
+Das Deutschlandticket pro Monat ab 2026 | 63 | € | Gestartet ist es 2023 mit 49 €.
+Monopoly: Die Parkstraße | 350 | € | Zusammen mit der Schlossallee die teuerste Farbgruppe.
+Monopoly: Ein Bahnhof | 200 | € | Mit allen vier Bahnhöfen kassiert man 200 € Miete.
+Monopoly: Das Elektrizitätswerk | 150 | € | Die Miete hängt vom Würfelwurf ab.
+Monopoly: Was man fürs Ziehen über Los bekommt | 200 | € | Manche Hausregeln verdoppeln das beim direkten Landen auf Los.
+Monopoly: Was es kostet, sich aus dem Gefängnis freizukaufen | 50 | € | Alternativ: einen Pasch würfeln oder die Karte nutzen.
+Monopoly: Der Opernplatz | 240 | € | Der teuerste Platz der roten Straßengruppe.
+Monopoly: Die Turmstraße | 60 | € | Genauso billig wie die Badstraße.
+Monopoly: Die Bahnhofstraße | 320 | € | Die teuerste Straße der grünen Gruppe.
+Monopoly: Die Einkommensteuer (Feld auf dem Brett) | 200 | € | Gleich hinter der Badstraße.

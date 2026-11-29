@@ -1,0 +1,61 @@
+@titel: Mehr Deutsch
+@beschreibung: Von Schlager über NDW bis Deutschrap
+@icon: 🇩🇪
+@reihenfolge: 4
+
+Freddy Quinn | Heimweh | 1956
+Conny Froboess | Pack die Badehose ein | 1951
+Peter Kraus | Sugar Baby | 1958
+Drafi Deutscher | Marmor, Stein und Eisen bricht | 1965
+Roy Black | Ganz in Weiß | 1966
+Heintje | Mama | 1967
+Katja Ebstein | Wunder gibt es immer wieder | 1970
+Rex Gildo | Fiesta Mexicana | 1972
+Michael Holm | Mendocino | 1969
+Marianne Rosenberg | Er gehört zu mir | 1975
+Howard Carpendale | Ti amo | 1977
+Peter Maffay | Über sieben Brücken musst du gehn | 1980
+Dschinghis Khan | Moskau | 1979
+Ideal | Berlin | 1980
+Spider Murphy Gang | Skandal im Sperrbezirk | 1981
+Hubert Kah | Rosemarie | 1982
+Markus | Ich will Spaß | 1982
+Hubert Kah | Sternenhimmel | 1982
+Falco | Der Kommissar | 1981
+Rio Reiser | König von Deutschland | 1986
+Münchener Freiheit | Ohne dich (schlaf' ich heut' Nacht nicht ein) | 1986
+Herbert Grönemeyer | Flugzeuge im Bauch | 1984
+Wolfgang Petry | Verlieben, verloren, vergessen, verzeih'n | 1996
+Die Prinzen | Alles nur geklaut | 1993
+Die Toten Hosen | Tage wie diese | 2012
+Die Toten Hosen | Hier kommt Alex | 1988
+Pur | Abenteuerland | 1995
+Guildo Horn | Guildo hat euch lieb! | 1998
+Stefan Raab | Wadde hadde dudde da? | 2000
+Seeed | Dickes B | 2001
+Echt | Du trägst keine Liebe in dir | 1999
+Xavier Naidoo | Sie sieht mich nicht | 1998
+Wir sind Helden | Guten Tag | 2003
+Silbermond | Symphonie | 2004
+Rosenstolz | Liebe ist alles | 2004
+Revolverheld | Freunde bleiben | 2005
+Unheilig | Geboren um zu leben | 2010
+Andreas Bourani | Auf uns | 2014
+Tim Bendzko | Nur noch kurz die Welt retten | 2011
+Philipp Poisel | Wie soll ein Mensch das ertragen | 2010
+Max Giesinger | 80 Millionen | 2016
+Wincent Weiss | Musik sein | 2016
+Namika | Lieblingsmensch | 2015
+Kraftklub | Songs für Liam | 2012
+AnnenMayKantereit | Pocahontas | 2016
+Sido | Mein Block | 2004
+Deichkind | Remmidemmi (Yippie Yippie Yeah) | 2006
+Marteria | Lila Wolken | 2012
+Kontra K | Erfolg ist kein Glück | 2015
+Capital Bra | Cherry Lady | 2019
+Nina Chuba | Wildberry Lillet | 2022
+Ski Aggu | Friesenjung | 2023
+DJ Ötzi | Ein Stern (… der deinen Namen trägt) | 2007
+Mickie Krause | Schatzi schenk mir ein Foto | 2006
+Helene Fischer | Herzbeben | 2017
+Vanessa Mai | Ich sterb für dich | 2016
