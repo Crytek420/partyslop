@@ -27,28 +27,36 @@ body.host {
 .topbar .btn { font-size: .6rem; }
 
 /* ------------------------------------------------------------------- lobby */
-.lobby { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 1.6vw; }
-.lobby .left, .lobby .right { display: flex; flex-direction: column; gap: 1.5vh; min-height: 0; }
-.lobby .logo { font-size: 2.6rem; margin: 1vh 0 .5vh; }
+.lobby { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 50fr) minmax(0, 24fr); gap: 1.4vw; }
+.lobby .left, .lobby .main, .lobby .right { display: flex; flex-direction: column; gap: 1.5vh; min-height: 0; }
+.lobby .logo { font-size: 2rem; margin: 1vh 0 .5vh; white-space: nowrap; }
+/* leaves room for the sound buttons (topbar, top right) */
+.lobby .right { padding-top: 5vh; }
 .lobby .tagline { color: var(--muted); margin-top: -.5vh; }
 .join-panel { display: flex; flex-direction: column; align-items: center; gap: 1.2vh; text-align: center; flex: 1; justify-content: center; }
 .join-panel h2 { color: var(--yellow); font-size: 1.3rem; margin: 0; }
-.join-panel .qr { width: min(23vw, 40vh); aspect-ratio: 1; background: #fff; padding: calc(var(--px) * 2); image-rendering: pixelated; }
+.join-panel .qr { width: min(20vw, 40vh); aspect-ratio: 1; background: #fff; padding: calc(var(--px) * 2); image-rendering: pixelated; }
 .join-panel .qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .join-panel .url { font-size: 1.4rem; color: var(--cyan); word-break: break-all; }
 .join-panel .code-label { font-family: var(--title); font-size: .6rem; color: var(--muted); }
-.join-panel .code { font-family: var(--title); font-size: 2.4rem; letter-spacing: .3em; color: var(--yellow); text-shadow: 4px 4px 0 var(--line); padding-left: .3em; }
+.join-panel .code { font-family: var(--title); font-size: 2rem; letter-spacing: .3em; color: var(--yellow); text-shadow: 4px 4px 0 var(--line); padding-left: .3em; }
 .warn { color: var(--orange); font-size: 1rem; }
 
-.players-panel { flex: 0 0 auto; min-height: 32vh; display: flex; flex-direction: column; }
+.lobby .players-panel { flex: 1; min-height: 0; max-height: none; display: flex; flex-direction: column; }
+.players-panel .team-tools { flex: 0 0 auto; justify-content: space-between; margin-top: 1vh; }
+/* the right column is narrow: teams are stacked as rows instead of side by side */
+.lobby .players-grid.teams { grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: auto; align-content: start; gap: 1vh; }
+.lobby .team-col { min-height: 10vh; }
 .players-panel h3 { font-size: .8rem; display: flex; justify-content: space-between; }
 .players-grid { display: flex; overflow-y: auto; flex-wrap: wrap; gap: 1.2vw 1.6vw; align-items: flex-end; align-content: flex-start; padding-top: 2vh; flex: 1; }
 .players-grid .empty { color: var(--muted); align-self: center; margin: auto; font-size: 1.5rem; }
 .players-grid .avatar.offline { opacity: .4; }
 
 .game-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.game-picker { display: flex; gap: 1vw; flex-wrap: wrap; margin-bottom: 1.2vh; }
-.game-card { display: flex; gap: .8vw; align-items: center; cursor: pointer; padding: calc(var(--px) * 2) calc(var(--px) * 3); flex: 1 1 0; min-width: 12em; }
+.game-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(15em, 1fr)); gap: 1vw; align-content: start; flex: 1; min-height: 0; overflow-y: auto; padding: .4vh .3vw; }
+.game-card { display: flex; gap: .9vw; align-items: center; cursor: pointer; padding: calc(var(--px) * 2.5) calc(var(--px) * 3); min-width: 0; }
+.game-card .ginfo { min-width: 0; display: flex; flex-direction: column; gap: .4vh; }
+.game-card .grange { color: var(--cyan); font-size: .9rem; }
 .game-card.selected { --bc: var(--yellow); background: var(--panel3); }
 .game-card .gname { font-family: var(--title); font-size: .8rem; }
 .game-card .gtag { color: var(--muted); font-size: .95rem; line-height: 1; }
@@ -72,6 +80,9 @@ body.host {
 .setting-info.warn { color: var(--orange); }
 .stepper.wrap { flex-wrap: wrap; }
 .start-row { display: flex; align-items: center; justify-content: space-between; gap: 1vw; margin-top: 1vh; }
+.setup-head { margin-bottom: 1.2vh; padding-bottom: 1vh; border-bottom: 2px solid var(--panel2); }
+.setup-head .row { gap: 1vw; align-items: center; }
+.setup-head h3 { margin: 0 0 .4vh; color: var(--yellow); }
 
 /* ------------------------------------------------------------------- modal */
 .modal-bg { position: fixed; inset: 0; background: rgba(13, 8, 32, .85); z-index: 500; display: flex; align-items: center; justify-content: center; }

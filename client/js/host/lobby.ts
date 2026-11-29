@@ -6,7 +6,9 @@ import type { HostScreen } from './main.js';
 import type { AdminProfile, HostRoomMsg, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
 
 /**
- * Lobby: join info (QR + code), connected players (or teams), game selection & settings, admin modal.
+ * Lobby: join info (QR + code) on the left, the connected players on the right and in between two
+ * steps: 1. pick a game ("Next") → 2. its settings and – for team games – the teams ("Start").
+ * Plus the admin modal.
  */
 export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const { t, audio, avatarEl, faceEl, emojiImg } = api;
@@ -17,6 +19,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   let room: HostRoomMsg | null = null;
   let lastQrUrl: string | null = null;
   let shownPlayers = new Set<string>();
+  /** pick = the game list, setup = settings (+ teams) of the selected game */
+  let step: 'pick' | 'setup' = 'pick';
 
   // -------------------------------------------------------------- left
   const qrImg = h('img.px', { alt: 'QR' });
@@ -40,25 +44,45 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       warnEl,
       h('div.row.wrap', newCodeBtn, adminBtn, closeBtn)));
 
-  // ------------------------------------------------------------- right
+  // ------------------------------------------------------------ right: players (or teams)
   const playersGrid = h('div.players-grid');
   const playersCount = h('span.muted');
-  const teamTools = h('div.team-tools');
-  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), teamTools, playersCount), playersGrid);
+  const teamTools = h('div.team-tools.hidden');
+  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), playersCount), teamTools, playersGrid);
 
+  // ----------------------------------------------------- middle, step 1: pick a game
   const picker = h('div.game-picker');
-  const pickedTag = h('div.picked-tag');
+  const nextHint = h('div.muted');
+  const nextBtn = h('button.btn.big.yellow', { onclick: () => setStep('setup') }, t('lobby.next'), emojiImg('▶️', 28));
+  const pickPanel = h('div.panel.game-panel.pick-panel',
+    h('h3', t('lobby.chooseGame')),
+    picker,
+    h('div.start-row', nextHint, nextBtn));
+
+  // ----------------------------------------------- middle, step 2: settings (+ teams)
+  const setupTitle = h('div.setup-title');
   const settingsEl = h('div.settings');
   const startHint = h('div.muted');
   const startBtn = h('button.btn.big.yellow', { onclick: start }, emojiImg('▶️', 28), t('lobby.start'));
-  const gamePanel = h('div.panel.game-panel',
-    h('h3', t('lobby.chooseGame')),
-    picker,
-    pickedTag,
+  const backBtn = h('button.btn.ghost', { onclick: () => setStep('pick') }, '◀ ', t('common.back'));
+  const setupPanel = h('div.panel.game-panel.setup-panel.hidden',
+    h('div.setup-head', setupTitle),
     settingsEl,
-    h('div.start-row', startHint, startBtn));
+    h('div.start-row', backBtn, h('div.grow'), startHint, startBtn));
 
-  el.append(left, h('div.right', playersPanel, gamePanel));
+  el.append(left, h('div.main', pickPanel, setupPanel), h('div.right', playersPanel));
+
+  function setStep(s: 'pick' | 'setup') {
+    if (s === step) return;
+    audio.click();
+    step = s;
+    pickPanel.classList.toggle('hidden', s !== 'pick');
+    setupPanel.classList.toggle('hidden', s !== 'setup');
+    renderPlayers();
+    if (s === 'setup') renderSettings();
+    else updateStart();
+    (s === 'setup' ? startBtn : nextBtn).focus({ preventScroll: true });
+  }
 
   // ------------------------------------------------------------ render
   function playerAvatar(p: RoomPlayer, scale: number) {
@@ -77,13 +101,16 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     playersCount.textContent = playing.length === list.length ? String(list.length) : `${playing.length} + ${list.length - playing.length} 👀`;
     clear(playersGrid);
     clear(teamTools);
+    teamTools.classList.add('hidden');
     if (!list.length) {
       playersGrid.append(h('div.empty.blink', t('lobby.noPlayers')));
     }
     const n = list.length;
     const teams = room.teams;
-    if (teams?.enabled && list.length) {
+    // teams are decided on the settings page (step 2)
+    if (step === 'setup' && teams?.enabled && list.length) {
       playersGrid.classList.add('teams');
+      teamTools.classList.remove('hidden');
       teamTools.append(
         h('div.stepper',
           h('button.btn.ghost.icon.small', { onclick: () => api.send({ t: 'teamCount', n: teams.count - 1 }), disabled: teams.count <= teams.min }, '−'),
@@ -93,7 +120,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       const cols = teams.list.map((tm) => h('div.team-col', { style: { '--team': tm.color } }, h('div.team-name', tm.name)));
       const free = h('div.team-col.free', h('div.team-name', t('lobby.noTeam')));
       const watchers = h('div.team-col.free', h('div.team-name', t('lobby.audience')));
-      const scale = n <= 3 ? 3 : 2;
+      const scale = 2;
       for (const p of list) {
         const a = playerAvatar(p, scale);
         // click moves a player to the next team
@@ -110,7 +137,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       if (watchers.childElementCount > 1) playersGrid.append(watchers);
     } else {
       playersGrid.classList.remove('teams');
-      const scale = n <= 4 ? 4 : n <= 8 ? 3 : 2;
+      const scale = n <= 4 ? 3 : 2;
       for (const p of list) playersGrid.append(playerAvatar(p, scale));
     }
     shownPlayers = new Set(list.map((p) => p.id));
@@ -121,16 +148,23 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     const r = room;
     clear(picker);
     for (const g of r.games) {
-      picker.append(h(`div.card.game-card${g.id === r.selectedGame ? '.selected' : ''}`, {
+      const selected = g.id === r.selectedGame;
+      picker.append(h(`div.card.game-card${selected ? '.selected' : ''}`, {
         onclick: () => {
+          // a second click on the selected game goes on to its settings
+          if (selected) return setStep('setup');
           audio.click();
           api.send({ t: 'select', gameId: g.id });
         },
-      }, emojiImg(g.icon, 32), h('div.gname', g.name)));
+      }, emojiImg(g.icon, 40), h('div.ginfo',
+        h('div.gname', g.name),
+        h('div.gtag', g.tagline),
+        h('div.grange', t('lobby.playerRange', { min: g.minPlayers, max: g.maxPlayers })))));
     }
-    // many games: the cards only show icon + name, the selected game's tagline goes below
     const sel = r.games.find((g) => g.id === r.selectedGame);
-    clear(pickedTag).append(sel ? h('span', h('b', sel.name), ` – ${sel.tagline}`, h('span.muted', ` · ${t('lobby.playerRange', { min: sel.minPlayers, max: sel.maxPlayers })}`)) : '');
+    clear(setupTitle).append(sel ? h('div.row', emojiImg(sel.icon, 40), h('div',
+      h('h3', sel.name),
+      h('div.muted', `${sel.tagline} · ${t('lobby.playerRange', { min: sel.minPlayers, max: sel.maxPlayers })}`))) : '');
   }
 
   function renderSettings() {
@@ -154,6 +188,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     const online = room.players.filter((p) => p.online && !p.watching).length;
     let ok = !!g && online >= g.minPlayers;
     startHint.textContent = g && online < g.minPlayers ? t('lobby.needPlayers', { n: g.minPlayers }) : '';
+    nextHint.textContent = startHint.textContent;
     if (!settingsValid(schemas[room.selectedGame], values[room.selectedGame])) ok = false;
     startBtn.disabled = !ok;
   }
