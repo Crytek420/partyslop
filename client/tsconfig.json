@@ -1,0 +1,21 @@
+{
+  // Browser side: compiled to plain ES modules in dist/web (no bundler), served as /js/…, /games/…, /shared/….
+  // Imports use the browser URLs; "paths" tells tsc which source file each URL belongs to.
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": [],
+    "paths": {
+      "/js/*": ["./js/*"],
+      "/games/*": ["./games/*"],
+      "/shared/*": ["../shared/*"]
+    },
+    "rootDir": "..",
+    "outDir": "../dist/web",
+    "sourceMap": true,
+    "inlineSources": true
+  },
+  "include": [".", "../shared", "../types"]
+}

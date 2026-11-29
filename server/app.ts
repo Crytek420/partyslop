@@ -1,0 +1,297 @@
+import fs from 'node:fs';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import QRCode from 'qrcode';
+import { sendJson, readJson, readBody, clientIp, hostAllowed, cleanName, PALETTE, type HttpError } from './util.ts';
+import { verifyPin } from './auth.ts';
+import { isBuild, isFaceEmotion } from '../shared/items.ts';
+import type { Deps } from './types.ts';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PUBLIC = path.join(ROOT, 'public');
+/** Compiled browser code (tsc → dist/web): /js/… and /games/…/*.js from client/, /shared/… from shared/. */
+const WEB = path.join(ROOT, 'dist', 'web');
+const STATIC_ROOTS = [path.join(WEB, 'client'), WEB, PUBLIC];
+const FONT_DIRS = [
+  path.join(ROOT, 'node_modules/@fontsource/press-start-2p/files'),
+  path.join(ROOT, 'node_modules/@fontsource/vt323/files'),
+];
+
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.map': 'application/json; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.webmanifest': 'application/manifest+json',
+};
+
+function serveFile(res: ServerResponse, file: string, cache = 'no-cache'): boolean {
+  let st;
+  try {
+    st = fs.statSync(file);
+  } catch {
+    return false;
+  }
+  if (!st.isFile()) return false;
+  res.writeHead(200, {
+    'Content-Type': MIME[path.extname(file)] || 'application/octet-stream',
+    'Content-Length': st.size,
+    'Cache-Control': cache,
+    'X-Content-Type-Options': 'nosniff',
+  });
+  fs.createReadStream(file).pipe(res);
+  return true;
+}
+
+function serveStatic(res: ServerResponse, pathname: string): boolean {
+  let rel: string;
+  try {
+    rel = decodeURIComponent(pathname);
+  } catch {
+    return false;
+  }
+  if (rel.startsWith('/fonts/')) {
+    const name = path.basename(rel);
+    if (!/^[\w.-]+\.woff2?$/.test(name)) return false;
+    for (const dir of FONT_DIRS) if (serveFile(res, path.join(dir, name), 'public, max-age=604800')) return true;
+    return false;
+  }
+  for (const root of STATIC_ROOTS) {
+    const file = path.normalize(path.join(root, rel));
+    if (file.startsWith(root + path.sep) && serveFile(res, file)) return true;
+  }
+  return false;
+}
+
+function notFound(res: ServerResponse) {
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('Nicht gefunden');
+}
+
+/** /ABCDE – the address of a lobby (host screen and phones). */
+const LOBBY_PATH = /^\/[A-Za-z]{5}$/;
+
+export function createApp(role: 'player' | 'host', deps: Deps) {
+  const { config, media, i18n } = deps;
+  return async (req: IncomingMessage, res: ServerResponse) => {
+    try {
+      const url = new URL(req.url ?? '/', 'http://localhost');
+      const p = url.pathname;
+      const ip = clientIp(req, role === 'player' && config.trustProxy);
+      if (role === 'host' && !hostAllowed(ip, config.hostAllow)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('Der Host-Bereich ist nur im lokalen Netzwerk erreichbar.');
+        return;
+      }
+      if (req.method === 'GET' || req.method === 'HEAD') {
+        if (p === '/' || p === '/index.html' || LOBBY_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, role === 'host' ? 'host.html' : 'player.html'));
+        if (p === '/i18n.json') return sendJson(res, 200, i18n.bundle());
+        if (p === '/healthz') return sendJson(res, 200, { ok: true });
+        // songs only on the LAN-only host port
+        if (role === 'host' && p.startsWith('/media/songs/')) {
+          if (deps.music?.serve(req, res, p)) return;
+          return notFound(res);
+        }
+        if (p.startsWith('/media/')) {
+          if (media.serve(res, p)) return;
+          return notFound(res);
+        }
+        if (role === 'host' && p === '/api/host/qr.svg') {
+          const target = String(url.searchParams.get('url') || '').slice(0, 500);
+          const svg = await QRCode.toString(target, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#140c1c', light: '#ffffff' } });
+          res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' });
+          res.end(svg);
+          return;
+        }
+        const hostOnly = p === '/host.html' || p.startsWith('/js/host/');
+        if (!p.startsWith('/api/') && !(role === 'player' && hostOnly) && serveStatic(res, p)) return;
+      }
+      if (role === 'player' && p.startsWith('/api/')) return await playerApi(req, res, p, deps, ip, url.searchParams);
+      notFound(res);
+    } catch (e) {
+      const err = e as HttpError;
+      if (!err.status) console.error(e);
+      if (!res.headersSent) sendJson(res, err.status || 500, { error: err.status ? err.message : 'server_error' });
+      else res.end();
+    }
+  };
+}
+
+async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, deps: Deps, ip: string, query = new URLSearchParams()) {
+  const { auth, store, media } = deps;
+  const rooms = deps.rooms!;
+  const shop = deps.shop!;
+  // profile helpers work across all lobbies
+  const room = rooms;
+  const m = req.method;
+  const dev = auth.device(req);
+
+  if (p === '/api/me' && m === 'GET') {
+    // a device counts as signed in while the lobby it joined is open
+    const lobby = dev?.rec.room ? rooms.get(dev.rec.room) : null;
+    if (!dev || !lobby) return sendJson(res, 200, { authed: false });
+    dev.rec.lastSeen = Date.now();
+    const prof = store.profile(dev.rec.profileId);
+    return sendJson(res, 200, {
+      authed: true,
+      room: lobby.code,
+      profile: prof ? room.publicProfile(prof) : null,
+      emotes: media.emotes,
+      palette: PALETTE,
+    });
+  }
+
+  // demo mode: the games that can be watched (no login needed)
+  if (p === '/api/demo' && m === 'GET') return sendJson(res, 200, { games: deps.demos!.games() });
+
+  if (p === '/api/auth' && m === 'POST') {
+    if (auth.limited(ip)) return sendJson(res, 429, { error: 'too_many' });
+    const body = await readJson(req);
+    const code = String(body.code || '').toUpperCase().replace(/[^A-Z]/g, '');
+    const lobby = code && rooms.get(code);
+    if (!lobby) return sendJson(res, 403, { error: 'bad_code' });
+    if (dev) {
+      // the device switches to this lobby (a profile can only be in one lobby at a time)
+      if (dev.rec.room !== lobby.code && dev.rec.profileId) rooms.disconnectProfile(dev.rec.profileId, 4002, 'other_lobby');
+      dev.rec.room = lobby.code;
+      store.save();
+      return sendJson(res, 200, { ok: true, room: lobby.code });
+    }
+    return sendJson(res, 200, { ok: true, room: lobby.code }, { 'Set-Cookie': auth.issue(req, lobby.code) });
+  }
+
+  if (!dev) return sendJson(res, 401, { error: 'unauthorized' });
+  dev.rec.lastSeen = Date.now();
+  const prof = store.profile(dev.rec.profileId);
+
+  if (p === '/api/gallery' && m === 'GET') return sendJson(res, 200, { gallery: media.gallery });
+
+  if (p === '/api/profiles/free' && m === 'GET') {
+    const list = store.profiles()
+      .filter((x) => !room.isOnline(x.id) && x.id !== prof?.id && !x.vip)
+      .map((x) => room.publicProfile(x));
+    return sendJson(res, 200, { profiles: list });
+  }
+
+  if (p === '/api/profiles' && m === 'POST') {
+    const body = await readJson(req);
+    const name = cleanName(body.name);
+    if (!name) return sendJson(res, 400, { error: 'name_empty' });
+    if (store.findByName(name)) return sendJson(res, 409, { error: 'name_taken' });
+    const color = PALETTE.includes(body.color) ? body.color : PALETTE[0];
+    const created = store.createProfile({ name, color });
+    if (isBuild(body.build)) created.build = body.build;
+    store.bindDevice(dev.hash, created.id);
+    return sendJson(res, 200, { profile: room.publicProfile(created) });
+  }
+
+  if (p === '/api/profile/claim' && m === 'POST') {
+    const body = await readJson(req);
+    const target = store.profile(String(body.id || ''));
+    if (!target) return sendJson(res, 404, { error: 'not_found' });
+    // VIP profiles can only be taken with their PIN (POST /api/profile/vip)
+    if (target.vip) return sendJson(res, 403, { error: 'vip' });
+    if (room.isOnline(target.id)) return sendJson(res, 409, { error: 'taken' });
+    store.bindDevice(dev.hash, target.id);
+    return sendJson(res, 200, { profile: room.publicProfile(target) });
+  }
+
+  if (p === '/api/profile/vip' && m === 'POST') {
+    if (auth.limited(`vip:${ip}`)) return sendJson(res, 429, { error: 'too_many' });
+    const body = await readJson(req);
+    const target = store.findByName(cleanName(body.name));
+    // same answer for "unknown name" and "wrong PIN"
+    if (!target?.vip || !verifyPin(body.pin, target.vip)) return sendJson(res, 403, { error: 'bad_pin' });
+    if (room.isOnline(target.id)) room.disconnectProfile(target.id, 4001, 'vip_login');
+    store.bindDevice(dev.hash, target.id);
+    return sendJson(res, 200, { profile: room.publicProfile(target) });
+  }
+
+  if (!prof) return sendJson(res, 409, { error: 'no_profile' });
+
+  if (p === '/api/profile/release' && m === 'POST') {
+    store.bindDevice(dev.hash, null);
+    room.disconnectProfile(prof.id, 4001, 'released');
+    return sendJson(res, 200, { ok: true });
+  }
+
+  if (p === '/api/profile' && m === 'PATCH') {
+    const body = await readJson(req);
+    if (body.name !== undefined) {
+      const name = cleanName(body.name);
+      if (!name) return sendJson(res, 400, { error: 'name_empty' });
+      const other = store.findByName(name);
+      if (other && other.id !== prof.id) return sendJson(res, 409, { error: 'name_taken' });
+      prof.name = name;
+    }
+    if (body.color !== undefined && PALETTE.includes(body.color)) prof.color = body.color;
+    // body build: slim, normal or fat
+    if (isBuild(body.build)) prof.build = body.build;
+    store.save();
+    room.profileChanged(prof.id);
+    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+  }
+
+  // ?face=<emotion> sets the selfie for one emotion (happy, laughing, …), without it the normal face
+  const rawFace = query.get('face') || null;
+  const face = isFaceEmotion(rawFace) ? rawFace : null;
+  if (p.startsWith('/api/profile/image') || p === '/api/profile/gallery') {
+    if (rawFace && !face) return sendJson(res, 400, { error: 'bad_face' });
+  }
+
+  if (p === '/api/profile/image' && m === 'POST') {
+    const buf = await readBody(req, 6 * 1024 * 1024);
+    try {
+      await media.saveAvatar(prof, buf, face);
+    } catch {
+      return sendJson(res, 400, { error: 'bad_image' });
+    }
+    room.profileChanged(prof.id);
+    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+  }
+
+  if (p === '/api/profile/image' && m === 'DELETE') {
+    media.removeAvatar(prof, face);
+    room.profileChanged(prof.id);
+    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+  }
+
+  if (p === '/api/profile/gallery' && m === 'POST') {
+    const body = await readJson(req);
+    if (!media.useGallery(prof, String(body.id || ''), face)) return sendJson(res, 404, { error: 'not_found' });
+    room.profileChanged(prof.id);
+    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+  }
+
+  if (p === '/api/profile/details' && m === 'GET') return sendJson(res, 200, room.profileDetails(prof));
+
+  // ------------------------------------------------------------ accessory shop & titles
+  if (p === '/api/shop' && m === 'GET') return sendJson(res, 200, shop.listing(prof));
+
+  if (p === '/api/profile/equip' && m === 'POST') {
+    const body = await readJson(req);
+    const err = shop.equip(prof, String(body.slot || ''), body.id === null || body.id === undefined ? null : String(body.id));
+    if (err) return sendJson(res, err === 'locked' ? 403 : 400, { error: err });
+    store.save();
+    room.profileChanged(prof.id);
+    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+  }
+
+  if (p === '/api/profile/title' && m === 'POST') {
+    const body = await readJson(req);
+    const err = shop.setTitle(prof, body.key === null || body.key === undefined ? null : String(body.key));
+    if (err) return sendJson(res, 403, { error: err });
+    store.save();
+    room.profileChanged(prof.id);
+    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+  }
+
+  return sendJson(res, 404, { error: 'not_found' });
+}

@@ -1,0 +1,183 @@
+/**
+ * Server-side types: the stored data, the shared services (`deps`) and the game module contract.
+ * Types only – nothing in here exists at runtime.
+ */
+import type { WebSocket } from 'ws';
+import type { Config } from './config.ts';
+import type { Store } from './store.ts';
+import type { Media } from './media.ts';
+import type { I18n, Translate } from './i18n.ts';
+import type { Auth } from './auth.ts';
+import type { Shop } from './shop.ts';
+import type { MusicLibrary } from './music.ts';
+import type { RoomManager } from './rooms.ts';
+import type { DemoManager } from './demo.ts';
+import type { AchievementDef } from './achievements.ts';
+import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
+import type { GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
+
+export type { GamePart, GameTypes, HostMsg } from '../shared/protocol.ts';
+
+// ------------------------------------------------------------------ stored data (data/db.json)
+
+export interface PinHash {
+  salt: string;
+  hash: string;
+}
+
+/** Per-game stats of a profile: played, won and whatever the game counts (`ctx.stat`). */
+export type GameStats = { played: number; won: number; [key: string]: number };
+
+export interface Profile {
+  id: string;
+  name: string;
+  color: string;
+  /** version of the profile picture (0 = none) */
+  image: number;
+  /** versions of the emotion selfies */
+  faces?: Partial<Record<FaceEmotion, number>>;
+  equip?: Partial<Record<Slot, string>>;
+  title?: string;
+  build?: Build;
+  /** VIP profiles are protected by a PIN */
+  vip?: PinHash;
+  gold?: number;
+  owned?: string[];
+  createdAt: number;
+  stats: { gamesPlayed: number; gamesWon: number; games: Record<string, GameStats> };
+  achievements: Record<string, { at: number; count: number }>;
+}
+
+export interface Device {
+  profileId: string | null;
+  /** the lobby the device entered the code for */
+  room: string | null;
+  createdAt: number;
+  lastSeen: number;
+}
+
+export interface DbData {
+  version: number;
+  profiles: Record<string, Profile>;
+  /** sha256(device token) → device */
+  devices: Record<string, Device>;
+  /** persistent storage of each game (`ctx.data()`) */
+  gameData: Record<string, Record<string, any>>;
+}
+
+// ------------------------------------------------------------------ services
+
+/** The shared services every room, route and game can use. */
+export interface Deps {
+  config: Config;
+  store: Store;
+  media: Media;
+  i18n: I18n;
+  auth: Auth;
+  games: Map<string, GameDef>;
+  achievements: Map<string, AchievementDef>;
+  shop?: Shop;
+  music?: MusicLibrary;
+  rooms?: RoomManager;
+  demos?: DemoManager;
+}
+
+// ------------------------------------------------------------------ websockets
+
+/** A websocket plus what the server remembers about it. */
+export type Socket = WebSocket & {
+  isAlive?: boolean;
+  /** host sockets: the Host header (for the join URL) */
+  hostHeader?: string;
+  /** player sockets: the profile */
+  pid?: string;
+  /** idle detection (see RoomManager.sweep) */
+  lastHb?: number;
+  hiddenSince?: number | null;
+};
+
+/** A player socket (always has a profile). */
+export type PlayerSocket = Socket & { pid: string };
+
+// ------------------------------------------------------------------ game modules
+
+
+/** The API a game module gets from its room. */
+export interface GameCtx<G = {}> {
+  gameId: string;
+  t: Translate;
+  config: Config;
+  music?: MusicLibrary;
+  disposed: boolean;
+  participants(): string[];
+  isOnline(pid: string): boolean;
+  onlineParticipants(): string[];
+  profile(pid: string): PublicProfile | null;
+  /** Set the current TV view (re-sent on reconnect). */
+  host(data: GamePart<G, 'host'>): void;
+  /** Set the view of one phone. */
+  player(pid: string, data: GamePart<G, 'player'>): void;
+  allPlayers(fn: (pid: string) => GamePart<G, 'player'>): void;
+  /** Fire-and-forget event to the TV (e.g. sounds). */
+  hostEvent(data: GamePart<G, 'hostEvent'>): void;
+  /** Fire-and-forget event to one phone (e.g. live drawing strokes). */
+  playerEvent(pid: string, data: GamePart<G, 'playerEvent'>): void;
+  /** Fire-and-forget event to every connected phone (players and audience). */
+  broadcastEvent(data: GamePart<G, 'playerEvent'>): void;
+  audienceMembers(): string[];
+  isAudience(pid: string): boolean;
+  /** Set the view of all audience phones (game modules opt in with `audience: true`). */
+  audience(data: GamePart<G, 'audience'>): void;
+  teams(): Team[];
+  teamOf(pid: string): number | null;
+  /** A timer that is cleared when the game ends; returns a cancel function. */
+  timer(ms: number, fn: () => void): () => void;
+  unlock(pid: string, achId: string): void;
+  stat(pid: string, key: string, n?: number): void;
+  getStat(pid: string, key: string): number;
+  /** Persistent per-game storage (e.g. recently asked questions). */
+  data(): Record<string, any>;
+  save(): void;
+  /** End the game → podium. `teams`: [{ id, score }] for team games. */
+  finish(ranking: RankingInput[], extra?: { teams?: { id: number; score: number }[] }): void;
+  dispose(): void;
+}
+
+/** A running game. */
+export interface GameInstance<G = {}> {
+  start(): void;
+  onPlayer?(pid: string, msg: GamePart<G, 'playerMsg'>): void;
+  onHost?(msg: HostMsg<G>): void;
+  onAudience?(pid: string, msg: GamePart<G, 'playerMsg'>): void;
+  /** A late joiner; return false → they watch. */
+  onJoin?(pid: string): boolean | void;
+  onLeave?(pid: string): void;
+  onReconnect?(pid: string): void;
+  dispose?(): void;
+}
+
+export interface GameAchievement {
+  id: string;
+  icon: string;
+  secret?: boolean;
+}
+
+/** A game module (server/games/<id>/index.ts). */
+export interface GameDef<S = any, G = any> {
+  id: string;
+  /** emoji, rendered as pixel art */
+  icon: string;
+  minPlayers: number;
+  maxPlayers: number;
+  teams?: TeamRule;
+  /** watching phones get their own view (`ctx.audience`) */
+  audience?: boolean;
+  achievements?: GameAchievement[];
+  /** keys of profile.stats.games.<id> shown in the profile */
+  stats?: string[];
+  settingsSchema(deps: Deps): SchemaField[] | Promise<SchemaField[]>;
+  create(ctx: GameCtx<G>, settings: S): GameInstance<G>;
+}
+
+/** Normalized settings as the game receives them. */
+export type { Settings };

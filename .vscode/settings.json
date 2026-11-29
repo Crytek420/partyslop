@@ -1,0 +1,6 @@
+{
+  // VS Code's own TypeScript provides the editor features (the project builds with TypeScript 7,
+  // whose package has no tsserver for the editor). The compiled browser code is not source.
+  "search.exclude": { "dist": true },
+  "files.watcherExclude": { "**/dist/**": true }
+}

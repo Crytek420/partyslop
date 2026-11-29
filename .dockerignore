@@ -1,7 +1,10 @@
 node_modules
+dist
 data
 mounts
 .git
 .github
-test
+.vscode
+.devcontainer
+.claude
 *.md

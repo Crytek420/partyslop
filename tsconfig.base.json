@@ -1,0 +1,15 @@
+{
+  // Options shared by the Node side (tsconfig.json) and the browser side (client/tsconfig.json).
+  "compilerOptions": {
+    "target": "es2023",
+    "strict": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    // Node runs server .ts files by stripping types: only syntax that can simply be erased.
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}

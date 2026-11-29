@@ -1,0 +1,358 @@
+/**
+ * The contract between server, TV (host) and phones (players): what the server sends, what the
+ * clients send back. Types only – nothing in here exists at runtime.
+ *
+ * Game specific data (the `data` of game views and events) is described per game in
+ * shared/games/<id>.ts.
+ */
+import type { Build, Emotion, FaceEmotion, Item, Pose, Slot } from './items.ts';
+
+export type Phase = 'lobby' | 'game' | 'podium' | 'stats';
+
+// ------------------------------------------------------------------ profiles
+
+export interface Title {
+  key: string;
+  text: string;
+  icon: string;
+}
+
+/** What everybody may see of a profile. */
+export interface PublicProfile {
+  id: string;
+  name: string;
+  color: string;
+  /** profile picture (null = pixel face) */
+  avatar: string | null;
+  /** selfies per emotion (optional, fall back to `avatar`) */
+  faces: Partial<Record<FaceEmotion, string>>;
+  equip: Partial<Record<Slot, string>>;
+  title: Title | null;
+  build: Build;
+  vip: boolean;
+}
+
+/** A player in the lobby list. */
+export interface RoomPlayer extends PublicProfile {
+  online: boolean;
+  playing: boolean;
+  watching: boolean;
+  team: number | null;
+}
+
+/** A profile in the host's admin list. */
+export interface AdminProfile extends PublicProfile {
+  online: boolean;
+  gamesPlayed: number;
+  gamesWon: number;
+  devices: number;
+}
+
+export interface StatLine {
+  label: string;
+  value: number;
+  game?: string;
+  icon?: string;
+}
+
+export interface AchievementInfo {
+  key: string;
+  icon: string;
+  name: string;
+  desc: string;
+  /** unlocked for the first time */
+  first?: boolean;
+  count?: number;
+}
+
+export interface ProfileAchievement extends AchievementInfo {
+  unlocked: boolean;
+  count: number;
+  at: number | null;
+  game: string | null;
+}
+
+export interface ProfileDetails {
+  profile: PublicProfile;
+  stats: StatLine[];
+  achievements: ProfileAchievement[];
+}
+
+// ------------------------------------------------------------------ lobby
+
+/** Team settings of a game module: `teams: { min, max, minPerTeam }`. */
+export interface TeamRule {
+  min?: number;
+  max?: number;
+  minPerTeam?: number;
+}
+
+export interface GameInfo {
+  id: string;
+  icon: string;
+  name: string;
+  tagline: string;
+  minPlayers: number;
+  maxPlayers: number;
+  teams: TeamRule | null;
+  audience: boolean;
+}
+
+export interface TeamRef {
+  id: number;
+  name: string;
+  color: string;
+}
+
+export interface Team extends TeamRef {
+  members: string[];
+}
+
+export interface TeamsInfo {
+  enabled: boolean;
+  count: number;
+  min: number;
+  max: number;
+  list: TeamRef[];
+  /** pid → team index */
+  of: Record<string, number>;
+}
+
+export interface Emote {
+  id: string;
+  type: 'emoji' | 'img';
+  /** emoji emotes */
+  value?: string;
+  /** image emotes */
+  name?: string;
+  url?: string;
+  /** the avatar acts it out on the TV */
+  emotion: Emotion | null;
+}
+
+// ------------------------------------------------------------------ game settings
+
+export interface SettingOption {
+  value: string;
+  label: string;
+  icon?: string;
+  desc?: string;
+  count?: number;
+  custom?: boolean;
+  errors?: number;
+  badge?: string;
+  badgeTitle?: string;
+}
+
+export type SchemaField =
+  | { key: string; type: 'number'; min: number; max: number; step?: number; default: number; unit?: string }
+  | { key: string; type: 'multi'; options: SettingOption[]; default: string[] }
+  | { key: string; type: 'select'; options: SettingOption[]; default: string }
+  | { key: string; type: 'bool'; default: boolean }
+  | { key: string; type: 'info'; text: string; icon?: string; warn?: boolean };
+
+export type SettingValue = number | string | boolean | string[];
+export type Settings = Record<string, SettingValue>;
+
+// ------------------------------------------------------------------ results
+
+/** What a game reports when it ends (`ctx.finish`). */
+export interface RankingInput {
+  id: string;
+  score: number;
+  /** own ranks (e.g. elimination order); otherwise ranked by score */
+  rank?: number;
+  /** score text, e.g. "1.200 Chips" */
+  label?: string;
+}
+
+export interface RankEntry {
+  id: string;
+  score: number;
+  rank: number;
+  pose: Pose;
+  label?: string;
+}
+
+export interface TeamResult extends TeamRef {
+  score: number;
+}
+
+export interface StatsCard {
+  id: string;
+  rank: number;
+  score: number;
+  label?: string;
+  stats: StatLine[];
+  earned: AchievementInfo[];
+}
+
+// ------------------------------------------------------------------ views
+
+/** A view that a game module sets (`data` is game specific). */
+export interface GameView<D = unknown> {
+  screen: 'game';
+  game: string;
+  data: D;
+}
+
+export type HostView =
+  | { screen: 'loading' }
+  | GameView
+  | { screen: 'podium'; gameId: string; ranking: RankEntry[]; noWinner: boolean; teams: TeamResult[] | null }
+  | { screen: 'stats'; cards: StatsCard[] };
+
+export type PlayerView =
+  | { screen: 'lobby' }
+  | { screen: 'spectate'; audience?: boolean }
+  | (GameView & { audience?: boolean })
+  | {
+      screen: 'result';
+      rank: number;
+      score: number;
+      label?: string;
+      total: number;
+      pose: Pose;
+      noWinner: boolean;
+      earned: AchievementInfo[];
+    };
+
+// ------------------------------------------------------------------ game types
+
+/**
+ * What a game sends and receives. A game declares the parts it uses, e.g.
+ *   type PokerTypes = { host: PokerHostView; player: PokerPlayerView; playerMsg: PokerMsg };
+ * and gets a typed `ctx` (server: GameCtx<PokerTypes>) and typed screens on the client.
+ */
+export interface GameTypes {
+  /** the TV view (`ctx.host`) */
+  host: unknown;
+  /** a phone view (`ctx.player`) */
+  player: unknown;
+  /** the view of watching phones (`ctx.audience`) */
+  audience: unknown;
+  /** fire-and-forget events to the TV (`ctx.hostEvent`) */
+  hostEvent: unknown;
+  /** fire-and-forget events to phones (`ctx.playerEvent`, `ctx.broadcastEvent`) */
+  playerEvent: unknown;
+  /** what phones send (`onPlayer` / `onAudience`) */
+  playerMsg: unknown;
+  /** what the TV sends (`onHost`) */
+  hostMsg: unknown;
+}
+
+/** The type of one part of a game's GameTypes (unknown if the game doesn't declare it). */
+export type GamePart<G, K extends keyof GameTypes> = K extends keyof G ? G[K] : unknown;
+
+/** Messages from the TV to a game: its own ones plus "Weiter". */
+export type HostMsg<G> = (G extends { hostMsg: infer M } ? M : never) | { a: 'next' };
+
+// ------------------------------------------------------------------ messages: server → clients
+
+/** The server adds its clock to every message (clients sync timers with it). */
+type Stamped<T> = T & { now: number };
+
+export interface HostRoomMsg {
+  t: 'room';
+  code: string;
+  joinUrl: string;
+  phase: Phase;
+  gameId: string | null;
+  selectedGame: string;
+  players: RoomPlayer[];
+  games: GameInfo[];
+  teams: TeamsInfo;
+  emotes: Emote[];
+}
+
+export interface PlayerRoomMsg {
+  t: 'room';
+  phase: Phase;
+  gameId: string | null;
+  selectedGame: string;
+  selectedName: string;
+  players: RoomPlayer[];
+  teams: TeamsInfo;
+  /** VIP phones: what the TV lobby shows (remote control) */
+  vip?: { code: string; games: GameInfo[]; canAgain: boolean };
+}
+
+export interface GameEventMsg<D = unknown> {
+  t: 'gameEvent';
+  game: string;
+  data: D;
+}
+
+export type ErrorMsg = { t: 'error'; key: string; params?: Record<string, string | number> };
+export type AchievementMsg = { t: 'achievement'; pid?: string; ach: AchievementInfo };
+
+export type ServerToHost = Stamped<
+  | HostRoomMsg
+  | { t: 'view'; view: HostView | null }
+  | { t: 'joined'; pid: string }
+  | SettingsMsg
+  | { t: 'settingsChanged'; gameId: string }
+  | { t: 'profiles'; list: AdminProfile[] }
+  | { t: 'emote'; id: string; pid: string }
+  | { t: 'remote'; cmd: 'music' | 'sfx' | 'wake' }
+  /** demo mode (the viewer is a host screen) */
+  | { t: 'demo'; gameId: string; endsAt: number }
+  | { t: 'demoEnd'; reason: string }
+  | ErrorMsg
+  | AchievementMsg
+  | GameEventMsg
+>;
+
+export type SettingsMsg = { t: 'settings'; gameId: string; schema: SchemaField[]; values: Settings | null };
+
+export type ServerToPlayer = Stamped<
+  | PlayerRoomMsg
+  | { t: 'view'; view: PlayerView }
+  /** VIP phones: the settings of a game (remote control) */
+  | SettingsMsg
+  | ErrorMsg
+  | AchievementMsg
+  | GameEventMsg
+>;
+
+// ------------------------------------------------------------------ messages: clients → server
+
+/** Game specific messages carry `t: 'game'` plus whatever the game module expects. */
+export type GameMsg = { t: 'game'; [key: string]: unknown };
+
+export type HostToServer =
+  | { t: 'settings'; gameId: string }
+  | { t: 'select'; gameId: string }
+  | { t: 'start'; gameId: string; settings?: Settings }
+  | { t: 'again' | 'next' | 'lobby' | 'abort' | 'newCode' | 'closeLobby' | 'profiles' | 'revokeAll' | 'shuffleTeams' }
+  | { t: 'deleteProfile' | 'kick'; id: string }
+  | { t: 'setVip'; id: string; pin: string | null }
+  | { t: 'teamCount'; n: number }
+  | { t: 'setTeam'; pid: string; team: number }
+  | GameMsg;
+
+export type PlayerToServer =
+  | { t: 'hb'; v: boolean }
+  | { t: 'emote'; id: string }
+  | { t: 'team'; team: number }
+  | { t: 'watch'; on: boolean }
+  | { t: 'vip'; cmd: HostToServer | { t: 'music' | 'sfx' } }
+  | GameMsg;
+
+// ------------------------------------------------------------------ shop
+
+export interface ItemLock {
+  reason: 'achievement' | 'price';
+  key?: string;
+  name?: string;
+  price?: number;
+}
+
+export interface ShopListing {
+  slots: readonly Slot[];
+  gold: number;
+  items: (Omit<Item, 'art'> & { lock: ItemLock | null })[];
+  equip: Partial<Record<Slot, string>>;
+  titles: Title[];
+  title: string | null;
+}

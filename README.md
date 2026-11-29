@@ -37,7 +37,7 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
 - **Accessory shop** in the profile editor: hats, glasses, outfits (six-pack, knight armour,
   fast-food uniform, pastor, straitjacket …), capes and boots, plus **titles**
   (any unlocked achievement shown under the name). Everything is free for now – items already
-  support a gold price and achievement unlocks (`server/shop.js`). Own pixel art: see below.
+  support a gold price and achievement unlocks (`server/shop.ts`). Own pixel art: see below.
 - **Stats & achievements** per profile, defined by each game. Shown on the phone (profile
   icon top right) and after every game.
 - **Emote spam**: players tap emojis that float up on the host screen. Configurable emoji
@@ -284,7 +284,7 @@ Put PNG images (transparent background) into `/content/shop/hut/`, `brille/`, `k
 outfits 18×15 (drawn over the torso), capes 26×24, boots 9×6 avatar pixels – one image pixel is one avatar pixel, so draw them that small for crisp
 results) and appear in every profile's shop. The file name is the item name. Boots are drawn for
 the left foot (toe pointing left) and mirrored for the right one. Built-in items are pixel art in
-[`public/js/common/items.js`](public/js/common/items.js).
+[`shared/items.ts`](shared/items.ts).
 
 ## VIP remote control
 
@@ -304,42 +304,78 @@ the left foot (toe pointing left) and mirrored for the right one. Built-in items
 
 ## Development
 
+Everything is TypeScript (strict). Node ≥ 24 runs the server's `.ts` files directly (type
+stripping – no compile step for the server); the browser code is compiled with plain `tsc` (no
+bundler) to ES modules in `dist/web`. The only additions for TypeScript are three dev
+dependencies: `typescript`, `@types/node`, `@types/ws`.
+
 ```bash
 npm install
-npm run dev          # node --watch, uses ./data and ./mounts/* as volumes
-npm test             # unit tests + end-to-end test (real server, simulated phones)
+npm run dev          # server with --watch + browser code compiled on every change
+npm run build        # type-check everything, compile the browser code
+npm test             # build + unit tests + end-to-end tests (real server, simulated phones)
 
-# simulated players for testing without phones:
-node scripts/bots.js <ROOMCODE> 5
+# simulated players for testing without phones (code = the TV's address /ABCDE):
+node scripts/bots.ts <CODE> 5
 ```
 
-Without Node installed locally:
-`docker run --rm -it -v "$PWD":/app -w /app -p 8080:8080 -p 8081:8081 node:22-slim sh -c "npm install && npm run dev"`
+Server code uses only TypeScript syntax that can simply be erased (no `enum`, `namespace` or
+constructor parameter properties – `erasableSyntaxOnly` enforces it). Server and test imports
+end in `.ts`; browser imports use the URLs they are served at (`/js/common/dom.js`,
+`/shared/items.js`), which `client/tsconfig.json` maps to the sources.
+
+### VS Code & debugging
+
+Without Node on the host: open the folder in VS Code and run **Dev Containers: Reopen in
+Container** (`.devcontainer/`, Node 24). Then (or with a local Node 24):
+
+- **F5 → "Server"**: the server with breakpoints in `server/` and `shared/` (restarts on changes,
+  the browser code is compiled in the background).
+- **"TV (Chrome)" / "Phone (Chrome)"**: Chrome with breakpoints in `client/` (source maps).
+- **"Server + TV"**: both at once. **"Bots"**: simulated players. **"Tests: …"**: all tests or
+  the open test file.
+
+Editor features come from VS Code's own TypeScript (the TypeScript 7 package that builds the
+project ships no language server for the editor).
+
+Without VS Code and without Node:
+`docker run --rm -it -v "$PWD":/app -w /app -p 8080:8080 -p 8081:8081 node:24-slim sh -c "npm install && npm run dev"`
 
 ### Project layout
 
 ```
 server/            Node.js server (no framework): HTTP, WebSockets (ws), JSON store
-  room.js          room / game orchestration, teams, audience, VIP, achievements, results
-  content.js       loader for the *.txt content files (shared by all games)
-  text.js          cleaning, profanity filter and forgiving matching of typed answers
-  cards.js         decks, hands and cheat tracking for card games
-  geo.js           pixel maps (Natural Earth) and distances for Kartenraten
-  wikiimg.js       cached Wikipedia pictures (faces, photos)
-  games/base.js    base class for round based games (timers, scores)
+  types.ts         stored data, services (deps) and the game module contract (GameDef, GameCtx)
+  room.ts          room / game orchestration, teams, audience, VIP, achievements, results
+  rooms.ts         all lobbies, idle detection, closing lobbies
+  content.ts       loader for the *.txt content files (shared by all games)
+  text.ts          cleaning, profanity filter and forgiving matching of typed answers
+  cards.ts         decks, hands and cheat tracking for card games
+  geo.ts           pixel maps (Natural Earth) and distances for Kartenraten
+  wikiimg.ts       cached Wikipedia pictures (faces, photos)
+  games/base.ts    base class for round based games (timers, scores)
   games/<id>/      server side of each game (+ i18n/<lang>.json)
-public/            static frontend (vanilla ES modules, no build step)
+shared/            code and types for server and browser
+  protocol.ts      every websocket message, view and profile (types only)
+  games/<id>.ts    the views, events and messages of each game (types only)
+  items.ts         shop items and avatar constants
+  draw-core.ts     drawing operations (Kritzeln)
+client/            browser code (compiled to dist/web, served as /js/… and /games/…)
   js/common/       pixel renderer (avatars, crown, emoji), chiptune engine, websocket, i18n,
-                   ui.js (screens, timers, intros, standings), drawing pad, cards, text input, settings form
+                   ui.ts (screens, timers, intros, standings), api.ts (what game screens get),
+                   drawing pad, cards, text input, settings form
   js/host/         host screen: lobby, podium, stats
   js/player/       phone app: auth, profiles, selfie editor, emote bar
-  games/<id>/      host.js + player.js (+ css) of each game
+  games/<id>/      host.ts + player.ts of each game
+public/            static files: HTML, CSS (incl. games/<id>/*.css), images
+types/             declarations for the untyped bits of packages (qrcode)
 questions/         built-in question sets
 songs/             built-in song lists
 figures/           built-in „Wer bin ich?“ figures
 content/           built-in content of the newer games (one folder per game)
 i18n/              core translations
 test/              node:test unit + e2e tests
+scripts/           bots.ts (simulated players), dev.ts (npm run dev)
 ```
 
 ### Adding a game
@@ -357,7 +393,7 @@ Question sets are content and stay in their own language.
 
 ## CI / Docker image
 
-`.github/workflows/docker.yml` runs the tests on every push/PR and publishes a multi-arch image
+`.github/workflows/docker.yml` runs the type check and the tests on every push/PR and publishes a multi-arch image
 (amd64 + arm64, so it runs on a Raspberry Pi/NAS) to GHCR:
 
 - `ghcr.io/teasit/partypack:main` on each commit to `main`

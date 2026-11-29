@@ -4,14 +4,16 @@
   "private": true,
   "description": "Selbst gehostete Party-Minispiele: Host-Bildschirm im Browser, Smartphones als Controller.",
   "type": "module",
-  "main": "server/index.js",
+  "main": "server/index.ts",
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "node --watch server/index.js",
-    "test": "node --test --test-concurrency=1 test/*.test.js"
+    "build": "tsc -p . && tsc -p test && tsc -p client",
+    "typecheck": "tsc -p . && tsc -p test && tsc -p client --noEmit",
+    "start": "node server/index.ts",
+    "dev": "node scripts/dev.ts",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.ts"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.1.0",
@@ -20,5 +22,10 @@
     "sharp": "^0.34.0",
     "world-atlas": "^2.0.2",
     "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
   }
 }

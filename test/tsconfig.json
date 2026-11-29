@@ -1,0 +1,10 @@
+{
+  // Tests: strict like the rest, except that parameters may stay untyped – the tests poke at raw
+  // JSON from the server (see Msg in helpers.ts), and annotating every callback with `any` would
+  // only add noise.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": false
+  },
+  "include": ["."]
+}

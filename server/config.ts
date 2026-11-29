@@ -1,0 +1,67 @@
+import path from 'node:path';
+
+const env = process.env;
+const list = (v: string | undefined, d: string) => String(v ?? d).split(',').map((s) => s.trim()).filter(Boolean);
+const int = (v: string | undefined, d: number) => (Number.isFinite(parseInt(v ?? '', 10)) ? parseInt(v ?? '', 10) : d);
+/** Custom content of the newer games: one folder with a sub folder per game. */
+const contentDir = path.resolve(env.CONTENT_DIR || 'mounts/content');
+
+export const config = {
+  /** Port for players (smartphones). May be exposed to the internet. */
+  playerPort: int(env.PLAYER_PORT, 8080),
+  /** Port for the host screen / admin. Keep this LAN-only. */
+  hostPort: int(env.HOST_PORT, 8081),
+  /** Public base URL players use to join, e.g. https://party.example.com (used for QR code). */
+  publicUrl: (env.PUBLIC_URL || '').replace(/\/+$/, ''),
+  /** If PUBLIC_URL is not set: the player port as reachable from the LAN (when docker maps it differently). */
+  publicPlayerPort: int(env.PUBLIC_PLAYER_PORT, 0),
+  /** UI language (translation file in /i18n). */
+  lang: env.GAME_LANG || 'de',
+  dataDir: path.resolve(env.DATA_DIR || 'data'),
+  questionsDir: path.resolve(env.QUESTIONS_DIR || 'mounts/questions'),
+  galleryDir: path.resolve(env.AVATARS_DIR || 'mounts/avatars'),
+  emotesDir: path.resolve(env.EMOTES_DIR || 'mounts/emotes'),
+  /** Downloaded songs + library.json (Song Quiz). Local audio files can be placed here too. */
+  musicDir: path.resolve(env.MUSIC_DIR || 'mounts/music'),
+  /** Custom figure files for "Wer bin ich?" (*.txt, images next to them). */
+  figuresDir: path.resolve(env.FIGURES_DIR || 'mounts/figures'),
+  /** Look up faces of "Wer bin ich?" figures on Wikipedia (cached in <dataDir>/cache/faces). */
+  faceLookup: env.FACE_LOOKUP !== '0' && env.FACE_LOOKUP !== 'false',
+  contentDir,
+  /** Lügenbaron questions, Preisfieber products, Kartenraten places, Kritzeln words, Wortverbot cards, Pointen Duell prompts (*.txt). */
+  bluffDir: path.join(contentDir, 'luegenbaron'),
+  pricesDir: path.join(contentDir, 'preisfieber'),
+  placesDir: path.join(contentDir, 'kartenraten'),
+  wordsDir: path.join(contentDir, 'kritzeln'),
+  tabooDir: path.join(contentDir, 'wortverbot'),
+  quipDir: path.join(contentDir, 'pointenduell'),
+  /** Custom song lists (*.txt). */
+  songsDir: path.resolve(env.SONGS_DIR || 'mounts/songs'),
+  /** download | stream | auto (download, fall back to the YouTube embed) */
+  musicMode: (['download', 'stream', 'auto'] as const).find((m) => m === env.MUSIC_MODE) ?? 'auto',
+  /** Download all songs of all lists in the background on start. */
+  musicPreload: env.MUSIC_PRELOAD !== '0' && env.MUSIC_PRELOAD !== 'false',
+  ytdlp: env.YTDLP_PATH || 'yt-dlp',
+  /** Netscape cookies.txt of a (Premium) YouTube account – optional. */
+  ytdlpCookies: path.resolve(env.YTDLP_COOKIES || 'mounts/config/youtube-cookies.txt'),
+  /** Extra yt-dlp arguments, space separated. */
+  ytdlpArgs: env.YTDLP_ARGS || '',
+  /** Run "yt-dlp -U" on start (YouTube changes often). */
+  ytdlpUpdate: env.YTDLP_UPDATE === '1' || env.YTDLP_UPDATE === 'true',
+  /** Comma separated list of emoji emotes. */
+  emotes: list(env.EMOTES, '😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀'),
+  /** Seconds without a heartbeat after which a phone leaves the lobby (0 = never). */
+  idleTimeout: int(env.IDLE_TIMEOUT, 30),
+  /** Seconds in the background (app hidden) after which a phone leaves the lobby (0 = never). */
+  awayTimeout: int(env.AWAY_TIMEOUT, 120),
+  /** Demo mode on the join page (bots play a short demo of a game). DEMO=0 switches it off. */
+  demo: env.DEMO !== '0' && env.DEMO !== 'false',
+  /** Demo starts per minute and IP. */
+  demoStarts: int(env.DEMO_STARTS, 8),
+  /** Who may access the host port: "private" (LAN ranges), "any", or comma separated IPs/CIDRs (may include "private"). */
+  hostAllow: list(env.HOST_ALLOW, 'private'),
+  /** Trust X-Forwarded-For / X-Forwarded-Proto from a reverse proxy in front of the player port. */
+  trustProxy: env.TRUST_PROXY === '1' || env.TRUST_PROXY === 'true',
+};
+
+export type Config = typeof config;

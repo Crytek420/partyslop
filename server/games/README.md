@@ -1,21 +1,68 @@
 # Writing a game
 
-A game consists of three parts:
+A game consists of four parts:
 
 ```
-server/games/<id>/index.js        game logic (authoritative, runs on the server)
+shared/games/<id>.ts              the contract: views, events and messages (types only)
+server/games/<id>/index.ts        game logic (authoritative, runs on the server)
 server/games/<id>/i18n/de.json    texts: name, tagline, settings.*, ach.*, stats.*, …
-public/games/<id>/host.js         renders the TV screen
-public/games/<id>/player.js       renders the phone controller
+client/games/<id>/host.ts         renders the TV screen
+client/games/<id>/player.ts       renders the phone controller
+public/games/<id>/<id>.css        styles (optional)
 ```
 
-Register the server module in `server/games/index.js`. That's it: the lobby, settings form,
+Register the server module in `server/games/index.ts`. That's it: the lobby, settings form,
 podium (with poses + crown), stats screen, achievements and emotes are provided by the core.
+
+## The contract
+
+Everything the server sends to the screens and back is described once, in
+`shared/games/<id>.ts`. Server and browser both import it, so a renamed field is a build error
+on both sides.
+
+```ts
+export type DrawingHostView =
+  | { screen: 'intro'; key: string; endsAt: number; rounds: number }
+  | { screen: 'vote'; key: string; drawings: { pid: string; likes: number }[] };
+
+export type DrawingPlayerView =
+  | { screen: 'intro'; key: string }
+  | { screen: 'vote'; key: string; voted: boolean };
+
+export type DrawingTypes = {
+  host: DrawingHostView;          // ctx.host(…)
+  player: DrawingPlayerView;      // ctx.player(…) / ctx.allPlayers(…)
+  hostEvent: { e: 'liked'; pid: string };   // ctx.hostEvent(…)
+  playerMsg: { a: 'like'; pid: string };    // what the phone sends (onPlayer)
+  // optional: audience, playerEvent, hostMsg
+};
+```
+
+Views are plain JSON. Give each view a `screen` and a `key` that changes whenever the screen
+should be rebuilt (e.g. `q3`), and keep it the same for updates of the same screen.
 
 ## Server module
 
-```js
-export default {
+```ts
+import { RoundGame } from '../base.ts';
+import type { GameDef } from '../../types.ts';
+import type { DrawingTypes } from '../../../shared/games/drawing.ts';
+
+interface DrawingSettings {
+  rounds: number;
+}
+
+class Drawing extends RoundGame<DrawingTypes, DrawingSettings> {
+  override start() {
+    this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + 10_000, rounds: this.s.rounds });
+  }
+
+  onPlayer(pid: string, msg: DrawingTypes['playerMsg']) {
+    // msg comes from a phone: check every field before using it
+  }
+}
+
+const drawing: GameDef<DrawingSettings, DrawingTypes> = {
   id: 'drawing',
   icon: '🎨',               // emoji, rendered as pixel art
   minPlayers: 3,
@@ -24,62 +71,93 @@ export default {
   stats: ['likes'],         // keys of profile.stats.games.<id> shown in the profile (i18n: stats.<key>)
 
   // Settings shown in the lobby. Types: number {min,max,step,default,unit}, multi {options,default},
-  // select {options,default}, info {text,warn} (display only). deps = { config, music, i18n, … }
+  // select {options,default}, bool {default}, info {text,warn} (display only).
   async settingsSchema({ config }) {
     return [{ key: 'rounds', type: 'number', min: 1, max: 10, step: 1, default: 3 }];
   },
 
   create(ctx, settings) {
-    return {
-      start() {},                 // called once after creation
-      onPlayer(pid, msg) {},      // msg = whatever the phone sent with api.send({...})
-      onHost(msg) {},             // {a:'next'} when the host presses "Weiter"
-      onJoin(pid) { return true; },  // late joiner; return false → spectator
-      onLeave(pid) {},
-      dispose() {},
-    };
+    return new Drawing(ctx, settings);
   },
 };
+export default drawing;
 ```
 
-### `ctx` API
+A game instance (`GameInstance` in `server/types.ts`) has `start()` and optionally
+`onPlayer(pid, msg)`, `onHost(msg)` (`{ a: 'next' }` when the host presses "Weiter"),
+`onAudience(pid, msg)`, `onJoin(pid)` (late joiner; return false → spectator), `onLeave(pid)`,
+`onReconnect(pid)` and `dispose()`. `RoundGame` (`games/base.ts`) adds one pending step at a time
+(`after(ms, fn)`, skipped by "Weiter"), scores and tie-aware standings.
+
+The server runs its TypeScript directly (Node type stripping): only syntax that can simply be
+erased – no `enum`, `namespace` or constructor parameter properties.
+
+### `ctx` API (`GameCtx<DrawingTypes>`)
 
 | | |
 |-|-|
 | `ctx.host(data)` | Set the current host view (sent to all host screens, re-sent on reconnect) |
 | `ctx.player(pid, data)` / `ctx.allPlayers(pid => data)` | Set the view of one/all players |
+| `ctx.audience(data)` | Set the view of watching phones (`audience: true` in the game definition) |
 | `ctx.hostEvent(data)` | Fire-and-forget event to the host (sounds etc.) |
+| `ctx.playerEvent(pid, data)` / `ctx.broadcastEvent(data)` | Fire-and-forget events to phones |
 | `ctx.timer(ms, fn)` | Timer that is cleared automatically when the game ends; returns a cancel function |
 | `ctx.participants()` / `ctx.onlineParticipants()` / `ctx.isOnline(pid)` | Players |
-| `ctx.profile(pid)` | `{id, name, color, avatar}` |
+| `ctx.teams()` / `ctx.teamOf(pid)` | Teams (`teams: { min, max }` in the game definition) |
+| `ctx.profile(pid)` | The public profile (name, color, avatar …) |
 | `ctx.unlock(pid, achId)` | Unlock an achievement (shows toasts on TV + phone) |
-| `ctx.stat(pid, key, n=1)` | Increment a persistent per-game stat |
+| `ctx.stat(pid, key, n=1)` / `ctx.getStat(pid, key)` | Persistent per-game stats |
 | `ctx.data()` / `ctx.save()` | Persistent per-game storage (e.g. recently used prompts) |
 | `ctx.finish([{ id, score, rank?, label? }])` | End the game → podium, stats, core achievements. Optional `rank` (e.g. elimination order) and `label` ("1.200 Chips") |
 | `ctx.music` | Song library (Song Quiz) |
-| `ctx.getStat(pid, key)` | Read a per-game stat |
 | `ctx.t(key, params)` | Server-side translation |
-
-Views are plain JSON. Give each view a `key` that changes whenever the screen should be rebuilt
-(e.g. `q3`), and keep it the same for updates of the same screen.
 
 ## Frontend modules
 
-Both `host.js` and `player.js` export `mount(root, api)` returning `{ update(data), destroy() }`
-(host: optionally `onEvent(data)`). `update` is called with every new view.
+Both `host.ts` and `player.ts` export `mount(root, api)` and return `{ update(data), onEvent?(e),
+destroy?() }`; `update` is called with every new view. `screenRouter` (`/js/common/ui.js`) does
+the usual work: one function per screen, rebuilt when the key changes.
 
-Useful parts of `api`: `send(msg)` (player → `onPlayer`, host → use `api.game(msg)`),
-`player(pid)`, `t`, `fmt`, `points`, `serverNow()` (for timers), `audio` (host: chiptune engine
-with `playMusic('tension')`, `setIntensity(0..1)`, `ding()`, `fanfare()` …), `avatarEl`,
-`faceEl`, `emojiImg`, `crownEl`, `vibrate` (phone). `avatarEl(p, { hd: 4, head: 'mystery' })` draws a higher-res
-head (for real faces) or a question-mark head (see `public/games/whoami`).
+```ts
+import { h } from '/js/common/dom.js';
+import { useCss, screenRouter } from '/js/common/ui.js';
+import type { GamePart } from '/shared/protocol.js';
+import type { HostApi } from '/js/common/api.js';
+import type { DrawingHostView, DrawingTypes } from '/shared/games/drawing.js';
+
+type Api = HostApi<DrawingTypes>;
+type Ev = GamePart<DrawingTypes, 'hostEvent'>;
+type View = DrawingHostView;
+type V<S extends View['screen']> = Extract<View, { screen: S }>;
+
+useCss('/games/drawing/drawing.css');
+
+export function mount(root: HTMLElement, api: Api) {
+  return screenRouter<View, Api, Ev>(root, api, { intro, vote });
+}
+
+function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
+  root.append(h('h1', api.t('drawing.name')));
+  return {};
+}
+```
+
+Browser imports use the URLs the files are served at (`/js/common/dom.js`, `/shared/items.js`,
+`.js` endings); `client/tsconfig.json` maps them to the TypeScript sources.
+
+Useful parts of `api` (`client/js/common/api.ts`): `send(msg)` (phone → `onPlayer`; host:
+`api.game(msg)` → `onHost`), `player(pid)`, `t`, `fmt`, `points`, `serverNow()` (for timers),
+`audio` (host: chiptune engine with `playMusic('tension')`, `setIntensity(0..1)`, `ding()`,
+`fanfare()` …), `avatarEl`, `faceEl`, `emojiImg`, `crownEl`, `vibrate` (phone), `audience`
+(phone: watching instead of playing). `avatarEl(p, { hd: 4, head: 'mystery' })` draws a
+higher-res head (for real faces) or a question-mark head (see `client/games/whoami`).
 
 Styling: the shared pixel CSS (`.panel`, `.btn`, `.chip`, `.card`, pixel fonts) is always loaded.
-Add game CSS by injecting a `<link>` (see `public/games/quiz/host.js`).
+Game CSS lives in `public/games/<id>/` and is loaded with `useCss(…)`.
 
 ### Using a rendering engine (e.g. PixiJS)
 
 The core deliberately uses plain DOM + small canvases: most party-game screens are text and UI.
 For action-heavy games (many moving sprites, particles, physics), a game module can bring its
 own engine: add it as a dependency, serve it as a static file and `import` it only inside that
-game's `host.js`. The rest of the app stays dependency-free.
+game's `host.ts`. The rest of the app stays dependency-free.

@@ -1,0 +1,68 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import { config } from './config.ts';
+import { Store } from './store.ts';
+import { Media } from './media.ts';
+import { I18n } from './i18n.ts';
+import { Auth } from './auth.ts';
+import { RoomManager } from './rooms.ts';
+import { games } from './games/index.ts';
+import { buildRegistry } from './achievements.ts';
+import { createApp } from './app.ts';
+import { attachWs } from './ws.ts';
+import { MusicLibrary } from './music.ts';
+import { Shop } from './shop.ts';
+import { DemoManager } from './demo.ts';
+import type { Deps } from './types.ts';
+
+/** Fails early with a helpful message instead of a stack trace when a folder isn't writable. */
+function checkWritable(dir: string, what: string) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+  } catch (e) {
+    const uid = process.getuid?.();
+    const gid = process.getgid?.();
+    const err = e as NodeJS.ErrnoException;
+    console.error(`[partypack] ${what} (${dir}) ist nicht beschreibbar: ${err.code || err.message}`);
+    console.error(`[partypack] Der Server läuft als uid ${uid}, gid ${gid}. Lösungen:`);
+    console.error('  - Container ohne --user starten: er passt die Rechte dann selbst an (PUID/PGID, Unraid: PUID=99 PGID=100)');
+    console.error(`  - oder auf dem Host: chown -R ${uid}:${gid} <Ordner>`);
+    process.exit(1);
+  }
+}
+checkWritable(config.dataDir, 'Datenordner');
+checkWritable(config.musicDir, 'Musikordner');
+
+const store = new Store(config.dataDir);
+const media = new Media(config, store);
+await media.prepare();
+const i18n = new I18n(config.lang, games);
+const auth = new Auth(store, config);
+const achievements = buildRegistry(games, i18n.t);
+const deps: Deps = { config, store, media, i18n, auth, games, achievements };
+deps.shop = new Shop(deps);
+const music = new MusicLibrary(config, () => deps.rooms?.settingsChanged('songs'));
+deps.music = music;
+// every TV opens its own lobby (see server/rooms.ts)
+deps.rooms = new RoomManager(deps);
+deps.demos = new DemoManager(deps);
+music.init().catch((e) => console.error('[music]', e));
+
+const servers: http.Server[] = [];
+for (const [role, port] of [['player', config.playerPort], ['host', config.hostPort]] as const) {
+  const server = http.createServer(createApp(role, deps));
+  attachWs(server, role, deps);
+  server.listen(port, () => console.log(`[partypack] ${role === 'host' ? 'Host (nur LAN)' : 'Spieler'} auf Port ${port}`));
+  servers.push(server);
+}
+console.log(`[partypack] Host-Bildschirm öffnen: http://<server>:${config.hostPort}/ (jede Lobby hat ihre eigene Adresse)`);
+
+function shutdown() {
+  console.log('[partypack] Beende…');
+  try { store.flush(); } catch (e) { console.error(e); }
+  for (const s of servers) s.close();
+  process.exit(0);
+}
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);

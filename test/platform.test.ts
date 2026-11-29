@@ -1,0 +1,282 @@
+// End-to-end tests of the platform features: VIP profiles (PIN, remote control), teams, audience.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { startServer, setupTable, Client, req, newDevice, schemaOf } from './helpers.ts';
+import { balanceTeams, shuffleTeams } from '../server/teams.ts';
+import { hashPin, verifyPin } from '../server/auth.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS } from '../shared/items.ts';
+import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from '../server/emotes.ts';
+
+let srv;
+before(async () => {
+  srv = await startServer({
+    async prepare(tmp) {
+      // a custom shop item (hat) – scaled down to pixel size by the server
+      const dir = path.join(tmp, 'content', 'shop', 'hut');
+      fs.mkdirSync(dir, { recursive: true });
+      await sharp({ create: { width: 120, height: 60, channels: 4, background: '#ffd23f' } }).png().toFile(path.join(dir, 'Goldene Krone.png'));
+      fs.writeFileSync(path.join(dir, 'kaputt.png'), 'not an image');
+    },
+  });
+});
+after(() => srv?.stop());
+
+test('team balancing keeps choices and evens out sizes', () => {
+  const pids = ['a', 'b', 'c', 'd', 'e'];
+  const of = balanceTeams(pids, new Map([['a', 0], ['b', 0], ['c', 0], ['d', 0]]), 2);
+  const sizes = [0, 1].map((t) => [...of.values()].filter((x) => x === t).length);
+  assert.deepEqual(sizes.sort(), [2, 3]);
+  assert.equal(of.get('a'), 0, 'early choices are kept');
+  const sh = shuffleTeams(pids, 3);
+  assert.equal(sh.size, 5);
+  assert.ok([0, 1, 2].every((t) => [...sh.values()].includes(t)));
+  assert.equal(balanceTeams(['x'], new Map(), 4).get('x'), 0, 'fewer players than teams');
+});
+
+test('PIN hashing', () => {
+  const rec = hashPin('4711');
+  assert.ok(verifyPin('4711', rec));
+  assert.ok(!verifyPin('4712', rec));
+  assert.ok(!verifyPin('47', rec));
+  assert.ok(!verifyPin(null, rec));
+  assert.ok(!JSON.stringify(rec).includes('4711'));
+});
+
+test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, async () => {
+  const { host, phones, room } = await setupTable(srv, ['Vera', 'Nils']);
+  const [vera, nils] = phones;
+  host.send({ t: 'setVip', id: vera.pid, pin: '12' });
+  assert.equal((await host.wait((m) => m.t === 'error')).key, 'admin.badPin');
+  host.send({ t: 'setVip', id: vera.pid, pin: '2468' });
+  const r = await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === vera.pid)?.vip, 3000, 'vip flag');
+  assert.ok(r.players.find((p) => p.id === vera.pid).vip);
+  // the VIP phone gets the remote data (code, games), normal phones don't
+  const vr = await vera.ws.wait((m) => m.t === 'room' && m.vip, 3000, 'vip room');
+  assert.equal(vr.vip.code, room.code);
+  assert.ok(vr.vip.games.some((g) => g.id === 'bluff'));
+  const nr = await nils.ws.wait((m) => m.t === 'room');
+  assert.equal(nr.vip, undefined);
+  assert.equal(nr.code, undefined, 'normal phones never see the room code');
+
+  // the remote: select a game and start it
+  vera.ws.send({ t: 'vip', cmd: { t: 'select', gameId: 'quiz' } });
+  await host.wait((m) => m.t === 'remote' && m.cmd === 'wake', 3000, 'wake');
+  vera.ws.send({ t: 'vip', cmd: { t: 'music' } });
+  await host.wait((m) => m.t === 'remote' && m.cmd === 'music', 3000, 'music toggle');
+  vera.ws.send({ t: 'vip', cmd: { t: 'settings', gameId: 'quiz' } });
+  const s = await vera.ws.wait((m) => m.t === 'settings' && m.gameId === 'quiz', 3000, 'settings on phone');
+  const sets = s.schema.find((f) => f.key === 'sets').options.map((o) => o.value);
+  // non-VIPs can't use the remote
+  nils.ws.send({ t: 'vip', cmd: { t: 'start', gameId: 'quiz', settings: { rounds: 1, answerTime: 10, sets } } });
+  vera.ws.send({ t: 'vip', cmd: { t: 'deleteProfile', id: nils.pid } }); // not a remote command
+  await new Promise((res) => setTimeout(res, 300));
+  assert.ok(!host.msgs.some((m) => m.t === 'view' && m.view?.screen === 'game'), 'nils could not start');
+  vera.ws.send({ t: 'vip', cmd: { t: 'start', gameId: 'quiz', settings: { rounds: 1, answerTime: 10, sets } } });
+  await host.view('intro');
+  vera.ws.send({ t: 'vip', cmd: { t: 'abort' } });
+  await host.wait((m) => m.t === 'room' && m.phase === 'lobby', 3000, 'aborted');
+  const left = (await req('GET', `${srv.P}/api/profile/details`, { cookie: nils.cookie }));
+  assert.equal(left.status, 200, 'nils still exists');
+
+  // hidden from the profile picker, plain claim refused, PIN login works
+  vera.ws.close();
+  await host.wait((m) => m.t === 'room' && !m.players.find((p) => p.id === vera.pid)?.online, 3000, 'vera offline');
+  const dev = await newDevice(srv, room.code);
+  const free = (await req('GET', `${srv.P}/api/profiles/free`, { cookie: dev })).json.profiles;
+  assert.ok(!free.some((p) => p.id === vera.pid), 'VIP hidden');
+  assert.equal((await req('POST', `${srv.P}/api/profile/claim`, { cookie: dev, body: { id: vera.pid } })).status, 403);
+  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { name: 'Vera', pin: '1111' } })).status, 403);
+  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { name: 'Niemand', pin: '2468' } })).status, 403);
+  const ok = await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { name: 'vera', pin: '2468' } });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.json.profile.id, vera.pid);
+  assert.equal(ok.json.profile.vip, true);
+  // removing VIP makes the profile normal again
+  host.send({ t: 'setVip', id: vera.pid, pin: null });
+  await host.wait((m) => m.t === 'room' && m.players.every((p) => !p.vip), 3000, 'vip removed');
+  nils.ws.close();
+  host.close();
+});
+
+test('VIP PIN login is rate limited', async () => {
+  const host = new Client(`ws://127.0.0.1:${srv.HP}/ws`);
+  await host.opened;
+  const room = await host.wait((m) => m.t === 'room');
+  const dev = await newDevice(srv, room.code);
+  let last;
+  for (let i = 0; i < 45 && last?.status !== 429; i++) last = await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { name: 'Vera', pin: '0000' } });
+  assert.equal(last.status, 429);
+  host.close();
+});
+
+test('teams in the lobby and audience mode', { timeout: 30_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['T1', 'T2', 'T3', 'T4', 'T5']);
+  host.send({ t: 'select', gameId: 'taboo' });
+  const r = await host.wait((m) => m.t === 'room' && m.selectedGame === 'taboo' && m.teams.enabled, 3000, 'team game selected');
+  assert.equal(r.teams.count, 2);
+  phones[0].ws.send({ t: 'team', team: 1 });
+  phones[1].ws.send({ t: 'team', team: 1 });
+  phones[2].ws.send({ t: 'team', team: 7 }); // invalid
+  await host.wait((m) => m.t === 'room' && m.teams.of[phones[1].pid] === 1, 3000, 'teams picked');
+  host.send({ t: 'teamCount', n: 3 });
+  await host.wait((m) => m.t === 'room' && m.teams.count === 3, 3000, 'three teams');
+  host.send({ t: 'teamCount', n: 2 });
+  // T5 only wants to watch
+  phones[4].ws.send({ t: 'watch', on: true });
+  await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === phones[4].pid)?.watching, 3000, 'watching');
+  host.send({ t: 'settings', gameId: 'taboo' });
+  const s = await host.wait((m) => m.t === 'settings' && m.gameId === 'taboo');
+  host.send({ t: 'start', gameId: 'taboo', settings: { rounds: 1, turnTime: 30, skipPenalty: false, sets: s.schema.find((f) => f.key === 'sets').options.map((o) => o.value) } });
+  const intro = await host.game('intro');
+  assert.equal(intro.teams.length, 2);
+  assert.deepEqual(intro.teams.map((tm) => tm.members.length).sort(), [2, 2]);
+  assert.ok(!intro.teams.some((tm) => tm.members.includes(phones[4].pid)), 'the watcher is not in a team');
+  assert.ok(intro.teams.find((tm) => tm.id === 1).members.includes(phones[0].pid), 'choice kept');
+  const aud = await phones[4].ws.wait((m) => m.t === 'view' && m.view?.audience, 3000, 'audience view');
+  assert.equal(aud.view.screen, 'spectate', 'taboo has no audience view');
+  host.send({ t: 'abort' });
+  await host.wait((m) => m.t === 'room' && m.phase === 'lobby');
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});
+
+test('built-in items are valid pixel art', () => {
+  const ids = new Set();
+  for (const it of BUILTIN_ITEMS) {
+    assert.ok(SLOTS.includes(it.slot), it.id);
+    assert.ok(!ids.has(it.id), `duplicate ${it.id}`);
+    ids.add(it.id);
+    assert.equal(it.price, 0, 'everything is free for now');
+    // outfits are generated for every torso width (slim 8, normal 12, fat 18 + wrap columns)
+    const variants = it.art!.torso ? [8, 12, 18].map((w) => it.art!.torso!(w + 2 * (it.wrap || 0))) : [it.art!.rows];
+    for (const rows of variants) {
+      if (it.art!.torso) assert.equal(rows!.length, 14, `${it.id}: 14 rows`);
+      for (const row of rows!) {
+        for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D') assert.ok(it.art!.colors[ch], `${it.id}: color for "${ch}"`);
+      }
+    }
+    // hats must fit into the 8 rows above the head
+    if (it.slot === 'hat') assert.ok(it.art!.rows!.length - it.sink! <= 8, `${it.id} too tall`);
+  }
+  for (const slot of SLOTS) assert.ok(BUILTIN_ITEMS.filter((it) => it.slot === slot).length >= 4, slot);
+});
+
+test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['Mode']);
+  const [ph] = phones;
+  const png = await sharp({ create: { width: 200, height: 200, channels: 3, background: '#33aa55' } }).png().toBuffer();
+  // a selfie for "laughing" only
+  assert.equal((await req('POST', `${srv.P}/api/profile/image?face=evil`, { cookie: ph.cookie, raw: true, body: png })).status, 400);
+  const up = await req('POST', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie, raw: true, body: png });
+  assert.equal(up.status, 200);
+  assert.match(up.json.profile.faces.laughing, /\/media\/avatars\/.+-laughing\.png\?v=1/);
+  assert.equal(up.json.profile.avatar, null, 'the normal face is untouched');
+  assert.equal((await fetch(`${srv.P}${up.json.profile.faces.laughing}`)).status, 200);
+  assert.ok(FACE_EMOTIONS.includes('laughing'));
+  const del = await req('DELETE', `${srv.P}/api/profile/image?face=laughing`, { cookie: ph.cookie });
+  assert.deepEqual(del.json.profile.faces, {});
+
+  // the shop: built-in + custom items, all free
+  const shop = (await req('GET', `${srv.P}/api/shop`, { cookie: ph.cookie })).json;
+  assert.deepEqual(shop.slots, SLOTS);
+  assert.ok(shop.items.every((it) => !it.lock));
+  const custom = shop.items.find((it) => it.custom);
+  assert.equal(custom.id, 'c-hat-goldene-krone');
+  assert.equal(custom.slot, 'hat');
+  assert.equal(shop.items.filter((it) => it.custom).length, 1, 'broken image skipped');
+  const img = await fetch(`${srv.P}${custom.url}`);
+  const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
+  assert.ok(meta.width <= 24 && meta.height <= 10, `pixel size ${meta.width}x${meta.height}`);
+  // equip
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'boots-clown' } })).status, 400, 'wrong slot');
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'nope' } })).status, 400);
+  const eq = await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: custom.id } });
+  assert.equal(eq.json.profile.equip.hat, custom.id);
+  await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'boots', id: 'boots-clown' } });
+  const r = await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === ph.pid)?.equip?.boots === 'boots-clown', 3000, 'equip on TV');
+  assert.equal(r.players.find((p) => p.id === ph.pid).equip.hat, custom.id);
+  const off = await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: null } });
+  assert.deepEqual(off.json.profile.equip, { boots: 'boots-clown' });
+  // titles: only unlocked achievements
+  assert.equal((await req('POST', `${srv.P}/api/profile/title`, { cookie: ph.cookie, body: { key: 'core:first_win' } })).status, 403);
+  host.send({ t: 'settings', gameId: 'quiz' });
+  const s = await host.wait((m) => m.t === 'settings' && m.gameId === 'quiz');
+  host.send({ t: 'start', gameId: 'quiz', settings: { rounds: 1, answerTime: 10, sets: s.schema.find((f) => f.key === 'sets').options.map((o) => o.value) } });
+  await host.game('intro');
+  host.send({ t: 'next' });
+  await host.game('question');
+  host.send({ t: 'next' }); // reveal
+  host.send({ t: 'next' }); // scores
+  await host.game('scores', () => true, 8000);
+  host.send({ t: 'next' });
+  await host.view('podium', 8000); // first game → "Frischling"
+  host.send({ t: 'lobby' });
+  const shop2 = (await req('GET', `${srv.P}/api/shop`, { cookie: ph.cookie })).json;
+  assert.ok(shop2.titles.some((x) => x.key === 'core:first_game'));
+  const tt = await req('POST', `${srv.P}/api/profile/title`, { cookie: ph.cookie, body: { key: 'core:first_game' } });
+  assert.equal(tt.json.profile.title.key, 'core:first_game');
+  assert.ok(tt.json.profile.title.text.length > 2);
+  ph.ws.close();
+  host.close();
+});
+
+test('emotes carry emotions for the avatars', async () => {
+  assert.deepEqual(parseEmojiEmote('😂'), { value: '😂', emotion: 'laughing' });
+  assert.deepEqual(parseEmojiEmote('❤️'), { value: '❤️', emotion: 'happy' });
+  assert.deepEqual(parseEmojiEmote('🦄'), { value: '🦄', emotion: null }, 'unknown emoji: no reaction');
+  assert.deepEqual(parseEmojiEmote('🦄=angry'), { value: '🦄', emotion: 'angry' });
+  assert.deepEqual(parseEmojiEmote('😂=none'), { value: '😂', emotion: null });
+  assert.equal(parseEmojiEmote('😂=dancing').emotion, null, 'unknown emotions are ignored');
+  assert.equal(imageEmoteEmotion('lol@laughing'), 'laughing');
+  assert.equal(imageEmoteEmotion('angry/grr'), 'angry');
+  assert.equal(imageEmoteEmotion('party parrot'), null);
+  assert.equal(imageEmoteName('angry/grr@angry'), 'grr');
+  // the room sends them to the TV (EMOTES in the tests: 😂,🔥)
+  const host = new Client(`ws://127.0.0.1:${srv.HP}/ws`);
+  await host.opened;
+  const room = await host.wait((m) => m.t === 'room');
+  assert.deepEqual(room.emotes.map((e) => e.emotion), ['laughing', 'proud']);
+  host.close();
+});
+
+test('changing the look mid-game (e.g. while waiting in Quiz Poker)', { timeout: 60_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['Pokerface', 'Zocker']);
+  const [a, b] = phones;
+  const sets = (await schemaOf(host, 'poker')).find((f) => f.key === 'sets').options.map((o) => o.value);
+  host.send({ t: 'start', gameId: 'poker', settings: { startChips: 1000, bigBlind: 50, blindEvery: 1, maxHands: 1, guessTime: 30, actionTime: 30, sets } });
+  await host.game('intro');
+  host.send({ t: 'next' });
+  await host.game('table', (d) => d.phase === 'guess', 10000, 'guess phase');
+  // Pokerface waits for the others: new selfie, a laughing selfie, a hat and boots
+  const png = await sharp({ create: { width: 160, height: 160, channels: 3, background: '#aa3366' } }).png().toBuffer();
+  assert.equal((await req('POST', `${srv.P}/api/profile/image`, { cookie: a.cookie, raw: true, body: png })).status, 200);
+  assert.equal((await req('POST', `${srv.P}/api/profile/image?face=laughing`, { cookie: a.cookie, raw: true, body: png })).status, 200);
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: a.cookie, body: { slot: 'hat', id: 'hat-top' } })).status, 200);
+  assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: a.cookie, body: { slot: 'boots', id: 'boots-gold' } })).status, 200);
+  const upd = await host.wait((m) => m.t === 'room' && m.phase === 'game' && m.players.find((p) => p.id === a.pid)?.equip?.boots === 'boots-gold', 3000, 'looks on the TV mid-game');
+  const me = upd.players.find((p) => p.id === a.pid);
+  assert.equal(me.equip.hat, 'hat-top');
+  assert.match(me.avatar, /v=1$/);
+  assert.match(me.faces.laughing, /laughing\.png/);
+  assert.ok(me.playing, 'still a participant');
+  // the hand goes on as usual: both guess and call down to the showdown
+  a.ws.send({ t: 'game', a: 'guess', value: 10 });
+  b.ws.send({ t: 'game', a: 'guess', value: 20 });
+  const done = new Set();
+  for (;;) {
+    const d = await host.game('table', (x) => (x.phase === 'bet' && x.turn && !done.has(`${x.turn.pid}${x.turn.endsAt}`)) || x.phase === 'showdown' || x.phase === 'win', 15000, 'turn or result');
+    if (d.phase === 'showdown' || d.phase === 'win') break;
+    done.add(`${d.turn.pid}${d.turn.endsAt}`);
+    phones.find((p) => p.pid === d.turn.pid)!.ws.send({ t: 'game', a: 'act', action: 'call' });
+  }
+  // the hand was played to the end and the game carries on with the next one
+  host.send({ t: 'next' });
+  const next = await host.game('table', (x) => x.hand === 2 && x.phase === 'guess', 10000, 'hand 2');
+  assert.ok(next.seats.every((x) => x.inHand), 'both players are dealt in again');
+  host.send({ t: 'abort' });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});

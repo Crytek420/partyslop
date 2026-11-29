@@ -1,0 +1,79 @@
+/**
+ * What game screens get from the TV / phone app (`api`) and what they return from mount().
+ * Types only. G is the game's types from shared/games/<id>.ts, e.g. PokerTypes.
+ */
+import type { GamePart, HostMsg, HostRoomMsg, HostToServer, PlayerRoomMsg, PublicProfile, RoomPlayer } from '/shared/protocol.js';
+import type { audio } from './audio.js';
+import type { h } from './dom.js';
+import type { fmt, points, t } from './i18n.js';
+import type { avatarEl, chipStack, crownEl, emojiImg, faceEl } from './pixel.js';
+
+/** What both sides offer. */
+export interface BaseApi {
+  /** a player of the room (a grey stand-in if unknown) */
+  player(pid: string): PublicProfile;
+  t: typeof t;
+  fmt: typeof fmt;
+  points: typeof points;
+  h: typeof h;
+  /** server time (ms) – for countdowns */
+  serverNow(): number;
+  avatarEl: typeof avatarEl;
+  faceEl: typeof faceEl;
+  emojiImg: typeof emojiImg;
+}
+
+/** The TV. */
+export interface HostApi<G = {}> extends BaseApi {
+  /** a lobby command (next, abort …) */
+  send(msg: HostToServer): void;
+  /** a message to the running game (onHost) */
+  game(msg: HostMsg<G>): void;
+  players(): RoomPlayer[];
+  room(): HostRoomMsg | null;
+  audio: typeof audio;
+  crownEl: typeof crownEl;
+  chipStack: typeof chipStack;
+}
+
+/** A phone. */
+export interface PlayerApi<G = {}> extends BaseApi {
+  /** a message to the running game (onPlayer / onAudience) */
+  send(msg: GamePart<G, 'playerMsg'>): void;
+  me(): PublicProfile | null;
+  room(): PlayerRoomMsg | null;
+  /** watching instead of playing (the audience view) */
+  audience: boolean;
+  vibrate(pattern: number | number[]): void;
+}
+
+/** What mount() returns: the app calls update() with every new view of the game. */
+export interface GameScreen<D, E = unknown> {
+  update(data: D): void;
+  onEvent?(e: E): void;
+  destroy?(): void;
+  /** false: avatars on these TV screens don't act out the emotions of emotes */
+  reactions?: boolean;
+}
+
+/** client/games/<id>/host.ts */
+export interface HostModule<G = any> {
+  mount(root: HTMLElement, api: HostApi<G>): GameScreen<GamePart<G, 'host'>, GamePart<G, 'hostEvent'>>;
+}
+
+/** client/games/<id>/player.ts (also used for the audience view) */
+export interface PlayerModule<G = any> {
+  mount(root: HTMLElement, api: PlayerApi<G>): GameScreen<GamePart<G, 'player'> | GamePart<G, 'audience'>, GamePart<G, 'playerEvent'>>;
+}
+
+/**
+ * The JSON answer of a phone API call (/api/…): ok/status plus the fields of the endpoint, or
+ * `error` when it failed. Unchecked JSON – the fields depend on the endpoint.
+ */
+export type ApiResult = { ok: boolean; status: number; error?: string; [field: string]: any };
+export type ApiCall = (method: string, url: string, body?: unknown, raw?: boolean) => Promise<ApiResult>;
+
+/** A stand-in for players the app doesn't know (yet). */
+export function unknownPlayer(id: string): PublicProfile {
+  return { id, name: '?', color: '#888888', avatar: null, faces: {}, equip: {}, title: null, build: 'normal', vip: false };
+}

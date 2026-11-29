@@ -7,3 +7,4 @@ mounts/emotes/*
 mounts/music/*
 mounts/config/*
 !mounts/music/.gitkeep
+dist/

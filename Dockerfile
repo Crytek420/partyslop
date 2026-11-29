@@ -1,5 +1,23 @@
 # syntax=docker/dockerfile:1
-FROM node:22-slim
+
+# ------------------------------------------------------------------ build
+# Type-checks everything and compiles the browser code (TypeScript → dist/web). The output is
+# plain JavaScript, so this stage runs on the build machine's platform (no emulation for arm64).
+FROM --platform=$BUILDPLATFORM node:24-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY tsconfig.json tsconfig.base.json ./
+COPY types ./types
+COPY shared ./shared
+COPY server ./server
+COPY client ./client
+COPY scripts ./scripts
+COPY test ./test
+RUN npm run build
+
+# ---------------------------------------------------------------- runtime
+FROM node:24-slim
 
 ENV NODE_ENV=production \
     PLAYER_PORT=8080 \
@@ -30,8 +48,11 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
+# the server runs its TypeScript directly (Node strips the types); the browser code comes compiled
 COPY server ./server
+COPY shared ./shared
 COPY public ./public
+COPY --from=build /app/dist ./dist
 COPY questions ./questions
 COPY i18n ./i18n
 COPY songs ./songs
@@ -50,4 +71,4 @@ VOLUME ["/data", "/music"]
 EXPOSE 8080 8081
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PLAYER_PORT+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
-CMD ["node", "server/index.js"]
+CMD ["node", "server/index.ts"]

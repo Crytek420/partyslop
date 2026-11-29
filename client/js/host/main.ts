@@ -1,0 +1,309 @@
+import { h, clear, toast } from '../common/dom.js';
+import { loadI18n, t, fmt, points } from '../common/i18n.js';
+import { connect, serverNow } from '../common/ws.js';
+import { audio } from '../common/audio.js';
+import { avatarEl, faceEl, emojiImg, emoteImg, crownEl, chipStack, reactAvatars, refreshChangedPlayers, type Pose } from '../common/pixel.js';
+import { mountLobby } from './lobby.js';
+import { mountPodium, mountStats } from './results.js';
+import { confirmBtn } from '../common/ui.js';
+import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
+import type { AchievementMsg, AdminProfile, Emote, HostRoomMsg, HostToServer, HostView, RoomPlayer, SchemaField, ServerToHost, Settings } from '/shared/protocol.js';
+
+/** A mounted TV screen: the lobby, a game, the podium … (every hook is optional). */
+export interface HostScreen {
+  update?(data: any): void;
+  onEvent?(e: unknown): void;
+  destroy?(): void;
+  reactions?: boolean;
+  onSettings?(m: { gameId: string; schema: SchemaField[]; values: Settings | null }): void;
+  onSettingsChanged?(gameId: string): void;
+  onProfiles?(list: AdminProfile[]): void;
+}
+
+await loadI18n();
+
+const app = document.getElementById('app')!;
+const state = {
+  room: null as HostRoomMsg | null,
+  view: null as HostView | null,
+  players: new Map<string, RoomPlayer>(),
+  emotes: new Map<string, Emote>(),
+  started: false,
+  connected: false,
+  closed: false,
+  // every TV has its own lobby; its code is the address (/ABCDE) – a reload returns to it
+  code: (location.pathname.match(/^\/([A-Za-z]{5})$/)?.[1] || '').toUpperCase() || null,
+};
+
+const ws = connect<ServerToHost, HostToServer>(onMessage, {
+  query: () => (state.code ? `room=${state.code}` : ''),
+  onOpen: () => { state.connected = true; },
+  onClose: () => {
+    if (state.connected) toast(t('common.reconnecting'), { cls: 'err', ms: 2000 });
+    state.connected = false;
+  },
+  onFinal: () => showClosed(),
+});
+
+/** The lobby was closed (here or from a VIP phone): offer a new one. */
+function showClosed() {
+  state.closed = true;
+  current.inst?.destroy?.();
+  current = { key: 'closed', inst: {} };
+  audio.fadeOutMusic(0.5);
+  try { sessionStorage.removeItem('pp_started'); } catch { /* ignore */ }
+  clear(app).append(h('div.screen.center-screen.closed-screen',
+    h('div.logo', t('app.name')),
+    h('h2', t('lobby.closed')),
+    h('button.btn.big.yellow', { onclick: () => { location.href = '/'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
+}
+
+/** API handed to screens and game modules */
+const api: HostApi = {
+  send: (msg) => ws.send(msg),
+  game: (msg) => ws.send({ t: 'game', ...msg }),
+  player: (pid) => state.players.get(pid) || unknownPlayer(pid),
+  players: () => [...state.players.values()],
+  room: () => state.room,
+  audio,
+  t,
+  fmt,
+  points,
+  h,
+  serverNow,
+  avatarEl,
+  faceEl,
+  emojiImg,
+  crownEl,
+  chipStack,
+};
+
+// ------------------------------------------------------------- top bar
+
+const sfxBtn = h('button.btn.ghost.icon', { title: t('lobby.muteSfx'), onclick: () => { audio.unlock(); audio.setSfxMuted(!audio.sfxMuted); updateMute(); } });
+const musicBtn = h('button.btn.ghost.icon.music-btn', { title: t('lobby.muteMusic'), onclick: () => { audio.unlock(); audio.setMusicMuted(!audio.musicMuted); updateMute(); } });
+function updateMute() {
+  clear(sfxBtn).append(emojiImg(audio.sfxMuted ? '🔇' : '🔊', 28));
+  clear(musicBtn).append(emojiImg('🎵', 28));
+  musicBtn.classList.toggle('off', audio.musicMuted);
+  musicBtn.title = t(audio.musicMuted ? 'lobby.musicOff' : 'lobby.muteMusic');
+  sfxBtn.title = t(audio.sfxMuted ? 'lobby.sfxOff' : 'lobby.muteSfx');
+}
+updateMute();
+const skipBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: 'next' }) }, t('game.skip'));
+const abortBtn = confirmBtn('btn.red.small', t('game.abort'), () => ws.send({ t: 'abort' }));
+skipBtn.classList.add('hidden');
+abortBtn.classList.add('hidden');
+const topbar = h('div.topbar', skipBtn, abortBtn, musicBtn, sfxBtn);
+document.body.append(topbar);
+
+// ------------------------------------------------------------- screens
+
+let current: { key: string | null; inst: HostScreen | null } = { key: null, inst: null };
+const gameModules = new Map<string, Promise<HostModule>>();
+
+async function loadGame(id: string): Promise<HostModule> {
+  if (!gameModules.has(id)) gameModules.set(id, import(`/games/${id}/host.js`));
+  return gameModules.get(id)!;
+}
+
+function mountScreen(key: string, factory: (el: HTMLElement) => HostScreen): HostScreen {
+  if (current.key === key && current.inst) return current.inst;
+  current.inst?.destroy?.();
+  clear(app);
+  const el = h('div.screen');
+  app.append(el);
+  const inst = factory(el);
+  current = { key, inst };
+  return inst;
+}
+
+let renderSeq = 0;
+async function render() {
+  const seq = ++renderSeq;
+  if (state.closed) return;
+  if (!state.started) {
+    mountScreen('start', mountStart);
+    return;
+  }
+  const room = state.room;
+  if (!room) return;
+  const inGame = room.phase === 'game';
+  skipBtn.classList.toggle('hidden', !(inGame || room.phase === 'podium'));
+  abortBtn.classList.toggle('hidden', room.phase === 'lobby');
+
+  if (room.phase === 'lobby' || !state.view) {
+    if (room.phase === 'lobby') {
+      mountScreen('lobby', (el) => mountLobby(el, api)).update?.(room);
+      audio.playMusic('menu');
+    } else {
+      mountScreen('loading', (el) => { el.classList.add('center-screen'); el.append(h('h2.blink', t('common.loading'))); return {}; });
+    }
+    return;
+  }
+  const v = state.view;
+  if (v.screen === 'game') {
+    const mod = await loadGame(v.game);
+    if (seq !== renderSeq) return;
+    mountScreen(`game:${v.game}`, (el) => mod.mount(el, api)).update?.(v.data);
+  } else if (v.screen === 'podium') {
+    mountScreen('podium', (el) => mountPodium(el, api, v));
+  } else if (v.screen === 'stats') {
+    mountScreen('stats', (el) => mountStats(el, api, v));
+  } else {
+    mountScreen('loading', (el) => { el.classList.add('center-screen'); el.append(h('h2.blink', t('common.loading'))); return {}; });
+  }
+}
+
+function mountStart(el: HTMLElement): HostScreen {
+  el.classList.add('start-screen');
+  const demo: { color: string; pose: Pose }[] = [
+    { color: '#ff4f9a', pose: 'happy' }, { color: '#3ee0d0', pose: 'proud' },
+    { color: '#ffd23f', pose: 'idle' }, { color: '#6fdc4a', pose: 'disappointed' }, { color: '#4a8cff', pose: 'sad' },
+  ];
+  el.append(
+    h('div.logo', t('app.name')),
+    h('div.avatars-row', demo.map((d) => avatarEl(d, { pose: d.pose, scale: 5 }))),
+    h('div.press.blink', t('start.press')),
+    h('div.muted', t('start.hint')),
+  );
+  const go = () => {
+    window.removeEventListener('keydown', go);
+    audio.unlock();
+    audio.join();
+    markStarted();
+    render();
+  };
+  el.addEventListener('click', go);
+  window.addEventListener('keydown', go);
+  return { destroy: () => window.removeEventListener('keydown', go) };
+}
+
+function markStarted() {
+  state.started = true;
+  try { sessionStorage.setItem('pp_started', '1'); } catch { /* private mode */ }
+}
+
+// A TV browser may never get a click: the VIP remote wakes the screen up, and the first key press
+// or click at any time unlocks sound (browsers only allow audio after a user gesture).
+const soundHint = h('button.btn.yellow.small.sound-hint.hidden', { onclick: () => audio.unlock() }, emojiImg('🔇', 20), t('remote.pressForSound'));
+document.body.append(soundHint);
+const unlockAudio = () => {
+  audio.unlock();
+  setTimeout(() => soundHint.classList.toggle('hidden', audio.ready || !state.started), 50);
+};
+window.addEventListener('keydown', unlockAudio);
+window.addEventListener('pointerdown', unlockAudio);
+
+/** Skip PRESS START without a click (sound then needs one key press – the hint says so). */
+function wake() {
+  if (state.started) return;
+  markStarted();
+  render();
+  soundHint.classList.toggle('hidden', audio.ready);
+}
+
+// A reload of the same tab, a running game or a lobby that already has players: no start screen.
+try { if (sessionStorage.getItem('pp_started') === '1') state.started = true; } catch { /* ignore */ }
+if (state.started) soundHint.classList.remove('hidden');
+
+function onRemote(cmd: string) {
+  wake();
+  if (cmd === 'music') {
+    audio.setMusicMuted(!audio.musicMuted);
+    updateMute();
+  } else if (cmd === 'sfx') {
+    audio.setSfxMuted(!audio.sfxMuted);
+    updateMute();
+  }
+}
+
+// ------------------------------------------------------------- messages
+
+function onMessage(m: ServerToHost) {
+  switch (m.t) {
+    case 'room':
+      // the address bar shows the lobby code
+      if (m.code && m.code !== state.code) {
+        state.code = m.code;
+        history.replaceState(null, '', `/${m.code}`);
+      }
+      state.room = m;
+      // somebody changed their look (e.g. new hat mid-game): repaint their avatars in place
+      refreshChangedPlayers(state.players, m.players);
+      state.players = new Map(m.players.map((p) => [p.id, p]));
+      state.emotes = new Map((m.emotes || []).map((e) => [e.id, e]));
+      if (m.phase === 'lobby') state.view = null;
+      if (m.phase !== 'lobby' || m.players.some((p) => p.online)) wake();
+      render();
+      break;
+    case 'view':
+      state.view = m.view;
+      render();
+      break;
+    case 'settings':
+      current.inst?.onSettings?.(m);
+      break;
+    case 'settingsChanged':
+      current.inst?.onSettingsChanged?.(m.gameId);
+      break;
+    case 'profiles':
+      current.inst?.onProfiles?.(m.list);
+      break;
+    case 'emote':
+      spawnEmote(m);
+      break;
+    case 'joined':
+      if (state.started) audio.join();
+      break;
+    case 'achievement':
+      showAchievement(m);
+      break;
+    case 'gameEvent':
+      current.inst?.onEvent?.(m.data);
+      break;
+    case 'remote':
+      onRemote(m.cmd);
+      break;
+    case 'error':
+      toast(t(m.key, m.params || {}), { cls: 'err', icon: emojiImg('⚠️', 28) });
+      break;
+    default:
+  }
+}
+
+// ---------------------------------------------------------------- emotes
+
+const emoteLayer = document.getElementById('emote-layer')!;
+function spawnEmote({ id, pid }: { id: string; pid: string }) {
+  const e = state.emotes.get(id);
+  if (!e || emoteLayer.childElementCount > 80) return;
+  const p = api.player(pid);
+  const el = h('div.emote-fly', {
+    style: { left: `${3 + Math.random() * 90}vw`, '--dur': `${3 + Math.random() * 1.4}s` },
+  }, h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64), h('div.who', faceEl(p, 26, '', 'idle', { react: false }))));
+  el.addEventListener('animationend', () => el.remove());
+  emoteLayer.append(el);
+  if (state.started) audio.pop();
+  // the sender's avatar acts the emotion out – if the screen shows it and doesn't opt out
+  // (a game module can return `reactions: false` from mount())
+  if (e.emotion && current.inst?.reactions !== false) reactAvatars(pid, e.emotion);
+}
+
+// ---------------------------------------------------------- achievements
+
+const achLayer = document.getElementById('ach-layer')!;
+function showAchievement({ pid, ach }: AchievementMsg) {
+  const p = api.player(pid || '');
+  const el = h('div.ach-toast.panel',
+    faceEl(p, 44, '', 'idle', { react: false }),
+    emojiImg(ach.icon, 44),
+    h('div', h('div.ach-name', ach.name), h('div.who', `${p.name}${ach.first ? '' : ' (×)'}`)));
+  achLayer.append(el);
+  if (state.started) audio.achievement();
+  setTimeout(() => el.classList.add('out'), 4200);
+  setTimeout(() => el.remove(), 4700);
+  while (achLayer.childElementCount > 5) achLayer.firstChild?.remove();
+}
+
+render();

@@ -1,0 +1,76 @@
+{
+  // Debugging (works locally with Node 24 and in the dev container):
+  //   "Server"           – Node runs the TypeScript directly; breakpoints in server/ and shared/.
+  //                        Restarts on changes; the browser code is compiled in the background.
+  //   "TV" / "Phone"     – Chrome with breakpoints in client/ (source maps from dist/web).
+  //   "Server + TV"      – both at once.
+  //   "Bots"             – simulated players for a lobby (asks for the code in the TV's address).
+  //   "Tests: …"         – the test suite or the open test file.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Server",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server/index.ts",
+      "runtimeArgs": ["--watch"],
+      "preLaunchTask": "tsc: watch client",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "TV (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8081",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "Phone (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}",
+      "runtimeArgs": ["--window-size=430,900"]
+    },
+    {
+      "name": "Bots",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/scripts/bots.ts",
+      "args": ["${input:lobbyCode}", "${input:botCount}"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Tests: all",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--test", "--test-concurrency=1", "test/*.test.ts"],
+      "preLaunchTask": "build",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Tests: current file",
+      "type": "node",
+      "request": "launch",
+      "runtimeArgs": ["--test"],
+      "program": "${file}",
+      "preLaunchTask": "build",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Server + TV",
+      "configurations": ["Server", "TV (Chrome)"],
+      "stopAll": true
+    }
+  ],
+  "inputs": [
+    { "id": "lobbyCode", "type": "promptString", "description": "Lobby code (the TV's address: /ABCDE)" },
+    { "id": "botCount", "type": "promptString", "description": "Number of bots", "default": "3" }
+  ]
+}
