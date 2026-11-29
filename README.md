@@ -50,6 +50,12 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
   when a phone connects – so new ones reach old profiles, with their items.
 - **Stats & achievements** per profile, defined by each game. Shown on the phone (profile
   icon top right) and after every game.
+- **Arcade** 🕹️ (next to the profile icon on the phone): single-player minigames for waiting
+  times – between games or while the others take their time. *Korbwurf* (flick the ball into
+  a basket that swings faster the more you score; one miss resets the score) and *Hüpfer*
+  (jump from platform to platform, hold left/right to steer). They run on the phone only; the
+  best score per game is kept in the profile, each has a hidden achievement. When the party
+  needs the player again (a new game screen), the arcade shows a „Zum Spiel“ button.
 - **Emote spam**: players tap emojis that float up on the host screen. Configurable emoji
   list plus custom images. Emotes with an emotion make the sender's avatar act it out wherever
   it is visible on the TV (lobby, podium, game screens) – one reaction at a time: while it plays,
@@ -432,6 +438,7 @@ server/            Node.js server (no framework): HTTP, WebSockets (ws), JSON st
   types.ts         stored data, services (deps) and the game module contract (GameDef, GameCtx)
   room.ts          room / game orchestration, teams, audience, VIP, achievements, results
   rooms.ts         all lobbies (owned by the VIP that opened them), idle detection, admin actions
+  arcade.ts        arcade minigames: best scores and hidden achievements (games run in client/js/player/arcade/)
   admin.ts         the admin page's HTTP API (admin port, LAN only)
   content.ts       loader for the *.txt content files (shared by all games)
   text.ts          cleaning, profanity filter and forgiving matching of typed answers

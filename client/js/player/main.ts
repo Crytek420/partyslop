@@ -5,11 +5,12 @@ import { avatarEl, faceEl, emojiImg, emoteImg, refreshChangedPlayers } from '../
 import { cutoutEditor } from './editor.js';
 import { createRemote } from './remote.js';
 import { createReporter } from './report.js';
+import { createArcade } from './arcade/index.js';
 import { emotionFaces, wardrobe } from './wardrobe.js';
 import { BUILDS, type Build } from '/shared/items.js';
 import { unknownPlayer, type ApiCall, type GameScreen, type PlayerApi, type PlayerModule } from '../common/api.js';
 import type { Connection } from '../common/ws.js';
-import type { Emote, PlayerRoomMsg, PlayerToServer, PlayerView, ProfileDetails, PublicProfile, ServerToPlayer } from '/shared/protocol.js';
+import type { AchievementInfo, Emote, PlayerRoomMsg, PlayerToServer, PlayerView, ProfileDetails, PublicProfile, ServerToPlayer } from '/shared/protocol.js';
 
 await loadI18n();
 
@@ -51,11 +52,22 @@ const call: ApiCall = async (method, url, body, raw = false) => {
 
 // =================================================================== layout
 
+/** An achievement toast (from the server or from the arcade). */
+function showAchievement(ach: AchievementInfo) {
+  vibrate([60, 40, 60]);
+  toast(ach.name, { icon: emojiImg(ach.icon, 32), ms: 4000, cls: 'ach-toast' })
+    .querySelector('span')?.prepend(h('div.toast-kicker', t(ach.first ? 'player.achUnlocked' : 'player.achAgain')));
+  // achievements can unlock shop items
+  if (ach.items?.length) toast(t('shop.newItems', { items: ach.items.join(', ') }), { icon: emojiImg('🎁', 28), ms: 6000 });
+}
+
 const header = h('header.p-header');
 const main = h('main.p-main');
 const emoteBar = h('nav.emote-bar.hidden');
 app.append(header, main, emoteBar);
 
+// 🕹️ minigames for waiting times
+const arcade = createArcade({ call, onAchievement: showAchievement, vibrate });
 const remote = createRemote({ send: (m) => state.ws?.send(m), room: () => state.room });
 // 🚩 for VIPs: problem reports as prefilled GitHub issues (the screen goes into the report)
 const reporter = createReporter({
@@ -72,10 +84,13 @@ const reporter = createReporter({
 
 function setHeader(withProfile: boolean) {
   clear(header).append(h('div.p-logo', t('app.name')));
+  // signed out, other profile, idle …: the arcade closes with the profile
+  if (!withProfile) arcade.close();
   if (withProfile && state.me) {
     header.append(h('div.row',
       state.me.vip ? h('button.btn.ghost.small.report-btn', { onclick: () => reporter.open(), 'aria-label': t('report.button'), title: t('report.button') }, emojiImg('🚩', 22)) : null,
       state.me.vip ? h('button.btn.yellow.small.remote-btn', { onclick: () => remote.open(), 'aria-label': t('remote.title') }, emojiImg('🎮', 22)) : null,
+      h('button.btn.ghost.small.arcade-btn', { onclick: () => arcade.open(), 'aria-label': t('arcade.button'), title: t('arcade.button') }, emojiImg('🕹️', 22)),
       h('button.profile-btn', { onclick: openProfileSheet, 'aria-label': t('player.stats') }, faceEl(state.me, 40))));
   }
 }
@@ -648,6 +663,8 @@ function showIdle() {
 
 const looks = (p: PublicProfile | null) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.build, p?.vip, p?.faces, p?.equip, p?.title]);
 
+const viewKey = (v: PlayerView | null) => (v ? `${v.screen}/${v.screen === 'game' ? `${v.game}/${(v.data as { screen?: string } | null)?.screen ?? ''}` : ''}` : '');
+
 function onMessage(m: ServerToPlayer) {
   switch (m.t) {
     case 'room': {
@@ -665,6 +682,8 @@ function onMessage(m: ServerToPlayer) {
       break;
     }
     case 'view':
+      // a new screen in the game (not just an update of the current one) needs the player
+      if (arcade.isOpen() && viewKey(m.view) !== viewKey(state.view) && m.view.screen !== 'lobby' && m.view.screen !== 'spectate' && !('audience' in m.view && m.view.audience)) arcade.nudge();
       state.view = m.view;
       renderView();
       break;
@@ -681,11 +700,7 @@ function onMessage(m: ServerToPlayer) {
       toast(t(m.key, m.params || {}), { cls: 'err', icon: emojiImg('⚠️', 24) });
       break;
     case 'achievement':
-      vibrate([60, 40, 60]);
-      toast(m.ach.name, { icon: emojiImg(m.ach.icon, 32), ms: 4000, cls: 'ach-toast' })
-        .querySelector('span')?.prepend(h('div.toast-kicker', t(m.ach.first ? 'player.achUnlocked' : 'player.achAgain')));
-      // achievements can unlock shop items
-      if (m.ach.items?.length) toast(t('shop.newItems', { items: m.ach.items.join(', ') }), { icon: emojiImg('🎁', 28), ms: 6000 });
+      showAchievement(m.ach);
       break;
     default:
   }

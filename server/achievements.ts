@@ -5,6 +5,7 @@
  */
 import type { GameAchievement, GameDef, Profile } from './types.ts';
 import type { Translate } from './i18n.ts';
+import { ARCADE_ACHIEVEMENTS } from './arcade.ts';
 
 /** An achievement with its texts, keyed "<game>:<id>". */
 export interface AchievementDef {
@@ -43,5 +44,6 @@ export function buildRegistry(games: Map<string, GameDef>, t: Translate): Map<st
   });
   for (const a of CORE_ACHIEVEMENTS) add('core', a, 'core');
   for (const g of games.values()) for (const a of g.achievements || []) add(g.id, a, g.id);
+  for (const a of ARCADE_ACHIEVEMENTS) add('arcade', a, 'arcade');
   return reg;
 }

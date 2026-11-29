@@ -98,6 +98,8 @@ export interface AchievementInfo {
 
 export interface ProfileAchievement extends AchievementInfo {
   unlocked: boolean;
+  /** a hidden achievement that is still locked (name and description are not revealed) */
+  secret?: boolean;
   count: number;
   at: number | null;
   game: string | null;
@@ -107,6 +109,24 @@ export interface ProfileDetails {
   profile: PublicProfile;
   stats: StatLine[];
   achievements: ProfileAchievement[];
+}
+
+// ------------------------------------------------------------------ arcade (minigames on the phone)
+
+export type ArcadeGameId = 'hoops' | 'jump';
+
+/** GET /api/arcade */
+export interface ArcadeInfo {
+  best: Record<ArcadeGameId, number>;
+}
+
+/** POST /api/arcade/score { game, score } */
+export interface ArcadeScoreResult {
+  best: number;
+  /** a new personal best */
+  record: boolean;
+  /** an achievement this run unlocked */
+  ach?: AchievementInfo;
 }
 
 // ------------------------------------------------------------------ lobby

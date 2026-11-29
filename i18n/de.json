@@ -239,7 +239,8 @@
     "idleTitle": "Du warst eine Weile weg",
     "idleText": "Damit nur echte Mitspieler in der Lobby stehen, wurdest du kurz rausgenommen.",
     "rejoin": "Zurück in die Lobby",
-    "otherLobby": "Du bist jetzt in einer anderen Lobby."
+    "otherLobby": "Du bist jetzt in einer anderen Lobby.",
+    "secretAch": "Geheimer Erfolg – finde selbst heraus, wie man ihn bekommt."
   },
   "editor": {
     "title": "Gesicht ausschneiden",
@@ -352,6 +353,39 @@
     "tooMany": "Zu viele Demos hintereinander – warte kurz.",
     "failed": "Die Demo konnte nicht gestartet werden.",
     "off": "Der Demo-Modus ist auf diesem Server ausgeschaltet."
+  },
+  "arcade": {
+    "name": "Arcade",
+    "button": "Minispiele",
+    "hint": "Kurz Zeit? Vertreib dir das Warten – deine Rekorde landen in deinem Profil.",
+    "best": "Rekord {game}",
+    "record": "Rekord: {n}",
+    "newRecord": "Neuer Rekord!",
+    "again": "Nochmal",
+    "gameOver": "Game Over",
+    "miss": "Daneben!",
+    "gameWaiting": "Es geht weiter – du wirst gebraucht!",
+    "toGame": "Zum Spiel",
+    "hoops": {
+      "name": "Korbwurf",
+      "tagline": "Wisch den Ball in den Korb. Daneben = Punkte weg!",
+      "help": "Wisch den Ball nach oben in den Korb"
+    },
+    "jump": {
+      "name": "Hüpfer",
+      "tagline": "Hüpf immer höher – nur nicht runterfallen!",
+      "help": "Links/rechts gedrückt halten zum Lenken"
+    },
+    "ach": {
+      "hoops_20": {
+        "name": "Korbjäger",
+        "desc": "20 Körbe am Stück beim Korbwurf."
+      },
+      "jump_1000": {
+        "name": "Himmelsstürmer",
+        "desc": "1.000 Punkte beim Hüpfer."
+      }
+    }
   },
   "landing": {
     "join": "MITSPIELEN",

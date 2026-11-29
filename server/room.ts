@@ -6,6 +6,7 @@ import { PALETTE } from './util.ts';
 import { payouts } from './gold.ts';
 import { saveDrawing } from './drawings.ts';
 import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
+import { ARCADE_GAMES } from './arcade.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { LobbyBots } from './lobbybots.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
@@ -869,17 +870,25 @@ export class Room {
         lines.push({ game: t(`${g.id}.name`), icon: g.icon, label: t(`${g.id}.stats.${key}`), value: s[key] || 0 });
       }
     }
+    // best scores of the arcade minigames
+    for (const g of ARCADE_GAMES) {
+      const best = p.arcade?.[g.id];
+      if (best) lines.push({ game: t('arcade.name'), icon: '🕹️', label: t('arcade.best', { game: t(`arcade.${g.id}.name`) }), value: best });
+    }
     return lines;
   }
 
   profileDetails(p: Profile): ProfileDetails {
     const achievements = [...this.d.achievements.values()].map((a) => {
       const u = p.achievements[a.key];
+      // hidden achievements stay a mystery until they are unlocked
+      const hidden = a.secret && !u;
       return {
         key: a.key,
-        icon: a.icon,
-        name: a.name,
-        desc: a.desc,
+        icon: hidden ? '❓' : a.icon,
+        name: hidden ? '???' : a.name,
+        desc: hidden ? this.d.i18n.t('player.secretAch') : a.desc,
+        ...(hidden ? { secret: true } : {}),
         unlocked: !!u,
         count: u?.count || 0,
         at: u?.at || null,

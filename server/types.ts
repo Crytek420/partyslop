@@ -48,6 +48,8 @@ export interface Profile {
   createdAt: number;
   stats: { gamesPlayed: number; gamesWon: number; games: Record<string, GameStats> };
   achievements: Record<string, { at: number; count: number }>;
+  /** best scores of the arcade minigames (server/arcade.ts) */
+  arcade?: Partial<Record<string, number>>;
 }
 
 export interface Device {

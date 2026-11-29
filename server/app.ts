@@ -9,6 +9,7 @@ import { createAdminApp } from './admin.ts';
 import { verifyPin, LOCK_RULES, failDelay } from './auth.ts';
 import { isBuild, isFaceEmotion } from '../shared/items.ts';
 import type { Deps } from './types.ts';
+import { arcadeBest, arcadeGame, recordArcade } from './arcade.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -363,6 +364,26 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
   }
 
   if (p === '/api/profile/details' && m === 'GET') return sendJson(res, 200, room.profileDetails(prof));
+
+  // ------------------------------------------------------------ arcade (minigames on the phone)
+  if (p === '/api/arcade' && m === 'GET') return sendJson(res, 200, { best: arcadeBest(prof) });
+
+  if (p === '/api/arcade/score' && m === 'POST') {
+    const body = await readJson(req);
+    const game = arcadeGame(body.game);
+    const score = Number(body.score);
+    if (!game) return sendJson(res, 404, { error: 'not_found' });
+    if (!Number.isInteger(score) || score < 0 || score > game.max) return sendJson(res, 400, { error: 'bad_score' });
+    const r = recordArcade(prof, game, score);
+    if (r.record || r.achKey) store.save();
+    const ach = r.achKey ? room.profiles.achInfo(r.achKey) : null;
+    const items = r.achKey ? shop.itemsFor(r.achKey) : [];
+    return sendJson(res, 200, {
+      best: r.best,
+      record: r.record,
+      ...(ach ? { ach: { ...ach, first: true, ...(items.length ? { items } : {}) } } : {}),
+    });
+  }
 
   // ------------------------------------------------------------ accessory shop & titles
   if (p === '/api/shop' && m === 'GET') return sendJson(res, 200, shop.listing(prof));
