@@ -59,7 +59,8 @@ export function tableEl(d: Pick<DurakTable, 'table' | 'limit'>, { onTarget = nul
     return cls;
   };
   d.table.forEach((tp, i) => {
-    const pair = h(`div.dk-pair${!tp.d && onTarget ? '.target' : ''}`, { onclick: !tp.d && onTarget ? () => onTarget(i) : null },
+    // open attacks are drop zones for the phone's cardDrag ("pair:<i>")
+    const pair = h(`div.dk-pair${!tp.d && onTarget ? '.target' : ''}`, { onclick: !tp.d && onTarget ? () => onTarget(i) : null, 'data-drop': tp.d ? null : `pair:${i}` },
       cardEl(tp.a, { cls: anim(tp.a, 'slide-up') }),
       tp.d ? cardEl(tp.d, { cls: `dk-def ${anim(tp.d, 'pop-in')}` }) : null);
     el.append(pair);

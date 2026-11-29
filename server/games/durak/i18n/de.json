@@ -40,9 +40,9 @@
     "out": "{n}. raus"
   },
   "player": {
-    "yourTurnAttack": "Du greifst an! Spiel eine Karte aus.",
-    "throwIn": "Leg nach oder drück „Fertig“.",
-    "defend": "Verteidige: Karte wählen, dann auf die Karte im Tisch tippen.",
+    "yourTurnAttack": "Du greifst an! Zieh eine Karte auf den Tisch.",
+    "throwIn": "Leg nach (Karte auf den Tisch ziehen) oder drück „Fertig“.",
+    "defend": "Verteidige: Zieh eine Karte auf die Karte im Tisch.",
     "taking": "Du nimmst die Karten.",
     "wait": "Warte…",
     "play": "Ausspielen",

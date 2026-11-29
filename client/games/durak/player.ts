@@ -1,10 +1,10 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro, playerMessage, timerBar } from '/js/common/ui.js';
-import { cardEl, handEl, suitImg, rankOf } from '/js/common/cards.js';
+import { cardEl, handEl, suitImg, rankOf, cardDrag, type DropVerdict } from '/js/common/cards.js';
 import { tableEl } from './host.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { PlayerApi } from '/js/common/api.js';
-import type { Card, DurakMsg, DurakPlayerView, DurakTypes } from '/shared/games/durak.js';
+import { beats, type Card, type DurakMsg, type DurakPlayerView, type DurakTypes } from '/shared/games/durak.js';
 
 type Api = PlayerApi<DurakTypes>;
 /** Fire-and-forget events of the game. */
@@ -39,13 +39,43 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
   const bar = timerBar();
   const seats = h('div.dkp-seats');
   const status = h('div.dkp-status');
-  const tableBox = h('div.dkp-table');
+  // the whole table takes attacks; the open attack cards in it (pair:<i>) take defenses
+  const tableBox = h('div.dkp-table', { 'data-drop': 'table' });
   const handBox = h('div.dkp-hand');
   const btns = h('div.dkp-btns');
   const seen = new Set<Card>();
   root.append(h('div.g-col.dkp', seats, bar.el, tableBox, status, handBox, btns));
 
   const send = (msg: DurakMsg) => { vibrate(15); api.send(msg); };
+  const openPairs = (x: V<'table'>) => x.table.map((tp, i) => (!tp.d ? i : -1)).filter((i) => i >= 0);
+  /** Whether I may play at all right now (illegal cards only when cheating is on). */
+  const canPlay = (x: V<'table'>) => (me === x.defender ? !x.taking && openPairs(x).length > 0 : x.canAttack);
+  const verdict = (ok: boolean): DropVerdict => (ok ? true : cur.cheating ? 'warn' : false);
+
+  // drag & drop: hand → table (attack) or hand → an open attack card (defend); tapping still works
+  const drag = cardDrag(root, {
+    vibrate,
+    canDrag: () => canPlay(cur),
+    // picking up a selected card takes all selected ones along (same rank, attacking only)
+    group: (c) => (me !== cur.defender && selected.has(c) ? [...selected] : [c]),
+    accepts(zone, cards) {
+      const x = cur;
+      if (!canPlay(x)) return false;
+      if (me !== x.defender) return zone === 'table' && verdict(cards.every((c) => x.legal.includes(c)));
+      if (cards.length !== 1) return false;
+      const open = openPairs(x);
+      // dropped anywhere on the table: fine if only one attack is open
+      const i = zone === 'table' ? (open.length === 1 ? open[0] : -1) : zone.startsWith('pair:') ? Number(zone.slice(5)) : -1;
+      return open.includes(i) && verdict(beats(x.table[i].a, cards[0], x.trump));
+    },
+    onDrop({ zone, cards }) {
+      const x = cur;
+      if (me !== x.defender) send({ a: 'attack', cards });
+      else send({ a: 'defend', i: zone === 'table' ? openPairs(x)[0] : Number(zone.slice(5)), card: cards[0] });
+      selected.clear();
+      draw(cur);
+    },
+  });
 
   function tapCard(c: Card) {
     vibrate(6);
@@ -99,7 +129,7 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
 
     // with cheating on, everything is playable (illegal cards are marked)
     const dim = new Set(x.hand.filter((c) => !legal.has(c)));
-    const playable = x.cheating ? (isDef ? !x.taking && x.table.some((tp) => !tp.d) : x.canAttack) : true;
+    const playable = x.cheating ? canPlay(x) : true;
     clear(handBox).append(handEl(x.hand, { selected, dim, onTap: playable ? tapCard : null, w: '50px' }));
 
     clear(btns);
@@ -112,12 +142,13 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
       }, illegal && x.cheating ? t('durak.player.cheatPlay') : t('durak.player.play')));
     }
     if (isDef && sel.length && !x.taking) {
-      const open = x.table.map((tp, i) => (!tp.d ? i : -1)).filter((i) => i >= 0);
+      const open = openPairs(x);
       if (open.length === 1) btns.append(h(`button.btn${legal.has(sel[0]) ? '.yellow' : '.red'}`, { onclick: () => defendAt(open[0]) }, legal.has(sel[0]) ? '🛡️' : '🤫', ' ', cardEl(sel[0], { w: '22px' })));
     }
     if (x.canTake) btns.append(h('button.btn.cyan', { onclick: () => send({ a: 'take' }) }, t('durak.player.take')));
     if (x.canPass) btns.append(h('button.btn.green', { onclick: () => send({ a: 'pass' }) }, t('durak.player.pass')));
     if (x.canAccuse) btns.append(h('button.btn.red.dkp-accuse', { onclick: () => send({ a: 'accuse' }) }, '🚨 ', t('durak.player.accuse')));
+    drag.refresh();
   }
   draw(d);
   return {
@@ -130,7 +161,10 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
       } else if ((e.e === 'caught' && e.pid === me) || (e.e === 'false_alarm' && e.pid === me)) vibrate([200, 60, 200]);
       else if (e.e === 'bout' && (e.attacker === me || e.defender === me)) vibrate([40, 30, 40]);
     },
-    destroy: () => bar.stop(),
+    destroy: () => {
+      bar.stop();
+      drag.destroy();
+    },
   };
 }
 

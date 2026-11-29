@@ -3,6 +3,12 @@
 /** A card: "<rank><suit>", e.g. "10H", "14S" (Ass). */
 export type Card = string;
 
+/** Whether card d beats card a (higher of the same suit, or a trump on a non-trump). Used by server and phone. */
+export function beats(a: Card, d: Card, trump: string): boolean {
+  if (d.slice(-1) === a.slice(-1)) return parseInt(d, 10) > parseInt(a, 10);
+  return d.slice(-1) === trump;
+}
+
 export interface DurakSettings {
   cheating: boolean;
   actionTime: number;

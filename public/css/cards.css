@@ -1,6 +1,7 @@
 /* ================================================================ pixel playing cards */
+/* default card width; containers (hand, table, pile) and cardEl({ w }) override it */
+:root { --cw: 56px; }
 .pcard {
-  --cw: 56px;
   position: relative;
   width: var(--cw);
   height: calc(var(--cw) * 1.4);
@@ -48,3 +49,21 @@
 .ppile .pcard.stacked:nth-child(3) { transform: translate(6px, -6px); }
 .ppile .pcard.stacked:nth-child(4) { transform: translate(9px, -9px); }
 .ppile-n { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--title); font-size: calc(var(--cw) * .26); color: #fff; text-shadow: 2px 2px 0 var(--line), -2px -2px 0 var(--line); z-index: 2; }
+
+/* ================================================================ drag & drop (cardDrag) */
+/* cards that can be picked up: no browser pan up/down (that starts a drag), sideways scrolls the hand */
+.phand .pcard { touch-action: pan-x; -webkit-touch-callout: none; -webkit-user-select: none; }
+.pcard.lifted { opacity: .25; transform: none; }
+.pdrag { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.pdrag .pcard { margin: 0; box-shadow: 0 0 0 var(--px) var(--line), 6px 10px 0 0 rgba(0, 0, 0, .35); }
+.pdrag .pcard.pdrag-more { position: absolute; left: 0; top: 0; z-index: -1; }
+.pdrag .pcard.pdrag-more:nth-child(2) { transform: translate(calc(var(--cw) * .18), calc(var(--cw) * -.06)) rotate(6deg); }
+.pdrag .pcard.pdrag-more:nth-child(3) { transform: translate(calc(var(--cw) * .34), calc(var(--cw) * -.1)) rotate(12deg); }
+.pdrag .pcard.pdrag-more:nth-child(n+4) { transform: translate(calc(var(--cw) * .48), calc(var(--cw) * -.12)) rotate(18deg); }
+.pdrag.settle { transition: transform .16s ease-out, opacity .16s ease-in; }
+
+/* drop zones (data-drop) while dragging */
+.pdragging [data-drop].drop-ok, .pdragging [data-drop].drop-warn { outline: var(--px) dashed var(--yellow); outline-offset: 3px; }
+.pdragging [data-drop].drop-warn { outline-color: var(--red); }
+.pdragging [data-drop].drop-hover { outline-style: solid; background-color: rgba(255, 214, 64, .14); }
+.pdragging [data-drop].drop-warn.drop-hover { background-color: rgba(232, 50, 60, .18); }

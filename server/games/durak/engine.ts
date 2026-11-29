@@ -1,5 +1,5 @@
 import { rankOf, suitOf, sortHand, takeFromHand, CheatLog } from '../../cards.ts';
-import type { Card, CheatInfo, DurakEvent } from '../../../shared/games/durak.ts';
+import { beats, type Card, type CheatInfo, type DurakEvent } from '../../../shared/games/durak.ts';
 
 /** A pair on the table (with the cheat log ids of illegal cards). */
 interface Pair {
@@ -17,11 +17,7 @@ export type MoveResult = { ok: true; ev: DurakEvent[]; error?: undefined } | { o
 
 export const HAND_SIZE = 6;
 
-/** Whether card d beats card a (higher of the same suit, or a trump on a non-trump). */
-export function beats(a: Card, d: Card, trump: string): boolean {
-  if (suitOf(d) === suitOf(a)) return rankOf(d) > rankOf(a);
-  return suitOf(d) === trump;
-}
+export { beats };
 
 /**
  * Rules of "Dummkopf" (Durak, throw-in variant) – pure state, no timers, no I/O.
