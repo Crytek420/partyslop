@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { sendJson, readJson, readBody, clientIp, hostAllowed, cleanName, PALETTE, type HttpError } from './util.ts';
-import { verifyPin } from './auth.ts';
+import { verifyPin, LOCK_RULES, failDelay } from './auth.ts';
 import { isBuild, isFaceEmotion } from '../shared/items.ts';
 import type { Deps } from './types.ts';
 
@@ -152,11 +152,18 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
   if (p === '/api/demo' && m === 'GET') return sendJson(res, 200, { games: deps.demos!.games() });
 
   if (p === '/api/auth' && m === 'POST') {
-    if (auth.limited(ip)) return sendJson(res, 429, { error: 'too_many' });
+    const wait = Math.max(auth.lockedFor(`code-m:${ip}`), auth.lockedFor(`code-h:${ip}`));
+    if (wait) return sendJson(res, 429, { error: 'too_many', retry: Math.ceil(wait / 1000) });
     const body = await readJson(req);
     const code = String(body.code || '').toUpperCase().replace(/[^A-Z]/g, '');
     const lobby = code && rooms.get(code);
-    if (!lobby) return sendJson(res, 403, { error: 'bad_code' });
+    if (!lobby) {
+      // only wrong codes count (a whole party behind one IP can join)
+      auth.fail(`code-m:${ip}`, LOCK_RULES.codeMinute);
+      auth.fail(`code-h:${ip}`, LOCK_RULES.codeHour);
+      await failDelay();
+      return sendJson(res, 403, { error: 'bad_code' });
+    }
     if (dev) {
       // the device switches to this lobby (a profile can only be in one lobby at a time)
       if (dev.rec.room !== lobby.code && dev.rec.profileId) rooms.disconnectProfile(dev.rec.profileId, 4002, 'other_lobby');
@@ -174,8 +181,9 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
   if (p === '/api/gallery' && m === 'GET') return sendJson(res, 200, { gallery: media.gallery });
 
   if (p === '/api/profiles/free' && m === 'GET') {
+    // VIP profiles are listed too (with their ⭐) – taking one needs the PIN
     const list = store.profiles()
-      .filter((x) => !room.isOnline(x.id) && x.id !== prof?.id && !x.vip)
+      .filter((x) => !room.isOnline(x.id) && x.id !== prof?.id)
       .map((x) => room.publicProfile(x));
     return sendJson(res, 200, { profiles: list });
   }
@@ -185,6 +193,9 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     const name = cleanName(body.name);
     if (!name) return sendJson(res, 400, { error: 'name_empty' });
     if (store.findByName(name)) return sendJson(res, 409, { error: 'name_taken' });
+    const wait = auth.lockedFor(`profiles:${ip}`);
+    if (wait) return sendJson(res, 429, { error: 'too_many', retry: Math.ceil(wait / 1000) });
+    auth.fail(`profiles:${ip}`, LOCK_RULES.profiles);
     const color = PALETTE.includes(body.color) ? body.color : PALETTE[0];
     const created = store.createProfile({ name, color });
     if (isBuild(body.build)) created.build = body.build;
@@ -204,11 +215,19 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
   }
 
   if (p === '/api/profile/vip' && m === 'POST') {
-    if (auth.limited(`vip:${ip}`)) return sendJson(res, 429, { error: 'too_many' });
     const body = await readJson(req);
-    const target = store.findByName(cleanName(body.name));
-    // same answer for "unknown name" and "wrong PIN"
-    if (!target?.vip || !verifyPin(body.pin, target.vip)) return sendJson(res, 403, { error: 'bad_pin' });
+    const target = store.profile(String(body.id || ''));
+    if (!target?.vip) return sendJson(res, 404, { error: 'not_found' });
+    // locked: too many wrong PINs for this profile (from anywhere) or from this IP
+    const wait = Math.max(auth.lockedFor(`pin:${target.id}`), auth.lockedFor(`pin-ip:${ip}`));
+    if (wait) return sendJson(res, 429, { error: 'locked', retry: Math.ceil(wait / 1000) });
+    if (!verifyPin(body.pin, target.vip)) {
+      auth.fail(`pin:${target.id}`, LOCK_RULES.pinProfile);
+      auth.fail(`pin-ip:${ip}`, LOCK_RULES.pinIp);
+      await failDelay();
+      return sendJson(res, 403, { error: 'bad_pin' });
+    }
+    auth.clearFailures(`pin:${target.id}`);
     if (room.isOnline(target.id)) room.disconnectProfile(target.id, 4001, 'vip_login');
     store.bindDevice(dev.hash, target.id);
     return sendJson(res, 200, { profile: room.publicProfile(target) });

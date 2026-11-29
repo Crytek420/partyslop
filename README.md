@@ -53,8 +53,13 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
   guess along without points.
 - **VIP remote control**: the host gives a profile a PIN in the profile dialog. That phone can
   then pick the game, change settings, start, skip, abort and toggle the TV's sound – so the TV
-  browser needs no mouse. VIP profiles are hidden from the profile picker and can only be taken
-  with name + PIN (*VIP-Login*, rate-limited; the PIN is stored as a salted scrypt hash).
+  browser needs no mouse. VIP profiles show up in the profile picker with a ⭐ but can only be
+  taken with their PIN (stored as a salted scrypt hash).
+- **Brute force protection** (bots guessing lobby codes or PINs): only failed attempts count, so
+  a whole party behind one IP joins without trouble. Too many wrong codes lock the IP (1 min /
+  1 h), 5 wrong PINs lock that profile's PIN login for 15 minutes (from any IP), too many wrong
+  PINs lock the IP for an hour; every failed attempt is answered with a short delay, and new
+  profiles per IP are limited.
 - **Demo mode**: on the join page anybody can watch a 60-second demo of any game, played by
   four bots in an isolated room (no room code, nothing is stored; `DEMO=0` switches it off).
 - One Docker image, **two ports**: player port (internet OK) and host port (LAN only).
@@ -132,6 +137,8 @@ Players of a running game are never taken out (locking the phone while waiting i
 | `AWAY_TIMEOUT` | `120` | Seconds in the background (app not visible) after which a phone leaves the lobby (`0` = never). |
 | `DEMO` | `1` | Demo mode on the join page: watch bots play a 60 s demo of a game without a room code. `0` switches it off. |
 | `DEMO_STARTS` | `8` | Demo starts per minute and IP (at most 4 demos run at the same time, one per IP). |
+| `AUTH_LIMIT` | `10` | Wrong lobby codes per minute and IP before the IP has to wait (also: 40 per hour). |
+| `PROFILE_LIMIT` | `30` | New profiles per hour and IP. |
 | `REPORT_URL` | `https://github.com/teasit/partypack` | GitHub repository for problem reports from VIP phones (🚩). Empty = no report button. |
 | `CONTENT_DIR` | `/content` | Folder with your own content for the newer games (one sub folder per game, see [Content files](#content-files-of-the-newer-games)). |
 
@@ -292,8 +299,8 @@ the left foot (toe pointing left) and mirrored for the right one. Built-in items
 1. Host screen → **Profile** → enter a 4–8 digit PIN next to a profile → **VIP**.
 2. On the phone, that profile now has a 🎮 button: game selection, settings, start, skip, abort,
    *Nochmal*, sound on the TV.
-3. To use the VIP profile on another phone: *Profil wechseln* → **VIP-Login** → name + PIN.
-   The profile never shows up in the normal profile list.
+3. To use the VIP profile on another phone: *Profil wechseln* → tap the profile with the ⭐ →
+   enter the PIN.
 4. **Report problems:** VIP phones always have a 🚩 button in the header. Pick a category – *Darstellung* (something looks wrong), *Fehler im Ablauf* (something does not work) or *Inhalt* (question, figure, prompt …) – and a prefilled GitHub issue opens: context (screen, game, device) or the content on screen are already filled in, you only describe the problem. Content reports only work for content shipped with partypack; for own sets the phone says to fix the own file.
 
 ## Scoring (Schätzomat)

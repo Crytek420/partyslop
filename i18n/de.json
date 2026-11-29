@@ -86,7 +86,7 @@
     "vipRemove": "VIP entfernen",
     "pin": "PIN",
     "badPin": "Die PIN muss aus 4 bis 8 Ziffern bestehen.",
-    "vipHint": "VIP-Profile steuern das Spiel per Handy (Spiel wählen, starten, überspringen). Sie sind durch eine PIN geschützt und tauchen nicht in der Profilauswahl auf – Login über „VIP-Login“ mit Name + PIN."
+    "vipHint": "VIP-Profile steuern das Spiel per Handy (Spiel wählen, starten, überspringen). Sie sind durch eine PIN geschützt: Wer das Profil in der Profilauswahl antippt, muss die PIN eingeben."
   },
   "game": {
     "abort": "Spiel abbrechen",
@@ -181,8 +181,9 @@
     "vipLogin": "VIP-Login",
     "vipHint": "VIP-Profile sind mit einer PIN geschützt. Der Host vergibt sie im Profil-Menü am Fernseher.",
     "pin": "PIN",
-    "badPin": "Name oder PIN falsch.",
-    "vipOnly": "Dieses Profil ist ein VIP-Profil – bitte über „VIP-Login“ anmelden.",
+    "badPin": "PIN falsch.",
+    "pinLocked": "Zu viele falsche Versuche – bitte in {min} Min. noch einmal probieren.",
+    "vipOnly": "Dieses Profil ist ein VIP-Profil und mit einer PIN geschützt.",
     "pickTeam": "Wähle dein Team",
     "watchOnly": "Nur zuschauen",
     "playAgain": "Doch mitspielen",

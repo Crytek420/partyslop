@@ -14,19 +14,72 @@ export function genCode(len = 5) {
   return s;
 }
 
+/** Too many failures of a key within `windowMs` lock the key for `lockMs`. */
+export interface LockRule {
+  max: number;
+  windowMs: number;
+  lockMs: number;
+}
+
+const MIN = 60_000;
+const envInt = (name: string, d: number) => Number(process.env[name]) || d;
+
+/**
+ * Brute force protection (low-hanging fruit – guessing lobby codes or VIP PINs should be slow and
+ * pointless). Only failures count, so a whole party behind one IP can join without trouble.
+ */
+export const LOCK_RULES = {
+  /** wrong lobby codes per IP: a short and a long window */
+  codeMinute: { max: envInt('AUTH_LIMIT', 10), windowMs: MIN, lockMs: MIN },
+  codeHour: { max: 40, windowMs: 60 * MIN, lockMs: 60 * MIN },
+  /** wrong PINs for one VIP profile, from anywhere (stops guessing from many IPs) */
+  pinProfile: { max: 5, windowMs: 15 * MIN, lockMs: 15 * MIN },
+  /** wrong PINs per IP, for any profile */
+  pinIp: { max: 15, windowMs: 60 * MIN, lockMs: 60 * MIN },
+  /** new profiles per IP (every creation counts) */
+  profiles: { max: envInt('PROFILE_LIMIT', 30), windowMs: 60 * MIN, lockMs: 60 * MIN },
+} satisfies Record<string, LockRule>;
+
+/** Answers to failed attempts take a moment – scripts get slow, people don't notice. */
+export const failDelay = () => (process.env.AUTH_FAIL_DELAY === '0' ? Promise.resolve() : new Promise((r) => setTimeout(r, 300 + Math.random() * 400)));
+
 export class Auth {
   store: Store;
   config: Config;
-  /** ip → failed code attempts in the current minute */
-  attempts = new Map<string, { n: number; reset: number }>();
+  /** key (e.g. "code:<ip>", "pin:<profile>") → failures in the current window / lock */
+  failures = new Map<string, { n: number; reset: number; until: number }>();
 
   constructor(store: Store, config: Config) {
     this.store = store;
     this.config = config;
     setInterval(() => {
       const now = Date.now();
-      for (const [ip, a] of this.attempts) if (a.reset < now) this.attempts.delete(ip);
-    }, 60_000).unref();
+      for (const [k, f] of this.failures) if (f.reset < now && f.until < now) this.failures.delete(k);
+    }, MIN).unref();
+  }
+
+  /** Milliseconds the key is still locked (0 = not locked). */
+  lockedFor(key: string): number {
+    return Math.max(0, (this.failures.get(key)?.until ?? 0) - Date.now());
+  }
+
+  /** Counts a failure; reaching the rule's maximum locks the key. */
+  fail(key: string, rule: LockRule) {
+    const now = Date.now();
+    let f = this.failures.get(key);
+    if (!f || f.reset < now) {
+      f = { n: 0, reset: now + rule.windowMs, until: f?.until ?? 0 };
+      this.failures.set(key, f);
+    }
+    f.n++;
+    if (f.n >= rule.max) {
+      f.until = now + rule.lockMs;
+      f.n = 0;
+    }
+  }
+
+  clearFailures(key: string) {
+    this.failures.delete(key);
   }
 
   /** Returns { hash, rec } for the device cookie of the request, or null. */
@@ -36,18 +89,6 @@ export class Auth {
     const hash = sha256(tok);
     const rec = this.store.data.devices[hash];
     return rec ? { hash, rec } : null;
-  }
-
-  /** Simple brute force protection: max 10 code attempts per minute and IP (AUTH_LIMIT). */
-  limited(ip: string): boolean {
-    const now = Date.now();
-    let a = this.attempts.get(ip);
-    if (!a || a.reset < now) {
-      a = { n: 0, reset: now + 60_000 };
-      this.attempts.set(ip, a);
-    }
-    a.n++;
-    return a.n > (Number(process.env.AUTH_LIMIT) || 10);
   }
 
   /**

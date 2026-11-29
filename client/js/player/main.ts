@@ -219,6 +219,8 @@ async function showProfilePicker() {
   for (const p of (r.profiles || []) as PublicProfile[]) {
     list.append(h('button.card.profile-item', {
       onclick: async () => {
+        // VIP profiles are protected by a PIN
+        if (p.vip) return showVipLogin(p);
         const c = await call('POST', '/api/profile/claim', { id: p.id });
         if (!c.ok) {
           toast(t(c.error === 'taken' ? 'player.taken' : c.error === 'vip' ? 'player.vipOnly' : 'errors.generic'), { cls: 'err' });
@@ -228,29 +230,30 @@ async function showProfilePicker() {
         state.me = c.profile;
         startPlaying();
       },
-    }, faceEl(p, 44), h('span', p.name)));
+    }, faceEl(p, 44), h('span', p.name), p.vip ? h('span.vip-star', { title: 'VIP' }, emojiImg('⭐', 18)) : null));
   }
   if (!r.profiles?.length) list.append(h('div.muted', t('player.noFree')));
   screen(h('div.col',
     h('h2', t('player.whoAreYou')),
     h('div.muted', t('player.pickProfile')),
     h('button.btn.block.yellow', { onclick: () => showProfileEditor('create') }, t('player.newProfile')),
-    list,
-    h('button.btn.block.ghost.vip-login-btn', { onclick: showVipLogin }, emojiImg('⭐', 18), t('player.vipLogin'))));
+    list));
 }
 
 // =============================================================== VIP login
 
-/** VIP profiles are hidden from the list above; they are taken with name + PIN. */
-function showVipLogin() {
-  const name = h('input.input', { maxlength: '16', placeholder: t('player.namePlaceholder'), autocomplete: 'username' });
+/** A VIP profile from the list: taken with its PIN. */
+function showVipLogin(p: PublicProfile) {
   const pin = h('input.input.code-input', { type: 'password', inputmode: 'numeric', maxlength: '8', placeholder: '••••', autocomplete: 'current-password' });
   const err = h('div.err');
   const submit = async () => {
     err.textContent = '';
-    const r = await call('POST', '/api/profile/vip', { name: name.value.trim(), pin: pin.value });
+    const r = await call('POST', '/api/profile/vip', { id: p.id, pin: pin.value });
     if (!r.ok) {
-      err.textContent = t(r.error === 'too_many' ? 'player.tooMany' : 'player.badPin');
+      // too many wrong PINs lock the login for a while
+      err.textContent = r.error === 'locked' || r.error === 'too_many'
+        ? t('player.pinLocked', { min: Math.max(1, Math.ceil((r.retry || 60) / 60)) })
+        : t('player.badPin');
       pin.value = '';
       vibrate(120);
       return;
@@ -261,13 +264,13 @@ function showVipLogin() {
   pin.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
   screen(h('div.col',
     h('h2', emojiImg('⭐', 22), ` ${t('player.vipLogin')}`),
+    h('div.vip-who', faceEl(p, 56), h('b', p.name)),
     h('div.muted', t('player.vipHint')),
-    h('label.lbl', t('player.name')), name,
     h('label.lbl', t('player.pin')), pin,
     err,
     h('button.btn.block.yellow', { onclick: submit }, t('player.join')),
     h('button.btn.block.ghost', { onclick: showProfilePicker }, t('common.back'))));
-  setTimeout(() => name.focus(), 100);
+  setTimeout(() => pin.focus(), 100);
 }
 
 // ============================================================ profile editor

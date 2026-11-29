@@ -133,16 +133,16 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   const left = (await req('GET', `${srv.P}/api/profile/details`, { cookie: nils.cookie }));
   assert.equal(left.status, 200, 'nils still exists');
 
-  // hidden from the profile picker, plain claim refused, PIN login works
+  // listed in the profile picker (with the VIP flag), plain claim refused, PIN login works
   vera.ws.close();
   await host.wait((m) => m.t === 'room' && !m.players.find((p) => p.id === vera.pid)?.online, 3000, 'vera offline');
   const dev = await newDevice(srv, room.code);
   const free = (await req('GET', `${srv.P}/api/profiles/free`, { cookie: dev })).json.profiles;
-  assert.ok(!free.some((p) => p.id === vera.pid), 'VIP hidden');
+  assert.equal(free.find((p) => p.id === vera.pid)?.vip, true, 'VIP listed with its flag');
   assert.equal((await req('POST', `${srv.P}/api/profile/claim`, { cookie: dev, body: { id: vera.pid } })).status, 403);
-  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { name: 'Vera', pin: '1111' } })).status, 403);
-  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { name: 'Niemand', pin: '2468' } })).status, 403);
-  const ok = await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { name: 'vera', pin: '2468' } });
+  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { id: vera.pid, pin: '1111' } })).status, 403);
+  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { id: nils.pid, pin: '2468' } })).status, 404, 'not a VIP');
+  const ok = await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { id: vera.pid, pin: '2468' } });
   assert.equal(ok.status, 200);
   assert.equal(ok.json.profile.id, vera.pid);
   assert.equal(ok.json.profile.vip, true);
@@ -153,14 +153,19 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   host.close();
 });
 
-test('VIP PIN login is rate limited', async () => {
-  const host = new Client(`ws://127.0.0.1:${srv.HP}/ws`);
-  await host.opened;
-  const room = await host.wait((m) => m.t === 'room');
-  const dev = await newDevice(srv, room.code);
-  let last;
-  for (let i = 0; i < 45 && last?.status !== 429; i++) last = await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { name: 'Vera', pin: '0000' } });
-  assert.equal(last.status, 429);
+test('VIP PIN guessing locks the profile', async () => {
+  const { host, phones } = await setupTable(srv, ['Karla']);
+  const [karla] = phones;
+  host.send({ t: 'setVip', id: karla.pid, pin: '9753' });
+  await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === karla.pid)?.vip, 3000, 'vip');
+  karla.ws.close();
+  const dev = karla.cookie;
+  // five wrong PINs → the profile is locked, even the right PIN is refused for a while
+  for (let i = 0; i < 5; i++) assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { id: karla.pid, pin: `000${i}` } })).status, 403);
+  const locked = await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { id: karla.pid, pin: '9753' } });
+  assert.equal(locked.status, 429);
+  assert.equal(locked.json.error, 'locked');
+  assert.ok(locked.json.retry > 800, 'about 15 minutes');
   host.close();
 });
 

@@ -141,3 +141,7 @@ h3 { font-size: 12px; color: var(--cyan); margin-top: 18px; }
 .report-result { margin-top: .8rem; display: flex; flex-direction: column; gap: .5rem; }
 .report-result a.btn { text-decoration: none; }
 .report-warn { display: flex; gap: .6rem; align-items: flex-start; border-color: var(--yellow); }
+
+/* VIP profiles in the profile list and their PIN login */
+.profile-item .vip-star { margin-left: auto; }
+.vip-who { display: flex; align-items: center; gap: .8rem; font-size: 1.2rem; }

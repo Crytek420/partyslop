@@ -59,6 +59,9 @@ export async function startServer({ env = {}, prepare = null }: { env?: Record<s
       YTDLP_PATH: '/nonexistent/yt-dlp',
       MUSIC_PRELOAD: '0',
       AUTH_LIMIT: '40',
+      PROFILE_LIMIT: '1000',
+      // failed logins are answered with a delay – not needed in tests
+      AUTH_FAIL_DELAY: '0',
       // test clients don't send heartbeats – idle detection is tested separately
       IDLE_TIMEOUT: '0',
       AWAY_TIMEOUT: '0',
