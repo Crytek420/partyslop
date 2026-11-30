@@ -1,0 +1,42 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ost & West
+@beschreibung: Deutsche Geschichte von 1945 bis heute
+@icon: 🧱
+@reihenfolge: 42
+
+In welchem Jahr wurde die D-Mark eingeführt? | 1948 | | Mit der Währungsreform in den Westzonen am 20. Juni. | Kurz nach dem Zweiten Weltkrieg. | Ein Jahr vor der Gründung der Bundesrepublik.
+Wie viele Deutsche Mark bekam jeder Bürger bei der Währungsreform 1948 als „Kopfgeld“ zuerst? | 40 | DM | Später kamen noch einmal 20 DM dazu. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr gab es den Volksaufstand in der DDR? | 1953 | | Am 17. Juni – bis 1990 war das im Westen Feiertag. | Anfang der 1950er. | Vier Jahre nach der Gründung der DDR.
+In welchem Jahr trat die Bundesrepublik der NATO bei? | 1955 | | Im selben Jahr wurde die Bundeswehr gegründet. | Mitte der 1950er. | Zehn Jahre nach Kriegsende.
+In welchem Jahr kehrten die letzten deutschen Kriegsgefangenen aus der Sowjetunion zurück? | 1956 | | Nach Verhandlungen von Konrad Adenauer in Moskau 1955. | Mitte der 1950er. | Elf Jahre nach Kriegsende.
+In welchem Jahr wurden die Römischen Verträge unterzeichnet – der Beginn der EWG? | 1957 | | Gründungsmitglieder waren sechs Länder, darunter die Bundesrepublik. | Ende der 1950er. | Im selben Jahr startete Sputnik.
+Wie viele Gründungsmitglieder hatte die Europäische Wirtschaftsgemeinschaft (EWG)? | 6 | Länder | Deutschland, Frankreich, Italien, Belgien, Niederlande und Luxemburg. | Einstellig. | Mehr als fünf.
+Wie viele Menschen flohen ungefähr von 1949 bis zum Mauerbau 1961 aus der DDR in den Westen (in Millionen)? | 2,7 | Millionen | Vor allem junge, gut ausgebildete Menschen. | Mehr als zwei Millionen. | Weniger als drei Millionen.
+Wie viele Menschen starben nach heutigem Forschungsstand an der Berliner Mauer ungefähr? | 140 | Menschen | Laut Zentrum für Zeithistorische Forschung mindestens 140. | Dreistellig. | Weniger als 150.
+Wie viele Meter hoch war die Berliner Mauer ungefähr (Grenzmauer 75)? | 3,6 | m | Oben war ein Rohr, damit man sich nicht festhalten konnte. | Mehr als drei Meter. | Weniger als vier Meter.
+Wie viele Kilometer lang war die innerdeutsche Grenze ungefähr? | 1400 | km | Von der Ostsee bis zur tschechoslowakischen Grenze. | Vierstellig. | Weniger als 1.500 km.
+In welchem Jahr hielt John F. Kennedy seine „Ich bin ein Berliner“-Rede? | 1963 | | Vor dem Rathaus Schöneberg. | Anfang der 1960er. | Zwei Jahre nach dem Mauerbau.
+In welchem Jahr kniete Willy Brandt in Warschau? | 1970 | | Vor dem Denkmal für die Helden des Ghettos. | Ein Jahr nach seinem Amtsantritt als Kanzler. | Eine runde Jahreszahl.
+In welchem Jahr fanden die Olympischen Sommerspiele in München statt? | 1972 | | Überschattet vom Attentat auf die israelische Mannschaft. | Anfang der 1970er. | Zwei Jahre vor der Fußball-WM in Deutschland.
+In welchem Jahr traten beide deutschen Staaten der UNO bei? | 1973 | | Gemeinsam am 18. September. | Anfang der 1970er. | Ein Jahr nach den Spielen von München.
+In welchem Jahr endete die Entführung der „Landshut“ in Mogadischu? | 1977 | | Im „Deutschen Herbst“ – die GSG 9 befreite alle Geiseln. | Ende der 1970er. | Fünf Jahre nach den Spielen in München.
+In welchem Jahr gab es in der Bundesrepublik den ersten autofreien Sonntag (Ölkrise)? | 1973 | | Insgesamt gab es vier autofreie Sonntage. | Anfang der 1970er. | Im selben Jahr wie der UNO-Beitritt.
+In welchem Jahr zogen die Grünen zum ersten Mal in den Bundestag ein? | 1983 | | Mit Strickpullovern und Sonnenblumen. | In den 1980ern. | Ein Jahr nach Helmut Kohls Amtsantritt.
+An welchem Tag im November 1989 fiel die Berliner Mauer? | 9 | November | Am 9. November 1989 – ein Schicksalstag der deutschen Geschichte. | Einstellig. | Kurz nach Monatsanfang.
+Wie viele Menschen demonstrierten am 9. Oktober 1989 in Leipzig ungefähr? | 70000 | Menschen | „Wir sind das Volk!“ – die Polizei griff nicht ein. | Fünfstellig. | Eine runde Zahl.
+Wie viele Menschen demonstrierten am 4. November 1989 auf dem Berliner Alexanderplatz ungefähr? | 500000 | Menschen | Die größte nicht staatlich gelenkte Demonstration der DDR. | Sechsstellig. | Eine halbe Million.
+Wie viele D-Mark „Begrüßungsgeld“ bekamen DDR-Bürger beim Besuch im Westen? | 100 | DM | Einmal pro Jahr – nach dem Mauerfall standen Tausende vor den Banken. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr kam die Währungsunion – die D-Mark in die DDR? | 1990 | | Am 1. Juli, drei Monate vor der Einheit. | Im Jahr der Einheit. | Eine runde Jahreszahl.
+Wie viele Jahre bestand die DDR ungefähr? | 41 | Jahre | Vom 7. Oktober 1949 bis zum 3. Oktober 1990. | Mehr als 40 Jahre. | Weniger als 45.
+Wie viele Einwohner hatte die DDR 1989 ungefähr (in Millionen)? | 16,4 | Millionen | Die Bundesrepublik hatte damals rund 62 Millionen. | Mehr als 15 Millionen. | Weniger als 17 Millionen.
+Wie viele Jahre wartete man in der DDR ungefähr auf einen Trabant? | 12 | Jahre | Manche bestellten gleich bei der Geburt ihrer Kinder einen. | Zweistellig. | Mehr als zehn Jahre.
+Wie viele PS hatte ein Trabant 601 ungefähr? | 26 | PS | Mit Zweitaktmotor und Karosserie aus Duroplast. | Zweistellig. | Weniger als 30.
+Wie viele Trabis wurden ungefähr gebaut (in Millionen)? | 3 | Millionen | Von 1957 bis 1991 in Zwickau. | Einstellig, in Millionen. | Mehr als zwei Millionen.
+Wie viele inoffizielle Mitarbeiter hatte die Stasi 1989 ungefähr (in Tausend)? | 189 | Tausend | Dazu kamen über 90.000 hauptamtliche Mitarbeiter. | Dreistellig, in Tausend. | Weniger als 200.000.
+Wie viele Kilometer Akten hinterließ die Stasi ungefähr? | 111 | km | Dazu kommen Millionen Fotos und Tonbänder. | Dreistellig. | Mehr als 100 km.
+In welchem Jahr zog der Bundestag von Bonn nach Berlin um? | 1999 | | Die Entscheidung fiel bereits 1991 – mit knapper Mehrheit. | Ende der 1990er. | Ein Jahr vor der Jahrtausendwende.
+In welchem Jahr kam die erste Frau ins Amt des Bundeskanzlers? | 2005 | | Angela Merkel blieb 16 Jahre. | Mitte der 2000er. | Ein Jahr vor dem „Sommermärchen“.
+In welchem Jahr fand die Fußball-WM in Deutschland statt („Sommermärchen“)? | 2006 | | Deutschland wurde Dritter. | Mitte der 2000er. | Ein Jahr nach Merkels Amtsantritt.
+In welchem Jahr wurde die Wehrpflicht in Deutschland ausgesetzt? | 2011 | | Nach 55 Jahren. | Anfang der 2010er. | Im Jahr der Atomkatastrophe von Fukushima.
+In welchem Jahr kamen rund 890.000 Geflüchtete nach Deutschland („Wir schaffen das“)? | 2015 | | Angela Merkel sagte den berühmten Satz im August 2015. | Mitte der 2010er. | Ein Jahr nach dem WM-Titel in Brasilien.
+Wie viele Bundespräsidenten hatte die Bundesrepublik bis Frank-Walter Steinmeier (einschließlich)? | 12 | Bundespräsidenten | Der erste war Theodor Heuss. | Zweistellig. | Ein Dutzend.
