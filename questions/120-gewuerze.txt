@@ -1,0 +1,22 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Salz & Pfeffer
+@beschreibung: Gewürze, Kräuter, Soßen und Öle
+@icon: 🌶️
+@reihenfolge: 120
+
+Wie viele Krokusblüten braucht man ungefähr für ein Kilogramm Safran (in Tausend)? | 150 | Tausend | Jede Blüte hat nur drei Safranfäden – alles wird von Hand gepflückt. | Dreistellig. | Mehr als 100.000.
+Wie viele Euro kostet ein Kilogramm guter Safran ungefähr (in Tausend)? | 10 | Tausend € | Das teuerste Gewürz der Welt. | Zweistellig. | Eine runde Zahl.
+Wie viele Safranfäden hat eine einzige Krokusblüte? | 3 | Fäden | Es sind die Narben der Blüte. | Einstellig. | Weniger als vier.
+Wie viele Monate dauert es ungefähr, bis eine Vanilleschote nach der Ernte fertig fermentiert ist? | 6 | Monate | Deshalb ist echte Vanille so teuer. | Einstellig. | Ein halbes Jahr.
+Wie viel Prozent der weltweiten Vanille kommen ungefähr aus Madagaskar? | 80 | % | Jede Blüte muss dort von Hand bestäubt werden. | Die große Mehrheit. | Eine runde Zahl.
+Wie viele Stunden ist eine Vanilleblüte ungefähr geöffnet? | 24 | Stunden | In dieser Zeit muss sie bestäubt werden. | Zweistellig. | Ein Tag.
+Wie viele Tonnen Pfeffer werden weltweit ungefähr pro Jahr geerntet (in Tausend)? | 800 | Tausend | Der größte Produzent ist Vietnam. | Dreistellig. | Weniger als eine Million.
+Wie viele Gramm Salz isst ein Mensch in Deutschland im Durchschnitt ungefähr pro Tag? | 9 | g | Das meiste steckt in Brot, Wurst und Käse. | Einstellig. | Weniger als zehn.
+Wie viele Knoblauchzehen hat eine Knoblauchknolle ungefähr? | 12 | Zehen | Je nach Sorte zwischen 8 und 20. | Zweistellig. | Ein Dutzend.
+In welchem Jahr kam der erste Heinz-Ketchup auf den Markt? | 1876 | | Henry John Heinz verzichtete auf Konservierungsstoffe – ungewöhnlich damals. | Im 19. Jahrhundert. | Hundert Jahre nach der US-Unabhängigkeit.
+Wie viele Liter Olivenöl verbraucht ein Mensch in Griechenland ungefähr pro Jahr? | 12 | Liter | In Deutschland ist es weniger als ein Liter. | Zweistellig. | Ein Dutzend.
+Wie viele Jahre kann ein Olivenbaum ungefähr alt werden? | 2000 | Jahre | Manche Bäume im Mittelmeerraum sind noch älter. | Vierstellig. | Eine runde Zahl.
+Wie viel Prozent Säure hat normaler Haushaltsessig ungefähr? | 5 | % | Essigessenz hat rund 25 Prozent. | Einstellig. | Eine Hand voll.
+Wie viele Jahre muss echter Aceto Balsamico Tradizionale di Modena mindestens reifen? | 12 | Jahre | Der „Extra Vecchio“ sogar 25 Jahre. | Zweistellig. | Ein Dutzend.
+Wie viele Zutaten hat ein klassisches Currypulver ungefähr? | 15 | Zutaten | Von Kurkuma über Kreuzkümmel bis Bockshornklee. | Zweistellig. | Mehr als zwölf.
+Wie viele Kräuter stecken in der klassischen Frankfurter Grünen Soße? | 7 | Kräuter | Darunter Borretsch, Kerbel und Sauerampfer. | Einstellig. | Mehr als sechs.
