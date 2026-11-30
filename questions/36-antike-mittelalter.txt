@@ -1,0 +1,46 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ritter & Römer
+@beschreibung: Antike, Mittelalter und frühe Neuzeit
+@icon: 🏰
+@reihenfolge: 36
+
+Wie viele Weltwunder der Antike gab es? | 7 | Weltwunder | Nur die Pyramiden von Gizeh stehen heute noch. | Einstellig. | Mehr als sechs.
+Wie viele Jahre ist die Cheops-Pyramide ungefähr alt? | 4500 | Jahre | Sie war fast 4.000 Jahre lang das höchste Bauwerk der Welt. | Vierstellig. | Mehr als 4.000 Jahre.
+Wie viele Jahre war die Cheops-Pyramide ungefähr das höchste Bauwerk der Welt? | 3800 | Jahre | Erst die Kathedrale von Lincoln war um 1311 höher. | Vierstellig. | Fast 4.000 Jahre.
+Wie viele Jahre alt wurde Tutanchamun ungefähr? | 19 | Jahre | Berühmt wurde er erst durch sein fast unversehrtes Grab, entdeckt 1922. | Noch ein Teenager. | Weniger als 20 Jahre.
+In welchem Jahr entdeckte Howard Carter das Grab des Tutanchamun? | 1922 | | Im Tal der Könige – mit über 5.000 Grabbeigaben. | In den 1920ern. | Kurz nach dem Ersten Weltkrieg.
+Wie viele Kilogramm wiegt die goldene Totenmaske des Tutanchamun ungefähr? | 10 | kg | Aus massivem Gold, mit Edelsteinen besetzt. | Zweistellig. | Eine runde Zahl.
+Wie viele Götter hatte der griechische Olymp (die Olympischen Götter)? | 12 | Götter | Angeführt von Zeus. | Zweistellig. | Ein Dutzend.
+Wie viele Jahre dauerte der Trojanische Krieg laut der Sage? | 10 | Jahre | Er endete mit dem Trick des hölzernen Pferdes. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre irrte Odysseus nach dem Trojanischen Krieg umher? | 10 | Jahre | Genauso lange, wie der Krieg selbst gedauert hatte. | Zweistellig. | So lange wie der Trojanische Krieg.
+In welchem Jahr fanden laut Überlieferung die ersten Olympischen Spiele der Antike statt (v. Chr.)? | 776 | v. Chr. | Damals gab es nur einen Wettkampf: einen Lauf über rund 192 Meter. | Dreistellig. | Im 8. Jahrhundert vor Christus.
+Wie viele Zuschauer passten ungefähr in den Circus Maximus in Rom? | 150000 | Zuschauer | Hier fanden Wagenrennen statt. | Sechsstellig. | Mehr als im Kolosseum.
+Wie viele Jahre dauerte der Bau des Kolosseums ungefähr? | 8 | Jahre | Eröffnet im Jahr 80 n. Chr. mit 100 Tagen Spielen. | Einstellig. | Weniger als zehn Jahre.
+Wie viele Kilometer Straßen hatte das Römische Reich ungefähr (befestigte Straßen)? | 80000 | km | „Alle Wege führen nach Rom.“ | Fünfstellig. | Eine runde Zahl.
+Wie viele Kilometer lang war der Hadrianswall in England ungefähr? | 117 | km | Er sollte die Pikten im Norden fernhalten. | Dreistellig. | Mehr als 100 km.
+Wie viele Soldaten hatte eine römische Legion ungefähr? | 5000 | Soldaten | Unterteilt in Kohorten und Zenturien. | Vierstellig. | Eine runde Zahl.
+Wie viele Soldaten führte ein römischer Zenturio ungefähr? | 80 | Soldaten | Trotz des Namens nicht hundert. | Zweistellig. | Weniger als der Name vermuten lässt.
+Wie viele Jahre regierte Kaiser Augustus ungefähr? | 41 | Jahre | Von 27 v. Chr. bis 14 n. Chr. – nach ihm ist der August benannt. | Mehr als 40 Jahre. | Weniger als 45 Jahre.
+In welchem Jahr endete das Weströmische Reich? | 476 | | Der letzte Kaiser Romulus Augustulus wurde abgesetzt. | Im 5. Jahrhundert. | Dreistellig.
+In welchem Jahr wurde Otto der Große zum Kaiser gekrönt? | 962 | | Damit begann das Heilige Römische Reich. | Im 10. Jahrhundert. | Dreistellig.
+Wie viele Jahre bestand das Heilige Römische Reich Deutscher Nation ungefähr? | 844 | Jahre | Von 962 bis 1806 – aufgelöst unter dem Druck Napoleons. | Dreistellig. | Mehr als 800 Jahre.
+In welchem Jahr begann der erste Kreuzzug? | 1096 | | Er endete 1099 mit der Eroberung Jerusalems. | Ende des 11. Jahrhunderts. | Kurz vor 1100.
+Wie viele große Kreuzzüge zählt man üblicherweise? | 7 | Kreuzzüge | Je nach Zählweise auch acht oder neun. | Einstellig. | Weniger als zehn.
+In welchem Jahr unterzeichnete der englische König die Magna Carta? | 1215 | | Sie gilt als Vorläufer moderner Grundrechte. | Anfang des 13. Jahrhunderts. | Kurz nach 1200.
+Wie viel Prozent der Bevölkerung Europas starb ungefähr an der Pest (1347–1351)? | 40 | % | Je nach Schätzung ein Drittel bis die Hälfte. | Etwa ein Drittel bis die Hälfte. | Eine runde Zahl.
+In welchem Jahr erreichte die Pest Europa? | 1347 | | Mit Schiffen aus dem Schwarzen Meer nach Sizilien. | Mitte des 14. Jahrhunderts. | Drei Jahre vor 1350.
+Wie viele Kilogramm wog eine Ritterrüstung im Spätmittelalter ungefähr? | 25 | kg | Leichter als viele denken – Ritter konnten darin sogar rennen. | Zweistellig. | Weniger als 30 kg.
+Wie viele Jahre dauerte die Ausbildung zum Ritter ungefähr (vom Pagen an)? | 14 | Jahre | Mit sieben Page, mit 14 Knappe, mit 21 Ritterschlag. | Zweistellig. | Ritterschlag mit etwa 21 Jahren.
+Wie viele Burgen gab es im mittelalterlichen Deutschland ungefähr? | 20000 | Burgen | Viele sind heute Ruinen oder ganz verschwunden. | Fünfstellig. | Eine runde Zahl.
+Wie viele Jahre dauerte der Bau des Straßburger Münsters ungefähr? | 424 | Jahre | Von 1015 bis 1439 – es war über 200 Jahre das höchste Gebäude der Welt. | Dreistellig. | Mehr als 400 Jahre.
+Wie viele Meter hoch ist das Straßburger Münster? | 142 | m | Von 1647 bis 1874 das höchste Gebäude der Welt. | Mehr als 140 Meter. | Weniger als 150 Meter.
+In welchem Jahr segelte Vasco da Gama als erster Europäer auf dem Seeweg nach Indien? | 1498 | | Um die Südspitze Afrikas herum. | Ende des 15. Jahrhunderts. | Sechs Jahre nach Kolumbus' erster Fahrt.
+Wie viele Jahre dauerte die erste Weltumsegelung (Magellan-Expedition)? | 3 | Jahre | Von 1519 bis 1522 – Magellan selbst kam unterwegs ums Leben. | Einstellig. | Weniger als vier Jahre.
+Wie viele der rund 270 Seeleute der Magellan-Expedition kehrten ungefähr zurück? | 18 | Seeleute | Mit nur einem von fünf Schiffen, der „Victoria“. | Zweistellig. | Weniger als 20.
+In welchem Jahr eroberte Hernán Cortés das Aztekenreich? | 1521 | | Die Hauptstadt Tenochtitlán ist das heutige Mexiko-Stadt. | Anfang des 16. Jahrhunderts. | Vier Jahre nach Luthers Thesen.
+In welchem Jahr fand der Bauernkrieg in Deutschland seinen Höhepunkt? | 1525 | | Rund 70.000 Bauern verloren ihr Leben. | Anfang des 16. Jahrhunderts. | Acht Jahre nach Luthers Thesen.
+In welchem Jahr starb Leonardo da Vinci? | 1519 | | In Frankreich, im Schloss Clos Lucé bei Amboise. | Anfang des 16. Jahrhunderts. | Zwei Jahre nach Luthers Thesen.
+Wie viele Jahre arbeitete Leonardo da Vinci ungefähr an der Mona Lisa? | 16 | Jahre | Er trug das Bild bis zu seinem Tod mit sich herum. | Zweistellig. | Mehr als 15 Jahre.
+Wie viele Jahre regierte Elisabeth I. von England? | 44 | Jahre | Von 1558 bis 1603 – das „Elisabethanische Zeitalter“. | Mehr als 40 Jahre. | Weniger als 45 Jahre.
+In welchem Jahr besiegte England die spanische Armada? | 1588 | | Ein Sturm half den Engländern zusätzlich. | Ende des 16. Jahrhunderts. | Zwölf Jahre vor 1600.
+Wie viele Hexenprozesse gab es in Europa ungefähr (15. bis 18. Jahrhundert)? | 100000 | Prozesse | Etwa die Hälfte endete mit einer Hinrichtung. | Sechsstellig. | Eine runde Zahl.
