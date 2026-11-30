@@ -1,0 +1,28 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Es war einmal …
+@beschreibung: Märchen, Sagen und Fabeln in Zahlen
+@icon: 🏰
+@reihenfolge: 86
+
+Wie alt ist Dornröschen, als sie sich an der Spindel sticht? | 15 | Jahre | So hatte es die dreizehnte Fee verflucht. | Zweistellig. | Mehr als 14.
+Wie viele weise Frauen (Feen) lädt der König zu Dornröschens Taufe ein? | 12 | Feen | Weil er nur zwölf goldene Teller hatte. | Zweistellig. | Ein Dutzend.
+Wie viele Brüder hat die Schwester im Märchen „Die sechs Schwäne“? | 6 | Brüder | Sie muss sechs Jahre schweigen und Hemden aus Sternblumen nähen. | Einstellig. | Steht im Titel.
+Wie viele Fliegen erschlägt das tapfere Schneiderlein auf einen Streich? | 7 | Fliegen | Er stickt sich das stolz auf einen Gürtel. | Einstellig. | Mehr als sechs.
+Wie viele Nächte muss die Müllerstochter bei Rumpelstilzchen Stroh zu Gold spinnen lassen? | 3 | Nächte | In der dritten verspricht sie ihr erstes Kind. | Einstellig. | Weniger als vier.
+Wie viele Tage Zeit hat die Königin, um Rumpelstilzchens Namen zu erraten? | 3 | Tage | Ein Bote belauscht das Männchen am Feuer. | Einstellig. | Weniger als vier.
+Wie viele Wünsche hat der Fischer bei „Der Fischer und seine Frau“, bevor alles verloren ist? | 6 | Wünsche | Zuletzt will die Frau wie der liebe Gott werden. | Einstellig. | Mehr als fünf.
+Wie viele Meilen schafft man mit einem Schritt in Siebenmeilenstiefeln? | 7 | Meilen | Steht schon im Namen. | Einstellig. | Mehr als sechs.
+Wie viele Jahre dient Hans in „Hans im Glück“ seinem Herrn? | 7 | Jahre | Als Lohn bekommt er einen Goldklumpen – und tauscht ihn immer schlechter ein. | Einstellig. | Mehr als sechs.
+Wie viele Erbsen liegen unter den Matratzen bei „Die Prinzessin auf der Erbse“? | 1 | Erbse | Auf zwanzig Matratzen und zwanzig Daunendecken. | Einstellig. | Weniger als zwei.
+Auf wie vielen Matratzen schläft die Prinzessin auf der Erbse? | 20 | Matratzen | Dazu kommen noch zwanzig Daunendecken. | Zweistellig. | Eine runde Zahl.
+Wie viele Zinnsoldaten wurden aus einem alten Zinnlöffel gegossen (Andersen)? | 25 | Soldaten | Der letzte hatte nur ein Bein, weil das Zinn nicht reichte. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Jahre alt muss die kleine Meerjungfrau werden, bevor sie an die Oberfläche darf? | 15 | Jahre | So lautet die Regel bei Hans Christian Andersen. | Zweistellig. | Mehr als 14.
+Wie viele Schwestern hat Aschenputtel? | 2 | Stiefschwestern | Eine schneidet sich die Zehe ab, die andere die Ferse. | Einstellig. | Weniger als drei.
+Wie viele Nächte geht Aschenputtel auf den Ball des Königs (bei den Grimms)? | 3 | Nächte | In der dritten Nacht verliert sie ihren goldenen Schuh. | Einstellig. | Weniger als vier.
+In welchem Jahr erschien der erste Band der „Kinder- und Hausmärchen“ der Brüder Grimm? | 1812 | | Seit 2005 gehören sie zum Weltdokumentenerbe. | Anfang des 19. Jahrhunderts. | Im Jahr von Napoleons Russlandfeldzug.
+Wie viele Märchen schrieb Hans Christian Andersen ungefähr? | 160 | Märchen | Darunter „Das hässliche Entlein“ und „Des Kaisers neue Kleider“. | Dreistellig. | Mehr als 150.
+Wie viele Reisen unternimmt Sindbad der Seefahrer? | 7 | Reisen | Auf einer begegnet er dem Riesenvogel Roch. | Einstellig. | Mehr als sechs.
+Wie viele Köpfe hat die Hydra zu Beginn ihres Kampfes mit Herakles (nach den meisten Erzählungen)? | 9 | Köpfe | Für jeden abgeschlagenen wuchsen zwei neue nach. | Einstellig. | Weniger als zehn.
+Wie viele Aufgaben musste Herakles erfüllen? | 12 | Aufgaben | Darunter das Ausmisten der Ställe des Augias. | Zweistellig. | Ein Dutzend.
+Wie viele Köpfe hat Zerberus, der Höllenhund der griechischen Sage? | 3 | Köpfe | Er bewacht den Eingang zur Unterwelt. | Einstellig. | Weniger als vier.
+Wie viele Kinder lockte der Rattenfänger von Hameln der Sage nach fort? | 130 | Kinder | Im Jahr 1284 – so steht es in alten Quellen. | Dreistellig. | Mehr als 100.
