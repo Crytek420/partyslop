@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kinderzimmer-Helden
+@beschreibung: Hörspiele, Kinderserien und Figuren aus der Kindheit
+@icon: 📻
+@reihenfolge: 154
+
+In welchem Jahr erschien die erste Folge der Hörspielserie „Die drei ???“? | 1979 | | „… und der Superpapagei“. | Ende der 1970er. | Ein Jahr vor 1980.
+Wie viele Folgen der „Drei ???“-Hörspiele gibt es ungefähr (Stand 2025)? | 235 | Folgen | Die erfolgreichste Hörspielserie Deutschlands. | Dreistellig. | Mehr als 200.
+In welchem Jahr erschien die erste Folge von „TKKG“ als Hörspiel? | 1981 | | Tim, Karl, Klößchen und Gaby. | Anfang der 1980er. | Ein Jahr nach 1980.
+In welchem Jahr erschien die erste „Benjamin Blümchen“-Kassette? | 1977 | | Der sprechende Elefant aus dem Neustädter Zoo. | Ende der 1970er. | Drei Jahre vor 1980.
+In welchem Jahr erschien die erste „Bibi Blocksberg“-Kassette? | 1980 | | „Hex-hex!“ | Eine runde Jahreszahl. | Zehn Jahre vor der Wiedervereinigung.
+In welchem Jahr lief die erste Fernsehfolge von „Meister Eder und sein Pumuckl“? | 1982 | | Der Pumuckl war vorher schon ein Hörspiel-Star. | Anfang der 1980er. | Im Jahr der Fußball-WM in Spanien.
+In welchem Jahr wurde die Augsburger Puppenkiste gegründet? | 1948 | | Berühmt wurde sie mit „Urmel aus dem Eis“ und „Jim Knopf“. | Ende der 1940er. | Ein Jahr vor Gründung der Bundesrepublik.
+In welchem Jahr ging der Kinderkanal KiKA auf Sendung? | 1997 | | Gemeinsam betrieben von ARD und ZDF. | Ende der 1990er. | Drei Jahre vor der Jahrtausendwende.
+In welchem Jahr lief „Die Biene Maja“ zum ersten Mal im deutschen Fernsehen? | 1976 | | Nach dem Buch von Waldemar Bonsels aus dem Jahr 1912. | Mitte der 1970er. | Zwei Jahre nach der Fußball-WM in Deutschland.
+In welchem Jahr erschien das erste Buch über „Pippi Langstrumpf“ auf Deutsch? | 1949 | | Auf Schwedisch erschien es schon 1945. | Ende der 1940er. | Im Gründungsjahr der Bundesrepublik.
