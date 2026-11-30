@@ -1,0 +1,33 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Wortakrobatik
+@beschreibung: Sprachen, Wörter, Buchstaben und Schriften
+@icon: 🔤
+@reihenfolge: 39
+
+Wie viele Sprachen gibt es weltweit ungefähr (laut Ethnologue, 2025)? | 7100 | Sprachen | Fast die Hälfte davon ist vom Aussterben bedroht. | Vierstellig. | Mehr als 7.000.
+Wie viele Menschen sprechen Englisch ungefähr (Mutter- und Fremdsprache, in Milliarden)? | 1,5 | Milliarden | Die meistgesprochene Sprache der Welt, wenn man Fremdsprachler mitzählt. | Mehr als eine Milliarde. | Weniger als zwei Milliarden.
+Wie viele Menschen sprechen Mandarin als Muttersprache ungefähr (in Millionen)? | 940 | Millionen | Die Sprache mit den meisten Muttersprachlern. | Fast eine Milliarde. | Dreistellig.
+Wie viele Menschen lernen weltweit ungefähr Deutsch als Fremdsprache (in Millionen)? | 15 | Millionen | Laut Goethe-Institut. | Zweistellig, in Millionen. | Mehr als zehn Millionen.
+In wie vielen Ländern ist Deutsch Amtssprache? | 6 | Länder | Deutschland, Österreich, Schweiz, Liechtenstein, Luxemburg und Belgien. | Einstellig. | Mehr als fünf.
+In wie vielen Ländern ist Englisch Amtssprache ungefähr? | 59 | Länder | Mehr als jede andere Sprache. | Mehr als 50. | Weniger als 60.
+In wie vielen Ländern ist Spanisch Amtssprache? | 20 | Länder | Dazu kommt Puerto Rico als US-Außengebiet. | Zweistellig. | Eine runde Zahl.
+Wie viele Buchstaben hat das russische (kyrillische) Alphabet? | 33 | Buchstaben | Sieben mehr als das lateinische Alphabet. | Mehr als 30. | Weniger als 35.
+Wie viele Buchstaben hat das griechische Alphabet? | 24 | Buchstaben | Von Alpha bis Omega. | Weniger als das deutsche (26). | Zwei Dutzend.
+Wie viele Zeichen hat die japanische Silbenschrift Hiragana ungefähr (Grundzeichen)? | 46 | Zeichen | Dazu kommen Katakana und Tausende Kanji. | Mehr als 40. | Weniger als 50.
+Wie viele Wörter versteht ein durchschnittlicher deutscher Erwachsener ungefähr (passiver Wortschatz)? | 50000 | Wörter | Aktiv benutzt man nur einen Bruchteil davon. | Fünfstellig. | Eine runde Zahl.
+Wie viele neue Wörter kamen 2024 ungefähr in den Rechtschreib-Duden (29. Auflage)? | 3000 | Wörter | Zum Beispiel „Ampelkoalition“ und „Klimakleber“. | Vierstellig. | Eine runde Zahl.
+In welchem Jahr erschien der erste Duden? | 1880 | | Konrad Duden verzeichnete damals rund 27.000 Wörter. | Ende des 19. Jahrhunderts. | Eine runde Jahreszahl.
+In welchem Jahr wurde die große deutsche Rechtschreibreform beschlossen? | 1996 | | Aus „daß“ wurde „dass“ – nach langen Streitigkeiten. | Mitte der 1990er. | Vier Jahre vor der Jahrtausendwende.
+Wie oft kommt der Buchstabe E in deutschen Texten ungefähr vor (in Prozent)? | 17 | % | Der häufigste Buchstabe im Deutschen. | Zweistellig. | Mehr als 15 Prozent.
+Wie viele Artikel hat das Grundgesetz ungefähr (ohne Buchstaben-Artikel wie 16a)? | 146 | Artikel | Artikel 1: „Die Würde des Menschen ist unantastbar.“ | Dreistellig. | Weniger als 150.
+In wie viele Sprachen wurde die Bibel ganz übersetzt (Stand 2024)? | 750 | Sprachen | Teile davon gibt es in über 3.700 Sprachen. | Dreistellig. | Weniger als 1.000.
+Wie viele Wörter hat „Harry Potter und der Stein der Weisen“ im Original ungefähr? | 77000 | Wörter | Der längste Band, „Orden des Phönix“, hat mehr als dreimal so viele. | Fünfstellig. | Weniger als 80.000.
+Wie viele Wörter schrieb Shakespeare ungefähr insgesamt (in seinen Werken)? | 885000 | Wörter | Er verwendete rund 30.000 verschiedene Wörter. | Sechsstellig. | Weniger als eine Million.
+Wie viele Wörter benutzt ein Mensch ungefähr in einer Minute normaler Sprache? | 130 | Wörter | Nachrichtensprecher etwas schneller. | Dreistellig. | Mehr als 100.
+Wie viele Wörter liest ein geübter Erwachsener ungefähr pro Minute? | 250 | Wörter | Schnellleser schaffen deutlich mehr – verstehen aber weniger. | Dreistellig. | Weniger als 300.
+Wie viele Punkte hat ein Zeichen in der Blindenschrift (Braille) maximal? | 6 | Punkte | Damit lassen sich 64 Kombinationen bilden. | Einstellig. | Weniger als acht.
+Wie viele Zeichen kann man in der Brailleschrift mit sechs Punkten darstellen (inklusive Leerzeichen)? | 64 | Kombinationen | Zwei hoch sechs. | Zweistellig. | Zwei hoch sechs.
+Wie viel Prozent der Deutschen sprechen laut Umfragen ungefähr einen Dialekt? | 50 | % | Am meisten in Bayern, am wenigsten in Norddeutschland. | Etwa die Hälfte. | Eine runde Zahl.
+Wie viele Menschen sprechen ungefähr Plattdeutsch (in Millionen)? | 2,5 | Millionen | Plattdeutsch ist als Regionalsprache anerkannt. | Einstellig, in Millionen. | Weniger als drei Millionen.
+Wie viele Menschen sprechen ungefähr Sorbisch? | 60000 | Menschen | Eine slawische Sprache in der Lausitz. | Fünfstellig. | Weniger als 100.000.
+Wie viele Muttersprachler hat das Rätoromanische ungefähr? | 40000 | Menschen | Eine der vier Landessprachen der Schweiz. | Fünfstellig. | Eine runde Zahl.
