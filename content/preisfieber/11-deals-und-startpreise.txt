@@ -1,0 +1,28 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+@titel: Deals & Startpreise
+@beschreibung: Milliardenübernahmen und was Klassiker beim Marktstart kosteten
+@icon: 🤝
+@reihenfolge: 11
+Disney kauft Lucasfilm samt „Star Wars“ (2012) | 4,05 | Mrd. $ | Drei Jahre später kam „Das Erwachen der Macht“ ins Kino.
+Disney kauft Marvel Entertainment (2009) | 4 | Mrd. $ | Die Marvel-Filme spielten seitdem ein Vielfaches ein.
+Disney kauft das Animationsstudio Pixar (2006) | 7,4 | Mrd. $ | Steve Jobs wurde dadurch Disneys größter Einzelaktionär.
+Microsoft kauft Activision Blizzard (2023) | 69 | Mrd. $ | Die teuerste Übernahme der Videospielgeschichte.
+Microsoft kauft Mojang, die Firma hinter „Minecraft“ (2014) | 2,5 | Mrd. $ | Minecraft ist eines der meistverkauften Spiele aller Zeiten.
+Amazon kauft die Supermarktkette Whole Foods (2017) | 13,7 | Mrd. $ | Amazons bis dahin größte Übernahme.
+Bayer kauft den Saatgutkonzern Monsanto (2018) | 63 | Mrd. $ | Die größte Übernahme eines deutschen Unternehmens im Ausland.
+Facebook kauft den VR-Brillenhersteller Oculus (2014) | 2 | Mrd. $ | Später benannte sich Facebook in „Meta“ um.
+Apple kauft Beats Electronics (2014) | 3 | Mrd. $ | Die größte Übernahme in Apples Geschichte.
+Die USA kaufen Alaska von Russland (1867) | 7,2 | Mio. $ | Damals verspottet als „Seward's Folly“.
+Die USA kaufen Louisiana von Frankreich (1803) | 15 | Mio. $ | Das Staatsgebiet verdoppelte sich auf einen Schlag.
+Die Niederländer kaufen den Ureinwohnern Manhattan ab (1626, laut Überlieferung) | 60 | Gulden | Oft umgerechnet als „24 Dollar“ erzählt.
+Der Commodore 64 (Startpreis in den USA, 1982) | 595 | $ | Der meistverkaufte Heimcomputer aller Zeiten.
+Der erste Apple Macintosh (Startpreis in den USA, 1984) | 2495 | $ | Beworben mit einem berühmten Super-Bowl-Spot.
+Der erste iPod (Startpreis in den USA, 2001) | 399 | $ | „1.000 Songs in deiner Tasche.“
+Das erste iPad (Startpreis in den USA, 2010) | 499 | $ | Steve Jobs stellte es auf einem Sofa sitzend vor.
+Das erste Handy, Motorola DynaTAC 8000X (Startpreis in den USA, 1983) | 3995 | $ | Es wog fast ein Kilogramm.
+Die erste PlayStation (Startpreis in den USA, 1995) | 299 | $ | Sony unterbot damit Segas Konkurrenzkonsole um 100 Dollar.
+Die erste Xbox (Startpreis in den USA, 2001) | 299 | $ | Microsofts erste Spielkonsole.
+Ein Ford Model T (Startpreis 1908) | 850 | $ | Durch das Fließband sank der Preis später auf unter 300 Dollar.
+Eine Flasche Coca-Cola in den USA – fast 70 Jahre lang (1886–1959) | 5 | Cent | Der Preis blieb so lange gleich wie bei kaum einem anderen Produkt.
+Ein Big Mac bei seiner landesweiten Einführung in den USA (1968) | 0,49 | $ | Heute kostet er ein Vielfaches.
+Das teuerste Ticket beim ersten Super Bowl (1967) | 12 | $ | Heute zahlt man für gute Plätze Tausende Dollar.
