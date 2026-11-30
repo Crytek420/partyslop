@@ -1,0 +1,112 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Deutsche Charts
+@beschreibung: Sängerinnen, Sänger und DJs aus Deutschland
+@icon: 🎙️
+@reihenfolge: 20
+
+= Sarah Connor
+wiki: en:Sarah Connor (singer)
+- Ich komme aus Delmenhorst.
+- Ich sang früher auf Englisch, inzwischen auf Deutsch.
+- Ich vergaß einmal bei der Nationalhymne den Text.
+- Mein Lied „Wie schön du bist“ wurde ein großer Hit.
+- Ich heiße genauso wie eine Figur aus „Terminator“.
+
+= Mark Forster
+auch: Forster
+wiki: en:Mark Forster (singer)
+- Ich trage fast immer eine Kappe.
+- Ich war Coach bei „The Voice Kids“.
+- Mein Hit heißt „Chöre“.
+- Ich sang „Au revoir“ mit Sido.
+- Ich komme aus Kaiserslautern.
+
+= Campino
+auch: Andreas Frege
+wiki: en:Campino (singer)
+- Ich bin in Düsseldorf aufgewachsen.
+- Ich bin großer Fan des FC Liverpool.
+- Ich spielte im Kinofilm „Palermo Shooting“ mit.
+- Mein bekanntester Song ist „Tage wie diese“.
+- Ich bin der Sänger der Toten Hosen.
+
+= Marius Müller-Westernhagen
+auch: Westernhagen
+wiki: en:Marius Müller-Westernhagen
+- Ich spielte in den 1980ern den Fernfahrer „Theo“ im Kino.
+- Ich wurde mit dünnen Beinen und Sonnenbrille berühmt.
+- Mein Hit „Freiheit“ wurde zur Hymne der Wendezeit.
+- Ich sang „Sexy“ und „Johnny Walker“.
+- Ich bin ein deutscher Rockstar aus Düsseldorf.
+
+= H. P. Baxxter
+auch: HP Baxxter, Hans Peter Geerdes
+wiki: en:H.P. Baxxter
+- Ich habe platinblonde Haare.
+- Mein Lieblingsruf ist „How much is the fish?“
+- Ich gründete meine Band 1993 in Hamburg.
+- Wir machen schnellen Techno mit Geschrei.
+- Ich bin der Frontmann von Scooter.
+
+= Felix Jaehn
+auch: Jaehn
+wiki: en:Felix Jaehn
+- Ich wurde mit einem Remix weltbekannt.
+- Mein Remix von „Cheerleader“ war in den USA auf Platz eins.
+- Ich bin DJ und Produzent aus Hamburg.
+- Ich mache tanzbare Musik mit Sommer-Feeling.
+- Ich wurde schon mit 20 Jahren international bekannt.
+
+= Robin Schulz
+auch: Schulz
+wiki: en:Robin Schulz
+- Ich komme aus Osnabrück.
+- Mein Remix von „Prayer in C“ wurde ein Welthit.
+- Ich arbeitete auch mit David Guetta zusammen.
+- Mein Stil heißt „Deep House“.
+- Ich bin ein international erfolgreicher deutscher DJ.
+
+= Nina Chuba
+auch: Chuba
+wiki: en:Nina Chuba
+- Ich war als Kind Schauspielerin in einer Kinderserie.
+- Ich komme aus Wedel bei Hamburg.
+- Mein Song „Wildberry Lillet“ war 2022 überall zu hören.
+- Ich singe und rappe auf Deutsch.
+- Ich bin eine der erfolgreichsten jungen Musikerinnen Deutschlands.
+
+= Tim Bendzko
+auch: Bendzko
+wiki: en:Tim Bendzko
+- Ich komme aus Berlin.
+- Ich wollte eigentlich Fußballprofi werden.
+- Ich habe Theologie studiert.
+- Mein erstes Album hieß „Wenn Worte meine Sprache wären“.
+- Mein Hit heißt „Nur noch kurz die Welt retten“.
+
+= Andrea Berg
+auch: Berg
+wiki: en:Andrea Berg
+- Ich war früher Krankenschwester.
+- Ich habe ein Hotel in Aspach.
+- Meine Alben gehören zu den meistverkauften in Deutschland.
+- Ich sang „Du hast mich tausendmal belogen“.
+- Ich bin eine erfolgreiche Schlagersängerin.
+
+= Thomas Anders
+auch: Anders, Bernd Weidung
+wiki: en:Thomas Anders
+- Ich wurde in Münstermaifeld in der Eifel geboren.
+- Ich trug in den 1980ern oft eine Halskette mit „Nora“.
+- Mein Partner im Duo war Dieter Bohlen.
+- Wir sangen „You're My Heart, You're My Soul“.
+- Ich war der Sänger von Modern Talking.
+
+= Shirin David
+auch: Shirin
+wiki: en:Shirin David
+- Ich wurde als YouTuberin bekannt.
+- Ich saß in der Jury von „Deutschland sucht den Superstar“.
+- Ich spiele Harfe und habe klassischen Gesang gelernt.
+- Mein Hit heißt „Bauch Beine Po“.
+- Ich bin eine erfolgreiche deutsche Rapperin aus Hamburg.
