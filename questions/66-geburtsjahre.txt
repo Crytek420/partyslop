@@ -1,0 +1,36 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Jahrgang
+@beschreibung: In welchem Jahr wurden berühmte Menschen geboren?
+@icon: 🎂
+@reihenfolge: 66
+
+In welchem Jahr wurde Wolfgang Amadeus Mozart geboren? | 1756 | | In Salzburg, das damals noch nicht zu Österreich gehörte. | Mitte des 18. Jahrhunderts. | 20 Jahre vor der US-Unabhängigkeit.
+In welchem Jahr wurde Johann Wolfgang von Goethe geboren? | 1749 | | In Frankfurt am Main. | Mitte des 18. Jahrhunderts. | Sieben Jahre vor Mozart.
+In welchem Jahr wurde Ludwig van Beethoven geboren? | 1770 | | In Bonn. | Im 18. Jahrhundert. | Eine runde Jahreszahl.
+In welchem Jahr wurde Johann Sebastian Bach geboren? | 1685 | | In Eisenach. | Ende des 17. Jahrhunderts. | Im selben Jahr wie Georg Friedrich Händel.
+In welchem Jahr wurde Martin Luther geboren? | 1483 | | In Eisleben. | Ende des 15. Jahrhunderts. | Neun Jahre bevor Kolumbus Amerika erreichte.
+In welchem Jahr wurde Leonardo da Vinci geboren? | 1452 | | In Vinci bei Florenz. | Mitte des 15. Jahrhunderts. | Ein Jahr vor der Eroberung Konstantinopels.
+In welchem Jahr wurde William Shakespeare geboren? | 1564 | | In Stratford-upon-Avon. | Im 16. Jahrhundert. | Im selben Jahr wie Galileo Galilei.
+In welchem Jahr wurde Napoleon Bonaparte geboren? | 1769 | | Auf Korsika – ein Jahr nachdem die Insel französisch wurde. | Im 18. Jahrhundert. | Ein Jahr vor Beethoven.
+In welchem Jahr wurde Albert Einstein geboren? | 1879 | | In Ulm. | Ende des 19. Jahrhunderts. | Im selben Jahr wie Edisons Glühbirnen-Patent.
+In welchem Jahr wurde Angela Merkel geboren? | 1954 | | In Hamburg – sie wuchs aber in der DDR auf. | In den 1950ern. | Im Jahr des „Wunders von Bern“.
+In welchem Jahr wurde Barack Obama geboren? | 1961 | | Auf Hawaii. | Anfang der 1960er. | Im Jahr des Mauerbaus.
+In welchem Jahr wurde Donald Trump geboren? | 1946 | | In New York. | Kurz nach dem Zweiten Weltkrieg. | Ein Jahr nach Kriegsende.
+In welchem Jahr wurde Queen Elizabeth II. geboren? | 1926 | | In London. | In den 1920ern. | Sechs Jahre nach 1920.
+In welchem Jahr wurde König Charles III. geboren? | 1948 | | Er wurde mit 73 Jahren König – so alt wie keiner vor ihm. | Kurz nach dem Zweiten Weltkrieg. | Im Jahr der Währungsreform in Deutschland.
+In welchem Jahr wurde Elvis Presley geboren? | 1935 | | In Tupelo, Mississippi. | In den 1930ern. | Mitte der 1930er.
+In welchem Jahr wurde Madonna geboren? | 1958 | | Im selben Jahr wie Michael Jackson und Prince. | Ende der 1950er. | Im selben Jahr wie Michael Jackson.
+In welchem Jahr wurde Taylor Swift geboren? | 1989 | | Ihr Album „1989“ trägt ihr Geburtsjahr im Titel. | Ende der 1980er. | Im Jahr des Mauerfalls.
+In welchem Jahr wurde Beyoncé geboren? | 1981 | | In Houston, Texas. | Anfang der 1980er. | Im selben Jahr wie Roger Federer.
+In welchem Jahr wurde Lionel Messi geboren? | 1987 | | In Rosario, Argentinien. | Ende der 1980er. | Zwei Jahre nach Cristiano Ronaldo.
+In welchem Jahr wurde Cristiano Ronaldo geboren? | 1985 | | Auf Madeira. | Mitte der 1980er. | Zwei Jahre vor Messi.
+In welchem Jahr wurde Michael Schumacher geboren? | 1969 | | In Hürth bei Köln. | Ende der 1960er. | Im Jahr der Mondlandung.
+In welchem Jahr wurde Steffi Graf geboren? | 1969 | | In Mannheim. | Ende der 1960er. | Im selben Jahr wie Michael Schumacher.
+In welchem Jahr wurde Boris Becker geboren? | 1967 | | In Leimen. | Ende der 1960er. | Zwei Jahre vor Steffi Graf.
+In welchem Jahr wurde Helene Fischer geboren? | 1984 | | In Krasnojarsk in Sibirien. | Mitte der 1980er. | Im selben Jahr wie Mark Zuckerberg.
+In welchem Jahr wurde Heidi Klum geboren? | 1973 | | In Bergisch Gladbach. | Anfang der 1970er. | Ein Jahr nach den Olympischen Spielen in München.
+In welchem Jahr wurde Thomas Gottschalk geboren? | 1950 | | In Bamberg. | Mitte des 20. Jahrhunderts. | Eine runde Jahreszahl.
+In welchem Jahr wurde Bill Gates geboren? | 1955 | | Im selben Jahr wie Steve Jobs. | Mitte der 1950er. | Im selben Jahr wie Steve Jobs.
+In welchem Jahr wurde Elon Musk geboren? | 1971 | | In Pretoria, Südafrika. | Anfang der 1970er. | Ein Jahr nach 1970.
+In welchem Jahr wurde Mark Zuckerberg geboren? | 1984 | | Er gründete Facebook mit 19 Jahren. | Mitte der 1980er. | Im selben Jahr wie Helene Fischer.
+In welchem Jahr wurde Prinz William geboren? | 1982 | | Der älteste Sohn von Charles und Diana. | Anfang der 1980er. | Im selben Jahr wie der Commodore 64.
