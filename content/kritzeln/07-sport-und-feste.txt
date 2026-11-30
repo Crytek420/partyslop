@@ -1,0 +1,99 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Sport, Feste & Szenen
+@beschreibung: Sportarten, Feiertage und kleine Geschichten zum Zeichnen
+@icon: 🎉
+@reihenfolge: 7
+Handball
+Volleyball
+Eishockey
+Rugby
+Baseball
+Cricket
+Bogenschießen
+Fechten
+Gewichtheben
+Kugelstoßen
+Speerwurf
+Weitsprung
+Stabhochsprung
+Hürdenlauf
+Staffellauf | Staffel
+Turmspringen
+Synchronschwimmen
+Wasserball
+Rudern
+Kajak fahren | Kajak, Kanu
+Reiten | Pferd
+Rodeo
+Golf spielen | Golf
+Billard
+Darts | Dartscheibe
+Kegeln | Bowling
+Schach spielen | Schach
+Tischfußball | Kicker
+Karate
+Judo
+Sumo
+Ringen
+Yoga
+Klettern
+Bungee-Sprung | Bungee, Bungeejumping
+Paragliding | Gleitschirm
+Fallschirmspringen | Fallschirm
+Wellenreiten | Surfen
+Wasserski
+Eisstockschießen | Eisstock
+Biathlon
+Skispringen
+Bobfahren | Bob
+Schlittenfahren | Schlitten, Rodeln
+Geburtstagskuchen | Torte, Kuchen
+Kindergeburtstag
+Polterabend
+Junggesellenabschied
+Hochzeitstorte | Torte
+Brautstrauß | Blumenstrauß
+Taufe
+Einschulung | Schultüte
+Abiball
+Silvesterrakete | Rakete, Feuerwerk
+Wunderkerze
+Osterfeuer
+Ostereiersuche | Ostereier, Eiersuche
+Martinsumzug | Laternenumzug, Sankt Martin
+Nikolausstiefel | Stiefel
+Adventskranz
+Christbaumkugel | Weihnachtskugel, Kugel
+Lebkuchenhaus | Hexenhaus
+Karnevalsumzug | Umzug, Karneval
+Konfetti
+Luftschlange
+Maibaum
+Lagerfeuer mit Stockbrot | Stockbrot
+Grillparty | Grillen
+Picknickdecke | Picknick
+Einkaufen gehen | Einkaufen
+Zähne putzen | Zähneputzen
+Haare schneiden | Friseur
+Rasen mähen | Rasenmäher
+Fenster putzen
+Auto waschen | Waschanlage
+Hund ausführen | Gassi gehen
+Katze füttern
+Blumen gießen | gießen
+Kuchen backen | backen
+Pizza bestellen | Pizzabote
+Fernsehen | Fernseher
+Selfie
+Videoanruf
+Stau
+Panne | Reifenpanne
+Abschleppwagen
+Verlaufen
+Regenschauer | Regen
+Sonnenuntergang
+Mondschein | Vollmond
+Sternenhimmel
+Gewitter
+Hagel
+Nebel
