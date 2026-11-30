@@ -1,0 +1,38 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Pausenhof
+@beschreibung: Schule, Kindheit, Spielzeug und Süßigkeiten
+@icon: 🎒
+@reihenfolge: 30
+
+Wie viele Schülerinnen und Schüler gibt es in Deutschland ungefähr (allgemeinbildende Schulen, in Millionen)? | 8,9 | Millionen | Dazu kommen rund 2,4 Millionen an Berufsschulen. | Fast neun Millionen. | Mehr als acht Millionen.
+Wie viele Schulen gibt es in Deutschland ungefähr (allgemeinbildend)? | 32500 | Schulen | Darunter rund 15.000 Grundschulen. | Fünfstellig. | Mehr als 30.000.
+Wie viele Lehrkräfte gibt es in Deutschland ungefähr (in Tausend)? | 800 | Tausend | Und trotzdem fehlen überall Lehrerinnen und Lehrer. | Dreistellig, in Tausend. | Eine runde Zahl.
+Wie viele Tage Sommerferien haben Schulkinder in Deutschland ungefähr? | 42 | Tage | Etwa sechs Wochen – die Termine wechseln je nach Bundesland. | Sechs Wochen. | Mehr als 40.
+Wie viele Schuljahre braucht man in den meisten Bundesländern bis zum Abitur? | 13 | Schuljahre | In einigen Ländern sind es zwölf (G8). | Zweistellig. | Eine Unglückszahl.
+Wie viele Punkte kann man im Abitur maximal erreichen? | 900 | Punkte | Ab 823 Punkten gibt es die Note 1,0. | Dreistellig. | Eine runde Zahl.
+Wie viele Punkte sind in der Oberstufe die beste Note? | 15 | Punkte | 15 Punkte entsprechen einer glatten 1+. | Zweistellig. | Weniger als 20.
+Wie viel Prozent eines Jahrgangs machen in Deutschland ungefähr Abitur oder Fachabitur? | 50 | % | 1970 waren es nur rund 11 Prozent. | Etwa die Hälfte. | Eine runde Zahl.
+Wie alt sind Kinder in Deutschland normalerweise bei der Einschulung? | 6 | Jahre | Stichtage regeln, wer schon mit fünf in die Schule darf. | Einstellig. | Mehr als fünf.
+Wie viele Buchstaben lernt ein Kind in der Grundschule mit Umlauten und ß insgesamt? | 30 | Buchstaben | 26 Grundbuchstaben plus Ä, Ö, Ü und ß. | Zweistellig. | Eine runde Zahl.
+Wie viele Wörter versteht ein Kind ungefähr mit sechs Jahren? | 14000 | Wörter | Aktiv benutzt es nur einen Teil davon. | Fünfstellig. | Mehr als 10.000.
+Wie viele Stunden schläft ein Neugeborenes ungefähr pro Tag? | 16 | Stunden | Aber selten länger als drei, vier Stunden am Stück. | Mehr als 12 Stunden. | Zwei Drittel des Tages.
+Mit wie vielen Monaten machen Babys im Schnitt ihre ersten Schritte? | 12 | Monate | Manche mit neun Monaten, manche erst mit 18. | Etwa zum ersten Geburtstag. | Ein Jahr.
+Wie viele Milchzähne hat ein Kind? | 20 | Zähne | Der erste kommt meist mit etwa sechs Monaten. | Weniger als ein Erwachsener (32). | Eine runde Zahl.
+Wie viel Taschengeld empfiehlt das Jugendamt ungefähr pro Monat für zwölfjährige Kinder? | 25 | € | Unter zehn Jahren gibt es Taschengeld eher pro Woche. | Zweistellig. | Ein Viertel von 100.
+In welchem Alter bekommen Kinder in Deutschland im Schnitt ihr erstes Smartphone? | 10 | Jahre | Oft zum Wechsel auf die weiterführende Schule. | Zweistellig, aber knapp. | Eine runde Zahl.
+Wie viele Spielfiguren hat ein Schachspiel insgesamt? | 32 | Figuren | Jeder Spieler hat 16. | Zweimal 16. | Mehr als 30.
+Wie viele Felder hat ein „Mensch ärgere Dich nicht“-Spielbrett (Laufbahn)? | 40 | Felder | Dazu kommen Start- und Zielfelder. | Zweistellig. | Eine runde Zahl.
+Wie viele Karten hat ein UNO-Kartenspiel? | 108 | Karten | Inklusive Aktions- und Jokerkarten (neuere Ausgaben haben 112). | Dreistellig. | Mehr als 100.
+Wie viele Spielsteine hat jeder Spieler beim Mühlespiel? | 9 | Steine | Daher heißt es auf Englisch „Nine Men's Morris“. | Einstellig. | Steht im englischen Namen.
+Wie viele Rohstoffe gibt es bei „Catan“? | 5 | Rohstoffe | Holz, Lehm, Wolle, Getreide und Erz. | Einstellig. | Weniger als sechs.
+Wie viele Siegpunkte braucht man bei „Catan“, um zu gewinnen? | 10 | Punkte | Städte zählen doppelt. | Zweistellig. | Eine runde Zahl.
+Wie viele Buchstabensteine gibt es bei „Scrabble“ (deutsche Ausgabe)? | 102 | Steine | Inklusive zwei Blanko-Steinen. | Dreistellig. | Etwas mehr als 100.
+Wie viele Punkte bringt das „Q“ bei der deutschen Scrabble-Ausgabe? | 10 | Punkte | Genauso viel wie das Y. | Zweistellig. | Der Höchstwert.
+Wie viele Felder hat ein Scrabble-Spielbrett? | 225 | Felder | 15 × 15. | Dreistellig. | Fünfzehn mal fünfzehn.
+Wie viele Würfel braucht man für Kniffel (Yahtzee)? | 5 | Würfel | Und drei Würfe pro Runde. | Einstellig. | Weniger als sechs.
+Wie viele Punkte gibt es für einen Kniffel (fünf gleiche Würfel)? | 50 | Punkte | Der Traum jedes Spielers. | Zweistellig. | Eine runde Zahl.
+Wie viele Gummibärchen-Farben gibt es bei den klassischen Haribo Goldbären? | 6 | Farben | Rot, Gelb, Orange, Grün, Weiß und Dunkelrot. | Einstellig. | Mehr als fünf.
+Wie viele Goldbären produziert Haribo ungefähr pro Tag (in Millionen)? | 160 | Millionen | Aneinandergelegt würden sie mehrmals um die Erde reichen. | Dreistellig. | Mehr als 150 Millionen.
+Wie viele Kilogramm Süßigkeiten isst ein Mensch in Deutschland ungefähr pro Jahr? | 30 | kg | Inklusive Knabberartikeln und Speiseeis. | Zweistellig. | Eine runde Zahl.
+Wie viele Liter Speiseeis isst ein Mensch in Deutschland ungefähr pro Jahr? | 8 | Liter | Vanille ist die beliebteste Sorte. | Einstellig. | Weniger als zehn Liter.
+Wie viel kostete eine Kugel Eis in Deutschland 2025 ungefähr im Durchschnitt? | 1,80 | € | In Großstädten deutlich mehr. | Weniger als zwei Euro. | Mehr als 1,50 Euro.
