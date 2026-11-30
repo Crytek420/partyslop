@@ -1,0 +1,51 @@
+# Pointen Duell: ein Satz pro Zeile, ___ markiert die Lücke
+@titel: Urlaub, Schule & Tiere
+@beschreibung: Ferienpannen, Klassenzimmer und das geheime Leben der Haustiere
+@icon: 🏖️
+@reihenfolge: 9
+Die schlechteste Bewertung eines Hotels: „___“
+Was im Koffer ist, wenn der Zoll ihn öffnet: ___
+Der Grund, warum der Flug drei Stunden Verspätung hat: ___
+Das neueste Angebot im All-inclusive-Buffet: ___
+Was der Animateur im Urlaubsclub um 9 Uhr morgens ins Mikrofon brüllt: „___“
+Die schlechteste Urlaubspostkarte: „Liebe Grüße aus ___“
+Was man am Strand auf keinen Fall vergraben sollte: ___
+Der neueste Souvenir-Hit aus Mallorca: ___
+Das Urlaubsfoto, das man lieber nicht postet: ___
+Was der Navi sagt, nachdem man dreimal falsch abgebogen ist: „___“
+Das Schild am Campingplatz, das einen sofort umkehren lässt: „___“
+Die schlimmste Sehenswürdigkeit Deutschlands: ___
+Was im Reiseführer unter „Geheimtipp“ steht: ___
+Der Grund, warum man nie wieder auf Klassenfahrt darf: ___
+Die Ausrede für vergessene Hausaufgaben, die wirklich funktioniert hat: „___“
+Ein neues Schulfach, das endlich eingeführt werden sollte: ___
+Was der Lehrer heimlich im Lehrerzimmer macht: ___
+Die schlechteste Antwort in einer Mathearbeit: „___“
+Was wirklich im Klassenbuch steht: „___“
+Der Grund, warum der Hausmeister gekündigt hat: ___
+Das Thema der langweiligsten Schulstunde aller Zeiten: ___
+Was im Biologieraum in dem großen Glas schwimmt: ___
+Das Abi-Motto, das abgelehnt wurde: „___“
+Die neue Regel auf dem Schulhof: „___“
+Das schlimmste Pausenbrot: ___
+Was der Elternabend eigentlich beschließen sollte: ___
+Was die Katze denkt, wenn sie einen anstarrt: „___“
+Der wahre Grund, warum Hunde bellen: ___
+Was der Hamster nachts im Laufrad plant: ___
+Der Name für den Goldfisch, den man bereut: „___“
+Was Tauben wirklich über Menschen sagen: „___“
+Das neue Kunststück, das der Hund in der Hundeschule gelernt hat: ___
+Das geheime Hobby der Kühe, wenn keiner hinsieht: ___
+Was die Katze vom Tisch geworfen hat, und warum: ___
+Der Inhalt des Briefes, den der Papagei diktiert hat: „___“
+Warum der Wellensittich nicht mehr spricht: ___
+Was im Zoo verboten wurde, nachdem der Panda es getan hat: ___
+Die Bewertung, die das Pferd seinem Reiter gibt: „___“
+Was die Ameisen beim Picknick wirklich wollten: ___
+Der Grund, warum die Nachbarskatze jeden Tag zu Besuch kommt: ___
+Das teuerste Spielzeug, das der Hund je zerstört hat: ___
+Was Spinnen tun, wenn man das Licht ausschaltet: ___
+Die neueste Zoo-Attraktion, die keiner sehen will: ___
+Die Frage, die der Tierarzt besser nicht gestellt hätte: „___“
+Das Lied, das Wale wirklich singen: „___“
+Was die Möwe einem am Strand gestohlen hat: ___
