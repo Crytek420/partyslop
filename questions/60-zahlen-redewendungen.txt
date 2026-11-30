@@ -1,0 +1,31 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Zahlensalat
+@beschreibung: Zahlen in Redewendungen, Märchen, Filmen und Liedern
+@icon: 🔢
+@reihenfolge: 60
+
+Wie viele Leben hat eine Katze laut deutschem Sprichwort? | 7 | Leben | Im Englischen sind es sogar neun. | Einstellig. | Weniger als im Englischen (9).
+Auf welcher Wolke schwebt man, wenn man sehr verliebt ist? | 7 | | „Auf Wolke sieben“. | Einstellig. | Dieselbe Zahl wie beim „Himmel“.
+In welchem Himmel ist man, wenn man überglücklich ist? | 7 | | „Im siebten Himmel“. | Einstellig. | Dieselbe Zahl wie bei der Wolke.
+Wie viele Sachen fährt man, wenn man „mit … Sachen“ zu schnell unterwegs ist (Redewendung für Tempo 100)? | 100 | Sachen | „Mit hundert Sachen“ – Sachen steht für km/h. | Dreistellig. | Eine runde Zahl.
+Wie viele Geißlein hat die Geiß im Märchen „Der Wolf und die sieben jungen Geißlein“? | 7 | Geißlein | Das jüngste versteckt sich im Uhrkasten. | Steht im Titel. | Einstellig.
+Wie viele Raben gibt es im Grimm-Märchen „Die … Raben“? | 7 | Raben | Ihre Schwester rettet sie. | Einstellig. | Wie Zwerge bei Schneewittchen.
+Wie viele Jahre schläft Dornröschen? | 100 | Jahre | Bis ein Prinz sie wachküsst. | Dreistellig. | Eine runde Zahl.
+Wie viele Bremer Stadtmusikanten gibt es? | 4 | Tiere | Esel, Hund, Katze und Hahn. | Einstellig. | Weniger als fünf.
+Wie viele Wünsche hat man traditionell bei einer guten Fee frei? | 3 | Wünsche | Auch beim Flaschengeist sind es meist drei. | Einstellig. | Weniger als vier.
+Wie viele Musketiere gibt es im Titel des Romans von Alexandre Dumas? | 3 | Musketiere | Eigentlich sind es mit d'Artagnan vier. | Einstellig. | Steht im Titel.
+Wie viele Nächte erzählt Scheherazade ihre Geschichten? | 1001 | Nächte | „Tausendundeine Nacht“. | Vierstellig. | Etwas mehr als 1.000.
+Wie viele Räuber gibt es bei Ali Baba? | 40 | Räuber | „Sesam, öffne dich!“ | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre dauerte die Reise der Israeliten durch die Wüste laut Bibel? | 40 | Jahre | Bis sie das Gelobte Land erreichten. | Zweistellig. | Eine runde Zahl.
+Wie viele Luftballons besingt Nena in ihrem Hit? | 99 | Luftballons | Auf ihrem Weg zum Horizont. | Zweistellig. | Knapp unter 100.
+Wie viele Brücken muss man laut Peter Maffay überqueren? | 7 | Brücken | „Über sieben Brücken musst du gehn“. | Einstellig. | Wie Zwerge bei Schneewittchen.
+Wie alt ist man laut Udo Jürgens, wenn das Leben anfängt? | 66 | Jahre | „Mit 66 Jahren, da fängt das Leben an.“ | Zweistellig. | Zweimal dieselbe Ziffer.
+Wie viele Todsünden gibt es laut katholischer Lehre? | 7 | Todsünden | Darunter Hochmut, Gier und Neid. | Einstellig. | Mehr als sechs.
+Wie viele Kardinaltugenden gibt es in der christlichen Lehre? | 4 | Tugenden | Klugheit, Gerechtigkeit, Tapferkeit und Mäßigung. | Einstellig. | Weniger als fünf.
+Wie viele apokalyptische Reiter gibt es? | 4 | Reiter | Sie stehen für Krieg, Hunger, Pest und Tod. | Einstellig. | Weniger als fünf.
+Wie viele Plagen kamen laut Bibel über Ägypten? | 10 | Plagen | Darunter Frösche, Heuschrecken und Finsternis. | Zweistellig. | Eine runde Zahl.
+Wie viele Folgen hat eine Staffel der Serie „24“ mit Jack Bauer? | 24 | Folgen | Jede Folge entspricht einer Stunde. | Steht im Titel. | Zwei Dutzend.
+Wie viele Tage dauerte die Erschaffung der Welt laut Bibel (inklusive Ruhetag)? | 7 | Tage | Am siebten Tag ruhte Gott. | Einstellig. | Eine Woche.
+Wie viele Freunde gibt es bei Enid Blyton? | 5 | Freunde | Inklusive des Hundes Timmy. | Einstellig. | Steht im Titel.
+Wie viele Detektive sind „Die drei ???“? | 3 | Detektive | Justus, Peter und Bob. | Einstellig. | Steht im Titel.
+Wie viele Kleine Jägermeister gibt es im Lied der Toten Hosen zu Beginn? | 10 | Jägermeister | Am Ende bleibt keiner übrig. | Zweistellig. | Eine runde Zahl.
