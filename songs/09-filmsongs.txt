@@ -1,0 +1,35 @@
+@titel: Kino-Hits
+@beschreibung: Filmsongs, Bond-Titel und Musical-Klassiker
+@icon: 🎬
+@reihenfolge: 9
+
+Judy Garland | Over the Rainbow | 1939
+Gene Kelly | Singin' in the Rain | 1952
+Audrey Hepburn | Moon River | 1961
+Shirley Bassey | Goldfinger | 1964
+The Righteous Brothers | Unchained Melody | 1965
+Simon & Garfunkel | Mrs. Robinson | 1968
+Harry Nilsson | Everybody's Talkin' | 1969
+B. J. Thomas | Raindrops Keep Fallin' on My Head | 1969
+Wings | Live and Let Die | 1973
+Irene Cara | Fame | 1980
+Duran Duran | A View to a Kill | 1985
+John Parr | St. Elmo's Fire (Man in Motion) | 1985
+Huey Lewis and the News | The Power of Love | 1985
+Kenny Loggins | Danger Zone | 1986
+Peabo Bryson & Regina Belle | A Whole New World | 1992
+Elton John | Circle of Life | 1994
+Elton John | Can You Feel the Love Tonight | 1994
+Seal | Kiss from a Rose | 1994
+Bruce Springsteen | Streets of Philadelphia | 1994
+Tina Turner | GoldenEye | 1995
+Will Smith | Men in Black | 1997
+Will Smith | Wild Wild West | 1999
+Adele | Skyfall | 2012
+Idina Menzel | Let It Go | 2013
+Sam Smith | Writing's on the Wall | 2015
+Ryan Gosling & Emma Stone | City of Stars | 2016
+Keala Settle | This Is Me | 2017
+Billie Eilish | No Time to Die | 2020
+Billie Eilish | What Was I Made For? | 2023
+Comedian Harmonists | Ein Freund, ein guter Freund | 1930
