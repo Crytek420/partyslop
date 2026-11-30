@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Zwischen Moskau und Wladiwostok
+@beschreibung: Russland, Sibirien und Zentralasien in Zahlen
+@icon: 🪆
+@reihenfolge: 148
+
+Wie viele Tage dauert eine Fahrt mit der Transsibirischen Eisenbahn ohne Unterbrechung ungefähr? | 7 | Tage | Von Moskau bis Wladiwostok. | Einstellig. | Eine Woche.
+In welchem Jahr wurde die erste Matrjoschka gefertigt? | 1890 | | Vorbild war vermutlich eine japanische Holzpuppe. | Ende des 19. Jahrhunderts. | Zehn Jahre vor 1900.
+In welchem Jahr wurde Sankt Petersburg gegründet? | 1703 | | Von Zar Peter dem Großen. | Anfang des 18. Jahrhunderts. | Drei Jahre nach 1700.
+Wie viele Ausstellungsstücke besitzt die Eremitage in Sankt Petersburg ungefähr (in Millionen)? | 3 | Millionen | Eines der größten Museen der Welt. | Einstellig. | Weniger als vier.
+Wie viele Meter lang ist der Rote Platz in Moskau ungefähr? | 330 | m | Er ist rund 70 Meter breit. | Dreistellig. | Weniger als 350.
+Wie viele Staaten entstanden aus der Sowjetunion? | 15 | Staaten | Darunter Russland, die Ukraine und die baltischen Staaten. | Zweistellig. | Mehr als zwölf.
+Wie viele Quadratkilometer groß ist Kasachstan ungefähr (in Millionen)? | 2,7 | Mio. km² | Das größte Binnenland der Welt. | Mehr als zweieinhalb Millionen. | Weniger als drei Millionen.
+Wie viele Kilometer lang ist der Baikalsee ungefähr? | 636 | km | Er enthält rund ein Fünftel des flüssigen Süßwassers der Erde. | Dreistellig. | Mehr als 600.
+In welchem Jahr begann der Bau der Transsibirischen Eisenbahn? | 1891 | | Rund 25 Jahre später war die Strecke durchgehend befahrbar. | Ende des 19. Jahrhunderts. | Ein Jahr nach 1890.
+Wie viele Tonnen wiegt die Zarenglocke im Moskauer Kreml ungefähr? | 200 | Tonnen | Die größte Glocke der Welt – sie hat nie geläutet. | Dreistellig. | Eine runde Zahl.
