@@ -1,0 +1,18 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Bitte lächeln!
+@beschreibung: Fotografie, Kameras und Bilder in Zahlen
+@icon: 📷
+@reihenfolge: 134
+
+Wie viele Stunden dauerte die Belichtung des ältesten erhaltenen Fotos ungefähr (mindestens)? | 8 | Stunden | Es zeigt den Blick aus einem Fenster in Burgund. | Einstellig. | Mehr als sieben.
+In welchem Jahr stellte Louis Daguerre sein Fotoverfahren öffentlich vor? | 1839 | | Daguerreotypien waren Unikate – man konnte sie nicht vervielfältigen. | Im 19. Jahrhundert. | Ein Jahr vor der ersten Briefmarke.
+In welchem Jahr brachte Kodak die erste einfache Rollfilmkamera auf den Markt? | 1888 | | Werbespruch: „Sie drücken den Knopf, wir erledigen den Rest.“ | Ende des 19. Jahrhunderts. | Im Dreikaiserjahr.
+In welchem Jahr kam die erste Sofortbildkamera von Polaroid auf den Markt? | 1948 | | Die Idee kam von einem Kind, das nicht warten wollte. | Ende der 1940er. | Ein Jahr vor Gründung der Bundesrepublik.
+Wie viele Bilder passten auf einen klassischen Kleinbildfilm? | 36 | Bilder | Es gab auch Filme mit 24 oder 12 Aufnahmen. | Zweistellig. | Drei Dutzend.
+Wie viele Millimeter breit ist ein klassischer Kleinbildfilm? | 35 | mm | Daher der Name „35-mm-Film“. | Zweistellig. | Mehr als 30.
+In welchem Jahr baute ein Kodak-Ingenieur die erste Digitalkamera? | 1975 | | Sie wog vier Kilogramm und hatte 0,01 Megapixel. | Mitte der 1970er. | Fünf Jahre nach 1970.
+In welchem Jahr kam das erste Handy mit eingebauter Kamera in Japan auf den Markt? | 2000 | | Die Auflösung lag bei 0,11 Megapixel. | Eine runde Jahreszahl. | Im Jahr der Jahrtausendwende.
+Wie viele Fotos werden weltweit ungefähr pro Tag gemacht (in Milliarden)? | 5 | Milliarden | Die allermeisten mit dem Smartphone. | Einstellig. | Eine Hand voll.
+In welchem Jahr nahm ein Astronaut das berühmte „Blue Marble“-Foto der ganzen Erde auf? | 1972 | | Während der Mission Apollo 17. | Anfang der 1970er. | Im Jahr der Olympischen Spiele in München.
+In welchem Jahr gelang das erste Foto eines Schwarzen Lochs? | 2019 | | Acht Radioteleskope auf der ganzen Welt arbeiteten zusammen. | Ende der 2010er. | Ein Jahr vor der Corona-Pandemie.
+Wie viele Millionen Dollar brachte das teuerste je versteigerte Foto ungefähr (Man Ray, 2022)? | 12,4 | Millionen $ | „Le Violon d'Ingres“ – eine Frau als Geige. | Mehr als zwölf Millionen. | Weniger als 13 Millionen.
