@@ -1,0 +1,48 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Wahrzeichen & Weltwunder
+@beschreibung: Berühmte Bauwerke und Orte zum Zeichnen
+@icon: 🗽
+@reihenfolge: 10
+Eiffelturm
+Freiheitsstatue
+Schiefer Turm von Pisa | Pisa
+Brandenburger Tor
+Kolosseum
+Sphinx
+Big Ben
+Tower Bridge
+Golden Gate Bridge | Golden Gate
+Chinesische Mauer
+Taj Mahal
+Kölner Dom
+Neuschwanstein
+Atomium
+Stonehenge
+Opernhaus Sydney | Sydney Opera House
+Christusstatue | Cristo Redentor
+Mount Rushmore
+Hollywood-Schriftzug | Hollywood
+Pagode
+Moschee
+Fernsehturm
+Staudamm
+Tunnel
+Hängebrücke
+Aquädukt
+Triumphbogen | Arc de Triomphe
+Kreml
+Hagia Sophia
+Machu Picchu
+Osterinsel-Statue | Moai
+Stadttor
+Rathaus
+Kuppel
+Pyramide aus Glas | Louvre-Pyramide
+Gondel | Venedig
+Kanal
+Denkmal | Statue
+Obelisk
+Totempfahl
+Holzhütte | Hütte
+Baumhaus
+Vogelscheuche
