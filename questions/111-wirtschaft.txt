@@ -1,0 +1,24 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Börse & Business
+@beschreibung: Aktien, Konzerne, Geld und Wirtschaft
+@icon: 📈
+@reihenfolge: 111
+
+In welchem Jahr wurde der Aktienindex DAX eingeführt? | 1988 | | Startwert waren 1.000 Punkte. | Ende der 1980er. | Ein Jahr vor dem Mauerfall.
+Wie viele Unternehmen sind seit 2021 im DAX gelistet? | 40 | Unternehmen | Vorher waren es nur 30. | Zweistellig. | Eine runde Zahl.
+Mit wie vielen Punkten startete der DAX 1988? | 1000 | Punkte | Inzwischen liegt er weit über 20.000 Punkten. | Vierstellig. | Eine runde Zahl.
+In welchem Jahr wurde die Frankfurter Wertpapierbörse gegründet (erste Erwähnung)? | 1585 | | Damals legten Kaufleute Wechselkurse fest. | Ende des 16. Jahrhunderts. | Im 16. Jahrhundert.
+In welchem Jahr wurde die erste Bitcoin geschürft (Genesis-Block)? | 2009 | | Der Erfinder nennt sich Satoshi Nakamoto – wer das ist, weiß niemand. | Ende der 2000er. | Ein Jahr nach der Finanzkrise.
+Wie viele Bitcoins kann es höchstens geben (in Millionen)? | 21 | Millionen | Diese Grenze ist fest im Programm eingebaut. | Zweistellig. | Mehr als 20 Millionen.
+Wie viele Bitcoins bezahlte ein Programmierer 2010 für zwei Pizzen? | 10000 | Bitcoins | Heute wären sie Hunderte Millionen Euro wert. | Fünfstellig. | Eine runde Zahl.
+Wie hoch war die Inflation in Deutschland 2022 ungefähr (in Prozent)? | 6,9 | % | Der höchste Wert seit über 70 Jahren in der Bundesrepublik. | Fast sieben Prozent. | Mehr als sechs Prozent.
+Welche Inflationsrate strebt die Europäische Zentralbank mittelfristig an (in Prozent)? | 2 | % | Weder zu viel noch zu wenig Preissteigerung. | Einstellig. | Weniger als drei.
+Wie viele Mitarbeiter hat der Volkswagen-Konzern weltweit ungefähr (in Tausend)? | 680 | Tausend | Einer der größten Arbeitgeber der Welt. | Dreistellig. | Weniger als 700.000.
+In welchem Jahr wurde Microsoft gegründet? | 1975 | | Von Bill Gates und Paul Allen. | Mitte der 1970er. | Ein Jahr vor Apple.
+In welchem Jahr wurde SAP gegründet? | 1972 | | Von fünf ehemaligen IBM-Mitarbeitern in Weinheim. | Anfang der 1970er. | Im Jahr der Olympischen Spiele in München.
+Wie viele Filialen hat Lidl weltweit ungefähr (in Tausend)? | 12,5 | Tausend | In über 30 Ländern. | Mehr als zwölf Tausend. | Weniger als 13 Tausend.
+In welchem Jahr eröffneten die Brüder Albrecht den ersten Aldi-Discounter? | 1962 | | In Dortmund. | Anfang der 1960er. | Ein Jahr nach dem Mauerbau.
+Wie viele Milliardäre gibt es weltweit ungefähr (Forbes 2025)? | 3000 | Milliardäre | Ein neuer Rekord. | Vierstellig. | Eine runde Zahl.
+Wie viel Euro beträgt die durchschnittliche Altersrente in Deutschland ungefähr pro Monat (2024, brutto)? | 1100 | € | Männer bekommen im Schnitt deutlich mehr als Frauen. | Vierstellig. | Etwas mehr als 1.000 Euro.
+Wie viel Euro verdient ein Vollzeit-Angestellter in Deutschland im Mittel ungefähr pro Monat (Median, brutto)? | 3950 | € | Der Durchschnitt liegt höher, weil wenige sehr viel verdienen. | Vierstellig. | Weniger als 4.000 Euro.
+Wie viele Euro Kaltmiete pro Quadratmeter zahlt man in München bei Neuvermietung ungefähr? | 22 | € | Die teuerste Großstadt Deutschlands. | Zweistellig. | Mehr als 20 Euro.
