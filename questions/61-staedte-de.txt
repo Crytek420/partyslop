@@ -1,0 +1,34 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Stadt, Land, Fluss
+@beschreibung: Deutsche Städte und ihre Zahlen
+@icon: 🏘️
+@reihenfolge: 61
+
+Wie viele Einwohner hat München ungefähr (in Millionen)? | 1,5 | Millionen | Die drittgrößte Stadt Deutschlands. | Weniger als zwei Millionen. | Mehr als 1,4 Millionen.
+Wie viele Einwohner hat Köln ungefähr (in Millionen)? | 1,1 | Millionen | Die viertgrößte Stadt und die größte in NRW. | Etwas mehr als eine Million. | Weniger als 1,2 Millionen.
+Wie viele Einwohner hat Frankfurt am Main ungefähr? | 775000 | Einwohner | Tagsüber sind es durch Pendler deutlich mehr. | Sechsstellig. | Weniger als 800.000.
+Wie viele Einwohner hat Leipzig ungefähr? | 620000 | Einwohner | Die am schnellsten wachsende Großstadt Ostdeutschlands. | Sechsstellig. | Mehr als 600.000.
+Wie viele Einwohner hat Dresden ungefähr? | 570000 | Einwohner | Die Landeshauptstadt Sachsens. | Sechsstellig. | Weniger als 600.000.
+Wie viele Einwohner hat Bonn ungefähr? | 335000 | Einwohner | Bis 1990 Hauptstadt der Bundesrepublik. | Sechsstellig. | Mehr als 300.000.
+Wie viele Einwohner hat Heidelberg ungefähr? | 160000 | Einwohner | Rund jeder Fünfte ist Studentin oder Student. | Sechsstellig. | Weniger als 200.000.
+Wie viele Meter hoch ist der Olympiaturm in München? | 291 | m | Mit Antenne – oben gibt es ein Drehrestaurant. | Weniger als 300 Meter. | Mehr als 250 Meter.
+Wie viele Stufen hat das Ulmer Münster bis zur höchsten Aussichtsplattform? | 768 | Stufen | Der höchste Kirchturm der Welt. | Dreistellig. | Mehr als 750.
+Wie viele Meter lang ist die Königsallee in Düsseldorf ungefähr? | 1000 | m | Die „Kö“ ist eine der teuersten Einkaufsstraßen Deutschlands. | Vierstellig. | Eine runde Zahl.
+Wie viele Kilometer lang ist der Kurfürstendamm in Berlin ungefähr? | 3,5 | km | Der „Ku'damm“ – Berlins berühmteste Einkaufsstraße. | Weniger als fünf Kilometer. | Mehr als drei Kilometer.
+Wie viele Meter hoch ist das Hamburger Rathaus (Turm) ungefähr? | 112 | m | Es wurde 1897 fertig – auf über 4.000 Eichenpfählen. | Dreistellig. | Mehr als 100 Meter.
+Wie viele Räume hat das Hamburger Rathaus ungefähr? | 647 | Räume | Damit hat es fast so viele Räume wie der Buckingham Palace. | Dreistellig. | Mehr als 600.
+Wie viele Sitzplätze hat die Elbphilharmonie im Großen Saal ungefähr? | 2100 | Plätze | Kein Platz ist mehr als 30 Meter vom Dirigenten entfernt. | Vierstellig. | Mehr als 2.000.
+Wie viele Meter lang ist die Hamburger Speicherstadt ungefähr? | 1500 | m | Der größte zusammenhängende Lagerhauskomplex der Welt. | Vierstellig. | Anderthalb Kilometer.
+Wie viele Kilometer Gleise hat das Miniatur Wunderland in Hamburg ungefähr? | 16 | km | Die größte Modelleisenbahn der Welt. | Zweistellig. | Mehr als 15 km.
+Wie viele Besucher hat das Miniatur Wunderland ungefähr pro Jahr (in Millionen)? | 1,4 | Millionen | Eine der beliebtesten Sehenswürdigkeiten Deutschlands. | Mehr als eine Million. | Weniger als 1,5 Millionen.
+Wie viele Besucher hat Schloss Neuschwanstein ungefähr pro Jahr (in Millionen)? | 1,4 | Millionen | Im Sommer bis zu 6.000 am Tag. | Mehr als eine Million. | Weniger als 1,5 Millionen.
+Wie viele Besucher hat der Europa-Park in Rust ungefähr pro Jahr (in Millionen)? | 6 | Millionen | Der größte Freizeitpark Deutschlands. | Einstellig, in Millionen. | Mehr als fünf Millionen.
+Wie viele Achterbahnen hat der Europa-Park ungefähr? | 13 | Achterbahnen | Die höchste ist der „Silver Star“ mit 73 Metern. | Zweistellig. | Mehr als zehn.
+Wie viele Tiere leben ungefähr im Zoo Berlin (Arten)? | 1200 | Arten | Der artenreichste Zoo der Welt. | Vierstellig. | Mehr als 1.000.
+In welchem Jahr wurde der Zoo Berlin eröffnet? | 1844 | | Der älteste Zoo Deutschlands. | Im 19. Jahrhundert. | Mitte des 19. Jahrhunderts.
+Wie viele Meter hoch ist die Siegessäule in Berlin? | 67 | m | Oben thront die goldene Victoria – die „Goldelse“. | Zweistellig. | Weniger als 70 Meter.
+Wie viele Stufen führen auf die Siegessäule? | 285 | Stufen | Einen Aufzug gibt es nicht. | Dreistellig. | Weniger als 300.
+Wie viele Meter hoch ist das Leipziger City-Hochhaus („Uni-Riese“) ungefähr? | 142 | m | Es soll an ein aufgeschlagenes Buch erinnern. | Dreistellig. | Mehr als 140 Meter.
+Wie viele Jahre dauerte der Bau des Ulmer Münsters ungefähr? | 513 | Jahre | Von 1377 bis 1890. | Mehr als 500 Jahre. | Dreistellig.
+Wie viele Meter hoch ist der Turm der Frauenkirche in München ungefähr? | 99 | m | Kein Gebäude in der Innenstadt darf höher sein. | Fast 100 Meter. | Zweistellig.
+Wie viele Liter fasst das „Große Fass“ im Keller des Heidelberger Schlosses ungefähr? | 220000 | Liter | Ein Weinfass – eines der größten der Welt. | Sechsstellig. | Mehr als 200.000.
