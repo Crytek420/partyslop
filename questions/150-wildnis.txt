@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ruf der Wildnis
+@beschreibung: Großkatzen, Affen, Nashörner und Faultiere
+@icon: 🐆
+@reihenfolge: 150
+
+Wie viele Sekunden braucht ein Gepard ungefähr von 0 auf 100 km/h? | 3 | Sekunden | Schneller als die meisten Sportwagen. | Einstellig. | Weniger als vier.
+Wie viele Tiger leben ungefähr noch in freier Wildbahn (in Tausend)? | 5,5 | Tausend | Die meisten davon in Indien. | Mehr als fünf Tausend. | Weniger als sechs Tausend.
+Wie viele Prozent des Erbguts teilen Menschen ungefähr mit Schimpansen? | 98 | % | Schimpansen sind unsere nächsten Verwandten. | Fast alles. | Mehr als 95 Prozent.
+Wie viele Jahre kann ein Schimpanse ungefähr alt werden? | 50 | Jahre | In Zoos auch deutlich älter. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter legt ein Faultier ungefähr pro Tag zurück? | 40 | m | Es bewegt sich so langsam, dass Algen in seinem Fell wachsen. | Zweistellig. | Eine runde Zahl.
+Wie viele Mal pro Woche klettert ein Faultier ungefähr vom Baum, um sein Geschäft zu verrichten? | 1 | Mal | Dabei ist es am Boden besonders gefährdet. | Einstellig. | Weniger als zwei.
+Wie viele Nördliche Breitmaulnashörner leben noch? | 2 | Tiere | Beide sind weiblich – Forscher versuchen eine künstliche Befruchtung. | Einstellig. | Weniger als drei.
+Wie viele Kilogramm kann ein Breitmaulnashorn ungefähr wiegen? | 2300 | kg | Nach dem Elefanten das schwerste Landtier. | Vierstellig. | Mehr als 2.000.
+Wie viele Kilometer pro Stunde kann ein Nilpferd an Land ungefähr laufen? | 30 | km/h | Schneller als die meisten Menschen. | Zweistellig. | Eine runde Zahl.
+Wie viele Lemurenarten gibt es ungefähr – alle auf Madagaskar? | 100 | Arten | Sie leben nirgendwo sonst auf der Welt. | Dreistellig. | Eine runde Zahl.
