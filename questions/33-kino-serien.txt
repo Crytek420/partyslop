@@ -1,0 +1,44 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kino & Couch
+@beschreibung: Filme, Serien und Fernsehgeschichte
+@icon: 🍿
+@reihenfolge: 33
+
+Wie viele Staffeln hat „Game of Thrones“? | 8 | Staffeln | Die letzte lief 2019 – und spaltete die Fans. | Einstellig. | Mehr als sieben.
+Wie viele Folgen hat „Breaking Bad“? | 62 | Folgen | In fünf Staffeln von 2008 bis 2013. | Mehr als 60. | Weniger als 70.
+Wie viele Staffeln hat „The Big Bang Theory“? | 12 | Staffeln | 279 Folgen von 2007 bis 2019. | Zweistellig. | Ein Dutzend.
+Wie viele Staffeln hat „Stranger Things“? | 5 | Staffeln | Die letzte Staffel erschien 2025. | Einstellig. | Weniger als sechs.
+Wie viele Folgen hat „Lindenstraße“ insgesamt? | 1758 | Folgen | Von 1985 bis 2020 jeden Sonntag. | Vierstellig. | Weniger als 1.800.
+Wie viele Jahre lief die „Lindenstraße“? | 34 | Jahre | Von Dezember 1985 bis März 2020. | Mehr als 30 Jahre. | Weniger als 35 Jahre.
+Wie viele Folgen hat „Derrick“? | 281 | Folgen | Horst Tappert spielte den Oberinspektor 24 Jahre lang. | Dreistellig. | Weniger als 300.
+In welchem Jahr lief die erste Folge von „Gute Zeiten, schlechte Zeiten“? | 1992 | | Seitdem läuft die Soap fast jeden Werktag. | Anfang der 1990er. | Zwei Jahre nach der Wiedervereinigung.
+Wie viele Staffeln hat „Friends“? | 10 | Staffeln | Von 1994 bis 2004. | Zweistellig. | Eine runde Zahl.
+Wie viele Finger haben Simpsons-Figuren an jeder Hand? | 4 | Finger | Nur Gott hat in der Serie fünf Finger. | Einstellig. | Weniger als fünf.
+Wie viele Oscars gewann „Der Herr der Ringe: Die Rückkehr des Königs“? | 11 | Oscars | In allen elf Kategorien, für die er nominiert war. | Zweistellig. | Genauso viele wie „Titanic“.
+Wie viele Oscars gewann „Oppenheimer“ (2024)? | 7 | Oscars | Darunter bester Film, beste Regie und bester Hauptdarsteller. | Einstellig. | Mehr als fünf.
+Wie viele Stunden dauert „Oppenheimer“ ungefähr? | 3 | Stunden | Genau 180 Minuten. | Einstellig. | Eine runde Zahl.
+Wie viele Minuten dauert der kürzeste Disney-Klassiker „Dumbo“ ungefähr? | 64 | Minuten | Kürzer als die meisten Fußballspiele. | Etwa eine Stunde. | Weniger als 70 Minuten.
+Wie viele Oscars bekam „Parasite“ (2020) – der erste nicht-englischsprachige Gewinner als bester Film? | 4 | Oscars | Ein Film aus Südkorea von Bong Joon-ho. | Einstellig. | Weniger als fünf.
+Wie viele Oscars gewann der deutsche Film „Im Westen nichts Neues“ (2023)? | 4 | Oscars | Darunter bester internationaler Film. | Einstellig. | So viele wie „Parasite“.
+Wie viele Oscars hat ein deutscher Film als bester fremdsprachiger/internationaler Film insgesamt gewonnen (Stand 2025)? | 4 | Oscars | „Die Blechtrommel“, „Nirgendwo in Afrika“, „Das Leben der Anderen“ und „Im Westen nichts Neues“. | Einstellig. | Weniger als fünf.
+Wie viele Zuschauer sahen den erfolgreichsten deutschen Film „Der Schuh des Manitu“ im Kino ungefähr (in Millionen)? | 11,7 | Millionen | Michael „Bully“ Herbig drehte 2025 eine Fortsetzung. | Mehr als zehn Millionen. | Weniger als zwölf Millionen.
+Wie viele Kinobesucher gab es in Deutschland 2024 ungefähr (in Millionen)? | 90 | Millionen | Vor Corona waren es über 100 Millionen. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viel kostete eine Kinokarte in Deutschland 2024 im Schnitt ungefähr? | 9,8 | € | 2010 waren es noch rund 7 Euro. | Fast zehn Euro. | Weniger als zehn Euro.
+Wie viele Kinos (Spielstätten) gibt es in Deutschland ungefähr? | 1700 | Kinos | Mit rund 4.900 Leinwänden. | Vierstellig. | Weniger als 2.000.
+Wie viele Kinofilme werden in Indien ungefähr pro Jahr produziert (alle Sprachen)? | 1800 | Filme | Indien produziert mehr Filme als jedes andere Land. | Vierstellig. | Weniger als 2.000.
+Wie viele Minuten dauert „Avengers: Endgame“ ungefähr? | 181 | Minuten | Der längste Film des Marvel-Universums. | Etwas über drei Stunden. | Mehr als 180 Minuten.
+Wie viele Milliarden Dollar spielte „Avengers: Endgame“ ungefähr ein? | 2,8 | Milliarden $ | Lange der erfolgreichste Film aller Zeiten. | Knapp unter drei Milliarden. | Weniger als „Avatar“.
+Wie viele Infinity-Steine gibt es im Marvel-Universum? | 6 | Steine | Raum, Geist, Realität, Kraft, Zeit und Seele. | Einstellig. | Mehr als fünf.
+Wie viele Horkruxe erschuf Voldemort absichtlich? | 6 | Horkruxe | Harry selbst war ein unbeabsichtigter siebter. | Einstellig. | Harry war ein siebter.
+Wie viele Häuser gibt es in Hogwarts? | 4 | Häuser | Gryffindor, Hufflepuff, Ravenclaw und Slytherin. | Einstellig. | Weniger als fünf.
+Wie viele Ringe der Macht gibt es bei Tolkien insgesamt (inklusive des Einen Rings)? | 20 | Ringe | Drei für die Elben, sieben für die Zwerge, neun für die Menschen – und der Eine. | Zweistellig. | Mehr als 15.
+Wie viele Gefährten hat die Gemeinschaft des Rings? | 9 | Gefährten | Als Gegenstück zu den neun Ringgeistern. | Einstellig. | Genauso viele wie Ringgeister.
+Wie viele Zwerge hat Schneewittchen im Disney-Film? | 7 | Zwerge | Darunter Brummbär, Happy und Seppl. | Einstellig. | Steht im Filmtitel.
+Wie viele Ninja Turtles gibt es? | 4 | Schildkröten | Leonardo, Michelangelo, Donatello und Raphael – benannt nach Künstlern. | Einstellig. | Weniger als fünf.
+Wie viele Ghostbusters gibt es im Original-Film von 1984? | 4 | Geisterjäger | Venkman, Stantz, Spengler und Zeddemore. | Einstellig. | Weniger als fünf.
+Wie viele Teletubbies gibt es? | 4 | Teletubbies | Tinky Winky, Dipsy, Laa-Laa und Po. | Einstellig. | Weniger als fünf.
+Wie viele „Fluch der Karibik“-Filme gibt es (Stand 2025)? | 5 | Filme | Johnny Depp spielte in allen Jack Sparrow. | Einstellig. | Mehr als vier.
+Wie viele „Fast & Furious“-Hauptfilme gibt es (Stand 2025)? | 10 | Filme | Der elfte soll das Finale werden. | Zweistellig. | Eine runde Zahl.
+Wie viele „Toy Story“-Filme gibt es (Stand 2025)? | 4 | Filme | Ein fünfter Teil ist für 2026 angekündigt. | Einstellig. | Weniger als fünf.
+Wie viele Jahre liegen zwischen „Top Gun“ (1986) und „Top Gun: Maverick“ (2022)? | 36 | Jahre | Tom Cruise flog in beiden mit. | Mehr als 30 Jahre. | Weniger als 40 Jahre.
+Wie viele „Rocky“-Filme gibt es (ohne die „Creed“-Reihe)? | 6 | Filme | Von 1976 bis 2006. | Einstellig. | Mehr als fünf.

@@ -1,0 +1,116 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Redewendungen & Knobelwörter
+@beschreibung: Für Fortgeschrittene – zusammengesetzte Wörter und Sprichwörter
+@icon: 🤯
+@reihenfolge: 6
+Angsthase
+Brillenschlange
+Couchpotato | Couch-Potato, Stubenhocker
+Dickkopf
+Drahtesel | Fahrrad
+Faulpelz
+Frechdachs
+Glückspilz
+Hasenfuß
+Kaffeeklatsch
+Kummerkasten
+Landratte
+Leseratte
+Morgenmuffel
+Naschkatze
+Nesthäkchen
+Pechvogel
+Pantoffelheld
+Partylöwe
+Plaudertasche
+Schlafmütze
+Schmutzfink
+Schnapsidee
+Spaßvogel
+Spielverderber
+Stinkstiefel
+Streithahn
+Tollpatsch
+Wackelkontakt
+Wolkenkuckucksheim
+Zahnlücke
+Zugvogel
+Ohrfeige
+Hühnerauge
+Fingerhut
+Handschuh
+Augenbraue
+Löwenzahn | Pusteblume
+Fliegenklatsche
+Mausefalle
+Mondgesicht
+Sonnenuhr
+Regenmantel
+Schneckenhaus
+Handtasche
+Taschengeld
+Hosenträger
+Schnürsenkel
+Ohrring
+Halskette | Kette
+Nasenbluten
+Bauchschmerzen
+Zahnschmerzen
+Haarausfall
+Liebeskummer
+Sommersprossen
+Gänseblümchen
+Stiefmütterchen
+Fleißiges Lieschen
+Kuckucksuhr
+Katzenjammer
+Hundewetter
+Bärenhunger
+Affenhitze
+Eselsohr
+Ameisenstraße
+Bienenfleißig | fleißig
+Elefantenrennen
+Krokodilstränen
+Spatzenhirn
+Haifischbecken
+Tomaten auf den Augen
+Ein Brett vor dem Kopf | Brett vorm Kopf
+Die Katze im Sack kaufen | Katze im Sack
+Das Haar in der Suppe | Haar in der Suppe
+Mit dem Kopf durch die Wand | Kopf durch die Wand
+Auf großem Fuß leben | großem Fuß
+Den Nagel auf den Kopf treffen | Nagel auf den Kopf
+Ins Fettnäpfchen treten | Fettnäpfchen
+Schmetterlinge im Bauch
+Die Kuh vom Eis holen | Kuh vom Eis
+Eulen nach Athen tragen
+Zwei Fliegen mit einer Klappe | zwei Fliegen
+Auf den Hund gekommen
+Jemandem einen Bären aufbinden | Bären aufbinden
+Die Nadel im Heuhaufen | Nadel im Heuhaufen
+Luftschloss | Luftschlösser
+Wolke sieben | auf Wolke sieben
+Im siebten Himmel | siebter Himmel
+Hals über Kopf
+Kalte Füße bekommen | kalte Füße
+Ins Gras beißen
+Alles in Butter
+Bahnhof verstehen | nur Bahnhof
+Die Daumen drücken | Daumen drücken
+Seifenoper | Soap
+Schwarzes Schaf
+Weißer Elefant
+Grüner Daumen
+Blaues Auge
+Rote Laterne
+Goldene Hochzeit
+Silberstreif | Silberstreifen
+Zeitbombe
+Tagträumer
+Nachteule
+Frühaufsteher
+Wolf im Schafspelz
+Hahn im Korb
+Fisch auf dem Trockenen
+Tanz auf dem Vulkan
