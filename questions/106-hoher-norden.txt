@@ -1,0 +1,22 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Hoher Norden
+@beschreibung: Skandinavien, Island, Grönland und die Arktis
+@icon: 🛶
+@reihenfolge: 106
+
+Wie viele Kilometer lang ist der Sognefjord, der längste Fjord Norwegens, ungefähr? | 205 | km | Er ist bis zu 1.300 Meter tief. | Dreistellig. | Mehr als 200 Kilometer.
+Wie viel Prozent der Neuwagen in Norwegen waren 2024 ungefähr Elektroautos? | 89 | % | Weltrekord – Verbrenner sind dort fast verschwunden. | Fast neun von zehn. | Mehr als 85 Prozent.
+Wie viel Geld hat der norwegische Staatsfonds ungefähr (in Billionen Euro)? | 1,7 | Billionen € | Der größte Staatsfonds der Welt – gespeist aus Öleinnahmen. | Mehr als anderthalb Billionen. | Weniger als zwei Billionen.
+Wie viele Inseln hat Schweden ungefähr (in Tausend)? | 267 | Tausend | Mehr als jedes andere Land der Welt. | Dreistellig. | Mehr als 250.000.
+In welchem Jahr gewann ABBA den Eurovision Song Contest mit „Waterloo“? | 1974 | | In Brighton, England. | Mitte der 1970er. | Im Jahr der Fußball-WM in Deutschland.
+Wie viele Einwohner hat Dänemark ungefähr (in Millionen)? | 6 | Millionen | Grönland und die Färöer gehören zum Königreich. | Einstellig. | Mehr als fünf Millionen.
+Wie viele Inseln hat Dänemark ungefähr? | 440 | Inseln | Nur rund 70 davon sind bewohnt. | Dreistellig. | Mehr als 400.
+In welchem Jahr wurde der LEGO-Stein in seiner heutigen Form patentiert? | 1958 | | LEGO kommt aus dem dänischen Billund. | Ende der 1950er. | Zwei Jahre vor 1960.
+Wie viele Einwohner hat Finnland ungefähr (in Millionen)? | 5,6 | Millionen | Fast so viele wie Norwegen. | Mehr als fünf Millionen. | Weniger als sechs Millionen.
+Wie viel Prozent von Island sind ungefähr von Gletschern bedeckt? | 11 | % | Der größte ist der Vatnajökull. | Zweistellig. | Mehr als zehn Prozent.
+In welchem Jahr gründete sich das isländische Parlament Althing – eines der ältesten der Welt? | 930 | | Es tagte unter freiem Himmel in Þingvellir. | Dreistellig. | Im 10. Jahrhundert.
+Wie viel Prozent von Grönland sind ungefähr mit Eis bedeckt? | 80 | % | Der Eisschild ist bis zu drei Kilometer dick. | Die große Mehrheit. | Eine runde Zahl.
+Wie viele Tage geht die Sonne am Nordkap im Sommer ungefähr nicht unter? | 77 | Tage | Von Mitte Mai bis Ende Juli – die Mitternachtssonne. | Zweistellig. | Mehr als 70.
+Wie viele Rentiere leben in Norwegen ungefähr (in Tausend)? | 210 | Tausend | Vor allem in der Finnmark, gehütet von den Samen. | Dreistellig. | Mehr als 200.000.
+Wie viele Eisbären leben ungefähr auf Spitzbergen und in der Barentssee? | 3000 | Eisbären | Auf Spitzbergen gibt es mehr Eisbären als Einwohner. | Vierstellig. | Eine runde Zahl.
+In welchem Jahr erreichte Roald Amundsen als Erster den Südpol? | 1911 | | Einen Monat vor dem Briten Robert Falcon Scott. | Anfang des 20. Jahrhunderts. | Ein Jahr vor dem Untergang der Titanic.
