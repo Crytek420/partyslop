@@ -1,0 +1,19 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Strom & Müll
+@beschreibung: Energie, Recycling und Umwelt in Zahlen
+@icon: ♻️
+@reihenfolge: 101
+
+In welchem Jahr begann in der EU das schrittweise Verbot klassischer Glühbirnen? | 2009 | | Zuerst traf es die 100-Watt-Birnen. | Ende der 2000er. | Ein Jahr vor 2010.
+Wie viele Kilometer kommt ein modernes Elektroauto mit einer Akkuladung ungefähr (Durchschnitt)? | 400 | km | Im Winter deutlich weniger. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilogramm Haushaltsabfall erzeugt ein Mensch in Deutschland ungefähr pro Jahr? | 430 | kg | Inklusive Biomüll, Papier und Verpackungen. | Dreistellig. | Mehr als 400.
+Wie viel Prozent der Einwegflaschen mit Pfand werden in Deutschland ungefähr zurückgegeben? | 98 | % | Ein Spitzenwert in Europa. | Fast alle. | Mehr als 95 Prozent.
+In welchem Jahr wurde das Einwegpfand in Deutschland eingeführt? | 2003 | | Damals noch unter großem Protest des Handels. | Anfang der 2000er. | Drei Jahre nach der Jahrtausendwende.
+Wie oft kann eine Glas-Mehrwegflasche ungefähr wiederbefüllt werden? | 50 | Mal | Plastik-Mehrwegflaschen schaffen rund 20 Durchgänge. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre braucht eine Aluminiumdose ungefähr, um in der Natur zu zerfallen? | 200 | Jahre | Dabei lässt sich Aluminium fast unendlich oft recyceln. | Dreistellig. | Eine runde Zahl.
+Wie viel Prozent Energie spart recyceltes Aluminium gegenüber neuem ungefähr? | 95 | % | Deshalb lohnt sich das Sammeln von Dosen besonders. | Fast alles. | Mehr als 90 Prozent.
+Wie oft kann Papier ungefähr recycelt werden, bevor die Fasern zu kurz sind? | 7 | Mal | Danach wird frisches Holz gebraucht. | Einstellig. | Mehr als fünf.
+Wie viele Solaranlagen gibt es in Deutschland ungefähr (in Millionen, 2025)? | 5 | Millionen | Darunter viele Balkonkraftwerke. | Einstellig. | Eine Hand voll.
+Wie viele Watt darf ein Balkonkraftwerk in Deutschland seit 2024 einspeisen? | 800 | Watt | Vorher lag die Grenze bei 600 Watt. | Dreistellig. | Mehr als 600.
+Wie viel Prozent des Stroms in Frankreich kommt ungefähr aus Atomkraft? | 65 | % | So viel wie in kaum einem anderen Land. | Fast zwei Drittel. | Mehr als 60 Prozent.
+Wie viele Atomkraftwerke (Reaktoren) sind weltweit ungefähr in Betrieb? | 415 | Reaktoren | Die meisten in den USA, Frankreich und China. | Dreistellig. | Mehr als 400.
