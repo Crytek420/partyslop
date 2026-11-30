@@ -1,0 +1,20 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ewiges Eis
+@beschreibung: Antarktis, Eisberge und Polarforschung
+@icon: 🧊
+@reihenfolge: 133
+
+Wie viele Quadratkilometer groß ist die Antarktis ungefähr (in Millionen)? | 14 | Millionen km² | Fast so groß wie Russland. | Zweistellig. | Mehr als zwölf.
+Wie viele Menschen leben im antarktischen Sommer ungefähr auf Forschungsstationen (in Tausend)? | 5 | Tausend | Im Winter sind es nur rund 1.000. | Einstellig. | Eine Hand voll.
+Wie viele Länder haben den Antarktisvertrag unterzeichnet (ungefähr, Stand 2025)? | 58 | Länder | Er erlaubt nur friedliche Forschung. | Zweistellig. | Weniger als 60.
+In welchem Jahr wurde der Antarktisvertrag unterzeichnet? | 1959 | | Er trat zwei Jahre später in Kraft. | Ende der 1950er. | Ein Jahr vor 1960.
+Wie viele Kilometer liegt die deutsche Neumayer-Station III ungefähr vom Südpol entfernt? | 2000 | km | Sie steht auf hydraulischen Stelzen auf dem Schelfeis. | Vierstellig. | Eine runde Zahl.
+In welchem Jahr wurde die deutsche Forschungsstation Neumayer III eröffnet? | 2009 | | Betrieben vom Alfred-Wegener-Institut. | Ende der 2000er. | Ein Jahr vor 2010.
+Wie viele Tage dauert die Polarnacht am Südpol ungefähr? | 180 | Tage | Ein halbes Jahr ist es dort dunkel. | Dreistellig. | Ein halbes Jahr.
+Wie viel Prozent eines Eisbergs liegen ungefähr unter Wasser? | 90 | % | Daher die Redewendung „Spitze des Eisbergs“. | Fast alles. | Eine runde Zahl.
+Wie viele Quadratkilometer groß war der größte je gemessene Eisberg (B-15, 2000) ungefähr (in Tausend)? | 11 | Tausend km² | Größer als Jamaika. | Zweistellig. | Mehr als zehn Tausend.
+Wie viele Tage brauchten Amundsen und sein Team ungefähr vom Basislager bis zum Südpol? | 55 | Tage | Mit Hundeschlitten – Scott setzte auf Ponys und Motorschlitten. | Zweistellig. | Weniger als 60.
+In welchem Jahr strandete Ernest Shackletons Schiff „Endurance“ im Packeis? | 1915 | | Alle 28 Männer überlebten. | Mitten im Ersten Weltkrieg. | Ein Jahr nach Kriegsbeginn.
+In welchem Jahr wurde das Wrack der „Endurance“ wiederentdeckt? | 2022 | | In über 3.000 Metern Tiefe im Weddellmeer – erstaunlich gut erhalten. | In den 2020ern. | Hundert Jahre nach Shackletons Tod.
+Wie viele Meter hoch ist der Mount Vinson, der höchste Berg der Antarktis? | 4892 | m | Er gehört zu den „Seven Summits“. | Vierstellig. | Weniger als 4.900 Meter.
+Wie viele Meter würde der Meeresspiegel ungefähr steigen, wenn das gesamte Eis der Antarktis schmelzen würde? | 58 | m | Grönlands Eis würde noch rund sieben Meter hinzufügen. | Zweistellig. | Weniger als 60.
