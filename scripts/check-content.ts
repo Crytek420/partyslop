@@ -45,6 +45,11 @@ const checks: Check[] = [
 let bad = 0;
 // built-in estimation questions need two hand-written hints (Quiz Poker) that do not state the answer
 for (const s of checks[0].sets) {
+  // test/unit.test.ts requires at least 10 questions per built-in set
+  if (s.questions.length < 10) {
+    bad++;
+    console.log(`  ✗ ${path.basename(s.file)}: nur ${s.questions.length} Fragen (mindestens 10)`);
+  }
   for (const q of s.questions) {
     const nums = (q.hints || []).flatMap((h: string) => (h.match(/\d[\d.,]*/g) || []).map((x) => parseNumber(x.replace(/[.,]$/, ''))));
     const WORDS: Record<string, number> = { zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, hundert: 100, tausend: 1000 };

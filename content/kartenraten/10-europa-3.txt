@@ -1,0 +1,67 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Europa – Teil 3
+@beschreibung: Altstädte, Naturwunder und Orte für Kenner
+@icon: 🏛️
+@karte: europe
+@reihenfolge: 10
+Gent | 51.054 | 3.717 | Flämische Stadt mit berühmtem Genter Altar
+Maastricht | 50.851 | 5.691 | Hier wurde der Vertrag über die EU unterzeichnet
+Giethoorn | 52.740 | 6.077 | Dorf ohne Straßen – nur Kanäle
+Colmar | 48.079 | 7.358 | Fachwerkstadt im Elsass
+Carcassonne | 43.206 | 2.364 | Festungsstadt mit doppeltem Mauerring
+Avignon | 43.949 | 4.806 | Ehemalige Papststadt mit berühmter Brücke
+Chamonix | 45.924 | 6.870 | Am Fuß des Mont Blanc
+Saint-Malo | 48.649 | -2.025 | Korsarenstadt in der Bretagne
+Verdun | 49.160 | 5.384 | Schauplatz einer der blutigsten Schlachten des Ersten Weltkriegs
+San Sebastián | 43.318 | -1.981 | Gourmetstadt im Baskenland
+Toledo | 39.857 | -4.024 | Stadt der drei Kulturen
+Córdoba | 37.888 | -4.779 | Berühmt für die Mezquita
+Santiago de Compostela | 42.880 | -8.545 | Ziel des Jakobswegs
+Cabo da Roca | 38.781 | -9.499 | Westlichster Punkt des europäischen Festlands
+Siena | 43.318 | 11.331 | Muschelförmige Piazza del Campo
+Verona | 45.438 | 10.992 | Stadt von Romeo und Julia
+Bergamo | 45.698 | 9.677 | Obere Altstadt auf einem Hügel
+Dolomiten (Drei Zinnen) | 46.619 | 12.302 | Berühmte Felsgipfel in Südtirol | de:Drei Zinnen
+Amalfi | 40.634 | 14.603 | Steilküste südlich von Neapel
+Matera | 40.666 | 16.604 | Höhlenstadt in Süditalien
+Zermatt | 46.020 | 7.749 | Autofreier Ort am Matterhorn
+Luzern | 47.050 | 8.309 | Mit der Kapellbrücke
+Jungfraujoch | 46.547 | 7.985 | Höchster Bahnhof Europas
+Liechtenstein (Vaduz) | 47.141 | 9.521 | Fürstentum zwischen Schweiz und Österreich | de:Vaduz
+Český Krumlov | 48.811 | 14.315 | Märchenhafte Altstadt an der Moldau
+Bled | 46.369 | 14.114 | See mit Insel-Kirche in Slowenien
+Mostar | 43.337 | 17.815 | Berühmte alte Brücke in Bosnien
+Kotor | 42.425 | 18.771 | Bucht in Montenegro
+Meteora | 39.721 | 21.631 | Klöster auf Felsen in Griechenland
+Delphi | 38.482 | 22.501 | Sitz des berühmten Orakels
+Preikestolen | 58.986 | 6.188 | Felsplateau 600 Meter über dem Fjord
+Giant's Causeway | 55.241 | -6.512 | Basaltsäulen in Nordirland
+Bath | 51.381 | -2.359 | Römische Bäder in England
+Oxford | 51.752 | -1.258 | Älteste Universität im englischsprachigen Raum
+Reims | 49.258 | 4.032 | Krönungsstadt der französischen Könige und Champagner
+Biarritz | 43.483 | -1.559 | Surfhochburg am Atlantik
+Sintra | 38.800 | -9.388 | Märchenschlösser bei Lissabon
+Algarve (Lagos) | 37.102 | -8.674 | Felsküste im Süden Portugals | de:Lagos (Portugal)
+Ravenna | 44.418 | 12.204 | Berühmt für byzantinische Mosaike
+Breslau | 51.108 | 17.039 | Stadt der Zwerge-Figuren in Polen | de:Breslau
+Brünn | 49.195 | 16.608 | Zweitgrößte Stadt Tschechiens
+Debrecen | 47.532 | 21.629 | Zweitgrößte Stadt Ungarns
+Kreta (Heraklion) | 35.339 | 25.144 | Größte griechische Insel | de:Heraklion
+Cork | 51.899 | -8.475 | Zweitgrößte Stadt Irlands
+Kinderdijk | 51.884 | 4.637 | 19 historische Windmühlen in den Niederlanden
+Dinant | 50.260 | 4.912 | Geburtsstadt des Saxofon-Erfinders Adolphe Sax
+Étretat | 49.707 | 0.205 | Kreidefelsen an der Normandie-Küste
+Lourdes | 43.095 | -0.046 | Wallfahrtsort in den Pyrenäen
+Ronda | 36.737 | -5.166 | Stadt über einer tiefen Schlucht in Andalusien
+Óbidos | 39.362 | -9.157 | Ummauertes Dorf in Portugal
+Assisi | 43.071 | 12.615 | Heimat des heiligen Franziskus
+Lecce | 40.353 | 18.172 | „Florenz des Südens“ in Apulien
+Alberobello | 40.785 | 17.240 | Berühmt für die Trulli-Häuser
+Wachau (Dürnstein) | 48.395 | 15.520 | Weinregion an der Donau | de:Dürnstein
+Interlaken | 46.686 | 7.863 | Zwischen Thuner- und Brienzersee
+Zakopane | 49.299 | 19.949 | Wintersportort in der Hohen Tatra
+Kutná Hora | 49.948 | 15.268 | Berühmt für ein Beinhaus aus Knochen
+Ohrid | 41.117 | 20.802 | Uralter See in Nordmazedonien
+Olympia | 37.638 | 21.630 | Geburtsort der Olympischen Spiele
+Saaremaa | 58.417 | 22.500 | Größte Insel Estlands
+Visby | 57.640 | 18.296 | Hansestadt auf Gotland
