@@ -1,0 +1,33 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Sprechblasen
+@beschreibung: Comics, Zeichentrick und Animationsfilme
+@icon: 💬
+@reihenfolge: 56
+
+In welchem Jahr hatte Micky Maus ihren ersten Auftritt („Steamboat Willie“)? | 1928 | | Seit 2024 ist diese Fassung von Micky in den USA gemeinfrei. | Ende der 1920er. | Ein Jahr vor dem großen Börsencrash.
+In welchem Jahr erschien das erste „Micky Maus“-Heft in Deutschland? | 1951 | | Im September 1951 – zuerst monatlich. | Anfang der 1950er. | Zwei Jahre nach Gründung der Bundesrepublik.
+In welchem Jahr erschien Superman zum ersten Mal? | 1938 | | Im Heft „Action Comics #1“ – heute Millionen wert. | Ende der 1930er. | Ein Jahr vor dem Zweiten Weltkrieg.
+In welchem Jahr erschien Batman zum ersten Mal? | 1939 | | Ein Jahr nach Superman, in „Detective Comics #27“. | Ende der 1930er. | Ein Jahr nach Superman.
+In welchem Jahr erschien Spider-Man zum ersten Mal? | 1962 | | Erfunden von Stan Lee und Steve Ditko. | Anfang der 1960er. | Ein Jahr nach dem Mauerbau.
+Wie alt wurde Stan Lee, der Erfinder vieler Marvel-Helden? | 95 | Jahre | Er hatte in fast jedem Marvel-Film einen Kurzauftritt. | Älter als 90. | Weniger als 100.
+In welchem Jahr erschien der erste Asterix-Band auf Französisch? | 1961 | | „Asterix der Gallier“ von René Goscinny und Albert Uderzo. | Anfang der 1960er. | Im Jahr des Mauerbaus.
+Wie viele Exemplare wurden von Asterix weltweit ungefähr verkauft (in Millionen)? | 393 | Millionen | Übersetzt in über 100 Sprachen und Dialekte. | Dreistellig. | Weniger als 400 Millionen.
+Wie viele Tim-und-Struppi-Bände stellte Hergé fertig? | 23 | Bände | Ein 24. Band blieb unvollendet. | Zweistellig. | Weniger als zwei Dutzend.
+Wie viele Bände hat „One Piece“ ungefähr (Stand 2025)? | 112 | Bände | Der meistverkaufte Manga aller Zeiten. | Mehr als 100. | Dreistellig.
+Wie viele Exemplare wurden von „One Piece“ ungefähr verkauft (in Millionen)? | 520 | Millionen | Mehr als jeder andere Comic eines einzelnen Autors. | Mehr als eine halbe Milliarde. | Dreistellig.
+In welchem Jahr erschien „Die Simpsons“ als eigene Serie zum ersten Mal? | 1989 | | Vorher liefen kurze Clips in der „Tracey Ullman Show“. | Ende der 1980er. | Im Jahr des Mauerfalls.
+Wie viele Kinder haben Homer und Marge Simpson? | 3 | Kinder | Bart, Lisa und Maggie. | Einstellig. | Weniger als vier.
+Wie viele Haare hat Homer Simpson auf dem Kopf? | 2 | Haare | Dazu kommt ein Haarkranz am Hinterkopf. | Einstellig. | Weniger als drei.
+In welchem Jahr kam „Toy Story“ ins Kino – der erste komplett computeranimierte Kinofilm? | 1995 | | Produziert von Pixar. | Mitte der 1990er. | Im selben Jahr startete Windows 95.
+In welchem Jahr kam „Der König der Löwen“ (Zeichentrick) ins Kino? | 1994 | | Elton John schrieb die Songs. | Mitte der 1990er. | Ein Jahr vor „Toy Story“.
+Wie viele Milliarden Dollar spielte „Die Eiskönigin 2“ ungefähr ein? | 1,45 | Milliarden $ | Lange der erfolgreichste Animationsfilm. | Mehr als eine Milliarde. | Weniger als 1,5 Milliarden.
+Wie viele Milliarden Dollar spielte „Ne Zha 2“ (2025) ungefähr ein – der erfolgreichste Animationsfilm aller Zeiten? | 2,2 | Milliarden $ | Ein chinesischer Film, der fast nur in China lief. | Mehr als zwei Milliarden. | Weniger als 2,5 Milliarden.
+Wie viele Zeichentrick-Klassiker zählt Disney offiziell ungefähr (Meisterwerke, Stand 2025)? | 63 | Filme | Von „Schneewittchen“ (1937) bis heute. | Mehr als 60. | Weniger als 65.
+Wie viele Schlümpfe wohnen ungefähr im Schlumpfdorf? | 100 | Schlümpfe | Und nur eine Schlumpfine – zumindest am Anfang. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr erschien das Buch „Die Biene Maja und ihre Abenteuer“ von Waldemar Bonsels? | 1912 | | Die bekannte Zeichentrickserie kam erst 1975. | Anfang des 20. Jahrhunderts. | Zwei Jahre vor dem Ersten Weltkrieg.
+Wie viele Folgen hat die Zeichentrickserie „Die Biene Maja“ (1975)? | 104 | Folgen | Eine deutsch-japanische Koproduktion. | Dreistellig. | Etwas mehr als 100.
+Wie viele Folgen hat „SpongeBob Schwammkopf“ ungefähr (Stand 2025)? | 300 | Folgen | Seit 1999 – er wohnt in einer Ananas unter dem Meer. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr erschien „Shrek“ im Kino? | 2001 | | Er gewann den ersten Oscar für den besten Animationsfilm. | Anfang der 2000er. | Ein Jahr nach der Jahrtausendwende.
+Wie viele Oscars für den besten Animationsfilm hat Pixar ungefähr gewonnen (Stand 2025)? | 11 | Oscars | Darunter „Findet Nemo“, „WALL-E“ und „Oben“. | Zweistellig. | Mehr als zehn.
+Wie viele Bilder pro Sekunde haben klassische Zeichentrickfilme meist (gezeichnet)? | 12 | Bilder | Jedes Bild wird zweimal gezeigt – „on twos“. | Zweistellig. | Die Hälfte von 24.
+In welchem Jahr kam „Werner – Beinhart!“ ins Kino? | 1990 | | Nach den Comics von Rötger Feldmann alias Brösel. | Im Jahr der Fußball-WM in Italien. | Im Jahr der Wiedervereinigung.
