@@ -201,6 +201,31 @@ test('teams in the lobby and audience mode', { timeout: 30_000 }, async () => {
   host.close();
 });
 
+test('web app manifest: linked from the pages, served, icons exist', async () => {
+  for (const page of ['/', '/join/ABCDE', '/host/ABCDE']) {
+    const html = await (await fetch(`${srv.P}${page}`)).text();
+    assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest">/, page);
+    assert.match(html, /<link rel="apple-touch-icon" href="\/img\/apple-touch-icon\.png">/, page);
+  }
+  const res = await fetch(`${srv.P}/manifest.webmanifest`);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/manifest+json');
+  type Icon = { src: string; sizes: string; type: string; purpose?: string };
+  const manifest = (await res.json()) as { start_url: string; display: string; icons: Icon[] };
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some((i) => i.purpose === 'maskable'));
+  const icons: Icon[] = [...manifest.icons, { src: '/img/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }];
+  for (const icon of icons) {
+    const img = await fetch(`${srv.P}${icon.src}`);
+    assert.equal(img.status, 200, icon.src);
+    assert.equal(img.headers.get('content-type'), icon.type, icon.src);
+    if (icon.type !== 'image/png') continue;
+    const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
+    assert.equal(`${meta.width}x${meta.height}`, icon.sizes, icon.src);
+  }
+});
+
 test('built-in items are valid pixel art', () => {
   const ids = new Set();
   for (const it of BUILTIN_ITEMS) {
