@@ -1,0 +1,30 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Feierabend!
+@beschreibung: Arbeit, Beruf und Büroalltag in Zahlen
+@icon: 💼
+@reihenfolge: 52
+
+Wie viele Menschen sind in Deutschland ungefähr erwerbstätig (2024, in Millionen)? | 46 | Millionen | So viele wie nie zuvor. | Mehr als 45 Millionen. | Weniger als 50 Millionen.
+Wie viele Stunden arbeitet ein Vollzeitbeschäftigter in Deutschland im Schnitt ungefähr pro Woche? | 40 | Stunden | Laut Tarifverträgen oft 37 bis 40 Stunden. | Eine runde Zahl. | Zweistellig.
+Wie viele Stunden darf man in Deutschland laut Arbeitszeitgesetz normalerweise höchstens pro Tag arbeiten? | 8 | Stunden | Ausnahmsweise bis zu zehn Stunden. | Einstellig. | Ein Drittel des Tages.
+Wie viele Minuten Pause stehen einem in Deutschland bei mehr als sechs Stunden Arbeit mindestens zu? | 30 | Minuten | Ab neun Stunden sind es 45 Minuten. | Eine halbe Stunde. | Zweistellig.
+Wie viele Stunden Ruhezeit muss zwischen zwei Arbeitstagen mindestens liegen? | 11 | Stunden | Laut Arbeitszeitgesetz – mit Ausnahmen für Krankenhäuser und Gastronomie. | Zweistellig. | Mehr als zehn.
+Wie viele Ausbildungsberufe gibt es in Deutschland ungefähr (staatlich anerkannt)? | 325 | Berufe | Am beliebtesten sind Kaufleute im Büromanagement und Kfz-Mechatroniker. | Dreistellig. | Mehr als 300.
+Wie viele Jahre dauert eine Ausbildung in Deutschland meistens? | 3 | Jahre | Manche dauern zwei oder dreieinhalb Jahre. | Einstellig. | Weniger als vier.
+Wie viele Studierende gibt es in Deutschland ungefähr (in Millionen)? | 2,9 | Millionen | An rund 420 Hochschulen. | Fast drei Millionen. | Mehr als 2,5 Millionen.
+Wie viele Hochschulen gibt es in Deutschland ungefähr? | 420 | Hochschulen | Darunter rund 110 Universitäten. | Dreistellig. | Mehr als 400.
+Wie viel Prozent der Erwerbstätigen in Deutschland arbeiten ungefähr zumindest teilweise im Homeoffice? | 24 | % | Vor Corona waren es nur rund 13 Prozent. | Etwa ein Viertel. | Weniger als 25 Prozent.
+Wie viele Stunden Überstunden leisteten Beschäftigte in Deutschland 2024 ungefähr (in Milliarden)? | 1,2 | Milliarden | Rund die Hälfte davon unbezahlt. | Mehr als eine Milliarde. | Weniger als 1,5 Milliarden.
+Wie viel Euro verdiente ein Vollzeitbeschäftigter in Deutschland 2024 ungefähr im Schnitt brutto pro Monat? | 4630 | € | Der Median liegt deutlich niedriger, bei rund 3.900 Euro. | Vierstellig. | Mehr als 4.500 Euro.
+Ab welchem Alter liegt in Deutschland ab 2031 die Regelaltersgrenze für die Rente? | 67 | Jahre | Sie steigt seit 2012 schrittweise von 65 an. | Mehr als 65. | Weniger als 70.
+Wie viele Rentner gibt es in Deutschland ungefähr (in Millionen)? | 21 | Millionen | Etwa jeder Vierte in Deutschland bekommt eine Rente. | Mehr als 20 Millionen. | Zweistellig.
+Wie viel Prozent der Deutschen sind ungefähr selbstständig? | 9 | % | Darunter viele Solo-Selbstständige ohne Angestellte. | Einstellig. | Weniger als zehn Prozent.
+Wie viele Unternehmen gibt es in Deutschland ungefähr (in Millionen)? | 3,4 | Millionen | Über 99 Prozent davon sind kleine und mittlere Unternehmen. | Mehr als drei Millionen. | Weniger als vier Millionen.
+Wie viele Menschen arbeiten ungefähr bei der Deutschen Bahn (weltweit)? | 340000 | Beschäftigte | Einer der größten Arbeitgeber Deutschlands. | Sechsstellig. | Mehr als 300.000.
+Wie viele Menschen arbeiten ungefähr bei der Deutschen Post / DHL (weltweit)? | 600000 | Beschäftigte | Davon rund 190.000 in Deutschland. | Sechsstellig. | Mehr als eine halbe Million.
+Wie viele Ärztinnen und Ärzte arbeiten ungefähr als Hausärzte in Deutschland? | 51000 | Hausärzte | Tausende Praxen suchen eine Nachfolge. | Fünfstellig. | Mehr als 50.000.
+Wie viele Pflegekräfte gibt es in Deutschland ungefähr (in Millionen)? | 1,7 | Millionen | Trotzdem fehlen überall Fachkräfte. | Mehr als 1,5 Millionen. | Weniger als zwei Millionen.
+Wie viele Polizistinnen und Polizisten gibt es in Deutschland ungefähr? | 330000 | Polizisten | Bei Bund und Ländern zusammen. | Sechsstellig. | Mehr als 300.000.
+Wie viele Soldatinnen und Soldaten hat die Bundeswehr ungefähr (aktiv, 2025)? | 182000 | Soldaten | Ziel sind 203.000 bis 2031. | Sechsstellig. | Weniger als 200.000.
+Wie viele Freiwillige Feuerwehrleute gibt es in Deutschland ungefähr (in Millionen)? | 1 | Million | Nur rund 4 Prozent der Feuerwehrleute sind Berufsfeuerwehr. | Einstellig, in Millionen. | Eine runde Zahl.
+Wie viele Kilometer pendelt ein Arbeitnehmer in Deutschland im Schnitt ungefähr einfach zur Arbeit? | 17 | km | Etwa jeder Fünfte fährt mehr als 25 Kilometer. | Zweistellig. | Weniger als 20 km.
