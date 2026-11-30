@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Tiere vor der Haustür
+@beschreibung: Fuchs, Hirsch, Eichhörnchen und andere heimische Wildtiere
+@icon: 🦊
+@reihenfolge: 123
+
+Wie viele Geweihenden hat ein „Zwölfender“? | 12 | Enden | Jedes Jahr wirft der Hirsch sein Geweih ab und bildet es neu. | Zweistellig. | Steht im Namen.
+Wie viele Kilogramm kann ein Rothirsch ungefähr wiegen? | 200 | kg | Das größte heimische Wildtier Deutschlands. | Dreistellig. | Eine runde Zahl.
+Wie viele Wolfsrudel lebten 2024 ungefähr in Deutschland? | 210 | Rudel | Vor allem in Brandenburg, Sachsen und Niedersachsen. | Dreistellig. | Mehr als 200.
+Wie viele Luchse leben ungefähr in Deutschland? | 140 | Luchse | Die größte Raubkatze Mitteleuropas – vor allem im Harz und Bayerischen Wald. | Dreistellig. | Mehr als 100.
+Wie viele Nüsse versteckt ein Eichhörnchen ungefähr pro Jahr (in Tausend)? | 10 | Tausend | Viele findet es nie wieder – so pflanzt es neue Bäume. | Zweistellig. | Eine runde Zahl.
+Wie viele Fledermausarten leben in Deutschland ungefähr? | 25 | Arten | Alle stehen unter strengem Schutz. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Mücken frisst eine Zwergfledermaus ungefähr pro Nacht? | 1000 | Mücken | Sie wiegt dabei selbst nur rund fünf Gramm. | Vierstellig. | Eine runde Zahl.
+Wie viele Seehunde leben ungefähr im Wattenmeer (in Tausend)? | 24 | Tausend | Jungtiere, die man allein findet, sollte man liegen lassen. | Zweistellig. | Zwei Dutzend.
+Wie viele Weißstörche brüten ungefähr in Deutschland (Brutpaare, in Tausend)? | 11 | Tausend | Ihre Zahl hat sich in 30 Jahren mehr als verdreifacht. | Zweistellig. | Mehr als zehn Tausend.
+Wie viele Jahre kann ein Dachs ungefähr alt werden? | 15 | Jahre | Sein Bau wird oft über Generationen genutzt. | Zweistellig. | Mehr als zwölf.
+Wie viele Rehe werden in Deutschland ungefähr pro Jahr bei Verkehrsunfällen getötet (in Tausend)? | 200 | Tausend | Besonders gefährlich ist die Dämmerung im Frühjahr und Herbst. | Dreistellig. | Eine runde Zahl.
