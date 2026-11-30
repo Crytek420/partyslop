@@ -1,0 +1,39 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Baustelle
+@beschreibung: Gebäude, Brücken, Türme und Tunnel
+@icon: 🏗️
+@reihenfolge: 50
+
+Wie viele Jahre dauerte der Bau der Elbphilharmonie in Hamburg ungefähr? | 10 | Jahre | Von 2007 bis 2017 – statt geplanter drei Jahre. | Zweistellig. | Ein Jahrzehnt.
+Wie viele Millionen Euro kostete die Elbphilharmonie am Ende ungefähr? | 866 | Millionen € | Geplant waren ursprünglich 77 Millionen Euro. | Dreistellig. | Mehr als 800 Millionen.
+Wie viele Meter hoch ist die Elbphilharmonie? | 110 | m | Das höchste bewohnte Gebäude Hamburgs. | Dreistellig. | Etwas mehr als 100 Meter.
+Wie viele Milliarden Euro kostete der Flughafen BER ungefähr? | 7 | Milliarden € | Geplant waren rund zwei Milliarden. | Einstellig. | Mehr als sechs Milliarden.
+Wie viele Jahre später als geplant öffnete der Flughafen BER? | 9 | Jahre | Geplant war 2011 – eröffnet wurde im Oktober 2020. | Einstellig. | Fast ein Jahrzehnt.
+Wie viele Milliarden Euro soll das Bahnprojekt „Stuttgart 21“ ungefähr kosten (Stand 2024)? | 11 | Milliarden € | Anfangs war von rund 2,5 Milliarden die Rede. | Zweistellig. | Mehr als zehn Milliarden.
+Wie viele Meter hoch soll der Jeddah Tower in Saudi-Arabien werden? | 1000 | m | Er soll das erste Gebäude mit einem Kilometer Höhe werden. | Vierstellig. | Eine runde Zahl.
+Wie viele Aufzüge hat der Burj Khalifa ungefähr? | 57 | Aufzüge | Die schnellsten fahren rund 36 km/h. | Zweistellig. | Mehr als 50.
+Wie viele Fenster hat das Empire State Building ungefähr? | 6500 | Fenster | Sie werden jeden Monat geputzt. | Vierstellig. | Mehr als 6.000.
+Wie viele Tonnen wiegt der Eiffelturm insgesamt ungefähr? | 10100 | Tonnen | Davon rund 7.300 Tonnen Stahl. | Fünfstellig. | Mehr als 10.000 Tonnen.
+Wie viele Tonnen Farbe braucht man ungefähr für einen Anstrich des Eiffelturms? | 60 | Tonnen | Er wird etwa alle sieben Jahre neu gestrichen. | Zweistellig. | Eine runde Zahl.
+Wie viele Nieten halten den Eiffelturm zusammen ungefähr (in Millionen)? | 2,5 | Millionen | Jede wurde von Hand eingesetzt. | Mehr als zwei Millionen. | Weniger als drei Millionen.
+Wie viele Meter lang ist die Golden Gate Bridge zwischen den Pfeilern (Spannweite)? | 1280 | m | Bei ihrer Eröffnung 1937 die größte Spannweite der Welt. | Vierstellig. | Weniger als 1.300 Meter.
+Wie viele Meter Spannweite hat die längste Hängebrücke der Welt (Çanakkale-Brücke, Türkei)? | 2023 | m | Eröffnet 2022 – die Zahl ist eine Anspielung auf das 100-jährige Bestehen der Türkei. | Vierstellig. | Mehr als 2.000 Meter.
+Wie viele Kilometer lang ist die Hongkong-Zhuhai-Macau-Brücke ungefähr? | 55 | km | Mit Tunnelabschnitt unter dem Meer. | Zweistellig. | Mehr als 50 km.
+Wie viele Kilometer lang ist der Seikan-Tunnel in Japan ungefähr? | 54 | km | Er führt unter dem Meer zur Insel Hokkaido. | Mehr als 50 km. | Weniger als der Gotthard-Basistunnel (57 km).
+Wie viele Meter hoch ist der Drei-Schluchten-Damm in China? | 181 | m | Das größte Wasserkraftwerk der Welt. | Dreistellig. | Weniger als 200 Meter.
+Wie viele Meter hoch ist der Hoover-Damm ungefähr? | 221 | m | Er staut den Colorado River zum Lake Mead. | Dreistellig. | Mehr als 200 Meter.
+Wie viele Jahre dauerte der Bau des Hoover-Damms ungefähr? | 5 | Jahre | Von 1931 bis 1936 – zwei Jahre schneller als geplant. | Einstellig. | Weniger als sechs.
+Wie viele Kubikmeter Beton stecken ungefähr im Hoover-Damm (in Millionen)? | 2,5 | Millionen m³ | Genug für eine Straße von San Francisco nach New York. | Mehr als zwei Millionen. | Weniger als drei Millionen.
+Wie viele Meter hoch ist die Statue of Unity in Indien, die höchste Statue der Welt? | 182 | m | Sie zeigt den Politiker Vallabhbhai Patel. | Dreistellig. | Weniger als 200 Meter.
+Wie viele Meter hoch ist das Hermannsdenkmal (mit Sockel) ungefähr? | 53 | m | Bis 1886 die höchste Statue der westlichen Welt. | Zweistellig. | Mehr als 50 Meter.
+Wie viele Meter hoch ist das Völkerschlachtdenkmal in Leipzig? | 91 | m | Eingeweiht 1913, zum 100. Jahrestag der Schlacht. | Zweistellig. | Weniger als 100 Meter.
+Wie viele Stufen führen auf das Völkerschlachtdenkmal? | 500 | Stufen | Oben hat man einen weiten Blick über Leipzig. | Dreistellig. | Eine runde Zahl.
+Wie viele Meter hoch ist der Hamburger Michel (Kirchturm)? | 132 | m | Das Wahrzeichen Hamburgs. | Dreistellig. | Mehr als 130 Meter.
+Wie viele Meter hoch ist die Frauenkirche in Dresden ungefähr? | 91 | m | 1945 zerstört, 2005 wiedereröffnet. | Zweistellig. | Weniger als 100 Meter.
+In welchem Jahr wurde die wiederaufgebaute Frauenkirche in Dresden geweiht? | 2005 | | Spenden aus aller Welt finanzierten den Wiederaufbau. | Mitte der 2000er. | 60 Jahre nach ihrer Zerstörung.
+Wie viele Zimmer hat der Buckingham Palace ungefähr? | 775 | Zimmer | Darunter 78 Badezimmer. | Dreistellig. | Weniger als 800.
+Wie viele Zimmer hat das Schloss Versailles ungefähr? | 2300 | Räume | Der Spiegelsaal ist 73 Meter lang. | Vierstellig. | Mehr als 2.000.
+Wie viele Spiegel hängen im Spiegelsaal von Versailles? | 357 | Spiegel | Dort wurde 1871 das Deutsche Kaiserreich ausgerufen. | Dreistellig. | Mehr als 350.
+Wie viele Räume hat der Vatikanpalast ungefähr? | 1400 | Räume | Dazu gehört die Sixtinische Kapelle. | Vierstellig. | Weniger als 1.500.
+Wie viele Zimmer hat das Weiße Haus? | 132 | Räume | Dazu 35 Badezimmer und sechs Stockwerke. | Dreistellig. | Mehr als 130.
+Wie viele Kilometer lang ist die Chinesische Mauer aus der Ming-Zeit ungefähr? | 8850 | km | Mit allen Abschnitten sind es über 21.000 km. | Vierstellig. | Weniger als 9.000 km.
