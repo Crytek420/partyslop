@@ -1,0 +1,27 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Sport kurios
+@beschreibung: Seltsame Regeln, Disziplinen und Geschichten aus dem Sport
+@icon: 🏅
+@reihenfolge: 10
+Welche Disziplin war von 1912 bis 1948 olympisch – mit Medaillen für Künstler? | Kunstwettbewerbe | Kunst, Malerei, Architektur, Literatur, Musik | Es gab Medaillen für Malerei, Bildhauerei, Literatur, Musik und Architektur.
+Was war bei den Olympischen Spielen 1900 in Paris eine offizielle Disziplin? | Tauziehen | Tauziehen | Bis 1920 war Tauziehen olympisch.
+Womit wurde beim Golf auf dem Mond 1971 gespielt? | Mit einem Sechser-Eisen | Golfschläger, Eisen, Sechser-Eisen | Alan Shepard schlug zwei Bälle auf dem Mond.
+Was war ursprünglich das Ziel beim Basketball – also wo hinein wurde geworfen? | In einen Pfirsichkorb | Pfirsichkorb, Obstkorb, Korb | Nach jedem Treffer musste jemand den Ball mit einer Leiter herausholen.
+Wer erfand das Basketballspiel? | James Naismith | Naismith, ein Sportlehrer | Ein kanadischer Sportlehrer, 1891 in Massachusetts.
+Wie hieß Volleyball ursprünglich? | Mintonette | Mintonette | Erfunden 1895 als ruhigere Alternative zum Basketball.
+Woraus bestanden die ersten Golfbälle? | Aus Holz | Holz, Buchenholz | Später nahm man mit Federn gefüllte Lederbälle.
+Woraus bestanden die frühen Federball-Bälle? | Aus Gänsefedern und Kork | Federn, Gänsefedern, Kork | Bis heute nutzen Profis echte Gänsefedern.
+Wie viele Federn hat ein Profi-Badmintonball? | 16 | Sechzehn | Meist von der linken Flügelseite einer Gans.
+Was gewinnt der Sieger beim Ehefrauentragen-Weltcup in Finnland? | Das Gewicht seiner Frau in Bier | Bier, Bier in Körpergewicht | Seit 1992 in Sonkajärvi.
+Wo findet die Weltmeisterschaft im Moorschnorcheln statt? | In Wales | Wales, Großbritannien | Die Teilnehmer schnorcheln durch einen Graben im Moor.
+Was wird beim „Cheese Rolling“ in England den Hügel hinuntergejagt? | Ein Käselaib | Käse, Käserad, Doppelter Gloucester | Der Gewinner darf den Käse behalten – Verletzungen sind häufig.
+Welche Farbe hatten Tennisbälle, bevor sie gelb wurden? | Weiß | Weiß, weiss | Gelb wurden sie 1972, weil man sie im Farbfernsehen besser sah.
+Seit wann muss man in Wimbledon fast ganz in Weiß spielen? | Seit dem 19. Jahrhundert | 19. Jahrhundert, 1800er, seit 1880 | Schweißflecken sollten nicht sichtbar sein.
+Wie viele Erdbeeren werden in Wimbledon ungefähr pro Turnier gegessen? | Rund 2 Millionen | 2 Millionen, zwei Millionen | Mit Sahne – Tradition seit über 100 Jahren.
+Welcher Fußballer spielte im WM-Halbfinale 1970 mit ausgekugelter Schulter und Armschlinge weiter? | Franz Beckenbauer | Beckenbauer | Im „Jahrhundertspiel“ gegen Italien – Deutschland verlor 3:4 nach Verlängerung.
+Wer fand 1966 den gestohlenen WM-Pokal in London wieder? | Ein Hund namens Pickles | Hund, Pickles, ein Hund | Er schnüffelte ihn unter einer Hecke auf.
+Was ist der „Gentleman's Agreement“ bei der Tour de France? | Man greift das Gelbe Trikot nicht an, wenn es stürzt | Nicht angreifen, wenn der Führende stürzt, Warten | Eine ungeschriebene Regel der Fairness.
+Was trinken die Fahrer traditionell auf der letzten Etappe der Tour de France? | Champagner | Sekt, Champagner | Die Schlussetappe nach Paris gilt als Ehrenrunde.
+Womit fing Usain Bolt angeblich vor seinem Weltrekord-Rennen in Peking an zu essen? | Chicken Nuggets | Nuggets, Chicken McNuggets | Er aß angeblich rund 1.000 Nuggets während der Spiele.
+Was ist ein „Hattrick“ ursprünglich? | Ein Begriff aus dem Cricket | Cricket | Wer drei Schlagmänner mit drei Würfen ausschaltete, bekam einen Hut.
+Woher kommt der Name „Marathon“? | Von einer griechischen Stadt | Marathon, griechische Stadt, Schlacht bei Marathon | Ein Bote soll von dort nach Athen gelaufen sein, um den Sieg zu verkünden.
