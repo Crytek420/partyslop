@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Grüezi & Servus
+@beschreibung: Österreich, die Schweiz und Liechtenstein in Zahlen
+@icon: 🏔️
+@reihenfolge: 143
+
+Wie viele Einwohner hat Zürich ungefähr (in Tausend)? | 440 | Tausend | Die größte Stadt der Schweiz – aber nicht die Hauptstadt. | Dreistellig. | Weniger als eine halbe Million.
+Wie viele Kilometer lang ist Liechtenstein ungefähr von Nord nach Süd? | 25 | km | Das viertkleinste Land Europas. | Zweistellig. | Ein Vierteljahrhundert.
+In welchem Jahr wurde die Schweizerische Eidgenossenschaft der Überlieferung nach gegründet (Rütlischwur)? | 1291 | | Der 1. August ist heute Nationalfeiertag. | Ende des 13. Jahrhunderts. | Im 13. Jahrhundert.
+In welchem Jahr trat Österreich der EU bei? | 1995 | | Zusammen mit Schweden und Finnland. | Mitte der 1990er. | Fünf Jahre vor der Jahrtausendwende.
+In welchem Jahr trat die Schweiz den Vereinten Nationen bei? | 2002 | | Nach einer Volksabstimmung. | Anfang der 2000er. | Zwei Jahre nach der Jahrtausendwende.
+Wie viele Kilogramm Schokolade isst ein Mensch in der Schweiz ungefähr pro Jahr? | 11 | kg | Weltrekord. | Zweistellig. | Mehr als zehn.
+Wie viele Kilometer lang ist der Gotthard-Straßentunnel ungefähr? | 17 | km | Im Sommer stehen davor oft lange Staus. | Zweistellig. | Weniger als 20.
+Wie viele Tage dauern die Salzburger Festspiele ungefähr? | 40 | Tage | Gegründet 1920 – mit dem „Jedermann“ auf dem Domplatz. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr erhielt Österreich mit dem Staatsvertrag seine volle Unabhängigkeit zurück? | 1955 | | „Österreich ist frei!“ rief Außenminister Figl vom Balkon des Belvedere. | Mitte der 1950er. | Ein Jahr nach dem „Wunder von Bern“.
+Wie viel Prozent Steigung hat die Pilatusbahn bei Luzern maximal – die steilste Zahnradbahn der Welt? | 48 | % | Seit 1889 in Betrieb. | Zweistellig. | Fast die Hälfte.
