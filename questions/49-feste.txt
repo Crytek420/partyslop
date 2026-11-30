@@ -1,0 +1,35 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Feiertage & Bräuche
+@beschreibung: Weihnachten, Ostern, Karneval und andere Feste
+@icon: 🎄
+@reihenfolge: 49
+
+Wie viele Türchen hat ein klassischer Adventskalender? | 24 | Türchen | Vom 1. bis zum 24. Dezember. | Zwei Dutzend. | Mehr als 20.
+In welchem Jahr gab es den ersten gedruckten Adventskalender? | 1904 | | Er erschien als Beilage einer Zeitung in Stuttgart. | Anfang des 20. Jahrhunderts. | Kurz nach 1900.
+Wie viele Kerzen hat ein klassischer Adventskranz? | 4 | Kerzen | Der erste Kranz von Johann Hinrich Wichern hatte sogar 24 Kerzen. | Einstellig. | Für jeden Adventssonntag eine.
+Wie viele Kerzen hatte der erste Adventskranz von Johann Hinrich Wichern (1839)? | 24 | Kerzen | 20 kleine rote für die Werktage und vier große weiße für die Sonntage. | Zweistellig. | Für jeden Tag bis Weihnachten eine.
+Wie viele Tage dauert die Fastenzeit vor Ostern (ohne Sonntage)? | 40 | Tage | Von Aschermittwoch bis Karsamstag. | Eine runde Zahl. | Zweistellig.
+An welchem Datum im November beginnt traditionell die Karnevalssession? | 11 | November | Um 11:11 Uhr. | Zweistellig. | Eine Schnapszahl.
+Wie viele Menschen besuchen ungefähr den Kölner Rosenmontagszug (in Millionen)? | 1,5 | Millionen | Dabei fliegen rund 300 Tonnen Kamelle. | Mehr als eine Million. | Weniger als zwei Millionen.
+Wie viele Tonnen Süßigkeiten (Kamelle) werden beim Kölner Rosenmontagszug ungefähr geworfen? | 300 | Tonnen | Dazu Hunderttausende Blumen („Strüssjer“). | Dreistellig. | Eine runde Zahl.
+Wie viele Tage nach Ostern ist Pfingsten? | 49 | Tage | Pfingsten ist der 50. Tag der Osterzeit. | Etwa sieben Wochen. | Weniger als 50.
+Wie viele Tage nach Ostern ist Christi Himmelfahrt? | 39 | Tage | Deshalb ist Himmelfahrt immer ein Donnerstag. | Weniger als 40. | Zweistellig.
+An welchem Datum ist der Tag der Deutschen Einheit (Tag im Oktober)? | 3 | Oktober | Seit 1990 der Nationalfeiertag. | Einstellig. | Weniger als fünf.
+An welchem Datum ist Nikolaus (Tag im Dezember)? | 6 | Dezember | Am Vorabend stellen Kinder ihre Stiefel vor die Tür. | Einstellig. | Mehr als fünf.
+An welchem Datum ist Sankt Martin (Tag im November)? | 11 | November | Am selben Tag beginnt die Karnevalssession. | Zweistellig. | Eine Schnapszahl.
+An welchem Datum ist der Reformationstag (Tag im Oktober)? | 31 | Oktober | Gleichzeitig mit Halloween. | Der letzte Tag des Monats. | Mehr als 30.
+Wie viele gesetzliche Feiertage gibt es in Berlin (Stand 2025)? | 10 | Feiertage | Seit 2019 gehört auch der Frauentag am 8. März dazu. | Zweistellig. | Eine runde Zahl.
+Wie viele bundesweite gesetzliche Feiertage gibt es in Deutschland? | 9 | Feiertage | Alle anderen sind Sache der Länder. | Einstellig. | Weniger als zehn.
+Für wie viele Millionen Euro wird in Deutschland ungefähr pro Jahr Silvesterfeuerwerk verkauft? | 180 | Millionen € | Ein Rekordwert war 2023/24. | Dreistellig. | Mehr als 150 Millionen.
+Wie viele Tonnen Feinstaub entstehen in Deutschland ungefähr in der Silvesternacht? | 2000 | Tonnen | Ein großer Teil davon in der ersten Stunde des neuen Jahres. | Vierstellig. | Eine runde Zahl.
+Wie viele Grad Celsius heiß kann eine Wunderkerze ungefähr werden? | 1000 | °C | Trotzdem verbrennt man sich an den Funken kaum. | Vierstellig. | Eine runde Zahl.
+Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns (inklusive Rudolph)? | 9 | Rentiere | Rudolph mit der roten Nase führt das Gespann an. | Einstellig. | Acht plus eins.
+Wie viele Weihnachtsmärkte gibt es allein in Berlin ungefähr? | 80 | Weihnachtsmärkte | Vom großen Gendarmenmarkt bis zum kleinen Kiezmarkt. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter hoch ist der Weihnachtsbaum am Rockefeller Center in New York ungefähr? | 25 | m | Er trägt über 50.000 Lichter. | Zweistellig. | Ein Vierteljahrhundert in Metern.
+Wie viele Meter hoch war der höchste je aufgestellte Weihnachtsbaum (Seattle, 1950) ungefähr? | 67 | m | Eine Douglasie. | Zweistellig. | Mehr als 60 Meter.
+Wie viele Tage dauerte das Oktoberfest 2025? | 16 | Tage | Plus einen Zusatztag, wenn der 3. Oktober direkt danach kommt. | Zweistellig. | Mehr als zwei Wochen.
+Wie viele große Festzelte stehen ungefähr auf dem Oktoberfest? | 17 | Festzelte | Dazu kommen über 20 kleinere Zelte. | Zweistellig. | Weniger als 20.
+Wie viele Plätze hat das größte Oktoberfestzelt ungefähr (Schottenhamel oder Hofbräu)? | 10000 | Plätze | Innen und im Biergarten zusammen. | Fünfstellig. | Eine runde Zahl.
+Wie viele Brathendl werden auf dem Oktoberfest ungefähr verspeist (in Tausend)? | 500 | Tausend | Dazu Hunderttausende Schweinswürstl. | Dreistellig, in Tausend. | Eine halbe Million.
+Wie viele Schüsse fallen beim Anstich des Oktoberfests mit Böllern ungefähr? | 12 | Schüsse | „O'zapft is!“ – der Oberbürgermeister zapft das erste Fass an. | Zweistellig. | Ein Dutzend.
+Mit wie wenigen Schlägen schaffte ein Münchner Oberbürgermeister den Wiesn-Anstich am schnellsten? | 2 | Schläge | Thomas Wimmer brauchte 1950 noch 19 Schläge. | Einstellig. | Weniger als drei.
