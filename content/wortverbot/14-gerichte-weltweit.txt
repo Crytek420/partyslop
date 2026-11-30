@@ -1,0 +1,47 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Gerichte aus aller Welt
+@beschreibung: Von Paella bis Kaiserschmarrn
+@icon: 🍜
+@reihenfolge: 14
+Paella | Reis, Spanien, Pfanne, Meeresfrüchte, Safran
+Risotto | Reis, Italien, cremig, Parmesan, rühren
+Lasagne | Nudelplatten, Schichten, Hackfleisch, Ofen, Italien
+Tiramisu | Mascarpone, Kaffee, Löffelbiskuit, Italien, Dessert
+Croissant | Frankreich, Blätterteig, Hörnchen, Frühstück, Butter
+Crêpe | dünn, Pfannkuchen, Frankreich, Nutella, Teig
+Ratatouille | Gemüse, Frankreich, Zucchini, Aubergine, Film
+Fish and Chips | Fisch, Pommes, England, frittiert, Zeitung
+Moussaka | Aubergine, Griechenland, Hackfleisch, Auflauf, Béchamel
+Gyros | Griechenland, Fleisch, Spieß, Pita, Tzatziki
+Falafel | Kichererbsen, Bällchen, frittiert, Orient, Hummus
+Hummus | Kichererbsen, Paste, Sesam, dippen, Orient
+Couscous | Grieß, Nordafrika, Marokko, Körner, Beilage
+Curry | Indien, scharf, Soße, Reis, Gewürz
+Ramen | Nudelsuppe, Japan, Brühe, Schüssel, Ei
+Frühlingsrolle | China, frittiert, Gemüse, Teig, Rolle
+Dim Sum | China, Teigtaschen, gedämpft, Bambuskorb, klein
+Pad Thai | Thailand, Nudeln, gebraten, Erdnüsse, Wok
+Tacos | Mexiko, Tortilla, gefüllt, Hackfleisch, knusprig
+Burrito | Mexiko, Tortilla, eingerollt, Bohnen, Reis
+Guacamole | Avocado, Dip, Mexiko, grün, Limette
+Chili con Carne | Bohnen, Hackfleisch, scharf, Mais, Eintopf
+Hot Dog | Würstchen, Brötchen, Ketchup, Senf, USA
+Pancakes | Pfannkuchen, Ahornsirup, Frühstück, USA, Stapel
+Bagel | Brötchen, Loch, New York, Frischkäse, rund
+Borschtsch | Rote Bete, Suppe, Osteuropa, rot, Saure Sahne
+Gulasch | Ungarn, Paprika, Fleisch, Eintopf, Soße
+Pierogi | Teigtaschen, Polen, gefüllt, Kartoffeln, gekocht
+Kaiserschmarrn | Österreich, Pfannkuchen, zerrupft, Puderzucker, Rosinen
+Wiener Schnitzel | paniert, Kalb, Österreich, Zitrone, Fleisch
+Rösti | Kartoffeln, Schweiz, gerieben, braten, knusprig
+Smørrebrød | Dänemark, Brot, belegt, offen, Butterbrot
+Köttbullar | Schweden, Fleischbällchen, Ikea, Preiselbeeren, Soße
+Haggis | Schottland, Schafsmagen, Innereien, gefüllt, Hafer
+Churros | Spanien, frittiert, Schokolade, Zucker, Gebäck
+Tapas | Spanien, Häppchen, klein, Bar, Teller
+Pizza Margherita | Tomate, Mozzarella, Basilikum, Italien, Neapel
+Carbonara | Spaghetti, Speck, Ei, Parmesan, Italien
+Baklava | Blätterteig, Honig, Nüsse, süß, Türkei
+Pho | Vietnam, Nudelsuppe, Brühe, Rindfleisch, Koriander
+Bibimbap | Korea, Reis, Schüssel, Gemüse, Ei
+Ceviche | Peru, roher Fisch, Limette, mariniert, Zwiebeln
