@@ -1,0 +1,182 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Dichter, Denker & Tüftler
+@beschreibung: Schriftsteller, Philosophen, Künstler und Erfinder
+@icon: 🖋️
+@reihenfolge: 15
+
+= William Shakespeare
+auch: Shakespeare
+wiki: en:William Shakespeare
+- Ich lebte im 16. und 17. Jahrhundert in England.
+- Mein Theater hieß „The Globe“.
+- Ich erfand Hunderte englische Wörter.
+- „Sein oder Nichtsein, das ist hier die Frage.“
+- Ich schrieb „Romeo und Julia“.
+
+= Franz Kafka
+auch: Kafka
+wiki: en:Franz Kafka
+- Ich wurde 1883 in Prag geboren.
+- Ich arbeitete bei einer Versicherung.
+- Mein Freund sollte meine Manuskripte verbrennen – er tat es nicht.
+- In einer meiner Erzählungen wacht ein Mann als Käfer auf.
+- Ich schrieb „Die Verwandlung“ und „Der Process“.
+
+= Thomas Mann
+wiki: en:Thomas Mann
+- Ich wurde 1875 in Lübeck geboren.
+- Ich bekam 1929 den Literaturnobelpreis.
+- Im Exil in den USA sprach ich im Radio zu den Deutschen.
+- Mein Bruder Heinrich war ebenfalls Schriftsteller.
+- Ich schrieb „Buddenbrooks“ und „Der Zauberberg“.
+
+= Agatha Christie
+auch: Christie
+wiki: en:Agatha Christie
+- Ich verschwand 1926 für elf Tage spurlos.
+- Mein Theaterstück „Die Mausefalle“ läuft seit über 70 Jahren.
+- Ich bin die meistverkaufte Romanautorin aller Zeiten.
+- Ich erfand einen belgischen Detektiv mit Schnurrbart.
+- Ich schrieb „Mord im Orient-Express“.
+
+= Ernest Hemingway
+auch: Hemingway
+wiki: en:Ernest Hemingway
+- Ich fuhr im Ersten Weltkrieg Krankenwagen.
+- Ich liebte Stierkampf, Hochseefischen und Kuba.
+- Ich bekam 1954 den Literaturnobelpreis.
+- Ich schrieb „Der alte Mann und das Meer“.
+- Ich bin ein US-Schriftsteller mit Vollbart.
+
+= J. R. R. Tolkien
+auch: Tolkien
+wiki: en:J. R. R. Tolkien
+- Ich war Professor in Oxford.
+- Ich erfand eigene Sprachen, zum Beispiel Elbisch.
+- Mein Freund C. S. Lewis schrieb „Narnia“.
+- Ich schrieb „Der Hobbit“.
+- Ich erschuf Mittelerde und den „Herrn der Ringe“.
+
+= Erich Kästner
+auch: Kästner
+wiki: en:Erich Kästner
+- Ich wurde 1899 in Dresden geboren.
+- Die Nazis verbrannten meine Bücher – ich sah zu.
+- Ein Buch von mir handelt von Zwillingen, die ihre Eltern wieder zusammenbringen.
+- Ich schrieb „Das doppelte Lottchen“.
+- Ich schrieb „Emil und die Detektive“.
+
+= Michael Ende
+auch: Ende
+wiki: en:Michael Ende
+- Ich wurde 1929 in Garmisch-Partenkirchen geboren.
+- Ich erfand einen Lokomotivführer namens Lukas.
+- Ein Mädchen in meinem Buch kämpft gegen die grauen Herren, die Zeit stehlen.
+- Ich schrieb „Momo“.
+- Ich schrieb „Die unendliche Geschichte“.
+
+= Sokrates
+wiki: en:Socrates
+- Ich lebte im 5. Jahrhundert vor Christus in Athen.
+- Ich habe selbst kein einziges Buch geschrieben.
+- Mein berühmtester Schüler war Platon.
+- Ich musste einen Becher Schierling trinken.
+- „Ich weiß, dass ich nichts weiß.“
+
+= Immanuel Kant
+auch: Kant
+wiki: en:Immanuel Kant
+- Ich habe meine Heimatstadt Königsberg fast nie verlassen.
+- Die Leute sollen ihre Uhren nach meinem Spaziergang gestellt haben.
+- Ich schrieb „Kritik der reinen Vernunft“.
+- Mein Leitspruch der Aufklärung: „Habe Mut, dich deines eigenen Verstandes zu bedienen!“
+- Ich erfand den kategorischen Imperativ.
+
+= Friedrich Nietzsche
+auch: Nietzsche
+wiki: en:Friedrich Nietzsche
+- Ich war mit 24 Jahren schon Professor in Basel.
+- Ich hatte einen gewaltigen Schnurrbart.
+- „Was mich nicht umbringt, macht mich stärker.“
+- Ich schrieb „Also sprach Zarathustra“.
+- „Gott ist tot.“
+
+= Michelangelo
+auch: Michelangelo Buonarroti
+wiki: en:Michelangelo
+- Ich war Bildhauer, Maler und Architekt in der Renaissance.
+- Ich meißelte eine über fünf Meter große Statue aus einem einzigen Marmorblock.
+- Ich malte jahrelang über Kopf an einer Decke.
+- Ich schuf den „David“ in Florenz.
+- Ich bemalte die Decke der Sixtinischen Kapelle.
+
+= Rembrandt
+auch: Rembrandt van Rijn
+wiki: en:Rembrandt
+- Ich lebte im 17. Jahrhundert in Amsterdam.
+- Ich malte fast 100 Selbstporträts und Studien von mir.
+- Ich war ein Meister von Licht und Schatten.
+- Ich ging trotz großen Ruhms pleite.
+- Ich malte „Die Nachtwache“.
+
+= Claude Monet
+auch: Monet
+wiki: en:Claude Monet
+- Ich lebte in Giverny und legte dort einen berühmten Garten an.
+- Ich malte dieselbe Kathedrale immer wieder bei anderem Licht.
+- Ein Bild von mir gab einer ganzen Kunstrichtung ihren Namen.
+- Ich malte Hunderte Bilder von Seerosen.
+- Ich bin der bekannteste Maler des Impressionismus.
+
+= Banksy
+wiki: en:Banksy
+- Niemand weiß sicher, wer ich bin.
+- Ich komme aus Bristol.
+- Eines meiner Bilder schredderte sich direkt nach der Versteigerung selbst.
+- Ich sprühe meine Kunst mit Schablonen an Wände.
+- Mein bekanntes Motiv: ein Mädchen mit rotem Ballon.
+
+= Johannes Gutenberg
+auch: Gutenberg
+wiki: en:Johannes Gutenberg
+- Ich lebte im 15. Jahrhundert in Mainz.
+- Ich erfand bewegliche Lettern aus Metall.
+- Mein berühmtestes Werk ist eine Bibel.
+- Ich starb arm, obwohl meine Erfindung die Welt veränderte.
+- Ich erfand den modernen Buchdruck.
+
+= Carl Benz
+auch: Karl Benz, Benz
+wiki: en:Carl Benz
+- Ich wurde 1844 in Karlsruhe geboren.
+- Meine Frau Bertha machte mit meinem Wagen die erste Fernfahrt – ohne mich zu fragen.
+- Mein Patent von 1886 gilt als Geburtsurkunde des Automobils.
+- Mein Name steht heute zusammen mit Mercedes auf Autos.
+- Ich baute das erste Auto mit Benzinmotor.
+
+= Rudolf Diesel
+auch: Diesel
+wiki: en:Rudolf Diesel
+- Ich wurde 1858 in Paris geboren.
+- Ich verschwand 1913 bei einer Überfahrt nach England von einem Schiff.
+- Mein Motor kommt ohne Zündkerzen aus.
+- Lastwagen und Schiffe fahren bis heute mit meiner Erfindung.
+- Ein Kraftstoff ist nach mir benannt.
+
+= Wilhelm Conrad Röntgen
+auch: Röntgen
+wiki: en:Wilhelm Röntgen
+- Ich forschte an der Universität Würzburg.
+- Das erste Bild meiner Entdeckung zeigte die Hand meiner Frau mit Ehering.
+- Ich bekam 1901 den allerersten Physik-Nobelpreis.
+- Ich nannte meine Entdeckung „X-Strahlen“.
+- Ärzte schauen mit meinen Strahlen in den Körper.
+
+= Konrad Zuse
+auch: Zuse
+wiki: en:Konrad Zuse
+- Ich baute meine erste Maschine im Wohnzimmer meiner Eltern in Berlin.
+- Meine Maschine Z3 lief ab 1941.
+- Ich war eigentlich Bauingenieur.
+- Ich malte später auch Bilder.
+- Ich baute den ersten funktionsfähigen Computer der Welt.
