@@ -1,0 +1,34 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Einkaufskorb
+@beschreibung: Packungsgrößen, Flaschen, Gläser und Normen
+@icon: 🛒
+@reihenfolge: 73
+
+Wie viele Gramm wiegt ein Päckchen Butter in Deutschland normalerweise? | 250 | g | Ein halbes Pfund. | Dreistellig. | Ein Viertel Kilo.
+Wie viele Gramm Nudeln enthält eine Standardpackung meistens? | 500 | g | Genug für vier bis fünf Portionen. | Dreistellig. | Ein Pfund.
+Wie viele Gramm wiegt eine normale Tafel Schokolade? | 100 | g | Ritter Sport hat das Quadrat erfunden. | Dreistellig. | Eine runde Zahl.
+Wie viele Eier sind in einem Standard-Eierkarton im Supermarkt meistens? | 10 | Eier | Es gibt auch Sechser- und Zwölferpackungen. | Zweistellig. | Eine runde Zahl.
+Wie viele Milliliter hat eine normale Getränkedose? | 330 | ml | In den USA sind es 12 Unzen (355 ml). | Dreistellig. | Ein Drittel Liter – fast.
+Wie viele Liter hat eine normale Weinflasche? | 0,75 | Liter | Diese Größe gibt es seit dem 19. Jahrhundert. | Weniger als ein Liter. | Drei Viertel.
+Wie viele Liter hat eine Magnumflasche? | 1,5 | Liter | Genau zwei normale Weinflaschen. | Mehr als ein Liter. | Weniger als zwei Liter.
+Wie viele normale Weinflaschen passen in eine „Nebukadnezar“-Flasche? | 20 | Flaschen | Das sind 15 Liter Wein. | Zweistellig. | Eine runde Zahl.
+Wie viele Flaschen sind in einem normalen Bierkasten mit 0,5-Liter-Flaschen? | 20 | Flaschen | Zusammen also zehn Liter. | Zweistellig. | Eine runde Zahl.
+Wie viele Liter hat ein normales Bierfass in der Gastronomie meistens? | 50 | Liter | Für Partys gibt es auch 30- und 20-Liter-Fässer. | Zweistellig. | Eine runde Zahl.
+Wie viele Liter hat eine Maß Bier? | 1 | Liter | Auf dem Oktoberfest oft nicht ganz voll eingeschenkt. | Weniger als zwei. | Eine runde Zahl.
+Wie viele Liter hat eine „Stange“ Kölsch? | 0,2 | Liter | Der Köbes bringt ungefragt eine neue, bis man einen Deckel auf das Glas legt. | Weniger als ein halber Liter. | Ein Fünftel Liter.
+Wie viele Zentiliter hat ein normales Schnapsglas („Kurzer“)? | 2 | cl | Es gibt auch Doppelte mit 4 cl. | Einstellig. | Weniger als drei.
+Wie viele Milliliter hat ein Espresso ungefähr? | 25 | ml | Ein doppelter Espresso hat entsprechend mehr. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Gramm Kaffeepulver braucht man ungefähr für einen Espresso? | 7 | g | Für einen doppelten etwa 14 Gramm. | Einstellig. | Weniger als zehn Gramm.
+Wie viele Scheiben hat ein Standardtoastbrot (500 g) ungefähr? | 20 | Scheiben | Inklusive der beiden Endstücke. | Zweistellig. | Eine runde Zahl.
+Wie viele Gramm wiegt ein Ü-Ei (Kinder Überraschung)? | 20 | g | Mit Spielzeug in der gelben Kapsel. | Zweistellig. | Eine runde Zahl.
+Wie viele Gramm Mehl hat eine normale Packung im Supermarkt? | 1000 | g | Ein Kilogramm. | Vierstellig. | Eine runde Zahl.
+Wie viele Gramm wiegt ein Päckchen Backpulver ungefähr? | 15 | g | Reicht für 500 Gramm Mehl. | Zweistellig. | Weniger als 20 Gramm.
+Wie viele Gramm wiegt ein Würfel frische Hefe? | 42 | g | Ein Würfel reicht für etwa ein Kilogramm Mehl. | Zweistellig. | Mehr als 40 Gramm.
+Wie viele Teebeutel sind in einer normalen Packung meistens? | 20 | Teebeutel | Manche Marken packen 25 hinein. | Zweistellig. | Eine runde Zahl.
+Wie viele Milliliter hat ein Teelöffel ungefähr? | 5 | ml | Ein Esslöffel fasst etwa 15 Milliliter. | Einstellig. | Ein Drittel eines Esslöffels.
+Wie viele Milliliter hat eine normale Kaffeetasse ungefähr? | 150 | ml | Ein „Becher“ fasst deutlich mehr – etwa 250 bis 300 ml. | Dreistellig. | Weniger als 200 ml.
+Wie viele Milliliter darf man im Handgepäck pro Flüssigkeitsbehälter höchstens mitnehmen? | 100 | ml | Alle in einem durchsichtigen Ein-Liter-Beutel. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilogramm darf ein Koffer bei vielen Airlines in der Economy höchstens wiegen? | 23 | kg | Wer mehr hat, zahlt Übergepäck. | Zweistellig. | Weniger als 25 kg.
+Wie viele Zentimeter Seitenlänge hat ein Post-it-Zettel (Standard)? | 7,6 | cm | Genau drei Zoll. | Weniger als zehn Zentimeter. | Mehr als sieben Zentimeter.
+Wie viele Millimeter dick ist eine Kreditkarte? | 0,76 | mm | Alle Bankkarten haben genau dieselbe Größe. | Weniger als ein Millimeter. | Drei Viertel Millimeter – ungefähr.
+Wie viele Millimeter breit ist eine Kreditkarte? | 85,6 | mm | Und 53,98 mm hoch – genormt nach ISO. | Mehr als 80 mm. | Weniger als 90 mm.
