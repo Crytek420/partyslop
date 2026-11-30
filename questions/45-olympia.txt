@@ -1,0 +1,35 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Höher, schneller, weiter
+@beschreibung: Olympische Spiele in Zahlen
+@icon: 🥇
+@reihenfolge: 45
+
+In welchem Jahr fanden Olympische Sommerspiele in Berlin statt? | 1936 | | Jesse Owens gewann dort vier Goldmedaillen. | In den 1930ern. | Drei Jahre vor dem Zweiten Weltkrieg.
+Wie viele Goldmedaillen gewann Jesse Owens 1936 in Berlin? | 4 | Goldmedaillen | 100 m, 200 m, Weitsprung und 4×100-m-Staffel. | Einstellig. | Weniger als fünf.
+In welchem Jahr fanden die ersten Olympischen Winterspiele statt? | 1924 | | In Chamonix in Frankreich. | In den 1920ern. | Sechs Jahre nach dem Ersten Weltkrieg.
+Wie viele Länder nahmen an den Olympischen Sommerspielen 2024 in Paris teil (Nationale Komitees)? | 206 | Teams | Dazu kam ein Flüchtlingsteam. | Mehr als 200. | Dreistellig.
+Wie viele Athletinnen und Athleten nahmen ungefähr an den Sommerspielen 2024 in Paris teil? | 10500 | Sportler | Erstmals genauso viele Frauen wie Männer. | Fünfstellig. | Mehr als 10.000.
+Wie viele Sportarten standen 2024 in Paris auf dem Programm? | 32 | Sportarten | Neu dabei war Breaking (Breakdance). | Mehr als 30. | Weniger als 35.
+Wie viele Goldmedaillen gewannen deutsche Sportler 2024 in Paris? | 12 | Goldmedaillen | Insgesamt waren es 33 Medaillen. | Zweistellig. | Ein Dutzend.
+Wie viele Medaillen gewann Deutschland 2024 in Paris insgesamt? | 33 | Medaillen | Darunter zwölf Goldmedaillen. | Mehr als 30. | Weniger als 35.
+Wie viele Goldmedaillen gewannen die USA 2024 in Paris? | 40 | Goldmedaillen | Genauso viele wie China – die USA lagen wegen mehr Silber vorn. | Zweistellig. | Eine runde Zahl.
+Wie viele Gramm Gold enthält eine olympische Goldmedaille mindestens? | 6 | g | Der Rest ist Silber – reine Goldmedaillen gab es zuletzt 1912. | Einstellig. | Mehr als fünf Gramm.
+Wie viele Gramm wiegt eine olympische Goldmedaille von Paris 2024 ungefähr? | 529 | g | In jeder Medaille steckt ein Stück Eisen vom Eiffelturm. | Mehr als 500 Gramm. | Weniger als 550 Gramm.
+Wie viele Olympische Sommerspiele fanden bisher in Deutschland statt? | 2 | Spiele | 1936 in Berlin und 1972 in München. | Einstellig. | Weniger als drei.
+Wie viele olympische Goldmedaillen gewann die Eisschnellläuferin Claudia Pechstein insgesamt? | 5 | Goldmedaillen | Sie nahm an acht Winterspielen teil. | Einstellig. | Weniger als sechs.
+Wie viele Olympiateilnahmen hatte Claudia Pechstein (Winterspiele)? | 8 | Teilnahmen | Von 1992 bis 2022 – Rekord für eine Frau. | Einstellig. | Mehr als sieben.
+Wie viele Goldmedaillen gewann die Kanutin Birgit Fischer bei Olympia insgesamt? | 8 | Goldmedaillen | Über einen Zeitraum von 24 Jahren. | Einstellig. | Mehr als sieben.
+Wie viele Medaillen gewann die Turnerin Simone Biles bei Olympia insgesamt (Stand 2024)? | 11 | Medaillen | Davon sieben Goldmedaillen. | Zweistellig. | Mehr als zehn.
+Wie viele Medaillen gewann Michael Phelps insgesamt? | 28 | Medaillen | Davon 23 Goldmedaillen – Rekord. | Mehr als 25. | Weniger als 30.
+Wie viele Goldmedaillen gewann Usain Bolt bei Olympia? | 8 | Goldmedaillen | Eine weitere wurde ihm wegen Dopings eines Staffelkollegen aberkannt. | Einstellig. | Mehr als sieben.
+Wie viele Sekunden brauchte Usain Bolt für seinen 200-m-Weltrekord (2009)? | 19,19 | s | Bei der WM in Berlin – zusammen mit dem 100-m-Rekord. | Weniger als 20 Sekunden. | Mehr als 19 Sekunden.
+Wie viele Punkte hat der Zehnkampf-Weltrekord (Kevin Mayer, 2018) ungefähr? | 9126 | Punkte | Der Franzose stellte ihn in Talence auf. | Mehr als 9.000. | Vierstellig.
+Wie viele Kilogramm wiegt die Kugel beim Kugelstoßen der Männer? | 7,26 | kg | Bei den Frauen sind es 4 kg. | Mehr als sieben Kilogramm. | Weniger als acht Kilogramm.
+Wie viele Meter weit stieß Ryan Crouser 2023 die Kugel beim Weltrekord? | 23,56 | m | Der US-Amerikaner ist zweifacher Olympiasieger. | Mehr als 23 Meter. | Weniger als 24 Meter.
+Wie viele Meter lang ist die Hindernisstrecke beim Hindernislauf (Steeple) der Männer? | 3000 | m | Mit Wassergraben. | Vierstellig. | Eine runde Zahl.
+Wie viele Farben haben die olympischen Ringe (ohne den weißen Hintergrund)? | 5 | Farben | Blau, Gelb, Schwarz, Grün und Rot. | Einstellig. | Genauso viele wie Ringe.
+Wie viele Tage dauern Olympische Sommerspiele ungefähr? | 17 | Tage | Etwas mehr als zwei Wochen. | Mehr als zwei Wochen. | Weniger als drei Wochen.
+Wie viele Milliarden Euro kosteten die Sommerspiele 2024 in Paris ungefähr? | 9 | Milliarden € | Deutlich weniger als London 2012 oder Tokio 2021. | Einstellig. | Weniger als zehn Milliarden.
+In welchem Jahr finden die nächsten Olympischen Sommerspiele in Los Angeles statt? | 2028 | | Zum dritten Mal nach 1932 und 1984. | Ende der 2020er. | Vier Jahre nach Paris.
+Wie viele Olympische Spiele hat Los Angeles schon ausgerichtet (vor 2028)? | 2 | Spiele | 1932 und 1984. | Einstellig. | Weniger als drei.
+In welchem Jahr wurden die Olympischen Spiele wegen Corona verschoben? | 2020 | | Tokio 2020 fand erst 2021 statt – unter dem alten Namen. | Im Jahr, in dem die Spiele eigentlich stattfinden sollten. | Eine runde Jahreszahl.
