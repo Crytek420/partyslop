@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kopfsache
+@beschreibung: Gehirn, Gedächtnis, Gefühle und Psychologie
+@icon: 🧠
+@reihenfolge: 117
+
+Wie viel Prozent des Gehirns nutzen wir laut dem bekannten Mythos nur? | 10 | % | Falsch – tatsächlich sind über den Tag fast alle Bereiche aktiv. | Zweistellig. | Eine runde Zahl.
+Wie viele Dinge kann man sich laut der klassischen Faustregel gleichzeitig im Kurzzeitgedächtnis merken? | 7 | Dinge | Plus oder minus zwei – die „magische Zahl Sieben“. | Einstellig. | Mehr als sechs.
+Wie viele Tage hielt Randy Gardner 1964 ohne Schlaf durch? | 11 | Tage | Ein Rekord, der heute aus Sicherheitsgründen nicht mehr anerkannt wird. | Zweistellig. | Mehr als zehn.
+Wie viele Millisekunden dauert eine typische menschliche Reaktion auf ein Lichtsignal ungefähr? | 250 | ms | Auf Geräusche reagieren wir etwas schneller. | Dreistellig. | Ein Viertel einer Sekunde.
+Wie viele Kilometer pro Stunde schnell sind die schnellsten Nervensignale ungefähr? | 430 | km/h | Schmerzsignale sind deutlich langsamer. | Dreistellig. | Mehr als 400 km/h.
+Wie viele Tage braucht es laut einer Studie im Durchschnitt ungefähr, bis eine neue Gewohnheit automatisch wird? | 66 | Tage | Die bekannten „21 Tage“ sind ein Mythos. | Zweistellig. | Mehr als 60.
+Wie hoch ist der durchschnittliche Intelligenzquotient per Definition? | 100 | IQ-Punkte | Rund zwei Drittel der Menschen liegen zwischen 85 und 115. | Dreistellig. | Eine runde Zahl.
+Wie viel Prozent des Gehirns bestehen ungefähr aus Wasser? | 75 | % | Schon leichter Flüssigkeitsmangel kann die Konzentration verschlechtern. | Drei Viertel. | Mehr als 70 Prozent.
+Wie viele Gramm wiegt das Gehirn eines Neugeborenen ungefähr? | 380 | g | Bis zum dritten Geburtstag verdreifacht es sich fast. | Dreistellig. | Weniger als 400 Gramm.
+Mit wie vielen Jahren ist das menschliche Gehirn ungefähr vollständig ausgereift? | 25 | Jahre | Als Letztes reift der Stirnlappen – zuständig für Planung und Selbstkontrolle. | Zweistellig. | Ein Vierteljahrhundert.
