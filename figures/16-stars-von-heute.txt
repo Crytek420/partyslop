@@ -1,0 +1,136 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Stars von heute
+@beschreibung: Musik, Film, Sport und Internet der letzten Jahre
+@icon: ⭐
+@reihenfolge: 16
+
+= Zendaya
+wiki: en:Zendaya
+- Ich wurde 1996 in Oakland geboren.
+- Ich war ein Star beim Disney Channel.
+- Ich spielte MJ an der Seite von Spider-Man.
+- In „Dune“ spiele ich die Fremen-Kriegerin Chani.
+- Ich spielte die Hauptrolle in der Serie „Euphoria“.
+
+= Timothée Chalamet
+auch: Chalamet
+wiki: en:Timothée Chalamet
+- Ich habe die amerikanische und die französische Staatsbürgerschaft.
+- Ich spielte den jungen Willy Wonka.
+- In einem Film spielte ich Bob Dylan.
+- Ich bin Paul Atreides in „Dune“.
+- Ich wurde mit „Call Me by Your Name“ berühmt.
+
+= Bad Bunny
+wiki: en:Bad Bunny
+- Ich komme aus Puerto Rico.
+- Ich singe fast nur auf Spanisch.
+- Ich war mehrere Jahre der meistgestreamte Künstler auf Spotify.
+- Ich trat 2026 in der Halbzeitshow des Super Bowl auf.
+- Mein Künstlername bedeutet „Böser Hase“.
+
+= Olivia Rodrigo
+wiki: en:Olivia Rodrigo
+- Ich wurde in einer Disney-Serie über ein High-School-Musical bekannt.
+- Mein erster Hit handelte vom Führerschein.
+- Mein Debütalbum heißt „Sour“.
+- Ich singe gern über Liebeskummer mit Pop-Punk-Gitarren.
+- Ich sang „Drivers License“.
+
+= The Weeknd
+wiki: en:The Weeknd
+- Ich komme aus Toronto.
+- Mein bürgerlicher Name ist Abel Tesfaye.
+- Ich trat 2021 in der Super-Bowl-Halbzeitshow auf.
+- Mein Song „Blinding Lights“ ist einer der meistgestreamten aller Zeiten.
+- Mein Künstlername ist eine absichtlich falsch geschriebene Wochenend-Bezeichnung.
+
+= Ariana Grande
+auch: Ariana
+wiki: en:Ariana Grande
+- Ich begann in einer Nickelodeon-Serie.
+- Ich trage fast immer einen hohen Pferdeschwanz.
+- Ich spielte Glinda im Film „Wicked“.
+- Mein Stimmumfang umfasst vier Oktaven.
+- Ich sang „Thank U, Next“.
+
+= Kylian Mbappé
+auch: Mbappé
+wiki: en:Kylian Mbappé
+- Ich wurde 1998 in Paris geboren.
+- Mit 19 Jahren wurde ich Weltmeister.
+- Ich erzielte im WM-Finale 2022 drei Tore – und verlor trotzdem.
+- Ich wechselte 2024 von Paris zu Real Madrid.
+- Ich bin französischer Nationalspieler und extrem schnell.
+
+= Erling Haaland
+auch: Haaland
+wiki: en:Erling Haaland
+- Ich wurde in England geboren, bin aber Norweger.
+- Ich spielte für Borussia Dortmund.
+- Mein Torjubel ist eine Meditationspose.
+- Ich stellte in meiner ersten Premier-League-Saison einen Torrekord auf.
+- Ich bin Stürmer bei Manchester City.
+
+= Max Verstappen
+auch: Verstappen
+wiki: en:Max Verstappen
+- Mein Vater war ebenfalls Formel-1-Fahrer.
+- Ich war mit 17 Jahren der jüngste Fahrer der Formel-1-Geschichte.
+- Ich wurde von 2021 bis 2024 viermal in Folge Weltmeister.
+- Ich fahre für Red Bull.
+- Ich bin Niederländer.
+
+= Lewis Hamilton
+auch: Hamilton
+wiki: en:Lewis Hamilton
+- Ich bin der erste schwarze Formel-1-Fahrer.
+- Ich wurde siebenmal Weltmeister – gleich oft wie Michael Schumacher.
+- Ich holte die meisten Siege der Formel-1-Geschichte.
+- Ich wechselte 2025 von Mercedes zu Ferrari.
+- Ich bin Brite und wurde zum Ritter geschlagen.
+
+= Simone Biles
+auch: Biles
+wiki: en:Simone Biles
+- Ich bin nur 1,42 Meter groß.
+- Mehrere Turnelemente sind nach mir benannt.
+- Ich habe die meisten WM-Medaillen im Turnen gewonnen.
+- 2021 machte ich bei Olympia eine Pause, um auf meine Psyche zu achten.
+- Ich bin die erfolgreichste Turnerin aller Zeiten.
+
+= MrBeast
+auch: Mr. Beast, Jimmy Donaldson
+wiki: en:MrBeast
+- Ich verschenke in meinen Videos riesige Geldbeträge.
+- Ich bezahlte 1.000 Menschen eine Augenoperation.
+- Ich habe eine eigene Schokoladenmarke.
+- Mein YouTube-Kanal ist der mit den meisten Abonnenten der Welt.
+- Ich bin ein US-YouTuber mit spektakulären Challenges.
+
+= Pedro Pascal
+auch: Pascal
+wiki: en:Pedro Pascal
+- Ich wurde in Chile geboren.
+- Ich spielte Oberyn Martell in „Game of Thrones“.
+- Ich trage in einer Star-Wars-Serie fast immer einen Helm.
+- In „The Last of Us“ beschütze ich ein Mädchen namens Ellie.
+- Ich spielte den Mandalorian.
+
+= Jamal Musiala
+auch: Musiala
+wiki: en:Jamal Musiala
+- Ich wurde 2003 in Stuttgart geboren.
+- Ich wuchs teilweise in England auf und spielte für englische Jugendteams.
+- Ich entschied mich für die deutsche Nationalmannschaft.
+- Mein Spitzname ist „Bambi“.
+- Ich spiele beim FC Bayern München.
+
+= Alexander Zverev
+auch: Zverev, Sascha Zverev
+wiki: en:Alexander Zverev
+- Ich wurde 1997 in Hamburg geboren.
+- Meine Eltern waren Tennisprofis aus Russland.
+- Ich wurde 2021 in Tokio Olympiasieger.
+- Ich war die Nummer zwei der Weltrangliste.
+- Ich bin der beste deutsche Tennisspieler meiner Generation.
