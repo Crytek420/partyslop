@@ -1,0 +1,60 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Typisch Deutschland
+@beschreibung: Regionen, Bräuche, Essen und Eigenheiten
+@icon: 🇩🇪
+@reihenfolge: 9
+Bundestag | Parlament, Berlin, Abgeordnete, Reichstag, Politik
+Bundeskanzlerin | Merkel, Regierung, Kanzler, Chefin, Politik
+Grundgesetz | Verfassung, Gesetz, Artikel, Würde, 1949
+Wahlkampf | Plakate, Partei, Wahl, Stimmen, Politiker
+Mülltrennung | gelber Sack, Biotonne, Papier, Plastik, Recycling
+Pfandflasche | Pfand, Automat, Supermarkt, 25 Cent, zurückgeben
+Ordnungsamt | Strafzettel, Stadt, Behörde, Knöllchen, Kontrolle
+Bürgeramt | Ausweis, Termin, Behörde, anmelden, Warten
+Formular | ausfüllen, Behörde, Papier, Kästchen, Unterschrift
+Kehrwoche | Schwaben, putzen, Treppe, Haus, Plan
+Feierabendbier | Bier, Arbeit, Ende, trinken, entspannen
+Stammtisch | Kneipe, Tisch, Freunde, regelmäßig, Bier
+Schützenfest | Schützen, König, Dorf, schießen, feiern
+Kirmes | Rummel, Karussell, Jahrmarkt, Zuckerwatte, Fahrgeschäft
+Biergarten | Bier, draußen, Bayern, Brezn, Kastanien
+Maibaum | Mai, Bayern, aufstellen, Baum, stehlen
+Lederhose | Bayern, Oktoberfest, Leder, Tracht, Hosenträger
+Dirndl | Bayern, Kleid, Tracht, Schürze, Oktoberfest
+Weißwurst | Bayern, Senf, Frühstück, zuzeln, Brezn
+Spätzle | Schwaben, Nudeln, Käse, Teig, schaben
+Maultaschen | Schwaben, Teig, Fleisch, Brühe, Nudeltaschen
+Labskaus | Hamburg, Seemann, Rote Bete, Matjes, Brei
+Fischbrötchen | Fisch, Brötchen, Nordsee, Hamburg, Matjes
+Grünkohl | Kohl, Winter, Pinkel, Norddeutschland, grün
+Thüringer Rostbratwurst | Thüringen, Wurst, Grill, Senf, braten
+Dresdner Christstollen | Dresden, Weihnachten, Kuchen, Puderzucker, Rosinen
+Kölsch | Köln, Bier, Stange, Karneval, kölsch
+Altbier | Düsseldorf, Bier, dunkel, Köbes, Altstadt
+Apfelwein | Hessen, Ebbelwoi, Frankfurt, Apfel, Bembel
+Ruhrpott | Ruhrgebiet, Kohle, Zeche, Bergbau, Dortmund
+Plattdeutsch | Norddeutschland, Dialekt, Moin, Sprache, platt
+Sächsisch | Dialekt, Sachsen, Dresden, Leipzig, sprechen
+Bayerisch | Dialekt, Bayern, Servus, Grüß Gott, Mundart
+Wattwanderung | Watt, Ebbe, Nordsee, Schlick, barfuß
+Fachwerkhaus | Balken, Haus, alt, Holz, Altstadt
+Kuckucksuhr | Schwarzwald, Uhr, Vogel, Kuckuck, Holz
+Gartenzaun | Garten, Grenze, Nachbar, Zaun, streichen
+Schrebergarten | Kleingarten, Laube, Verein, Gemüse, Gartenzwerg
+Kaffee und Kuchen | Nachmittag, Sonntag, Tasse, Torte, Oma
+Abendbrot | Abend, Brot, Wurst, Käse, kalt
+Frühschoppen | Sonntag, Bier, Vormittag, Kneipe, trinken
+Pünktlichkeit | pünktlich, Zeit, deutsch, spät, Termin
+Bürokratie | Behörde, Formular, Amt, Papier, Regeln
+Sonntagsruhe | Sonntag, leise, Rasenmähen, Lärm, Ruhe
+Autobahn | Tempolimit, schnell, Auto, Raststätte, Stau
+Ampelmännchen | Ampel, DDR, Hut, grün, rot
+Trabi | Trabant, DDR, Auto, Pappe, Zwickau
+Spreewaldgurke | Gurke, Spreewald, sauer, Glas, Brandenburg
+Rhein | Fluss, Köln, Loreley, Schiff, Wein
+Loreley | Rhein, Felsen, Sage, Frau, Lied
+Fußballnationalmannschaft | Fußball, Deutschland, WM, Löw, Nagelsmann
+Bundesliga | Fußball, Bayern, Spieltag, Meister, Liga
+Tatort am Sonntag | Krimi, ARD, Sonntag, Kommissar, 20:15
+Lindenstraße | Serie, Sonntag, ARD, Soap, Mutter Beimer
+Weihnachtsgans | Gans, Weihnachten, Braten, Rotkohl, Klöße
