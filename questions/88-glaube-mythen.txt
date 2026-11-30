@@ -1,0 +1,24 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Götter & Gebote
+@beschreibung: Religionen, Bibel und Mythologie in Zahlen
+@icon: 📜
+@reihenfolge: 88
+
+Wie viele Bücher hat das Neue Testament? | 27 | Bücher | Von Matthäus bis zur Offenbarung. | Zweistellig. | Mehr als 25.
+Wie viele Evangelien gibt es im Neuen Testament? | 4 | Evangelien | Matthäus, Markus, Lukas und Johannes. | Einstellig. | Weniger als fünf.
+Wie viele Tage und Nächte regnete es bei der Sintflut? | 40 | Tage | Noah hatte vorher die Arche gebaut. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre alt wurde Methusalem laut Bibel? | 969 | Jahre | Der älteste Mensch der Bibel. | Dreistellig. | Knapp unter 1.000.
+Wie viele Silberlinge bekam Judas für seinen Verrat? | 30 | Silberlinge | Später warf er sie in den Tempel. | Zweistellig. | Eine runde Zahl.
+Wie viele Brote hatte Jesus bei der Speisung der Fünftausend? | 5 | Brote | Dazu zwei Fische. | Einstellig. | Eine Hand voll.
+Wie viele Tage fastete Jesus in der Wüste? | 40 | Tage | Darauf geht die Fastenzeit vor Ostern zurück. | Zweistellig. | Eine runde Zahl.
+Wie viele Thesen schlug Martin Luther 1517 der Überlieferung nach an? | 95 | Thesen | An die Schlosskirche in Wittenberg. | Zweistellig. | Weniger als 100.
+Wie oft am Tag beten gläubige Muslime? | 5 | Gebete | Zu festgelegten Zeiten. | Einstellig. | Eine Hand voll.
+Wie viele Suren hat der Koran? | 114 | Suren | Die erste heißt Al-Fatiha. | Dreistellig. | Mehr als 100.
+Wie viele Arme hat der Leuchter Menora im Judentum (Tempelleuchter)? | 7 | Arme | Der Chanukka-Leuchter hat neun. | Einstellig. | Mehr als sechs.
+Wie viele Perlen hat eine buddhistische Gebetskette (Mala) traditionell? | 108 | Perlen | Die 108 ist im Buddhismus eine heilige Zahl. | Dreistellig. | Etwas mehr als 100.
+Wie viele Musen gibt es in der griechischen Mythologie? | 9 | Musen | Die Töchter von Zeus und Mnemosyne. | Einstellig. | Weniger als zehn.
+Wie viele Augen hat ein Zyklop? | 1 | Auge | Odysseus blendete den Zyklopen Polyphem. | Einstellig. | Weniger als zwei.
+Wie viele Beine hat Sleipnir, das Pferd des Gottes Odin? | 8 | Beine | Es gilt als das schnellste Pferd der nordischen Sagenwelt. | Einstellig. | Mehr als sieben.
+Wie viele Welten gibt es in der nordischen Mythologie? | 9 | Welten | Verbunden durch die Weltesche Yggdrasil. | Einstellig. | Weniger als zehn.
+Wie viele Tage hat ein Jahr im Maya-Kalender „Haab“? | 365 | Tage | 18 Monate zu je 20 Tagen plus fünf Unglückstage. | Dreistellig. | Wie unser Jahr.
+Wie viele Schweizergardisten bewachen den Papst ungefähr? | 135 | Gardisten | Die kleinste Armee der Welt – seit 1506. | Dreistellig. | Mehr als 130.
