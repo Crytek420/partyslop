@@ -1,0 +1,13 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Baum & Pilz
+@beschreibung: Eichen, Birken, Fliegenpilze und Trüffel
+@icon: 🍄
+@reihenfolge: 127
+
+Wie viele Jahre alt ist die älteste bekannte Eibe in Deutschland ungefähr (Hintersteiner Eibe)? | 2000 | Jahre | Eiben gehören zu den ältesten Bäumen Europas. | Vierstellig. | Eine runde Zahl.
+Wie viele Meter hoch ist der höchste Baum Deutschlands ungefähr (eine Douglasie im Schwarzwald)? | 67 | m | Douglasien stammen ursprünglich aus Nordamerika. | Zweistellig. | Mehr als 60 Meter.
+Wie viele Pilzarten gibt es weltweit ungefähr (geschätzt, in Millionen)? | 3 | Millionen | Beschrieben ist bisher nur ein kleiner Bruchteil. | Einstellig. | Weniger als vier.
+Wie viele Quadratkilometer groß ist der größte Pilz der Welt (ein Hallimasch in Oregon) ungefähr? | 9 | km² | Er ist vermutlich Tausende Jahre alt. | Einstellig. | Weniger als zehn.
+Wie viele Euro kostet ein Kilogramm Weißer Albatrüffel ungefähr (in Tausend)? | 5 | Tausend € | Einzelne große Exemplare wurden schon für über 100.000 Euro versteigert. | Einstellig. | Eine Hand voll.
+Wie viele Prozent der tödlichen Pilzvergiftungen gehen ungefähr auf den Grünen Knollenblätterpilz zurück? | 90 | % | Er sieht manchen Speisepilzen täuschend ähnlich. | Fast alle. | Eine runde Zahl.
+Wie viele Liter Ahornsaft braucht man ungefähr für einen Liter Ahornsirup? | 40 | Liter | Der Saft wird lange eingekocht. | Zweistellig. | Eine runde Zahl.
