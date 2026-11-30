@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Dolce Vita & Fiesta
+@beschreibung: Italien und Spanien in Zahlen
+@icon: 🍕
+@reihenfolge: 146
+
+Wie viele Regionen hat Italien? | 20 | Regionen | Darunter Sizilien, Sardinien und die Toskana. | Zweistellig. | Eine runde Zahl.
+Wie viele autonome Gemeinschaften hat Spanien? | 17 | Gemeinschaften | Dazu kommen die Städte Ceuta und Melilla in Afrika. | Zweistellig. | Mehr als 15.
+Wie viele Stufen hat der Schiefe Turm von Pisa ungefähr? | 294 | Stufen | Oben hängen sieben Glocken. | Dreistellig. | Weniger als 300.
+Wie viele Kilogramm Pasta isst ein Mensch in Italien ungefähr pro Jahr? | 23 | kg | Fast dreimal so viel wie in Deutschland. | Zweistellig. | Mehr als 20.
+Wie viele Meter hoch ist das Kolosseum in Rom ungefähr? | 48 | m | Es fasste rund 50.000 Zuschauer. | Zweistellig. | Weniger als 50.
+Wie viele Kilogramm Tomaten werden bei der „Tomatina“ in Buñol ungefähr geworfen (in Tausend)? | 120 | Tausend kg | Die Tomaten werden extra dafür angebaut. | Dreistellig. | Mehr als 100.000 Kilogramm.
+Wie viele Tage dauert das Stierlauf-Fest San Fermín in Pamplona? | 9 | Tage | Vom 6. bis 14. Juli. | Einstellig. | Weniger als zehn.
+Wie viele Meter lang ist die Strecke beim Stierlauf in Pamplona ungefähr? | 850 | m | Der Lauf dauert nur wenige Minuten. | Dreistellig. | Weniger als 900.
+Wie viele Kilometer misst Italien ungefähr vom Brenner bis zur Stiefelspitze (Luftlinie)? | 1200 | km | Der „Stiefel“ ist an keiner Stelle mehr als 250 Kilometer breit. | Vierstellig. | Mehr als 1.000 Kilometer.
+In welchem Jahr starb der spanische Diktator Franco – der Beginn des Wegs zur Demokratie? | 1975 | | Danach wurde Juan Carlos König. | Mitte der 1970er. | Fünf Jahre nach 1970.
