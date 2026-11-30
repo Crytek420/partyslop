@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Unter Wasser
+@beschreibung: Quallen, Delfine, Seepferdchen und andere Meeresbewohner
+@icon: 🐬
+@reihenfolge: 124
+
+Wie viel Prozent einer Qualle bestehen ungefähr aus Wasser? | 98 | % | Quallen haben weder Herz noch Gehirn. | Fast alles. | Mehr als 95 Prozent.
+Wie viele Meter lang können die Tentakel einer Feuerqualle (Löwenmähnenqualle) ungefähr werden? | 30 | m | Länger als ein Blauwal. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre gibt es Quallen ungefähr schon auf der Erde (in Millionen)? | 500 | Millionen | Sie gehören zu den ältesten Tieren überhaupt. | Dreistellig. | Eine halbe Milliarde.
+Wie viele Stunden schläft ein Delfin ungefähr pro Tag – mit jeweils nur einer Gehirnhälfte? | 8 | Stunden | Die andere Hälfte bleibt wach, damit er atmen kann. | Einstellig. | Mehr als sieben.
+Wie viele Zähne hat ein Großer Tümmler ungefähr? | 90 | Zähne | Er schluckt seine Beute trotzdem meist im Ganzen. | Zweistellig. | Weniger als 100.
+Wie viele Eier kann ein Seepferdchen-Männchen auf einmal austragen (bis zu, in Tausend)? | 2 | Tausend | Bei Seepferdchen werden die Männchen schwanger. | Einstellig. | Weniger als drei Tausend.
+Wie viele Saugnäpfe hat ein Oktopus ungefähr insgesamt? | 2000 | Saugnäpfe | Mit ihnen kann er auch schmecken. | Vierstellig. | Eine runde Zahl.
+Wie viele Kilogramm kann ein Walross-Bulle wiegen? | 1500 | kg | Seine Stoßzähne können einen Meter lang werden. | Vierstellig. | Anderthalb Tonnen.
+Wie viele Minuten kann eine Kegelrobbe ungefähr tauchen? | 20 | Minuten | Dabei verlangsamt sich ihr Herzschlag stark. | Zweistellig. | Eine runde Zahl.
+Wie viele Arten von Haien gibt es ungefähr? | 500 | Arten | Nur wenige sind für Menschen gefährlich. | Dreistellig. | Eine runde Zahl.
