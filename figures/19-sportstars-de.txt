@@ -1,0 +1,122 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Sportheldinnen & -helden
+@beschreibung: Deutsche Sportstars von Fußball bis Wintersport
+@icon: 🏅
+@reihenfolge: 19
+
+= Philipp Lahm
+auch: Lahm
+wiki: en:Philipp Lahm
+- Ich bin nur 1,70 Meter groß.
+- Ich spielte fast meine ganze Karriere beim FC Bayern.
+- Ich war Turnierdirektor der Heim-EM 2024.
+- Ich konnte rechts und links in der Abwehr spielen.
+- Ich war Kapitän beim WM-Titel 2014.
+
+= Miroslav Klose
+auch: Klose
+wiki: en:Miroslav Klose
+- Ich wurde in Polen geboren.
+- Ich bin gelernter Zimmermann.
+- Nach meinen Toren schlug ich oft einen Salto.
+- Ich schoss 16 Tore bei Weltmeisterschaften – Rekord.
+- Ich bin der Rekordtorschütze der deutschen Nationalmannschaft.
+
+= Toni Kroos
+auch: Kroos
+wiki: en:Toni Kroos
+- Ich wurde in Greifswald geboren.
+- Ich gewann die Champions League fünfmal mit Real Madrid.
+- Ich habe einen Podcast mit meinem Bruder Felix.
+- Ich beendete meine Karriere nach der Heim-EM 2024.
+- Ich war bekannt für meine präzisen Pässe.
+
+= Robert Lewandowski
+auch: Lewandowski
+wiki: en:Robert Lewandowski
+- Ich spielte für Borussia Dortmund und den FC Bayern.
+- Ich schoss einmal fünf Tore in neun Minuten.
+- In einer Saison erzielte ich 41 Bundesliga-Tore – Rekord.
+- Ich wechselte 2022 zum FC Barcelona.
+- Ich bin Kapitän der polnischen Nationalmannschaft.
+
+= Alexandra Popp
+auch: Popp
+wiki: en:Alexandra Popp
+- Ich habe eine Ausbildung zur Tierpflegerin gemacht.
+- Ich spielte lange beim VfL Wolfsburg.
+- Ich wurde 2016 Olympiasiegerin.
+- Ich bin für meine Kopfballtore bekannt.
+- Ich war Kapitänin der deutschen Fußballnationalmannschaft der Frauen.
+
+= Timo Boll
+auch: Boll
+wiki: en:Timo Boll
+- Ich komme aus dem Odenwald.
+- Ich spiele mit links.
+- Ich war die Nummer eins der Weltrangliste.
+- In China bin ich ein Superstar.
+- Ich bin der bekannteste deutsche Tischtennisspieler.
+
+= Nico Rosberg
+auch: Rosberg
+wiki: en:Nico Rosberg
+- Mein Vater Keke war ebenfalls Formel-1-Weltmeister.
+- Mein Teamkollege bei Mercedes war Lewis Hamilton.
+- Ich wurde 2016 Weltmeister.
+- Wenige Tage nach dem Titel trat ich zurück.
+- Ich fuhr für Deutschland, bin aber in Wiesbaden geboren und in Monaco aufgewachsen.
+
+= Henry Maske
+auch: Maske
+wiki: en:Henry Maske
+- Ich bin in der DDR aufgewachsen.
+- Ich wurde 1988 Olympiasieger.
+- Mein Spitzname war „Gentleman“.
+- Mein Einlauflied war „Time to Say Goodbye“.
+- Ich war Box-Weltmeister im Halbschwergewicht.
+
+= Regina Halmich
+auch: Halmich
+wiki: en:Regina Halmich
+- Ich komme aus Karlsruhe.
+- Ich war jahrelang Weltmeisterin im Fliegengewicht.
+- In einem Show-Kampf brach ich Stefan Raab die Nase.
+- Ich gewann 54 meiner 56 Profikämpfe.
+- Ich bin die bekannteste deutsche Boxerin.
+
+= Maria Höfl-Riesch
+auch: Maria Riesch, Höfl-Riesch
+wiki: en:Maria Höfl-Riesch
+- Ich komme aus Garmisch-Partenkirchen.
+- Ich gewann dreimal olympisches Gold.
+- Ich gewann 2011 den Gesamtweltcup.
+- Meine beste Freundin war die Amerikanerin Lindsey Vonn.
+- Ich war Skirennläuferin.
+
+= Sven Hannawald
+auch: Hannawald
+wiki: en:Sven Hannawald
+- Ich wurde in Erlabrunn im Erzgebirge geboren.
+- 2002 gewann ich als Erster alle vier Springen der Vierschanzentournee.
+- Ich litt später an einem Burnout und sprach offen darüber.
+- Mein Teamkollege war Martin Schmitt.
+- Ich war Skispringer.
+
+= Kristin Otto
+auch: Otto
+wiki: en:Kristin Otto
+- Ich bin in Leipzig geboren.
+- Ich gewann 1988 in Seoul sechs Goldmedaillen.
+- So viele Olympiasiege bei einem Spiel hatte noch keine Frau.
+- Später wurde ich Sportjournalistin im ZDF.
+- Ich war Schwimmerin.
+
+= Laura Dahlmeier
+auch: Dahlmeier
+wiki: en:Laura Dahlmeier
+- Ich wuchs in Garmisch-Partenkirchen auf.
+- Bei der WM 2017 gewann ich fünfmal Gold.
+- Ich wurde 2018 Doppel-Olympiasiegerin.
+- Ich war leidenschaftliche Bergsteigerin.
+- Ich war eine der erfolgreichsten Biathletinnen.
