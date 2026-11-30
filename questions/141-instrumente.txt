@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Instrumentenkunde
+@beschreibung: Trompete, Saxofon, Schlagzeug, Dudelsack und Co.
+@icon: 🎺
+@reihenfolge: 141
+
+Wie viele Ventile hat eine klassische Trompete? | 3 | Ventile | Damit lassen sich alle Töne der Tonleiter spielen. | Einstellig. | Weniger als vier.
+Wie viele Meter Rohr hat eine Trompete ungefähr (ausgerollt)? | 1,4 | m | Gewickelt passt sie in einen kleinen Koffer. | Mehr als ein Meter. | Weniger als anderthalb Meter.
+Wie viele Meter Rohr hat eine Tuba ungefähr (ausgerollt)? | 5,5 | m | Das tiefste Blechblasinstrument im Orchester. | Mehr als fünf Meter. | Weniger als sechs Meter.
+In welchem Jahr ließ Adolphe Sax das Saxofon patentieren? | 1846 | | Obwohl aus Metall, zählt es zu den Holzblasinstrumenten. | Mitte des 19. Jahrhunderts. | Vier Jahre vor 1850.
+Wie viele Saiten hat ein Kontrabass meistens? | 4 | Saiten | Er ist rund zwei Meter groß. | Einstellig. | Weniger als fünf.
+Wie viele Pfeifen hat ein schottischer Dudelsack (Great Highland Bagpipe)? | 4 | Pfeifen | Drei Bordunpfeifen und eine Spielpfeife. | Einstellig. | Weniger als fünf.
+Wie viele Bassknöpfe hat ein großes Akkordeon? | 120 | Knöpfe | Daher spricht man von einem „120-Bass-Akkordeon“. | Dreistellig. | Mehr als 100.
+Wie viele Löcher hat eine klassische Blockflöte (inklusive Daumenloch)? | 8 | Löcher | Das meistgelernte Instrument an deutschen Grundschulen. | Einstellig. | Mehr als sieben.
+Wie viele Saiten hat ein Klavier ungefähr? | 230 | Saiten | Viele Töne werden von zwei oder drei Saiten gleichzeitig gespielt. | Dreistellig. | Mehr als 200.
+Wie viele Zentimeter lang ist eine Sopranblockflöte ungefähr? | 32 | cm | Die Bassblockflöte ist fast einen Meter lang. | Zweistellig. | Mehr als 30.
+In welchem Jahr baute Bartolomeo Cristofori ungefähr das erste Klavier (Pianoforte)? | 1700 | | Anders als das Cembalo konnte es laut und leise spielen – daher der Name. | Eine runde Jahreszahl. | Zu Beginn des 18. Jahrhunderts.
