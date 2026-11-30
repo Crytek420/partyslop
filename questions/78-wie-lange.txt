@@ -1,0 +1,31 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Wie lange dauert …?
+@beschreibung: Zeiten aus Küche, Reise, Natur und Rekorden
+@icon: ⏱️
+@reihenfolge: 78
+
+Wie viele Minuten müssen Spaghetti ungefähr kochen? | 9 | Minuten | Je nach Dicke 8 bis 11 Minuten – al dente etwas kürzer. | Einstellig. | Weniger als zehn Minuten.
+Wie viele Minuten muss ein Ei kochen, damit es hart ist? | 10 | Minuten | Wachsweich ist es nach etwa sechs Minuten. | Zweistellig. | Eine runde Zahl.
+Wie viele Minuten backt ein Brot (1 kg) ungefähr im Ofen? | 50 | Minuten | Ein Klopftest verrät, ob es fertig ist: Es klingt hohl. | Zweistellig. | Weniger als eine Stunde.
+Wie viele Stunden dauert ein Flug von Frankfurt nach New York ungefähr? | 8,5 | Stunden | Zurück geht es dank Rückenwind schneller. | Mehr als acht Stunden. | Weniger als neun Stunden.
+Wie viele Stunden dauert ein Flug von Frankfurt nach Mallorca ungefähr? | 2 | Stunden | Mallorca ist das beliebteste Ziel deutscher Urlauber. | Einstellig. | Weniger als drei Stunden.
+Wie viele Stunden dauert ein Flug von Frankfurt nach Tokio ungefähr? | 13 | Stunden | Wegen des Krieges in der Ukraine fliegen viele Airlines einen Umweg. | Zweistellig. | Mehr als zwölf Stunden.
+Wie viele Stunden braucht ein ICE ungefähr von Hamburg nach München? | 6 | Stunden | Mit dem Auto ist man ähnlich lange unterwegs. | Einstellig. | Mehr als fünf Stunden.
+Wie viele Tage brauchte Apollo 11 ungefähr für den Flug zum Mond? | 3 | Tage | Genau genommen etwa 76 Stunden. | Einstellig. | Weniger als vier Tage.
+Wie viele Monate würde ein Flug zum Mars mit heutiger Technik ungefähr dauern? | 7 | Monate | Je nach Stellung der Planeten sechs bis neun Monate. | Einstellig. | Mehr als ein halbes Jahr.
+Wie viele Tage dauerte die schnellste Weltumsegelung (Jules-Verne-Trophäe, 2017) ungefähr? | 41 | Tage | Mit einem Trimaran – Phileas Fogg brauchte im Roman noch 80 Tage. | Zweistellig. | Etwas mehr als 40 Tage.
+Wie viele Minuten brauchte Kelvin Kiptum für seinen Marathon-Weltrekord 2023 ungefähr? | 121 | Minuten | 2:00:35 Stunden in Chicago. | Etwas mehr als zwei Stunden. | Dreistellig.
+Wie viele Stunden fährt der Sieger der Tour de France insgesamt ungefähr? | 83 | Stunden | Verteilt auf drei Wochen. | Zweistellig. | Mehr als 80 Stunden.
+Wie viele Wochen dauert eine Schwangerschaft beim Menschen ungefähr? | 40 | Wochen | Gerechnet ab dem ersten Tag der letzten Periode. | Zweistellig. | Eine runde Zahl.
+Wie viele Monate dauert es ungefähr, bis ein Fingernagel komplett nachgewachsen ist? | 6 | Monate | Fußnägel brauchen etwa doppelt so lange. | Einstellig. | Ein halbes Jahr.
+Wie viele Tage braucht die menschliche Haut ungefähr, um sich komplett zu erneuern? | 28 | Tage | Mit dem Alter dauert es länger. | Zweistellig. | Etwa vier Wochen.
+Wie viele Sekunden braucht das Blut ungefähr für eine Runde durch den Körper? | 60 | Sekunden | Bei Anstrengung geht es deutlich schneller. | Zweistellig. | Etwa eine Minute.
+Wie viele Minuten dauert ein Kinofilm im Schnitt ungefähr? | 120 | Minuten | Filme werden in den letzten Jahrzehnten immer länger. | Dreistellig. | Etwa zwei Stunden.
+Wie viele Stunden dauert die Oscar-Verleihung im Fernsehen ungefähr? | 3,5 | Stunden | Die längste Show 2002 dauerte über vier Stunden. | Mehr als drei Stunden. | Weniger als vier Stunden.
+Wie viele Minuten dauert ein Fußballspiel inklusive Halbzeitpause ungefähr (ohne Nachspielzeit)? | 105 | Minuten | 90 Minuten Spielzeit plus 15 Minuten Pause. | Dreistellig. | Mehr als 100.
+Wie viele Stunden dauerte die längste Schachpartie bei einer Weltmeisterschaft ungefähr (Carlsen gegen Nepomnjaschtschi, 2021)? | 8 | Stunden | 136 Züge – Rekord in der WM-Geschichte. | Einstellig. | Fast so lang wie ein ganzer Arbeitstag.
+Wie viele Jahre dauert es ungefähr, bis ein Zentimeter Humusboden entsteht? | 100 | Jahre | Deshalb ist fruchtbarer Boden so wertvoll. | Dreistellig. | Eine runde Zahl.
+Wie viele Jahre braucht ein Stalagmit ungefähr für einen Meter (bei 0,1 mm pro Jahr)? | 10000 | Jahre | Tropfsteine wachsen extrem langsam. | Fünfstellig. | Eine runde Zahl.
+Wie viele Minuten braucht ein Mensch im Schnitt zum Duschen ungefähr? | 8 | Minuten | Pro Minute fließen rund zehn Liter Wasser. | Einstellig. | Weniger als zehn Minuten.
+Wie viele Minuten pro Tag verbringen Menschen in Deutschland im Schnitt ungefähr mit Essen? | 100 | Minuten | Inklusive aller Mahlzeiten. | Dreistellig. | Eine runde Zahl.
+Wie viele Sekunden dauert der Bezug eines Espressos idealerweise ungefähr? | 25 | Sekunden | Zwischen 20 und 30 Sekunden ist ideal. | Zweistellig. | Weniger als 30.
