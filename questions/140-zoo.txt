@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ab in den Zoo!
+@beschreibung: Zoos, Tierparks, Aquarien und ihre berühmten Bewohner
+@icon: 🦒
+@reihenfolge: 140
+
+Wie viele Zoos und Tierparks gibt es in Deutschland ungefähr? | 850 | Zoos und Tierparks | Inklusive Wildparks und Vogelparks. | Dreistellig. | Weniger als 900.
+In welchem Jahr eröffnete der Tiergarten Schönbrunn in Wien – der älteste noch bestehende Zoo der Welt? | 1752 | | Ursprünglich eine kaiserliche Menagerie. | Mitte des 18. Jahrhunderts. | Zwei Jahre nach 1750.
+In welchem Jahr eröffnete Carl Hagenbeck seinen Tierpark in Hamburg? | 1907 | | Der erste Zoo mit Freigehegen ohne Gitter. | Anfang des 20. Jahrhunderts. | Ein Jahr vor dem Kaffeefilter.
+In welchem Jahr wurde der Eisbär Knut im Berliner Zoo geboren? | 2006 | | Er löste eine weltweite „Knutmania“ aus. | Mitte der 2000er. | Im Jahr der Fußball-WM in Deutschland.
+Wie viele Besucher hat der Zoo Berlin ungefähr pro Jahr (in Millionen, mit Aquarium)? | 3,5 | Millionen | Einer der meistbesuchten Zoos Europas. | Mehr als drei Millionen. | Weniger als vier Millionen.
+Wie viele Liter Wasser fasst das größte Becken im Georgia Aquarium (USA) ungefähr (in Millionen)? | 24 | Millionen Liter | Dort schwimmen sogar Walhaie. | Zweistellig. | Zwei Dutzend.
+Wie viele Kilogramm Futter frisst ein Elefant ungefähr pro Tag? | 150 | kg | Dafür ist er bis zu 18 Stunden am Tag mit Fressen beschäftigt. | Dreistellig. | Mehr als 100.
+Wie viele Jahre wurde der Gorilla „Fatou“ im Berliner Zoo alt (Stand 2025)? | 68 | Jahre | Der älteste Gorilla der Welt. | Zweistellig. | Mehr als 65.
+In welchem Jahr kamen die ersten Pandas als Geschenk Chinas in den Berliner Zoo? | 1980 | | Damals hießen sie Bao Bao und Tjen Tjen. | Eine runde Jahreszahl. | Zehn Jahre vor der Wiedervereinigung.
+Wie viele Gramm wog Eisbär Knut bei seiner Geburt ungefähr? | 810 | g | Seine Mutter nahm ihn nicht an – ein Tierpfleger zog ihn mit der Flasche auf. | Dreistellig. | Weniger als ein Kilogramm.
+Wie viele Jahre wurde Eisbär Knut alt? | 4 | Jahre | Er starb 2011 an einer Gehirnentzündung. | Einstellig. | Weniger als fünf.
