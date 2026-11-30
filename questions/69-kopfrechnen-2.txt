@@ -1,0 +1,35 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kopfrechnen für Fortgeschrittene
+@beschreibung: Rechnen, schätzen, knobeln – Taschenrechner verboten!
+@icon: 🧠
+@reihenfolge: 69
+
+Wie viel ist 13 × 13? | 169 | | Die Quadratzahl von 13. | Dreistellig. | Weniger als 200.
+Wie viel ist 125 × 8? | 1000 | | Ein Achtel von 1.000 ist 125. | Vierstellig. | Eine runde Zahl.
+Wie viel ist 999 + 999? | 1998 | | Zwei mal 1.000, minus zwei. | Vierstellig. | Knapp unter 2.000.
+Wie viel ist 1.001 × 7? | 7007 | | Trick: Jede dreistellige Zahl mal 1.001 wiederholt sich. | Vierstellig. | Mehr als 7.000.
+Wie viel ist 3 hoch 5? | 243 | | 3 × 3 × 3 × 3 × 3. | Dreistellig. | Weniger als 250.
+Wie viel ist 5 hoch 4? | 625 | | 25 × 25. | Dreistellig. | Mehr als 600.
+Wie viel ist 7 × 8 × 9? | 504 | | 56 × 9. | Dreistellig. | Etwas mehr als 500.
+Wie viel ist die Hälfte von einem Viertel von 1.000? | 125 | | Ein Achtel von 1.000. | Dreistellig. | Ein Achtel.
+Wie viel ist 20 Prozent von 20 Prozent von 1.000? | 40 | | 20 % von 1.000 sind 200, davon 20 % sind 40. | Zweistellig. | Eine runde Zahl.
+Wie viel kostet ein Artikel für 80 Euro nach 25 Prozent Rabatt? | 60 | € | Ein Viertel von 80 ist 20. | Zweistellig. | Eine runde Zahl.
+Ein Preis steigt um 50 Prozent und fällt dann um 50 Prozent. Wie viel Prozent des Ursprungspreises bleiben übrig? | 75 | % | 100 → 150 → 75. | Weniger als 100 Prozent. | Drei Viertel.
+Wie viele Tage sind 1.000 Stunden ungefähr? | 41,7 | Tage | Etwas weniger als sechs Wochen. | Mehr als 40 Tage. | Weniger als 42 Tage.
+Wie viele Wochen sind 1.000 Tage ungefähr? | 143 | Wochen | Fast drei Jahre. | Dreistellig. | Weniger als 150.
+Wie viele Sekunden hat eine Woche? | 604800 | Sekunden | 7 × 86.400. | Sechsstellig. | Mehr als 600.000.
+Wie viele Herzschläge hat ein Mensch mit Puls 70 an einem Tag ungefähr? | 100800 | Schläge | 70 × 60 × 24. | Sechsstellig. | Etwas mehr als 100.000.
+Wie viele Ecken hat ein Würfel? | 8 | Ecken | Dazu kommen 12 Kanten und 6 Flächen. | Einstellig. | Mehr als sechs.
+Wie viele Flächen hat eine Pyramide mit quadratischer Grundfläche (inklusive Boden)? | 5 | Flächen | Vier Dreiecke und ein Quadrat. | Einstellig. | Weniger als sechs.
+Wie viele Diagonalen hat ein Achteck? | 20 | Diagonalen | n × (n − 3) ÷ 2 = 8 × 5 ÷ 2. | Zweistellig. | Eine runde Zahl.
+Wie viele Quadrate (aller Größen) gibt es auf einem Schachbrett? | 204 | Quadrate | 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1. | Dreistellig. | Mehr als 200.
+Wie viele Rechtecke kann man auf einem 2×2-Raster ungefähr finden (inklusive Quadrate)? | 9 | Rechtecke | Vier kleine, vier halbe und ein großes. | Einstellig. | Weniger als zehn.
+Wie viele Mal schlägt eine Kuckucksuhr an einem Tag, wenn sie jede volle Stunde die Stundenzahl ruft (12-Stunden-Uhr)? | 156 | Rufe | Zweimal 1 + 2 + … + 12 = 2 × 78. | Dreistellig. | Weniger als 200.
+Wie viele Mal decken sich der Stunden- und der Minutenzeiger einer Uhr an einem Tag? | 22 | Mal | Nicht 24 – zwischen 11 und 1 Uhr gibt es nur ein Treffen. | Zweistellig. | Weniger als 24.
+Wie viele Geburtstagskerzen braucht man insgesamt, wenn man vom 1. bis zum 50. Geburtstag jedes Jahr so viele Kerzen anzündet, wie man alt ist? | 1275 | Kerzen | Die Summe der Zahlen von 1 bis 50. | Vierstellig. | Mehr als 1.000.
+Wie viele Mal muss man ein Blatt Papier ungefähr falten, damit es bis zum Mond reicht (rein rechnerisch)? | 42 | Mal | Jedes Falten verdoppelt die Dicke. | Zweistellig. | Weniger als 50.
+Wie viele Reiskörner liegen auf dem letzten Feld des Schachbretts, wenn man mit einem Korn beginnt und jedes Feld verdoppelt (2 hoch 63, in Trillionen)? | 9,2 | Trillionen | Mehr Reis, als jemals auf der Erde geerntet wurde. | Einstellig, in Trillionen. | Mehr als neun Trillionen.
+Wie viele Nullen hat eine Trillion? | 18 | Nullen | Im Englischen heißt sie „quintillion“. | Zweistellig. | Mehr als 15.
+Wie viele Nullen hat ein Googol? | 100 | Nullen | Davon leitet sich der Name „Google“ ab. | Dreistellig. | Eine runde Zahl.
+Wie viele Würfelwürfe braucht man im Schnitt, bis man eine Sechs würfelt? | 6 | Würfe | Bei Wahrscheinlichkeit 1/6 im Schnitt sechs Versuche. | Einstellig. | Genauso viele wie Augen auf dem Würfel.
+Wie viele Kilometer fährt ein Auto mit 7 Litern Verbrauch auf 100 km mit einer 56-Liter-Tankfüllung? | 800 | km | 56 ÷ 7 × 100. | Dreistellig. | Eine runde Zahl.
