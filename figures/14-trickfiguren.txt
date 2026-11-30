@@ -1,0 +1,198 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Trick, Puppe & Pixel
+@beschreibung: Zeichentrick-, Puppen- und Videospielfiguren
+@icon: 🧸
+@reihenfolge: 14
+
+= Popeye
+wiki: en:Popeye
+- Ich bin Seemann und rauche Pfeife.
+- Meine Freundin heißt Olivia.
+- Mein Rivale ist der bärtige Bluto.
+- Ich habe riesige Unterarme mit Anker-Tattoos.
+- Wenn ich Spinat esse, werde ich superstark.
+
+= Bart Simpson
+auch: Bart
+wiki: en:Bart Simpson
+- Ich gehe in die vierte Klasse der Springfield-Grundschule.
+- Ich fahre gern Skateboard.
+- Mein Name ist ein Anagramm von „Brat“ (Göre).
+- Mein Spruch: „Ay, caramba!“
+- Ich bin der freche Sohn von Homer und Marge.
+
+= Patrick Star
+auch: Patrick
+wiki: en:Patrick Star
+- Ich wohne unter einem Stein.
+- Ich trage eine Badehose mit Blumen.
+- Ich bin nicht besonders schlau, aber ein treuer Freund.
+- Ich bin rosa und habe fünf Arme.
+- Ich bin der beste Freund von SpongeBob.
+
+= Scooby-Doo
+auch: Scooby
+wiki: en:Scooby-Doo (character)
+- Ich bin eine Deutsche Dogge.
+- Ich fahre mit meinen Freunden in einem bunten Van herum.
+- Ich bin ziemlich ängstlich, aber verfressen.
+- Für einen Hundekeks mache ich alles.
+- Mein bester Freund heißt Shaggy – zusammen lösen wir Kriminalfälle.
+
+= Fred Feuerstein
+auch: Fred
+wiki: en:Fred Flintstone
+- Ich wohne in Steintal.
+- Ich arbeite in einem Steinbruch.
+- Mein Auto fahre ich mit den Füßen.
+- Meine Frau heißt Wilma.
+- „Yabba Dabba Doo!“
+
+= Wickie
+wiki: en:Vicky the Viking
+- Ich bin der Sohn des Häuptlings Halvar.
+- Ich wohne im Dorf Flake.
+- Ich bin klein und eigentlich ängstlich.
+- Wenn ich mir die Nase reibe, habe ich eine Idee.
+- Ich bin ein kleiner Wikinger.
+
+= Benjamin Blümchen
+auch: Benjamin
+wiki: de:Benjamin Blümchen
+- Ich wohne im Zoo von Neustadt.
+- Mein bester Freund heißt Otto.
+- Ich habe schon fast jeden Beruf ausprobiert.
+- Ich esse am liebsten Zuckerstückchen.
+- „Törööö!“ – ich bin ein sprechender Elefant.
+
+= Bibi Blocksberg
+auch: Bibi
+wiki: de:Bibi Blocksberg
+- Mein Besen heißt Kartoffelbrei.
+- Meine Mutter heißt Barbara.
+- Ich wohne in Neustadt.
+- Mein Zauberspruch beginnt mit „Eene meene …“
+- Ich bin eine kleine Hexe.
+
+= Das Sams
+auch: Sams
+wiki: de:Sams
+- Ich habe rote Haare wie Borsten.
+- Ich kam an einem Samstag zu Herrn Taschenbier.
+- Ich habe blaue Punkte im Gesicht – Wunschpunkte.
+- Ich nenne Herrn Taschenbier „Papa“.
+- Ich reime ständig und trage einen Taucheranzug.
+
+= Kermit
+auch: Kermit der Frosch
+wiki: en:Kermit the Frog
+- Ich leite eine große Theatershow.
+- Mein Erfinder war Jim Henson.
+- Eine Schweinedame ist in mich verliebt.
+- „Es ist nicht leicht, grün zu sein.“
+- Ich bin der grüne Frosch der Muppets.
+
+= Miss Piggy
+auch: Piggy
+wiki: en:Miss Piggy
+- Ich bin ein Star – zumindest finde ich das.
+- Ich beherrsche Karate.
+- Ich spreche gern Französisch.
+- Ich bin unsterblich in einen Frosch verliebt.
+- Ich bin die blonde Schweinedame der Muppets.
+
+= Ernie
+wiki: en:Ernie (Sesame Street)
+- Ich wohne mit meinem besten Freund in einer Kellerwohnung.
+- Ich bade gern mit meiner Quietscheente.
+- Ich habe ein orangefarbenes Gesicht und ein gestreiftes Hemd.
+- Mein Mitbewohner sammelt Büroklammern.
+- Mein bester Freund ist Bert.
+
+= Krümelmonster
+auch: Kruemelmonster
+wiki: en:Cookie Monster
+- Ich bin blau und zottelig.
+- Meine Augen kullern hin und her.
+- Inzwischen esse ich auch Gemüse – manchmal.
+- Ich esse nicht ordentlich, sondern krümele überall herum.
+- „Kekse!“ – ich lebe in der Sesamstraße.
+
+= Bob der Baumeister
+auch: Bob
+wiki: en:Bob the Builder
+- Mein bester Freund ist der Bagger Baggi.
+- Meine Kollegin heißt Wendy.
+- Ich trage einen gelben Helm und Latzhose.
+- „Yo, wir schaffen das!“
+- Ich bin ein Bauarbeiter aus einer Kinderserie.
+
+= Peppa Wutz
+auch: Peppa, Peppa Pig
+wiki: en:Peppa Pig (character)
+- Mein kleiner Bruder heißt Schorsch.
+- Ich springe am liebsten in Matschpfützen.
+- Mein Papa ist Papa Wutz.
+- Ich bin rosa und grunze.
+- Ich bin ein kleines Schwein aus einer britischen Kinderserie.
+
+= Sonic
+auch: Sonic the Hedgehog
+wiki: en:Sonic the Hedgehog (character)
+- Ich trage rote Schuhe.
+- Ich sammle goldene Ringe.
+- Mein Erzfeind ist Dr. Eggman.
+- Ich bin blau und extrem schnell.
+- Ich bin der Igel von Sega.
+
+= Luigi
+wiki: en:Luigi
+- Ich bin größer als mein Bruder.
+- Ich trage eine grüne Mütze mit einem L darauf.
+- In einem eigenen Spiel jage ich Geister mit einem Staubsauger.
+- Ich bin Klempner.
+- Ich bin der Bruder von Mario.
+
+= Bowser
+auch: King Koopa, Koopa
+wiki: en:Bowser (character)
+- Ich habe einen stacheligen Panzer.
+- Ich herrsche über eine Armee aus Schildkröten.
+- Ich speie Feuer.
+- Ich entführe ständig Prinzessin Peach.
+- Ich bin der Erzfeind von Mario.
+
+= Donkey Kong
+auch: DK
+wiki: en:Donkey Kong (character)
+- Ich trage eine rote Krawatte mit meinen Initialen.
+- Ich liebe Bananen.
+- Ich warf im ersten Spiel Fässer auf einen Klempner.
+- Mein Neffe heißt Diddy.
+- Ich bin ein großer Gorilla von Nintendo.
+
+= Link
+wiki: en:Link (The Legend of Zelda)
+- Ich spreche fast nie ein Wort.
+- Ich trage eine grüne Mütze und eine grüne Tunika.
+- Mein Schwert heißt Master-Schwert.
+- Viele verwechseln mich mit der Prinzessin, nach der mein Spiel benannt ist.
+- Ich bin der Held aus „The Legend of Zelda“.
+
+= Pac-Man
+auch: Pacman
+wiki: en:Pac-Man (character)
+- Ich erschien 1980 in Spielhallen.
+- Meine Gegner heißen Blinky, Pinky, Inky und Clyde.
+- Kraftpillen machen mich kurz unbesiegbar.
+- Ich fresse Punkte in einem Labyrinth.
+- Ich bin gelb, rund und habe einen großen Mund.
+
+= Odie
+auch: Odie
+wiki: en:Odie
+- Ich bin ein gelber Hund mit langen Ohren.
+- Meine Zunge hängt ständig heraus.
+- Ein fauler Kater schubst mich oft vom Tisch.
+- Ich bin ziemlich einfältig, aber immer gut gelaunt.
+- Ich wohne bei Jon und Garfield.
