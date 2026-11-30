@@ -1,0 +1,46 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Lebensjahre
+@beschreibung: Wie alt wurden berühmte Menschen?
+@icon: 🕯️
+@reihenfolge: 65
+
+Wie alt wurde Albert Einstein? | 76 | Jahre | Er starb 1955 in Princeton. | Älter als 70. | Weniger als 80.
+Wie alt wurde Elvis Presley? | 42 | Jahre | Er starb 1977 in Graceland. | Älter als 40. | Weniger als 45.
+Wie alt wurde Freddie Mercury? | 45 | Jahre | Er starb 1991, einen Tag nachdem er seine Krankheit öffentlich gemacht hatte. | Älter als 40. | Weniger als 50.
+Wie alt wurde Michael Jackson? | 50 | Jahre | Er starb 2009 kurz vor einer großen Comeback-Tour. | Eine runde Zahl. | Ein halbes Jahrhundert.
+Wie alt wurde Marilyn Monroe? | 36 | Jahre | Sie starb 1962 in Los Angeles. | Älter als 35. | Weniger als 40.
+Wie alt wurde Prinzessin Diana? | 36 | Jahre | Sie starb 1997 bei einem Autounfall in Paris. | Älter als 35. | Weniger als 40.
+Wie alt wurde Queen Elizabeth II.? | 96 | Jahre | Sie starb 2022 auf Schloss Balmoral. | Älter als 95. | Weniger als 100.
+Wie alt wurde Pablo Picasso? | 91 | Jahre | Er malte bis kurz vor seinem Tod 1973. | Älter als 90. | Weniger als 95.
+Wie alt wurde Ludwig van Beethoven? | 56 | Jahre | In seinen letzten Jahren war er fast völlig taub. | Älter als 50. | Weniger als 60.
+Wie alt wurde Franz Schubert? | 31 | Jahre | Trotzdem hinterließ er über 600 Lieder. | Älter als 30. | Weniger als 35.
+Wie alt wurde Vincent van Gogh? | 37 | Jahre | Sein künstlerisches Werk entstand in nur zehn Jahren. | Älter als 35. | Weniger als 40.
+Wie alt wurde Jimi Hendrix? | 27 | Jahre | Wie Janis Joplin, Jim Morrison, Kurt Cobain und Amy Winehouse – der „Club 27“. | Weniger als 30. | Mehr als 25.
+Wie alt wurde James Dean? | 24 | Jahre | Er starb 1955 bei einem Autounfall – nach nur drei großen Filmen. | Weniger als 25. | Zwei Dutzend.
+Wie alt wurde Heath Ledger? | 28 | Jahre | Seinen Oscar für den Joker bekam er nach seinem Tod. | Weniger als 30. | Mehr als 25.
+Wie alt wurde Whitney Houston? | 48 | Jahre | Sie starb 2012 am Abend vor den Grammys. | Weniger als 50. | Mehr als 45.
+Wie alt wurde David Bowie? | 69 | Jahre | Zwei Tage vorher erschien sein letztes Album „Blackstar“. | Weniger als 70. | Mehr als 65.
+Wie alt wurde Karl Lagerfeld? | 85 | Jahre | Sein genaues Geburtsjahr hielt er lange geheim. | Älter als 80. | Weniger als 90.
+Wie alt wurde Helmut Schmidt? | 96 | Jahre | Er rauchte bis zuletzt. | Älter als 95. | Weniger als 100.
+Wie alt wurde Nelson Mandela? | 95 | Jahre | Er starb 2013 in Johannesburg. | Älter als 90. | Weniger als 100.
+Wie alt wurde Martin Luther King? | 39 | Jahre | Er wurde 1968 in Memphis erschossen. | Weniger als 40. | Mehr als 35.
+Wie alt wurde John Lennon? | 40 | Jahre | Er wurde 1980 in New York erschossen. | Eine runde Zahl. | Er wurde nicht älter als Kennedy (46).
+Wie alt wurde John F. Kennedy? | 46 | Jahre | Er war der jüngste gewählte US-Präsident. | Älter als 45. | Weniger als 50.
+Wie alt wurde Abraham Lincoln? | 56 | Jahre | Er wurde 1865 im Theater erschossen. | Älter als 50. | Weniger als 60.
+Wie alt wurde Napoleon Bonaparte? | 51 | Jahre | Er starb 1821 im Exil auf St. Helena. | Älter als 50. | Weniger als 55.
+Wie alt wurde Mutter Teresa? | 87 | Jahre | Sie starb 1997 in Kalkutta – wenige Tage nach Diana. | Älter als 85. | Weniger als 90.
+Wie alt wurde Papst Franziskus? | 88 | Jahre | Er starb am Ostermontag 2025. | Älter als 85. | Weniger als 90.
+Wie alt wurde Stephen Hawking? | 76 | Jahre | Ärzte hatten ihm nach der Diagnose nur wenige Jahre gegeben. | Älter als 70. | Weniger als 80.
+Wie alt wurde Marie Curie? | 66 | Jahre | Sie starb an den Folgen der radioaktiven Strahlung. | Älter als 60. | Weniger als 70.
+Wie alt wurde Charles Darwin? | 73 | Jahre | Er ist in der Westminster Abbey begraben. | Älter als 70. | Weniger als 75.
+Wie alt wurde Isaac Newton? | 84 | Jahre | Er starb 1727 in London. | Älter als 80. | Weniger als 85.
+Wie alt wurde Leonardo da Vinci? | 67 | Jahre | Er starb 1519 in Frankreich. | Älter als 65. | Weniger als 70.
+Wie alt wurde Michelangelo? | 88 | Jahre | Für seine Zeit ein biblisches Alter. | Älter als 85. | Weniger als 90.
+Wie alt wurde William Shakespeare? | 52 | Jahre | Angeblich starb er an seinem Geburtstag. | Älter als 50. | Weniger als 55.
+Wie alt wurde Loriot? | 87 | Jahre | Vicco von Bülow starb 2011 am Starnberger See. | Älter als 85. | Weniger als 90.
+Wie alt wurde Bud Spencer? | 86 | Jahre | Er war auch Olympia-Schwimmer für Italien. | Älter als 85. | Weniger als 90.
+Wie alt wurde Diego Maradona? | 60 | Jahre | Er starb 2020 – Argentinien rief drei Tage Staatstrauer aus. | Eine runde Zahl. | Zweistellig.
+Wie alt wurde Pelé? | 82 | Jahre | Er starb 2022 in São Paulo. | Älter als 80. | Weniger als 85.
+Wie alt wurde Franz Beckenbauer? | 78 | Jahre | Er starb im Januar 2024. | Älter als 75. | Weniger als 80.
+Wie alt wurde Gerd Müller? | 75 | Jahre | Der „Bomber der Nation“ starb 2021. | Älter als 70. | Weniger als 80.
+Wie alt wurde Kobe Bryant? | 41 | Jahre | Er starb 2020 mit seiner Tochter bei einem Hubschrauberabsturz. | Älter als 40. | Weniger als 45.
