@@ -1,0 +1,47 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Rechenkünstler
+@beschreibung: Zahlen, Zeit und Kopfrechnen ohne Taschenrechner
+@icon: 🧮
+@reihenfolge: 23
+
+Wie viele Sekunden hat ein Tag? | 86400 | Sekunden | 24 × 60 × 60. | Fünfstellig. | Mehr als 80.000.
+Wie viele Minuten hat eine Woche? | 10080 | Minuten | 7 × 24 × 60. | Fünfstellig. | Knapp über 10.000.
+Wie viele Stunden hat ein normales Jahr? | 8760 | Stunden | 365 × 24 – im Schaltjahr sind es 8.784. | Vierstellig. | Weniger als 9.000.
+Wie viele Sekunden hat ein Jahr ungefähr (in Millionen)? | 31,5 | Millionen | Genau sind es 31.536.000 Sekunden. | Mehr als 30 Millionen. | Weniger als 32 Millionen.
+Wie viele Jahre dauert es ungefähr, bis eine Milliarde Sekunden vergangen sind? | 31,7 | Jahre | Eine Million Sekunden sind dagegen nur gut elf Tage. | Mehr als 30 Jahre. | Weniger als 32 Jahre.
+Wie viele Tage dauert es, bis eine Million Sekunden vergangen sind (ungefähr)? | 11,6 | Tage | Eine Milliarde Sekunden dauert knapp 32 Jahre. | Weniger als zwei Wochen. | Mehr als elf Tage.
+Wie viele Wochen hat ein Jahr? | 52 | Wochen | Plus ein Tag – im Schaltjahr plus zwei Tage. | Mehr als 50. | Zweistellig.
+Wie viele Tage hat ein Schaltjahr? | 366 | Tage | Der 29. Februar ist der Extratag. | Ein Tag mehr als sonst. | Dreistellig.
+Wie viele Schaltjahre gibt es in einem Jahrhundert normalerweise? | 24 | Schaltjahre | Volle Jahrhunderte sind nur Schaltjahre, wenn sie durch 400 teilbar sind (wie 2000). | Nicht ganz 25. | Zwei Dutzend.
+Wie viele Freitage, der 13., kann es in einem Jahr höchstens geben? | 3 | Tage | Mindestens gibt es jedes Jahr einen. | Einstellig. | Weniger als vier.
+Wie viele verschiedene Kombinationen gibt es beim Lotto 6 aus 49 (in Millionen)? | 14 | Millionen | Genau 13.983.816 – ohne Superzahl. | Zweistellig, in Millionen. | Mehr als 13 Millionen.
+Wie viele Möglichkeiten gibt es, einen vierstelligen Zahlen-PIN zu wählen? | 10000 | PINs | Von 0000 bis 9999. | Fünfstellig. | Eine Zehnerpotenz.
+Wie viele Ziffern hat eine Billion? | 13 | Ziffern | Eine 1 mit zwölf Nullen. | Zwölf Nullen plus die Eins. | Zweistellig.
+Wie viele Nullen hat eine Milliarde? | 9 | Nullen | Im Englischen heißt sie „billion“. | Einstellig. | Drei mehr als eine Million.
+Wie viele Millionen sind eine Billion? | 1000000 | Millionen | Eine Billion ist eine Million Millionen. | Eine Million Millionen. | Siebenstellig.
+Wie viel ist 2 hoch 10? | 1024 | | Deshalb hat ein Kilobyte oft 1.024 Byte. | Etwas mehr als 1.000. | Vierstellig.
+Wie viel ist 2 hoch 20 (ungefähr in Millionen)? | 1,05 | Millionen | Genau 1.048.576. | Etwas mehr als eine Million. | Weniger als 1,1 Millionen.
+Wie viel ist 11 × 11 × 11? | 1331 | | Elf hoch drei. | Vierstellig. | Weniger als 1.500.
+Wie viele Primzahlen gibt es unter 100? | 25 | Primzahlen | Von 2 bis 97. | Ein Viertel der Zahlen bis 100. | Zweistellig.
+Wie viel ist die Summe aller Zahlen von 1 bis 100? | 5050 | | Der junge Carl Friedrich Gauß soll das als Schüler blitzschnell gerechnet haben. | Vierstellig. | Mehr als 5.000.
+Wie viele Diagonalen hat ein Sechseck? | 9 | Diagonalen | Allgemein: n × (n − 3) ÷ 2. | Einstellig. | Mehr als sechs.
+Wie viele Grad ergeben alle Innenwinkel eines Dreiecks zusammen? | 180 | Grad | Egal, wie das Dreieck aussieht. | Ein halber Kreis. | Dreistellig.
+Wie viele Grad ergeben alle Innenwinkel eines Sechsecks zusammen? | 720 | Grad | Viermal 180 Grad. | Zwei volle Kreise. | Dreistellig.
+Wie viele Kanten hat ein Würfel? | 12 | Kanten | Dazu kommen acht Ecken und sechs Flächen. | Mehr als Ecken (8). | Ein Dutzend.
+Wie viele Flächen hat ein Ikosaeder (zum Beispiel ein 20-seitiger Würfel)? | 20 | Flächen | Bekannt aus Rollenspielen als W20. | Steckt im Namen des Rollenspielwürfels. | Zweistellig.
+Wie viele Felder hat ein Fußball (klassisch, aus Fünf- und Sechsecken)? | 32 | Felder | 12 Fünfecke und 20 Sechsecke. | 12 Fünfecke plus 20 Sechsecke. | Mehr als 30.
+Wie viele Nachkommastellen von Pi kennt man ungefähr (Rekord 2025, in Billionen)? | 300 | Billionen | Für die meisten Berechnungen reichen 15 Stellen völlig aus. | Dreistellig. | Eine runde Zahl.
+Wie viel ist Pi auf zwei Nachkommastellen gerundet? | 3,14 | | Der Pi-Tag wird am 14. März gefeiert (3/14). | Etwas mehr als drei. | Weniger als 3,2.
+Wie viel ist die Wurzel aus 2 auf zwei Nachkommastellen? | 1,41 | | Ein DIN-A4-Blatt hat genau dieses Seitenverhältnis. | Mehr als 1,4. | Weniger als 1,5.
+Wie viel ist der Goldene Schnitt (Phi) auf zwei Nachkommastellen? | 1,62 | | Er gilt als besonders harmonisches Verhältnis. | Mehr als 1,6. | Weniger als 1,7.
+Wie viele Kombinationen hat ein 3×3-Zauberwürfel (in Trillionen)? | 43 | Trillionen | Genau 43.252.003.274.489.856.000 Stellungen. | Zweistellig, in Trillionen. | Mehr als 40.
+Wie viele Züge braucht man höchstens, um jeden Zauberwürfel zu lösen („Gottes Zahl“)? | 20 | Züge | 2010 mit Hilfe von Google-Rechnern bewiesen. | Zweistellig. | Eine runde Zahl.
+Wie viele Sekunden dauerte der Weltrekord im Lösen eines Zauberwürfels (Xuanyi Geng, 2025)? | 3,05 | Sekunden | Schneller, als man „Zauberwürfel“ sagen kann. | Weniger als vier Sekunden. | Etwas mehr als drei.
+Wie viele Zahlen zählt man auf einem Roulette-Kessel (europäisch)? | 37 | Felder | 1 bis 36 plus die grüne Null. | Mehr als 36. | Weniger als 40.
+Wie viel ergeben alle Zahlen auf einem Roulette-Kessel zusammengezählt? | 666 | | Daher wird Roulette auch „Spiel des Teufels“ genannt. | Dreistellig. | Eine berüchtigte Zahl.
+Wie viele Karten hat ein Pokerblatt (französisches Blatt ohne Joker)? | 52 | Karten | Vier Farben mit je 13 Karten. | Vier mal 13. | Mehr als 50.
+Wie viele verschiedene Pokerhände mit fünf Karten gibt es (in Millionen)? | 2,6 | Millionen | Genau 2.598.960. | Mehr als zwei Millionen. | Weniger als drei Millionen.
+Wie viele Royal Flushs gibt es unter allen Pokerhänden? | 4 | Hände | Einer pro Farbe. | Einstellig. | Genauso viele wie Farben.
+Wie viele Sekunden hat eine Stunde? | 3600 | Sekunden | 60 × 60. | Vierstellig. | Mehr als 3.000.
+Wie viele Tage dauert ein Mondmonat (von Neumond zu Neumond) ungefähr? | 29,5 | Tage | Deshalb gibt es im Jahr manchmal zwei Vollmonde in einem Monat. | Weniger als 30 Tage. | Mehr als 29 Tage.
+Wie viele Vollmonde gibt es ungefähr pro Jahr? | 12,4 | Vollmonde | Deshalb gibt es alle zwei bis drei Jahre einen 13. Vollmond. | Etwas mehr als zwölf. | Weniger als 13.

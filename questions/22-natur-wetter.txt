@@ -1,0 +1,44 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Wind & Wetter
+@beschreibung: Pflanzen, Wälder, Wetter und Klima
+@icon: 🌦️
+@reihenfolge: 22
+
+Wie viele Meter hoch ist der höchste Baum der Welt, der Küstenmammutbaum „Hyperion“, ungefähr? | 116 | m | Sein genauer Standort in Kalifornien wird geheim gehalten. | Höher als die Freiheitsstatue mit Sockel (93 m). | Mehr als 110 Meter.
+Wie viele Jahre alt ist die älteste bekannte Kiefer der Welt („Methuselah“) ungefähr? | 4800 | Jahre | Eine Langlebige Kiefer in den White Mountains in Kalifornien. | Älter als die Pyramiden von Gizeh. | Fast 5.000 Jahre.
+Wie viele Bäume gibt es auf der Erde ungefähr (in Milliarden)? | 3000 | Milliarden | Laut einer Studie von 2015 – etwa 400 pro Mensch. | Rund 400 Bäume pro Mensch. | Vierstellig, in Milliarden.
+Wie viele Bäume gibt es in Deutschland ungefähr (in Milliarden)? | 90 | Milliarden | Laut Bundeswaldinventur – etwa 1.000 pro Einwohner. | Etwa 1.000 pro Einwohner. | Zweistellig, in Milliarden.
+Wie viel Prozent der Fläche Deutschlands sind ungefähr mit Wald bedeckt? | 32 | % | Am meisten Wald hat Rheinland-Pfalz (prozentual). | Etwa ein Drittel. | Mehr als 30 Prozent.
+Wie viele Liter Wasser verdunstet eine große Buche an einem heißen Sommertag ungefähr? | 400 | Liter | Wälder kühlen so ihre Umgebung. | Mehr als drei Badewannen voll. | Dreistellig.
+Wie viele Pflanzenarten gibt es auf der Erde ungefähr (bekannte Arten)? | 390000 | Arten | Jedes Jahr werden etwa 2.000 neue entdeckt. | Sechsstellig. | Weniger als 400.000.
+Wie viele Insektenarten sind ungefähr bekannt (in Millionen)? | 1 | Million | Geschätzt gibt es aber bis zu zehnmal so viele. | Einstellig, in Millionen. | Eine runde Zahl.
+Wie viele Käferarten sind ungefähr bekannt? | 400000 | Arten | Jedes vierte bekannte Tier ist ein Käfer. | Sechsstellig. | Fast eine halbe Million.
+Wie viele Vogelarten gibt es auf der Welt ungefähr? | 11000 | Arten | In Deutschland brüten rund 300 Arten. | Fünfstellig. | Mehr als 10.000.
+Wie viele Säugetierarten gibt es ungefähr? | 6500 | Arten | Etwa jede fünfte ist eine Fledermausart. | Vierstellig. | Mehr als 6.000.
+Wie viele Kilometer pro Stunde erreicht ein Orkan mindestens (Windstärke 12)? | 118 | km/h | Ab 118 km/h spricht man von Orkan. | Mehr als 100 km/h. | Weniger als 120 km/h.
+Wie viele Stufen hat die Beaufort-Skala für Windstärken? | 13 | Stufen | Von 0 (Windstille) bis 12 (Orkan). | Von 0 bis 12. | Zweistellig.
+Wie viele Blitze schlagen ungefähr pro Sekunde auf der Erde ein (inklusive Wolkenblitze)? | 45 | Blitze | Das sind rund 1,4 Milliarden pro Jahr. | Zweistellig. | Weniger als 50.
+Wie heiß kann ein Blitzkanal ungefähr werden? | 30000 | °C | Das ist rund fünfmal so heiß wie die Oberfläche der Sonne. | Viel heißer als die Sonnenoberfläche (5.500 °C). | Fünfstellig.
+Wie viele Kilometer lang war der längste je gemessene Blitz (2020, USA)? | 768 | km | Er zog sich über Texas, Louisiana und Mississippi. | Mehr als 700 km. | Weniger als 800 km.
+Wie viele Ecken (Strahlen) hat eine Schneeflocke normalerweise? | 6 | Strahlen | Wegen der Struktur der Wassermoleküle. | Einstellig. | Mehr als fünf.
+Wie viele Liter Regen fallen in Deutschland im Jahr durchschnittlich pro Quadratmeter ungefähr? | 790 | Liter | Am meisten regnet es in den Alpen, am wenigsten in Sachsen-Anhalt. | Dreistellig. | Weniger als 800 Liter.
+Wie viele Sonnenstunden hat Deutschland pro Jahr ungefähr (Durchschnitt)? | 1600 | Stunden | In den letzten Jahren waren es oft deutlich mehr. | Vierstellig. | Zwischen 1.500 und 2.000.
+Wie heiß war es beim offiziellen deutschen Hitzerekord (Juli 2019)? | 41,2 | °C | Gemessen in Duisburg und Tönisvorst – die 42,6 °C von Lingen wurden später aberkannt. | Mehr als 40 Grad. | Weniger als 42 Grad.
+Wie kalt war die tiefste in Deutschland gemessene Temperatur (Funtensee, 2001)? | -45,9 | °C | Der Funtensee liegt in einer Kältesenke in den Berchtesgadener Alpen. | Kälter als -40 Grad. | Fast -46 Grad.
+Wie viel Grad Celsius ist die Erde seit Beginn der Industrialisierung ungefähr wärmer geworden (Stand 2024)? | 1,3 | °C | 2024 war das erste Jahr über 1,5 Grad. | Mehr als ein Grad. | Weniger als 1,5 Grad.
+Wie viele Zentimeter ist der Meeresspiegel seit 1900 ungefähr gestiegen? | 20 | cm | Und der Anstieg beschleunigt sich. | Zweistellig. | Eine runde Zahl.
+Wie viele Tonnen CO₂ verursacht ein Mensch in Deutschland ungefähr pro Jahr? | 10 | Tonnen | Für das Klimaziel wären es eher unter 2 Tonnen. | Zweistellig, rund. | Eine runde Zahl.
+Wie viele Tonnen CO₂ verursacht ein Hin- und Rückflug Frankfurt–New York in der Economy ungefähr pro Person? | 3 | Tonnen | Das ist fast ein Drittel des Jahresbudgets eines Deutschen. | Einstellig. | Mehr als zwei Tonnen.
+Wie viele Kilogramm CO₂ kann ein Baum ungefähr pro Jahr binden? | 12 | kg | Je nach Art und Alter auch deutlich mehr. | Zweistellig. | Etwa ein Kilogramm pro Monat.
+Wie viele Gletscher gibt es in den Alpen ungefähr? | 4000 | Gletscher | Viele werden bis 2100 verschwunden sein. | Vierstellig. | Eine runde Zahl.
+Wie viele Gletscher hat Deutschland noch (Stand 2025)? | 4 | Gletscher | Der Südliche Schneeferner verlor 2022 seinen Gletscherstatus. | Einstellig. | Weniger als fünf.
+Wie viele Meter dick ist der Aletschgletscher an seiner dicksten Stelle ungefähr? | 900 | m | Der größte Gletscher der Alpen. | Fast ein Kilometer. | Weniger als 1.000 Meter.
+Wie viele Kilometer lang ist der Aletschgletscher ungefähr? | 20 | km | Der längste Gletscher der Alpen. | Zweistellig. | Eine runde Zahl.
+Wie viele Kilometer hoch kann eine Gewitterwolke (Cumulonimbus) ungefähr werden? | 15 | km | Oben breitet sie sich zu einem Amboss aus. | Höher als Verkehrsflugzeuge fliegen. | Zweistellig.
+Wie viele Jahre dauert es ungefähr, bis eine Plastikflasche im Meer zerfällt? | 450 | Jahre | Sie zerfällt in Mikroplastik, verschwindet aber nicht. | Dreistellig. | Weniger als 500 Jahre.
+Wie viele Tonnen Plastik gelangen ungefähr pro Jahr in die Ozeane (in Millionen)? | 10 | Millionen Tonnen | Je nach Studie 5 bis 12 Millionen Tonnen. | Zweistellig, in Millionen Tonnen. | Eine runde Zahl.
+Wie viele Jahre braucht eine Zigarettenkippe ungefähr, um sich zu zersetzen? | 10 | Jahre | Eine Kippe kann 40 Liter Grundwasser verunreinigen. | Zweistellig, rund. | Ein Jahrzehnt.
+Wie viele Nationalparks gibt es in Deutschland (Stand 2025)? | 16 | Nationalparks | Der jüngste ist der Nationalpark Hunsrück-Hochwald (2015). | Genauso viele wie Bundesländer. | Zweistellig.
+Wie viele Wölfe leben ungefähr in Deutschland (Stand 2024)? | 1600 | Wölfe | In rund 200 Rudeln – vor allem in Brandenburg, Sachsen und Niedersachsen. | Vierstellig. | Weniger als 2.000.
+Wie viele Störche brüten ungefähr in Deutschland (Paare)? | 11000 | Brutpaare | Vor 30 Jahren waren es nur rund 3.000. | Fünfstellig. | Mehr als 10.000.
+Wie viele Honigbienenvölker gibt es ungefähr in Deutschland (in Millionen)? | 1 | Million | Gepflegt von rund 150.000 Imkerinnen und Imkern. | Einstellig, in Millionen. | Eine runde Zahl.
