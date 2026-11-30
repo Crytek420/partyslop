@@ -1,0 +1,38 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Vollgas
+@beschreibung: Autos, Motoren und Rennsport
+@icon: 🏎️
+@reihenfolge: 48
+
+Wie viele PS hatte der Benz Patent-Motorwagen von 1886 ungefähr? | 0,75 | PS | Er fuhr damit rund 16 km/h schnell. | Weniger als ein PS. | Mehr als ein halbes PS.
+Wie schnell fuhr der Benz Patent-Motorwagen ungefähr? | 16 | km/h | Etwa so schnell wie ein gemütlicher Radfahrer. | Zweistellig. | Weniger als 20 km/h.
+Wie viele Exemplare des Ford Model T wurden ungefähr gebaut (in Millionen)? | 15 | Millionen | Von 1908 bis 1927 – das erste Auto vom Fließband. | Zweistellig, in Millionen. | Mehr als zehn Millionen.
+Wie viele Minuten brauchte Ford ungefähr, um ein Model T am Fließband zu bauen (1914)? | 93 | Minuten | Vorher dauerte es über zwölf Stunden. | Weniger als zwei Stunden. | Mehr als 90 Minuten.
+Wie viele PS hatte ein VW Käfer der 1950er Jahre ungefähr? | 30 | PS | Höchstgeschwindigkeit: rund 110 km/h. | Zweistellig. | Eine runde Zahl.
+Wie viele PS hat der Bugatti Chiron ungefähr? | 1500 | PS | Mit 16 Zylindern und vier Turboladern. | Vierstellig. | Eine runde Zahl.
+Wie viele Zylinder hat der Motor des Bugatti Chiron? | 16 | Zylinder | Angeordnet in W-Form. | Zweistellig. | Doppelt so viele wie ein V8.
+Wie viele Autos wurden 2024 in Deutschland ungefähr neu zugelassen (in Millionen)? | 2,8 | Millionen | Vor Corona waren es über drei Millionen. | Weniger als drei Millionen. | Mehr als 2,5 Millionen.
+Wie viel Prozent der Neuzulassungen in Deutschland entfielen 2024 ungefähr auf die Marke VW? | 20 | % | Weit vor Mercedes und BMW. | Zweistellig. | Eine runde Zahl.
+Wie viele Autos gibt es weltweit ungefähr (in Milliarden)? | 1,5 | Milliarden | Etwa eins auf fünf Menschen. | Mehr als eine Milliarde. | Weniger als zwei Milliarden.
+Wie viele Autos produziert die Welt ungefähr pro Jahr (in Millionen)? | 90 | Millionen | China baut davon rund ein Drittel. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viele Kilometer hat das Auto mit der höchsten Laufleistung (Volvo P1800, Irv Gordon) ungefähr zurückgelegt (in Millionen)? | 5,2 | Millionen km | Das entspricht über 130 Erdumrundungen. | Mehr als fünf Millionen. | Weniger als sechs Millionen.
+Wie viele Kilogramm wiegt ein durchschnittliches neues Auto in Deutschland ungefähr? | 1600 | kg | Vor 40 Jahren waren es eher 1.000 kg. | Vierstellig. | Weniger als 2.000 kg.
+Wie viele Liter Benzin verbraucht ein durchschnittlicher Benziner in Deutschland ungefähr auf 100 km (real)? | 7,5 | Liter | Im Prüfstand sind es meist weniger. | Einstellig. | Zwischen sieben und acht.
+Wie viele Kilowattstunden verbraucht ein Elektroauto ungefähr auf 100 km? | 17 | kWh | Je nach Auto, Tempo und Temperatur 13 bis 25 kWh. | Zweistellig. | Weniger als 20.
+Wie viele Kilometer lang ist die Nordschleife des Nürburgrings ungefähr? | 20,8 | km | Jackie Stewart nannte sie die „Grüne Hölle“. | Mehr als 20 Kilometer. | Weniger als 21 Kilometer.
+Wie viele Kurven hat die Nordschleife des Nürburgrings ungefähr? | 73 | Kurven | Je nach Zählweise auch mehr. | Zweistellig. | Mehr als 70.
+Wie viele Sekunden dauert ein Boxenstopp in der Formel 1 ungefähr (Rekord)? | 1,8 | Sekunden | McLaren schaffte 2023 1,80 Sekunden. | Weniger als zwei Sekunden. | Mehr als 1,5 Sekunden.
+Wie viele Mechaniker arbeiten ungefähr bei einem Formel-1-Boxenstopp mit? | 20 | Mechaniker | Jeder hat eine genau festgelegte Aufgabe. | Zweistellig. | Eine runde Zahl.
+Wie viele Rennen hat eine Formel-1-Saison 2025? | 24 | Rennen | So viele wie noch nie. | Mehr als 20. | Zwei Dutzend.
+Wie viele Rennsiege hat Lewis Hamilton in der Formel 1 ungefähr (Stand 2025)? | 105 | Siege | Rekord – vor Michael Schumacher (91). | Mehr als 100. | Dreistellig.
+Wie viele Rennsiege hat Michael Schumacher in der Formel 1? | 91 | Siege | Lange Rekord, bis Lewis Hamilton ihn 2020 überholte. | Mehr als 90. | Weniger als 100.
+Wie viele Formel-1-Weltmeistertitel hat Max Verstappen (Stand 2024)? | 4 | Titel | Von 2021 bis 2024 in Folge. | Einstellig. | Weniger als fünf.
+Wie viele Kilometer pro Stunde fährt ein Formel-1-Auto maximal ungefähr? | 370 | km/h | In Monza werden die höchsten Geschwindigkeiten erreicht. | Dreistellig. | Weniger als 400 km/h.
+Wie viele Kilogramm wiegt ein Formel-1-Auto mindestens (2025, mit Fahrer)? | 800 | kg | Inklusive Fahrer, aber ohne Treibstoff. | Dreistellig. | Eine runde Zahl.
+Wie viele Stunden dauert das berühmte Rennen in Le Mans? | 24 | Stunden | Drei Fahrer wechseln sich ab. | Zweistellig. | Ein ganzer Tag.
+Wie viele Kilometer fuhr das Siegerauto in Le Mans beim Rekord (2010) ungefähr? | 5410 | km | Fast so weit wie von Lissabon nach Moskau. | Vierstellig. | Mehr als 5.000 km.
+In welchem Jahr wurde die erste Autobahn Deutschlands eröffnet (Köln–Bonn)? | 1932 | | Unter Oberbürgermeister Konrad Adenauer – vor den Nationalsozialisten. | In den 1930ern. | Ein Jahr vor der Machtergreifung.
+In welchem Jahr wurde der Sicherheitsgurt auf den Vordersitzen in Deutschland Pflicht (Benutzung)? | 1976 | | Bußgeld gab es erst ab 1984. | Mitte der 1970er. | Zwei Jahre nach dem ersten VW Golf.
+In welchem Jahr wurde in Deutschland das Punktesystem in Flensburg eingeführt? | 1974 | | Seit 2014 gibt es die Reform mit acht Punkten. | Mitte der 1970er. | Im selben Jahr kam der erste Golf.
+Wie viele Ampeln hat die Stadt mit den meisten Ampeln Deutschlands, Berlin, ungefähr? | 2100 | Ampeln | Viele davon werden zentral gesteuert. | Vierstellig. | Mehr als 2.000.
+Wie viele Kilometer lang war der längste Stau der Welt (China, 2010)? | 100 | km | Auf der Autobahn zwischen Peking und Tibet – er dauerte fast zwei Wochen. | Dreistellig. | Eine runde Zahl.
