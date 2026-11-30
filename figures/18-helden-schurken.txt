@@ -1,0 +1,155 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Helden & Schurken
+@beschreibung: Kultfiguren aus Film, Buch und Legende
+@icon: 🦹
+@reihenfolge: 18
+
+= Joker
+auch: Der Joker
+wiki: en:Joker (character)
+- Ich habe grüne Haare und ein breites, rotes Grinsen.
+- Ich liebe Spielkarten.
+- Heath Ledger und Joaquin Phoenix haben mich gespielt.
+- „Warum so ernst?“
+- Ich bin der Erzfeind von Batman.
+
+= Thanos
+wiki: en:Thanos
+- Ich bin ein riesiger, lilafarbener Titan.
+- Ich sammle sechs besondere Steine.
+- Ich trage einen goldenen Handschuh.
+- Mit einem Fingerschnipsen lösche ich die Hälfte allen Lebens aus.
+- Ich bin der große Bösewicht in „Avengers: Infinity War“.
+
+= Hannibal Lecter
+auch: Hannibal, Lecter
+wiki: en:Hannibal Lecter
+- Ich bin ein hochintelligenter Psychiater.
+- Ich habe eine Vorliebe für klassische Musik und feines Essen.
+- Ich trage im Gefängnis eine Gesichtsmaske.
+- Ich helfe der FBI-Agentin Clarice Starling.
+- Anthony Hopkins spielte mich in „Das Schweigen der Lämmer“.
+
+= Terminator
+auch: T-800
+wiki: en:Terminator (character)
+- Ich wurde aus der Zukunft zurückgeschickt.
+- Unter meiner Haut steckt ein Metallskelett.
+- Ich trage eine dunkle Sonnenbrille und eine Lederjacke.
+- „Ich komme wieder.“
+- Arnold Schwarzenegger spielte mich.
+
+= Rocky Balboa
+auch: Rocky
+wiki: en:Rocky Balboa
+- Ich komme aus Philadelphia.
+- Ich trainiere, indem ich auf rohes Fleisch einschlage.
+- Ich renne eine berühmte Treppe vor einem Museum hinauf.
+- Ich trinke rohe Eier zum Frühstück.
+- Ich bin ein Boxer, gespielt von Sylvester Stallone.
+
+= E.T.
+auch: ET, E. T., der Außerirdische
+wiki: en:E.T. the Extra-Terrestrial (character)
+- Ich bin auf der Erde gestrandet.
+- Ich liebe Schokoladenbonbons.
+- Mein Finger leuchtet, wenn ich heile.
+- Ich fliege mit einem Jungen auf dem Fahrrad vor dem Mond vorbei.
+- „Nach Hause telefonieren.“
+
+= King Kong
+auch: Kong
+wiki: en:King Kong
+- Ich lebe auf einer geheimnisvollen Insel.
+- Ich werde nach New York verschleppt.
+- Ich verliebe mich in eine blonde Frau.
+- Ich klettere auf das Empire State Building.
+- Ich bin ein riesiger Gorilla.
+
+= Frankensteins Monster
+auch: Frankenstein, Monster, Frankenstein-Monster
+wiki: en:Frankenstein's monster
+- Ich wurde aus Leichenteilen zusammengesetzt.
+- Ein Blitz hat mich zum Leben erweckt.
+- Die Schriftstellerin Mary Shelley erfand mich 1818.
+- Oft sieht man mich mit Schrauben am Hals.
+- Mein Schöpfer ist ein junger Wissenschaftler.
+
+= Zorro
+wiki: en:Zorro
+- Ich lebe im spanischen Kalifornien.
+- Tagsüber bin ich ein reicher Adeliger.
+- Ich trage eine schwarze Maske und einen Umhang.
+- Ich hinterlasse überall mein Zeichen – ein Z.
+- Mein Name bedeutet auf Spanisch „Fuchs“.
+
+= Robin Hood
+auch: Robin
+wiki: en:Robin Hood
+- Ich lebe im Sherwood Forest.
+- Mein Gegenspieler ist der Sheriff von Nottingham.
+- Meine große Liebe heißt Marian.
+- Ich bin ein Meisterschütze mit Pfeil und Bogen.
+- Ich bestehle die Reichen und gebe den Armen.
+
+= Tarzan
+wiki: en:Tarzan
+- Ich wuchs im Dschungel bei Affen auf.
+- Ich schwinge mich an Lianen durch den Wald.
+- Meine große Liebe heißt Jane.
+- Mein Schrei ist berühmt.
+- Edgar Rice Burroughs erfand mich 1912.
+
+= Mary Poppins
+auch: Poppins
+wiki: en:Mary Poppins (character)
+- Ich komme mit einem Regenschirm angeflogen.
+- Ich bin Kindermädchen in London.
+- In meiner Tasche ist mehr Platz, als man denkt.
+- „Mit 'nem Teelöffel Zucker …“
+- „Supercalifragilisticexpialigetisch!“
+
+= Willy Wonka
+auch: Wonka
+wiki: en:Willy Wonka
+- Ich trage einen Zylinder und einen lila Mantel.
+- In meiner Fabrik arbeiten Umpa-Lumpas.
+- Ich verstecke goldene Tickets in Schokoladentafeln.
+- Ein Junge namens Charlie gewinnt eine Führung durch meine Fabrik.
+- Ich bin ein exzentrischer Schokoladenfabrikant.
+
+= Captain Hook
+auch: Kapitän Hook, Hook
+wiki: en:Captain Hook
+- Ich bin ein Piratenkapitän.
+- Statt einer Hand habe ich einen Haken.
+- Ein Krokodil mit einem tickenden Wecker verfolgt mich.
+- Ich lebe im Nimmerland.
+- Mein Erzfeind ist Peter Pan.
+
+= Cruella de Vil
+auch: Cruella
+wiki: en:Cruella de Vil
+- Meine Haare sind halb schwarz und halb weiß.
+- Ich liebe Pelzmäntel.
+- Ich rauche mit einer langen Zigarettenspitze.
+- Ich will aus Hundewelpen einen Mantel machen.
+- Ich bin die Schurkin in „101 Dalmatiner“.
+
+= Marty McFly
+auch: Marty
+wiki: en:Marty McFly
+- Ich fahre gern Skateboard.
+- Mein bester Freund ist ein verrückter Wissenschaftler namens Doc.
+- Ich reise in einem umgebauten DeLorean durch die Zeit.
+- Ich traf in der Vergangenheit meine eigenen Eltern.
+- Ich bin der Held von „Zurück in die Zukunft“.
+
+= Neo
+auch: Thomas Anderson
+wiki: en:Neo (The Matrix)
+- Ich arbeite tagsüber als Programmierer.
+- Ich schluckte die rote Pille.
+- Ich kann Kugeln in Zeitlupe ausweichen.
+- Ein Mann namens Morpheus hält mich für den Auserwählten.
+- Keanu Reeves spielte mich in „Matrix“.
