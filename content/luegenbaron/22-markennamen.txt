@@ -1,0 +1,20 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Hinter dem Markennamen
+@beschreibung: Was steckt eigentlich in den Namen bekannter Marken?
+@icon: 🏷️
+@reihenfolge: 22
+Wofür steht der Name „Aldi“? | Albrecht Diskont | Albrecht-Diskont, Albrecht Discount | Die Brüder Karl und Theo Albrecht gründeten die Kette.
+Wofür steht der Name „Edeka“? | Einkaufsgenossenschaft der Kolonialwarenhändler | Einkaufsgenossenschaft, E.d.K., Kolonialwarenhändler | Aus den Buchstaben „E. d. K.“ wurde Edeka.
+Wofür steht der Name „Rewe“? | Revisionsverband der Westkauf-Genossenschaften | Revisionsverband, Westkauf | Gegründet 1927 in Köln.
+Wofür steht der Name „Persil“? | Für zwei Inhaltsstoffe: Perborat und Silikat | Perborat und Silikat, Perborat, Silikat | Seit 1907 auf dem Markt.
+Was bedeutet der Name „Labello“? | Schöne Lippe | Schöne Lippen, Lippe und schön | Aus dem lateinischen „labium“ (Lippe) und „bellus“ (schön).
+Was bedeutet der Name „Nivea“? | Schneeweiß | Schneeweiß, die Schneeweiße, weiß | Vom lateinischen „niveus“.
+Wofür stehen die Buchstaben „IKEA“? | Ingvar Kamprad, Elmtaryd, Agunnaryd | Ingvar Kamprad Elmtaryd Agunnaryd, Name, Hof und Dorf | Der Gründer, sein Hof und sein Heimatdorf.
+Wofür steht der Name „Hakle“? | Hans Klenk | Hans Klenk, Gründername | Das Toilettenpapier ist nach seinem Erfinder benannt.
+Was bedeutet der Name „Audi“? | „Horch!“ auf Lateinisch | Horch, Höre, Hör zu | Der Gründer August Horch durfte seinen Namen nicht mehr verwenden.
+Was bedeutet der Name „Volvo“? | „Ich rolle“ auf Lateinisch | Ich rolle, rollen | Ursprünglich ein Name für Kugellager.
+Wofür steht der Name „Nike“? | Die griechische Siegesgöttin | Siegesgöttin, Göttin des Sieges, Göttin | Das Logo heißt „Swoosh“.
+Was bedeutet „Häagen-Dazs“ auf Dänisch? | Gar nichts – der Name ist erfunden | Nichts, Fantasiename, erfunden | Er sollte nur skandinavisch klingen – die Firma kommt aus New York.
+Wofür steht der Name „Asics“? | Anima sana in corpore sano | Gesunder Geist in einem gesunden Körper, Anima sana in corpore sano | Lateinisch für „ein gesunder Geist in einem gesunden Körper“.
+Wofür steht der Name „Hanomag“? | Hannoversche Maschinenbau AG | Hannoversche Maschinenbau | Bekannt für Traktoren und Lastwagen.
+Wofür steht der Name „Tchibo“? | Tchilinghiryan und Bohnen | Tchilinghiryan, Gründername und Bohne | Mitgründer Carl Tchilinghiryan war Kaffeehändler.
