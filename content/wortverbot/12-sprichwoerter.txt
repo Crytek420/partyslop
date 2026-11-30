@@ -1,0 +1,52 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Sprichwörter & Sprüche
+@beschreibung: Volksweisheiten und Redensarten erklären, ohne sie zu verraten
+@icon: 💬
+@reihenfolge: 12
+Morgenstund hat Gold im Mund | morgens, früh, Gold, Mund, aufstehen
+Wer zuletzt lacht, lacht am besten | lachen, letzter, Ende, Sieger, gewinnen
+Der Apfel fällt nicht weit vom Stamm | Apfel, Stamm, Baum, Eltern, ähnlich
+Übung macht den Meister | üben, Meister, Training, lernen, besser
+Lügen haben kurze Beine | lügen, Beine, kurz, Wahrheit, rauskommen
+Wer anderen eine Grube gräbt, fällt selbst hinein | Grube, graben, fallen, Falle, selbst
+Viele Köche verderben den Brei | Köche, Brei, viele, verderben, kochen
+Ohne Fleiß kein Preis | Fleiß, Preis, arbeiten, Belohnung, anstrengen
+Hunde, die bellen, beißen nicht | Hund, bellen, beißen, laut, gefährlich
+Der frühe Vogel fängt den Wurm | Vogel, Wurm, früh, morgens, fangen
+Aller Anfang ist schwer | Anfang, schwer, beginnen, Start, neu
+Kleider machen Leute | Kleidung, Leute, Mode, Aussehen, Eindruck
+Reden ist Silber, Schweigen ist Gold | Silber, Gold, reden, schweigen, still
+Wer A sagt, muss auch B sagen | Buchstabe, A, B, anfangen, Konsequenz
+Ende gut, alles gut | Ende, gut, Schluss, Happy End, alles
+Eile mit Weile | Eile, langsam, schnell, Geduld, hetzen
+Gut Ding will Weile haben | Zeit, Geduld, gut, dauern, warten
+In der Kürze liegt die Würze | kurz, Würze, knapp, lang, Gewürz
+Stille Wasser sind tief | still, Wasser, tief, ruhig, Mensch
+Vorsicht ist besser als Nachsicht | Vorsicht, Nachsicht, aufpassen, vorher, Fehler
+Wo ein Wille ist, ist auch ein Weg | Wille, Weg, schaffen, wollen, möglich
+Was du heute kannst besorgen, das verschiebe nicht auf morgen | heute, morgen, verschieben, erledigen, später
+Doppelt hält besser | doppelt, zweimal, halten, sicher, Knoten
+Steter Tropfen höhlt den Stein | Tropfen, Stein, Wasser, Geduld, dauerhaft
+Ein Unglück kommt selten allein | Unglück, Pech, allein, mehrere, schlimm
+Wer nicht wagt, der nicht gewinnt | wagen, gewinnen, Risiko, Mut, verlieren
+Unter Blinden ist der Einäugige König | Blinde, König, Auge, sehen, besser
+Neue Besen kehren gut | Besen, neu, kehren, Chef, fegen
+Scherben bringen Glück | Scherben, Glück, Porzellan, Polterabend, kaputt
+Der Klügere gibt nach | klug, nachgeben, Streit, schlau, aufgeben
+Zeit ist Geld | Zeit, Geld, sparen, schnell, Arbeit
+Gelegenheit macht Diebe | Gelegenheit, Dieb, stehlen, Chance, klauen
+Wie man in den Wald hineinruft, so schallt es heraus | Wald, rufen, Echo, freundlich, zurück
+Dummheit und Stolz wachsen auf einem Holz | Dummheit, Stolz, Holz, eingebildet, dumm
+Aus den Augen, aus dem Sinn | Augen, Sinn, vergessen, weg, sehen
+Kommt Zeit, kommt Rat | Zeit, Rat, Lösung, warten, später
+Geteiltes Leid ist halbes Leid | teilen, Leid, halb, Kummer, Freund
+Was Hänschen nicht lernt, lernt Hans nimmermehr | Hänschen, Hans, lernen, jung, alt
+Wer im Glashaus sitzt, sollte nicht mit Steinen werfen | Glashaus, Steine, werfen, kritisieren, selbst
+Den Wald vor lauter Bäumen nicht sehen | Wald, Bäume, sehen, übersehen, offensichtlich
+Auf den Busch klopfen | Busch, klopfen, ausfragen, herausfinden, vorsichtig
+Die Flinte ins Korn werfen | Flinte, Korn, aufgeben, werfen, Gewehr
+Etwas auf die lange Bank schieben | Bank, lang, verschieben, später, aufschieben
+Mit einem blauen Auge davonkommen | blau, Auge, Glück, knapp, Schaden
+Sich ins Fäustchen lachen | Faust, lachen, heimlich, Schadenfreude, Hand
+Jemandem die Daumen drücken | Daumen, Glück, drücken, hoffen, Finger
+Das Haar in der Suppe suchen | Haar, Suppe, Fehler, meckern, suchen
