@@ -1,0 +1,25 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Mittelmeer
+@beschreibung: Griechenland, Türkei, Italien, Spanien und ihre Inseln
+@icon: 🏝️
+@reihenfolge: 105
+
+Wie viele Inseln hat Griechenland ungefähr (inklusive kleiner Felsen)? | 6000 | Inseln | Nur rund 200 davon sind bewohnt. | Vierstellig. | Eine runde Zahl.
+Wie viele griechische Inseln sind ungefähr bewohnt? | 200 | Inseln | Die größte ist Kreta. | Dreistellig. | Eine runde Zahl.
+Wie viele Meter hoch ist der Olymp, der höchste Berg Griechenlands, ungefähr? | 2918 | m | Der Sitz der Götter in der Sage. | Vierstellig. | Knapp unter 3.000 Meter.
+Wie viele Einwohner hat Griechenland ungefähr (in Millionen)? | 10,4 | Millionen | Rund ein Drittel davon lebt im Großraum Athen. | Mehr als zehn Millionen. | Weniger als elf Millionen.
+In welchem Jahr führte Griechenland den Euro ein (als Bargeld)? | 2002 | | Ein Jahr nach der Aufnahme in die Eurozone. | Anfang der 2000er. | Zwei Jahre nach der Jahrtausendwende.
+In welchem Jahr fanden in Athen die Olympischen Sommerspiele zuletzt statt? | 2004 | | Schon 1896 war Athen Gastgeber der ersten Spiele der Neuzeit. | Mitte der 2000er. | Im Jahr der Fußball-EM in Portugal.
+In welchem Jahr wurde Griechenland Fußball-Europameister? | 2004 | | Unter dem deutschen Trainer Otto Rehhagel. | Mitte der 2000er. | Im selben Jahr wie Olympia in Athen.
+In welchem Jahr wurde die Türkische Republik gegründet? | 1923 | | Unter Mustafa Kemal Atatürk. | Anfang der 1920er. | Drei Jahre nach 1920.
+Wie viele Kilometer lang ist der Bosporus ungefähr? | 30 | km | Er trennt Europa und Asien. | Zweistellig. | Eine runde Zahl.
+Wie viele Quadratkilometer ist Sizilien ungefähr groß? | 25700 | km² | Die größte Insel im Mittelmeer. | Fünfstellig. | Mehr als 25.000.
+Wie viele Einwohner hat Mallorca ungefähr (in Tausend)? | 950 | Tausend | Dazu kommen über zwölf Millionen Urlauber pro Jahr. | Dreistellig. | Weniger als eine Million.
+Wie viele Urlauber besuchen Mallorca ungefähr pro Jahr (in Millionen)? | 12 | Millionen | Rund ein Drittel davon aus Deutschland. | Zweistellig. | Ein Dutzend.
+Wie viele Balearen-Hauptinseln gibt es? | 4 | Inseln | Mallorca, Menorca, Ibiza und Formentera. | Einstellig. | Weniger als fünf.
+Wie viele Kanarische Hauptinseln gibt es? | 8 | Inseln | Seit 2018 zählt La Graciosa offiziell dazu. | Einstellig. | Mehr als sieben.
+Wie viele Meter hoch ist der Teide auf Teneriffa ungefähr? | 3715 | m | Der höchste Berg Spaniens. | Vierstellig. | Mehr als 3.700 Meter.
+Wie viele Kilometer breit ist die Straße von Gibraltar an ihrer engsten Stelle ungefähr? | 14 | km | Zwischen Spanien und Marokko. | Zweistellig. | Mehr als zwölf.
+Wie viele Meter tief ist das Mittelmeer an seiner tiefsten Stelle ungefähr? | 5267 | m | Das Calypsotief vor Griechenland. | Vierstellig. | Mehr als 5.000 Meter.
+Wie viele Einwohner hat Malta ungefähr (in Tausend)? | 540 | Tausend | Der kleinste EU-Staat – und einer der am dichtesten besiedelten. | Dreistellig. | Mehr als eine halbe Million.
+Wie viele Einwohner hat Zypern ungefähr (in Tausend, Republik)? | 930 | Tausend | Die Insel ist seit 1974 geteilt. | Dreistellig. | Weniger als eine Million.
