@@ -1,0 +1,15 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Gold & Glitzer
+@beschreibung: Edelsteine, Edelmetalle und Schmuck
+@icon: 💎
+@reihenfolge: 135
+
+Wie viele Kilogramm wiegt ein Standard-Goldbarren der Notenbanken ungefähr? | 12,4 | kg | Rund 400 Feinunzen. | Mehr als zwölf Kilogramm. | Weniger als 13 Kilogramm.
+Wie viele Gramm hat eine Feinunze? | 31,1 | g | In dieser Einheit werden Gold- und Silberpreise angegeben. | Mehr als 30. | Weniger als 32.
+Wie viele Tonnen Gold werden weltweit ungefähr pro Jahr gefördert? | 3600 | Tonnen | Das größte Förderland ist China. | Vierstellig. | Mehr als 3.500.
+Wie viele Facetten hat ein klassischer Brillantschliff? | 57 | Facetten | Mit Kalette sind es 58. | Zweistellig. | Weniger als 60.
+Wie viele Karat hat der berühmte blaue „Hope“-Diamant ungefähr? | 45 | Karat | Er soll Unglück bringen. | Zweistellig. | Weniger als 50.
+Wie viele Jahre dauert es ungefähr, bis eine Zuchtperle in der Muschel gewachsen ist? | 2 | Jahre | Manche brauchen bis zu fünf Jahre. | Einstellig. | Weniger als drei.
+Welche Ordnungszahl hat Platin im Periodensystem? | 78 | | Platin ist seltener als Gold. | Zweistellig. | Weniger als 80.
+Wie viel Prozent des weltweit geförderten Platins stammen ungefähr aus Südafrika? | 70 | % | Platin steckt in fast jedem Katalysator. | Mehr als zwei Drittel. | Eine runde Zahl.
+Wie viele Edelsteine sind ungefähr in der britischen Imperial State Crown eingesetzt? | 3000 | Steine | Darunter 2.868 Diamanten. | Vierstellig. | Eine runde Zahl.
