@@ -1,0 +1,27 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Laufsteg
+@beschreibung: Mode, Kleidung und Schönheit in Zahlen
+@icon: 👗
+@reihenfolge: 59
+
+Wie viele Kleidungsstücke kauft ein Mensch in Deutschland ungefähr pro Jahr? | 60 | Kleidungsstücke | Rund 40 Prozent davon werden selten oder nie getragen. | Zweistellig. | Eine runde Zahl.
+Wie viele Kleidungsstücke besitzt ein Erwachsener in Deutschland im Schnitt ungefähr? | 95 | Kleidungsstücke | Ohne Socken und Unterwäsche. | Fast 100. | Zweistellig.
+Wie viele Liter Wasser braucht man ungefähr für die Herstellung einer Jeans? | 8000 | Liter | Vor allem für den Baumwollanbau. | Vierstellig. | Mehr als 5.000.
+Wie viele Liter Wasser braucht man ungefähr für ein Baumwoll-T-Shirt? | 2700 | Liter | So viel trinkt ein Mensch in etwa zweieinhalb Jahren. | Vierstellig. | Weniger als 3.000.
+Wie viele Paar Schuhe werden weltweit ungefähr pro Jahr hergestellt (in Milliarden)? | 23 | Milliarden | Fast drei Paar pro Mensch. | Zweistellig, in Milliarden. | Mehr als 20 Milliarden.
+In welchem Jahr wurde der Bikini vorgestellt? | 1946 | | Benannt nach dem Bikini-Atoll, auf dem gerade Atombombentests stattfanden. | Kurz nach dem Zweiten Weltkrieg. | Ein Jahr nach Kriegsende.
+In welchem Jahr kam die erste Nylonstrumpfhose auf den Markt (Nylonstrümpfe)? | 1940 | | Am ersten Tag wurden in den USA vier Millionen Paar verkauft. | Zu Beginn des Zweiten Weltkriegs. | Eine runde Jahreszahl.
+Wie viele Knöpfe hat ein klassischer Herrenanzug am Sakkoärmel meist? | 4 | Knöpfe | Bei Maßanzügen lassen sie sich sogar öffnen. | Einstellig. | Weniger als fünf.
+Welche Schuhgröße hat ein durchschnittlicher Mann in Deutschland ungefähr? | 43 | | Frauen tragen im Schnitt etwa Größe 39. | Mehr als 40. | Weniger als 45.
+Wie viele Zentimeter misst eine Schuhgröße (Pariser Stich) ungefähr? | 0,67 | cm | Zwei Drittel Zentimeter – deshalb sind die Größen so fein. | Weniger als ein Zentimeter. | Zwei Drittel.
+Wie viele Euro gibt ein Mensch in Deutschland ungefähr pro Jahr für Kleidung und Schuhe aus? | 1000 | € | Rund 80 Euro im Monat. | Vierstellig. | Eine runde Zahl.
+Wie viele Tonnen Altkleider werden in Deutschland ungefähr pro Jahr gesammelt (in Tausend)? | 1000 | Tausend Tonnen | Viele davon landen später im Ausland. | Mehr als 500.000 Tonnen. | Eine runde Zahl.
+Wie viele Jahre alt ist die älteste erhaltene Hose der Welt ungefähr? | 3000 | Jahre | Gefunden in einem Grab in China – sie gehörte einem Reiter. | Vierstellig. | Eine runde Zahl.
+Wie viele Jahre alt ist der älteste bekannte Schuh der Welt ungefähr? | 5500 | Jahre | Ein Lederschuh, gefunden in einer Höhle in Armenien. | Vierstellig. | Mehr als 5.000 Jahre.
+Wie viele Haare hat eine Augenbraue ungefähr? | 250 | Haare | Ein Haar wird etwa vier Monate alt. | Dreistellig. | Weniger als 300.
+Wie viele Wimpern hat ein Mensch ungefähr pro Oberlid? | 150 | Wimpern | Am Unterlid sind es nur etwa 80. | Dreistellig. | Eine runde Zahl.
+Wie viele Friseursalons gibt es in Deutschland ungefähr? | 80000 | Salons | Damit mehr als Bäckereien und Metzgereien zusammen. | Fünfstellig. | Eine runde Zahl.
+Wie viel Prozent der Deutschen haben ungefähr mindestens ein Tattoo? | 25 | % | Bei den 20- bis 30-Jährigen ist es fast jeder Zweite. | Etwa jeder Vierte. | Ein Viertel.
+Alle wie viele Sekunden wird laut Chanel ungefähr eine Flasche „Chanel N°5“ verkauft? | 30 | Sekunden | So wirbt Chanel seit Jahrzehnten. | Zweistellig. | Eine halbe Minute.
+In welchem Jahr kam „Chanel N°5“ auf den Markt? | 1921 | | Marilyn Monroe trug angeblich nichts anderes im Bett. | In den 1920ern. | Kurz nach 1920.
+Wie viele Shows zeigen die großen Modewochen in Paris ungefähr pro Saison? | 100 | Shows | Dazu kommen unzählige Präsentationen. | Dreistellig. | Eine runde Zahl.
