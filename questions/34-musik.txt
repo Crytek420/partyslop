@@ -1,0 +1,43 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Taktgefühl
+@beschreibung: Musik, Instrumente, Bands und Charts
+@icon: 🎸
+@reihenfolge: 34
+
+Wie viele Grifflöcher hat eine Sopranblockflöte (vorne und hinten)? | 8 | Löcher | Sieben vorne, eines hinten für den Daumen. | Einstellig. | Ein Loch ist auf der Rückseite.
+Wie viele Pfeifen hat die größte Orgel Deutschlands (Passauer Dom) ungefähr? | 17974 | Pfeifen | Die größte katholische Kirchenorgel der Welt. | Fünfstellig. | Knapp 18.000.
+Wie viele Musiker spielen in einem klassischen Streichquartett? | 4 | Musiker | Zwei Geigen, eine Bratsche und ein Cello. | Einstellig. | Steht im Namen.
+Wie viele Saiten hat ein E-Bass normalerweise? | 4 | Saiten | Es gibt auch Fünf- und Sechssaiter. | Einstellig. | Weniger als eine Gitarre.
+Wie viele Saiten hat eine Ukulele? | 4 | Saiten | Sie stammt ursprünglich aus Portugal und wurde auf Hawaii berühmt. | Einstellig. | Weniger als eine Gitarre.
+Wie viele Mitglieder hatten die Beatles in ihrer berühmten Besetzung? | 4 | Musiker | John, Paul, George und Ringo. | Einstellig. | Weniger als fünf.
+Wie viele Studioalben veröffentlichten die Beatles (offizielle britische Alben)? | 12 | Alben | In nur sieben Jahren, von 1963 bis 1970. | Zweistellig. | Ein Dutzend.
+Wie viele Grammys hat Beyoncé gewonnen (Stand 2025)? | 35 | Grammys | Rekord – mehr als jede andere Person. | Mehr als 30. | Weniger als 40.
+Wie viele Grammys hat Taylor Swift gewonnen (Stand 2025)? | 14 | Grammys | Darunter viermal „Album des Jahres“ – Rekord. | Zweistellig. | Mehr als zwölf.
+Wie viele Konzerte gab Taylor Swift auf ihrer „Eras Tour“ (2023–2024)? | 149 | Konzerte | Die umsatzstärkste Tour aller Zeiten – über zwei Milliarden Dollar. | Knapp 150. | Dreistellig.
+Wie viele Milliarden Dollar spielte die „Eras Tour“ von Taylor Swift ungefähr ein? | 2 | Milliarden $ | Mehr als doppelt so viel wie der bisherige Rekord. | Einstellig. | Mehr als 1,5 Milliarden.
+Wie viele Nummer-1-Hits hatte Elvis Presley in den USA? | 18 | Hits | Nur die Beatles hatten mehr. | Weniger als die Beatles (20). | Zweistellig.
+Wie viele Jahre lagen zwischen ABBAs letztem Album 1981 und „Voyage“ (2021)? | 40 | Jahre | Mit Avatar-Konzerten in London. | Zweistellig. | Eine runde Zahl.
+Wie viele Mitglieder hat ABBA? | 4 | Mitglieder | Agnetha, Björn, Benny und Anni-Frid. | Einstellig. | Zwei Paare.
+Wie viele Zuschauer kamen 1985 ungefähr zum „Live Aid“-Konzert ins Wembley-Stadion? | 72000 | Zuschauer | Weltweit sahen rund 1,5 Milliarden Menschen zu. | Fünfstellig. | Mehr als 70.000.
+Wie viele Minuten dauerte der legendäre Auftritt von Queen bei „Live Aid“ ungefähr? | 21 | Minuten | Oft als bester Live-Auftritt der Rockgeschichte bezeichnet. | Etwa 20 Minuten. | Zweistellig.
+Wie viele Besucher hatte das Woodstock-Festival 1969 ungefähr? | 400000 | Besucher | Geplant war mit rund 50.000. | Sechsstellig. | Fast eine halbe Million.
+Wie viele Tage dauerte das Woodstock-Festival 1969 offiziell? | 3 | Tage | „Three Days of Peace and Music“ – tatsächlich wurde es ein vierter Tag. | Einstellig. | Ein langes Wochenende.
+Wie viele Besucher hat das Wacken Open Air ungefähr pro Jahr? | 85000 | Besucher | Das berühmteste Metal-Festival der Welt in einem 2.000-Einwohner-Dorf. | Fünfstellig. | Mehr als 80.000.
+Wie viele Besucher kamen zum Silvesterkonzert von Rod Stewart an der Copacabana 1994 ungefähr? | 3500000 | Besucher | Kostenlos am Strand – eines der größten Konzerte aller Zeiten. | Siebenstellig. | Mehr als drei Millionen.
+Wie viele Songs gibt es ungefähr auf Spotify (in Millionen)? | 100 | Millionen | Jeden Tag kommen über 100.000 neue Titel dazu. | Dreistellig, in Millionen. | Eine runde Zahl.
+Wie viele Milliarden Mal wurde „Blinding Lights“ von The Weeknd auf Spotify ungefähr gestreamt (Stand 2025)? | 5 | Milliarden | Der meistgestreamte Song auf Spotify. | Einstellig, in Milliarden. | Eine runde Zahl.
+Wie viele Milliarden Aufrufe hat „Despacito“ auf YouTube ungefähr? | 8,8 | Milliarden | Lange das meistgesehene Musikvideo. | Mehr als acht Milliarden. | Weniger als neun Milliarden.
+Wie viele Schläge pro Minute (BPM) hat ein typischer Housetrack ungefähr? | 125 | BPM | Etwa doppelt so schnell wie ein ruhiger Herzschlag. | Dreistellig. | Zwischen 120 und 130.
+Wie viele Schläge pro Minute braucht ein Lied für eine Herzdruckmassage („Stayin' Alive“)? | 100 | BPM | Empfohlen sind 100 bis 120 Kompressionen pro Minute. | Dreistellig. | Eine runde Zahl.
+Wie viele Töne hat eine Tonleiter in Dur (ohne Wiederholung des Grundtons)? | 7 | Töne | Do, Re, Mi, Fa, So, La, Ti. | Einstellig. | Wie Tage in der Woche.
+Wie viele Mitglieder haben die Wiener Philharmoniker ungefähr? | 145 | Musiker | Erst seit 1997 dürfen Frauen Mitglied werden. | Dreistellig. | Weniger als 150.
+Wie viele Zuschauer verfolgen das Neujahrskonzert der Wiener Philharmoniker ungefähr im Fernsehen (in Millionen)? | 50 | Millionen | In über 90 Ländern. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viele Opern schrieb Giuseppe Verdi ungefähr? | 28 | Opern | Darunter „Aida“ und „La Traviata“. | Zweistellig. | Weniger als 30.
+Wie viele Sinfonien komponierte Joseph Haydn ungefähr? | 104 | Sinfonien | Man nennt ihn den „Vater der Sinfonie“. | Dreistellig. | Etwas mehr als 100.
+Wie viele Sinfonien komponierte Wolfgang Amadeus Mozart ungefähr? | 41 | Sinfonien | Die Zählung geht bis Nr. 41 („Jupiter“). | Mehr als 40. | Etwas mehr als 40.
+Wie alt war Mozart, als er seine erste Sinfonie schrieb? | 8 | Jahre | In London, im Jahr 1764. | Einstellig. | Noch ein Kind.
+Wie viele Werke umfasst das Köchelverzeichnis von Mozart ungefähr? | 626 | Werke | Das letzte ist sein unvollendetes Requiem. | Dreistellig. | Mehr als 600.
+Wie viele Mal gewann Irland den Eurovision Song Contest? | 7 | Siege | Rekord – gemeinsam mit Schweden. | Einstellig. | Genauso oft wie Schweden.
+Wie viele Mal gewann Deutschland den Eurovision Song Contest? | 2 | Siege | 1982 mit Nicole, 2010 mit Lena. | Einstellig. | Weniger als drei.
+In welchem Jahr fand der erste Eurovision Song Contest statt? | 1956 | | In Lugano in der Schweiz – mit nur sieben Ländern. | Mitte der 1950er. | Ein Jahr nach der ersten Documenta.
+Wie viele Länder nahmen am ersten Eurovision Song Contest 1956 teil? | 7 | Länder | Gewonnen hat die Gastgeberin Schweiz. | Einstellig. | Weniger als zehn.
