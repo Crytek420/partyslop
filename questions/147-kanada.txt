@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Oh, Kanada!
+@beschreibung: Ahornsirup, Elche, Eishockey und endlose Weiten
+@icon: 🍁
+@reihenfolge: 147
+
+Wie viele Seen gibt es in Kanada ungefähr (in Tausend, größer als drei Quadratkilometer)? | 31 | Tausend | Mehr als in jedem anderen Land der Welt. | Zweistellig. | Mehr als 30.
+Wie viele Kilometer Küste hat Kanada ungefähr (in Tausend)? | 243 | Tausend km | Die längste Küstenlinie der Welt. | Dreistellig. | Mehr als 200.000 Kilometer.
+Wie viel Prozent des weltweiten Ahornsirups kommen ungefähr aus Kanada? | 70 | % | Der allergrößte Teil davon aus Québec. | Mehr als zwei Drittel. | Eine runde Zahl.
+In welchem Jahr wurde Kanada (als Dominion) gegründet? | 1867 | | Der 1. Juli ist heute „Canada Day“. | Im 19. Jahrhundert. | Vier Jahre vor der Reichsgründung.
+Wie viele Meter hoch ist der CN Tower in Toronto ungefähr? | 553 | m | Lange das höchste freistehende Bauwerk der Welt. | Dreistellig. | Mehr als 550.
+Wie viele Amtssprachen hat Kanada? | 2 | Sprachen | Englisch und Französisch. | Einstellig. | Weniger als drei.
+Wie viele Eisbären leben ungefähr in Kanada (in Tausend)? | 16 | Tausend | Rund zwei Drittel aller Eisbären der Welt. | Zweistellig. | Mehr als 15.
+Wie viele Stanley Cups gewannen die Montréal Canadiens? | 24 | Titel | Rekord in der NHL. | Zweistellig. | Zwei Dutzend.
+Wie viele Kilometer lang ist der Trans-Canada Highway ungefähr? | 7800 | km | Eine der längsten Nationalstraßen der Welt. | Vierstellig. | Weniger als 8.000.
+Wie viele Zeitzonen hat Kanada? | 6 | Zeitzonen | Darunter eine mit halber Stunde Verschiebung (Neufundland). | Einstellig. | Mehr als fünf.
