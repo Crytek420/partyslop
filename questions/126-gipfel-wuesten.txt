@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Gipfel & Wüsten
+@beschreibung: Achttausender, Alpengipfel und die trockensten Orte der Welt
+@icon: 🏔️
+@reihenfolge: 126
+
+Wie viele Meter hoch ist der K2, der zweithöchste Berg der Welt? | 8611 | m | Er gilt als deutlich gefährlicher als der Everest. | Vierstellig. | Mehr als 8.600 Meter.
+In welchem Jahr bestieg Reinhold Messner als Erster alle 14 Achttausender? | 1986 | | Alle ohne zusätzlichen Sauerstoff. | Mitte der 1980er. | Im Jahr der Tschernobyl-Katastrophe.
+In welchem Jahr bestiegen Messner und Habeler den Everest erstmals ohne Flaschensauerstoff? | 1978 | | Viele Ärzte hielten das vorher für tödlich. | Ende der 1970er. | Zwei Jahre vor 1980.
+Wie viele Meter hoch ist das Matterhorn ungefähr? | 4478 | m | Erstbesteigung 1865 – beim Abstieg stürzten vier der sieben Bergsteiger tödlich ab. | Vierstellig. | Weniger als 4.500 Meter.
+In welchem Jahr wurde das Matterhorn zum ersten Mal bestiegen? | 1865 | | Von einer Seilschaft um Edward Whymper. | Mitte des 19. Jahrhunderts. | Im Jahr, in dem der Amerikanische Bürgerkrieg endete.
+Wie viele Quadratkilometer groß ist die Wüste Gobi ungefähr (in Millionen)? | 1,3 | Mio. km² | Eine kalte Wüste – im Winter wird es minus 40 Grad. | Mehr als eine Million. | Weniger als anderthalb Millionen.
+Wie viele Millimeter Regen fallen in manchen Teilen der Atacama-Wüste ungefähr pro Jahr? | 1 | mm | In einigen Wetterstationen fiel jahrzehntelang kein Tropfen. | Einstellig. | Weniger als zwei.
+Wie viele Meter hoch können Sanddünen in der Sahara ungefähr werden? | 180 | m | Manche wandern mehrere Meter pro Jahr. | Dreistellig. | Weniger als 200 Meter.
+Wie viel Prozent der Sahara sind ungefähr mit Sand bedeckt? | 25 | % | Der Rest besteht vor allem aus Stein- und Geröllwüste. | Ein Viertel. | Weniger als ein Drittel.
+Wie viele Höhenmeter überwindet man ungefähr bei einer Besteigung des Everest vom Basislager aus? | 3500 | m | Das Basislager liegt auf rund 5.360 Metern. | Vierstellig. | Mehr als 3.000 Meter.
+Wie viele Menschen standen bis Ende 2024 ungefähr auf dem Gipfel des Everest (in Tausend)? | 7 | Tausend | Viele davon mehrfach – insgesamt gab es über 12.000 Besteigungen. | Einstellig. | Mehr als sechs Tausend.
