@@ -69,6 +69,19 @@ if (process.argv.includes('-s')) {
     }
   }
 }
+// "Wer bin ich?": warn when a hint contains the name or an accepted alias (with -s)
+for (const s of process.argv.includes('-s') ? checks.find((c) => c.field === 'figures')!.sets : []) {
+  for (const f of s.figures) {
+    const names = [f.name, ...f.aliases].map((n: string) => norm(n)).filter((n: string) => n.length >= 4);
+    for (const h of f.hints) {
+      const text = ` ${norm(h)} `;
+      const hit = names.find((n: string) => text.includes(` ${n} `));
+      if (hit) {
+        console.log(`  ~ ${path.basename(s.file)}: Hinweis verrät "${hit}" – ${f.name}: ${h}`);
+      }
+    }
+  }
+}
 for (const c of checks) {
   const seen = new Map<string, string>();
   const dups: string[] = [];

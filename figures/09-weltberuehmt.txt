@@ -72,7 +72,7 @@ auch: Brandt
 
 = Nelson Mandela
 auch: Mandela, Madiba
-- Mein Clanname, mit dem mich viele liebevoll ansprechen, lautet Madiba.
+- Viele sprechen mich liebevoll mit meinem Clannamen an.
 - Ich habe Jura studiert.
 - 27 Jahre lang saß ich im Gefängnis, viele davon auf Robben Island.
 - Ich kämpfte gegen die Apartheid.
@@ -290,7 +290,7 @@ auch: Carrey
 
 = Charlie Sheen
 auch: Sheen
-- Mein Vater ist Martin Sheen.
+- Mein Vater spielte den US-Präsidenten in „The West Wing“.
 - Mein Geburtsname ist Carlos Estévez.
 - Ich spielte in „Platoon“ und „Wall Street“.
 - In einer Sitcom spielte ich einen Jingle-Komponisten mit Strandhaus.
@@ -397,7 +397,7 @@ auch: Kaiser
 - Ich hatte eine Lungentransplantation.
 - Ich sang ein Duett mit Maite Kelly: „Warum hast du nicht nein gesagt“.
 - Mein Hit „Santa Maria“ ist ein Partyklassiker.
-- Man nennt mich den „Kaiser“ des Schlagers.
+- Ich gehöre zu den erfolgreichsten Schlagersängern Deutschlands.
 
 = Jürgen Klopp
 auch: Klopp, Kloppo
@@ -426,7 +426,7 @@ auch: Neuer
 = Boris Becker
 auch: Becker, Bum-Bum-Boris
 - Ich komme aus Leimen bei Heidelberg.
-- Man nannte mich „Bum-Bum-Boris“.
+- Wegen meines harten Aufschlags bekam ich einen lautmalerischen Spitznamen.
 - 2022 saß ich in London im Gefängnis.
 - Ich gewann dreimal Wimbledon.
 - Mit 17 war ich der jüngste Wimbledonsieger aller Zeiten.

@@ -1,0 +1,219 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Legenden
+@beschreibung: Sportstars und Persönlichkeiten der Weltgeschichte
+@icon: 🏛️
+@reihenfolge: 12
+
+= Pelé
+- Mein richtiger Name ist Edson Arantes do Nascimento.
+- Ich spielte fast meine ganze Karriere beim FC Santos.
+- Am Ende meiner Karriere spielte ich für Cosmos New York.
+- Ich wurde dreimal Weltmeister – als Einziger überhaupt.
+- Ich bin die brasilianische Fußballlegende schlechthin.
+
+= Diego Maradona
+auch: Maradona
+- Ich wuchs in einem Armenviertel von Buenos Aires auf.
+- Mit dem SSC Neapel wurde ich zweimal italienischer Meister.
+- 1986 erzielte ich ein Tor mit der „Hand Gottes“.
+- Im selben Spiel schoss ich das „Tor des Jahrhunderts“.
+- Ich führte Argentinien 1986 zum WM-Titel.
+
+= Zinédine Zidane
+auch: Zidane, Zizou
+- Meine Eltern stammen aus Algerien.
+- Ich war Trainer von Real Madrid und gewann dreimal in Folge die Champions League.
+- Im WM-Finale 2006 sah ich nach einem Kopfstoß die Rote Karte.
+- Im WM-Finale 1998 köpfte ich zwei Tore.
+- Ich bin der französische Spielmacher und Weltmeister von 1998.
+
+= David Beckham
+auch: Beckham
+- Meine Frau war Mitglied der Spice Girls.
+- Ich spielte für Manchester United, Real Madrid und LA Galaxy.
+- Ein Film über ein Mädchen, das Fußball liebt, trägt meinen Namen im Titel.
+- Ich war berühmt für meine Freistöße.
+- „Kick it like …“ – ich bin der englische Fußballstar.
+
+= Rafael Nadal
+auch: Nadal, Rafa
+- Ich komme von der Insel Mallorca.
+- Ich spiele mit links, obwohl ich Rechtshänder bin.
+- Ich biss nach jedem Turniersieg in den Pokal.
+- Ich habe die French Open 14-mal gewonnen.
+- Man nennt mich den „König des Sandplatzes“.
+
+= Novak Djokovic
+auch: Djokovic, Nole
+- Ich komme aus Belgrad.
+- Als Kind trainierte ich während Bombenangriffen.
+- Ich habe mehr Grand-Slam-Titel als jeder andere Mann.
+- Ich war über 400 Wochen die Nummer eins der Welt.
+- Ich bin der serbische Tennisstar mit 24 Grand-Slam-Titeln.
+
+= Tiger Woods
+auch: Woods
+- Mein richtiger Vorname ist Eldrick.
+- Mit zwei Jahren spielte ich schon im Fernsehen Golf.
+- Am Finaltag trage ich immer ein rotes Shirt.
+- Ich habe 15 Major-Turniere gewonnen.
+- Ich bin der berühmteste Golfer aller Zeiten.
+
+= LeBron James
+auch: LeBron, King James
+- Ich komme aus Akron in Ohio.
+- Ich spielte für Cleveland, Miami und die Los Angeles Lakers.
+- Ich bin der beste Punktesammler in der Geschichte der NBA.
+- Ich gewann vier NBA-Meisterschaften mit drei verschiedenen Teams.
+- Ich bin einer der besten Basketballspieler aller Zeiten.
+
+= Ayrton Senna
+auch: Senna
+- Ich komme aus São Paulo.
+- Im Regen war ich fast unschlagbar.
+- Mein größter Rivale war Alain Prost.
+- Ich wurde dreimal Formel-1-Weltmeister mit McLaren.
+- Ich verunglückte 1994 in Imola tödlich.
+
+= Niki Lauda
+auch: Lauda
+- Ich gründete später eine eigene Fluggesellschaft.
+- Ich trug immer eine rote Kappe.
+- 1976 überlebte ich einen schweren Feuerunfall am Nürburgring.
+- Nur sechs Wochen später saß ich wieder im Rennauto.
+- Ich bin der dreifache Formel-1-Weltmeister aus Österreich.
+
+= Mike Tyson
+auch: Tyson
+- Ich wuchs in Brooklyn auf und war früh in Schwierigkeiten.
+- Mit 20 Jahren wurde ich jüngster Schwergewichtsweltmeister.
+- Mein Gesicht hat eine Tätowierung neben dem linken Auge.
+- 1997 biss ich meinem Gegner Evander Holyfield ins Ohr.
+- Man nannte mich „Iron Mike“.
+
+= Wladimir Klitschko
+auch: Klitschko
+- Ich habe einen Doktortitel – man nennt mich „Dr. Steelhammer“.
+- 1996 wurde ich Olympiasieger im Superschwergewicht.
+- Ich war über neun Jahre lang ununterbrochen Weltmeister.
+- Mein älterer Bruder Vitali ist Bürgermeister von Kiew.
+- Ich bin der jüngere der ukrainischen Box-Brüder.
+
+= Tom Brady
+auch: Brady
+- Ich wurde erst in der sechsten Runde des Drafts ausgewählt – als Nummer 199.
+- Ich spielte 20 Jahre für die New England Patriots.
+- Mit Tampa Bay gewann ich meinen siebten Titel.
+- Ich habe sieben Super Bowls gewonnen – Rekord.
+- Ich bin der erfolgreichste Quarterback der NFL-Geschichte.
+
+= Kobe Bryant
+auch: Kobe, Bryant
+- Ich verbrachte einen Teil meiner Kindheit in Italien.
+- Ich spielte meine ganze Karriere für die Los Angeles Lakers.
+- In einem Spiel erzielte ich 81 Punkte.
+- Man nannte mich „Black Mamba“.
+- Ich starb 2020 bei einem Hubschrauberabsturz.
+
+= Alexander der Große
+auch: Alexander
+wiki: en:Alexander the Great
+- Mein Lehrer war der Philosoph Aristoteles.
+- Ich zähmte als Junge das wilde Pferd Bukephalos.
+- Ich durchschlug den Gordischen Knoten.
+- Mein Reich reichte von Griechenland bis Indien.
+- Ich war König von Makedonien und starb mit 32 Jahren.
+
+= Dschingis Khan
+auch: Temüdschin, Dschingis
+wiki: en:Genghis Khan
+- Mein Vater wurde vergiftet, als ich noch ein Kind war.
+- Ich wuchs in den Steppen Zentralasiens auf.
+- Ich vereinte die Stämme der Mongolen.
+- Mein Reich wurde das größte zusammenhängende Landreich der Geschichte.
+- Ich war der Gründer des Mongolischen Reiches.
+
+= Marco Polo
+- Ich war ein Kaufmann aus Venedig.
+- Ich lebte viele Jahre am Hof von Kublai Khan.
+- Meinen Reisebericht diktierte ich in einem Gefängnis in Genua.
+- Ich reiste im 13. Jahrhundert bis nach China.
+- Ein Schwimmbad-Spiel mit geschlossenen Augen trägt meinen Namen.
+
+= Marie Antoinette
+wiki: en:Marie Antoinette
+- Ich wurde in Wien geboren – als Tochter von Maria Theresia.
+- Mit 14 Jahren wurde ich mit dem französischen Thronfolger verheiratet.
+- Ein berühmter Satz über Kuchen wird mir zugeschrieben – ich habe ihn nie gesagt.
+- Ich lebte in Versailles in großem Luxus.
+- Ich war Königin von Frankreich und wurde 1793 hingerichtet.
+
+= Ludwig II.
+auch: Ludwig der Zweite, König Ludwig
+wiki: en:Ludwig II of Bavaria
+- Ich war ein großer Bewunderer von Richard Wagner.
+- Ich ließ Herrenchiemsee nach dem Vorbild von Versailles bauen.
+- Ich starb 1886 unter mysteriösen Umständen im Starnberger See.
+- Man nennt mich den „Märchenkönig“.
+- Ich ließ Schloss Neuschwanstein bauen.
+
+= Kaiserin Elisabeth
+auch: Sisi, Sissi, Elisabeth
+wiki: en:Empress Elisabeth of Austria
+- Ich wurde in München geboren.
+- Ich war besessen von meiner schlanken Figur und meinen langen Haaren.
+- Ich wurde 1898 in Genf von einem Attentäter erstochen.
+- Ich war mit Kaiser Franz Joseph verheiratet.
+- Romy Schneider spielte mich in drei berühmten Filmen.
+
+= Friedrich der Große
+auch: Friedrich II., Der Alte Fritz, Alter Fritz
+wiki: en:Frederick the Great
+- Ich spielte Querflöte und komponierte selbst.
+- Ich korrespondierte mit dem Philosophen Voltaire.
+- Ich ließ Schloss Sanssouci in Potsdam bauen.
+- Auf mein Grab legen Besucher Kartoffeln.
+- Ich war König von Preußen und gewann den Siebenjährigen Krieg.
+
+= Michail Gorbatschow
+auch: Gorbatschow, Gorbi
+wiki: en:Mikhail Gorbachev
+- Ich hatte ein auffälliges Muttermal auf der Stirn.
+- Ich führte „Glasnost“ und „Perestroika“ ein.
+- 1990 bekam ich den Friedensnobelpreis.
+- Ohne mich wäre die deutsche Wiedervereinigung kaum möglich gewesen.
+- Ich war der letzte Staatschef der Sowjetunion.
+
+= Che Guevara
+auch: Che, Ernesto Guevara
+- Ich war ausgebildeter Arzt aus Argentinien.
+- Ich fuhr mit einem Motorrad quer durch Südamerika.
+- Ich kämpfte mit Fidel Castro in der Kubanischen Revolution.
+- Mein Gesicht mit Baskenmütze ist auf unzähligen T-Shirts.
+- Ich bin der berühmteste Revolutionär Lateinamerikas.
+
+= König Charles III.
+auch: Charles, Prinz Charles, Charles III
+wiki: en:Charles III
+- Ich war der am längsten wartende Thronfolger der britischen Geschichte.
+- Ich interessiere mich sehr für Umweltschutz und biologische Landwirtschaft.
+- Meine erste Frau war Diana.
+- Meine Söhne heißen William und Harry.
+- Ich wurde 2022 König von Großbritannien.
+
+= Prinz Harry
+auch: Harry, Prince Harry
+wiki: en:Prince Harry, Duke of Sussex
+- Ich diente als Soldat in Afghanistan.
+- Ich gründete die Invictus Games für verwundete Soldaten.
+- Mein Buch heißt „Reserve“.
+- Ich zog mit meiner Frau Meghan nach Kalifornien.
+- Ich bin der jüngere Sohn von König Charles.
+
+= Joe Biden
+auch: Biden
+- Ich habe als Kind gestottert.
+- Ich war acht Jahre Vizepräsident unter Barack Obama.
+- Ich war über 35 Jahre Senator für Delaware.
+- Ich war bei Amtsantritt der älteste US-Präsident.
+- Ich war von 2021 bis 2025 Präsident der USA.
