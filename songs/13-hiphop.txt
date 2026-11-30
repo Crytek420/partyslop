@@ -1,0 +1,27 @@
+# Song-Quiz: Interpret | Titel | Jahr
+@titel: Hip-Hop & Rap
+@beschreibung: Von Rapper's Delight bis Roller – Klassiker aus USA und Deutschland
+@icon: 🎤
+@reihenfolge: 13
+
+The Sugarhill Gang | Rapper's Delight | 1979
+Grandmaster Flash and the Furious Five | The Message | 1982
+Run-DMC & Aerosmith | Walk This Way | 1986
+The Notorious B.I.G. | Juicy | 1994
+2Pac | California Love | 1995
+Dr. Dre | Still D.R.E. | 1999
+Outkast | Ms. Jackson | 2000
+Missy Elliott | Get Ur Freak On | 2001
+Eminem | Without Me | 2002
+Nelly | Hot in Herre | 2002
+50 Cent | In da Club | 2003
+Snoop Dogg | Drop It Like It's Hot | 2004
+Kanye West | Stronger | 2007
+Jay-Z & Alicia Keys | Empire State of Mind | 2009
+Drake | Hotline Bling | 2015
+Kendrick Lamar | HUMBLE. | 2017
+Travis Scott | Sicko Mode | 2018
+Absolute Beginner | Liebeslied | 1998
+Fettes Brot | Emanuela | 2005
+Jan Delay | Oh Jonny | 2009
+Capital Bra & Ufo361 | Neymar | 2018
