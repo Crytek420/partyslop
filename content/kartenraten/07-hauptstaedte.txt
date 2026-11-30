@@ -1,0 +1,60 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Hauptstädte der Welt
+@beschreibung: Für Profis – Hauptstädte, die man nicht jeden Tag hört
+@icon: 🏛️
+@karte: world
+@reihenfolge: 7
+Ottawa | 45.421 | -75.697 | Hauptstadt Kanadas – nicht Toronto
+Canberra | -35.281 | 149.130 | Hauptstadt Australiens – nicht Sydney
+Ankara | 39.933 | 32.860 | Hauptstadt der Türkei – nicht Istanbul
+Pretoria | -25.747 | 28.229 | Regierungssitz Südafrikas
+Abuja | 9.076 | 7.399 | Hauptstadt Nigerias seit 1991
+Rabat | 34.020 | -6.841 | Hauptstadt Marokkos
+Algier | 36.754 | 3.059 | Hauptstadt Algeriens
+Tripolis | 32.887 | 13.191 | Hauptstadt Libyens
+Kampala | 0.347 | 32.582 | Hauptstadt Ugandas
+Kigali | -1.944 | 30.062 | Hauptstadt Ruandas
+Dodoma | -6.163 | 35.752 | Hauptstadt Tansanias – nicht Daressalam
+Lusaka | -15.388 | 28.322 | Hauptstadt Sambias
+Harare | -17.829 | 31.053 | Hauptstadt Simbabwes
+Maputo | -25.969 | 32.573 | Hauptstadt Mosambiks
+Bamako | 12.639 | -8.003 | Hauptstadt Malis
+Ouagadougou | 12.371 | -1.520 | Hauptstadt Burkina Fasos
+Niamey | 13.512 | 2.112 | Hauptstadt Nigers
+N'Djamena | 12.134 | 15.056 | Hauptstadt des Tschad
+Mogadischu | 2.047 | 45.318 | Hauptstadt Somalias
+Asmara | 15.322 | 38.925 | Hauptstadt Eritreas – mit italienischer Architektur
+Praia | 14.933 | -23.513 | Hauptstadt der Kapverden
+Islamabad | 33.684 | 73.048 | Hauptstadt Pakistans – nicht Karatschi
+Taschkent | 41.299 | 69.240 | Hauptstadt Usbekistans
+Astana | 51.169 | 71.449 | Hauptstadt Kasachstans
+Bischkek | 42.875 | 74.570 | Hauptstadt Kirgisistans
+Duschanbe | 38.560 | 68.774 | Hauptstadt Tadschikistans
+Aschgabat | 37.960 | 58.326 | Hauptstadt Turkmenistans – voller weißer Marmorbauten
+Baku | 40.409 | 49.867 | Hauptstadt Aserbaidschans am Kaspischen Meer
+Tiflis | 41.716 | 44.783 | Hauptstadt Georgiens
+Jerewan | 40.179 | 44.499 | Hauptstadt Armeniens mit Blick auf den Ararat
+Damaskus | 33.514 | 36.277 | Eine der ältesten bewohnten Städte der Welt
+Amman | 31.954 | 35.911 | Hauptstadt Jordaniens
+Kuwait-Stadt | 29.376 | 47.977 | Hauptstadt Kuwaits
+Abu Dhabi | 24.454 | 54.377 | Hauptstadt der Emirate – nicht Dubai
+Maskat | 23.588 | 58.383 | Hauptstadt Omans
+Sanaa | 15.369 | 44.191 | Hauptstadt Jemens mit Lehmhochhäusern
+Thimphu | 27.472 | 89.639 | Hauptstadt Bhutans – ohne eine einzige Ampel
+Naypyidaw | 19.763 | 96.078 | Hauptstadt Myanmars mit leeren Riesenstraßen
+Vientiane | 17.975 | 102.633 | Hauptstadt von Laos am Mekong
+Phnom Penh | 11.556 | 104.928 | Hauptstadt Kambodschas
+Bandar Seri Begawan | 4.903 | 114.940 | Hauptstadt Bruneis
+Dili | -8.556 | 125.560 | Hauptstadt Osttimors
+Port Moresby | -9.443 | 147.180 | Hauptstadt Papua-Neuguineas
+Kingston | 17.971 | -76.793 | Hauptstadt Jamaikas
+Port-au-Prince | 18.594 | -72.307 | Hauptstadt Haitis
+Santo Domingo | 18.486 | -69.931 | Älteste europäische Stadt Amerikas
+Managua | 12.114 | -86.236 | Hauptstadt Nicaraguas
+Tegucigalpa | 14.072 | -87.192 | Hauptstadt von Honduras
+San Salvador | 13.692 | -89.218 | Hauptstadt El Salvadors
+Belmopan | 17.251 | -88.759 | Eine der kleinsten Hauptstädte der Welt
+Asunción | -25.264 | -57.576 | Hauptstadt Paraguays
+Sucre | -19.020 | -65.262 | Verfassungsmäßige Hauptstadt Boliviens
+Paramaribo | 5.852 | -55.204 | Hauptstadt Surinames
+Georgetown | 6.801 | -58.155 | Hauptstadt Guyanas
