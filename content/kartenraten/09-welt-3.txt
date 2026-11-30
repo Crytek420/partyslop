@@ -1,0 +1,64 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Welt – Teil 3
+@beschreibung: Naturwunder, Inseln und Orte abseits der Touristenpfade
+@icon: 🧭
+@karte: world
+@reihenfolge: 9
+Okavango-Delta | -19.300 | 22.900 | Binnendelta in Botswana
+Sossusvlei | -24.733 | 15.367 | Rote Dünen in der Namib-Wüste
+Abu Simbel | 22.337 | 31.626 | Felstempel von Ramses II.
+Lalibela | 12.032 | 39.041 | Aus dem Fels gehauene Kirchen in Äthiopien
+Madagaskar (Allee der Baobabs) | -20.251 | 44.418 | Riesige Affenbrotbäume | de:Allee der Baobabs
+Totes Meer | 31.500 | 35.500 | Tiefster Punkt an Land
+Kappadokien | 38.643 | 34.828 | Feenkamine und Heißluftballons | de:Kappadokien
+Pamukkale | 37.924 | 29.121 | Weiße Kalksinterterrassen
+Baikalsee | 53.500 | 108.000 | Tiefster See der Welt
+Ha-Long-Bucht | 20.910 | 107.184 | Kalksteinfelsen im Meer vor Vietnam
+Bagan | 21.172 | 94.860 | Tausende Pagoden in Myanmar
+Borobudur | -7.608 | 110.204 | Buddhistischer Tempel auf Java
+Varanasi | 25.318 | 82.973 | Heilige Stadt am Ganges
+Große Mauer bei Badaling | 40.359 | 116.020 | Meistbesuchter Abschnitt der Chinesischen Mauer | de:Badaling
+Zhangjiajie | 29.325 | 110.434 | Säulenberge wie in „Avatar“ | de:Nationalpark Zhangjiajie
+Milford Sound | -44.641 | 167.897 | Fjord in Neuseeland
+Bora Bora | -16.500 | -151.741 | Südseeinsel in Französisch-Polynesien
+Titicacasee | -15.840 | -69.330 | Höchster schiffbarer See der Welt
+Salar de Uyuni | -20.134 | -67.489 | Größte Salzwüste der Welt
+Torres del Paine | -50.942 | -73.407 | Granittürme in Patagonien | de:Nationalpark Torres del Paine
+Perito-Moreno-Gletscher | -50.496 | -73.137 | Wachsender Gletscher in Argentinien
+Amazonas bei Manaus | -3.119 | -60.022 | Treffpunkt von Rio Negro und Solimões | de:Manaus
+Angel Falls | 5.968 | -62.536 | Höchster Wasserfall der Welt | de:Salto Ángel
+Monument Valley | 36.998 | -110.098 | Kulisse vieler Western
+Banff | 51.178 | -115.571 | Türkisblaue Seen in den Rocky Mountains | de:Banff-Nationalpark
+Alaska (Denali) | 63.069 | -151.007 | Höchster Berg Nordamerikas | de:Denali
+Geysir Strokkur | 64.313 | -20.300 | Springt alle paar Minuten in Island | de:Strokkur
+Azoren | 37.741 | -25.676 | Vulkaninseln mitten im Atlantik
+Falklandinseln | -51.796 | -59.524 | Britisches Überseegebiet im Südatlantik
+Feuerland (Ushuaia) | -54.801 | -68.303 | Südlichste Stadt der Welt | de:Ushuaia
+Wadi Rum | 29.576 | 35.420 | Wüstental in Jordanien, Drehort vieler Mars-Filme
+Sokotra | 12.463 | 53.824 | Insel mit Drachenblutbäumen vor dem Jemen
+Lençóis Maranhenses | -2.486 | -43.128 | Dünen mit Regenwasserlagunen in Brasilien | de:Nationalpark Lençóis Maranhenses
+Ngorongoro-Krater | -3.161 | 35.588 | Riesiger Einbruchkrater voller Tiere in Tansania
+Danakil-Senke | 14.242 | 40.300 | Einer der heißesten Orte der Erde in Äthiopien
+Fish River Canyon | -27.590 | 17.610 | Zweitgrößter Canyon der Welt in Namibia
+Huangshan | 30.130 | 118.167 | Die „Gelben Berge“ in China
+Guilin | 25.274 | 110.290 | Karstberge am Li-Fluss
+Jeju | 33.489 | 126.498 | Vulkaninsel im Süden Koreas | de:Jejudo
+Kinabalu | 6.075 | 116.558 | Höchster Berg auf Borneo | de:Kinabalu
+Komodo | -8.550 | 119.490 | Heimat der Komodowarane | de:Komodo (Insel)
+Sigiriya | 7.957 | 80.760 | Felsenfestung in Sri Lanka
+Persepolis | 29.935 | 52.891 | Alte Residenzstadt der Perserkönige
+Aralsee | 45.000 | 60.000 | Einst viertgrößter See der Welt – fast ausgetrocknet
+Kamtschatka (Kljutschewskaja Sopka) | 56.056 | 160.642 | Höchster aktiver Vulkan Asiens | de:Kljutschewskaja Sopka
+Purnululu (Bungle Bungle) | -17.500 | 128.400 | Bienenkorb-Felsen in Westaustralien | de:Purnululu-Nationalpark
+Rotorua | -38.137 | 176.251 | Geysire und Maori-Kultur in Neuseeland
+Cradle Mountain | -41.684 | 145.951 | Bekanntester Berg Tasmaniens
+Antelope Canyon | 36.862 | -111.374 | Schmale, rot leuchtende Schlucht in Arizona
+Bryce Canyon | 37.593 | -112.187 | Tausende Felsnadeln in Utah | de:Bryce-Canyon-Nationalpark
+Everglades | 25.286 | -80.898 | Sumpflandschaft mit Alligatoren in Florida | de:Everglades-Nationalpark
+Bay of Fundy | 45.000 | -66.000 | Höchster Tidenhub der Welt in Kanada
+Teotihuacán | 19.692 | -98.844 | Sonnen- und Mondpyramide bei Mexiko-Stadt
+Tikal | 17.222 | -89.623 | Maya-Ruinen im Dschungel Guatemalas
+Nazca-Linien | -14.739 | -75.130 | Riesige Scharrbilder in der Wüste Perus
+Cotopaxi | -0.684 | -78.437 | Einer der höchsten aktiven Vulkane der Welt in Ecuador
+Pantanal | -17.500 | -57.000 | Größtes Binnenland-Feuchtgebiet der Welt
+Kaieteur-Fälle | 5.175 | -59.481 | Gewaltiger Wasserfall in Guyana | de:Kaieteur Falls
