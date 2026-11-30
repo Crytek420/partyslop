@@ -1,0 +1,26 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Was bedeutet …?
+@beschreibung: Alte, seltene und kuriose deutsche Wörter
+@icon: 📖
+@reihenfolge: 19
+Was ist ein „Hagestolz“? | Ein älterer Junggeselle | Junggeselle, alter Junggeselle, unverheirateter Mann | Ursprünglich ein Nachkomme ohne Erbe, der nur einen kleinen Hof („Hag“) bekam.
+Was ist eine „Schmonzette“? | Ein kitschiges, wertloses Werk | Kitsch, kitschiger Film, kitschiges Buch, Schnulze | Meist ein seichter Film oder Roman.
+Was bedeutet „Fisimatenten machen“? | Unsinn oder Ausflüchte machen | Ausflüchte, Unsinn, Umstände machen, Faxen | Die Herkunft ist bis heute umstritten.
+Was ist ein „Kladderadatsch“? | Ein großes Durcheinander | Durcheinander, Chaos, Zusammenbruch, Krach | Auch Name einer berühmten Satirezeitschrift.
+Was ist ein „Tausendsassa“? | Ein vielseitig begabter Mensch | Alleskönner, Multitalent, Könner | Ursprünglich ein Ausruf der Bewunderung.
+Was ist ein „Gschaftlhuber“? | Ein Wichtigtuer | Wichtigtuer, Angeber, übereifriger Mensch | Ein bairischer Ausdruck für jemanden, der sich überall einmischt.
+Was bedeutet „blümerant“? | Flau und schwindelig | flau, schwindelig, übel, unwohl | Vom französischen „bleu mourant“ – sterbendes Blau.
+Was ist ein „Lackaffe“? | Ein eitler, eingebildeter Mann | Angeber, Schnösel, eitler Mann, Geck | Gemeint ist jemand, der zu sehr auf sein Äußeres achtet.
+Was bedeutet „Kokolores“? | Unsinn | Quatsch, Blödsinn, Unsinn, Humbug | „Erzähl doch keinen Kokolores!“
+Was ist ein „Hallodri“? | Ein leichtsinniger, unzuverlässiger Mensch | Leichtfuß, Filou, Schlawiner, Luftikus | Vor allem in Bayern und Österreich gebräuchlich.
+Was ist „Mumpitz“? | Unsinn | Quatsch, Blödsinn, Humbug | Ursprünglich ein Wort für eine Vogelscheuche.
+Was bedeutet „Bauchpinseln“? | Jemandem schmeicheln | schmeicheln, loben, Honig ums Maul schmieren | Wer gebauchpinselt ist, fühlt sich geschmeichelt.
+Was ist ein „Schlawiner“? | Ein Schlitzohr | Gauner, Schlitzohr, Schelm, Spitzbube | Das Wort kommt angeblich von „Slowene“ – fahrende Händler.
+Was ist ein „Fettnäpfchen“ ursprünglich gewesen? | Ein Napf mit Fett zum Einfetten von Stiefeln | Napf mit Fett, Fett für Stiefel, Schuhfett | Er stand oft auf dem Boden – wer hineintrat, machte Flecken.
+Was ist eine „Schnapsidee“? | Eine verrückte, unüberlegte Idee | Unsinnige Idee, verrückte Idee, dumme Idee | Eine Idee, die einem nur betrunken einfallen kann.
+Was bedeutet „Tohuwabohu“? | Ein großes Durcheinander | Chaos, Durcheinander, Wirrwarr | Aus dem Hebräischen – „wüst und leer“ aus der Schöpfungsgeschichte.
+Was ist ein „Hanswurst“? | Ein Spaßmacher oder Narr | Narr, Clown, Hampelmann, Witzfigur | Eine Figur aus dem Volkstheater.
+Was bedeutet „Larifari“? | Geschwätz, Unsinn | Unsinn, Geschwätz, Gerede, Firlefanz | Abgeleitet aus den Tonsilben la-re-fa.
+Was ist ein „Erbsenzähler“? | Ein kleinlicher, pedantischer Mensch | Pedant, Kleinigkeitskrämer, Korinthenkacker | Jemand, der es übertrieben genau nimmt.
+Was bedeutet „Gedöns“? | Unnötiges Aufheben, Kram | Kram, Theater, Getue, Aufhebens | „Mach nicht so ein Gedöns!“
+Was ist ein „Dreikäsehoch“? | Ein kleines Kind | Kind, Knirps, kleiner Junge | So klein wie drei aufeinandergestapelte Käselaibe.
