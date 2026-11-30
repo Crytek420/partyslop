@@ -1,0 +1,21 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Dialekt-Dolmetscher
+@beschreibung: Was bedeuten diese Wörter aus Bayern, Köln, Berlin und Co.?
+@icon: 🗣️
+@reihenfolge: 21
+Was ist schwäbisches „Gsälz“? | Marmelade | Konfitüre, Marmelade | Am liebsten auf Hefezopf.
+Was bekommt man in Köln, wenn man „Kölschen Kaviar“ bestellt? | Blutwurst mit Zwiebeln | Blutwurst, Flönz | Oft mit Senf und Brötchen.
+Was ist eine sächsische „Bemme“? | Eine Scheibe Brot mit Belag | Butterbrot, Brotscheibe, Stulle | In Berlin sagt man „Stulle“.
+Was ist ein fränkisches „Schäufele“? | Ein gebratenes Schweineschulterstück | Schweineschulter, Schweinebraten, Schulter | Das fränkische Nationalgericht.
+Wie groß ist ein schwäbisches „Muggeseggele“? | Winzig klein | Sehr klein, winzig, ganz wenig | Wörtlich gemeint ist ein sehr intimes Körperteil einer Stubenfliege.
+Was ist ein plattdeutscher „Klönschnack“? | Eine gemütliche Plauderei | Plauderei, Gespräch, Schwatz, Unterhaltung | Am liebsten bei einer Tasse Tee.
+Was meint man in Bayern mit „Gschwerl“? | Zwielichtiges Volk | Gesindel, Pack, zwielichtige Leute | Kein freundliches Wort.
+Was ist im Rheinland ein „Fisternöllchen“? | Eine heimliche Liebschaft | Affäre, Liebschaft, Techtelmechtel | Klingt harmloser, als es ist.
+Was ist ein schwäbischer „Bruddler“? | Ein Nörgler | Nörgler, Meckerer, Grantler | Er bruddelt ständig vor sich hin.
+Was ist im Ruhrgebiet ein „Pömpel“? | Eine Saugglocke für den Abfluss | Saugglocke, Pümpel, Abflussreiniger | Unverzichtbar bei verstopften Toiletten.
+Was ist im Ruhrgebiet ein „Mottek“? | Ein Hammer | Hammer | Das Wort kommt aus dem Polnischen – wie viele Ruhrpott-Wörter.
+Was bedeutet „fensterln“ in Bayern und Österreich? | Nachts heimlich durchs Fenster zur Liebsten steigen | Zur Freundin klettern, Leiter ans Fenster | Ein alter Brauch – mit Leiter.
+Was ist in Österreich ein „Paradeiser“? | Eine Tomate | Tomate | Vom „Paradiesapfel“.
+Was ist in der Schweiz ein „Rüebli“? | Eine Karotte | Möhre, Karotte, Mohrrübe | Berühmt ist die Aargauer Rüeblitorte.
+Was ist in der Schweiz ein „Natel“? | Ein Handy | Handy, Mobiltelefon | Ursprünglich der Name des Mobilfunknetzes.
+Was bedeutet hessisch „babbeln“? | Reden, quatschen | reden, quatschen, plaudern, schwätzen | Ein „Babbsack“ redet zu viel.
