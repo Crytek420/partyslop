@@ -19,6 +19,26 @@ function appVersion(): string {
   }
 }
 
+/**
+ * PUBLIC_URL without trailing slashes – and with a scheme: "party.example.com" becomes
+ * "https://party.example.com" (QR codes and Discord buttons need a full http(s) URL).
+ */
+export function publicUrl(v: string | undefined): string {
+  let url = String(v || '').trim().replace(/\/+$/, '');
+  if (!url) return '';
+  if (!/^https?:\/\//i.test(url)) {
+    url = `https://${url.replace(/^\/+/, '')}`;
+    console.warn(`[partypack] PUBLIC_URL ohne http:// oder https:// – verwende ${url}`);
+  }
+  try {
+    new URL(url);
+  } catch {
+    console.warn(`[partypack] PUBLIC_URL ist keine gültige Adresse und wird ignoriert: ${v}`);
+    return '';
+  }
+  return url;
+}
+
 /** Custom content of the newer games: one folder with a sub folder per game. */
 const contentDir = path.resolve(env.CONTENT_DIR || 'mounts/content');
 
@@ -32,7 +52,7 @@ export const config = {
   /** Port for the admin page. Keep this LAN-only. */
   hostPort: int(env.HOST_PORT, 8081),
   /** Public base URL players use to join, e.g. https://party.example.com (used for QR code). */
-  publicUrl: (env.PUBLIC_URL || '').replace(/\/+$/, ''),
+  publicUrl: publicUrl(env.PUBLIC_URL),
   /** If PUBLIC_URL is not set: the player port as reachable from the LAN (when docker maps it differently). */
   publicPlayerPort: int(env.PUBLIC_PLAYER_PORT, 0),
   /**

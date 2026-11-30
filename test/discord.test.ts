@@ -433,3 +433,22 @@ test('server: bot off → no Discord status; switched on without token → error
   assert.equal(again.discord, undefined);
   host.close();
 });
+
+// ------------------------------------------------------------------ PUBLIC_URL without scheme
+
+test('PUBLIC_URL without scheme gets https://, invalid links never reach a Discord button', async () => {
+  const { publicUrl } = await import('../server/config.ts');
+  assert.equal(publicUrl('partypack.home.example.org'), 'https://partypack.home.example.org');
+  assert.equal(publicUrl('partypack.example.org/'), 'https://partypack.example.org');
+  assert.equal(publicUrl('http://192.168.1.10:8080/'), 'http://192.168.1.10:8080');
+  assert.equal(publicUrl(' https://party.example.com '), 'https://party.example.com');
+  assert.equal(publicUrl(''), '');
+  assert.equal(publicUrl(undefined), '');
+
+  // a link Discord would refuse: the card is posted without the button (code only)
+  const card = buildCard(snap({ joinBase: 'party.example.com' }), t);
+  const json = texts(card.components);
+  assert.doesNotMatch(json, /"style":5/);
+  assert.match(json, /discord\.noLink code=ABCDE/);
+  assert.match(texts(buildCard(snap(), t).components), /"style":5/);
+});

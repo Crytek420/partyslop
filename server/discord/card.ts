@@ -67,6 +67,15 @@ export function joinLink(snap: LobbySnapshot): string {
   return `${snap.joinBase}/join/${snap.code}`;
 }
 
+/** Discord only takes full http(s) URLs for link buttons – anything else would reject the whole card. */
+export function validLink(url: string): boolean {
+  try {
+    return /^https?:$/.test(new URL(url).protocol);
+  } catch {
+    return false;
+  }
+}
+
 function playerLine(p: SnapPlayer): string {
   return `${p.bot ? '🤖 ' : ''}${p.online ? '' : '💤 '}${escapeMd(p.name)}`;
 }
@@ -113,7 +122,9 @@ export function buildCard(snap: LobbySnapshot, t: Translate): Card {
   }
   inner.push(
     { type: SEPARATOR, divider: true, spacing: 1 },
-    { type: ACTION_ROW, components: [{ type: BUTTON, style: LINK, label: t(snap.phase === 'lobby' ? 'discord.join' : 'discord.joinRunning'), emoji: { name: '🎮' }, url: joinLink(snap) }] },
+    validLink(joinLink(snap))
+      ? { type: ACTION_ROW, components: [{ type: BUTTON, style: LINK, label: t(snap.phase === 'lobby' ? 'discord.join' : 'discord.joinRunning'), emoji: { name: '🎮' }, url: joinLink(snap) }] }
+      : { type: TEXT, content: t('discord.noLink', { code: snap.code }) },
     { type: TEXT, content: `-# ${t('discord.footer', { code: snap.code, since: `<t:${Math.floor(snap.createdAt / 1000)}:R>` })}` },
   );
   const components = [{ type: CONTAINER, accent_color: ACCENT[snap.phase], components: inner }];

@@ -431,6 +431,7 @@
     "empty": "Noch niemand da – sei der Erste!",
     "join": "Lobby beitreten",
     "joinRunning": "Zuschauen / mitmachen",
+    "noLink": "Beitreten mit dem Code **{code}** auf der Partypack-Seite.",
     "footer": "Code {code} · offen seit {since}",
     "cmd": {
       "join": "Partypack postet offene Lobbys in diesem Kanal",
