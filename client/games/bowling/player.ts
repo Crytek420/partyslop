@@ -1,0 +1,309 @@
+import { h, clear } from '/js/common/dom.js';
+import { useCss, screenRouter, playerIntro, timerBar } from '/js/common/ui.js';
+import { motionState, motionStream, onMotionChange, probeMotion, requestMotion } from '/js/common/motion.js';
+import { SwingTracker, timingClass, FOLLOW_MS, type ImuSample, type SwingThrow } from '/shared/bowling-swing.js';
+import { PINS } from '/shared/games/bowling.js';
+import type { PlayerApi } from '/js/common/api.js';
+import type { BowlingCard, BowlingMsg, BowlingPlayerView, BowlingTypes } from '/shared/games/bowling.js';
+
+type Api = PlayerApi<BowlingTypes>;
+type View = BowlingPlayerView;
+type V<S extends View['screen']> = Extract<View, { screen: S }>;
+
+useCss('/games/bowling/bowling.css');
+
+/** Phone of Bowling: the phone is the ball. */
+export function mount(root: HTMLElement, api: Api) {
+  probeMotion();
+  return screenRouter<View, Api>(root, api, { intro, wait, aim, rolled }, { cls: 'bowl-p' });
+}
+
+function intro(root: HTMLElement, _d: V<'intro'>, api: Api) {
+  const { t } = api;
+  playerIntro(root, api, { icon: '🎳', rules: [1, 2, 3, 4, 5].map((n) => t(`bowling.intro.rule${n}`)) });
+  const hint = sensorHint(api);
+  if (hint) root.querySelector('.p-center')?.append(hint);
+  return {};
+}
+
+/** A hint (and the iOS "allow" button) when the sensors can't be used. */
+function sensorHint(api: Api, onChange?: () => void): HTMLElement | null {
+  const s = motionState();
+  if (s === 'ok' || s === 'unknown') return null;
+  return h('div.panel.bw-sensor',
+    h('div', api.t(`bowling.player.sensors.${s}`)),
+    s === 'ask' ? h('button.btn.yellow', {
+      onclick: async () => {
+        api.vibrate(10);
+        await requestMotion();
+        onChange?.();
+      },
+    }, api.t('bowling.player.sensors.allow')) : null);
+}
+
+/** The pin triangle (seen from the bowler: head pin at the bottom). */
+function pinsEl(standing: boolean[]): HTMLElement {
+  const rows = [3, 2, 1, 0].map((r) => h('div.bw-pinrow', PINS.map((p, i) => [p, i] as const)
+    .filter(([, i]) => (r === 0 ? i === 0 : r === 1 ? i >= 1 && i <= 2 : r === 2 ? i >= 3 && i <= 5 : i >= 6))
+    .map(([, i]) => h(`span.bw-pin${standing[i] ? '' : '.down'}`))));
+  return h('div.bw-pins', rows);
+}
+
+/** One line of the score card. */
+function cardEl(api: Api, card: BowlingCard, frames: number, current = -1): HTMLElement {
+  return h('div.bw-card',
+    card.frames.map((f, i) => h(`div.bw-f${i === current ? '.cur' : ''}`,
+      h('div.bw-marks', f.marks.map((m) => h('span', m))),
+      h('div.bw-tot', f.total === null ? '' : String(f.total)))),
+    Array.from({ length: Math.max(0, frames - card.frames.length) }, () => h('div.bw-f', h('div.bw-marks'), h('div.bw-tot'))),
+    h('div.bw-sum', String(card.total)));
+}
+
+function wait(root: HTMLElement, d: V<'wait'>, api: Api) {
+  const { t, faceEl } = api;
+  const box = h('div.p-center.bw-wait');
+  root.append(box);
+  const draw = (x: V<'wait'>) => {
+    clear(box);
+    if (x.done) box.append(api.emojiImg('🏁', 64), h('div.big', t('bowling.player.done')));
+    else if (x.turn) {
+      const p = api.player(x.turn);
+      box.append(faceEl(p, 64), h('div.big', t('bowling.player.wait', { name: p.name })));
+    } else box.append(api.emojiImg('🎳', 64));
+    box.append(cardEl(api, x.card, x.frames), h('div.muted', t('bowling.player.score', { n: x.card.total })));
+    const hint = sensorHint(api, () => draw(x));
+    if (hint) box.append(hint);
+  };
+  draw(d);
+  return { update: draw };
+}
+
+// ------------------------------------------------------------------ aiming and throwing
+
+function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
+  const { t, vibrate } = api;
+  const send = (m: BowlingMsg) => api.send(m);
+  const bar = timerBar();
+  bar.set(d.endsAt);
+  const status = h('div.bw-status');
+  const pad = h('div.bw-pad');
+  const circle = h('div.bw-circle', h('span', '🎳'));
+  pad.append(circle);
+  root.append(h('div.g-col.bw-aim',
+    h('div.bw-top', h('div.qp-big', t('bowling.player.yourTurn')), h('div.muted', t('bowling.player.frameRoll', { frame: d.frame + 1, frames: d.frames, roll: d.roll + 1 })), pinsEl(d.standing)),
+    bar.el, pad, status));
+
+  let thrown = false;
+  let cleanup: () => void = () => {};
+  const setStatus = (text: string, cls = '') => {
+    status.className = `bw-status ${cls}`;
+    status.textContent = text;
+  };
+
+  const setup = () => {
+    cleanup();
+    const s = motionState();
+    const hint = sensorHint(api, setup);
+    root.querySelector('.bw-sensor')?.remove();
+    if (s === 'ok') cleanup = motionMode();
+    else if (s === 'unknown' || s === 'ask') {
+      // wait for the probe / the permission; the circle stays inactive
+      setStatus('');
+      if (hint) pad.after(hint);
+      cleanup = () => {};
+    } else {
+      if (hint) pad.after(hint);
+      cleanup = swipeMode();
+    }
+  };
+  const offState = onMotionChange(() => setup());
+
+  /** The real thing: hold the circle, swing, let go at the bottom. */
+  function motionMode(): () => void {
+    pad.classList.remove('swipe');
+    setStatus(t('bowling.player.hold'));
+    const recent: ImuSample[] = [];
+    let tracker: SwingTracker | null = null;
+    let lastArm = 0;
+    let lastStage = '';
+    const stop = motionStream((s) => {
+      recent.push(s);
+      if (recent.length > 30) recent.shift();
+      if (!tracker) return;
+      tracker.push(s);
+      if (tracker.releasedAt === null) {
+        if (s.t - lastArm > 70) {
+          lastArm = s.t;
+          send({ a: 'arm', ang: tracker.armAngle });
+        }
+        const st = tracker.stage;
+        if (st !== lastStage) {
+          lastStage = st;
+          if (st === 'back') setStatus(t('bowling.player.back'), 'live');
+          if (st === 'forward') {
+            setStatus(t('bowling.player.release'), 'go');
+            vibrate(15);
+          }
+        }
+      } else if (tracker.complete) finish();
+    });
+
+    const down = (e: Event) => {
+      e.preventDefault();
+      if (thrown || tracker || !recent.length) return;
+      tracker = new SwingTracker(recent);
+      lastStage = 'ready';
+      circle.classList.add('held');
+      vibrate(30);
+      send({ a: 'hold' });
+      setStatus(t('bowling.player.back'), 'live');
+    };
+    const up = (e: Event) => {
+      e.preventDefault();
+      if (!tracker || tracker.releasedAt !== null) return;
+      circle.classList.remove('held');
+      // no swing at all: start again
+      if (tracker.stage === 'ready') {
+        tracker = null;
+        send({ a: 'cancel' });
+        setStatus(t('bowling.player.noSwing'), 'err');
+        vibrate([40, 30, 40]);
+        return;
+      }
+      tracker.release();
+      send({ a: 'release' });
+      vibrate(60);
+      setStatus(t('bowling.player.measuring'), 'live');
+      // the follow-through is recorded by the sensor stream; a fallback if it stops
+      setTimeout(() => finish(), FOLLOW_MS + 400);
+    };
+    const finish = () => {
+      if (!tracker || thrown) return;
+      const r = tracker.result();
+      if (r.backswing < 15 && r.speed < 1) {
+        tracker = null;
+        send({ a: 'cancel' });
+        setStatus(t('bowling.player.noSwing'), 'err');
+        return;
+      }
+      throwIt(r, false);
+    };
+    circle.addEventListener('touchstart', down, { passive: false });
+    circle.addEventListener('touchend', up, { passive: false });
+    circle.addEventListener('touchcancel', up, { passive: false });
+    circle.addEventListener('mousedown', down);
+    window.addEventListener('mouseup', up);
+    return () => {
+      stop();
+      circle.removeEventListener('touchstart', down);
+      circle.removeEventListener('touchend', up);
+      circle.removeEventListener('touchcancel', up);
+      circle.removeEventListener('mousedown', down);
+      window.removeEventListener('mouseup', up);
+    };
+  }
+
+  /** Without sensors: swipe the ball up the screen. */
+  function swipeMode(): () => void {
+    pad.classList.add('swipe');
+    setStatus(t('bowling.player.swipe'));
+    let pts: { x: number; y: number; t: number }[] = [];
+    const pos = (e: TouchEvent | MouseEvent) => {
+      const p = 'touches' in e ? (e.touches[0] || e.changedTouches[0]) : e;
+      return { x: p.clientX, y: p.clientY, t: performance.now() };
+    };
+    const start = (e: TouchEvent | MouseEvent) => {
+      e.preventDefault();
+      if (thrown) return;
+      pts = [pos(e)];
+      circle.classList.add('held');
+      send({ a: 'hold' });
+    };
+    const move = (e: TouchEvent | MouseEvent) => {
+      if (!pts.length) return;
+      e.preventDefault();
+      pts.push(pos(e));
+      circle.style.transform = `translate(${pts[pts.length - 1].x - pts[0].x}px, ${pts[pts.length - 1].y - pts[0].y}px)`;
+    };
+    const end = (e: TouchEvent | MouseEvent) => {
+      if (!pts.length) return;
+      e.preventDefault();
+      pts.push(pos(e));
+      circle.classList.remove('held');
+      circle.style.transform = '';
+      const a = pts[0];
+      const z = pts[pts.length - 1];
+      const recentPts = pts.filter((p) => p.t > z.t - 120);
+      const r0 = recentPts[0] || a;
+      const vy = (r0.y - z.y) / Math.max(16, z.t - r0.t);
+      const dist = a.y - z.y;
+      pts = [];
+      if (dist < 60 || vy < 0.3) {
+        send({ a: 'cancel' });
+        setStatus(t('bowling.player.swipe'), 'err');
+        return;
+      }
+      // direction: the whole swipe; spin: the bend of the last part against the first
+      const dirAll = Math.atan2(z.x - a.x, a.y - z.y) * (180 / Math.PI);
+      const dirEnd = Math.atan2(z.x - r0.x, r0.y - z.y) * (180 / Math.PI);
+      throwIt({
+        speed: Math.max(1.5, Math.min(8, vy * 2.6)),
+        angle: Math.max(-20, Math.min(20, dirAll * 0.8)),
+        offset: 0,
+        spin: Math.max(-12, Math.min(12, (dirEnd - dirAll) * 0.3)),
+        timing: 0,
+        backswing: 80,
+        loft: false,
+      }, true);
+    };
+    circle.addEventListener('touchstart', start, { passive: false });
+    circle.addEventListener('touchmove', move, { passive: false });
+    circle.addEventListener('touchend', end, { passive: false });
+    circle.addEventListener('mousedown', start);
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+    return () => {
+      circle.removeEventListener('touchstart', start);
+      circle.removeEventListener('touchmove', move);
+      circle.removeEventListener('touchend', end);
+      circle.removeEventListener('mousedown', start);
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', end);
+    };
+  }
+
+  function throwIt(swing: SwingThrow, swipe: boolean) {
+    if (thrown) return;
+    thrown = true;
+    send({ a: 'throw', swing, swipe });
+    circle.classList.add('gone');
+    setStatus(swipe ? '' : t(`bowling.timing.${timingClass(swing.timing)}`), timingClass(swing.timing) === 'perfect' ? 'go' : 'live');
+  }
+
+  setup();
+  return {
+    destroy: () => {
+      offState();
+      cleanup();
+      bar.stop();
+    },
+  };
+}
+
+function rolled(root: HTMLElement, d: V<'rolled'>, api: Api) {
+  const { t } = api;
+  const r = d.result;
+  const spin = Math.abs(r.info.spin) > 2.5 ? t('bowling.player.spin', { dir: t(r.info.spin < 0 ? 'bowling.player.spinLeft' : 'bowling.player.spinRight') }) : null;
+  root.append(h('div.p-center.bw-rolled',
+    r.effect ? h(`div.bw-effect.e-${r.effect}`, t(`bowling.effect.${r.effect}`)) : null,
+    h('div.qp-big', t('bowling.player.rolled', { n: r.knocked })),
+    pinsEl(r.after),
+    r.info.auto ? h('div.muted', t('bowling.player.auto'))
+      : h('div.bw-facts',
+        h('span.chip', t('bowling.player.speed', { n: r.info.kmh })),
+        r.info.swipe ? null : h('span.chip', t(`bowling.timing.${timingClass(r.info.timing)}`)),
+        spin ? h('span.chip', spin) : null),
+    cardEl(api, d.card, d.frames, r.frame)));
+  api.vibrate(r.effect === 'strike' || r.effect === 'double' || r.effect === 'turkey' || r.effect === 'hambone' ? [80, 50, 80, 50, 200] : 40);
+  return {};
+}

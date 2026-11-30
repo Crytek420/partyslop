@@ -200,6 +200,15 @@ describe('bowling over the network', () => {
   before(async () => { srv = await startServer(); });
   after(() => srv?.stop());
 
+  test('bowling: PixiJS is served for the TV, nothing else from node_modules', async () => {
+    const r = await fetch(`${srv.P}/vendor/pixi.mjs`);
+    assert.equal(r.status, 200);
+    assert.match(r.headers.get('content-type') || '', /javascript/);
+    assert.ok((await r.text()).length > 100_000);
+    assert.equal((await fetch(`${srv.P}/vendor/qrcode.js`)).status, 404);
+    assert.equal((await fetch(`${srv.P}/vendor/../package.json`)).status, 404);
+  });
+
   test('bowling: phones report their sensors, the lobby knows what the game needs', async () => {
     const { host, phones } = await setupTable(srv, ['Ada', 'Ben']);
     host.send({ t: 'select', gameId: 'quiz' });

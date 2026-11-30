@@ -191,7 +191,8 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
   broadcast() {
     const cards = this.order.map((pid) => this.card(pid));
     const done = this.phase === 'done';
-    this.ctx.host({ screen: 'lane', key: 'lane', frames: this.s.frames, order: this.order, cards, turn: this.turn, last: this.last, done });
+    const phase = done ? 'done' : this.phase === 'roll' ? 'roll' : 'aim';
+    this.ctx.host({ screen: 'lane', key: 'lane', phase, frames: this.s.frames, order: this.order, cards, turn: this.turn, last: this.last, done });
     const { sim: _sim, ...lastLite } = this.last || ({} as RollResult);
     this.ctx.allPlayers((pid) => {
       const card = cards.find((c) => c.pid === pid) || this.card(pid);

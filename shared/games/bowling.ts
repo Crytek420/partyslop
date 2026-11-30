@@ -219,6 +219,8 @@ export type BowlingHostView =
   | {
       screen: 'lane';
       key: string;
+      /** aim: somebody is up, roll: a roll plays on the TV, done: the game is over */
+      phase: 'aim' | 'roll' | 'done';
       frames: number;
       order: string[];
       cards: BowlingCard[];

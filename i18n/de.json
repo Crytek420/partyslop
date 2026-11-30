@@ -50,6 +50,8 @@
     "start": "Spiel starten",
     "next": "Weiter",
     "needPlayers": "Mindestens {n} Spieler nötig",
+    "noMotion": "Kein Bewegungssensor",
+    "noMotionHint": "{names}: Handy ohne Bewegungssensoren – spielt im Wisch-Modus",
     "newCode": "Neuer Code",
     "manage": "Spieler",
     "copyLink": "Beitritts-Link kopieren",
@@ -189,6 +191,13 @@
         "desc": "50 Spiele gespielt."
       }
     }
+  },
+  "motion": {
+    "ask": "Das nächste Spiel nutzt die Bewegungssensoren deines Handys. Bitte freigeben!",
+    "allow": "Sensoren freigeben",
+    "denied": "Die Bewegungssensoren sind blockiert – du spielst im Wisch-Modus.",
+    "none": "Dein Gerät hat keine passenden Bewegungssensoren (Beschleunigung und Drehrate auf allen Achsen) – du spielst im Wisch-Modus.",
+    "insecure": "Bewegungssensoren gibt es nur über HTTPS – du spielst im Wisch-Modus."
   },
   "player": {
     "enterCode": "Raum-Code eingeben",

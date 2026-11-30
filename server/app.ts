@@ -16,6 +16,10 @@ const PUBLIC = path.join(ROOT, 'public');
 /** Compiled browser code (tsc → dist/web): /js/… and /games/…/*.js from client/, /shared/… from shared/. */
 const WEB = path.join(ROOT, 'dist', 'web');
 const STATIC_ROOTS = [path.join(WEB, 'client'), WEB, PUBLIC];
+/** Third-party browser modules (only what games import, e.g. PixiJS for Bowling): /vendor/<name> → file. */
+const VENDOR: Record<string, string> = {
+  'pixi.mjs': path.join(ROOT, 'node_modules/pixi.js/dist/pixi.min.mjs'),
+};
 const FONT_DIRS = [
   path.join(ROOT, 'node_modules/@fontsource/press-start-2p/files'),
   path.join(ROOT, 'node_modules/@fontsource/vt323/files'),
@@ -24,6 +28,7 @@ const FONT_DIRS = [
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.map': 'application/json; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
@@ -59,6 +64,10 @@ function serveStatic(res: ServerResponse, pathname: string): boolean {
     rel = decodeURIComponent(pathname);
   } catch {
     return false;
+  }
+  if (rel.startsWith('/vendor/')) {
+    const file = VENDOR[rel.slice('/vendor/'.length)];
+    return !!file && serveFile(res, file, 'public, max-age=604800');
   }
   if (rel.startsWith('/fonts/')) {
     const name = path.basename(rel);

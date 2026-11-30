@@ -6,6 +6,7 @@ import { cutoutEditor } from './editor.js';
 import { createRemote } from './remote.js';
 import { createReporter } from './report.js';
 import { createArcade } from './arcade/index.js';
+import { motionState, onMotionChange, probeMotion, requestMotion } from '../common/motion.js';
 import { emotionFaces, wardrobe } from './wardrobe.js';
 import { BUILDS, type Build } from '/shared/items.js';
 import { unknownPlayer, type ApiCall, type GameScreen, type PlayerApi, type PlayerModule } from '../common/api.js';
@@ -622,7 +623,10 @@ function startPlaying() {
   state.idle = false;
   state.ws = connect<ServerToPlayer, PlayerToServer>(onMessage, {
     query: () => (state.code ? `room=${state.code}` : ''),
-    onOpen: () => sendHeartbeat(),
+    onOpen: () => {
+      sendHeartbeat();
+      sendCaps();
+    },
     onClose: () => toast(t('common.reconnecting'), { cls: 'err', ms: 1500 }),
     onFinal: (code, reason) => {
       state.ws = null;
@@ -651,6 +655,27 @@ document.addEventListener('visibilitychange', () => {
   // back from the background after being taken out: rejoin right away
   if (document.visibilityState === 'visible' && state.idle) rejoin();
 });
+
+// ------------------------------------------------------------------ sensors
+// The phone's motion sensors (Bowling): probed once, reported to the server for the TV lobby.
+function sendCaps() {
+  probeMotion().then((motion) => state.ws?.send({ t: 'caps', motion }));
+}
+onMotionChange((motion) => {
+  state.ws?.send({ t: 'caps', motion });
+  if (state.view?.screen === 'lobby') renderView();
+});
+
+/** Lobby hint when the selected game needs motion sensors this phone doesn't deliver. */
+function motionHint(): HTMLElement | null {
+  if (!state.room?.selectedNeeds?.includes('motion')) return null;
+  const s = motionState();
+  if (s === 'ok' || s === 'unknown') return null;
+  return h('div.panel.motion-hint',
+    emojiImg(s === 'ask' ? '📱' : '⚠️', 28),
+    h('div', t(`motion.${s}`)),
+    s === 'ask' ? h('button.btn.yellow', { onclick: () => { vibrate(10); requestMotion(); } }, t('motion.allow')) : null);
+}
 
 function rejoin() {
   if (!state.idle) return;
@@ -797,6 +822,7 @@ async function renderView() {
       h('div.big', t(watching ? 'player.watchingLobby' : 'player.inLobby')),
       h('div.muted', game ? t('player.nextGame', { name: game.name }) : t('player.waitHost')),
       teamPicker,
+      motionHint(),
       h('div.chip', t('player.playersOnline', { n: online })),
       h(`button.btn.small${watching ? '.yellow' : '.ghost'}`, { onclick: () => state.ws?.send({ t: 'watch', on: !watching }) },
         emojiImg('👀', 18), t(watching ? 'player.playAgain' : 'player.watchOnly'))));

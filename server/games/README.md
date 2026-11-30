@@ -162,3 +162,15 @@ The core deliberately uses plain DOM + small canvases: most party-game screens a
 For action-heavy games (many moving sprites, particles, physics), a game module can bring its
 own engine: add it as a dependency, serve it as a static file and `import` it only inside that
 game's `host.ts`. The rest of the app stays dependency-free.
+
+Bowling does this with PixiJS: `pixi.js` is a dependency, `server/app.ts` serves its ESM bundle at
+`/vendor/pixi.mjs` (the `VENDOR` map – only listed files, nothing else from `node_modules`), and
+`client/tsconfig.json` maps that URL to the package's types. `client/games/bowling/scene.ts` renders
+at 480×270 and scales up pixelated (`image-rendering: pixelated`), which keeps the pixel look.
+
+### What a game needs from the phones
+
+`needs: ['motion']` in the game definition (Bowling) tells the lobby that the phones must deliver
+motion sensors. Every phone probes them after connecting (`client/js/common/motion.ts`) and reports
+`{ t: 'caps', motion }`; `RoomPlayer.motion` carries it to the TV, which marks players whose phone
+can't play while that game is selected. The game itself should still offer a fallback.

@@ -209,6 +209,15 @@ export class SwingTracker {
     return 'ready';
   }
 
+  /**
+   * Where the phone's top points in the swing plane, in degrees: 0 = down, positive = in front,
+   * negative = behind (for the arm of the character on the TV – the phone sits at an angle in
+   * the hand, so this is only roughly the arm).
+   */
+  get armAngle(): number {
+    return Math.atan2(this.fwd[1], -this.up[1]) * DEG;
+  }
+
   /** The current swing rate (rad/s, forward positive). */
   get rate(): number {
     return this.hist[this.hist.length - 1].sw;

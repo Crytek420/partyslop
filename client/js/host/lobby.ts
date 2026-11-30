@@ -116,6 +116,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     a.querySelector<HTMLElement>('.avatar-body')!.style.animationDelay = `${-Math.random() * 1.4}s`;
     if (p.vip) a.append(h('div.vip-badge', { title: t('lobby.vip') }, emojiImg('⭐', 18)));
     if (p.watching) a.append(h('div.watch-badge', { title: t('lobby.watching') }, emojiImg('👀', 20)));
+    // the selected game needs motion sensors this phone doesn't have (or hasn't allowed yet)
+    if (lacksMotion(p)) a.append(h('div.motion-badge', { title: t('lobby.noMotion') }, emojiImg(p.motion === 'ask' ? '📱' : '📵', 20)));
     if (p.bot) {
       a.classList.add('bot');
       a.append(h('button.bot-remove', {
@@ -124,6 +126,15 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       }, '✕'));
     }
     return a;
+  }
+
+  function needsMotion(): boolean {
+    const g = room?.games.find((x) => x.id === room?.selectedGame);
+    return !!g?.needs?.includes('motion');
+  }
+
+  function lacksMotion(p: RoomPlayer): boolean {
+    return needsMotion() && !p.watching && p.motion !== 'ok' && p.motion !== 'unknown';
   }
 
   function renderPlayers() {
@@ -227,7 +238,9 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     const g = r.games.find((x) => x.id === r.selectedGame);
     const online = room.players.filter((p) => p.online && !p.watching).length;
     let ok = !!g && online >= g.minPlayers;
-    startHint.textContent = g && online < g.minPlayers ? t('lobby.needPlayers', { n: g.minPlayers }) : '';
+    const lacking = room.players.filter((p) => p.online && lacksMotion(p)).map((p) => p.name);
+    startHint.textContent = g && online < g.minPlayers ? t('lobby.needPlayers', { n: g.minPlayers })
+      : lacking.length ? t('lobby.noMotionHint', { names: lacking.join(', ') }) : '';
     nextHint.textContent = startHint.textContent;
     if (!settingsValid(schemas[room.selectedGame], values[room.selectedGame])) ok = false;
     startBtn.disabled = !ok;

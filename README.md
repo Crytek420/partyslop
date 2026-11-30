@@ -23,6 +23,7 @@ The UI is German, translations can be added (see [Translations](#translations)).
 | 🎤 | **Pointen Duell**: complete funny sentences. Every prompt goes to two players, their answers face off on the TV and everybody else votes for the funnier one (all votes = POINTE! bonus). The final round: everybody answers the same prompt. | 3–12 |
 | 🕵️ | **Wer bin ich?**: a mystery figure (pop culture, music, film, politics, fiction, sports legends) is described hint by hint while a question-mark avatar waits on the TV. Everybody has one guess per hint; the round always runs to the end, ending with the name popping in letter by letter. Earlier = more points, the quickest players get a bonus. At the end the figure's face is revealed on the avatar. | 1–24 |
 | 🃏 | **Pärchenjagd**: pairs on the TV. Tap two cards on your phone; a pair scores and you go again, a miss turns them back. **Jeder gegen jeden** (the next player is at turn after a miss) or **two teams** (everybody in the team at turn may flip any card – agree out loud who taps). Number of pairs (4–30) and time per card are configurable. | 1–16 |
+| 🎳 | **Bowling**: the phone is the ball (Wii Sports style, without an IR camera – gyroscope and accelerometer only). Hold the red circle, swing back, swing forward and let go when the arm points straight down; twist the wrist for a hook. The TV (PixiJS, neon pixel alley) shows your avatar running up and throwing, then follows the ball into the pins (simple physics: hook, gutters, flying pins), with 10 pixel celebrations (strike, double, turkey, hambone, spare, split converted, split, gutter, miss, so close), reactions of the avatar and a scoreboard TV at the ceiling. 1–10 frames, standard 10-pin scoring. Phones without motion sensors (or without [HTTPS](#karaoke--microphone--https)) are marked in the lobby and play by swiping. | 1–8 |
 
 | 🎙️ | **Karaoke**: the phone is the microphone, the TV shows scrolling notes (SingStar style) and lyrics with a syllable wipe. Scored by pitch (octave independent, golden notes, line bonus, automatic latency calibration) and/or by the audience with 1–5 stars. Modes: **Bühne frei** (solo, the others rate), **Duett** (pairs change every round; with an odd number one player is jury chair and counts double), **Battle** (everyone sings at once). UltraStar songs from `/content/karaoke`; the original vocals are turned down live. Needs [HTTPS](#karaoke--microphone--https) for the microphone. | 2–12 |
 
@@ -366,6 +367,11 @@ Browsers only allow the microphone on secure pages. Either:
   certificate with `TLS_CERT`/`TLS_KEY`.
 
 Without HTTPS the game still works with *Bewertung: Nur Publikum* (no microphone).
+
+**Bowling** needs the motion sensors (gyroscope + accelerometer), which browsers also only deliver
+on secure pages (iPhones additionally ask for permission – the phone shows a button). Every phone
+probes its sensors when it joins; the TV lobby marks players without them (📵) while Bowling is
+selected, and those players throw by swiping instead.
 
 Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country borders
 (public domain, via the `world-atlas` package) and cached in `/data/cache/maps`.

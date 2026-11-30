@@ -1,0 +1,85 @@
+/* Bowling – neon bowling alley. TV: PixiJS stage (480×270, scaled up pixelated) with a scoreboard
+   TV hanging from the ceiling and a status strip; phone: the big red circle. */
+
+.bowling { --neon-pink: #ff3fa4; --neon-cyan: #3ef2ff; --neon-yellow: #ffe14d; --neon-purple: #a45cff; }
+.screen.bowling { padding: 0; align-items: center; justify-content: center; background: #06020f; }
+
+/* ------------------------------------------------------------------ TV */
+
+.bw-stage { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; overflow: hidden; }
+.bw-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* the scoreboard TV at the ceiling: slides up out of view while somebody throws */
+.bw-tv { position: absolute; top: 0; left: 50%; transform: translate(-50%, 0); transition: transform .55s cubic-bezier(.5, -0.3, .4, 1.3); z-index: 2; max-width: 86%; }
+.bw-tv.up { transform: translate(-50%, calc(-100% - 2vh)); }
+.bw-tv-cables { height: 2.4vh; margin: 0 18%; border-left: .5vh solid #3a2a5a; border-right: .5vh solid #3a2a5a; }
+.bw-tv-screen {
+  background: #0a0718; border: .7vh solid #22183c; border-radius: .6vh; padding: 1vh 1.2vw 1.4vh;
+  box-shadow: 0 0 0 .3vh var(--neon-purple), 0 0 2.4vh rgba(164, 92, 255, .7), inset 0 0 3vh rgba(62, 242, 255, .15);
+}
+.bw-tv-done { text-align: center; font-family: var(--title); color: var(--neon-yellow); margin-top: .8vh; text-shadow: 0 0 1vh var(--neon-pink); }
+
+.bw-score { border-collapse: collapse; font-size: clamp(10px, 1.9vh, 22px); color: #e9e4ff; }
+.bw-score th { font-family: var(--title); font-size: .75em; color: var(--neon-cyan); padding: .3vh .4vw; text-shadow: 0 0 .8vh var(--neon-cyan); }
+.bw-score th.cur { color: var(--neon-yellow); text-shadow: 0 0 .8vh var(--neon-yellow); }
+.bw-score td { border: .2vh solid #3b2a6b; padding: 0; text-align: center; }
+.bw-pl { display: flex; align-items: center; gap: .5vw; padding: .3vh .6vw !important; text-align: left !important; white-space: nowrap; max-width: 14vw; overflow: hidden; border: 0 !important; }
+.bw-pl span { overflow: hidden; text-overflow: ellipsis; }
+.bw-fr { min-width: 3.6vw; }
+.bw-fr.cur { background: rgba(255, 225, 77, .12); box-shadow: inset 0 0 0 .2vh var(--neon-yellow); }
+.bw-marks { display: flex; justify-content: flex-end; }
+.bw-marks span { width: 1.6vw; min-width: 1.1em; height: 2.4vh; line-height: 2.4vh; border-left: .2vh solid #3b2a6b; border-bottom: .2vh solid #3b2a6b; font-family: var(--title); font-size: .7em; }
+.bw-marks span:first-child { border-left: 0; }
+.bw-marks span.x { color: var(--neon-pink); text-shadow: 0 0 .8vh var(--neon-pink); }
+.bw-marks span.sp { color: var(--neon-cyan); text-shadow: 0 0 .8vh var(--neon-cyan); }
+.bw-run { height: 2.6vh; line-height: 2.6vh; font-family: var(--title); font-size: .75em; }
+.bw-tot { min-width: 4vw; font-family: var(--title); color: var(--neon-yellow); font-size: .9em; padding: 0 .5vw !important; }
+.bw-score tr.up .bw-pl { color: var(--neon-yellow); text-shadow: 0 0 .8vh var(--neon-yellow); }
+.bw-score tr.best .bw-tot { animation: blink 1s steps(2) infinite; }
+
+/* who is up: a strip at the bottom of the stage */
+.bw-sbar { position: absolute; left: 50%; bottom: 2vh; transform: translateX(-50%); z-index: 2; min-width: 46%; background: rgba(10, 7, 24, .86); border: .4vh solid var(--neon-pink); box-shadow: 0 0 1.6vh rgba(255, 63, 164, .6); padding: 1vh 1.2vw .6vh; transition: opacity .3s; }
+.bw-sbar.hidden { display: block; opacity: 0; pointer-events: none; }
+.bw-sinfo { display: flex; align-items: center; gap: 1vw; margin-bottom: .8vh; }
+.bw-sname { flex: 1; }
+.bw-sname b { font-family: var(--title); font-weight: normal; color: var(--neon-yellow); }
+.bw-order { display: flex; flex-wrap: wrap; gap: .8vh .8vw; justify-content: center; align-items: center; }
+.bw-order .chip { display: inline-flex; align-items: center; gap: .4vw; }
+
+/* pin triangle (TV status strip and phone) */
+.bw-pins { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+.bw-pinrow { display: flex; gap: 5px; }
+.bw-pin { width: 9px; height: 9px; border-radius: 50%; background: #f4f1ff; box-shadow: 0 0 6px #fff; }
+.bw-pin.down { background: transparent; box-shadow: inset 0 0 0 2px #4b3a7a; }
+
+/* ------------------------------------------------------------------ phone */
+
+.bw-aim { height: 100%; gap: 10px; align-items: stretch; }
+.bw-top { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bw-top .bw-pins { margin-top: 4px; }
+.bw-pad { flex: 1; min-height: 220px; display: flex; align-items: center; justify-content: center; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bw-circle {
+  width: min(62vw, 46vh); aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13vw;
+  background: radial-gradient(circle at 35% 30%, #ff7a86, #e0182f 55%, #8a0718); box-shadow: 0 0 0 6px #2a0a14, 0 0 30px rgba(255, 59, 79, .7);
+  transition: transform .12s, box-shadow .12s; touch-action: none;
+}
+.bw-circle span { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .35)); pointer-events: none; }
+.bw-circle.held { transform: scale(.92); box-shadow: 0 0 0 6px #2a0a14, 0 0 60px rgba(255, 225, 77, .95); }
+.bw-circle.gone { opacity: .25; transform: scale(.7); }
+.bw-pad.swipe .bw-circle { width: min(36vw, 26vh); font-size: 9vw; transition: none; }
+.bw-status { min-height: 3.2em; text-align: center; white-space: pre-line; font-size: 15px; }
+.bw-status.live { color: var(--yellow); }
+.bw-status.go { color: #5dff7a; font-family: var(--title); font-size: 13px; animation: blink .5s steps(2) infinite; }
+.bw-status.err { color: var(--pink); }
+.bw-sensor { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; border-color: var(--yellow); }
+
+.bw-wait, .bw-rolled { gap: 12px; }
+.bw-effect { font-family: var(--title); font-size: 22px; color: #ffe14d; text-shadow: 3px 3px 0 #ff3fa4; animation: pop-in .4s; }
+.bw-facts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+
+.bw-card { display: flex; gap: 2px; max-width: 100%; overflow-x: auto; }
+.bw-f { min-width: 26px; border: 2px solid var(--panel2, #3b2a6b); text-align: center; font-size: 11px; }
+.bw-f.cur { border-color: var(--yellow); }
+.bw-f .bw-marks span { width: auto; min-width: 10px; height: 14px; line-height: 14px; border: 0; padding: 0 1px; font-size: 9px; }
+.bw-f .bw-tot { min-height: 14px; font-family: var(--title); font-size: 9px; color: inherit; min-width: 0; padding: 0; }
+.bw-sum { align-self: center; padding: 0 6px; font-family: var(--title); color: var(--yellow); }

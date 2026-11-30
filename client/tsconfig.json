@@ -10,7 +10,8 @@
     "paths": {
       "/js/*": ["./js/*"],
       "/games/*": ["./games/*"],
-      "/shared/*": ["../shared/*"]
+      "/shared/*": ["../shared/*"],
+      "/vendor/pixi.mjs": ["../node_modules/pixi.js"]
     },
     "rootDir": "..",
     "outDir": "../dist/web",

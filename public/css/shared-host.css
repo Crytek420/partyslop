@@ -28,6 +28,7 @@
 .team-col.free { --team: var(--muted); }
 .avatar .vip-badge { position: absolute; top: -.6vh; right: -.4vw; }
 .avatar .watch-badge { position: absolute; top: -.6vh; left: -.4vw; }
+.avatar .motion-badge { position: absolute; top: -.6vh; right: -.4vw; animation: blink 1.2s steps(2) infinite; }
 .avatar.watching { opacity: .55; }
 /* lobby bots: ✕ removes one */
 .avatar .bot-remove { position: absolute; top: -.6vh; left: -.4vw; width: 1.6em; height: 1.6em; padding: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--panel); color: var(--muted); font: inherit; font-size: .8rem; line-height: 1; cursor: pointer; }
