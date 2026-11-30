@@ -1,0 +1,42 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Hobbys & Jobs
+@beschreibung: Was Menschen in ihrer Freizeit und bei der Arbeit tun
+@icon: 🎣
+@reihenfolge: 13
+Briefmarkensammler | Briefmarken, sammeln, Album, Post, Hobby
+Modelleisenbahn | Zug, klein, Gleise, Keller, Hobby
+Geocaching | Schatz, GPS, verstecken, suchen, Dose
+Origami | Papier, falten, Japan, Kranich, Figur
+Kalligrafie | Schrift, schön, Feder, schreiben, Buchstaben
+Töpfern | Ton, Scheibe, Vase, drehen, Brennofen
+Häkeln | Nadel, Wolle, Masche, stricken, Faden
+Imkerei | Bienen, Honig, Stock, Waben, Imker
+Vogelbeobachtung | Vögel, Fernglas, beobachten, Natur, zählen
+Bouldern | klettern, Wand, Halle, Griffe, Matte
+Slackline | Band, balancieren, Bäume, spannen, Seil
+Poetry Slam | Gedicht, Bühne, vortragen, Wettbewerb, Publikum
+Escape Room | Rätsel, Raum, entkommen, Zeit, Schlüssel
+Pub-Quiz | Fragen, Kneipe, Team, Wissen, Bar
+Cosplay | Kostüm, verkleiden, Figur, Comic, Messe
+Bullet Journal | Notizbuch, planen, Kalender, schreiben, Punkte
+Sauerteig | Brot, backen, Hefe, säuerlich, Anstellgut
+Kleingarten | Schrebergarten, Gemüse, Laube, Verein, Beet
+Fluglotse | Flugzeuge, Tower, Flughafen, Radar, landen
+Bestatter | Beerdigung, Sarg, Tod, Friedhof, Trauer
+Hufschmied | Pferd, Hufeisen, Eisen, Schmied, Huf
+Sommelier | Wein, Restaurant, probieren, empfehlen, Flasche
+Tätowierer | Tattoo, Nadel, Haut, Farbe, stechen
+Hebamme | Geburt, Baby, Mutter, Schwangerschaft, Kreißsaal
+Notar | Vertrag, Beglaubigung, Testament, Stempel, Unterschrift
+Steuerberater | Steuer, Finanzamt, Erklärung, Belege, Geld
+Kammerjäger | Ungeziefer, Schädlinge, Ratten, Mäuse, bekämpfen
+Tierpfleger | Zoo, Tiere, füttern, Gehege, pflegen
+Bademeister | Schwimmbad, Pfeife, retten, Becken, Aufsicht
+Youtuber | Videos, Kanal, Abonnenten, hochladen, Internet
+Synchronsprecher | Stimme, Film, deutsch, sprechen, Schauspieler
+Stuntman | gefährlich, Film, Double, Sprung, Unfall
+Weinbauer | Wein, Trauben, Winzer, Ernte, Weinberg
+Schäfer | Schafe, Hund, Herde, Weide, Wolle
+Dolmetscher | übersetzen, Sprache, Konferenz, sprechen, fremd
+Zahntechniker | Zähne, Prothese, Krone, Labor, Gebiss
+Orgelbauer | Orgel, Kirche, Pfeifen, Instrument, bauen
