@@ -1,0 +1,32 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Unverbindliche Preisempfehlungen zum Marktstart, Preisgelder und Kurioses.
+@titel: Marktstart & Preisgeld
+@beschreibung: Was Konsolen, Kult-Gadgets und Siege gekostet bzw. gebracht haben
+@icon: 🎮
+@reihenfolge: 6
+Die PlayStation 4 (UVP zum Start in Deutschland, 2013) | 399 | € | Die meistverkaufte Konsole ihrer Generation.
+Die PlayStation 5 mit Laufwerk (UVP zum Start, 2020) | 499,99 | € | Die Digital Edition kostete 100 € weniger.
+Die Nintendo Switch (UVP zum Start, 2017) | 329,99 | € | Über 150 Millionen Mal verkauft.
+Die Nintendo Wii (UVP zum Start in Deutschland, 2006) | 249 | € | Mit „Wii Sports“ im Paket.
+Die Xbox Series X (UVP zum Start, 2020) | 499,99 | € | Genauso teuer wie die PlayStation 5.
+Der Steam Deck mit 64 GB (UVP zum Start in Deutschland, 2022) | 419 | € | Ein tragbarer PC von Valve.
+Der Game Boy (UVP zum Start in den USA, 1989) | 89,99 | $ | Mit Tetris im Paket.
+Das erste iPhone mit 4 GB (UVP zum Start in den USA, 2007) | 499 | $ | Nur mit Zweijahresvertrag.
+Das iPhone X mit 64 GB (UVP zum Start in Deutschland, 2017) | 1149 | € | Das erste iPhone über 1.000 Euro.
+Die Apple Vision Pro (UVP zum Start in Deutschland, 2024) | 3999 | € | In den USA kostete sie 3.499 Dollar.
+Die ersten AirPods (UVP zum Start in den USA, 2016) | 159 | $ | Viele lachten über die „abgeschnittenen Ohrstöpsel“.
+Der Thermomix TM6 (UVP zum Start, 2019) | 1359 | € | Der Nachfolger TM7 kam 2025.
+Das LEGO-Set „Titanic“ (10294) | 679,99 | € | Über 9.000 Teile und 1,35 Meter lang.
+Das LEGO-Set „Eiffelturm“ (10307) | 629,99 | € | Fast 1,50 Meter hoch – das höchste LEGO-Set.
+Das LEGO-Set „Kolosseum“ (10276) | 549,99 | € | Über 9.000 Teile.
+Ein Bugatti Veyron (Nettopreis zum Start, 2005) | 1 | Mio. € | Bugatti verlor angeblich an jedem verkauften Auto Geld.
+Das Preisgeld für den Wimbledon-Sieg im Einzel (2025) | 3 | Mio. £ | Bei den Frauen und Männern gleich hoch.
+Das Preisgeld für den Sieg bei den US Open im Einzel (2025) | 5 | Mio. $ | Das höchste Preisgeld im Tennis.
+Das Preisgeld für den Gesamtsieg der Tour de France | 500000 | € | Meist teilt der Sieger es mit seinem Team.
+Das Preisgeld für einen Nobelpreis (2025) | 11 | Mio. SEK | Rund eine Million Euro – oft geteilt durch mehrere Preisträger.
+Für wie viel Dollar muss ein Oscar-Gewinner seine Statuette zuerst der Academy anbieten, wenn er sie verkaufen will? | 1 | $ | So soll verhindert werden, dass Oscars bei Auktionen landen.
+Der Eintritt für Tagestouristen in Venedig an Spitzentagen (2024) | 5 | € | 2025 kostete es bei kurzfristiger Buchung 10 Euro.
+Der Eintritt in den Kölner Dom | 0 | € | Nur der Turmaufstieg und die Schatzkammer kosten etwas.
+Ein Besuch der Reichstagskuppel in Berlin | 0 | € | Man muss sich nur vorher anmelden.
+Die Million-Dollar-Homepage: Preis pro Pixel (2005) | 1 | $ | Ein Student verkaufte so eine Million Pixel Werbefläche.
+Die Gebühr für eine .com-Domain pro Jahr, als Domains 1995 kostenpflichtig wurden | 50 | $ | Vorher waren Domains kostenlos.
