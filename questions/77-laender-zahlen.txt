@@ -1,0 +1,38 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Länderkunde
+@beschreibung: Fläche und Einwohner der Länder der Welt
+@icon: 🌐
+@reihenfolge: 77
+
+Wie viele Millionen Quadratkilometer ist Kanada ungefähr groß? | 9,98 | Mio. km² | Das zweitgrößte Land der Welt nach Russland. | Fast zehn Millionen. | Etwas größer als die USA.
+Wie viele Millionen Quadratkilometer ist China ungefähr groß? | 9,6 | Mio. km² | Etwas kleiner als die USA. | Mehr als neun Millionen. | Weniger als zehn Millionen.
+Wie viele Millionen Quadratkilometer ist Brasilien ungefähr groß? | 8,5 | Mio. km² | Fast halb Südamerika. | Mehr als acht Millionen. | Weniger als neun Millionen.
+Wie viele Millionen Quadratkilometer ist Australien ungefähr groß? | 7,7 | Mio. km² | Ein ganzer Kontinent – und doch das sechstgrößte Land. | Mehr als sieben Millionen. | Weniger als acht Millionen.
+Wie viele Millionen Quadratkilometer ist Indien ungefähr groß? | 3,3 | Mio. km² | Fast zehnmal so groß wie Deutschland. | Mehr als drei Millionen. | Weniger als vier Millionen.
+Wie viele Millionen Quadratkilometer ist Algerien, das größte Land Afrikas, ungefähr groß? | 2,4 | Mio. km² | Zum größten Teil Sahara. | Mehr als zwei Millionen. | Weniger als 2,5 Millionen.
+Wie viele Quadratkilometer ist Frankreich (ohne Überseegebiete) ungefähr groß (in Tausend)? | 552 | Tausend km² | Das größte Land der EU. | Mehr als 500.000 km². | Weniger als 600.000 km².
+Wie viele Quadratkilometer ist Spanien ungefähr groß (in Tausend)? | 506 | Tausend km² | Das zweitgrößte Land der EU. | Mehr als 500.000 km². | Etwas kleiner als Frankreich.
+Wie viele Quadratkilometer ist Italien ungefähr groß (in Tausend)? | 302 | Tausend km² | Kleiner als Deutschland (357.000 km²). | Mehr als 300.000 km². | Weniger als Deutschland.
+Wie viele Quadratkilometer ist Österreich ungefähr groß (in Tausend)? | 84 | Tausend km² | Kleiner als Bayern und Baden-Württemberg zusammen. | Zweistellig, in Tausend. | Mehr als 80.000 km².
+Wie viele Quadratkilometer ist die Schweiz ungefähr groß (in Tausend)? | 41 | Tausend km² | Etwa so groß wie Niedersachsen – etwas kleiner. | Mehr als 40.000 km². | Weniger als 45.000 km².
+Wie viele Quadratkilometer ist Luxemburg ungefähr groß? | 2586 | km² | Etwa so groß wie das Saarland. | Vierstellig. | Mehr als 2.500 km².
+Wie viele Quadratkilometer ist Malta ungefähr groß? | 316 | km² | Der kleinste EU-Staat. | Dreistellig. | Weniger als 400 km².
+Wie viele Quadratkilometer ist Monaco ungefähr groß? | 2 | km² | Der zweitkleinste Staat der Welt. | Einstellig. | Weniger als drei.
+Wie viele Quadratkilometer ist Liechtenstein ungefähr groß? | 160 | km² | Kleiner als Bremen. | Dreistellig. | Weniger als 200 km².
+Wie viele Einwohner hat Indonesien ungefähr (in Millionen)? | 280 | Millionen | Das bevölkerungsreichste mehrheitlich muslimische Land. | Dreistellig. | Weniger als 300 Millionen.
+Wie viele Einwohner hat Pakistan ungefähr (in Millionen)? | 240 | Millionen | Das fünftbevölkerungsreichste Land der Welt. | Dreistellig. | Weniger als 250 Millionen.
+Wie viele Einwohner hat Russland ungefähr (in Millionen)? | 144 | Millionen | Trotz der riesigen Fläche weniger als Bangladesch. | Dreistellig. | Weniger als 150 Millionen.
+Wie viele Einwohner hat Mexiko ungefähr (in Millionen)? | 130 | Millionen | Das bevölkerungsreichste spanischsprachige Land. | Dreistellig. | Eine runde Zahl.
+Wie viele Einwohner hat Ägypten ungefähr (in Millionen)? | 115 | Millionen | Fast alle leben am Nil. | Dreistellig. | Mehr als 100 Millionen.
+Wie viele Einwohner hat die Türkei ungefähr (in Millionen)? | 85 | Millionen | Etwa so viele wie Deutschland. | Zweistellig, in Millionen. | Mehr als 80 Millionen.
+Wie viele Einwohner hat Großbritannien ungefähr (in Millionen)? | 69 | Millionen | London allein hat rund neun Millionen. | Zweistellig, in Millionen. | Weniger als 70 Millionen.
+Wie viele Einwohner hat Italien ungefähr (in Millionen)? | 59 | Millionen | Die Bevölkerung schrumpft seit Jahren. | Weniger als 60 Millionen. | Mehr als 55 Millionen.
+Wie viele Einwohner hat Spanien ungefähr (in Millionen)? | 48 | Millionen | Madrid ist die größte Stadt. | Zweistellig, in Millionen. | Weniger als 50 Millionen.
+Wie viele Einwohner haben die Niederlande ungefähr (in Millionen)? | 18 | Millionen | Eines der am dichtesten besiedelten Länder Europas. | Zweistellig, in Millionen. | Weniger als 20 Millionen.
+Wie viele Einwohner hat Schweden ungefähr (in Millionen)? | 10,5 | Millionen | Mehr als Norwegen und Dänemark. | Mehr als zehn Millionen. | Weniger als elf Millionen.
+Wie viele Einwohner hat Norwegen ungefähr (in Millionen)? | 5,6 | Millionen | Auf einer Fläche größer als Deutschland. | Einstellig, in Millionen. | Mehr als fünf Millionen.
+Wie viele Einwohner hat Irland ungefähr (in Millionen)? | 5,3 | Millionen | Vor der Hungersnot 1845 waren es über acht Millionen. | Mehr als fünf Millionen. | Weniger als sechs Millionen.
+Wie viele Einwohner hat Neuseeland ungefähr (in Millionen)? | 5,3 | Millionen | Und rund 24 Millionen Schafe. | Mehr als fünf Millionen. | Weniger als sechs Millionen.
+Wie viele Einwohner hat Grönland pro Quadratkilometer ungefähr (Bevölkerungsdichte)? | 0,03 | Einwohner/km² | Das am dünnsten besiedelte Land der Welt. | Weniger als eins. | Fast null.
+Wie viele Einwohner pro Quadratkilometer hat Monaco ungefähr? | 19000 | Einwohner/km² | Das am dichtesten besiedelte Land der Welt. | Fünfstellig. | Weniger als 20.000.
+Wie viele Einwohner pro Quadratkilometer hat Deutschland ungefähr? | 235 | Einwohner/km² | In den Niederlanden sind es über 500. | Dreistellig. | Weniger als 250.
