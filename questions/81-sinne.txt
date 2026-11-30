@@ -1,0 +1,27 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Mit allen Sinnen
+@beschreibung: Sehen, Hören, Riechen, Schmecken und Fühlen
+@icon: 👁️
+@reihenfolge: 81
+
+Wie viele Sinne hat der Mensch klassischerweise? | 5 | Sinne | Sehen, Hören, Riechen, Schmecken, Tasten – dazu kommen Gleichgewicht, Temperatur und mehr. | Einstellig. | Eine Hand voll.
+Wie viele Grundgeschmacksrichtungen unterscheidet man heute? | 5 | Geschmacksrichtungen | Süß, sauer, salzig, bitter und umami. | Einstellig. | Eine Hand voll.
+Wie viele verschiedene Gerüche kann der Mensch laut einer Studie von 2014 ungefähr unterscheiden (in Billionen)? | 1 | Billion | Laut der Studie sogar über eine Billion – die Zahl ist umstritten. | Eine riesige Zahl. | Eine Eins mit zwölf Nullen.
+Wie viele Zapfentypen (Farbsinneszellen) hat das menschliche Auge? | 3 | Typen | Für Rot, Grün und Blau. | Einstellig. | Weniger als vier.
+Wie viele Zapfentypen hat ein Fangschreckenkrebs? | 16 | Typen | Er sieht sogar ultraviolettes und polarisiertes Licht. | Zweistellig. | Mehr als 15.
+Wie viele Stäbchen (für Hell-Dunkel) hat die menschliche Netzhaut ungefähr (in Millionen)? | 120 | Millionen | Dagegen nur rund sechs Millionen Zapfen. | Dreistellig. | Mehr als 100 Millionen.
+Wie viele Megapixel hätte das menschliche Auge ungefähr, wenn man es mit einer Kamera vergleicht? | 576 | Megapixel | Eine beliebte Schätzung – das Gehirn rechnet allerdings viel nach. | Dreistellig. | Mehr als 500.
+Wie viele Millisekunden dauert ein Wimpernschlag ungefähr? | 150 | Millisekunden | Zusammen verbringen wir rund zehn Prozent des Tages mit geschlossenen Augen. | Dreistellig. | Weniger als 200.
+Wie viele Dezibel hat ein Flüstern ungefähr? | 30 | dB | Normale Unterhaltung liegt bei etwa 60 dB. | Zweistellig. | Eine runde Zahl.
+Ab wie vielen Dezibel kann Lärm auf Dauer das Gehör schädigen? | 85 | dB | Ein Presslufthammer hat über 100 dB. | Zweistellig. | Mehr als 80.
+Wie viele Dezibel hat ein Rockkonzert in der Nähe der Boxen ungefähr? | 110 | dB | Gehörschutz ist dort eine gute Idee. | Dreistellig. | Mehr als 100.
+Wie viele Hertz ist der tiefste Ton, den Menschen hören können, ungefähr? | 20 | Hertz | Tiefere Töne nennt man Infraschall – Elefanten nutzen ihn. | Zweistellig. | Eine runde Zahl.
+Bis zu wie vielen Kilohertz können Fledermäuse hören ungefähr? | 200 | kHz | Sie orten Beute mit Ultraschall. | Dreistellig. | Weit mehr als Menschen (20 kHz).
+Wie viele Knochen hat das menschliche Ohr (Gehörknöchelchen)? | 3 | Knochen | Hammer, Amboss und Steigbügel. | Einstellig. | Weniger als vier.
+Wie viele Tastrezeptoren hat eine Fingerspitze ungefähr pro Quadratzentimeter? | 250 | Rezeptoren | Deshalb können Blinde mit den Fingern Braille lesen. | Dreistellig. | Weniger als 300.
+Wie viele Millimeter muss der Abstand zweier Punkte auf der Fingerkuppe mindestens sein, damit man sie getrennt spürt? | 2 | mm | Auf dem Rücken sind es mehrere Zentimeter. | Einstellig. | Weniger als drei.
+Wie viel Prozent der Informationen nimmt der Mensch ungefähr über die Augen auf? | 80 | % | Das Sehen ist unser wichtigster Sinn. | Die große Mehrheit. | Eine runde Zahl.
+Wie viele Kilometer weit kann man eine Kerzenflamme in völliger Dunkelheit ungefähr sehen? | 2,6 | km | Das ergab ein Experiment von 2015. | Mehr als zwei Kilometer. | Weniger als drei Kilometer.
+Wie viele Riechzellen hat ein Bluthund ungefähr (in Millionen)? | 300 | Millionen | Er kann tagealte Spuren verfolgen. | Dreistellig. | Eine runde Zahl.
+Wie viele Augen hat eine Jakobsmuschel ungefähr? | 200 | Augen | Sie sitzen wie blaue Perlen am Rand der Schale. | Dreistellig. | Eine runde Zahl.
+Wie viele Grad Rundumsicht hat ein Hase ungefähr? | 360 | Grad | Er sieht sogar hinter sich, ohne den Kopf zu drehen. | Dreistellig. | Einmal ganz herum.
