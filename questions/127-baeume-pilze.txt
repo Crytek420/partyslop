@@ -11,3 +11,7 @@ Wie viele Quadratkilometer groß ist der größte Pilz der Welt (ein Hallimasch 
 Wie viele Euro kostet ein Kilogramm Weißer Albatrüffel ungefähr (in Tausend)? | 5 | Tausend € | Einzelne große Exemplare wurden schon für über 100.000 Euro versteigert. | Einstellig. | Eine Hand voll.
 Wie viele Prozent der tödlichen Pilzvergiftungen gehen ungefähr auf den Grünen Knollenblätterpilz zurück? | 90 | % | Er sieht manchen Speisepilzen täuschend ähnlich. | Fast alle. | Eine runde Zahl.
 Wie viele Liter Ahornsaft braucht man ungefähr für einen Liter Ahornsirup? | 40 | Liter | Der Saft wird lange eingekocht. | Zweistellig. | Eine runde Zahl.
+Wie viele Blätter hat eine ausgewachsene Buche ungefähr (in Tausend)? | 200 | Tausend | Im Herbst fallen sie alle ab – eine enorme Laubmenge. | Dreistellig. | Eine runde Zahl.
+Wie viele Jahre kann eine Rotbuche ungefähr alt werden? | 300 | Jahre | In Wirtschaftswäldern wird sie meist viel früher gefällt. | Dreistellig. | Eine runde Zahl.
+Wie viele Jahre wächst eine Fichte ungefähr, bis sie im Forst gefällt wird? | 80 | Jahre | Weihnachtsbäume werden schon nach rund zehn Jahren geschlagen. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr wurde in Deutschland zum ersten Mal ein „Baum des Jahres“ gekürt? | 1989 | | Der erste war die Stieleiche. | Ende der 1980er. | Im Jahr des Mauerfalls.

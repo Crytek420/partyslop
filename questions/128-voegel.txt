@@ -12,3 +12,6 @@ Wie viele Zentimeter Spannweite hat ein Steinadler ungefähr? | 220 | cm | Er ja
 Wie viele Kilometer fliegt eine Rauchschwalbe ungefähr ins Winterquartier? | 10000 | km | Bis ins südliche Afrika. | Fünfstellig. | Eine runde Zahl.
 Wie viele Kilogramm wiegt ein Kranich ungefähr? | 6 | kg | Kraniche ziehen in großen Keilformationen. | Einstellig. | Mehr als fünf.
 Wie viele Kilometer pro Tag kann ein Albatros ungefähr fliegen? | 1000 | km | Fast ohne Flügelschlag – er nutzt den Wind. | Vierstellig. | Eine runde Zahl.
+Wie viele Jahre kann ein Uhu in Gefangenschaft ungefähr alt werden? | 60 | Jahre | In freier Natur meist nur rund 20 Jahre. | Zweistellig. | Eine runde Zahl.
+Wie viele Zehen hat ein Strauß an jedem Fuß? | 2 | Zehen | Als einziger Vogel der Welt. | Einstellig. | Weniger als drei.
+Wie viele Kammern hat das Herz eines Vogels? | 4 | Kammern | Genau wie beim Menschen. | Einstellig. | Weniger als fünf.
