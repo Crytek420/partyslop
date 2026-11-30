@@ -1,0 +1,27 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Vorhang auf!
+@beschreibung: Musical, Theater, Oper und Ballett
+@icon: 🎭
+@reihenfolge: 114
+
+In welchem Jahr hatte „Cats“ in London Premiere? | 1981 | | Nach Gedichten von T. S. Eliot. | Anfang der 1980er. | Ein Jahr nach 1980.
+Wie viele Jahre lief „Cats“ ununterbrochen im Londoner West End? | 21 | Jahre | Bis 2002 – fast 9.000 Vorstellungen. | Zweistellig. | Mehr als 20.
+In welchem Jahr hatte „Das Phantom der Oper“ in London Premiere? | 1986 | | Es läuft dort bis heute. | Mitte der 1980er. | Im Jahr der Tschernobyl-Katastrophe.
+In welchem Jahr hatte „Der König der Löwen“ in Hamburg Premiere? | 2001 | | Seitdem läuft es ununterbrochen im Theater im Hafen. | Anfang der 2000er. | Ein Jahr nach der Jahrtausendwende.
+In welchem Jahr hatte „Starlight Express“ in Bochum Premiere? | 1988 | | Die Darsteller fahren auf Rollschuhen – es läuft bis heute. | Ende der 1980er. | Ein Jahr vor dem Mauerfall.
+In welchem Jahr hatte das Musical „Mamma Mia!“ in London Premiere? | 1999 | | Mit den Songs von ABBA. | Ende der 1990er. | Ein Jahr vor der Jahrtausendwende.
+In welchem Jahr wurde Mozarts „Die Zauberflöte“ uraufgeführt? | 1791 | | Wenige Wochen vor Mozarts Tod. | Ende des 18. Jahrhunderts. | Im Todesjahr Mozarts.
+In welchem Jahr wurde Tschaikowskis „Schwanensee“ uraufgeführt? | 1877 | | Die Premiere in Moskau war zunächst ein Misserfolg. | Im 19. Jahrhundert. | Sechs Jahre nach der Reichsgründung.
+In welchem Jahr wurde „Der Nussknacker“ uraufgeführt? | 1892 | | In Sankt Petersburg – heute ein Weihnachtsklassiker. | Ende des 19. Jahrhunderts. | Acht Jahre vor 1900.
+Wie viele Akte hat Shakespeares „Hamlet“? | 5 | Akte | Sein längstes Theaterstück. | Einstellig. | Eine Hand voll.
+Wie viele Stunden dauert eine ungekürzte „Hamlet“-Aufführung ungefähr? | 4 | Stunden | Deshalb wird meist gekürzt. | Einstellig. | Weniger als fünf.
+Wie viele Opern schrieb Mozart ungefähr? | 22 | Opern | Darunter „Don Giovanni“ und „Die Hochzeit des Figaro“. | Zweistellig. | Mehr als 20.
+Wie viele öffentlich getragene Theater gibt es in Deutschland ungefähr? | 140 | Theater | Dazu kommen rund 200 Privattheater – eine der dichtesten Theaterlandschaften der Welt. | Dreistellig. | Mehr als 100.
+Wie viele Plätze hat die Mailänder Scala ungefähr? | 2000 | Plätze | Eines der berühmtesten Opernhäuser der Welt. | Vierstellig. | Eine runde Zahl.
+In welchem Jahr wurde die Semperoper in Dresden (in ihrer heutigen Form) eröffnet? | 1878 | | Nach der Zerstörung 1945 erst 1985 wiedereröffnet. | Im 19. Jahrhundert. | Sieben Jahre nach der Reichsgründung.
+Wie viele Pirouetten dreht der schwarze Schwan in „Schwanensee“ im berühmten Solo? | 32 | Fouettés | Die „32 Fouettés“ sind eine der schwersten Stellen im Ballett. | Zweistellig. | Mehr als 30.
+In welchem Jahr hatte das Musical „Hamilton“ am Broadway Premiere? | 2015 | | Über die Gründerväter der USA – mit Hip-Hop. | Mitte der 2010er. | Ein Jahr nach der Fußball-WM in Brasilien.
+Wie viele Tony Awards gewann „Hamilton“? | 11 | Tonys | Bei 16 Nominierungen – ein Rekord. | Zweistellig. | Mehr als zehn.
+Wie viele Oberammergauer Bürger wirken ungefähr bei den Passionsspielen mit? | 2000 | Mitwirkende | Seit 1634 – alle zehn Jahre. | Vierstellig. | Eine runde Zahl.
+Seit welchem Jahr finden die Oberammergauer Passionsspiele statt? | 1634 | | Ein Gelübde nach einer Pestwelle. | Im 17. Jahrhundert. | Mitten im Dreißigjährigen Krieg.
+Wie viele Stunden dauert eine Aufführung der Oberammergauer Passionsspiele ungefähr (reine Spielzeit)? | 5 | Stunden | Dazwischen gibt es eine lange Abendessen-Pause. | Einstellig. | Eine Hand voll.
