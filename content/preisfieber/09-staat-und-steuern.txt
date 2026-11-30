@@ -1,0 +1,21 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Gesetzlich festgelegte Beträge in Deutschland (Stand 2025, wo nicht anders angegeben).
+@titel: Vater Staat
+@beschreibung: Freibeträge, Grenzen und Gebühren – was der Staat festlegt
+@icon: 🏛️
+@reihenfolge: 9
+Der Grundfreibetrag bei der Einkommensteuer (2025) | 12096 | € | Bis zu diesem Einkommen zahlt man keine Einkommensteuer.
+Die Verdienstgrenze für einen Minijob pro Monat (2025) | 556 | € | 2026 steigt sie auf 603 €.
+Der Sparerpauschbetrag pro Person und Jahr | 1000 | € | Bis dahin sind Zinsen und Dividenden steuerfrei.
+Die Pendlerpauschale pro Kilometer ab dem 21. Kilometer (2025) | 0,38 | € | Ab 2026 gilt sie schon ab dem ersten Kilometer.
+Die Pendlerpauschale pro Kilometer für die ersten 20 Kilometer (2025) | 0,30 | € | Gerechnet wird nur die einfache Strecke.
+Das Elterngeld höchstens pro Monat | 1800 | € | Mindestens gibt es 300 €.
+Das Elterngeld mindestens pro Monat | 300 | € | Auch für Eltern ohne Einkommen vor der Geburt.
+Die Gebühr für eine Einbürgerung in Deutschland (Erwachsene) | 255 | € | Für Kinder ist es günstiger.
+Die BahnCard 25 für die 2. Klasse (2025) | 62,90 | € | Sie gilt ein Jahr.
+Die Hundesteuer in München für den ersten Hund pro Jahr | 100 | € | In vielen Städten ist sie deutlich höher.
+Die Hundesteuer in Hamburg pro Jahr | 90 | € | Kampfhunde kosten in vielen Städten ein Vielfaches.
+Die Höchstgrenze für Bargeldzahlungen beim Kauf eines Autos ohne Identitätsnachweis (Geldwäschegesetz) | 10000 | € | Darüber muss sich der Käufer ausweisen.
+Die Ehrenamtspauschale pro Jahr (2025) | 840 | € | Für Engagement in Vereinen – steuerfrei.
+Die Übungsleiterpauschale pro Jahr (2025) | 3000 | € | Für Trainer, Chorleiter und andere nebenberufliche Tätigkeiten.
+Der Höchstbetrag für die Spende an eine Partei, die man zur Hälfte von der Steuer abziehen kann (Ledige, pro Jahr) | 1650 | € | Bei Verheirateten das Doppelte.
