@@ -1,0 +1,34 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Maßband
+@beschreibung: Wie groß, lang oder breit ist eigentlich …?
+@icon: 📏
+@reihenfolge: 64
+
+Wie viele Zentimeter misst die Diagonale eines 55-Zoll-Fernsehers ungefähr? | 140 | cm | Ein Zoll sind 2,54 Zentimeter. | Dreistellig. | Weniger als 150 cm.
+Wie viele Zentimeter lang ist ein Euro-Geldschein über 50 Euro? | 14 | cm | Je größer der Wert, desto größer der Schein. | Zweistellig. | Weniger als 15 cm.
+Wie viele Millimeter Durchmesser hat eine 2-Euro-Münze? | 25,75 | mm | Die größte Euromünze. | Mehr als 25 Millimeter. | Weniger als 26 Millimeter.
+Wie viele Zentimeter lang ist ein Bleistift (neu, ungespitzt) ungefähr? | 17,5 | cm | Damit kann man eine rund 56 km lange Linie ziehen. | Mehr als 15 cm. | Weniger als 20 cm.
+Wie viele Zentimeter lang ist ein Standard-Lineal in der Schule meist? | 30 | cm | Für das Federmäppchen gibt es auch 15-cm-Lineale. | Zweistellig. | Eine runde Zahl.
+Wie viele Zentimeter Durchmesser hat ein Basketball ungefähr? | 24 | cm | Er passt gerade so durch den Korb (45 cm). | Zweistellig. | Weniger als 25 cm.
+Wie viele Zentimeter Durchmesser hat ein Basketballkorb (Ring)? | 45 | cm | Fast doppelt so groß wie der Ball. | Zweistellig. | Weniger als 50 cm.
+Wie viele Millimeter Durchmesser hat ein Tennisball ungefähr? | 67 | mm | Er muss zwischen 6,54 und 6,86 cm groß sein. | Zweistellig. | Weniger als 70 mm.
+Wie viele Zentimeter hoch ist ein Tischtennisnetz? | 15,25 | cm | Die Platte ist 2,74 Meter lang. | Mehr als 15 cm. | Weniger als 16 cm.
+Wie viele Meter lang ist eine Tischtennisplatte? | 2,74 | m | Sie ist 1,525 Meter breit. | Weniger als drei Meter. | Mehr als 2,5 Meter.
+Wie viele Meter lang ist ein Tennisplatz (Grundlinie bis Grundlinie)? | 23,77 | m | Das sind 78 Fuß. | Mehr als 20 Meter. | Weniger als 25 Meter.
+Wie viele Meter lang ist ein Basketballfeld (FIBA)? | 28 | m | Und 15 Meter breit. | Zweistellig. | Weniger als 30 Meter.
+Wie viele Meter lang ist ein Handballfeld? | 40 | m | Und 20 Meter breit. | Zweistellig. | Eine runde Zahl.
+Wie viele Kilometer lang sind die Spielbahnen eines 18-Loch-Golfplatzes zusammen ungefähr? | 6,5 | km | Je nach Platz 5,5 bis 7 Kilometer. | Mehr als sechs Kilometer. | Weniger als sieben Kilometer.
+Wie viele Zentimeter Durchmesser hat ein Golfloch? | 10,8 | cm | Gerade groß genug für etwa zweieinhalb Bälle nebeneinander. | Mehr als zehn Zentimeter. | Weniger als elf Zentimeter.
+Wie viele Meter hoch ist eine normale Zimmerdecke in einer Neubauwohnung ungefähr? | 2,5 | m | In Altbauten sind es oft über drei Meter. | Mehr als zwei Meter. | Weniger als drei Meter.
+Wie viele Quadratmeter hat eine durchschnittliche Wohnung in Deutschland ungefähr? | 92 | m² | Pro Kopf sind es rund 47 Quadratmeter. | Zweistellig. | Mehr als 90.
+Wie viele Quadratmeter Wohnfläche hat ein Mensch in Deutschland im Schnitt ungefähr? | 47 | m² | 1990 waren es nur rund 35 Quadratmeter. | Zweistellig. | Weniger als 50.
+Wie viele Quadratmeter hat ein Parkplatz ungefähr (Standard)? | 12,5 | m² | Meist 2,5 × 5 Meter. | Mehr als zehn. | Weniger als 15.
+Wie viele Meter lang ist ein Standard-Container (40 Fuß) ungefähr? | 12,2 | m | Doppelt so lang wie ein 20-Fuß-Container. | Mehr als zwölf Meter. | Weniger als 13 Meter.
+Wie viele Meter lang darf ein Lkw mit Anhänger in Deutschland maximal sein? | 18,75 | m | Ein Sattelzug darf 16,5 Meter lang sein. | Weniger als 20 Meter. | Mehr als 18 Meter.
+Wie viele Meter breit darf ein Lkw in Deutschland maximal sein? | 2,55 | m | Kühlfahrzeuge dürfen 2,60 Meter breit sein. | Mehr als 2,5 Meter. | Weniger als drei Meter.
+Wie viele Meter hoch darf ein Lkw in Deutschland maximal sein? | 4 | m | Höhere Transporte brauchen eine Sondergenehmigung. | Einstellig. | Eine runde Zahl.
+Wie viele Millimeter Spurweite hat die Normalspur der Eisenbahn? | 1435 | mm | Angeblich geht sie auf die Achsbreite römischer Wagen zurück. | Vierstellig. | Mehr als 1.400 mm.
+Wie viele Meter breit ist eine Autobahnspur in Deutschland ungefähr? | 3,75 | m | Baustellenspuren sind oft nur 2,5 Meter breit. | Weniger als vier Meter. | Mehr als 3,5 Meter.
+Wie viele Meter lang ist ein Airbus A380? | 73 | m | Die Spannweite beträgt fast 80 Meter. | Zweistellig. | Mehr als 70 Meter.
+Wie viele Meter Spannweite hat ein Airbus A380 ungefähr? | 80 | m | Größer als ein Fußballfeld breit ist. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter hoch ist ein ausgewachsener Mammutbaum (Riesenmammutbaum) ungefähr? | 90 | m | Der „General Sherman“ ist der volumenmäßig größte Baum der Welt. | Zweistellig. | Weniger als 100 Meter.
