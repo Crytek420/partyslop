@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Schnee & Eis
+@beschreibung: Ski alpin, Rodeln, Bob, Eiskunstlauf und Winterspiele
+@icon: ⛷️
+@reihenfolge: 151
+
+Wie viele Prozent Gefälle hat die steilste Stelle der Streif in Kitzbühel ungefähr? | 85 | % | Die „Mausefalle“ gleich nach dem Start. | Zweistellig. | Mehr als 80 Prozent.
+Welchen Weltcupsieg feierte Mikaela Shiffrin im Februar 2025 als historischen Meilenstein? | 100 | Siege | Rekord bei Frauen und Männern. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilometer pro Stunde schnell ist ein Viererbob ungefähr in der Spitze? | 150 | km/h | Die Fahrer spüren dabei die vierfache Erdbeschleunigung. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilogramm darf ein Viererbob mit Besatzung höchstens wiegen? | 630 | kg | Deshalb sind Bobfahrer oft ziemlich kräftig. | Dreistellig. | Weniger als 700.
+Wie viele Olympiasiege im Rodeln hat Georg Hackl? | 3 | Siege | Dazu kamen zwei Silbermedaillen. | Einstellig. | Weniger als vier.
+Wie viele Umdrehungen hat ein Vierfach-Axel im Eiskunstlauf? | 4,5 | Umdrehungen | Der Axel wird vorwärts abgesprungen – daher die halbe Drehung mehr. | Mehr als vier. | Weniger als fünf.
+In welchem Jahr sprang Ilia Malinin als Erster einen Vierfach-Axel im Wettkampf? | 2022 | | Bis dahin galt der Sprung als unmöglich. | In den 2020ern. | Im Jahr der Fußball-WM in Katar.
+Wie viele Goldmedaillen holte Katarina Witt bei Olympia? | 2 | Goldmedaillen | 1984 und 1988 – für die DDR. | Einstellig. | Weniger als drei.
+In welchem Jahr finden die Olympischen Winterspiele in Mailand und Cortina statt? | 2026 | | Zum ersten Mal teilen sich zwei Städte offiziell die Ausrichtung. | Mitte der 2020er. | Vier Jahre nach Peking.
+Wie viele Pistenkilometer hat das größte zusammenhängende Skigebiet der Welt (Les 3 Vallées) ungefähr? | 600 | km | In den französischen Alpen. | Dreistellig. | Eine runde Zahl.
