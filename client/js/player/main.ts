@@ -83,6 +83,7 @@ const reporter = createReporter({
 });
 
 function setHeader(withProfile: boolean) {
+  header.classList.remove('hidden');
   clear(header).append(h('div.p-logo', t('app.name')));
   // signed out, other profile, idle …: the arcade closes with the profile
   if (!withProfile) arcade.close();
@@ -149,14 +150,21 @@ function showLanding(room: string | null = null) {
     }
     showCodeEntry();
   };
-  screen(h('div.p-center',
-    h('div.big-logo', t('app.name')),
+  // three equal options, each with a short explanation below
+  const option = (cls: string, icon: string, label: string, hint: string, onclick: () => void) =>
+    h('div.landing-opt',
+      h(`button.btn.block.big.landing-btn.${cls}`, { onclick }, emojiImg(icon, 28), h('span', label)),
+      h('div.muted.landing-hint', hint));
+  screen(h('div.p-center.landing-page',
+    h('div.landing-head',
+      h('div.big-logo', t('app.name')),
+      h('div.landing-tagline', t('app.tagline'))),
     h('div.col.landing',
-      h('button.btn.block.big.yellow.landing-btn', { onclick: join }, emojiImg('📱', 28), ` ${t('landing.join')}`),
-      room ? h('div.muted.center', t('landing.backTo', { code: room })) : h('div.muted.center', t('landing.joinHint')),
-      h('button.btn.block.big.cyan.landing-btn', { onclick: () => showHostLogin() }, emojiImg('📺', 28), ` ${t('landing.host')}`),
-      h('div.muted.center', t('landing.hostHint'))),
-    h('button.btn.block.ghost.demo-btn', { onclick: showDemoPicker }, emojiImg('🎬', 20), t('demo.watch'))));
+      option('yellow', '📱', t('landing.join'), room ? t('landing.backTo', { code: room }) : t('landing.joinHint'), join),
+      option('cyan', '📺', t('landing.host'), t('landing.hostHint'), () => showHostLogin()),
+      option('pink', '🎬', t('landing.demo'), t('landing.demoHint'), showDemoPicker))));
+  // the start page is full screen: no header bar
+  header.classList.add('hidden');
 }
 
 // ================================================================ host login

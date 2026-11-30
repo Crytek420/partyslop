@@ -357,7 +357,6 @@
     "newItems": "Neu im Shop: {items}"
   },
   "demo": {
-    "watch": "Demo ansehen",
     "title": "Demo",
     "hint": "Ohne Raum-Code: Such dir ein Spiel aus und schau vier Bots beim Spielen zu (max. 60 Sekunden).",
     "again": "Nochmal",
@@ -409,7 +408,9 @@
     "joinHint": "Mit dem Code vom großen Bildschirm einer Lobby beitreten.",
     "backTo": "Du bist noch in Lobby {code}.",
     "host": "HOSTEN",
-    "hostHint": "Eine neue Lobby für den Fernseher öffnen (nur VIPs)."
+    "hostHint": "Eine neue Lobby für den Fernseher öffnen (nur VIPs).",
+    "demo": "DEMO",
+    "demoHint": "Ohne Code reinschnuppern: Schau Bots beim Spielen zu."
   },
   "host": {
     "title": "Lobby hosten",
