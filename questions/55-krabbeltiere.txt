@@ -1,0 +1,41 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Krabbelkiste
+@beschreibung: Insekten, Spinnen und andere Kleintiere
+@icon: 🐞
+@reihenfolge: 55
+
+Wie viele Beine hat ein Insekt? | 6 | Beine | Spinnen haben acht – sie sind keine Insekten. | Einstellig. | Weniger als eine Spinne.
+Wie viele Flügel hat eine Biene? | 4 | Flügel | Zwei große und zwei kleine, die beim Fliegen verhakt sind. | Einstellig. | Weniger als fünf.
+Wie viele Punkte hat ein Siebenpunkt-Marienkäfer? | 7 | Punkte | Andere Arten haben 2, 14 oder sogar 22 Punkte. | Steht im Namen. | Einstellig.
+Wie viele Marienkäferarten gibt es ungefähr in Deutschland? | 80 | Arten | Weltweit sind es rund 6.000. | Zweistellig. | Eine runde Zahl.
+Wie viele Läuse frisst ein Marienkäfer ungefähr in seinem Leben? | 5000 | Blattläuse | Deshalb setzen Gärtner sie gezielt ein. | Vierstellig. | Eine runde Zahl.
+Wie viele Tage lebt eine Arbeiterbiene im Sommer ungefähr? | 40 | Tage | Winterbienen leben mehrere Monate. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre kann eine Bienenkönigin ungefähr alt werden? | 5 | Jahre | Arbeiterinnen leben im Sommer nur wenige Wochen. | Einstellig. | Weniger als sechs.
+Wie viele Kilometer pro Stunde fliegt eine Honigbiene ungefähr? | 25 | km/h | Beladen etwas langsamer. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Wildbienenarten gibt es in Deutschland ungefähr? | 580 | Arten | Etwa die Hälfte davon ist gefährdet. | Dreistellig. | Mehr als 500.
+Wie viele Jahre leben Maikäfer ungefähr als Larve (Engerling) im Boden? | 4 | Jahre | Als Käfer lebt er dann nur noch einige Wochen. | Einstellig. | Weniger als fünf.
+Wie viele Wochen lebt ein Maikäfer ungefähr als fertiger Käfer? | 6 | Wochen | Vorher war er jahrelang Larve. | Einstellig. | Etwa anderthalb Monate.
+Wie viele Jahre leben manche Zikaden (Periodische Zikaden) als Larve unter der Erde? | 17 | Jahre | Dann schlüpfen Milliarden gleichzeitig. | Zweistellig. | Mehr als 15.
+Wie viele Tage lebt eine Eintagsfliege als ausgewachsenes Insekt ungefähr? | 1 | Tag | Als Larve lebt sie aber bis zu drei Jahre im Wasser. | Steht im Namen. | Kleiner geht nicht.
+Wie viele Linsen (Einzelaugen) hat das Facettenauge einer Libelle ungefähr? | 30000 | Einzelaugen | Libellen sehen fast rundherum. | Fünfstellig. | Eine runde Zahl.
+Wie viele Millionen Jahre gibt es Libellen ungefähr schon? | 300 | Millionen Jahre | Urzeitlibellen hatten bis zu 70 Zentimeter Spannweite. | Dreistellig. | Eine runde Zahl.
+Wie viele Zentimeter Flügelspannweite hatte die größte Urzeitlibelle (Meganeura) ungefähr? | 70 | cm | Damals war mehr Sauerstoff in der Luft. | Zweistellig. | Eine runde Zahl.
+Wie viele Ameisen leben in einem großen Waldameisenhaufen ungefähr (in Millionen)? | 1 | Million | Mit mehreren Königinnen. | Einstellig, in Millionen. | Eine runde Zahl.
+Wie viel Mal ihr eigenes Körpergewicht kann eine Ameise ungefähr tragen? | 50 | -mal | Manche Arten noch mehr. | Zweistellig. | Eine runde Zahl.
+Wie viele Ameisenarten gibt es ungefähr auf der Welt? | 14000 | Arten | Es werden ständig neue entdeckt. | Fünfstellig. | Mehr als 10.000.
+Wie viele Spinnenarten gibt es ungefähr in Deutschland? | 1000 | Arten | Keine davon ist für Menschen wirklich gefährlich. | Vierstellig. | Eine runde Zahl.
+Wie viele Spinnenarten gibt es ungefähr auf der Welt? | 52000 | Arten | Und jedes Jahr kommen Hunderte neue dazu. | Fünfstellig. | Mehr als 50.000.
+Wie viel Mal fester als Stahl (bei gleichem Gewicht) ist Spinnenseide ungefähr? | 5 | -mal | Und dabei dehnbar wie Gummi. | Einstellig. | Weniger als zehn.
+Wie viele Insekten fressen alle Spinnen der Welt ungefähr pro Jahr (in Millionen Tonnen)? | 600 | Millionen Tonnen | Mehr als alle Menschen an Fleisch und Fisch essen. | Dreistellig. | Weniger als eine Milliarde.
+Wie viele Zentimeter Beinspannweite hat die größte Spinne der Welt (Riesenkrabbenspinne) ungefähr? | 30 | cm | So groß wie ein Teller. | Zweistellig. | Eine runde Zahl.
+Wie viele Insektenarten gibt es ungefähr in Deutschland? | 33000 | Arten | Davon sind etwa ein Drittel Käfer. | Fünfstellig. | Mehr als 30.000.
+Um wie viel Prozent ist die Masse der Fluginsekten in deutschen Schutzgebieten laut der Krefelder Studie gesunken (1989–2016)? | 76 | % | Die Studie löste weltweit Alarm aus. | Mehr als drei Viertel. | Mehr als 75 Prozent.
+Wie viele Eier legt eine Stubenfliege ungefähr in ihrem Leben? | 600 | Eier | In Portionen von rund 100 Stück. | Dreistellig. | Eine runde Zahl.
+Wie viele Tage braucht eine Stubenfliege ungefähr vom Ei bis zur fertigen Fliege (bei Wärme)? | 10 | Tage | Im Sommer geht es noch schneller. | Zweistellig. | Eine runde Zahl.
+Wie viele Mal schlägt eine Mücke ungefähr pro Sekunde mit den Flügeln? | 600 | Mal | Daher das hohe Sirren. | Dreistellig. | Eine runde Zahl.
+Wie viele Meter weit kann ein Floh ungefähr springen? | 0,3 | m | Etwa das 100-Fache seiner Körperlänge. | Weniger als einen Meter. | Weniger als ein halber Meter.
+Wie viele Jahre kann eine Vogelspinne (Weibchen) ungefähr alt werden? | 25 | Jahre | Männchen werden meist nur wenige Jahre alt. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Herzen hat ein Regenwurm (Pseudoherzen, Paare)? | 5 | Paare | Eigentlich verdickte Blutgefäße, die pumpen. | Einstellig. | Weniger als sechs.
+Wie viele Beine hat eine Assel? | 14 | Beine | Asseln sind Krebstiere, keine Insekten. | Zweistellig. | Mehr als ein Insekt – mehr als doppelt so viele.
+Wie viele Arten von Schmetterlingen gibt es ungefähr in Deutschland (inklusive Nachtfalter)? | 3700 | Arten | Nur rund 190 davon sind Tagfalter. | Vierstellig. | Weniger als 4.000.
+Wie viele Kilometer legen Monarchfalter auf ihrer Wanderung ungefähr zurück? | 4000 | km | Von Kanada bis nach Mexiko. | Vierstellig. | Eine runde Zahl.
