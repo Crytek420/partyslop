@@ -1,0 +1,33 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Steinreich
+@beschreibung: Erde, Gesteine, Vulkane und Erdbeben
+@icon: 🪨
+@reihenfolge: 53
+
+Wie viele Kilometer misst der Erdradius ungefähr? | 6371 | km | Am Äquator ist die Erde etwas dicker als an den Polen. | Vierstellig. | Mehr als 6.000 km.
+Wie viele Kontinentalplatten (große tektonische Platten) gibt es ungefähr? | 7 | Platten | Dazu kommen viele kleinere Platten. | Einstellig. | Mehr als sechs.
+Wie viele Zentimeter bewegt sich der Atlantik ungefähr pro Jahr auseinander? | 2,5 | cm | Etwa so schnell, wie Fingernägel wachsen. | Weniger als fünf Zentimeter. | Mehr als zwei Zentimeter.
+Vor wie vielen Millionen Jahren zerbrach der Superkontinent Pangäa ungefähr? | 200 | Millionen Jahre | Seitdem treiben die Kontinente auseinander. | Dreistellig. | Eine runde Zahl.
+Welche Stärke hatte das stärkste je gemessene Erdbeben (Chile, 1960) auf der Momenten-Magnituden-Skala? | 9,5 | Magnitude | Es löste einen Tsunami aus, der bis Japan kam. | Fast zehn. | Mehr als neun.
+Wie viel Mal mehr Energie setzt ein Erdbeben der Stärke 7 ungefähr frei als eines der Stärke 6? | 32 | -mal | Jede Stufe bedeutet rund 32-mal so viel Energie. | Zweistellig. | Mehr als 30.
+Welche Stärke hatte das Erdbeben vor Japan 2011, das den Tsunami von Fukushima auslöste? | 9,1 | Magnitude | Eines der stärksten je gemessenen Beben. | Mehr als neun. | Weniger als 9,5.
+Vor wie vielen Jahren brach der Laacher-See-Vulkan in der Eifel ungefähr aus? | 13000 | Jahre | Die Asche wurde bis nach Schweden geweht. | Fünfstellig. | Mehr als 10.000 Jahre.
+Wie viele Meter hoch ist der Vesuv ungefähr? | 1281 | m | Er gilt als einer der gefährlichsten Vulkane der Welt. | Vierstellig. | Weniger als 1.500 Meter.
+Wie viele Meter hoch ist der Ätna ungefähr? | 3350 | m | Seine Höhe ändert sich durch Ausbrüche immer wieder. | Vierstellig. | Mehr als 3.000 Meter.
+In welchem Jahr brach der Mount St. Helens in den USA aus? | 1980 | | Der Gipfel verlor dabei rund 400 Meter Höhe. | Ein Jahr nach dem ersten Walkman. | Eine runde Jahreszahl.
+In welchem Jahr brach der Krakatau in Indonesien gewaltig aus? | 1883 | | Der Knall war noch in 4.800 km Entfernung zu hören. | Ende des 19. Jahrhunderts. | Im selben Jahr wurde in Deutschland die Krankenversicherung eingeführt.
+In welchem Jahr legte der Vulkan Eyjafjallajökull auf Island den Flugverkehr in Europa lahm? | 2010 | | Tagelang durften kaum Flugzeuge starten. | Vier Jahre vor dem WM-Titel in Brasilien. | Im Jahr der Fußball-WM in Südafrika.
+Wie viele Grad Celsius heiß ist Lava ungefähr? | 1100 | °C | Je nach Gestein 700 bis 1.200 Grad. | Vierstellig. | Mehr als 1.000 Grad.
+Wie viele Jahre braucht ein Tropfstein ungefähr, um einen Zentimeter zu wachsen? | 100 | Jahre | Je nach Höhle sehr unterschiedlich. | Dreistellig. | Eine runde Zahl.
+Wie viele Meter tief ist die tiefste bekannte Höhle der Welt (Weruschka, Georgien) ungefähr? | 2212 | m | Taucher erreichten den Grund erst 2017. | Vierstellig. | Mehr als 2.000 Meter.
+Wie viele Kilometer lang ist das längste Höhlensystem der Welt (Mammoth Cave, USA) ungefähr? | 690 | km | Und ständig werden neue Gänge entdeckt. | Dreistellig. | Weniger als 700 km.
+Welche Härte hat ein Diamant auf der Mohs-Skala? | 10 | | Die höchste Stufe der Skala. | Zweistellig. | Kleiner als elf.
+Welche Härte hat Talk (das weichste Mineral) auf der Mohs-Skala? | 1 | | Man kann ihn mit dem Fingernagel ritzen. | Kleiner geht nicht. | Einstellig.
+Wie viele Kilogramm reines Gold enthielt der größte je gefundene Goldklumpen („Welcome Stranger“, Australien) ungefähr? | 72 | kg | Er wurde 1869 nur wenige Zentimeter unter der Erde gefunden. | Zweistellig. | Mehr als 70 Kilogramm.
+Wie viele Tonnen wog der größte gefundene Meteorit der Welt (Hoba, Namibia) ungefähr? | 60 | Tonnen | Er liegt noch heute dort, wo er einschlug. | Zweistellig. | Eine runde Zahl.
+Wie viele Kilometer Durchmesser hat das Nördlinger Ries, ein Meteoritenkrater in Bayern, ungefähr? | 24 | km | Entstanden vor rund 15 Millionen Jahren – die Stadt Nördlingen liegt mittendrin. | Zweistellig. | Mehr als 20 km.
+Wie viele Jahre alt sind die ältesten Gesteine der Erde ungefähr (in Milliarden)? | 4 | Milliarden Jahre | Gefunden in Kanada. | Einstellig. | Etwas jünger als die Erde selbst.
+Wie viele Millionen Jahre ist das Gestein der Alpen ungefähr alt (Auffaltung)? | 30 | Millionen Jahre | Die Alpen wachsen noch heute um rund einen Millimeter pro Jahr. | Zweistellig. | Eine runde Zahl.
+Wie viele Millimeter wächst der Mount Everest ungefähr pro Jahr? | 4 | mm | Die indische Platte drückt immer noch gegen Asien. | Einstellig. | Weniger als fünf Millimeter.
+Wie viel Prozent der Landfläche der Erde sind ungefähr Wüste (inklusive Kältewüsten)? | 33 | % | Etwa ein Drittel der Landfläche. | Etwa ein Drittel. | Mehr als 30 Prozent.
+Wie viele Meter hoch sind die höchsten Sanddünen der Welt ungefähr? | 460 | m | Die Dünen von Badain Jaran in China. | Dreistellig. | Weniger als 500 Meter.
