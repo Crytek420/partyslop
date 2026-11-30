@@ -1,0 +1,32 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Prost!
+@beschreibung: Kaffee, Tee, Bier, Wein und Limo
+@icon: 🍻
+@reihenfolge: 67
+
+Wie viele Liter Kaffee trinkt ein Mensch in Deutschland ungefähr pro Jahr? | 165 | Liter | Mehr als Mineralwasser oder Bier. | Dreistellig. | Mehr als 150 Liter.
+Wie viele Liter Mineralwasser trinkt ein Mensch in Deutschland ungefähr pro Jahr? | 120 | Liter | Dazu kommt Leitungswasser. | Dreistellig. | Weniger als 150 Liter.
+Wie viele Liter Wein trinkt ein Mensch in Deutschland ungefähr pro Jahr? | 19 | Liter | Inklusive Sekt sind es gut 20 Liter. | Zweistellig. | Weniger als 20 Liter.
+Wie viele Liter Bier werden in Deutschland ungefähr pro Jahr getrunken (in Milliarden)? | 7,5 | Milliarden | Der Konsum sinkt seit Jahren. | Einstellig, in Milliarden. | Zwischen sieben und acht.
+Wie viele Liter Bier trinkt ein Mensch in Tschechien ungefähr pro Jahr – Weltrekord? | 130 | Liter | Mehr als in jedem anderen Land. | Dreistellig. | Mehr als 120 Liter.
+Wie viele Kaffeebohnen stecken ungefähr in einer Kaffeekirsche? | 2 | Bohnen | Manchmal nur eine – die sogenannte Perlbohne. | Einstellig. | Weniger als drei.
+Wie viele Jahre braucht ein Kaffeestrauch ungefähr, bis er die erste Ernte liefert? | 4 | Jahre | Dann trägt er rund 20 Jahre lang. | Einstellig. | Weniger als fünf.
+Wie viel Prozent des weltweiten Kaffees kommen ungefähr aus Brasilien? | 35 | % | Danach folgen Vietnam und Kolumbien. | Etwa ein Drittel. | Mehr als 30 Prozent.
+Wie viele Tassen Kaffee werden weltweit ungefähr pro Tag getrunken (in Milliarden)? | 2,25 | Milliarden | Kaffee ist eines der meistgehandelten Agrarprodukte. | Mehr als zwei Milliarden. | Weniger als 2,5 Milliarden.
+Bei wie viel Grad Celsius sollte man schwarzen Tee aufbrühen? | 100 | °C | Grüner Tee mag es mit 70 bis 80 Grad kühler. | Kochendes Wasser. | Dreistellig.
+Wie viele Minuten sollte schwarzer Tee ungefähr ziehen? | 4 | Minuten | Länger wird er bitter. | Einstellig. | Weniger als fünf.
+Wie viele Prozent Alkohol hat Champagner ungefähr? | 12 | % | Ein Glas Sekt hat etwa so viel wie ein Glas Wein. | Zweistellig. | Ein Dutzend.
+Wie viel bar Druck herrscht ungefähr in einer Sektflasche? | 6 | bar | Etwa dreimal so viel wie in einem Autoreifen. | Einstellig. | Mehr als fünf bar.
+Wie schnell fliegt ein Sektkorken beim Öffnen ungefähr? | 40 | km/h | Deshalb nie auf Menschen zielen! | Zweistellig. | Eine runde Zahl.
+Wie viele Bläschen sind ungefähr in einem Glas Champagner (in Millionen)? | 1 | Million | Laut Forschern der Universität Reims. | Einstellig, in Millionen. | Eine runde Zahl.
+Wie viele Rebsorten sind in Deutschland ungefähr für Qualitätswein zugelassen? | 140 | Rebsorten | Am häufigsten angebaut wird Riesling. | Dreistellig. | Weniger als 150.
+Wie viel Prozent der Weinfläche in Deutschland ist ungefähr mit Riesling bepflanzt? | 24 | % | Deutschland hat die größte Rieslingfläche der Welt. | Etwa ein Viertel. | Weniger als 25 Prozent.
+Wie viele Jahre muss ein Whisky in Schottland mindestens reifen? | 3 | Jahre | Vorher darf er nicht „Scotch“ heißen. | Einstellig. | Weniger als vier.
+Wie viel Prozent Alkohol hat ein klassischer Rum ungefähr mindestens? | 37,5 | % | Genauso viel wie Wodka laut EU-Recht. | Weniger als 40. | Mehr als 35.
+Wie viele Länder verkaufen ungefähr Coca-Cola? | 200 | Länder | Nur in Kuba und Nordkorea ist sie offiziell nicht erhältlich. | Dreistellig. | Eine runde Zahl.
+Wie viele Getränke von Coca-Cola werden weltweit ungefähr pro Tag getrunken (in Milliarden)? | 2,2 | Milliarden | Inklusive aller Marken des Konzerns. | Mehr als zwei Milliarden. | Weniger als 2,5 Milliarden.
+Wie viele Milligramm Koffein darf ein Energydrink in Deutschland pro Liter höchstens haben? | 320 | mg | Eine 250-ml-Dose hat damit höchstens 80 mg. | Dreistellig. | Weniger als 350 mg.
+Wie viele Liter Fruchtsaft trinkt ein Mensch in Deutschland ungefähr pro Jahr? | 28 | Liter | Apfelsaft ist der Lieblingssaft der Deutschen. | Zweistellig. | Weniger als 30 Liter.
+Wie viele Äpfel braucht man ungefähr für einen Liter Apfelsaft? | 10 | Äpfel | Etwa 1,5 Kilogramm Äpfel. | Zweistellig. | Eine runde Zahl.
+Wie viele Liter Milch trinkt ein Mensch in Deutschland ungefähr pro Jahr (Trinkmilch)? | 45 | Liter | Vor 20 Jahren war es deutlich mehr. | Zweistellig. | Weniger als 50 Liter.
+Wie viele Milliliter Flüssigkeit braucht ein Mensch laut Faustregel pro Kilogramm Körpergewicht und Tag ungefähr? | 35 | ml | Bei 70 Kilogramm sind das knapp 2,5 Liter. | Zweistellig. | Weniger als 40 ml.
