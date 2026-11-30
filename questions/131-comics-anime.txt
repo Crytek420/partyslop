@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Panels & Pixel
+@beschreibung: Manga, Anime, Comics und Zeichentrickserien
+@icon: 💥
+@reihenfolge: 131
+
+In welchem Jahr erschien das erste Kapitel von „One Piece“? | 1997 | | Der Manga läuft bis heute und ist der meistverkaufte aller Zeiten. | Ende der 1990er. | Drei Jahre vor der Jahrtausendwende.
+In welchem Jahr startete der Manga „Dragon Ball“? | 1984 | | Von Akira Toriyama – inspiriert von der chinesischen „Reise nach Westen“. | Mitte der 1980er. | Im Jahr der ersten E-Mail in Deutschland.
+Wie viele Dragon Balls muss man sammeln, um den Drachen Shenlong zu rufen? | 7 | Kugeln | Dann darf man sich etwas wünschen. | Einstellig. | Mehr als sechs.
+Wie viele Bände hat der Manga „Naruto“? | 72 | Bände | Erschienen von 1999 bis 2014. | Zweistellig. | Mehr als 70.
+In welchem Jahr gewann „Chihiros Reise ins Zauberland“ den Oscar als bester Animationsfilm? | 2003 | | Bis heute einer der erfolgreichsten Filme Japans. | Anfang der 2000er. | Drei Jahre nach der Jahrtausendwende.
+In welchem Jahr wurde das japanische Studio Ghibli gegründet? | 1985 | | Mitgegründet von Hayao Miyazaki. | Mitte der 1980er. | Fünf Jahre nach 1980.
+In welchem Jahr erschien das erste „Lustige Taschenbuch“ in Deutschland? | 1967 | | Mit Geschichten von Donald Duck und Micky Maus. | Ende der 1960er. | Zwei Jahre vor der Mondlandung.
+Wie viele Folgen haben „Die Simpsons“ ungefähr (Stand 2025)? | 790 | Folgen | Die am längsten laufende Zeichentrickserie der USA. | Dreistellig. | Weniger als 800.
+In welchem Jahr startete „SpongeBob Schwammkopf“? | 1999 | | Erfunden von einem Meeresbiologen. | Ende der 1990er. | Ein Jahr vor der Jahrtausendwende.
+In welchem Jahr startete „South Park“? | 1997 | | Die erste Folge wurde mit Papier-Ausschnitten animiert. | Ende der 1990er. | Drei Jahre vor der Jahrtausendwende.
+In welchem Jahr kam „Pokémon“ als Anime-Serie in Japan ins Fernsehen? | 1997 | | Eine Folge löste bei Hunderten Kindern Anfälle aus. | Ende der 1990er. | Drei Jahre vor der Jahrtausendwende.
