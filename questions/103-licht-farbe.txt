@@ -1,0 +1,19 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Licht & Farbe
+@beschreibung: Regenbogen, Laser, Magnete und Farben
+@icon: 🌈
+@reihenfolge: 103
+
+Wie viele Farben hat ein Regenbogen nach der klassischen Einteilung? | 7 | Farben | Die Einteilung stammt von Isaac Newton. | Einstellig. | Mehr als sechs.
+In welchem Winkel zur Sonne erscheint ein Regenbogen ungefähr (Grad)? | 42 | Grad | Deshalb sieht man ihn nur mit der Sonne im Rücken. | Zweistellig. | Mehr als 40.
+Wie viele Nanometer Wellenlänge hat rotes Licht ungefähr? | 700 | nm | Blaues Licht liegt bei rund 450 Nanometern. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr wurde der erste Laser gebaut? | 1960 | | Von Theodore Maiman in Kalifornien – mit einem Rubinkristall. | Eine runde Jahreszahl. | Neun Jahre vor der Mondlandung.
+Wie viele Farben hat das RGB-Farbmodell als Grundfarben? | 3 | Farben | Rot, Grün und Blau – daraus mischt jeder Bildschirm alle Farben. | Einstellig. | Weniger als vier.
+Wie viele Millionen Farben kann ein Bildschirm mit 24-Bit-Farbtiefe darstellen ungefähr? | 16,7 | Millionen | 256 mal 256 mal 256. | Mehr als 16 Millionen. | Weniger als 17 Millionen.
+Wie viele Farben umfasst der Farbfächer RAL Classic ungefähr? | 216 | Farben | Zum Beispiel RAL 3000 für Feuerrot. | Dreistellig. | Mehr als 200.
+Wie viele Farbstifte enthält die größte Standardpackung von Faber-Castell „Polychromos“? | 120 | Stifte | Die Firma aus Stein bei Nürnberg ist über 260 Jahre alt. | Dreistellig. | Mehr als 100.
+Wie viele Volltonfarben listet der Pantone-Farbfächer ungefähr? | 2300 | Farben | Jedes Jahr kürt Pantone eine „Farbe des Jahres“. | Vierstellig. | Mehr als 2.000.
+Wie viele Tesla hat ein starker Neodym-Magnet ungefähr? | 1,4 | Tesla | Ein MRT-Gerät im Krankenhaus hat meist 1,5 oder 3 Tesla – das Erdmagnetfeld nur 0,00005. | Mehr als eins. | Weniger als anderthalb.
+Wie viele Lumen hat eine helle LED-Lampe als Ersatz für eine 100-Watt-Glühbirne ungefähr? | 1500 | Lumen | Lumen messen die Lichtmenge, Watt nur den Verbrauch. | Vierstellig. | Mehr als 1.000.
+Wie viele Kelvin Farbtemperatur hat warmweißes Licht ungefähr? | 2700 | Kelvin | Tageslicht hat rund 6.500 Kelvin. | Vierstellig. | Weniger als 3.000.
+Wie viele Kilometer hoch leuchten Polarlichter ungefähr am Himmel? | 100 | km | Grünes Licht entsteht durch Sauerstoff. | Dreistellig. | Eine runde Zahl.
