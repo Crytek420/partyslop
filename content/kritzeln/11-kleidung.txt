@@ -1,0 +1,50 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Kleiderschrank
+@beschreibung: Kleidung, Schuhe und Accessoires zum Zeichnen
+@icon: 👗
+@reihenfolge: 11
+Krawatte | Schlips
+Fliege
+Gürtel
+Socken | Strümpfe
+Strumpfhose
+Badehose
+Bikini
+Bademantel
+Schlafanzug | Pyjama
+Nachthemd
+Latzhose
+Jeans
+Rock
+Kleid
+Bluse
+Pullover | Pulli
+Strickjacke
+Weste
+Regenjacke
+Daunenjacke
+Anzug
+Smoking
+Brautkleid
+Turnschuh | Sneaker
+Gummistiefel
+Flip-Flops | Badelatschen
+Sandalen
+Pantoffeln | Hausschuhe
+High Heels | Stöckelschuhe
+Cowboystiefel
+Baseballkappe | Basecap, Kappe
+Zylinder
+Strohhut
+Pudelmütze | Bommelmütze
+Schal
+Handschuhe
+Ohrenschützer
+Armbanduhr
+Ring
+Armband
+Geldbeutel | Portemonnaie
+Fächer
+Knopf
+Reißverschluss
+Kleiderhaken
