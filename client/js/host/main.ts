@@ -294,10 +294,9 @@ const emoteLayer = document.getElementById('emote-layer')!;
 function spawnEmote({ id, pid }: { id: string; pid: string }) {
   const e = state.emotes.get(id);
   if (!e || emoteLayer.childElementCount > 80) return;
-  const p = api.player(pid);
   const el = h('div.emote-fly', {
     style: { left: `${3 + Math.random() * 90}vw`, '--dur': `${3 + Math.random() * 1.4}s` },
-  }, h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64), h('div.who', faceEl(p, 26, '', 'idle', { react: false }))));
+  }, h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64)));
   el.addEventListener('animationend', () => el.remove());
   emoteLayer.append(el);
   if (state.started) audio.pop();
