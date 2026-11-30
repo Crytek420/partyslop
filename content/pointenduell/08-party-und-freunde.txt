@@ -1,0 +1,45 @@
+# Pointen Duell: ein Satz pro Zeile, ___ markiert die Lücke
+@titel: Party & Freunde
+@beschreibung: Für Spieleabende, WG-Partys und Familienfeiern
+@icon: 🥳
+@reihenfolge: 8
+Das Motto der nächsten WG-Party: „___“
+Was der letzte Gast um 4 Uhr morgens noch erzählt: „___“
+Der schlechteste Trinkspruch bei einer Hochzeit: „___“
+Was in der Bowle auf dieser Party wirklich drin ist: ___
+Das peinlichste Spiel auf einem Kindergeburtstag für Erwachsene: ___
+Was man um Mitternacht an Silvester auf keinen Fall tun sollte: ___
+Der schlechteste Neujahrsvorsatz aller Zeiten: „___“
+Das unpassendste Geschenk zur Einweihungsparty: ___
+Was der DJ spielt, wenn alle nach Hause gehen sollen: ___
+Die schlimmste Wahl für ein Karaoke-Duett: ___
+Was der Nachbar wirklich denkt, wenn er wegen Lärm klingelt: „___“
+Was man nie in die Gruppe „Abi-Jahrgang“ schreiben sollte: „___“
+Das schlechteste Thema für einen Kostümball: ___
+Das ungewöhnlichste Kostüm an Karneval: ___
+Der Grund, warum der Grillabend abgebrochen wurde: ___
+Was Freunde wirklich meinen, wenn sie sagen „Ich komme vielleicht“: „___“
+Die beste Ausrede, um früh von einer Party zu gehen: „___“
+Was man nach drei Glühwein unbedingt tun möchte: ___
+Das Erste, was man nach einem Lottogewinn den Freunden schreibt: „___“
+Was im Freundebuch unter „Lieblingsessen“ stehen sollte: ___
+Die schlechteste Idee für einen Junggesellenabschied: ___
+Das Spiel, das jede Familienfeier eskalieren lässt: ___
+Was der Weihnachtsbaum über die Familie denkt: „___“
+Der Satz, den Opa an jedem Geburtstag sagt: „___“
+Was in der Tupperdose steckt, die seit Monaten im Kühlschrank steht: ___
+Was man auf einem Klassentreffen nach 20 Jahren auf keinen Fall sagen sollte: „___“
+Der Name einer WhatsApp-Gruppe für die Familienfeier: „___“
+Das Lied, bei dem garantiert alle mitgrölen: ___
+Die schlechteste Belohnung bei einer Schnitzeljagd: ___
+Was im Wichtelgeschenk drin ist, das niemand haben will: ___
+Was beim Escape Room schiefgeht: ___
+Die neue Regel beim Mensch-ärgere-Dich-nicht, die alle hassen: „___“
+Der Grund, warum Monopoly-Abende Freundschaften zerstören: ___
+Das Wort, mit dem man bei Wortverbot sofort verliert: ___
+Was man beim Flaschendrehen bestimmt nicht erleben möchte: ___
+Die perfekte Ausrede, warum man beim Umzug leider nicht helfen kann: „___“
+Was der Hund des Gastgebers auf der Party heimlich gefressen hat: ___
+Was auf einem Schild am WG-Kühlschrank steht: „___“
+Die schlechteste Idee für ein Partyspiel: ___
+Was der Pizzabote denkt, wenn er zum dritten Mal am selben Abend klingelt: „___“
