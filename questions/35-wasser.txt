@@ -1,0 +1,38 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Nass & Salzig
+@beschreibung: Meere, Seen, Flüsse und alles rund ums Wasser
+@icon: 🌊
+@reihenfolge: 35
+
+Wie viele Ozeane gibt es laut den meisten Geografen? | 5 | Ozeane | Pazifik, Atlantik, Indischer Ozean, Arktischer und Südlicher Ozean. | Einstellig. | Weniger als sechs.
+Wie viel Prozent des Wassers auf der Erde befindet sich ungefähr in den Ozeanen? | 97 | % | Nur rund drei Prozent sind Süßwasser. | Fast alles. | Mehr als 95 Prozent.
+Wie viel Gramm Salz enthält ein Liter Meerwasser ungefähr? | 35 | g | Im Toten Meer ist es fast zehnmal so viel. | Zweistellig. | Weniger als 40 Gramm.
+Wie viel Gramm Salz enthält ein Liter Ostseewasser ungefähr (westliche Ostsee)? | 15 | g | Weiter östlich ist sie kaum noch salzig. | Weniger als halb so viel wie im Atlantik. | Zweistellig.
+Wie viel Prozent Salz enthält das Tote Meer ungefähr? | 30 | % | Darum geht man darin nicht unter. | Etwa ein Drittel. | Eine runde Zahl.
+Wie viele Meter tief ist die Ostsee an ihrer tiefsten Stelle ungefähr? | 459 | m | Das Landsorttief in Schweden – im Schnitt ist sie nur 52 Meter tief. | Weniger als 500 Meter. | Mehr als 400 Meter.
+Wie viele Meter tief ist die Nordsee im Durchschnitt ungefähr? | 94 | m | An der tiefsten Stelle, der Norwegischen Rinne, über 700 Meter. | Weniger als 100 Meter. | Zweistellig.
+Wie viele Meter hoch war die höchste je gemessene Welle (Monsterwelle, Nazaré-Surfrekord)? | 26 | m | Der Surfer Sebastian Steudtner ritt sie 2020 in Portugal. | Mehr als 25 Meter. | So hoch wie ein achtstöckiges Haus.
+Wie viele Kilometer pro Stunde schnell kann ein Tsunami auf dem offenen Ozean ungefähr werden? | 800 | km/h | So schnell wie ein Verkehrsflugzeug. | Dreistellig. | So schnell wie ein Flugzeug.
+Wie viele Meter fällt das Wasser bei Ebbe und Flut in der Bay of Fundy (Kanada) maximal? | 16 | m | Der größte Tidenhub der Welt. | Zweistellig. | Mehr als 15 Meter.
+Wie viele Meter beträgt der Tidenhub an der deutschen Nordseeküste ungefähr? | 3 | m | In der Ostsee gibt es kaum Gezeiten. | Einstellig. | Weniger als vier Meter.
+Wie viele Stunden dauert es ungefähr von einer Flut bis zur nächsten? | 12,4 | Stunden | Deshalb verschieben sich die Gezeiten jeden Tag um rund 50 Minuten. | Etwas mehr als ein halber Tag. | Mehr als zwölf Stunden.
+Wie viele Quadratkilometer ist das Wattenmeer ungefähr groß? | 11500 | km² | Das größte zusammenhängende Wattgebiet der Welt – UNESCO-Welterbe. | Fünfstellig. | Mehr als 10.000 km².
+Wie viele Seen gibt es in Deutschland ungefähr (größer als ein Hektar)? | 12000 | Seen | Die meisten in Mecklenburg-Vorpommern und Brandenburg. | Fünfstellig. | Mehr als 10.000.
+Wie viele Quadratkilometer ist die Müritz, der größte See ganz in Deutschland, ungefähr groß? | 117 | km² | Der Name kommt aus dem Slawischen und bedeutet „kleines Meer“. | Dreistellig. | Mehr als 100 km².
+Wie viele Meter tief ist der Königssee ungefähr? | 190 | m | Einer der saubersten Seen Deutschlands. | Dreistellig. | Weniger als 200 Meter.
+Wie viele Kilometer lang ist der Main ungefähr? | 527 | km | Er entspringt im Fichtelgebirge und mündet bei Mainz. | Dreistellig. | Mehr als 500 km.
+Wie viele Kilometer lang ist die Weser ungefähr (ab Hann. Münden)? | 452 | km | Sie entsteht dort aus Werra und Fulda. | Dreistellig. | Weniger als 500 km.
+Wie viele Kilometer lang ist die Spree ungefähr? | 400 | km | Sie fließt mitten durch Berlin. | Dreistellig. | Eine runde Zahl.
+Wie viele Kubikmeter Wasser fließen pro Sekunde ungefähr durch den Rhein bei Köln? | 2100 | m³/s | Bei Hochwasser auch fünfmal so viel. | Vierstellig. | Mehr als 2.000.
+Wie viele Kubikmeter Wasser fließen pro Sekunde ungefähr durch die Mündung des Amazonas? | 209000 | m³/s | Rund ein Fünftel des Süßwassers, das weltweit ins Meer fließt. | Sechsstellig. | Mehr als 200.000.
+Wie viele Liter Wasser fließen pro Sekunde ungefähr über die Niagarafälle (Hauptsaison)? | 2800000 | Liter | Nachts wird ein Teil für Kraftwerke abgeleitet. | Siebenstellig. | Fast drei Millionen.
+Wie viele Prozent der Erdoberfläche bedecken die Ozeane? | 71 | % | Deshalb nennt man die Erde auch den „blauen Planeten“. | Mehr als zwei Drittel. | Weniger als drei Viertel.
+Wie viel Prozent des Meeresbodens sind ungefähr genau kartiert (Stand 2024)? | 26 | % | Die Mondoberfläche kennen wir besser. | Etwa ein Viertel. | Weniger als ein Drittel.
+Wie viele Meter tief kommt Sonnenlicht ungefähr ins Meer (bis es völlig dunkel ist)? | 1000 | m | Darunter beginnt die Tiefsee. | Vierstellig. | Eine runde Zahl.
+Wie viele Stunden dauerte der erste Tauchgang zum Grund des Marianengrabens 1960 ungefähr (Abstieg)? | 5 | Stunden | Jacques Piccard und Don Walsh blieben nur 20 Minuten unten. | Einstellig. | Weniger als sechs Stunden.
+Wie viele Tonnen Fisch werden weltweit ungefähr pro Jahr gefangen (Wildfang, in Millionen)? | 90 | Millionen Tonnen | Dazu kommt noch mehr aus Aquakultur. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viele Kilogramm Fisch isst ein Mensch in Deutschland ungefähr pro Jahr? | 13 | kg | Am beliebtesten sind Lachs und Alaska-Seelachs. | Zweistellig. | Mehr als zehn Kilogramm.
+Wie viele Liter Wasser fasst ein olympisches Schwimmbecken ungefähr (in Millionen)? | 2,5 | Millionen Liter | 50 × 25 × 2 Meter. | Mehr als zwei Millionen. | Weniger als drei Millionen.
+Wie viele Schwimmbäder gibt es in Deutschland ungefähr? | 6000 | Bäder | Viele davon sind von der Schließung bedroht. | Vierstellig. | Eine runde Zahl.
+Wie viel Prozent der Zehnjährigen in Deutschland können laut DLRG ungefähr nicht sicher schwimmen? | 60 | % | Vor 20 Jahren war es nicht mal die Hälfte. | Mehr als die Hälfte. | Weniger als zwei Drittel.
+Wie viele Kilometer lang ist die Strecke beim Ärmelkanal-Schwimmen (Dover–Calais, Luftlinie)? | 34 | km | Wegen der Strömung schwimmen die meisten deutlich mehr. | Mehr als 30 km. | Weniger als 40 km.
