@@ -1,4 +1,4 @@
-import { h, clear } from '../common/dom.js';
+import { h, clear, toast } from '../common/dom.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
 import { confirmBtn } from '../common/ui.js';
 import type { HostApi } from '../common/api.js';
@@ -30,10 +30,26 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const urlEl = h('div.url');
   const codeEl = h('div.code');
   const warnEl = h('div.warn.hidden', t('lobby.localhostWarn'));
-  const newCodeBtn = h('button.btn.ghost.small', { onclick: () => { audio.click(); api.send({ t: 'newCode' }); } }, t('lobby.newCode'));
-  const manageBtn = h('button.btn.ghost.small', { onclick: () => openManage() }, emojiImg('👥', 20), t('lobby.manage'));
+  const newCodeBtn = h('button.btn.ghost.small.icon', { title: t('lobby.newCode'), 'aria-label': t('lobby.newCode'), onclick: () => { audio.click(); api.send({ t: 'newCode' }); } }, emojiImg('🔀', 20));
+  // copies the join link incl. the lobby code (clipboard API needs HTTPS, which the deployment has)
+  const copyBtn = h('button.btn.ghost.small.icon', {
+    title: t('lobby.copyLink'), 'aria-label': t('lobby.copyLink'),
+    onclick: async () => {
+      if (!room) return;
+      audio.click();
+      try {
+        await navigator.clipboard.writeText(`${room.joinUrl}/join/${room.code}`);
+        toast(t('lobby.copied'), { icon: emojiImg('📋', 20) });
+      } catch {
+        toast(t('lobby.copyFailed'));
+      }
+    },
+  }, emojiImg('📋', 20));
+  const manageBtn = h('button.btn.ghost.small.icon', { title: t('lobby.manage'), 'aria-label': t('lobby.manage'), onclick: () => openManage() }, emojiImg('👥', 20));
   // closes this lobby: all phones are sent back to the code entry
-  const closeBtn = confirmBtn('btn.red.small', t('lobby.close'), () => api.send({ t: 'closeLobby' }));
+  const closeBtn = confirmBtn('btn.red.small.icon', '✕', () => api.send({ t: 'closeLobby' }));
+  closeBtn.title = t('lobby.close');
+  closeBtn.setAttribute('aria-label', t('lobby.close'));
 
   const left = h('div.left',
     h('div', h('div.logo', t('app.name')), h('div.tagline', t('app.tagline'))),
@@ -45,7 +61,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       h('div.code-label', t('lobby.code')),
       codeEl,
       warnEl,
-      h('div.row.wrap', newCodeBtn, manageBtn, closeBtn)));
+      h('div.row.wrap', newCodeBtn, copyBtn, manageBtn, closeBtn)));
 
   // ------------------------------------------------------------ right: players (or teams)
   const playersGrid = h('div.players-grid');

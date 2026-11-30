@@ -190,3 +190,4 @@ body.focus .emote-fly .emote-sway { opacity: .4; }
 .topbar .music-btn.off::after { content: ''; position: absolute; left: 18%; right: 18%; top: 50%; height: calc(var(--px) * .75); margin-top: calc(var(--px) * -.4); background: var(--red); transform: rotate(-45deg); box-shadow: 0 0 0 2px var(--line); }
 
 .stat-card .head .gold { display: flex; align-items: center; gap: .3rem; color: var(--yellow); }
+.join-panel .btn.red.icon { font-size: .8rem; line-height: 1; }
