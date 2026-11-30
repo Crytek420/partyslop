@@ -1,0 +1,41 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Sprechstunde
+@beschreibung: Medizin, Ärzte, Krankenhaus und Gesundheit
+@icon: 🩺
+@reihenfolge: 41
+
+Wie viele Ärztinnen und Ärzte arbeiten ungefähr in Deutschland (berufstätig, in Tausend)? | 430 | Tausend | Laut Bundesärztekammer – Tendenz steigend. | Dreistellig, in Tausend. | Mehr als 400.000.
+Wie viele Krankenhäuser gibt es in Deutschland ungefähr? | 1870 | Krankenhäuser | Durch die Krankenhausreform sollen es weniger werden. | Vierstellig. | Weniger als 2.000.
+Wie viele Krankenhausbetten gibt es in Deutschland ungefähr (in Tausend)? | 480 | Tausend | Mehr pro Einwohner als in fast allen anderen EU-Ländern. | Dreistellig, in Tausend. | Fast eine halbe Million.
+Wie viele Apotheken gibt es in Deutschland ungefähr? | 17000 | Apotheken | Vor 15 Jahren waren es noch über 21.000. | Fünfstellig. | Weniger als 18.000.
+Wie viele Tage liegt ein Patient in Deutschland im Schnitt ungefähr im Krankenhaus? | 7 | Tage | 1991 waren es noch rund 14 Tage. | Einstellig. | Etwa eine Woche.
+Wie viele Mal geht ein Mensch in Deutschland ungefähr pro Jahr zum Arzt? | 10 | Arztbesuche | Deutschland liegt damit weit über dem EU-Schnitt. | Zweistellig. | Eine runde Zahl.
+Wie viele Tage war ein Arbeitnehmer in Deutschland 2024 im Schnitt ungefähr krankgeschrieben? | 15 | Tage | Ein Rekordwert – auch wegen der elektronischen Krankmeldung. | Zweistellig. | Etwa drei Arbeitswochen.
+Wie viele Menschen spenden in Deutschland ungefähr regelmäßig Blut (Prozent der Bevölkerung)? | 3 | % | Gebraucht werden täglich rund 15.000 Blutspenden. | Einstellig. | Weniger als fünf Prozent.
+Wie viele Organspender gab es in Deutschland 2024 ungefähr? | 950 | Spender | Rund 8.000 Menschen warten auf ein Spenderorgan. | Dreistellig. | Weniger als 1.000.
+Wie viele Stunden kann ein Spenderherz ungefähr außerhalb des Körpers transportiert werden? | 4 | Stunden | Nieren halten deutlich länger – bis zu 24 Stunden. | Einstellig. | Weniger als sechs Stunden.
+Wie viele Jahre dauert die Entwicklung eines neuen Medikaments ungefähr? | 12 | Jahre | Von der Idee bis zur Zulassung. | Zweistellig. | Mehr als zehn Jahre.
+Wie viele Milliarden Euro kostet die Entwicklung eines neuen Medikaments ungefähr? | 2 | Milliarden € | Inklusive aller gescheiterten Versuche. | Einstellig. | Mehr als eine Milliarde.
+Wie viele Jahre dauert ein Medizinstudium in Deutschland mindestens (Regelstudienzeit)? | 6 | Jahre | Genauer: sechs Jahre und drei Monate. | Einstellig. | Mehr als fünf Jahre.
+Wie viele Jahre dauert die Weiterbildung zum Facharzt in Deutschland ungefähr? | 5 | Jahre | Je nach Fachgebiet fünf bis sechs Jahre. | Einstellig. | Mehr als vier.
+Wie viele verschiedene medizinische Fachrichtungen (Facharztbezeichnungen) gibt es ungefähr? | 50 | Fachrichtungen | Von der Allgemeinmedizin bis zur Urologie. | Zweistellig. | Eine runde Zahl.
+Wie viele Knochen hat die menschliche Hand? | 27 | Knochen | Beide Hände zusammen haben über ein Viertel aller Knochen. | Zweistellig. | Mehr als 25.
+Wie viele Knochen hat der menschliche Fuß? | 26 | Knochen | Zusammen mit den Händen mehr als die Hälfte aller Knochen des Körpers. | Zweistellig. | Einer weniger als die Hand.
+Wie viele Wirbel hat die menschliche Wirbelsäule ungefähr (frei bewegliche)? | 24 | Wirbel | Dazu kommen Kreuz- und Steißbein. | Zweistellig. | Zwei Dutzend.
+Wie viele Paar Hirnnerven hat der Mensch? | 12 | Paare | Darunter der Sehnerv und der Riechnerv. | Zweistellig. | Ein Dutzend.
+Wie viele Herzkammern hat das menschliche Herz? | 2 | Kammern | Dazu kommen zwei Vorhöfe. | Einstellig. | Weniger als drei.
+Wie viele Gramm wiegt ein menschliches Herz ungefähr? | 300 | g | Etwa so groß wie eine Faust. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilogramm wiegt die Leber eines Erwachsenen ungefähr? | 1,5 | kg | Das größte innere Organ. | Mehr als ein Kilogramm. | Weniger als zwei Kilogramm.
+Wie viele Liter Blut filtern die Nieren ungefähr pro Tag? | 1800 | Liter | Daraus entstehen nur etwa 1,5 Liter Urin. | Vierstellig. | Fast 2.000 Liter.
+Wie viele rote Blutkörperchen hat ein Mensch ungefähr (in Billionen)? | 25 | Billionen | Sie leben nur etwa 120 Tage. | Zweistellig, in Billionen. | Ein Vierteljahrhundert in Billionen.
+Wie viele Tage lebt ein rotes Blutkörperchen ungefähr? | 120 | Tage | Danach wird es in Milz und Leber abgebaut. | Dreistellig. | Etwa vier Monate.
+Wie viele Mikrometer misst ein rotes Blutkörperchen ungefähr im Durchmesser? | 7,5 | µm | Es ist kleiner als ein Hundertstel Millimeter. | Einstellig. | Mehr als sieben Mikrometer.
+Wie viele Meter kann ein Nieser ungefähr weit fliegen (Tröpfchen)? | 8 | m | Laut Studien des MIT – mit über 100 km/h. | Einstellig. | Mehr als sechs Meter.
+Wie viele Kilometer pro Stunde schnell ist ein Nieser ungefähr? | 160 | km/h | Je nach Studie zwischen 50 und 160 km/h. | Dreistellig. | Schneller als auf der Landstraße erlaubt.
+Wie viele Erkältungen bekommt ein Erwachsener ungefähr pro Jahr? | 3 | Erkältungen | Kleinkinder bekommen bis zu zehn. | Einstellig. | Weniger als fünf.
+Wie viele verschiedene Erkältungsviren gibt es ungefähr? | 200 | Viren | Deshalb gibt es keine Impfung gegen Schnupfen. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr wurde die Pocken-Krankheit offiziell für ausgerottet erklärt? | 1980 | | Die einzige ausgerottete Krankheit beim Menschen. | Zwei Jahre nach der Geburt des ersten Retortenbabys. | Eine runde Jahreszahl.
+In welchem Jahr erklärte die WHO Covid-19 zur Pandemie? | 2020 | | Am 11. März. | Im Jahr der ersten Lockdowns. | Eine runde Jahreszahl.
+In welchem Jahr wurde in Deutschland die gesetzliche Krankenversicherung eingeführt? | 1883 | | Unter Otto von Bismarck – die erste der Welt. | Im 19. Jahrhundert. | Zwölf Jahre nach der Reichsgründung.
+Wie viel Prozent der Menschen in Deutschland sind ungefähr gesetzlich krankenversichert? | 88 | % | Der Rest ist privat versichert. | Fast neun von zehn. | Mehr als 85 Prozent.
+Wie viel Prozent des Bruttolohns beträgt der allgemeine Beitragssatz der gesetzlichen Krankenversicherung (ohne Zusatzbeitrag)? | 14,6 | % | Arbeitgeber und Arbeitnehmer zahlen je die Hälfte. | Mehr als 14 Prozent. | Weniger als 15 Prozent.
