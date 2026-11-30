@@ -1,0 +1,22 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Inselhüpfen
+@beschreibung: Deutsche Inseln, Halligen und Küsten
+@icon: 🏖️
+@reihenfolge: 118
+
+Wie viele Quadratkilometer groß ist Usedom ungefähr (deutscher und polnischer Teil)? | 445 | km² | Die zweitgrößte Insel Deutschlands – teilweise polnisch. | Dreistellig. | Mehr als 400.
+Wie viele Quadratkilometer groß ist Fehmarn ungefähr? | 185 | km² | Verbunden mit dem Festland über die Fehmarnsundbrücke. | Dreistellig. | Mehr als 150.
+Wie viele Quadratkilometer groß ist Sylt ungefähr? | 99 | km² | Die größte nordfriesische Insel. | Zweistellig. | Knapp unter 100.
+Wie viele Kilometer lang ist der Hindenburgdamm nach Sylt ungefähr? | 11 | km | Über ihn fahren nur Züge – Autos werden verladen. | Zweistellig. | Mehr als zehn.
+In welchem Jahr wurde der Hindenburgdamm nach Sylt eröffnet? | 1927 | | Vorher erreichte man Sylt nur mit dem Schiff. | Ende der 1920er. | Zwei Jahre vor dem Börsencrash.
+Wie viele Ostfriesische Inseln sind dauerhaft bewohnt? | 7 | Inseln | Von Borkum bis Wangerooge. | Einstellig. | Mehr als sechs.
+Wie viele Quadratkilometer groß ist Borkum ungefähr, die größte Ostfriesische Insel? | 31 | km² | Sie liegt am weitesten westlich. | Zweistellig. | Mehr als 30.
+In welchem Jahr wurde Norderney Seebad – das erste Seebad an der Nordsee? | 1797 | | Heute eines der bekanntesten Ferienziele Deutschlands. | Ende des 18. Jahrhunderts. | Drei Jahre vor 1800.
+In welchem Jahr wurde Heiligendamm als erstes deutsches Seebad gegründet? | 1793 | | An der Ostsee – „die weiße Stadt am Meer“. | Ende des 18. Jahrhunderts. | Vier Jahre nach der Französischen Revolution.
+Wie viele Halligen gibt es im nordfriesischen Wattenmeer? | 10 | Halligen | Bei Sturmflut stehen sie bis auf die Warften unter Wasser. | Zweistellig. | Eine runde Zahl.
+Wie viele Einwohner hat Helgoland ungefähr? | 1400 | Einwohner | Dazu kommen jedes Jahr Hunderttausende Tagesgäste. | Vierstellig. | Weniger als 1.500.
+In welchem Jahr tauschte das Deutsche Reich Helgoland gegen Sansibar (Helgoland-Sansibar-Vertrag)? | 1890 | | Eigentlich war es ein Tausch von Ansprüchen in Afrika. | Eine runde Jahreszahl. | 100 Jahre vor der Wiedervereinigung.
+In welchem Jahr wurde Helgoland mit der „Big Bang“-Sprengung fast zerstört? | 1947 | | Die britische Armee sprengte Tausende Tonnen Munition. | Ende der 1940er. | Zwei Jahre nach Kriegsende.
+Wie viele Meter hoch ist die Lange Anna, der berühmte Felsen auf Helgoland, ungefähr? | 47 | m | Sie steht frei in der Brandung. | Zweistellig. | Weniger als 50 Meter.
+Wie viele Kilometer Küste hat Deutschland insgesamt ungefähr (Festland, Nord- und Ostsee)? | 2400 | km | Mit allen Inseln ist es deutlich mehr. | Vierstellig. | Weniger als 2.500.
+In welchem Jahr gab es die große Hamburger Sturmflut? | 1962 | | Helmut Schmidt koordinierte damals die Rettung. | Anfang der 1960er. | Ein Jahr nach dem Mauerbau.
