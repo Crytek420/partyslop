@@ -1,0 +1,24 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Down Under
+@beschreibung: Australien, Neuseeland und die Südsee
+@icon: 🦘
+@reihenfolge: 108
+
+In welchem Jahr wurde Canberra Hauptstadt Australiens (Parlament zog ein)? | 1927 | | Ein Kompromiss zwischen Sydney und Melbourne. | Ende der 1920er. | Zwei Jahre vor dem Börsencrash.
+In welchem Jahr wurde das Opernhaus von Sydney eröffnet? | 1973 | | Der Bau dauerte 14 Jahre statt der geplanten vier. | Anfang der 1970er. | Ein Jahr nach Olympia in München.
+Wie viele Kilometer lang ist der „Dingo-Zaun“ in Australien ungefähr? | 5600 | km | Er soll Schafherden vor Dingos schützen. | Vierstellig. | Mehr als 5.000 Kilometer.
+Wie viele Meter hoch ist der Uluru (Ayers Rock) über der Ebene ungefähr? | 348 | m | Ein heiliger Ort der Aborigines – Klettern ist seit 2019 verboten. | Dreistellig. | Weniger als 350 Meter.
+Wie viele Kilometer Fahrt sind es von Sydney nach Perth ungefähr (Straße)? | 3900 | km | Quer über den Kontinent, vorbei an der Nullarbor-Ebene. | Vierstellig. | Weniger als 4.000 Kilometer.
+Wie viele Schafe gibt es in Australien ungefähr (in Millionen)? | 75 | Millionen | Fast dreimal so viele wie Menschen. | Zweistellig. | Mehr als 70 Millionen.
+In welchem Jahr erhielten Frauen in Neuseeland als erstem Land das Wahlrecht? | 1893 | | Deutschland folgte erst 1918. | Ende des 19. Jahrhunderts. | Sieben Jahre vor 1900.
+Wie viele Meter hoch ist der Mount Cook (Aoraki), Neuseelands höchster Berg, ungefähr? | 3724 | m | Edmund Hillary übte hier, bevor er den Everest bestieg. | Vierstellig. | Mehr als 3.700 Meter.
+Wie viele Drehorte gab es für „Der Herr der Ringe“ in Neuseeland ungefähr? | 150 | Drehorte | Hobbingen kann man bis heute besuchen. | Dreistellig. | Mehr als 100.
+Wie viele Stunden Zeitunterschied hat Neuseeland zu Deutschland im deutschen Winter? | 12 | Stunden | Genau auf der anderen Seite der Welt. | Zweistellig. | Ein halber Tag.
+Wie viele Kiwis (Vögel) gibt es in Neuseeland ungefähr noch (in Tausend)? | 70 | Tausend | Jedes Jahr gehen etwa zwei Prozent verloren. | Zweistellig. | Eine runde Zahl.
+Wie viele Inseln hat Fidschi ungefähr? | 330 | Inseln | Nur rund 110 sind bewohnt. | Dreistellig. | Mehr als 300.
+Wie viele Länder gehören zu Ozeanien (unabhängige Staaten)? | 14 | Länder | Darunter Tuvalu, Nauru und Samoa. | Zweistellig. | Mehr als zwölf.
+Wie viele Einwohner hat Tuvalu ungefähr (in Tausend)? | 11 | Tausend | Einer der kleinsten Staaten der Welt – bedroht vom Meeresspiegel. | Zweistellig. | Mehr als zehn.
+Wie viele Meter liegt Tuvalu an seiner höchsten Stelle ungefähr über dem Meer? | 4,6 | m | Steigt der Meeresspiegel weiter, verschwindet das Land. | Weniger als fünf Meter. | Mehr als vier Meter.
+Wie viele Statuen auf der Osterinsel stehen heute noch aufrecht ungefähr? | 50 | Statuen | Die meisten wurden einst umgestürzt und später teils wieder aufgerichtet. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr erreichte James Cook mit der „Endeavour“ die Ostküste Australiens? | 1770 | | In der Botany Bay bei Sydney. | Im 18. Jahrhundert. | Sechs Jahre vor der US-Unabhängigkeit.
+In welchem Jahr fanden die Olympischen Sommerspiele in Sydney statt? | 2000 | | Cathy Freeman entzündete das Feuer und gewann Gold. | Eine runde Jahreszahl. | Im Jahr der Jahrtausendwende.
