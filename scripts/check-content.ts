@@ -69,6 +69,17 @@ if (process.argv.includes('-s')) {
     }
   }
 }
+// "Wer bin ich?": a hint must never contain the full name (same rule as test/whoami.test.ts)
+for (const s of checks.find((c) => c.field === 'figures')!.sets) {
+  for (const f of s.figures) {
+    for (const h of f.hints) {
+      if (h.toLowerCase().includes(f.name.toLowerCase())) {
+        bad++;
+        console.log(`  ✗ ${path.basename(s.file)}: Hinweis enthält den Namen – ${f.name}: ${h}`);
+      }
+    }
+  }
+}
 // "Wer bin ich?": warn when a hint contains the name or an accepted alias (with -s)
 for (const s of process.argv.includes('-s') ? checks.find((c) => c.field === 'figures')!.sets : []) {
   for (const f of s.figures) {

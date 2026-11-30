@@ -1,0 +1,226 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Bühne & Leinwand
+@beschreibung: Noch mehr Weltstars aus Musik und Film
+@icon: 🎬
+@reihenfolge: 13
+
+= Céline Dion
+auch: Celine Dion, Dion
+- Ich bin das jüngste von 14 Kindern einer Familie aus Québec.
+- 1988 gewann ich den Eurovision Song Contest – für die Schweiz.
+- Ich hatte jahrelang eine feste Show in Las Vegas.
+- 2024 sang ich bei der Eröffnung der Olympischen Spiele in Paris auf dem Eiffelturm.
+- Ich sang „My Heart Will Go On“ für den Film „Titanic“.
+
+= Adele
+- Ich komme aus Tottenham in London.
+- Meine Alben sind nach meinem Alter benannt, als ich sie schrieb.
+- Mein Album „21“ war eines der meistverkauften des Jahrhunderts.
+- Ich sang den Titelsong für den Bond-Film „Skyfall“.
+- „Hello, it's me …“
+
+= Bruno Mars
+auch: Mars
+- Mein richtiger Name ist Peter Hernandez.
+- Als Kind trat ich auf Hawaii als Elvis-Imitator auf.
+- Ich sang mit Lady Gaga „Die with a Smile“.
+- Ich trat in der Halbzeitshow des Super Bowls auf.
+- „Uptown Funk“ und „Just the Way You Are“ sind meine Hits.
+
+= Dua Lipa
+auch: Lipa
+- Meine Eltern stammen aus dem Kosovo.
+- Ich habe als Model angefangen und in London gekellnert.
+- Mein Name bedeutet auf Albanisch „Liebe“.
+- Ich sang „Dance the Night“ für den Barbie-Film.
+- „New Rules“ und „Levitating“ machten mich zum Weltstar.
+
+= Harry Styles
+auch: Styles
+- Ich arbeitete als Jugendlicher in einer Bäckerei.
+- Ich wurde in der Castingshow „The X Factor“ entdeckt.
+- Ich spielte im Film „Dunkirk“ mit.
+- Ich war Mitglied von One Direction.
+- Mein Solo-Hit „As It Was“ war 2022 überall zu hören.
+
+= Britney Spears
+auch: Britney
+- Als Kind war ich im „Mickey Mouse Club“ – mit Justin Timberlake.
+- Ich war 13 Jahre lang unter der Vormundschaft meines Vaters.
+- Ich küsste Madonna 2003 auf der Bühne der MTV Awards.
+- Mein erster Hit spielte in einer Schuluniform.
+- „…Baby One More Time“ machte mich mit 16 berühmt.
+
+= Cher
+- Mein Vater stammte aus einer armenischen Familie.
+- Ich hatte schon in den 1960ern mit Sonny Hits.
+- Ich gewann einen Oscar für „Mondsüchtig“.
+- Mein Song „Believe“ machte den Autotune-Effekt berühmt.
+- Ich bin die „Göttin des Pop“ mit nur vier Buchstaben im Namen.
+
+= Dolly Parton
+auch: Dolly
+- Ich bin das vierte von zwölf Kindern einer armen Familie aus Tennessee.
+- Ich habe einen eigenen Freizeitpark namens Dollywood.
+- Ich schrieb „I Will Always Love You“, das Whitney Houston berühmt machte.
+- Ich verschenke über eine Stiftung Millionen Bücher an Kinder.
+- Ich bin die Königin der Country-Musik mit blonder Lockenpracht.
+
+= Prince
+- Ich kam aus Minneapolis und blieb dort mein Leben lang.
+- Zeitweise nannte ich mich nur mit einem Symbol.
+- Ich spielte fast alle Instrumente auf meinen Alben selbst.
+- Ich schrieb „Nothing Compares 2 U“, das Sinéad O'Connor berühmt machte.
+- „Purple Rain“ ist mein größter Hit.
+
+= John Lennon
+auch: Lennon
+- Ich wuchs bei meiner Tante Mimi in Liverpool auf.
+- Mit meiner Frau Yoko Ono machte ich ein „Bed-in“ für den Frieden.
+- Ich schrieb „Imagine“.
+- Ich wurde 1980 vor meinem Haus in New York erschossen.
+- Ich war Gründungsmitglied der Beatles.
+
+= Paul McCartney
+auch: McCartney
+- Ich spiele Bass – und zwar als Linkshänder.
+- Die Melodie zu „Yesterday“ kam mir im Traum.
+- Nach meiner ersten Band gründete ich „Wings“.
+- Ich wurde 1997 von der Queen zum Ritter geschlagen.
+- Ich war der Beatle, der „Hey Jude“ schrieb.
+
+= Mick Jagger
+auch: Jagger
+- Ich studierte an der London School of Economics.
+- Mit über 80 stehe ich immer noch tanzend auf der Bühne.
+- Ein Song von Maroon 5 trägt meinen Namen im Titel.
+- Mein Bandkollege Keith Richards ist mein ältester Freund.
+- Ich bin der Sänger der Rolling Stones.
+
+= Bob Dylan
+auch: Dylan
+- Mein Geburtsname ist Robert Zimmerman.
+- 1965 spielte ich zum Entsetzen der Folk-Fans plötzlich E-Gitarre.
+- Ich spiele Mundharmonika.
+- 2016 bekam ich als Musiker den Literaturnobelpreis.
+- Ich sang „Blowin' in the Wind“.
+
+= Johnny Cash
+auch: Cash
+- Ich war bei der US-Luftwaffe in Landsberg am Lech stationiert.
+- Ich gab Konzerte in Gefängnissen.
+- Man nannte mich „The Man in Black“.
+- Meine Frau war June Carter.
+- Ich sang „Ring of Fire“.
+
+= Amy Winehouse
+auch: Winehouse
+- Ich wurde in London geboren und liebte Jazz.
+- Meine Frisur war ein riesiger toupierter Beehive.
+- Mein Album „Back to Black“ gewann fünf Grammys.
+- Ich starb 2011 mit nur 27 Jahren.
+- „They tried to make me go to rehab …“
+
+= Robbie Williams
+auch: Robbie
+- Ich wurde mit 16 Mitglied einer erfolgreichen Boyband.
+- Ich verließ Take That 1995.
+- Mein Lied „Angels“ wird auf vielen Beerdigungen gespielt.
+- In meinem Biopic werde ich als Affe dargestellt.
+- Ich bin ein britischer Entertainer mit Hits wie „Feel“.
+
+= Snoop Dogg
+auch: Snoop, Snoop Lion
+- Mein Geburtsname ist Calvin Broadus.
+- Ich komme aus Long Beach in Kalifornien.
+- Mit Martha Stewart hatte ich eine Kochshow.
+- Ich war Gastkommentator bei den Olympischen Spielen 2024 in Paris.
+- „Drop It Like It's Hot“ ist einer meiner bekanntesten Songs.
+
+= Tom Cruise
+auch: Cruise
+- Mein Geburtsname endet mit „Mapother IV“.
+- Ich mache meine gefährlichen Stunts fast immer selbst.
+- Ich hing am Burj Khalifa und an einem startenden Flugzeug.
+- Ich war in „Top Gun“ der Pilot „Maverick“.
+- Ich spiele Ethan Hunt in „Mission: Impossible“.
+
+= Julia Roberts
+auch: Roberts
+- Ich wuchs in Georgia auf.
+- Ich gewann einen Oscar für „Erin Brockovich“.
+- Mein Lachen ist berühmt.
+- Ich spielte neben Richard Gere eine Frau, die sich in einen reichen Geschäftsmann verliebt.
+- Ich wurde mit „Pretty Woman“ zum Weltstar.
+
+= Scarlett Johansson
+auch: Johansson
+- Ich wurde in New York geboren, mein Vater stammt aus Dänemark.
+- Ich spielte in „Lost in Translation“ in Tokio.
+- Ich sprach die Computerstimme im Film „Her“.
+- Ich spielte die Agentin Natasha Romanoff.
+- Ich bin „Black Widow“ bei den Avengers.
+
+= Margot Robbie
+auch: Robbie
+- Ich komme aus Australien und spielte dort in der Soap „Nachbarn“.
+- Ich spielte die Eiskunstläuferin Tonya Harding.
+- Ich spielte Harley Quinn.
+- Mein Durchbruch war „The Wolf of Wall Street“.
+- Ich war die Hauptdarstellerin im „Barbie“-Film von 2023.
+
+= Ryan Reynolds
+auch: Reynolds
+- Ich komme aus Vancouver in Kanada.
+- Ich bin Miteigentümer des walisischen Fußballclubs Wrexham.
+- Ich bin mit Blake Lively verheiratet.
+- Ich spielte einen Superhelden, der ständig das Publikum anspricht.
+- Ich bin „Deadpool“.
+
+= Clint Eastwood
+auch: Eastwood
+- Ich war Bürgermeister der Stadt Carmel in Kalifornien.
+- Ich spielte in Italowestern den „Mann ohne Namen“.
+- Ich spielte den Polizisten „Dirty Harry“.
+- Ich gewann zwei Regie-Oscars, unter anderem für „Million Dollar Baby“.
+- Ich drehte noch mit über 90 Jahren Filme.
+
+= Steven Spielberg
+auch: Spielberg
+- Mit zwölf Jahren drehte ich meine ersten Amateurfilme.
+- Ich drehte „Der weiße Hai“ – den ersten Sommer-Blockbuster.
+- Ich erfand mit George Lucas „Indiana Jones“.
+- Ich gewann den Oscar für „Schindlers Liste“.
+- Ich drehte „E.T.“ und „Jurassic Park“.
+
+= Quentin Tarantino
+auch: Tarantino
+- Ich arbeitete früher in einer Videothek.
+- In meinen Filmen spielen Füße oft eine auffällige Rolle.
+- Ich drehte „Inglourious Basterds“ – auch in Deutschland.
+- Ich will nach zehn Filmen aufhören, Regie zu führen.
+- Ich drehte „Pulp Fiction“ und „Kill Bill“.
+
+= Alfred Hitchcock
+auch: Hitchcock
+- Ich hatte in fast allen meinen Filmen einen kurzen Gastauftritt.
+- Man nannte mich den „Master of Suspense“.
+- Ich drehte „Die Vögel“.
+- In meinem bekanntesten Film gibt es eine berühmte Duschszene.
+- Ich drehte „Psycho“.
+
+= Christoph Waltz
+auch: Waltz
+- Ich wurde in Wien geboren.
+- Ich spielte lange in deutschen Fernsehkrimis.
+- Ich spielte den Bond-Bösewicht Blofeld.
+- Ich gewann zwei Oscars in Filmen von Quentin Tarantino.
+- Ich spielte den SS-Mann Hans Landa in „Inglourious Basterds“.
+
+= Sandra Bullock
+auch: Bullock
+- Meine Mutter war eine deutsche Opernsängerin – ich wuchs teilweise in Nürnberg auf.
+- Ich spreche fließend Deutsch.
+- Ich steuerte in „Speed“ einen Bus, der nicht langsamer als 80 km/h werden durfte.
+- Ich gewann einen Oscar für „Blind Side“.
+- Ich schwebte in „Gravity“ allein durchs Weltall.
