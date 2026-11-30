@@ -1,0 +1,29 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Römische Zahlen
+@beschreibung: Wie gut kannst du wie ein Römer rechnen?
+@icon: 🏛️
+@reihenfolge: 84
+
+Welche Zahl ist die römische XIV? | 14 | | X = 10, IV = 4. | Zweistellig. | Weniger als 15.
+Welche Zahl ist die römische XL? | 40 | | L = 50, davor ein X = 50 − 10. | Zweistellig. | Weniger als 50.
+Welche Zahl ist die römische XC? | 90 | | C = 100, davor ein X = 100 − 10. | Zweistellig. | Weniger als 100.
+Welche Zahl ist die römische CD? | 400 | | D = 500, davor ein C = 500 − 100. | Dreistellig. | Weniger als 500.
+Welche Zahl ist die römische CM? | 900 | | M = 1.000, davor ein C = 1.000 − 100. | Dreistellig. | Weniger als 1.000.
+Welche Zahl ist die römische LXXXVIII? | 88 | | L = 50, XXX = 30, VIII = 8. | Zweistellig. | Weniger als 90.
+Welche Zahl ist die römische XCIX? | 99 | | XC = 90, IX = 9. | Zweistellig. | Weniger als 100.
+Welche Zahl ist die römische CDXLIV? | 444 | | CD = 400, XL = 40, IV = 4. | Dreistellig. | Weniger als 500.
+Welche Zahl ist die römische DCCC? | 800 | | D = 500 plus drei mal C = 100. | Dreistellig. | Mehr als 500.
+Welche Zahl ist die römische MDCLXVI? | 1666 | | Jedes Zeichen von M bis I kommt genau einmal vor – absteigend. | Vierstellig. | Weniger als 2.000.
+Welches Jahr ist MCMLIV – das Jahr des „Wunders von Bern“? | 1954 | | M = 1.000, CM = 900, L = 50, IV = 4. | Vierstellig. | Mitte der 1950er.
+Welches Jahr ist MCMLXXXIX – das Jahr des Mauerfalls? | 1989 | | MCM = 1.900, LXXX = 80, IX = 9. | Vierstellig. | Ende der 1980er.
+Welches Jahr ist MMXXIV? | 2024 | | MM = 2.000, XX = 20, IV = 4. | Vierstellig. | Mitte der 2020er.
+Welches Jahr ist MDCCLXXVI – das Jahr der US-Unabhängigkeit? | 1776 | | M = 1.000, DCC = 700, LXX = 70, VI = 6. | Vierstellig. | Im 18. Jahrhundert.
+Welches Jahr ist MCDXCII – das Jahr, in dem Kolumbus Amerika erreichte? | 1492 | | M = 1.000, CD = 400, XC = 90, II = 2. | Vierstellig. | Im 15. Jahrhundert.
+Welche Zahl ist die römische MMM? | 3000 | | Dreimal M. | Vierstellig. | Eine runde Zahl.
+Welche ist die größte Zahl, die man mit normalen römischen Zahlen schreiben kann (MMMCMXCIX)? | 3999 | | Für größere Zahlen setzte man einen Strich über die Zeichen. | Vierstellig. | Knapp unter 4.000.
+Welche Zahl hat der Super Bowl LX (2026)? | 60 | | Der Super Bowl wird traditionell mit römischen Zahlen nummeriert. | Zweistellig. | Eine runde Zahl.
+Welcher Papst-Nummer entspricht „Leo XIV.“? | 14 | | Der erste Papst aus den USA. | Zweistellig. | Weniger als 15.
+Welche Zahl steht als Ziffer „IIII“ auf vielen Uhren statt „IV“? | 4 | | Auf Uhren sieht man oft „IIII“ – wohl aus optischen Gründen. | Einstellig. | Weniger als fünf.
+Welche Zahl ist die römische LIX? | 59 | | L = 50, IX = 9. | Zweistellig. | Weniger als 60.
+Welche Zahl ist die römische CCCXLV? | 345 | | CCC = 300, XL = 40, V = 5. | Dreistellig. | Weniger als 350.
+Wie viele verschiedene Zeichen haben die römischen Zahlen (I, V, X, L, C, D, M)? | 7 | Zeichen | Eine Null kannten die Römer nicht. | Einstellig. | Mehr als sechs.
