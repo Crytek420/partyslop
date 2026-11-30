@@ -1,0 +1,33 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kleine große Erfindungen
+@beschreibung: Seit wann gibt es eigentlich …?
+@icon: 📎
+@reihenfolge: 68
+
+In welchem Jahr kam die erste Konservendose auf (Patent)? | 1810 | | Ein Engländer ließ sie patentieren – den Dosenöffner gab es erst Jahrzehnte später. | Anfang des 19. Jahrhunderts. | Fünf Jahre vor der Schlacht von Waterloo.
+In welchem Jahr wurde der Dosenöffner erfunden? | 1858 | | Fast 50 Jahre nach der Konservendose. | Mitte des 19. Jahrhunderts. | Knapp 50 Jahre nach der Dose.
+In welchem Jahr wurde die Sicherheitsnadel patentiert? | 1849 | | Walter Hunt verkaufte das Patent für nur 400 Dollar. | Mitte des 19. Jahrhunderts. | Ein Jahr vor 1850.
+In welchem Jahr wurde das Streichholz (Reibezündholz) erfunden? | 1826 | | Der Engländer John Walker entdeckte es zufällig. | Im 19. Jahrhundert. | Drei Jahre nach Döbereiners Feuerzeug.
+In welchem Jahr stand die erste Verkehrsampel der Welt in London? | 1868 | | Sie wurde mit Gas betrieben – und explodierte nach wenigen Wochen. | Im 19. Jahrhundert. | Drei Jahre vor der deutschen Reichsgründung.
+In welchem Jahr erfand Josephine Cochrane die Geschirrspülmaschine (Patent)? | 1886 | | Sie wollte, dass ihr Porzellan nicht mehr von Dienstboten zerbrochen wird. | Ende des 19. Jahrhunderts. | Im selben Jahr wie das Automobil von Benz.
+In welchem Jahr wurde der Kronkorken erfunden? | 1892 | | Mit genau 21 Zacken. | Ende des 19. Jahrhunderts. | Acht Jahre vor 1900.
+Wie viele Zacken hat ein Kronkorken? | 21 | Zacken | Das hat sich seit 1892 kaum geändert. | Zweistellig. | Etwas mehr als 20.
+In welchem Jahr brachte Gillette die Rasierklinge zum Wegwerfen auf den Markt (Patent)? | 1904 | | King Camp Gillette verschenkte anfangs die Rasierer und verkaufte die Klingen. | Anfang des 20. Jahrhunderts. | Ein Jahr nach dem ersten Motorflug.
+In welchem Jahr kam die Hautcreme Nivea auf den Markt? | 1911 | | Von Beiersdorf in Hamburg – der Name kommt von lateinisch „nix“ (Schnee). | Anfang des 20. Jahrhunderts. | Drei Jahre vor dem Ersten Weltkrieg.
+In welchem Jahr kam das „Tempo“-Taschentuch auf den Markt? | 1929 | | Aus Nürnberg – der Markenname wurde zum Gattungsbegriff. | Ende der 1920er. | Im Jahr des großen Börsencrashs.
+In welchem Jahr kam Tesafilm auf den Markt? | 1936 | | Benannt nach der Beiersdorf-Sekretärin Elsa Tesmer. | In den 1930ern. | Im Jahr der Olympischen Spiele in Berlin.
+In welchem Jahr ließ László Bíró den Kugelschreiber patentieren? | 1938 | | Ein ungarischer Journalist – in vielen Ländern heißt der Kuli „Biro“. | Ende der 1930er. | Ein Jahr vor dem Zweiten Weltkrieg.
+In welchem Jahr wurde die erste Parkuhr aufgestellt? | 1935 | | In Oklahoma City in den USA. | Mitte der 1930er. | Ein Jahr vor den Olympischen Spielen in Berlin.
+In welchem Jahr wurde der Einkaufswagen erfunden? | 1937 | | Ein Supermarktbesitzer aus Oklahoma wollte, dass Kunden mehr kaufen. | Ende der 1930er. | Zwei Jahre vor dem Zweiten Weltkrieg.
+In welchem Jahr wurde der Klettverschluss patentiert? | 1955 | | Erfunden nach einem Spaziergang, bei dem Kletten am Hund hängen blieben. | Mitte der 1950er. | Ein Jahr nach dem „Wunder von Bern“.
+In welchem Jahr gab es die erste Kreditkarte (Diners Club)? | 1950 | | Ein Geschäftsmann hatte im Restaurant seine Brieftasche vergessen. | Mitte des 20. Jahrhunderts. | Eine runde Jahreszahl.
+In welchem Jahr wurde der erste Geldautomat aufgestellt? | 1967 | | In London – für Schecks mit leichter Radioaktivität. | Ende der 1960er. | Zwei Jahre vor der Mondlandung.
+In welchem Jahr kamen die gelben Post-it-Zettel auf den Markt? | 1980 | | Ein Kleber, der eigentlich misslungen war, wurde zum Welterfolg. | Ein Jahr nach dem ersten Walkman. | Eine runde Jahreszahl.
+In welchem Jahr erschien das erste Navigationsgerät fürs Auto in Serie (Deutschland, BMW)? | 1994 | | Im BMW 7er – mit CD-ROM-Karten. | Mitte der 1990er. | Ein Jahr vor Windows 95.
+In welchem Jahr wurde der Teebeutel (aus Seide) erfunden? | 1908 | | Ein New Yorker Teehändler verschickte Proben in Säckchen. | Anfang des 20. Jahrhunderts. | Im selben Jahr wie Melittas Kaffeefilter.
+In welchem Jahr wurde Hansaplast auf den Markt gebracht? | 1922 | | Ebenfalls von Beiersdorf aus Hamburg. | In den 1920ern. | Im selben Jahr wie die Goldbären.
+In welchem Jahr kam der erste Toaster mit automatischem Auswurf auf den Markt? | 1926 | | Davor musste man das Brot selbst wenden. | In den 1920ern. | Im selben Jahr wurde Queen Elizabeth II. geboren.
+In welchem Jahr wurde die Zahnpasta in der Tube erfunden? | 1892 | | Vorher gab es Zahnpulver oder Pasten im Glas. | Ende des 19. Jahrhunderts. | Im selben Jahr wie der Kronkorken.
+In welchem Jahr wurde die Glühbirne mit Wolframdraht eingeführt? | 1906 | | Sie hielt viel länger als die Kohlefaden-Lampe. | Anfang des 20. Jahrhunderts. | Zwei Jahre vor dem Kaffeefilter.
+In welchem Jahr wurde das Fahrrad mit Kettenantrieb (Sicherheitsrad) erfunden? | 1885 | | Vorher fuhr man Hochräder. | Ende des 19. Jahrhunderts. | Ein Jahr vor dem Benz-Automobil.
+In welchem Jahr kam der erste Fernseher mit Fernbedienung auf den Markt? | 1950 | | Die Fernbedienung „Lazy Bones“ hing noch an einem Kabel. | Mitte des 20. Jahrhunderts. | Eine runde Jahreszahl.
