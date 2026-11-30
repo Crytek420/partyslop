@@ -1,0 +1,24 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Afrika
+@beschreibung: Länder, Natur und Geschichte des Kontinents
+@icon: 🌍
+@reihenfolge: 104
+
+Wie viele Menschen leben ungefähr in Afrika (in Milliarden, 2025)? | 1,5 | Milliarden | Der Kontinent mit der jüngsten Bevölkerung der Welt. | Mehr als eine Milliarde. | Weniger als zwei Milliarden.
+Wie alt ist der Mensch in Niger im Durchschnitt ungefähr (Medianalter)? | 15 | Jahre | In Deutschland liegt es bei rund 45 Jahren. | Zweistellig. | Weniger als 20.
+Wie viele Einwohner hat Lagos, die größte Stadt Nigerias, ungefähr (in Millionen, Metropolregion)? | 16 | Millionen | Eine der am schnellsten wachsenden Städte der Welt. | Zweistellig. | Mehr als 15 Millionen.
+Wie viele Hauptstädte hat Südafrika? | 3 | Hauptstädte | Pretoria, Kapstadt und Bloemfontein. | Einstellig. | Weniger als vier.
+In welchem Jahr wurde Nelson Mandela aus der Haft entlassen? | 1990 | | Nach 27 Jahren im Gefängnis. | Eine runde Jahreszahl. | Im Jahr der Wiedervereinigung.
+Wie viele Quadratkilometer groß ist der Victoriasee ungefähr? | 68800 | km² | Der größte See Afrikas – fast so groß wie Bayern. | Fünfstellig. | Weniger als 70.000.
+Wie viele Länder hat die Sahara ungefähr auf ihrem Gebiet? | 11 | Länder | Von Marokko bis zum Sudan. | Zweistellig. | Mehr als zehn.
+Wie viele Afrikanische Elefanten leben ungefähr noch in freier Wildbahn (in Tausend)? | 415 | Tausend | Vor 100 Jahren waren es noch Millionen. | Dreistellig. | Mehr als 400.000.
+Wie viele Berggorillas gibt es ungefähr noch? | 1060 | Gorillas | Ihre Zahl steigt dank Schutzprogrammen langsam wieder. | Vierstellig. | Etwas mehr als 1.000.
+Wie viele Meter tief ist der Tanganjikasee an seiner tiefsten Stelle ungefähr? | 1470 | m | Der zweittiefste See der Welt. | Vierstellig. | Weniger als 1.500 Meter.
+In welchem Jahr wurde der Suezkanal eröffnet? | 1869 | | Er verkürzte den Seeweg nach Indien um Tausende Kilometer. | Im 19. Jahrhundert. | Ein Jahr vor dem Deutsch-Französischen Krieg.
+Wie viele Pyramiden gibt es in Ägypten ungefähr? | 120 | Pyramiden | Im Sudan stehen sogar noch mehr – rund 250. | Dreistellig. | Mehr als 100.
+Wie viele Pyramiden gibt es im Sudan ungefähr? | 250 | Pyramiden | Mehr als in Ägypten – aber kleiner. | Dreistellig. | Ein Vierteljahrtausend.
+Wie viele Sprachen werden in Afrika ungefähr gesprochen? | 2000 | Sprachen | Rund ein Drittel aller Sprachen der Welt. | Vierstellig. | Eine runde Zahl.
+Wie viele Medaillen gewann Kenia bei Olympia 2024 in Paris? | 11 | Medaillen | Vor allem im Langstreckenlauf. | Zweistellig. | Mehr als zehn.
+In welchem Jahr wurde Ghana als erstes Land südlich der Sahara unabhängig? | 1957 | | Viele weitere Länder folgten im „Afrikanischen Jahr“ 1960. | Ende der 1950er. | Drei Jahre vor 1960.
+Wie viele Länder wurden im „Afrikanischen Jahr“ 1960 unabhängig? | 17 | Länder | Die meisten von Frankreich. | Zweistellig. | Mehr als 15.
+Wie viele Kilometer lang ist der Kongo ungefähr? | 4700 | km | Der tiefste Fluss der Welt – über 220 Meter. | Vierstellig. | Weniger als 5.000 Kilometer.
