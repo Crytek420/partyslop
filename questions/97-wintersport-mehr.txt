@@ -1,0 +1,33 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Randsportarten
+@beschreibung: Biathlon, Darts, Eishockey, Handball und mehr
+@icon: 🎯
+@reihenfolge: 97
+
+Wie viele Scheiben muss ein Biathlet pro Schießeinlage treffen? | 5 | Scheiben | Für jeden Fehler gibt es eine Strafrunde oder Strafminute. | Einstellig. | Eine Hand voll.
+Wie viele Meter ist eine Strafrunde im Biathlon lang? | 150 | m | Sie kostet etwa 20 bis 30 Sekunden. | Dreistellig. | Mehr als 100 Meter.
+Wie viele Meter sind die Scheiben beim Biathlon vom Schützen entfernt? | 50 | m | Die Trefferfläche im Stehendschießen ist so groß wie ein Bierdeckel. | Zweistellig. | Eine runde Zahl.
+Wie viele Weltcup-Siege holte Magdalena Neuner ungefähr in ihrer Karriere? | 34 | Siege | Sie beendete ihre Karriere mit nur 25 Jahren. | Zweistellig. | Mehr als 30.
+Wie viele Meter weit sprang Ryōyū Kobayashi 2024 beim Weltrekord-Skisprung (inoffiziell)? | 291 | m | Auf einer eigens gebauten Schanze in Island. | Dreistellig. | Knapp unter 300 Meter.
+Wie viele Springen umfasst die Vierschanzentournee? | 4 | Springen | Oberstdorf, Garmisch-Partenkirchen, Innsbruck und Bischofshofen. | Einstellig. | Steht im Namen.
+In welchem Jahr gewann Sven Hannawald als Erster alle vier Springen der Vierschanzentournee? | 2002 | | Erst 2018 schaffte Kamil Stoch dasselbe. | Anfang der 2000er. | Zwei Jahre nach der Jahrtausendwende.
+Wie viele Punkte muss man bei einem Standard-Leg im Darts herunterspielen? | 501 | Punkte | Der letzte Wurf muss ein Doppel sein. | Dreistellig. | Etwas mehr als 500.
+Wie viele Zentimeter hoch hängt die Mitte der Dartscheibe über dem Boden? | 173 | cm | Abgeworfen wird aus 2,37 Metern Entfernung. | Dreistellig. | Mehr als 170 Zentimeter.
+Wie viele Weltmeistertitel holte Phil Taylor im Darts? | 16 | Titel | Sein Spitzname: „The Power“. | Zweistellig. | Mehr als 15.
+Wie viele Punkte bringt ein maximales Break im Snooker? | 147 | Punkte | Alle 15 Roten mit Schwarz, dann alle Farben. | Dreistellig. | Weniger als 150.
+Wie viele rote Kugeln liegen zu Beginn beim Snooker auf dem Tisch? | 15 | Kugeln | Dazu kommen sechs farbige Kugeln. | Zweistellig. | Mehr als zwölf.
+Wie viele Spieler pro Team stehen beim Eishockey auf dem Eis (inklusive Torwart)? | 6 | Spieler | Fünf Feldspieler und ein Torhüter. | Einstellig. | Mehr als fünf.
+Wie viele Minuten dauert ein Drittel im Eishockey? | 20 | Minuten | Gespielt wird reine Spielzeit – die Uhr stoppt bei jeder Unterbrechung. | Zweistellig. | Eine runde Zahl.
+Wie viele Zentimeter Durchmesser hat ein Eishockey-Puck? | 7,62 | cm | Genau drei Zoll. | Mehr als sieben. | Weniger als acht.
+Wie viele Spieler pro Team stehen beim Handball auf dem Feld (inklusive Torwart)? | 7 | Spieler | Sechs Feldspieler und ein Torwart. | Einstellig. | Mehr als sechs.
+In welchem Jahr wurde Deutschland zuletzt Handball-Weltmeister der Männer (Stand 2025)? | 2007 | | Im eigenen Land – das „Wintermärchen“. | Mitte der 2000er. | Im selben Jahr kam das erste iPhone.
+Wie viele Meter ist die Wurflinie (Siebenmeter) im Handball vom Tor entfernt? | 7 | m | Steht schon im Namen. | Einstellig. | Mehr als sechs.
+Wie viele Ruderer sitzen in einem Achter (inklusive Steuermann)? | 9 | Personen | Acht Ruderer und ein Steuermann. | Einstellig. | Einer mehr als der Name sagt.
+Wie viele Meter lang ist die olympische Ruderstrecke? | 2000 | m | Ein Achter schafft sie in rund fünfeinhalb Minuten. | Vierstellig. | Eine runde Zahl.
+Wie viele Geräte gibt es beim Gerätturnen der Männer? | 6 | Geräte | Boden, Pauschenpferd, Ringe, Sprung, Barren und Reck. | Einstellig. | Mehr als fünf.
+Wie viele Geräte gibt es beim Gerätturnen der Frauen? | 4 | Geräte | Sprung, Stufenbarren, Schwebebalken und Boden. | Einstellig. | Weniger als fünf.
+Wie viele Zentimeter breit ist ein Schwebebalken? | 10 | cm | Und fünf Meter lang. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter hoch ist die Speed-Kletterwand bei Olympia? | 15 | m | Die Besten schaffen sie in unter fünf Sekunden. | Zweistellig. | Mehr als zwölf.
+Wie viele Disziplinen hat ein Zehnkampf? | 10 | Disziplinen | Verteilt auf zwei Tage. | Zweistellig. | Steht im Namen.
+Wie viele Disziplinen hat der Siebenkampf der Frauen? | 7 | Disziplinen | Er dauert zwei Tage. | Einstellig. | Steht im Namen.
+Wie viele Hindernisse muss man beim 3000-Meter-Hindernislauf pro Runde überwinden? | 5 | Hindernisse | Eines davon ist der Wassergraben. | Einstellig. | Eine Hand voll.
