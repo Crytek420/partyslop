@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Trautes Heim
+@beschreibung: Wohnen, Möbel, Miete und Umzug
+@icon: 🛋️
+@reihenfolge: 136
+
+Wie viel Prozent der Menschen in Deutschland wohnen ungefähr zur Miete? | 53 | % | Ein Spitzenwert in der EU – nur in der Schweiz sind es mehr. | Etwas mehr als die Hälfte. | Mehr als 50 Prozent.
+Wie viele Euro Kaltmiete pro Quadratmeter zahlt man in Deutschland im Durchschnitt ungefähr (Bestand)? | 7,5 | € | Bei Neuvermietungen in Großstädten oft das Doppelte. | Mehr als sieben Euro. | Weniger als acht Euro.
+Wie viele Mal zieht ein Mensch in Deutschland im Laufe seines Lebens ungefähr um? | 5 | Mal | In den USA sind es mehr als doppelt so viele Umzüge. | Einstellig. | Eine Hand voll.
+Wie viele Haushalte gibt es in Deutschland ungefähr (in Millionen)? | 41 | Millionen | Davon sind rund 40 Prozent Single-Haushalte. | Zweistellig. | Mehr als 40 Millionen.
+Wie viel Prozent der Haushalte in Deutschland sind ungefähr Single-Haushalte? | 41 | % | In Großstädten ist es mehr als die Hälfte. | Mehr als ein Drittel. | Weniger als die Hälfte.
+In welchem Jahr kam das IKEA-Regal „Billy“ auf den Markt? | 1979 | | Weltweit wird ungefähr alle paar Sekunden eines verkauft. | Ende der 1970er. | Ein Jahr vor 1980.
+Wie viele Jahre hält eine gute Matratze ungefähr? | 10 | Jahre | Danach lässt die Stützkraft deutlich nach. | Zweistellig. | Eine runde Zahl.
+Wie viele Zentimeter breit ist ein Standard-Einzelbett in Deutschland? | 90 | cm | Ein Doppelbett ist meist 180 oder 160 Zentimeter breit. | Zweistellig. | Weniger als 100.
+Wie viele Zentimeter lang ist ein Standardbett in Deutschland? | 200 | cm | Für große Menschen gibt es Überlänge mit 220 Zentimetern. | Dreistellig. | Eine runde Zahl.
+Wie viele Zentimeter hoch ist eine Standard-Arbeitsplatte in der Küche ungefähr? | 90 | cm | Ideal ist etwa 15 Zentimeter unter dem Ellenbogen. | Zweistellig. | Weniger als 100.
+Wie viele Zentimeter breit ist eine Standard-Innentür in Deutschland ungefähr (Türblatt)? | 86 | cm | Für Rollstühle braucht man mindestens 90 Zentimeter Durchgang. | Zweistellig. | Weniger als 90.
