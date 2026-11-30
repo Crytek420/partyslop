@@ -1,0 +1,14 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Piep, piep!
+@beschreibung: Spatzen, Meisen, Eulen, Störche und andere Vögel
+@icon: 🐦
+@reihenfolge: 128
+
+Wie viele Haussperlinge (Spatzen) brüten ungefähr in Deutschland (Brutpaare, in Millionen)? | 5 | Millionen | Trotzdem steht der Spatz auf der Vorwarnliste. | Einstellig. | Eine Hand voll.
+Wie viele Eier legt eine Kohlmeise ungefähr pro Brut? | 9 | Eier | Bei guter Nahrung manchmal sogar mehr. | Einstellig. | Weniger als zehn.
+Wie viele Grad kann eine Eule ihren Kopf ungefähr drehen? | 270 | Grad | Sie kann ihre Augen nicht bewegen. | Dreistellig. | Drei Viertel eines Kreises.
+Wie viele Zentimeter Flügelspannweite hat ein Uhu ungefähr? | 170 | cm | Die größte Eule Europas. | Dreistellig. | Weniger als 180.
+Wie viele Zentimeter Spannweite hat ein Steinadler ungefähr? | 220 | cm | Er jagt sogar junge Gämsen. | Dreistellig. | Mehr als 200.
+Wie viele Kilometer fliegt eine Rauchschwalbe ungefähr ins Winterquartier? | 10000 | km | Bis ins südliche Afrika. | Fünfstellig. | Eine runde Zahl.
+Wie viele Kilogramm wiegt ein Kranich ungefähr? | 6 | kg | Kraniche ziehen in großen Keilformationen. | Einstellig. | Mehr als fünf.
+Wie viele Kilometer pro Tag kann ein Albatros ungefähr fliegen? | 1000 | km | Fast ohne Flügelschlag – er nutzt den Wind. | Vierstellig. | Eine runde Zahl.
