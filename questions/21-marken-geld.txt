@@ -1,0 +1,42 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Marken & Moneten
+@beschreibung: Firmen, Produkte und das liebe Geld
+@icon: 💶
+@reihenfolge: 21
+
+In welchem Jahr wurde Coca-Cola erfunden? | 1886 | | Von dem Apotheker John Pemberton in Atlanta. | Ende des 19. Jahrhunderts. | Im selben Jahr meldete Carl Benz sein Automobil zum Patent an.
+In welchem Jahr wurde die Firma Haribo gegründet? | 1920 | | Von Hans Riegel in Bonn – daher der Name. | Nach dem Ersten Weltkrieg. | Eine runde Jahreszahl.
+In welchem Jahr kamen die Haribo-Goldbären (damals Tanzbären) auf den Markt? | 1922 | | Zwei Jahre nach der Firmengründung. | In den 1920ern. | Zwei Jahre nach der Gründung von Haribo.
+In welchem Jahr wurde Lego gegründet? | 1932 | | In Dänemark – zuerst mit Holzspielzeug. | In den 1930ern. | Sieben Jahre vor dem Zweiten Weltkrieg.
+Auf wie viele Arten kann man zwei 2×4-Legosteine derselben Farbe zusammenstecken? | 24 | Arten | Mit sechs Steinen sind es schon über 900 Millionen Möglichkeiten. | Zweistellig. | Zwei Dutzend.
+In welchem Jahr wurde Ikea gegründet? | 1943 | | Ingvar Kamprad war damals erst 17 Jahre alt. | Während des Zweiten Weltkriegs. | Mitte der 1940er.
+Wie viele Ikea-Kataloge wurden 2016 ungefähr gedruckt (in Millionen)? | 200 | Millionen | 2021 wurde der Katalog eingestellt. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr eröffnete McDonald's die erste Filiale in Deutschland? | 1971 | | In München. | Anfang der 1970er. | Ein Jahr vor den Olympischen Spielen in München.
+Wie viele McDonald's-Restaurants gibt es weltweit ungefähr? | 43000 | Restaurants | In über 100 Ländern. | Fünfstellig. | Mehr als 40.000.
+Wie viele Filialen hat Aldi (Nord und Süd) in Deutschland ungefähr? | 4000 | Filialen | Aldi Süd etwas weniger als Aldi Nord. | Vierstellig. | Eine runde Zahl.
+In welchem Jahr wurde Apple gegründet? | 1976 | | Von Steve Jobs, Steve Wozniak und Ronald Wayne – in einer Garage. | Mitte der 1970er. | Im Jahr des 200. Geburtstags der USA.
+Für wie viele Dollar verkaufte Apple-Mitgründer Ronald Wayne seinen 10-Prozent-Anteil 1976? | 800 | $ | Heute wäre der Anteil Hunderte Milliarden wert. | Dreistellig. | Weniger als 1.000 Dollar.
+In welchem Jahr wurde Amazon gegründet? | 1994 | | Zuerst als Online-Buchhandlung. | Mitte der 1990er. | Ein Jahr vor dem Start von Windows 95.
+In welchem Jahr wurde Volkswagen gegründet? | 1937 | | In Wolfsburg wurde später der Käfer gebaut. | In den 1930ern. | Zwei Jahre vor dem Zweiten Weltkrieg.
+Wie viele Autos baut Volkswagen (Konzern) ungefähr pro Jahr (in Millionen)? | 9 | Millionen | Einer der größten Autohersteller der Welt. | Einstellig, in Millionen. | Fast zehn Millionen.
+Wie viele Menschen arbeiten ungefähr für den VW-Konzern weltweit? | 680000 | Beschäftigte | Mehr als in jeder anderen deutschen Firma. | Sechsstellig. | Mehr als eine halbe Million.
+Wie viele Exemplare des Golf wurden ungefähr gebaut (Stand 2025, in Millionen)? | 37 | Millionen | Seit 1974 – Deutschlands meistverkauftes Auto. | Mehr als der Käfer (21,5 Millionen). | Mehr als 35 Millionen.
+In welchem Jahr kam der erste VW Golf auf den Markt? | 1974 | | Er löste den Käfer ab. | Mitte der 1970er. | Im selben Jahr wurde Deutschland zum zweiten Mal Fußballweltmeister.
+In welchem Jahr kam Nutella auf den Markt? | 1964 | | Von Ferrero in Alba, Italien. | Mitte der 1960er. | Ein Jahr nach dem Tod von John F. Kennedy.
+In welchem Jahr gründete Adi Dassler seine Schuhfabrik Adidas? | 1949 | | Sein Bruder Rudolf hatte ein Jahr zuvor Puma gegründet – beide in Herzogenaurach. | Kurz nach dem Zweiten Weltkrieg. | Im selben Jahr wurde die Bundesrepublik gegründet.
+Wie viele Streifen hat das Adidas-Logo auf den Schuhen? | 3 | Streifen | „Die Marke mit den drei Streifen.“ | Einstellig. | Weniger als vier.
+Wie viele Euro-Banknoten sind ungefähr im Umlauf (in Milliarden Stück)? | 30 | Milliarden | Am häufigsten ist der 50-Euro-Schein. | Zweistellig, in Milliarden. | Eine runde Zahl.
+Welchen Wert hat der häufigste Euro-Schein im Umlauf? | 50 | € | Fast die Hälfte aller Euro-Banknoten. | Ein orangefarbener Schein. | Zweistellig.
+Wie viel Prozent der Zahlungen an der Ladenkasse in Deutschland erfolgten 2023 ungefähr in bar? | 51 | % | Erstmals knapp über der Hälfte – Tendenz sinkend. | Gut die Hälfte. | Zwischen 50 und 55 Prozent.
+Wie viele Gramm Gold stecken ungefähr in einem Smartphone? | 0,03 | g | Aus einer Tonne Smartphones lässt sich mehr Gold gewinnen als aus einer Tonne Golderz. | Weniger als ein Zehntel Gramm. | Weniger als 0,05 g.
+Wie viele Euro kostete ein Kilogramm Gold Ende 2025 ungefähr? | 115000 | € | Gold war 2025 so teuer wie nie zuvor. | Sechsstellig. | Mehr als 100.000 Euro.
+Wie viele Tonnen Goldreserven besitzt die Deutsche Bundesbank ungefähr? | 3350 | Tonnen | Die zweitgrößten der Welt nach den USA. | Vierstellig. | Mehr als 3.000 Tonnen.
+Wie viele Tonnen Goldreserven besitzen die USA ungefähr? | 8133 | Tonnen | Die größten der Welt – ein großer Teil lagert in Fort Knox. | Mehr als doppelt so viel wie Deutschland. | Mehr als 8.000 Tonnen.
+Wie viel Euro beträgt die Bundesschuld Deutschlands ungefähr (öffentliche Schulden, in Billionen)? | 2,5 | Billionen | Rund 30.000 Euro pro Einwohner. | Mehr als zwei Billionen. | Weniger als drei Billionen.
+Wie viele Euro Steuern nimmt der deutsche Staat ungefähr pro Jahr ein (2024, in Milliarden)? | 950 | Milliarden | Die Lohnsteuer bringt am meisten. | Dreistellig. | Knapp unter einer Billion.
+Wie viele Euro Mehrwertsteuer zahlt man auf ein Produkt für 100 € netto (Regelsatz)? | 19 | € | Für Lebensmittel und Bücher gilt der ermäßigte Satz von 7 %. | Zweistellig. | Weniger als 20.
+Wie hoch ist der ermäßigte Mehrwertsteuersatz in Deutschland? | 7 | % | Er gilt zum Beispiel für Lebensmittel, Bücher und Bahntickets im Fernverkehr. | Einstellig. | Mehr als fünf.
+Wie viele Euro bekommt ein Bundestagsabgeordneter ungefähr pro Monat als Diät (Stand 2025)? | 11800 | € | Dazu kommt eine steuerfreie Kostenpauschale. | Fünfstellig. | Mehr als 11.000 Euro.
+Wie viele Milliardäre (in Euro oder Dollar) leben ungefähr in Deutschland (Forbes 2025)? | 170 | Milliardäre | Nur in den USA, China und Indien leben mehr. | Dreistellig. | Weniger als 200.
+Wie viele Mitarbeiter hat Amazon weltweit ungefähr (in Millionen)? | 1,5 | Millionen | Einer der größten privaten Arbeitgeber der Welt. | Mehr als eine Million. | Weniger als zwei Millionen.
+Wie viele Kaffeefilialen hat Starbucks weltweit ungefähr? | 40000 | Filialen | Die erste eröffnete 1971 in Seattle. | Fünfstellig. | Eine runde Zahl.

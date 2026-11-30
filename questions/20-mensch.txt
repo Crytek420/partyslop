@@ -1,0 +1,55 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Menschenskinder
+@beschreibung: Körper, Gesundheit und Lebenslauf
+@icon: 🫀
+@reihenfolge: 20
+
+Wie viele Liter Blut pumpt das Herz eines Erwachsenen in Ruhe ungefähr pro Minute? | 5 | Liter | Etwa die gesamte Blutmenge – einmal pro Minute durch den Körper. | Ungefähr die gesamte Blutmenge des Körpers. | Einstellig.
+Wie viele Liter Luft atmet ein Erwachsener ungefähr pro Tag ein? | 12000 | Liter | In Ruhe etwa ein halber Liter pro Atemzug. | Fünfstellig. | Mehr als 10.000 Liter.
+Wie viele Liter Speichel produziert ein Mensch ungefähr pro Tag? | 1,5 | Liter | Im Schlaf fast gar nichts – beim Essen besonders viel. | Mehr als ein Liter. | Weniger als zwei Liter.
+Wie viele Geschmacksknospen hat ein Mensch ungefähr? | 8000 | Knospen | Sie erneuern sich etwa alle zwei Wochen. | Vierstellig. | Weniger als 10.000.
+Wie viele Riechzellen hat ein Mensch ungefähr (in Millionen)? | 20 | Millionen | Ein Schäferhund hat über 200 Millionen. | Zweistellig, in Millionen. | Ein Zehntel eines Schäferhunds.
+Wie viele Farben kann das menschliche Auge ungefähr unterscheiden (in Millionen)? | 1 | Million | Manche Frauen mit einem vierten Zapfentyp (Tetrachromaten) sogar mehr. | Einstellig, in Millionen. | Eine runde Zahl.
+Wie viele Zentimeter wachsen Fingernägel ungefähr pro Jahr? | 3,5 | cm | Fußnägel wachsen nur etwa halb so schnell. | Etwa 3 mm pro Monat. | Zwischen 3 und 4 cm.
+Wie viele Haare verliert ein Mensch ungefähr pro Tag? | 80 | Haare | 50 bis 100 Haare am Tag sind normal. | Zweistellig. | Weniger als 100.
+Wie viele Schweißdrüsen hat ein Mensch ungefähr (in Millionen)? | 3 | Millionen | Die meisten sitzen an den Fußsohlen und Handflächen. | Einstellig, in Millionen. | Mehr als zwei Millionen.
+Wie viele Zentimeter ist ein Mensch morgens ungefähr größer als abends? | 1,5 | cm | Tagsüber werden die Bandscheiben zusammengedrückt. | Mehr als ein Zentimeter. | Weniger als zwei Zentimeter.
+Wie viele Zentimeter ist der durchschnittliche Mann in Deutschland ungefähr groß? | 179 | cm | Frauen kommen im Schnitt auf etwa 166 cm. | Knapp unter 1,80 m. | Mehr als 1,75 m.
+Wie viele Zentimeter ist die durchschnittliche Frau in Deutschland ungefähr groß? | 166 | cm | Männer kommen im Schnitt auf etwa 179 cm. | Weniger als 1,70 m. | Mehr als 1,60 m.
+Wie viele Zentimeter maß der größte Mensch der Geschichte, Robert Wadlow? | 272 | cm | Er starb 1940 mit nur 22 Jahren. | Mehr als 2,50 Meter. | Weniger als 2,80 Meter.
+Wie viele Zentimeter ist ein Neugeborenes in Deutschland im Schnitt ungefähr groß? | 51 | cm | Bis zum ersten Geburtstag wächst es noch einmal um rund 25 cm. | Etwa ein halber Meter. | Etwas mehr als 50 cm.
+Wie viele Gramm wiegt ein Neugeborenes in Deutschland im Schnitt ungefähr? | 3400 | g | Jungen etwas mehr als Mädchen. | Vierstellig. | Zwischen 3 und 3,5 kg.
+Wie viele Kinder werden in Deutschland ungefähr pro Jahr geboren (2024)? | 677000 | Kinder | So wenige wie seit über zehn Jahren nicht. | Sechsstellig. | Weniger als 700.000.
+Wie viele Kinder bekommt eine Frau in Deutschland im Schnitt (2024)? | 1,35 | Kinder | Für eine stabile Bevölkerung wären etwa 2,1 nötig. | Deutlich weniger als zwei. | Zwischen 1,3 und 1,4.
+Wie alt sind Frauen in Deutschland im Schnitt bei der Geburt ihres ersten Kindes ungefähr? | 30 | Jahre | 1970 waren es noch rund 24 Jahre. | Älter als vor 50 Jahren. | Eine runde Zahl.
+Wie hoch ist die Lebenserwartung neugeborener Mädchen in Deutschland ungefähr? | 83 | Jahre | Jungen kommen auf etwa 78 Jahre. | Etwa fünf Jahre mehr als bei Jungen. | Mehr als 80.
+Wie hoch ist die Lebenserwartung neugeborener Jungen in Deutschland ungefähr? | 78 | Jahre | Mädchen kommen auf etwa 83 Jahre. | Etwa fünf Jahre weniger als bei Mädchen. | Weniger als 80.
+Wie viele Menschen in Deutschland sind ungefähr 100 Jahre oder älter? | 17000 | Menschen | Die allermeisten davon sind Frauen. | Fünfstellig. | Weniger als 20.000.
+Wie alt wird ein Mensch in Japan im Schnitt ungefähr? | 84 | Jahre | Japan hat eine der höchsten Lebenserwartungen der Welt. | Mehr als in Deutschland. | Mehr als 80.
+Wie viele Jahre seines Lebens verbringt ein Mensch ungefähr mit Schlafen? | 25 | Jahre | Etwa ein Drittel des Lebens. | Etwa ein Drittel des Lebens. | Ein Vierteljahrhundert.
+Wie viele Jahre seines Lebens verbringt ein Mensch ungefähr auf der Toilette? | 1,5 | Jahre | Rund 30 Minuten pro Tag ergeben anderthalb Jahre. | Etwa eine halbe Stunde pro Tag. | Weniger als zwei Jahre.
+Wie viele Träume hat ein Mensch ungefähr pro Nacht? | 5 | Träume | Die meisten vergessen wir sofort wieder. | Einstellig. | Mehr als drei.
+Wie viele Minuten dauert eine Schlafphase (Schlafzyklus) ungefähr? | 90 | Minuten | Eine Nacht hat vier bis sechs solcher Zyklen. | Anderthalb Stunden. | Weniger als zwei Stunden.
+Wie viele Kilokalorien verbraucht ein Erwachsener ungefähr im Ruhezustand pro Tag (Grundumsatz)? | 1600 | kcal | Bei Männern etwas mehr, bei Frauen etwas weniger. | Vierstellig. | Weniger als 2.000 kcal.
+Wie viel Prozent des Energieverbrauchs geht ungefähr auf das Konto des Gehirns? | 20 | % | Dabei macht es nur etwa 2 Prozent des Körpergewichts aus. | Viel mehr als sein Gewichtsanteil (2 %). | Ein Fünftel.
+Wie viele Nervenzellen hat das menschliche Gehirn ungefähr (in Milliarden)? | 86 | Milliarden | Lange hieß es 100 Milliarden – genauere Zählungen ergaben weniger. | Zweistellig, in Milliarden. | Weniger als 100 Milliarden.
+Wie schnell leiten die schnellsten Nervenfasern Signale ungefähr? | 120 | m/s | Das sind über 400 km/h. | Schneller als ein ICE. | Mehr als 100 m/s.
+Wie viele Muskeln braucht man ungefähr für einen Schritt? | 200 | Muskeln | Gehen ist eine erstaunlich komplexe Bewegung. | Dreistellig. | Eine runde Zahl.
+Wie viele Muskeln hat das menschliche Gesicht ungefähr? | 43 | Muskeln | Für ein Lächeln braucht man deutlich weniger als für ein Stirnrunzeln – behauptet man. | Mehr als 40. | Weniger als 50.
+Wie lang ist der menschliche Darm insgesamt ungefähr? | 7,5 | m | Dünndarm rund 6 m, Dickdarm rund 1,5 m. | Länger als ein Bus. | Mehr als sieben Meter.
+Wie viele Quadratmeter Oberfläche hat die menschliche Lunge ungefähr? | 100 | m² | Dank rund 300 Millionen Lungenbläschen. | So groß wie eine Dreizimmerwohnung. | Eine runde Zahl.
+Wie viele Kilogramm wiegt die Haut eines Erwachsenen ungefähr? | 10 | kg | Das größte Organ des Körpers. | Das größte Organ. | Zweistellig, rund.
+Wie viele Hautzellen verliert ein Mensch ungefähr pro Minute? | 40000 | Zellen | Ein großer Teil des Hausstaubs besteht aus Hautschuppen. | Fünfstellig. | Mehr als 30.000.
+Wie viele Jahre wächst ein Kopfhaar ungefähr, bevor es ausfällt? | 5 | Jahre | Je nach Mensch zwei bis sieben Jahre. | Einstellig. | Mehr als drei Jahre.
+Wie viele Jahre dauert es ungefähr, bis sich alle Knochen des Skeletts einmal erneuert haben? | 10 | Jahre | Knochen werden ständig ab- und wieder aufgebaut. | Ein Jahrzehnt. | Zweistellig.
+Wie viel Grad Celsius beträgt die normale Körpertemperatur eines Menschen ungefähr? | 37 | °C | Eine neuere Studie fand im Schnitt eher 36,6 Grad. | Ab 38 Grad spricht man von Fieber. | Mehr als 36.
+Ab wie viel Grad Celsius Körpertemperatur spricht man von Fieber? | 38 | °C | Darunter spricht man von erhöhter Temperatur. | Mehr als die normale Körpertemperatur. | Weniger als 39.
+Wie viele Herzschläge hat ein Mensch ungefähr im ganzen Leben (in Milliarden)? | 3 | Milliarden | Bei rund 80 Lebensjahren und 70 Schlägen pro Minute. | Einstellig, in Milliarden. | Mehr als zwei Milliarden.
+Wie viele Liter Urin produziert ein Erwachsener ungefähr pro Tag? | 1,5 | Liter | Je nachdem, wie viel man trinkt. | Mehr als ein Liter. | Weniger als zwei Liter.
+Wie viele Liter Wasser sollte ein Erwachsener laut DGE ungefähr pro Tag trinken? | 1,5 | Liter | Dazu kommt Wasser aus der Nahrung. | Mehr als ein Liter. | Weniger als zwei Liter.
+Wie viele Kilogramm wiegt ein menschliches Skelett ungefähr? | 10 | kg | Etwa 15 Prozent des Körpergewichts. | Weniger als ein Fünftel des Körpergewichts. | Zweistellig, rund.
+Wie viele Prozent der Menschen sind Linkshänder ungefähr? | 10 | % | Bei Männern etwas mehr als bei Frauen. | Etwa jeder Zehnte. | Zweistellig, rund.
+Wie viel Prozent der Männer haben ungefähr eine Rot-Grün-Sehschwäche? | 8 | % | Bei Frauen sind es weniger als ein Prozent. | Bei Frauen viel seltener. | Einstellig.
+Wie viele Blutgruppen gibt es im AB0-System? | 4 | Blutgruppen | A, B, AB und 0. | Einstellig. | Weniger als fünf.
+Wie viel Prozent der Deutschen haben ungefähr die Blutgruppe A? | 43 | % | Die häufigste Blutgruppe in Deutschland. | Mehr als 40 %. | Weniger als die Hälfte.
+Wie viele Milliliter Blut werden bei einer Blutspende ungefähr abgenommen? | 500 | ml | Männer dürfen sechsmal im Jahr spenden, Frauen viermal. | Ein halber Liter. | Dreistellig.
