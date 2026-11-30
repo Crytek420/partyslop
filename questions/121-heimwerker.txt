@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Heimwerker-King
+@beschreibung: Werkzeug, Handwerk und Baumarkt-Wissen
+@icon: 🔨
+@reihenfolge: 121
+
+Wie viele Zentimeter misst ein klassischer Zollstock ausgeklappt? | 200 | cm | Er hat meist zehn Glieder zu je 20 Zentimetern. | Dreistellig. | Zwei Meter.
+Wie viele Glieder hat ein klassischer Zwei-Meter-Zollstock? | 10 | Glieder | Jedes Glied ist 20 Zentimeter lang. | Zweistellig. | Eine runde Zahl.
+Wie viele Ziegelsteine braucht man ungefähr für einen Quadratmeter Wand (normale Mauer, 24 cm dick)? | 96 | Steine | Normalformat-Ziegel, mit Mörtelfugen gerechnet. | Zweistellig. | Weniger als 100.
+Wie viele Jahre muss ein Geselle traditionell auf Wanderschaft gehen („Walz“)? | 3 | Jahre | Plus einen Tag – und er darf sich der Heimat nicht auf 50 Kilometer nähern. | Einstellig. | Weniger als vier.
+Wie viele Kilometer darf sich ein Wandergeselle auf der Walz seinem Heimatort nicht nähern? | 50 | km | Das Gebot gilt für die ganze Wanderzeit. | Zweistellig. | Eine runde Zahl.
+Wie viele Handwerksberufe gibt es in Deutschland ungefähr (zulassungspflichtig und -frei)? | 130 | Berufe | Vom Bäcker bis zum Zweiradmechaniker. | Dreistellig. | Mehr als 100.
+Wie viele Baumärkte gibt es in Deutschland ungefähr? | 2000 | Märkte | Kaum ein Land hat so viele Baumärkte pro Kopf. | Vierstellig. | Eine runde Zahl.
+Wie viele Volt haben die meisten Akkuwerkzeuge für Heimwerker? | 18 | Volt | Kleinere Geräte haben oft 12 Volt. | Zweistellig. | Weniger als 20.
+Wie viele Liter Farbe braucht man ungefähr für 50 Quadratmeter Wand (ein Anstrich)? | 7 | Liter | Ein Liter reicht für rund sieben Quadratmeter. | Einstellig. | Mehr als sechs.
+Wie viele Stunden muss frischer Beton ungefähr aushärten, bevor man ihn begehen kann? | 24 | Stunden | Voll belastbar ist er erst nach rund vier Wochen. | Zweistellig. | Ein Tag.
+Wie viele Tage braucht Beton, bis er seine Normfestigkeit erreicht? | 28 | Tage | Deshalb wird die Festigkeit nach vier Wochen geprüft. | Zweistellig. | Vier Wochen.
