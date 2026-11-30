@@ -1,0 +1,21 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Körper & Medizin kurios
+@beschreibung: Seltsames aus Arztpraxis und Anatomie
+@icon: 🩻
+@reihenfolge: 15
+Wer zog im Mittelalter oft die Zähne? | Der Barbier | Barbier, Bader, Friseur | Bader und Barbiere waren auch für kleine Operationen zuständig.
+Welches Tier setzt man heute noch in der Medizin ein, um Blutergüsse und Thrombosen zu behandeln? | Blutegel | Egel, Blutegel | Ihr Speichel verhindert, dass Blut gerinnt.
+Welche Tiere werden in Krankenhäusern zur Reinigung von Wunden eingesetzt? | Maden | Fliegenmaden, Larven | Sie fressen abgestorbenes Gewebe – das gesunde lassen sie in Ruhe.
+Was hat Coca-Cola ursprünglich enthalten, das heute verboten ist? | Kokain | Kokablätter, Koka | Bis etwa 1903 enthielt sie Spuren davon.
+Was wurde im 19. Jahrhundert als Hustensaft für Kinder verkauft? | Heroin | Heroin | Bayer vermarktete es ab 1898 als Hustenmittel.
+Was ist der „Musikantenknochen“ eigentlich? | Ein Nerv | Nerv, Ellennerv, Nervus ulnaris | Der Ellennerv liegt am Ellbogen direkt unter der Haut.
+Wofür hat der Mensch eigentlich Augenbrauen? | Damit Schweiß nicht in die Augen läuft | Schweiß, Schutz, Regen | Und für die Mimik.
+Wozu dienen schrumpelige Finger in der Badewanne vermutlich? | Für besseren Griff im Nassen | Griff, Halt, Grip | Das Nervensystem steuert das Schrumpeln aktiv – wie Profile bei Reifen.
+Welches Hormon schüttet die Zirbeldrüse im Gehirn vor allem aus? | Melatonin | Schlafhormon | Es steuert den Schlaf-Wach-Rhythmus.
+Welche Blutgruppe gilt als „Universalspender“? | 0 negativ | 0-, Null negativ, 0 Rhesus negativ | Sie kann im Notfall fast jedem gegeben werden.
+Welche Blutgruppe ist in Deutschland am seltensten? | AB negativ | AB- | Nur rund ein Prozent der Deutschen haben sie.
+Wie heißt die Angst, ohne Handy zu sein? | Nomophobie | Nomophobie, No-Mobile-Phobie | Von „No Mobile Phone Phobia“.
+Wie heißt die Angst vor Clowns? | Coulrophobie | Coulrophobie | Viele Menschen geben zu, sie zumindest ein bisschen zu haben.
+Womit wurde 1846 bei der ersten öffentlich vorgeführten Operation unter Narkose betäubt? | Äther | Ether, Diethylether | In Boston – ein Meilenstein der Medizin.
+Was benutzte Alexander Fleming zufällig, als er das Penicillin entdeckte? | Eine verschimmelte Bakterienkultur | Schimmel, Schimmelpilz, Petrischale | Er war in den Urlaub gefahren und hatte sie stehen lassen.
+Welche Regel führte Ignaz Semmelweis ein, für die er damals verspottet wurde? | Händewaschen | Hände desinfizieren, Händewaschen, Hygiene | Er senkte damit die Sterblichkeit im Kindbett drastisch.
