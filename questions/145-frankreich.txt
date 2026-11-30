@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Vive la France!
+@beschreibung: Frankreich, Paris und das savoir-vivre in Zahlen
+@icon: 🥐
+@reihenfolge: 145
+
+Wie viele Baguettes werden in Frankreich ungefähr pro Tag gebacken (in Millionen)? | 16 | Millionen | Seit 2022 ist das Baguette UNESCO-Kulturerbe. | Zweistellig. | Mehr als 15 Millionen.
+Wie viele Gramm wiegt ein klassisches Baguette ungefähr? | 250 | g | Es ist rund 65 Zentimeter lang. | Dreistellig. | Ein Viertelkilo.
+Wie viele Arrondissements (Bezirke) hat Paris? | 20 | Arrondissements | Sie sind spiralförmig wie ein Schneckenhaus nummeriert. | Zweistellig. | Eine runde Zahl.
+Wie viele Departements hat Frankreich ungefähr (inklusive Übersee)? | 101 | Departements | Ihre Nummern stehen auf alten Autokennzeichen. | Dreistellig. | Etwas mehr als 100.
+Wie viele Michelin-Sterne-Restaurants gibt es in Frankreich ungefähr? | 650 | Restaurants | Mehr als in jedem anderen Land Europas. | Dreistellig. | Mehr als 600.
+In welchem Jahr wurde das Centre Pompidou in Paris eröffnet? | 1977 | | Die Rohre und Leitungen liegen außen am Gebäude. | Ende der 1970er. | Drei Jahre vor 1980.
+Wie viele Kilometer lang ist die Avenue des Champs-Élysées ungefähr? | 1,9 | km | Sie führt vom Place de la Concorde zum Arc de Triomphe. | Fast zwei Kilometer. | Mehr als anderthalb Kilometer.
+Wie viele Meter hoch ist der Arc de Triomphe in Paris ungefähr? | 50 | m | Napoleon gab ihn 1806 in Auftrag. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre dauerte der ursprüngliche Bau von Notre-Dame de Paris ungefähr? | 180 | Jahre | Von 1163 bis etwa 1345. | Dreistellig. | Weniger als 200.
+Wie viele Zeitzonen hat Frankreich mit allen Überseegebieten? | 12 | Zeitzonen | Mehr als jedes andere Land der Welt. | Zweistellig. | Ein Dutzend.
