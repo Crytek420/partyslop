@@ -1,0 +1,21 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Lateinamerika
+@beschreibung: Von Mexiko bis Feuerland
+@icon: 🌵
+@reihenfolge: 107
+
+Wie viele Meter weit sprang Bob Beamon 1968 in Mexiko-Stadt beim Weitsprung-Weltrekord? | 8,9 | m | Er verbesserte den Rekord um 55 Zentimeter. | Fast neun Meter. | Mehr als achteinhalb Meter.
+Wie viele Kilometer lang ist Chile ungefähr von Nord nach Süd? | 4300 | km | Aber im Schnitt nur rund 180 Kilometer breit. | Vierstellig. | Mehr als 4.000 Kilometer.
+Wie viele Kilometer lang sind die Anden ungefähr? | 7000 | km | Das längste Gebirge der Welt an Land. | Vierstellig. | Eine runde Zahl.
+Wie viele Quadratkilometer groß ist die Salzwüste Salar de Uyuni ungefähr? | 10500 | km² | Bei Regen wird sie zum größten Spiegel der Welt. | Fünfstellig. | Mehr als 10.000.
+In welchem Jahr wurde die Christus-Statue in Rio eingeweiht? | 1931 | | Sie gehört zu den „Neuen sieben Weltwundern“. | Anfang der 1930er. | Ein Jahr nach 1930.
+In welchem Jahr wurde Brasília als neue Hauptstadt Brasiliens eingeweiht? | 1960 | | Aus dem Nichts in nur vier Jahren gebaut. | Eine runde Jahreszahl. | Neun Jahre vor der Mondlandung.
+Wie viele Wasserfälle gehören ungefähr zu den Iguazú-Fällen? | 275 | Fälle | An der Grenze zwischen Brasilien und Argentinien. | Dreistellig. | Mehr als 250.
+Wie viele Fußball-WM-Titel hat Argentinien gewonnen (Stand 2025)? | 3 | Titel | 1978, 1986 und 2022. | Einstellig. | Weniger als vier.
+Wie viele Kilogramm Rindfleisch isst ein Mensch in Argentinien ungefähr pro Jahr? | 48 | kg | Asado – das Grillen – ist dort Nationalkultur. | Zweistellig. | Weniger als 50.
+Wie viele Einwohner hat Buenos Aires im Großraum ungefähr (in Millionen)? | 15 | Millionen | Rund ein Drittel aller Argentinier lebt dort. | Zweistellig. | Mehr als zwölf.
+In welchem Jahr wurde der Panamakanal eröffnet? | 1914 | | Nur wenige Tage nach Beginn des Ersten Weltkriegs. | Anfang des 20. Jahrhunderts. | Im Jahr des Kriegsbeginns.
+Wie viele Inseln gehören zu den Galápagos-Inseln ungefähr (größere Inseln)? | 13 | Inseln | Dazu kommen über 100 kleine Eilande. | Zweistellig. | Mehr als zwölf.
+In welchem Jahr besuchte Charles Darwin die Galápagos-Inseln? | 1835 | | Mit dem Schiff „Beagle“. | Im 19. Jahrhundert. | Fünf Jahre nach 1830.
+Wie viele Einwohner hat Kuba ungefähr (in Millionen)? | 10 | Millionen | Seit Jahren sinkt die Zahl durch Auswanderung. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre regierte Fidel Castro Kuba ungefähr? | 49 | Jahre | Von 1959 bis 2008 – danach übernahm sein Bruder Raúl. | Zweistellig. | Fast ein halbes Jahrhundert.
