@@ -27,11 +27,11 @@ body.host {
 .topbar .btn { font-size: .6rem; }
 
 /* ------------------------------------------------------------------- lobby */
-.lobby { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 50fr) minmax(0, 24fr); gap: 1.4vw; }
+.lobby { display: grid; grid-template-columns: minmax(0, 26fr) minmax(0, 50fr) minmax(0, 24fr); grid-template-rows: auto minmax(0, 1fr); gap: 1.5vh 1.4vw; }
+/* full-width title row; the sound buttons (fixed topbar, top right) sit in it, above the columns */
+.lobby .lobby-head { grid-column: 1 / -1; text-align: center; min-height: 3.2rem; padding: 0 12vw; }
 .lobby .left, .lobby .main, .lobby .right { display: flex; flex-direction: column; gap: 1.5vh; min-height: 0; }
-.lobby .logo { font-size: 2rem; margin: 1vh 0 .5vh; white-space: nowrap; }
-/* leaves room for the sound buttons (topbar, top right) */
-.lobby .right { padding-top: 5vh; }
+.lobby .logo { font-size: 2rem; margin: .5vh 0 .5vh; white-space: nowrap; }
 .lobby .tagline { color: var(--muted); margin-top: -.5vh; }
 .join-panel { display: flex; flex-direction: column; align-items: center; gap: 1.2vh; text-align: center; flex: 1; justify-content: center; }
 .join-panel h2 { color: var(--yellow); font-size: 1.3rem; margin: 0; }

@@ -1,12 +1,16 @@
 /* ================================================ TV: teams, VIP, audience + shared game widgets */
 
 /* lobby: compact game grid (icon + name), the selected game's tagline below */
-.game-picker { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5vh .5vw; margin-bottom: .6vh; }
-.game-card { flex-direction: column; justify-content: center; gap: .4vh; min-width: 0; padding: calc(var(--px) * 1.5) calc(var(--px) * 1); text-align: center; }
+.game-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5vh .5vw; margin-bottom: .6vh; }
+.game-card { flex-direction: column; justify-content: center; gap: .4vh; min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; padding: calc(var(--px) * 1.5) calc(var(--px) * 1); text-align: center; }
 /* .ginfo spans the card (a centred flex column would size it to its longest word and spill over the border);
    long names/taglines wrap and hyphenate, a lone over-long word breaks rather than leaving the tile */
+/* the icon scales with the tile so the 4:3 card also fits on smaller screens */
+.game-card > .emoji { width: min(40px, 2.1vw); height: auto; flex: 0 0 auto; }
 .game-card .ginfo { align-self: stretch; padding: 0 calc(var(--px) * .5); }
 .game-card .gname { font-size: .55rem; line-height: 1.4; text-wrap: balance; }
+/* 4:3 tiles: the tagline is cut after two lines (shown in full on the setup step) */
+.game-card .gtag { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .game-card .gname, .game-card .gtag { hyphens: auto; hyphenate-limit-chars: 10 4 4; overflow-wrap: anywhere; }
 .picked-tag { font-size: 1.15rem; color: var(--muted); min-height: 1.3em; margin-bottom: .6vh; }
 .picked-tag b { color: var(--yellow); font-weight: normal; }

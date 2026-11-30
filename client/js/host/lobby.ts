@@ -55,8 +55,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   closeBtn.title = t('lobby.close');
   closeBtn.setAttribute('aria-label', t('lobby.close'));
 
+  const head = h('div.lobby-head', h('div.logo', t('app.name')), h('div.tagline', t('app.tagline')));
   const left = h('div.left',
-    h('div', h('div.logo', t('app.name')), h('div.tagline', t('app.tagline'))),
     h('div.panel.join-panel',
       h('h2', t('lobby.join')),
       h('div.qr', qrImg),
@@ -95,7 +95,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     settingsEl,
     h('div.start-row', backBtn, h('div.grow'), startHint, startBtn));
 
-  el.append(left, h('div.main', pickPanel, setupPanel), h('div.right', playersPanel));
+  el.append(head, left, h('div.main', pickPanel, setupPanel), h('div.right', playersPanel));
 
   function setStep(s: 'pick' | 'setup') {
     if (s === step) return;
