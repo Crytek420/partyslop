@@ -1,0 +1,20 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Automarken
+@beschreibung: Gründungsjahre, Kultmodelle und Rekorde der Autohersteller
+@icon: 🚙
+@reihenfolge: 142
+
+In welchem Jahr wurde BMW gegründet? | 1916 | | Zuerst baute die Firma Flugzeugmotoren. | Mitten im Ersten Weltkrieg. | Zwei Jahre nach Kriegsbeginn.
+In welchem Jahr wurde Porsche gegründet (als Konstruktionsbüro)? | 1931 | | Ferdinand Porsche entwarf später den VW Käfer. | Anfang der 1930er. | Ein Jahr nach 1930.
+In welchem Jahr kam der erste Porsche 911 auf den Markt? | 1964 | | Ursprünglich sollte er „901“ heißen. | Mitte der 1960er. | Im Jahr der Olympischen Spiele in Tokio.
+In welchem Jahr baute Opel sein erstes Auto? | 1899 | | Vorher stellte die Firma Nähmaschinen und Fahrräder her. | Ende des 19. Jahrhunderts. | Ein Jahr vor 1900.
+In welchem Jahr wurde Ferrari gegründet (als Autohersteller)? | 1947 | | Enzo Ferrari war vorher Rennfahrer für Alfa Romeo. | Ende der 1940er. | Zwei Jahre nach Kriegsende.
+In welchem Jahr wurde Lamborghini gegründet? | 1963 | | Ferruccio Lamborghini baute vorher Traktoren. | Anfang der 1960er. | Im Jahr, in dem Kennedy ermordet wurde.
+In welchem Jahr wurde Toyota als Autohersteller gegründet? | 1937 | | Ursprünglich stellte die Familie Webstühle her. | Ende der 1930er. | Im selben Jahr wie Volkswagen.
+In welchem Jahr wurde Tesla gegründet? | 2003 | | Elon Musk kam erst ein Jahr später als Investor dazu. | Anfang der 2000er. | Drei Jahre nach der Jahrtausendwende.
+In welchem Jahr kam der erste Smart Fortwo auf den Markt? | 1998 | | Eine Idee des Swatch-Erfinders Nicolas Hayek. | Ende der 1990er. | Zwei Jahre vor der Jahrtausendwende.
+In welchem Jahr kam der erste Mini auf den Markt? | 1959 | | Er wurde wegen der Suezkrise als Spritsparer entworfen. | Ende der 1950er. | Ein Jahr vor 1960.
+In welchem Jahr endete die Produktion des VW Käfers in Mexiko? | 2003 | | Der letzte Käfer steht heute in einem Museum in Wolfsburg. | Anfang der 2000er. | Drei Jahre nach der Jahrtausendwende.
+Wie viele Exemplare des Toyota Corolla wurden ungefähr gebaut (in Millionen)? | 50 | Millionen | Das meistverkaufte Auto der Welt. | Zweistellig. | Eine runde Zahl.
+Wie viele Ringe hat das Audi-Logo? | 4 | Ringe | Sie stehen für vier Firmen: Audi, DKW, Horch und Wanderer. | Einstellig. | Weniger als fünf.
+Wie viele Zacken hat der Mercedes-Stern? | 3 | Zacken | Für Land, Wasser und Luft. | Einstellig. | Weniger als vier.
