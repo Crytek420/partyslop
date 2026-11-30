@@ -39,3 +39,7 @@ In welchem Jahr erklärte die WHO Covid-19 zur Pandemie? | 2020 | | Am 11. März
 In welchem Jahr wurde in Deutschland die gesetzliche Krankenversicherung eingeführt? | 1883 | | Unter Otto von Bismarck – die erste der Welt. | Im 19. Jahrhundert. | Zwölf Jahre nach der Reichsgründung.
 Wie viel Prozent der Menschen in Deutschland sind ungefähr gesetzlich krankenversichert? | 88 | % | Der Rest ist privat versichert. | Fast neun von zehn. | Mehr als 85 Prozent.
 Wie viel Prozent des Bruttolohns beträgt der allgemeine Beitragssatz der gesetzlichen Krankenversicherung (ohne Zusatzbeitrag)? | 14,6 | % | Arbeitgeber und Arbeitnehmer zahlen je die Hälfte. | Mehr als 14 Prozent. | Weniger als 15 Prozent.
+Wie viele Gramm wiegt eine Niere ungefähr? | 150 | g | Sie ist etwa so groß wie eine Faust. | Dreistellig. | Weniger als 200.
+Wie viele Stunden braucht Essen ungefähr für den Weg durch den ganzen Verdauungstrakt? | 40 | Stunden | Je nach Mahlzeit zwischen einem und drei Tagen. | Zweistellig. | Eine runde Zahl.
+Wie viele Liter Magensaft bildet der Magen ungefähr pro Tag? | 2 | Liter | Die Magensäure ist so sauer, dass sie Metall angreifen kann. | Einstellig. | Weniger als drei.
+Wie viele Nierenkörperchen (Nephrone) hat eine Niere ungefähr (in Millionen)? | 1 | Million | Jedes davon ist ein winziger Filter. | Einstellig. | Weniger als zwei.
