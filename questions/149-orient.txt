@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Tausendundein Fakt
+@beschreibung: Türkei, Naher Osten und Arabische Halbinsel
+@icon: 🕌
+@reihenfolge: 149
+
+Wie viele Minarette hat die Blaue Moschee in Istanbul? | 6 | Minarette | Damals hatte sonst nur die Moschee in Mekka so viele. | Einstellig. | Mehr als fünf.
+Wie viele Läden hat der Große Basar in Istanbul ungefähr (in Tausend)? | 4 | Tausend | Einer der ältesten überdachten Märkte der Welt. | Einstellig. | Weniger als fünf.
+Wie viele Menschen mit türkischen Wurzeln leben ungefähr in Deutschland (in Millionen)? | 3 | Millionen | Die größte Einwanderergruppe in Deutschland. | Einstellig. | Weniger als vier.
+In welchem Jahr wurde das Anwerbeabkommen zwischen Deutschland und der Türkei geschlossen? | 1961 | | Viele „Gastarbeiter“ blieben für immer. | Anfang der 1960er. | Im Jahr des Mauerbaus.
+Wie viele Pilger kommen ungefähr jedes Jahr zum Hadsch nach Mekka (in Millionen)? | 2 | Millionen | Die Pilgerfahrt ist eine der fünf Säulen des Islam. | Einstellig. | Weniger als drei.
+Wie viele Emirate bilden die Vereinigten Arabischen Emirate? | 7 | Emirate | Darunter Abu Dhabi und Dubai. | Einstellig. | Mehr als sechs.
+In welchem Jahr wurden die Vereinigten Arabischen Emirate gegründet? | 1971 | | Vorher waren sie britisches Protektorat. | Anfang der 1970er. | Ein Jahr nach 1970.
+Wie viele Jahre alt ist die Stadt Damaskus ungefähr – eine der ältesten dauerhaft bewohnten Städte der Welt? | 4000 | Jahre | Manche Forscher schätzen sie sogar noch älter. | Vierstellig. | Eine runde Zahl.
+Wie viele Meter liegt Jerusalem ungefähr über dem Meeresspiegel? | 750 | m | Das nahe Tote Meer liegt über 400 Meter unter dem Meeresspiegel. | Dreistellig. | Weniger als 800.
+Wie viele Einwohner hat Ankara, die Hauptstadt der Türkei, ungefähr (in Millionen)? | 5,8 | Millionen | Istanbul ist fast dreimal so groß. | Mehr als fünf Millionen. | Weniger als sechs Millionen.
+Wie viele Meter hoch ist der Ararat, der höchste Berg der Türkei? | 5137 | m | Laut Bibel landete dort die Arche Noah. | Vierstellig. | Mehr als 5.000 Meter.
