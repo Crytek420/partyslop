@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Und jetzt: Werbung!
+@beschreibung: Werbespots, Litfaßsäulen, Slogans und Maskottchen
+@icon: 📺
+@reihenfolge: 159
+
+In welchem Jahr lief im deutschen Fernsehen der erste Werbespot? | 1956 | | Für Persil – mit Liesl Karlstadt und Beppo Brem. | Mitte der 1950er. | Zwei Jahre nach dem „Wunder von Bern“.
+In welchem Jahr stellte Ernst Litfaß in Berlin die erste Litfaßsäule auf? | 1855 | | Vorher wurden Plakate wild an Hauswände geklebt. | Mitte des 19. Jahrhunderts. | Fünf Jahre nach 1850.
+Wie viele Sekunden dauert ein typischer Werbespot im Fernsehen ungefähr? | 30 | Sekunden | Kürzere Spots mit 15 Sekunden werden immer häufiger. | Zweistellig. | Eine runde Zahl.
+Wie viele Minuten Werbung pro Stunde dürfen private Fernsehsender in Deutschland zur Hauptsendezeit höchstens zeigen? | 12 | Minuten | Zwischen 18 und 23 Uhr gilt die Grenze von 20 Prozent. | Zweistellig. | Ein Dutzend.
+Ab wie viel Uhr darf bei ARD und ZDF werktags keine Werbung mehr laufen? | 20 | Uhr | Deshalb läuft die Werbung vor der Tagesschau. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr wurde der Michelin-Mann „Bibendum“ erfunden? | 1898 | | Eines der ältesten Werbemaskottchen der Welt. | Ende des 19. Jahrhunderts. | Zwei Jahre vor 1900.
+In welchem Jahr erschien der Marlboro-Mann zum ersten Mal in der Werbung? | 1954 | | Später wurde Zigarettenwerbung im Fernsehen verboten. | Mitte der 1950er. | Im Jahr des „Wunders von Bern“.
+In welchem Jahr wurde Tabakwerbung im deutschen Fernsehen verboten? | 1975 | | Plakatwerbung für Tabak ist erst seit 2022 weitgehend verboten. | Mitte der 1970er. | Fünf Jahre nach 1970.
+In welchem Jahr gab es die erste Werbung für Coca-Cola mit dem Weihnachtsmann in Rot? | 1931 | | Gezeichnet von Haddon Sundblom – den roten Mantel gab es aber schon vorher. | Anfang der 1930er. | Ein Jahr nach 1930.
+In welchem Jahr ging das „HB-Männchen“ zum ersten Mal in der Fernsehwerbung in die Luft? | 1957 | | „Wer wird denn gleich in die Luft gehen?“ | Ende der 1950er. | Ein Jahr nach dem ersten Werbespot im deutschen Fernsehen.
