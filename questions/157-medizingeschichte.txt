@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Medizingeschichte
+@beschreibung: Impfungen, Seuchen und Erfindungen, die Leben retten
+@icon: 💉
+@reihenfolge: 157
+
+In welchem Jahr entdeckte Robert Koch den Erreger der Cholera? | 1883 | | Ein Jahr nach dem Tuberkulose-Erreger. | Anfang der 1880er. | Zwei Jahre nach 1881.
+In welchem Jahr wurde Insulin zum ersten Mal einem Menschen gespritzt? | 1922 | | Ein 14-jähriger Junge mit Diabetes überlebte dadurch. | Anfang der 1920er. | Zwei Jahre nach 1920.
+In welchem Jahr wurde der erste Herzschrittmacher eingesetzt? | 1958 | | In Schweden – der Patient wurde 86 Jahre alt. | Ende der 1950er. | Zwei Jahre vor 1960.
+Wie viele Tage überlebte der erste Mensch mit einem transplantierten Herzen? | 18 | Tage | Er starb an einer Lungenentzündung. | Zweistellig. | Weniger als 20.
+In welchem Jahr erfand René Laennec das Stethoskop? | 1816 | | Anfangs war es nur eine gerollte Papierröhre. | Anfang des 19. Jahrhunderts. | Ein Jahr nach der Schlacht von Waterloo.
+Wie viele Menschen starben ungefähr an der Spanischen Grippe 1918–1920 (in Millionen)? | 50 | Millionen | Mehr als im gesamten Ersten Weltkrieg. | Zweistellig. | Eine runde Zahl.
+Wie viele Menschen sterben weltweit ungefähr pro Jahr an Malaria (in Tausend)? | 600 | Tausend | Die meisten davon Kinder in Afrika. | Dreistellig. | Eine runde Zahl.
+Wie viele Menschen in Deutschland tragen ungefähr eine Brille (in Millionen)? | 41 | Millionen | Etwa jeder Zweite ab 16 Jahren. | Zweistellig. | Mehr als 40.
+In welchem Jahr wurden die ersten weichen Kontaktlinsen entwickelt? | 1961 | | Der Tscheche Otto Wichterle baute sie mit einem Kinderbaukasten. | Anfang der 1960er. | Im Jahr des Mauerbaus.
+Wie viele Monate brauchte BioNTech ungefähr von der Gensequenz des Coronavirus bis zur ersten Zulassung seines Impfstoffs? | 11 | Monate | Normalerweise dauert die Entwicklung eines Impfstoffs viele Jahre. | Zweistellig. | Weniger als ein Jahr.
