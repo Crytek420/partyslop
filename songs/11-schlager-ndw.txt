@@ -1,0 +1,43 @@
+# Song-Quiz: Interpret | Titel | Jahr
+@titel: Schlager & NDW
+@beschreibung: Schlagerklassiker, Neue Deutsche Welle und Partyhits zum Mitsingen
+@icon: 🪩
+@reihenfolge: 11
+
+Roland Kaiser | Santa Maria | 1980
+Udo Jürgens | Aber bitte mit Sahne | 1976
+Udo Jürgens | Ich war noch niemals in New York | 1982
+Udo Jürgens | Merci, Chérie | 1966
+Peter Alexander | Die kleine Kneipe | 1976
+Vicky Leandros | Theo, wir fahr'n nach Lodz | 1974
+Heino | Blau blüht der Enzian | 1972
+Costa Cordalis | Anita | 1976
+Juliane Werding | Am Tag, als Conny Kramer starb | 1972
+Marianne Rosenberg | Marleen | 1976
+Tony Marshall | Schöne Maid | 1971
+Gitte Hænning | Ich will 'nen Cowboy als Mann | 1963
+Peter Maffay | Du | 1970
+Beatrice Egli | Mein Herz | 2013
+Andreas Gabalier | Hulapalu | 2015
+Ben Zucker | Na und?! | 2017
+DJ Ötzi | Anton aus Tirol | 1999
+Höhner | Viva Colonia | 2003
+Brings | Superjeilezick | 2001
+Klaus Lage | 1000 und 1 Nacht (Zoom!) | 1984
+Geier Sturzflug | Bruttosozialprodukt | 1983
+Frl. Menke | Hohe Berge | 1982
+Andreas Dorau | Fred vom Jupiter | 1981
+Joachim Witt | Goldener Reiter | 1981
+Ideal | Blaue Augen | 1980
+Nena | Nur geträumt | 1982
+Münchener Freiheit | Tausendmal du | 1986
+Spliff | Carbonara | 1982
+Rainhard Fendrich | Macho Macho | 1988
+EAV | Ba-Ba-Banküberfall | 1985
+Truck Stop | Ich möcht' so gern Dave Dudley hör'n | 1978
+Karel Gott | Die Biene Maja | 1976
+Nicole | Flieg nicht so hoch, mein kleiner Freund | 1981
+Christian Anders | Es fährt ein Zug nach Nirgendwo | 1972
+Bernd Clüver | Der Junge mit der Mundharmonika | 1973
+Jürgen Marcus | Ein Festival der Liebe | 1973
+Kerstin Ott | Die immer lacht | 2016
