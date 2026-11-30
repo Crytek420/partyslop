@@ -1,0 +1,27 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Staatskunde
+@beschreibung: Regeln, Ämter und Parlamente in Zahlen
+@icon: 🏛️
+@reihenfolge: 89
+
+Wie alt muss man mindestens sein, um Bundespräsident zu werden? | 40 | Jahre | So steht es in Artikel 54 des Grundgesetzes. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre dauert eine Amtszeit des Bundespräsidenten? | 5 | Jahre | Eine Wiederwahl ist nur einmal direkt möglich. | Einstellig. | Eine Hand voll.
+Wie viele Jahre dauert eine Wahlperiode des Bundestags? | 4 | Jahre | In einigen Bundesländern sind es fünf. | Einstellig. | Weniger als fünf.
+Ab wie vielen Jahren darf man bei der Europawahl in Deutschland seit 2024 wählen? | 16 | Jahre | Bei der Bundestagswahl liegt die Grenze bei 18. | Zweistellig. | Jünger als volljährig.
+Wie viel Prozent der Zweitstimmen braucht eine Partei normalerweise für den Einzug in den Bundestag? | 5 | % | Ausnahmen gelten für Parteien nationaler Minderheiten wie den SSW. | Einstellig. | Eine Hand voll.
+Wie viele Stimmen hat man bei der Bundestagswahl? | 2 | Stimmen | Erststimme für eine Person, Zweitstimme für eine Partei. | Einstellig. | Weniger als drei.
+In welchem Jahr wurde die Volljährigkeit in der Bundesrepublik von 21 auf 18 Jahre gesenkt? | 1975 | | Vorher durfte man mit 18 schon wählen, war aber nicht volljährig. | Mitte der 1970er. | Fünf Jahre nach 1970.
+Wie viele ständige Mitglieder hat der UN-Sicherheitsrat? | 5 | Mitglieder | USA, Russland, China, Großbritannien und Frankreich – jeder hat ein Vetorecht. | Einstellig. | Eine Hand voll.
+Wie viele Mitglieder hat der UN-Sicherheitsrat insgesamt? | 15 | Mitglieder | Zehn davon werden für zwei Jahre gewählt. | Zweistellig. | Mehr als zwölf.
+Wie viele Senatoren hat der US-Senat? | 100 | Senatoren | Zwei pro Bundesstaat. | Dreistellig. | Eine runde Zahl.
+Wie viele Abgeordnete hat das US-Repräsentantenhaus? | 435 | Abgeordnete | Verteilt nach Einwohnerzahl der Bundesstaaten. | Dreistellig. | Mehr als 400.
+Wie viele Wahlleute wählen den US-Präsidenten? | 538 | Wahlleute | Wer 270 Stimmen hat, gewinnt. | Dreistellig. | Mehr als 500.
+Wie alt muss man mindestens sein, um US-Präsident zu werden? | 35 | Jahre | Außerdem muss man in den USA geboren sein. | Zweistellig. | Mehr als 30.
+Wie viele Sitze hat das britische Unterhaus? | 650 | Sitze | Aber nur für rund 430 gibt es Sitzplätze im Saal. | Dreistellig. | Mehr als 600.
+Wie viele Mitglieder hat die Schweizer Regierung (Bundesrat)? | 7 | Mitglieder | Der Bundespräsident wechselt jedes Jahr. | Einstellig. | Mehr als sechs.
+Wie viele Jahre amtiert der Schweizer Bundespräsident? | 1 | Jahr | Das Amt wechselt reihum unter den Bundesräten. | Einstellig. | Weniger als zwei.
+Wie viele Unterschriften braucht man in der Schweiz für eine Volksinitiative? | 100000 | Unterschriften | Gesammelt innerhalb von 18 Monaten. | Sechsstellig. | Eine runde Zahl.
+Wie viele Kommissare hat die EU-Kommission (inklusive Präsidentin)? | 27 | Kommissare | Einer pro Mitgliedsstaat. | Zweistellig. | So viele wie EU-Länder.
+In welchem Jahr wurde das Bundesverfassungsgericht gegründet? | 1951 | | Es hat seinen Sitz in Karlsruhe. | Anfang der 1950er. | Ein Jahr nach 1950.
+Wie viele Richter hat das Bundesverfassungsgericht? | 16 | Richter | Verteilt auf zwei Senate zu je acht. | Zweistellig. | Mehr als 15.
+Wie viele Jahre dauert die Amtszeit eines Richters am Bundesverfassungsgericht? | 12 | Jahre | Eine Wiederwahl ist ausgeschlossen. | Zweistellig. | Ein Dutzend.
