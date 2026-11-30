@@ -1,0 +1,65 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Modernes Leben
+@beschreibung: Internet, Apps, Trends und Alltag von heute
+@icon: 📱
+@reihenfolge: 11
+Podcast | hören, Folge, Gespräch, Spotify, Mikrofon
+Hashtag | Raute, Twitter, Instagram, Begriff, Zeichen
+Emoji | Smiley, Gesicht, Handy, Nachricht, Bildchen
+Livestream | live, Video, Twitch, übertragen, Zuschauer
+Algorithmus | Computer, Programm, berechnen, Feed, Formel
+Zwei-Faktor-Authentifizierung | Code, SMS, Sicherheit, Login, zwei
+Cloud | Speicher, Internet, Daten, Wolke, online
+Update | Software, neu, Version, installieren, Handy
+Akkuladung | Prozent, Handy, laden, leer, Strom
+Powerbank | Akku, laden, Handy, unterwegs, Strom
+Videokonferenz | Zoom, Kamera, Meeting, Mikrofon, online
+Stummschaltung | Mikrofon, Ton, leise, Zoom, Taste
+Lieferdienst | Essen, bestellen, Fahrrad, liefern, App
+Paketbote | Paket, klingeln, liefern, Post, Nachbar
+Packstation | Paket, abholen, Automat, Code, DHL
+Onlineshopping | kaufen, Internet, bestellen, Amazon, Warenkorb
+Rücksendung | zurückschicken, Paket, Retoure, Amazon, kostenlos
+Bewertung | Sterne, Kommentar, online, Kunden, Produkt
+E-Scooter | Roller, elektrisch, leihen, App, fahren
+Carsharing | Auto, teilen, mieten, App, Stadt
+Lastenrad | Fahrrad, Kinder, transportieren, Kiste, Einkauf
+Hafermilch | Hafer, vegan, Kaffee, Milch, Kuh
+Avocado-Toast | Avocado, Brot, Frühstück, grün, Instagram
+Bubble Tea | Perlen, Tee, Strohhalm, Tapioka, Getränk
+Poké Bowl | Schüssel, Reis, Fisch, Hawaii, gesund
+Veganer | Fleisch, Tierprodukte, Ernährung, Gemüse, Milch
+Fitness-Tracker | Uhr, Schritte, Puls, Armband, zählen
+Schrittzähler | Schritte, Uhr, laufen, zählen, Handy
+Sprachassistent | Alexa, Siri, sprechen, fragen, Lautsprecher
+Smart Home | Licht, App, steuern, Haus, vernetzt
+Saugroboter | putzen, Staub, Roboter, Boden, automatisch
+Spam | Mail, Werbung, Müll, unerwünscht, Postfach
+Phishing | Betrug, Mail, Passwort, Bank, fälschen
+Cookie | Website, Keks, akzeptieren, Banner, Daten
+WLAN-Passwort | Internet, Router, Gast, Code, verbinden
+Funkloch | Netz, Empfang, Handy, Zug, telefonieren
+Flugmodus | Handy, Flugzeug, Funk, ausschalten, Netz
+Screenshot | Bildschirm, Foto, Taste, speichern, Handy
+Sprachnachricht | WhatsApp, aufnehmen, hören, lang, Mikrofon
+Gruppenchat | WhatsApp, Nachrichten, viele, Familie, schreiben
+Lesebestätigung | Haken, blau, gelesen, WhatsApp, Nachricht
+Dating-App | Tinder, wischen, Match, Liebe, Profil
+Spoiler | verraten, Ende, Film, Serie, Warnung
+Streaming-Abo | Netflix, monatlich, bezahlen, Serien, Konto
+Klimaanlage | kalt, Sommer, kühlen, Luft, warm
+Wärmepumpe | Heizung, Strom, Haus, warm, Energie
+Balkonkraftwerk | Solar, Strom, Balkon, Panel, Sonne
+Selbstbedienungskasse | scannen, Supermarkt, bezahlen, Kasse, selbst
+Kontaktlos bezahlen | Karte, Handy, Kasse, halten, Geld
+Wartezimmer | Arzt, warten, Termin, Stühle, Zeitschrift
+Terminbuchung | online, Arzt, Termin, Kalender, App
+Deutschlandticket | Bahn, Bus, Monatskarte, Nahverkehr, Abo
+Zugverspätung | Bahn, spät, warten, Gleis, Durchsage
+Schienenersatzverkehr | Bus, Bahn, Baustelle, Zug, ersetzen
+Mietpreisbremse | Miete, Wohnung, teuer, Gesetz, begrenzen
+Wohnungsbesichtigung | Wohnung, Mieter, ansehen, Makler, Schlange
+Nebenkosten | Miete, Heizung, Wasser, Abrechnung, zahlen
+Work-Life-Balance | Arbeit, Freizeit, Gleichgewicht, Job, Leben
+Burnout | erschöpft, Stress, Arbeit, müde, krank
+Achtsamkeit | Meditation, bewusst, Moment, Ruhe, Yoga
