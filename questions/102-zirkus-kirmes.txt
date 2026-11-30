@@ -1,0 +1,22 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Manege frei!
+@beschreibung: Zirkus, Kirmes, Freizeitparks und Zauberkunst
+@icon: 🎪
+@reihenfolge: 102
+
+Wie viele Meter Durchmesser hat eine klassische Zirkusmanege? | 13 | m | Dieses Maß gilt weltweit fast überall. | Zweistellig. | Etwas mehr als ein Dutzend.
+In welchem Jahr gründete Philip Astley in London den ersten modernen Zirkus? | 1768 | | Seine Vorführungen waren vor allem Reitkunst. | Im 18. Jahrhundert. | Acht Jahre vor der US-Unabhängigkeit.
+In welchem Jahr wurde der Circus Krone gegründet? | 1905 | | Heute einer der größten Zirkusse Europas – mit Sitz in München. | Anfang des 20. Jahrhunderts. | Fünf Jahre nach 1900.
+In welchem Jahr gab der Circus Roncalli seine erste Vorstellung? | 1976 | | Gegründet von Bernhard Paul und André Heller. | Mitte der 1970er. | Vier Jahre vor 1980.
+Wie viele Bälle jonglierte der Weltrekordhalter gleichzeitig ungefähr (Flash)? | 14 | Bälle | Ein „Flash“ heißt: jeder Ball wird einmal geworfen und gefangen. | Zweistellig. | Mehr als zwölf.
+Wie viele Meter hoch hing das Seil bei Philippe Petits Lauf zwischen den Türmen des World Trade Centers ungefähr? | 417 | m | Er lief 1974 ohne Sicherung achtmal hin und her. | Dreistellig. | Mehr als 400 Meter.
+In welchem Jahr starb der Entfesselungskünstler Harry Houdini? | 1926 | | An einer Bauchfellentzündung – an Halloween. | Mitte der 1920er. | Sechs Jahre nach 1920.
+Wie viele Meter hoch ist das Riesenrad auf dem Oktoberfest ungefähr? | 50 | m | Es hat 36 Gondeln. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr wurde das erste Riesenrad der Welt in Chicago gebaut? | 1893 | | Erfunden von George Ferris für die Weltausstellung. | Ende des 19. Jahrhunderts. | Sieben Jahre vor 1900.
+In welchem Jahr wurde das Wiener Riesenrad im Prater gebaut? | 1897 | | Bekannt aus dem Film „Der dritte Mann“. | Ende des 19. Jahrhunderts. | Drei Jahre vor 1900.
+In welchem Jahr eröffnete der Europa-Park in Rust? | 1975 | | Die Familie Mack baut seit 1780 Fahrgeschäfte. | Mitte der 1970er. | Fünf Jahre nach 1970.
+In welchem Jahr eröffnete das erste Disneyland in Kalifornien? | 1955 | | Walt Disney war bei der Eröffnung live im Fernsehen zu sehen. | Mitte der 1950er. | Ein Jahr nach dem „Wunder von Bern“.
+In welchem Jahr eröffnete Disneyland Paris? | 1992 | | Damals noch unter dem Namen „Euro Disney“. | Anfang der 1990er. | Zwei Jahre nach der Wiedervereinigung.
+Wie viele Besucher hat Disneyland Paris (beide Parks) ungefähr pro Jahr (in Millionen)? | 16 | Millionen | Der meistbesuchte Freizeitpark Europas. | Zweistellig. | Mehr als 15 Millionen.
+Wie viele Schausteller-Betriebe gibt es in Deutschland ungefähr? | 5000 | Betriebe | Viele davon sind Familienunternehmen seit Generationen. | Vierstellig. | Eine runde Zahl.
+Wie viele Volksfeste gibt es in Deutschland pro Jahr ungefähr? | 9750 | Feste | Von der Dorfkirmes bis zur Wiesn. | Vierstellig. | Knapp unter 10.000.
