@@ -1,0 +1,30 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Grünzeug
+@beschreibung: Rekorde und Zahlen aus der Pflanzenwelt
+@icon: 🌻
+@reihenfolge: 79
+
+Wie viele Meter hoch war die höchste je gemessene Sonnenblume (Rekord 2014, Deutschland)? | 9,17 | m | Gezüchtet von Hans-Peter Schiffer in Kaarst. | Mehr als neun Meter. | Weniger als zehn Meter.
+Wie viele Kerne hat eine große Sonnenblume ungefähr? | 2000 | Kerne | Angeordnet in Spiralen nach der Fibonacci-Folge. | Vierstellig. | Eine runde Zahl.
+Wie viele Zentimeter Durchmesser hat die größte Blüte der Welt (Rafflesia) ungefähr? | 100 | cm | Sie riecht nach verwesendem Fleisch, um Fliegen anzulocken. | Dreistellig. | Etwa ein Meter.
+Wie viele Meter hoch kann der Blütenstand der Titanwurz werden? | 3 | m | Sie blüht nur alle paar Jahre für zwei, drei Tage. | Einstellig. | Weniger als vier Meter.
+Wie viele Meter Durchmesser können die Blätter der Riesenseerose Victoria erreichen? | 3 | m | Ein Blatt kann ein kleines Kind tragen. | Einstellig. | Weniger als vier Meter.
+Wie viele Meter hoch kann ein Saguaro-Kaktus werden? | 12 | m | Er kann über 150 Jahre alt werden. | Zweistellig. | Ein Dutzend.
+Wie viele Jahre alt kann ein Saguaro-Kaktus werden? | 175 | Jahre | Seine ersten Arme bekommt er erst nach rund 70 Jahren. | Dreistellig. | Weniger als 200 Jahre.
+Wie viele Sekunden braucht eine Venusfliegenfalle ungefähr, um zuzuschnappen? | 0,1 | Sekunden | Eine der schnellsten Bewegungen im Pflanzenreich. | Weniger als eine Sekunde. | Ein Zehntel.
+Wie viele Kakteenarten gibt es ungefähr? | 1750 | Arten | Fast alle stammen aus Amerika. | Vierstellig. | Weniger als 2.000.
+Wie viele Orchideenarten gibt es weltweit ungefähr? | 28000 | Arten | Eine der artenreichsten Pflanzenfamilien. | Fünfstellig. | Weniger als 30.000.
+Wie viele Grasarten gibt es weltweit ungefähr? | 12000 | Arten | Dazu gehören auch Weizen, Reis, Mais und Bambus. | Fünfstellig. | Mehr als 10.000.
+Wie viele Tomatensorten gibt es ungefähr? | 10000 | Sorten | In Supermärkten findet man nur einen Bruchteil. | Fünfstellig. | Eine runde Zahl.
+Wie viele Kartoffelsorten gibt es weltweit ungefähr? | 5000 | Sorten | Die meisten wachsen in den Anden. | Vierstellig. | Eine runde Zahl.
+Wie viele Kartoffelsorten sind in Deutschland ungefähr zugelassen? | 200 | Sorten | Unterteilt in festkochend, vorwiegend festkochend und mehligkochend. | Dreistellig. | Eine runde Zahl.
+Wie viele Rosensorten gibt es ungefähr? | 30000 | Sorten | Und jedes Jahr kommen neue Züchtungen dazu. | Fünfstellig. | Eine runde Zahl.
+Wie viele Meter tief können die Wurzeln eines Feigenbaums reichen (Rekord, Südafrika)? | 120 | m | Die tiefsten bekannten Wurzeln eines Baumes. | Dreistellig. | Mehr als 100 Meter.
+Wie viele Jahre alt ist der älteste bekannte Baumklon der Welt („Old Tjikko“ in Schweden) ungefähr? | 9500 | Jahre | Der sichtbare Stamm ist jünger – die Wurzeln sind uralt. | Vierstellig. | Fast 10.000 Jahre.
+Wie viele Tonnen wiegt der Riesenmammutbaum „General Sherman“ ungefähr? | 1900 | Tonnen | Das volumenmäßig größte Lebewesen der Erde (als Einzelbaum). | Vierstellig. | Weniger als 2.000 Tonnen.
+Wie viele Hektar groß ist „Pando“, ein Pappelwald aus einem einzigen Organismus? | 43 | Hektar | Er besteht aus rund 47.000 Stämmen mit einem gemeinsamen Wurzelsystem. | Zweistellig. | Mehr als 40 Hektar.
+Wie viel Prozent der Arzneimittel stammen ungefähr ursprünglich aus Pflanzen? | 25 | % | Aspirin zum Beispiel ist mit einem Wirkstoff der Weidenrinde verwandt. | Ein Viertel. | Eine runde Zahl.
+Wie viele Pflanzenarten sind ungefähr essbar (bekannt)? | 7000 | Arten | Trotzdem stammt die Hälfte unserer Kalorien aus nur drei: Reis, Weizen und Mais. | Vierstellig. | Eine runde Zahl.
+Wie viel Prozent der weltweit verzehrten Kalorien stammen ungefähr aus Reis, Weizen und Mais? | 50 | % | Drei Pflanzen ernähren die halbe Welt. | Die Hälfte. | Eine runde Zahl.
+Wie viele Meter hoch wird eine Kokospalme ungefähr? | 25 | m | Herabfallende Kokosnüsse sind tatsächlich gefährlich. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Jahre braucht eine Kokospalme ungefähr bis zur ersten Ernte? | 6 | Jahre | Dann trägt sie bis zu 80 Jahre lang. | Einstellig. | Mehr als fünf.
