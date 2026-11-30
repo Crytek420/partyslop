@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Hörsaal & Mensa
+@beschreibung: Universitäten, Studium und Wissenschaftsbetrieb
+@icon: 🎓
+@reihenfolge: 137
+
+In welchem Jahr wurde die Universität Heidelberg gegründet – die älteste Deutschlands? | 1386 | | Gegründet von Kurfürst Ruprecht I. | Im 14. Jahrhundert. | Ende des 14. Jahrhunderts.
+In welchem Jahr wurde die Universität Bologna gegründet – die älteste Europas? | 1088 | | Ursprünglich vor allem eine Rechtsschule. | Im 11. Jahrhundert. | Ende des 11. Jahrhunderts.
+In welchem Jahr wurde die Harvard University gegründet? | 1636 | | Die älteste Hochschule der USA. | Im 17. Jahrhundert. | Mitten im Dreißigjährigen Krieg.
+Wie viele Semester dauert ein Bachelorstudium in Deutschland meistens? | 6 | Semester | Danach kann ein Master mit meist vier Semestern folgen. | Einstellig. | Mehr als fünf.
+Wie viele ECTS-Punkte braucht man ungefähr für einen Bachelor (sechs Semester)? | 180 | Punkte | Ein Punkt entspricht etwa 25 bis 30 Arbeitsstunden. | Dreistellig. | Weniger als 200.
+In welchem Jahr startete das Erasmus-Austauschprogramm der EU? | 1987 | | Inzwischen haben über 15 Millionen Menschen teilgenommen. | Ende der 1980er. | Zwei Jahre vor dem Mauerfall.
+In welchem Jahr wurde die Bologna-Reform (Bachelor und Master) beschlossen? | 1999 | | In der Stadt mit der ältesten Universität Europas. | Ende der 1990er. | Ein Jahr vor der Jahrtausendwende.
+Wie viele Euro kostet ein Hauptgericht in der Mensa für Studierende ungefähr? | 4 | € | Gäste zahlen meist deutlich mehr. | Einstellig. | Weniger als fünf.
+Wie viele Professorinnen und Professoren gibt es in Deutschland ungefähr (in Tausend)? | 51 | Tausend | Der Frauenanteil liegt bei rund 30 Prozent. | Zweistellig. | Mehr als 50.000.
+Wie viele Doktortitel (Promotionen) werden in Deutschland ungefähr pro Jahr verliehen (in Tausend)? | 28 | Tausend | Besonders viele in der Medizin. | Zweistellig. | Weniger als 30.000.
+Wie viel Prozent eines Jahrgangs beginnen in Deutschland ungefähr ein Studium? | 55 | % | Vor 30 Jahren war es nur rund ein Drittel. | Mehr als die Hälfte. | Weniger als 60 Prozent.
