@@ -1,0 +1,18 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Platsch!
+@beschreibung: Schwimmen, Tauchen, Springen und Segeln
+@icon: 🏊
+@reihenfolge: 152
+
+Wie viele Sekunden dauerte der Weltrekord über 100 Meter Freistil der Männer (Pan Zhanle, 2024)? | 46,4 | Sekunden | Aufgestellt bei Olympia in Paris. | Mehr als 46 Sekunden. | Weniger als 47 Sekunden.
+Wie viele Minuten dauerte der Weltrekord über 1.500 Meter Freistil der Männer (Bobby Finke, 2024) ungefähr? | 14,5 | Minuten | Die längste Beckenstrecke bei Olympia. | Mehr als 14 Minuten. | Weniger als 15 Minuten.
+Wie viele Minuten konnte der Rekordhalter im statischen Luftanhalten (mit Sauerstoff-Voratmung, 2021) ungefähr die Luft anhalten? | 24 | Minuten | Ohne Sauerstoff vorher liegt der Rekord bei rund elf Minuten. | Zweistellig. | Zwei Dutzend.
+Wie viele Meter tief tauchte Herbert Nitsch beim Weltrekord im Apnoetauchen (No Limits, 2007) ungefähr? | 214 | m | Mit nur einem Atemzug – mit Hilfe eines Schlittens. | Dreistellig. | Mehr als 200.
+Wie viele Meter hoch ist der höchste Sprungturm bei Olympia? | 10 | m | Die Springer treffen mit rund 50 km/h auf das Wasser. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter hoch ist die Plattform beim Klippenspringen der Männer (Red Bull Cliff Diving)? | 27 | m | So hoch wie ein neunstöckiges Haus. | Zweistellig. | Mehr als 25.
+Wie viele Stunden dauerte die schnellste Durchschwimmung des Ärmelkanals ungefähr? | 7 | Stunden | Rund 34 Kilometer Luftlinie – mit Strömung deutlich mehr. | Einstellig. | Weniger als acht.
+Wie viele Tage dauerte der Rekord bei der Vendée Globe, der Segelregatta allein um die Welt (2025), ungefähr? | 65 | Tage | Ohne Stopp und ohne fremde Hilfe. | Zweistellig. | Mehr als 60.
+In welchem Jahr wurde der America's Cup zum ersten Mal ausgesegelt? | 1851 | | Die älteste noch ausgetragene internationale Sporttrophäe. | Mitte des 19. Jahrhunderts. | Ein Jahr nach 1850.
+Wie viele Bahnen hat ein olympisches Schwimmbecken? | 10 | Bahnen | Im Finale werden nur die mittleren acht genutzt. | Zweistellig. | Eine runde Zahl.
+Wie viele Schwimmstile gibt es beim Lagenschwimmen? | 4 | Stile | Schmetterling, Rücken, Brust und Freistil. | Einstellig. | Weniger als fünf.
+Wie viel Grad Celsius muss das Wasser bei olympischen Schwimmwettbewerben ungefähr haben? | 26 | °C | Zwischen 25 und 28 Grad sind vorgeschrieben. | Zweistellig. | Mehr als 25.
