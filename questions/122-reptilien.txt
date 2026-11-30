@@ -1,0 +1,27 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Schuppen & Schleim
+@beschreibung: Schlangen, Echsen, Schildkröten und Frösche
+@icon: 🐍
+@reihenfolge: 122
+
+Wie viele Schlangenarten gibt es weltweit ungefähr (in Tausend)? | 4 | Tausend | Nur ein kleiner Teil davon ist giftig. | Einstellig. | Mehr als drei Tausend.
+Wie viele Schlangenarten leben in Deutschland in freier Natur? | 6 | Arten | Darunter Ringelnatter und Kreuzotter. | Einstellig. | Mehr als fünf.
+Wie viele Meter lang wurde die längste je gemessene Netzpython ungefähr? | 7,7 | m | Netzpythons sind die längsten Schlangen der Welt. | Mehr als sieben Meter. | Weniger als acht Meter.
+Wie viele Kilogramm kann eine Große Anakonda ungefähr wiegen? | 250 | kg | Die schwerste Schlange der Welt. | Dreistellig. | Ein Vierteltonne.
+Wie viele Meter weit kann eine Speikobra ihr Gift spritzen ungefähr? | 2,5 | m | Sie zielt dabei auf die Augen. | Mehr als zwei Meter. | Weniger als drei Meter.
+Wie viele Menschen sterben weltweit ungefähr pro Jahr an Schlangenbissen (in Tausend)? | 100 | Tausend | Vor allem in Indien und Afrika. | Dreistellig. | Eine runde Zahl.
+Wie viele Meter lang kann ein Salzwasserkrokodil werden? | 6 | m | Das größte lebende Reptil der Welt. | Einstellig. | Mehr als fünf Meter.
+Wie viele Zähne hat ein Krokodil ungefähr? | 66 | Zähne | Ausgefallene Zähne wachsen ein Leben lang nach. | Zweistellig. | Mehr als 60.
+Wie viele Meter lang kann ein Komodowaran werden? | 3 | m | Die größte Echse der Welt. | Einstellig. | Weniger als vier.
+Wie viele Kilometer pro Stunde schnell kann ein Komodowaran kurzzeitig rennen? | 20 | km/h | Sein Biss ist giftig. | Zweistellig. | Eine runde Zahl.
+Um wie viele Grad kann ein Chamäleon jedes Auge ungefähr unabhängig drehen? | 180 | Grad | Zusammen ergibt das fast eine Rundumsicht. | Dreistellig. | Ein halber Kreis.
+Wie viele Mal länger als sein Körper kann die Zunge eines Chamäleons ungefähr sein? | 2 | Mal | Sie schnellt in Sekundenbruchteilen heraus. | Einstellig. | Weniger als drei.
+Wie viele Jahre alt ist Jonathan, die älteste bekannte Landschildkröte, ungefähr (Stand 2025)? | 193 | Jahre | Er lebt auf der Insel St. Helena im Atlantik. | Dreistellig. | Weniger als 200.
+Wie viele Kilogramm kann eine Lederschildkröte wiegen? | 700 | kg | Die größte Schildkröte der Welt. | Dreistellig. | Eine runde Zahl.
+Wie viele Eier legt eine Erdkröte ungefähr auf einmal (in Tausend)? | 5 | Tausend | In langen Laichschnüren. | Einstellig. | Eine Hand voll.
+Wie viele Kilometer wandern Erdkröten im Frühjahr ungefähr zu ihrem Laichgewässer (höchstens)? | 3 | km | Deshalb gibt es Krötenzäune an Straßen. | Einstellig. | Weniger als vier.
+Wie viele Froscharten gibt es in Deutschland ungefähr (Froschlurche)? | 13 | Arten | Darunter Laubfrosch, Grasfrosch und Kreuzkröte. | Zweistellig. | Mehr als zwölf.
+Wie viele Zentimeter lang ist der kleinste Frosch der Welt ungefähr? | 0,8 | cm | Er lebt in Papua-Neuguinea. | Weniger als ein Zentimeter. | Mehr als ein halber Zentimeter.
+Wie viele Kilogramm kann der Goliathfrosch, der größte Frosch der Welt, wiegen? | 3 | kg | Er lebt in Westafrika. | Einstellig. | Weniger als vier.
+Wie viele Menschen könnte das Gift eines einzigen Goldenen Pfeilgiftfrosches theoretisch töten? | 10 | Menschen | Ureinwohner tränkten ihre Pfeile damit. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre kann ein Grottenolm ungefähr alt werden? | 100 | Jahre | Er lebt blind in Höhlen und kann jahrelang ohne Nahrung auskommen. | Dreistellig. | Eine runde Zahl.
