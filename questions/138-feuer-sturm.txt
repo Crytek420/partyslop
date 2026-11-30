@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Feuer & Sturm
+@beschreibung: Feuerwerk, Waldbrände, Hurrikans und Hagel
+@icon: 🌪️
+@reihenfolge: 138
+
+Wie viele Millionen Euro geben die Deutschen ungefähr an Silvester für Feuerwerk aus? | 180 | Millionen € | Ein großer Teil davon wird in wenigen Stunden verkauft. | Dreistellig. | Weniger als 200 Millionen.
+An wie vielen Tagen vor Silvester darf in Deutschland Feuerwerk an Privatleute verkauft werden? | 3 | Tage | Vom 29. bis 31. Dezember. | Einstellig. | Weniger als vier.
+Wie viele Hektar Wald verbrannten in Deutschland im Rekordjahr 2022 ungefähr (in Tausend)? | 3,1 | Tausend Hektar | Vor allem in Brandenburg und Sachsen. | Mehr als drei Tausend. | Weniger als vier Tausend.
+Wie viel Prozent der Waldbrände in Deutschland werden ungefähr von Menschen verursacht? | 90 | % | Weggeworfene Zigaretten und Lagerfeuer sind häufige Ursachen. | Fast alle. | Eine runde Zahl.
+Ab wie vielen Kilometern pro Stunde Windgeschwindigkeit spricht man von einem Hurrikan? | 119 | km/h | Das entspricht Windstärke 12 auf der Beaufort-Skala. | Dreistellig. | Weniger als 120.
+Wie viele Kategorien hat die Saffir-Simpson-Skala für Hurrikans? | 5 | Kategorien | Kategorie 5 bedeutet Wind über 250 km/h. | Einstellig. | Eine Hand voll.
+Wie viele Tornados gibt es in Deutschland ungefähr pro Jahr? | 45 | Tornados | Die meisten sind schwach und richten wenig Schaden an. | Zweistellig. | Weniger als 50.
+Wie viele Tornados gibt es in den USA ungefähr pro Jahr? | 1200 | Tornados | Die meisten in der „Tornado Alley“. | Vierstellig. | Mehr als 1.000.
+Wie viele Zentimeter Durchmesser hatte das größte je gefundene Hagelkorn ungefähr (USA, 2010)? | 20 | cm | So groß wie ein Volleyball. | Zweistellig. | Eine runde Zahl.
+Wie viele Blitze schlagen in Deutschland ungefähr pro Jahr ein (in Tausend)? | 450 | Tausend | Je nach Sommer stark schwankend. | Dreistellig. | Weniger als 500.000.
+Wie viele Kilometer entfernt ist ein Gewitter, wenn zwischen Blitz und Donner drei Sekunden vergehen? | 1 | km | Der Schall braucht rund drei Sekunden pro Kilometer. | Einstellig. | Weniger als zwei.
