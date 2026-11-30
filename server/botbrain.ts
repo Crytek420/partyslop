@@ -22,6 +22,8 @@ import type { QuipAudienceView, QuipPlayerView } from '../shared/games/quip.ts';
 import type { KaraokePlayerView } from '../shared/games/karaoke.ts';
 import { MILLS_AT, type MuehlePlayerView } from '../shared/games/muehle.ts';
 import type { MemoryPlayerView } from '../shared/games/memory.ts';
+import type { BowlingPlayerView } from '../shared/games/bowling.ts';
+import { randomThrow } from './games/bowling/sim.ts';
 
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
 const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1873', 'Ein Hamster namens Kurt', 'Sauerkraut', 'Grönland', 'Mit Zahnseide'];
@@ -271,8 +273,30 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
     }, 900, 3000);
   }
 
+  /** Bowling: hold the ball, swing (the TV shows the arm), let go. Every bot has its own skill. */
+  const skill = 0.3 + Math.random() * 0.6;
+  function bowling(d: BowlingPlayerView) {
+    if (d.screen !== 'aim' || d.key === lastKey) return;
+    lastKey = d.key;
+    later(() => {
+      send({ a: 'hold' });
+      let ang = 0;
+      let step = 0;
+      // a pendulum: back to −80°, then forward through the bottom
+      every(() => {
+        step++;
+        ang = step < 8 ? -step * 10 : -80 + (step - 8) * 16;
+        send({ a: 'arm', ang });
+        if (ang < 0) return true;
+        send({ a: 'release' });
+        later(() => send({ a: 'throw', swing: randomThrow(skill) }), 300, 300);
+        return false;
+      }, 60);
+    }, 1200, 3500);
+  }
+
   // the view data is typed by the game it belongs to
-  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke, muehle, memory };
+  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke, muehle, memory, bowling };
 
   return {
     onMessage(m) {

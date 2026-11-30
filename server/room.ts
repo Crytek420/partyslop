@@ -9,6 +9,8 @@ import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
 import { ARCADE_GAMES } from './arcade.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { LobbyBots } from './lobbybots.ts';
+
+const MOTION_STATES: MotionState[] = ['ok', 'none', 'ask', 'denied', 'insecure', 'unknown'];
 import { ContentTrack } from './tracking.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
@@ -16,7 +18,7 @@ import type { LobbySnapshot } from './discord/card.ts';
 import type { Deps, GameCtx, GameDef, GameInstance, PlayerSocket, Profile, Socket } from './types.ts';
 import type {
   AchievementInfo, GameInfo, HostRoomMsg, HostToServer, HostView, Phase, PlayerRoomMsg, PlayerToServer,
-  PlayerView, ProfileDetails, PublicProfile, RankEntry, RankingInput, RoomPlayer, SchemaField, ServerToHost, ServerToPlayer,
+  MotionState, PlayerView, ProfileDetails, PublicProfile, RankEntry, RankingInput, RoomPlayer, SchemaField, ServerToHost, ServerToPlayer,
   Settings, StatLine, StatsCard, Team, TeamsInfo,
 } from '../shared/protocol.ts';
 
@@ -91,6 +93,8 @@ export class Room {
   bots: LobbyBots = new LobbyBots(this);
   /** the VIP hid this lobby from the Discord channels (server/discord/) */
   discordHidden = false;
+  /** pid → motion sensors of the phone (reported by the phone, see client/js/common/motion.ts) */
+  motion = new Map<string, MotionState>();
 
   /**
    * @param deps shared services (store, games, i18n, …); `manager` is the RoomManager (null for demo rooms)
@@ -204,6 +208,7 @@ export class Room {
         watching: this.watchers.has(id),
         team: this.teamOf.get(id) ?? null,
         bot: this.bots.has(id),
+        motion: this.bots.has(id) ? 'ok' : this.motion.get(id) || 'unknown',
       });
     }
     return out;
@@ -220,6 +225,7 @@ export class Room {
       maxPlayers: g.maxPlayers,
       teams: g.teams || null,
       audience: !!g.audience,
+      needs: g.needs || [],
     }));
   }
 
@@ -303,7 +309,7 @@ export class Room {
   roomMsgForPlayer(pid: string, players = this.playerList(), teams = this.teamsInfo()): PlayerRoomMsg {
     const msg: PlayerRoomMsg = {
       t: 'room', phase: this.phase, gameId: this.gameId, selectedGame: this.selectedGame,
-      selectedName: this.d.i18n.t(`${this.selectedGame}.name`), players, teams,
+      selectedName: this.d.i18n.t(`${this.selectedGame}.name`), selectedNeeds: this.gameDef(this.selectedGame)?.needs || [], players, teams,
     };
     // the VIP remote control needs what the TV lobby shows
     if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo() };
@@ -591,6 +597,13 @@ export class Room {
         else this.watchers.delete(pid);
         this.broadcastRoom();
         break;
+      case 'caps': {
+        const m = MOTION_STATES.find((s) => s === msg.motion);
+        if (!m || this.motion.get(pid) === m) return;
+        this.motion.set(pid, m);
+        this.broadcastRoom();
+        break;
+      }
       case 'vip':
         return this.onVipMessage(ws, msg);
       default:

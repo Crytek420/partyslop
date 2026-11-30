@@ -40,7 +40,19 @@ export interface RoomPlayer extends PublicProfile {
   team: number | null;
   /** a bot the host added (server/lobbybots.ts) */
   bot: boolean;
+  /** motion sensors of the phone (games with `needs: ['motion']`); bots always 'ok' */
+  motion: MotionState;
 }
+
+/**
+ * Motion sensors of a phone, probed when it connects (client/js/common/motion.ts):
+ * ok, none (no gyroscope/accelerometer data), ask (iOS: needs a tap to allow), denied,
+ * insecure (only over HTTPS), unknown (not reported yet).
+ */
+export type MotionState = 'ok' | 'none' | 'ask' | 'denied' | 'insecure' | 'unknown';
+
+/** What a game needs from the phones (shown in the lobby next to players that lack it). */
+export type GameNeed = 'motion';
 
 /** A profile on the admin page. */
 export interface AdminProfile extends PublicProfile {
@@ -188,6 +200,7 @@ export interface GameInfo {
   maxPlayers: number;
   teams: TeamRule | null;
   audience: boolean;
+  needs: GameNeed[];
 }
 
 export interface TeamRef {
@@ -372,6 +385,8 @@ export interface PlayerRoomMsg {
   gameId: string | null;
   selectedGame: string;
   selectedName: string;
+  /** what the selected game needs from the phones */
+  selectedNeeds: GameNeed[];
   players: RoomPlayer[];
   teams: TeamsInfo;
   /** VIP phones: what the TV lobby shows (remote control) */
@@ -460,6 +475,8 @@ export type PlayerToServer =
   | { t: 'emote'; id: string }
   | { t: 'team'; team: number }
   | { t: 'watch'; on: boolean }
+  /** the phone's sensors (sent after connecting and when they change) */
+  | { t: 'caps'; motion: MotionState }
   | { t: 'vip'; cmd: HostToServer | { t: 'music' | 'sfx' } | ReportRequest }
   | GameMsg;
 

@@ -1,0 +1,92 @@
+{
+  "name": "Bowling",
+  "tagline": "Schwing das Handy wie eine Kugel – Strike!",
+  "settings": {
+    "frames": "Frames",
+    "throwTime": "Zeit pro Wurf",
+    "how": "Das Handy ist die Kugel: aufrecht in die Wurfhand, roten Kreis gedrückt halten, ausholen, nach vorne schwingen und loslassen, wenn der Arm senkrecht nach unten zeigt. Drehen des Handgelenks gibt Effet."
+  },
+  "noHttps": "Bewegungssensoren gibt es auf vielen Handys (iPhone, neuere Chrome-Versionen) nur über HTTPS. Ohne HTTPS spielen diese Spieler im Wisch-Modus.",
+  "intro": {
+    "rule1": "Halte dein Handy aufrecht in der Wurfhand, der Bildschirm zeigt zu dir.",
+    "rule2": "Drück den roten Kreis mit dem Daumen und halte ihn gedrückt.",
+    "rule3": "Hol aus wie mit einer Kugel – je weiter, desto mehr Kraft – und schwing nach vorne.",
+    "rule4": "Lass los, wenn dein Arm senkrecht nach unten zeigt! Zu früh oder zu spät kostet Kraft und Richtung.",
+    "rule5": "Dreh beim Loslassen das Handgelenk nach links oder rechts: Die Kugel bekommt Effet und läuft in diese Richtung ein.",
+    "order": "Reihenfolge",
+    "frames": "{n} Frames"
+  },
+  "board": {
+    "player": "Spieler",
+    "total": "Gesamt",
+    "up": "{name} ist dran",
+    "frame": "Frame {n}/{total}",
+    "roll": "Wurf {n}",
+    "holding": "holt aus …",
+    "auto": "Zeit um – automatisch geworfen",
+    "done": "Spiel vorbei!"
+  },
+  "effect": {
+    "strike": "STRIKE!",
+    "double": "DOUBLE!",
+    "turkey": "TURKEY!",
+    "hambone": "HAMBONE!",
+    "spare": "SPARE!",
+    "splitSpare": "SPLIT GERÄUMT!",
+    "split": "SPLIT!",
+    "gutter": "RINNE!",
+    "miss": "DANEBEN!",
+    "nine": "SO KNAPP!"
+  },
+  "timing": {
+    "perfect": "Perfekt losgelassen!",
+    "good": "Gut losgelassen",
+    "early": "Zu früh losgelassen",
+    "late": "Zu spät losgelassen",
+    "wayEarly": "Viel zu früh losgelassen",
+    "wayLate": "Viel zu spät losgelassen"
+  },
+  "pins": "{n} Pins",
+  "label": "{n} Punkte",
+  "player": {
+    "wait": "{name} ist dran – schau auf den Fernseher!",
+    "next": "Du bist gleich dran!",
+    "yourTurn": "Du bist dran!",
+    "frameRoll": "Frame {frame}/{frames} · Wurf {roll}",
+    "hold": "Handy aufrecht halten, Bildschirm zu dir.\nRoten Kreis drücken und halten.",
+    "back": "Ausholen …",
+    "swing": "… und nach vorne!",
+    "release": "Loslassen, wenn der Arm senkrecht ist!",
+    "measuring": "Wurf wird gemessen …",
+    "noSwing": "Kein Schwung erkannt – drück nochmal und hol richtig aus.",
+    "rolled": "{n} Pins!",
+    "speed": "{n} km/h",
+    "spin": "Effet {dir}",
+    "spinLeft": "nach links",
+    "spinRight": "nach rechts",
+    "auto": "Die Zeit war um – die Kugel wurde für dich geworfen.",
+    "score": "Dein Stand: {n}",
+    "done": "Spiel vorbei – schau auf den Fernseher!",
+    "sensors": {
+      "ask": "Für Bowling braucht das Spiel deine Bewegungssensoren.",
+      "allow": "Sensoren freigeben",
+      "denied": "Die Bewegungssensoren wurden blockiert. Du spielst im Wisch-Modus.",
+      "none": "Dein Gerät hat keine passenden Bewegungssensoren (Beschleunigung und Drehrate). Du spielst im Wisch-Modus.",
+      "insecure": "Bewegungssensoren gibt es nur über HTTPS. Du spielst im Wisch-Modus."
+    },
+    "swipe": "Wisch-Modus: Wisch nach oben, um die Kugel zu werfen. Schneller = mehr Kraft, eine Kurve am Ende gibt Effet."
+  },
+  "stats": {
+    "played": "Bowling gespielt",
+    "won": "Bowling gewonnen",
+    "strikes": "Strikes",
+    "spares": "Spares",
+    "pins": "Pins umgeworfen"
+  },
+  "ach": {
+    "turkey": { "name": "Truthahn", "desc": "Drei Strikes hintereinander." },
+    "split_spare": { "name": "Zauberhand", "desc": "Einen Split noch abgeräumt." },
+    "clean_game": { "name": "Saubere Sache", "desc": "Ein Spiel mit mindestens 5 Frames ohne offenen Frame (nur Strikes und Spares)." },
+    "gutter_king": { "name": "Rinnenkönig", "desc": "Dreimal in einem Spiel in die Rinne geworfen." }
+  }
+}

@@ -1,11 +1,12 @@
 // Bowling: the swing model (tested with recorded phone data), scoring, the lane physics and a
 // game over the network.
-import { test } from 'node:test';
+import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSamples, THROWS } from './fixtures/bowling-imu.ts';
 import { SwingTracker, timingClass, motionOk, type ImuSample, type SwingThrow } from '../shared/bowling-swing.ts';
 import { scoreCard, scoreNow, splitFrames, isSplit, PINS, HEAD_PIN, LANE_HALF } from '../shared/games/bowling.ts';
 import { launchOf, simulate, randomThrow } from '../server/games/bowling/sim.ts';
+import { startServer, setupTable } from './helpers.ts';
 
 // ------------------------------------------------------------------ swing model (recorded data)
 
@@ -190,4 +191,106 @@ test('bowling physics: bots knock over pins, better bots more', () => {
   const good = avg(0.9);
   assert.ok(weak > 4, `weak: ${weak}`);
   assert.ok(good > weak, `good ${good} > weak ${weak}`);
+});
+
+// ------------------------------------------------------------------ e2e
+
+describe('bowling over the network', () => {
+  let srv;
+  before(async () => { srv = await startServer(); });
+  after(() => srv?.stop());
+
+  test('bowling: phones report their sensors, the lobby knows what the game needs', async () => {
+    const { host, phones } = await setupTable(srv, ['Ada', 'Ben']);
+    host.send({ t: 'select', gameId: 'quiz' });
+    const room = await host.wait((m) => m.t === 'room');
+    assert.deepEqual(room.games.find((g) => g.id === 'bowling').needs, ['motion']);
+    assert.deepEqual(room.games.find((g) => g.id === 'quiz').needs, []);
+    assert.ok(room.players.every((p) => p.motion === 'unknown'));
+    phones[0].ws.send({ t: 'caps', motion: 'ok' });
+    phones[1].ws.send({ t: 'caps', motion: 'hacked' });
+    phones[1].ws.send({ t: 'caps', motion: 'none' });
+    const r2 = await host.wait((m) => m.t === 'room' && m.players.some((p) => p.motion === 'none') && m.players.some((p) => p.motion === 'ok'));
+    assert.equal(r2.players.find((p) => p.id === phones[1].pid).motion, 'none');
+    host.send({ t: 'select', gameId: 'bowling' });
+    const pr = await phones[1].ws.wait((m) => m.t === 'room' && m.selectedGame === 'bowling');
+    assert.deepEqual(pr.selectedNeeds, ['motion']);
+    for (const ph of phones) ph.ws.close();
+    host.close();
+  });
+
+  test('bowling: turns, frames, a throw out of turn is ignored, podium with points', { timeout: 60_000 }, async () => {
+    const { host, phones, by } = await setupTable(srv, ['Cem', 'Dua']);
+    host.send({ t: 'start', gameId: 'bowling', settings: { frames: 2, throwTime: 30 } });
+    const intro = await host.game('intro');
+    assert.equal(intro.frames, 2);
+    assert.equal(intro.order.length, 2);
+    host.send({ t: 'next' });
+    const lane = await host.game('lane', (d) => !!d.turn);
+    const first = by(lane.turn.pid);
+    const second = phones.find((p) => p !== first)!;
+    assert.equal(lane.turn.frame, 0);
+    assert.deepEqual(lane.turn.standing, Array(10).fill(true));
+    const aim = await first.ws.game('aim');
+    assert.equal(aim.roll, 0);
+    await second.ws.game('wait');
+
+    // out of turn and garbage: nothing happens
+    second.ws.send({ t: 'game', a: 'throw', swing: randomThrow(1) });
+    first.ws.send({ t: 'game', a: 'throw', swing: { speed: 'fast' } });
+    // the swing is shown live on the TV
+    first.ws.send({ t: 'game', a: 'hold' });
+    await host.event((e) => e.e === 'hold' && e.pid === first.pid);
+    first.ws.send({ t: 'game', a: 'arm', ang: -42.4 });
+    const arm = await host.event((e) => e.e === 'arm');
+    assert.equal(arm.ang, -42);
+
+    // a recorded throw from the fixture
+    const t = throwAt(THROWS[1], 0);
+    first.ws.send({ t: 'game', a: 'throw', swing: t });
+    const rolled = await host.game('lane', (d) => !!d.last);
+    assert.equal(rolled.last.pid, first.pid);
+    assert.ok(rolled.last.sim.frames.length > 20);
+    assert.ok(rolled.last.knocked >= 0 && rolled.last.knocked <= 10);
+    assert.equal(rolled.cards.find((c) => c.pid === first.pid).rolls.length, 1);
+    assert.ok(!rolled.cards.find((c) => c.pid === second.pid).rolls.length, 'the out-of-turn throw was ignored');
+    const res = await first.ws.game('rolled');
+    assert.equal(res.result.knocked, rolled.last.knocked);
+    assert.equal(res.result.sim, undefined, 'phones get no frames');
+
+    // everybody throws whenever it's their turn; the host skips the replays
+    for (const ph of phones) {
+      ph.ws.ws.on('message', (raw) => {
+        const m = JSON.parse(String(raw));
+        if (m.t === 'view' && m.view?.data?.screen === 'aim') ph.ws.send({ t: 'game', a: 'throw', swing: randomThrow(0.7) });
+      });
+    }
+    const skipper = setInterval(() => host.send({ t: 'next' }), 150);
+    const done = await host.game('lane', (d) => d.done, 40_000, 'game over');
+    for (const c of done.cards) {
+      assert.ok(c.rolls.length >= 2 && c.rolls.length <= 5, `rolls: ${c.rolls}`);
+      assert.equal(c.total, scoreNow(c.rolls, 2));
+      assert.ok(c.frames.every((f) => f.total !== null));
+    }
+    const podium = await host.view('podium', 15_000);
+    clearInterval(skipper);
+    assert.equal(podium.view.ranking.length, 2);
+    assert.ok(podium.view.ranking.every((r) => /Punkte/.test(r.label)));
+    host.send({ t: 'lobby' });
+    for (const ph of phones) ph.ws.close();
+    host.close();
+  });
+
+  test('bowling: a player who goes offline gets the ball thrown for them', { timeout: 30_000 }, async () => {
+    const { host, phones } = await setupTable(srv, ['Eli']);
+    host.send({ t: 'start', gameId: 'bowling', settings: { frames: 1, throwTime: 15 } });
+    await host.game('intro');
+    host.send({ t: 'next' });
+    await host.game('lane', (d) => !!d.turn);
+    phones[0].ws.close();
+    const rolled = await host.game('lane', (d) => !!d.last, 10_000, 'auto throw');
+    assert.equal(rolled.last.info.auto, true);
+    host.send({ t: 'abort' });
+    host.close();
+  });
 });

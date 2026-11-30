@@ -33,6 +33,7 @@ export const DEMO_SETTINGS: Record<string, Settings> = {
   quip: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
   muehle: { flying: true, moveTime: 10 },
   memory: { pairs: 8, turnTime: 15 },
+  bowling: { frames: 2, throwTime: 20 },
   karaoke: { mode: 'battle', judge: 'pitch', difficulty: 'medium', length: 'excerpt', rounds: 1, vocals: 80 },
 };
 

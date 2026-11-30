@@ -229,8 +229,6 @@ export type BowlingHostView =
       done: boolean;
     };
 
-export type MotionState = 'ok' | 'none' | 'ask' | 'denied' | 'insecure' | 'unknown';
-
 export type BowlingPlayerView =
   | { screen: 'intro'; key: string }
   | { screen: 'wait'; key: string; turn: string | null; card: BowlingCard; frames: number; done: boolean }
@@ -242,7 +240,7 @@ export type BowlingMsg =
   | { a: 'arm'; ang: number }
   | { a: 'cancel' }
   | { a: 'release' }
-  | { a: 'throw'; t: SwingThrow; swipe?: boolean };
+  | { a: 'throw'; swing: SwingThrow; swipe?: boolean };
 
 export type BowlingHostEvent =
   | { e: 'hold' | 'cancel' | 'release'; pid: string }

@@ -17,7 +17,7 @@ import type { DrawOp } from '../shared/draw-core.ts';
 import type { ContentReport } from './report.ts';
 import type { ContentTrack } from './tracking.ts';
 import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
-import type { AdminDiscord, GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
+import type { AdminDiscord, GameNeed, GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
 
 export type { GamePart, GameTypes, HostMsg } from '../shared/protocol.ts';
 
@@ -255,6 +255,8 @@ export interface GameDef<S = any, G = any> {
   teams?: TeamRule;
   /** watching phones get their own view (`ctx.audience`) */
   audience?: boolean;
+  /** what the phones need (e.g. motion sensors): the lobby marks players whose phone lacks it */
+  needs?: GameNeed[];
   achievements?: GameAchievement[];
   /** keys of profile.stats.games.<id> shown in the profile */
   stats?: string[];
