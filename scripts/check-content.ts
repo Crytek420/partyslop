@@ -50,7 +50,7 @@ for (const s of checks[0].sets) {
     const WORDS: Record<string, number> = { zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, hundert: 100, tausend: 1000 };
     for (const h of q.hints || []) for (const w of h.toLocaleLowerCase('de').split(/[^\p{L}]+/u)) if (w in WORDS) nums.push(WORDS[w]);
     // leftovers from drafting, e.g. "Wie viele … nein: In welchem Jahr …"
-    if (/…\s*nein\b|\bnein:|\?.*\?.*\?/i.test(q.q.replace(/„[^“]*“/g, ''))) {
+    if (/…\s*nein\b|\bnein:|\?.*\?/i.test(q.q.replace(/„[^“]*“/g, ''))) {
       bad++;
       console.log(`  ✗ ${path.basename(s.file)}: Frage sieht nach Entwurfsresten aus – ${q.q}`);
     }

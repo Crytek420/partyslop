@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Spielzeugkiste
+@beschreibung: LEGO, Playmobil, Puzzles und Kinderzimmer-Klassiker
+@icon: 🧸
+@reihenfolge: 139
+
+Wie viele LEGO-Minifiguren gibt es ungefähr auf der Welt (in Milliarden)? | 8 | Milliarden | Damit gibt es etwa so viele Minifiguren wie Menschen. | Einstellig. | Mehr als sieben.
+Aus wie vielen Teilen besteht das LEGO-Set „Eiffelturm“ (2022) ungefähr (in Tausend)? | 10 | Tausend | Mit rund 1,5 Metern eines der höchsten LEGO-Sets überhaupt. | Zweistellig. | Eine runde Zahl.
+Wie viele Zentimeter groß ist eine klassische Playmobil-Figur ungefähr? | 7,5 | cm | Erfunden von Hans Beck. | Mehr als sieben. | Weniger als acht.
+In welchem Jahr kam das Spielzeug „Slinky“ (Treppenläufer-Spirale) auf den Markt? | 1945 | | Erfunden von einem Marineingenieur. | Mitte der 1940er. | Im Jahr des Kriegsendes.
+In welchem Jahr kam „Play-Doh“ (Knete) als Spielzeug auf den Markt? | 1956 | | Ursprünglich war es eine Tapetenreinigungsmasse. | Mitte der 1950er. | Ein Jahr nach dem ersten Disneyland.
+In welchem Jahr kam das erste Matchbox-Auto auf den Markt? | 1953 | | Klein genug, um in eine Streichholzschachtel zu passen. | Anfang der 1950er. | Ein Jahr vor dem „Wunder von Bern“.
+In welchem Jahr kam die erste Carrera-Autorennbahn auf den Markt? | 1963 | | Aus Fürth – heute in Österreich hergestellt. | Anfang der 1960er. | Im Jahr, in dem Kennedy ermordet wurde.
+In welchem Jahr erfand Artur Fischer den Fischertechnik-Baukasten? | 1965 | | Ursprünglich ein Weihnachtsgeschenk für Geschäftskunden. | Mitte der 1960er. | Fünf Jahre nach 1960.
+Wie viele Jahre alt ist das Jojo ungefähr – eines der ältesten Spielzeuge der Welt? | 2500 | Jahre | Schon im antiken Griechenland spielten Kinder damit. | Vierstellig. | Mehr als 2.000 Jahre.
+Wie viele Hot-Wheels-Autos wurden ungefähr bisher produziert (in Milliarden)? | 8 | Milliarden | Damit ist Mattel einer der größten Autohersteller der Welt – gemessen an Stückzahlen. | Einstellig. | Mehr als sieben.
