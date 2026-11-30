@@ -1,0 +1,26 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ja, ich will!
+@beschreibung: Hochzeiten, Jubiläen und große Lebensmomente
+@icon: 💍
+@reihenfolge: 94
+
+Nach wie vielen Ehejahren feiert man die Silberne Hochzeit? | 25 | Jahre | Die Goldene Hochzeit folgt nach 50 Jahren. | Zweistellig. | Ein Vierteljahrhundert.
+Nach wie vielen Ehejahren feiert man die Diamantene Hochzeit? | 60 | Jahre | Nach 65 Jahren folgt die Eiserne Hochzeit. | Zweistellig. | Eine runde Zahl.
+Nach wie vielen Ehejahren feiert man die Eiserne Hochzeit? | 65 | Jahre | Eisen gilt als besonders beständig. | Zweistellig. | Mehr als 60.
+Nach wie vielen Ehejahren feiert man die Rubinhochzeit? | 40 | Jahre | Rot wie die Liebe. | Zweistellig. | Eine runde Zahl.
+Nach wie vielen Ehejahren feiert man die Hölzerne Hochzeit? | 5 | Jahre | Holz soll für Beständigkeit stehen. | Einstellig. | Eine Hand voll.
+Nach wie vielen Ehejahren feiert man die Rosenhochzeit? | 10 | Jahre | Manche nennen sie auch Zinnerne Hochzeit. | Zweistellig. | Eine runde Zahl.
+Wie viele Ehen werden in Deutschland pro Jahr ungefähr geschlossen (in Tausend)? | 350 | Tausend | Der Mai und der August sind besonders beliebt. | Dreistellig. | Mehr als 300.000.
+Wie alt sind Frauen in Deutschland bei der ersten Heirat im Durchschnitt ungefähr? | 32 | Jahre | Männer sind im Schnitt etwa zwei Jahre älter. | Zweistellig. | Mehr als 30.
+Wie viel Prozent der Ehen in Deutschland werden ungefähr geschieden? | 35 | % | Die Quote ist seit Jahren rückläufig. | Mehr als ein Viertel. | Weniger als 40 Prozent.
+Wie viele Jahre dauert eine Ehe in Deutschland bis zur Scheidung im Durchschnitt ungefähr? | 15 | Jahre | Das verflixte siebte Jahr ist also eher ein Mythos. | Zweistellig. | Mehr als zwölf.
+In welchem Jahr wurde in Deutschland die „Ehe für alle“ eingeführt? | 2017 | | Gleichgeschlechtliche Paare dürfen seitdem heiraten. | Ende der 2010er. | Drei Jahre vor der Corona-Pandemie.
+Wie viele Euro kostet eine Hochzeit in Deutschland im Durchschnitt ungefähr? | 15000 | € | Die größten Posten: Location und Essen. | Fünfstellig. | Mehr als 10.000 Euro.
+Wie viele Gäste kommen zu einer deutschen Hochzeit im Durchschnitt ungefähr? | 70 | Gäste | Dabei wird es seit Jahren eher kleiner. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter lang war die Schleppe von Prinzessin Dianas Brautkleid ungefähr? | 7,6 | m | Rund 750 Millionen Menschen sahen die Hochzeit 1981 im Fernsehen. | Mehr als sieben Meter. | Weniger als acht Meter.
+In welchem Jahr heirateten Prinz William und Kate Middleton? | 2011 | | In der Westminster Abbey. | Anfang der 2010er. | Im Jahr der Fukushima-Katastrophe.
+Wie viele Paare heiraten in Las Vegas ungefähr pro Jahr (in Tausend)? | 80 | Tausend | Las Vegas gilt als Hochzeitshauptstadt der Welt. | Zweistellig. | Eine runde Zahl.
+Wie viele Babys werden in Deutschland pro Jahr ungefähr geboren (in Tausend, 2024)? | 680 | Tausend | Der niedrigste Wert seit über zehn Jahren. | Dreistellig. | Weniger als 700.000.
+Wie viele Wochen Mutterschutz gibt es in Deutschland nach der Geburt normalerweise? | 8 | Wochen | Vor der Geburt sind es sechs Wochen. | Einstellig. | Mehr als sieben.
+Wie viele Monate Elterngeld können Eltern zusammen höchstens bekommen (Basiselterngeld)? | 14 | Monate | Wenn beide Elternteile sich beteiligen. | Zweistellig. | Mehr als ein Jahr.
+Wie viel Prozent aller Babys kommen ungefähr am errechneten Geburtstermin zur Welt? | 4 | % | Die meisten kommen in den zwei Wochen davor oder danach. | Einstellig. | Weniger als fünf Prozent.
