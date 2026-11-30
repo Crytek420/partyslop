@@ -1,0 +1,79 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Tätigkeiten & Situationen
+@beschreibung: Dinge, die man tut – oder die einem passieren
+@icon: 🏃
+@reihenfolge: 8
+Einparken | Auto, Lücke, rückwärts, Parkplatz, Spiegel
+Abschleppen | Auto, Wagen, Polizei, Haken, ziehen
+Tanken | Benzin, Tankstelle, Auto, Zapfsäule, voll
+Umsteigen | Bahn, Zug, Bus, wechseln, Gleis
+Verschlafen | Wecker, spät, schlafen, Morgen, aufwachen
+Zähneputzen | Zahnbürste, Zahnpasta, Mund, morgens, abends
+Rasieren | Bart, Rasierer, Klinge, Schaum, Haare
+Abwaschen | Geschirr, Spüle, Wasser, Teller, sauber
+Staubsaugen | Staub, Sauger, Boden, Teppich, putzen
+Wäsche aufhängen | Leine, Klammern, nass, trocknen, Wäsche
+Bettenbeziehen | Bettwäsche, Decke, Kissen, Laken, Bett
+Einkaufen | Supermarkt, Liste, Wagen, Kasse, kaufen
+Schlange stehen | warten, Reihe, anstellen, vordrängeln, lang
+Vordrängeln | Schlange, vorne, Reihe, frech, warten
+Trinkgeld geben | Kellner, Restaurant, extra, Geld, Rechnung
+Rechnung teilen | Restaurant, bezahlen, getrennt, zusammen, Geld
+Anstoßen | Gläser, Prost, trinken, Sekt, feiern
+Schunkeln | Arme, einhaken, Musik, Bierzelt, wiegen
+Polonaise | tanzen, Schlange, Schultern, Party, hintereinander
+Händeschütteln | Hand, begrüßen, schütteln, Hallo, fest
+Umarmen | Arme, drücken, Umarmung, Freund, Kuscheln
+Winken | Hand, Hallo, Tschüss, Arm, grüßen
+Zwinkern | Auge, zu, flirten, Witz, kurz
+Flirten | Liebe, anmachen, lächeln, Date, verführen
+Fremdgehen | betrügen, Partner, Affäre, Beziehung, untreu
+Schlussmachen | Beziehung, trennen, Ende, Partner, Schluss
+Heiratsantrag | Ring, Knie, heiraten, Frage, verloben
+Ghosting | melden, ignorieren, verschwinden, Nachricht, Date
+Lästern | reden, hinter dem Rücken, schlecht, Klatsch, Tratsch
+Prokrastinieren | aufschieben, später, faul, Arbeit, morgen
+Multitasking | gleichzeitig, mehrere, Aufgaben, Frauen, Arbeit
+Kopfrechnen | Mathe, rechnen, Taschenrechner, Kopf, Zahlen
+Auswendiglernen | lernen, merken, Gedicht, Schule, Gedächtnis
+Spicken | Schule, Test, schummeln, Zettel, abschreiben
+Nachsitzen | Schule, Strafe, Lehrer, bleiben, länger
+Schwänzen | Schule, blaumachen, fehlen, Unterricht, nicht hingehen
+Hausaufgaben abschreiben | Schule, kopieren, Freund, Heft, spät
+Klingelstreich | Klingel, weglaufen, Tür, Kinder, Streich
+Verstecken spielen | suchen, zählen, Kinder, Spiel, finden
+Fangen spielen | rennen, Kinder, Spiel, berühren, schnell
+Seilspringen | Seil, hüpfen, springen, Kinder, Sport
+Gummitwist | Gummi, hüpfen, Mädchen, Pausenhof, Beine
+Murmeln spielen | Kugeln, Glas, Kinder, rollen, Loch
+Sandburg bauen | Strand, Sand, Eimer, Schaufel, Meer
+Drachensteigen | Wind, Herbst, Schnur, fliegen, Himmel
+Pilze sammeln | Wald, Korb, Herbst, giftig, suchen
+Joggen | laufen, Sport, rennen, Park, Turnschuhe
+Bergsteigen | Berg, klettern, Seil, Gipfel, Alpen
+Schnorcheln | Meer, Brille, Rohr, Fische, tauchen
+Zelten | Zelt, Camping, schlafen, draußen, Schlafsack
+Grillen | Würstchen, Kohle, Garten, Sommer, Rost
+Gärtnern | Garten, Pflanzen, gießen, Unkraut, Erde
+Stricken | Wolle, Nadeln, Schal, Oma, Pullover
+Bügeln | Bügeleisen, Falten, Hemd, heiß, Wäsche
+Kochen | Herd, Küche, Topf, Essen, Rezept
+Backen | Ofen, Kuchen, Teig, Mehl, Plätzchen
+Fotografieren | Kamera, Foto, Bild, knipsen, Handy
+Malen | Pinsel, Farbe, Bild, Leinwand, Künstler
+Bloggen | Internet, schreiben, Blog, Beiträge, Leser
+Streamen | Video, live, Internet, Twitch, Zuschauer
+Zocken | Videospiele, spielen, Konsole, Gamer, PC
+Binge-Watching | Serie, Folgen, Netflix, Nacht, hintereinander
+Selfie machen | Handy, Foto, selbst, Kamera, Arm
+Influencen | Instagram, Werbung, Follower, Produkte, Social Media
+Tagträumen | träumen, wach, Gedanken, abschweifen, Fantasie
+Schnarchen | schlafen, laut, Nacht, Nase, Geräusch
+Schlafwandeln | schlafen, laufen, Nacht, Mond, unbewusst
+Niesen | Nase, Hatschi, Erkältung, Gesundheit, Taschentuch
+Pfeifen | Lippen, Ton, Melodie, Hund, Finger
+Jonglieren | Bälle, werfen, Zirkus, fangen, Hände
+Bauchreden | Puppe, Mund, Stimme, sprechen, Bühne
+Zaubern | Trick, Hut, Kaninchen, Zauberer, Karten
+Lügen | Wahrheit, falsch, Pinocchio, flunkern, erfinden
+Flüstern | leise, Ohr, Geheimnis, sprechen, sagen
