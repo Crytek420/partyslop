@@ -1,0 +1,34 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Schwergewicht
+@beschreibung: Wie schwer ist eigentlich …?
+@icon: ⚖️
+@reihenfolge: 63
+
+Wie viele Gramm wiegt ein Smartphone ungefähr? | 190 | g | Große Modelle wiegen über 220 Gramm. | Dreistellig. | Weniger als 200 Gramm.
+Wie viele Gramm wiegt eine 1-Euro-Münze? | 7,5 | g | Die 2-Euro-Münze wiegt 8,5 Gramm. | Weniger als acht Gramm. | Mehr als sieben Gramm.
+Wie viele Gramm wiegt ein 500-Euro-Schein? | 1,1 | g | Alle Euroscheine wiegen etwa gleich viel – rund ein Gramm. | Etwas mehr als ein Gramm. | Weniger als zwei Gramm.
+Wie viele Kilogramm wiegen eine Million Euro in 500-Euro-Scheinen ungefähr? | 2,2 | kg | In 10-Euro-Scheinen wären es über 70 Kilogramm. | Mehr als zwei Kilogramm. | Weniger als drei Kilogramm.
+Wie viele Kilogramm wiegt ein normaler Laptop ungefähr? | 1,5 | kg | Gaming-Laptops wiegen oft über 2,5 Kilogramm. | Mehr als ein Kilogramm. | Weniger als zwei Kilogramm.
+Wie viele Kilogramm wiegt ein Bowlingball maximal? | 7,26 | kg | Genau 16 Pfund – genauso schwer wie die Männer-Kugel beim Kugelstoßen. | Mehr als sieben Kilogramm. | 16 Pfund.
+Wie viele Kilogramm wiegt eine Waschmaschine ungefähr? | 70 | kg | Schwer wegen des Betongewichts, das sie beim Schleudern ruhig hält. | Zweistellig. | Eine runde Zahl.
+Wie viele Kilogramm wiegt ein Klavier ungefähr (aufrecht)? | 250 | kg | Ein Konzertflügel wiegt rund 500 kg. | Dreistellig. | Ein Viertel Tonne.
+Wie viele Kilogramm wiegt ein Konzertflügel ungefähr? | 500 | kg | Seine Saiten stehen unter rund 20 Tonnen Zugspannung. | Dreistellig. | Eine halbe Tonne.
+Wie viele Tonnen wiegt ein VW Golf ungefähr? | 1,3 | Tonnen | Der erste Golf von 1974 wog nur rund 800 Kilogramm. | Mehr als eine Tonne. | Weniger als 1,5 Tonnen.
+Wie viele Tonnen wiegt ein Tesla Model Y ungefähr? | 2 | Tonnen | Elektroautos sind wegen des Akkus schwer. | Einstellig. | Eine runde Zahl.
+Wie viele Tonnen wiegt ein Linienbus (Solobus, leer) ungefähr? | 12 | Tonnen | Voll besetzt rund 18 Tonnen. | Zweistellig. | Ein Dutzend.
+Wie viele Tonnen wiegt ein ICE 4 (13 Wagen) ungefähr? | 670 | Tonnen | Ohne Fahrgäste. | Dreistellig. | Mehr als 600 Tonnen.
+Wie viele Tonnen wiegt ein Airbus A380 beim Start maximal? | 575 | Tonnen | Davon sind fast die Hälfte Kerosin. | Dreistellig. | Mehr als eine halbe Million Kilogramm.
+Wie viele Tonnen wiegt die Freiheitsstatue ungefähr? | 225 | Tonnen | Die Kupferhaut ist nur 2,4 Millimeter dick. | Dreistellig. | Weniger als 250 Tonnen.
+Wie viele Tonnen wiegt die größte Kirchenglocke Deutschlands, der „Dicke Pitter“ im Kölner Dom, ungefähr? | 24 | Tonnen | Die größte freischwingende Glocke Westeuropas. | Zweistellig. | Zwei Dutzend.
+Wie viele Tonnen wiegt die Cheops-Pyramide ungefähr (in Millionen)? | 6 | Millionen Tonnen | Aus rund 2,3 Millionen Steinblöcken. | Einstellig. | Mehr als fünf Millionen.
+Wie viele Tonnen wiegt die Internationale Raumstation ISS ungefähr? | 420 | Tonnen | Die größte Raumstation aller Zeiten. | Dreistellig. | Mehr als 400 Tonnen.
+Wie viele Kilogramm wiegt ein Raumanzug für Außeneinsätze ungefähr (auf der Erde)? | 130 | kg | Im All spürt man davon nichts. | Dreistellig. | Mehr als 100 kg.
+Wie viele Kilogramm wiegt eine Wassermelone im Schnitt ungefähr? | 5 | kg | Die schwerste wog über 150 Kilogramm. | Einstellig. | Weniger als sechs Kilogramm.
+Wie viele Gramm wiegt ein Apfel ungefähr? | 150 | g | Große Äpfel wiegen über 250 Gramm. | Dreistellig. | Weniger als 200 Gramm.
+Wie viele Gramm wiegt eine Kaffeebohne ungefähr? | 0,15 | g | Für eine Tasse Kaffee braucht man rund 50 Bohnen. | Weniger als ein Gramm. | Weniger als 0,2 Gramm.
+Wie viele Gramm wiegt ein Reiskorn ungefähr? | 0,02 | g | In einem Kilogramm Reis stecken rund 50.000 Körner. | Weniger als ein Zehntel Gramm. | Weniger als 0,05 Gramm.
+Wie viele Kilogramm wiegt eine Hauskatze im Schnitt ungefähr? | 4,5 | kg | Kater sind meist etwas schwerer. | Einstellig. | Weniger als fünf Kilogramm.
+Wie viele Kilogramm wiegt ein Golden Retriever ungefähr? | 30 | kg | Rüden etwas mehr als Hündinnen. | Zweistellig. | Eine runde Zahl.
+Wie viele Kilogramm wiegt ein ausgewachsener Gorilla-Mann ungefähr? | 180 | kg | Er ist so stark wie mehrere Menschen. | Dreistellig. | Weniger als 200 kg.
+Wie viele Tonnen wiegt ein Nilpferd ungefähr? | 1,5 | Tonnen | Bullen werden über drei Tonnen schwer. | Mehr als eine Tonne. | Weniger als zwei Tonnen.
+Wie viele Kilogramm wiegt die Zunge eines Blauwals ungefähr? | 2700 | kg | So schwer wie ein Elefant. | Vierstellig. | Fast drei Tonnen.
