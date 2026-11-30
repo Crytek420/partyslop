@@ -1,0 +1,38 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Level Up
+@beschreibung: Videospiele, Konsolen und Spieleklassiker
+@icon: 🕹️
+@reihenfolge: 37
+
+In welchem Jahr erschien „Pac-Man“ in den Spielhallen? | 1980 | | Der Name kommt vom japanischen „paku paku“ – das Geräusch beim Mampfen. | Ein Jahr nach dem ersten Walkman. | Eine runde Jahreszahl.
+Wie viele Geister jagen Pac-Man im Original? | 4 | Geister | Blinky, Pinky, Inky und Clyde. | Einstellig. | Weniger als fünf.
+Wie viele Punkte bringt ein perfektes Pac-Man-Spiel maximal? | 3333360 | Punkte | Billy Mitchell schaffte es 1999 als Erster. | Siebenstellig. | Mehr als drei Millionen.
+In welchem Jahr erschien „Tetris“ zum ersten Mal (in der Sowjetunion)? | 1984 | | Entwickelt von Alexei Paschitnow in Moskau. | Mitte der 1980er. | Im selben Jahr kam der erste Apple Macintosh.
+Wie viele Steinformen (Tetrominos) gibt es bei Tetris? | 7 | Formen | I, O, T, S, Z, J und L. | Einstellig. | Mehr als sechs.
+In welchem Jahr kam die erste PlayStation in Japan auf den Markt? | 1994 | | Ursprünglich sollte sie ein CD-Laufwerk für Nintendo werden. | Mitte der 1990er. | Ein Jahr vor Windows 95.
+Wie viele Nintendo-DS-Konsolen wurden ungefähr verkauft (in Millionen)? | 154 | Millionen | Die meistverkaufte Handheld-Konsole. | Mehr als 150 Millionen. | Weniger als die PS2.
+Wie viele Game Boys (inklusive Game Boy Color) wurden ungefähr verkauft (in Millionen)? | 119 | Millionen | Erschienen 1989. | Dreistellig. | Weniger als 120 Millionen.
+In welchem Jahr erschien „The Legend of Zelda“ zum ersten Mal? | 1986 | | Der Held heißt Link – nicht Zelda. | Mitte der 1980er. | Ein Jahr nach Super Mario Bros.
+In welchem Jahr erschien „Pokémon Rot und Blau“ in Japan (als „Rot und Grün“)? | 1996 | | In Deutschland kamen die Spiele erst 1999. | Mitte der 1990er. | Drei Jahre vor dem Start in Deutschland.
+Wie viele Pokémon gibt es ungefähr (Stand 2025)? | 1025 | Pokémon | Mit jeder Generation kommen neue dazu. | Vierstellig. | Etwas mehr als 1.000.
+Wie viele Exemplare wurden von „GTA V“ ungefähr verkauft (in Millionen)? | 215 | Millionen | Erschienen 2013 – eines der meistverkauften Spiele aller Zeiten. | Mehr als 200 Millionen. | Dreistellig.
+Wie viele Millionen Dollar kostete die Entwicklung von „GTA V“ ungefähr (inklusive Marketing)? | 265 | Millionen $ | Nach drei Tagen hatte es eine Milliarde Dollar eingespielt. | Dreistellig. | Mehr als 250 Millionen.
+Wie viele Exemplare wurden von „Mario Kart 8 (Deluxe)“ ungefähr verkauft (in Millionen)? | 70 | Millionen | Das meistverkaufte Switch-Spiel. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viele Spieler gibt es bei einer Runde „Fortnite“ im Battle-Royale-Modus? | 100 | Spieler | Nur einer (oder ein Team) bleibt übrig. | Dreistellig. | Eine runde Zahl.
+Wie viele Blöcke hoch kann man in Minecraft maximal bauen (Java Edition, seit 2021)? | 320 | Blöcke | Vorher war bei 256 Schluss. | Dreistellig. | Mehr als 300.
+In welchem Jahr erschien „World of Warcraft“? | 2004 | | Zu Spitzenzeiten hatte es über zwölf Millionen Abonnenten. | Mitte der 2000er. | Im selben Jahr startete Facebook.
+In welchem Jahr erschien „Die Sims“? | 2000 | | Eines der erfolgreichsten PC-Spiele aller Zeiten. | Um die Jahrtausendwende. | Eine sehr runde Jahreszahl.
+Wie viele Besucher hat die Gamescom in Köln ungefähr pro Jahr? | 335000 | Besucher | Die größte Spielemesse der Welt. | Sechsstellig. | Mehr als 300.000.
+Wie alt sind Videospielende in Deutschland im Schnitt ungefähr? | 38 | Jahre | Längst nicht nur Kinder und Jugendliche. | Älter als 35. | Weniger als 40.
+Wie viele Millionen Dollar betrug das Preisgeld beim größten E-Sport-Turnier (The International 2021, Dota 2) ungefähr? | 40 | Millionen $ | Das Siegerteam bekam allein über 18 Millionen. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viele Felder hat ein Mühlebrett? | 24 | Felder | Drei ineinanderliegende Quadrate. | Zweistellig. | Zwei Dutzend.
+Wie viele Steine hat jeder Spieler beim Go-Spiel ungefähr zur Verfügung (Standardsatz)? | 180 | Steine | Schwarz hat 181, Weiß 180. | Dreistellig. | Weiß bekommt einen Stein weniger als Schwarz.
+In welchem Jahr besiegte das Programm AlphaGo den Go-Weltmeister Lee Sedol? | 2016 | | Ein Meilenstein der künstlichen Intelligenz. | Mitte der 2010er. | Im selben Jahr wie „Pokémon Go“.
+In welchem Jahr besiegte der Computer „Deep Blue“ Schachweltmeister Garri Kasparow? | 1997 | | Im Rückkampf – ein Jahr zuvor hatte Kasparow noch gewonnen. | Ende der 1990er. | Im selben Jahr erschien der erste Harry-Potter-Band.
+Wie viele Züge kann Weiß im Schach als Allererstes machen? | 20 | Züge | 16 Bauernzüge und 4 Springerzüge. | Zweistellig. | Eine runde Zahl.
+Wie alt war Magnus Carlsen, als er Schachweltmeister wurde? | 22 | Jahre | 2013 gegen Viswanathan Anand. | Älter als 20. | Weniger als 25.
+Wie viele Würfel braucht man für „Mensch ärgere Dich nicht“? | 1 | Würfel | Mit einer Sechs darf man herauskommen. | Weniger als zwei. | Kleiner geht nicht.
+Wie viele Spielkarten hat ein Doppelkopf-Blatt? | 48 | Karten | Jede Karte von Neun bis Ass gibt es zweimal. | Zweistellig. | Weniger als 50.
+Wie viele Punkte braucht man beim Skat, um zu gewinnen (Normalspiel)? | 61 | Augen | Von insgesamt 120. | Mehr als die Hälfte von 120. | Mehr als 60.
+Wie viele Augen sind insgesamt in einem Skatblatt? | 120 | Augen | Die Asse zählen je elf, die Zehnen je zehn. | Dreistellig. | Weniger als 150.
+Wie viele Spieler braucht man mindestens für eine Partie Skat? | 3 | Spieler | Zu viert setzt einer pro Runde aus. | Einstellig. | Weniger als vier.
