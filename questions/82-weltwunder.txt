@@ -1,0 +1,31 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Weltwunder
+@beschreibung: Berühmte Bauwerke und Welterbestätten
+@icon: 🏛️
+@reihenfolge: 82
+
+In welchem Jahr wurden die „Neuen sieben Weltwunder“ per Abstimmung gekürt? | 2007 | | Über 100 Millionen Stimmen wurden abgegeben. | In den 2000ern. | Im selben Jahr kam das erste iPhone.
+Wie viele Welterbestätten hat die UNESCO ungefähr ernannt (Stand 2025)? | 1250 | Stätten | In über 160 Ländern. | Vierstellig. | Mehr als 1.200.
+Auf welcher Höhe liegt Machu Picchu ungefähr? | 2430 | m | Die Inka-Stadt wurde 1911 für die Welt wiederentdeckt. | Vierstellig. | Weniger als 2.500 Meter.
+In welchem Jahr machte Hiram Bingham Machu Picchu weltberühmt? | 1911 | | Einheimische Bauern kannten die Ruinen natürlich längst. | Anfang des 20. Jahrhunderts. | Drei Jahre vor dem Ersten Weltkrieg.
+In welchem Jahr entdeckte der Schweizer Johann Ludwig Burckhardt die Felsenstadt Petra für Europa? | 1812 | | Er hatte sich als arabischer Gelehrter verkleidet. | Anfang des 19. Jahrhunderts. | Drei Jahre vor der Schlacht von Waterloo.
+Wie viele Stufen hat die Pyramide von Chichén Itzá insgesamt? | 365 | Stufen | So viele wie das Jahr Tage hat – kein Zufall. | Dreistellig. | Wie die Tage im Jahr.
+Wie viele Moai-Statuen gibt es auf der Osterinsel ungefähr? | 900 | Statuen | Die meisten blicken ins Landesinnere. | Dreistellig. | Weniger als 1.000.
+Wie viele Meter hoch sind die Moai-Statuen im Schnitt ungefähr? | 4 | m | Die größte ist fast zehn Meter hoch. | Einstellig. | Weniger als fünf.
+Wie viele Jahre ist Stonehenge ungefähr alt? | 5000 | Jahre | Die großen Steine wurden vor rund 4.500 Jahren aufgestellt. | Vierstellig. | Eine runde Zahl.
+Wie viele Tonnen wiegt einer der großen Sarsen-Steine von Stonehenge ungefähr? | 25 | Tonnen | Sie wurden rund 25 Kilometer weit transportiert. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Jahre dauerte der Bau des Parthenon in Athen ungefähr? | 15 | Jahre | Von 447 bis 432 vor Christus. | Zweistellig. | Weniger als 20 Jahre.
+Wie viele Jahre dauerte der Bau der Hagia Sophia in Istanbul ungefähr? | 5 | Jahre | Fertiggestellt 537 – fast 1.000 Jahre lang die größte Kirche der Welt. | Einstellig. | Erstaunlich schnell.
+Wie viele Meter hoch ist die Kuppel des Petersdoms in Rom (mit Kreuz)? | 136 | m | Michelangelo entwarf die Kuppel. | Dreistellig. | Weniger als 150 Meter.
+In welchem Jahr brannte der Dachstuhl von Notre-Dame in Paris? | 2019 | | Im Dezember 2024 wurde die Kathedrale wiedereröffnet. | Ende der 2010er. | Ein Jahr vor der Corona-Pandemie.
+Wie viele Tonsoldaten zählt die Terrakotta-Armee in China ungefähr? | 8000 | Figuren | Jedes Gesicht ist anders. | Vierstellig. | Eine runde Zahl.
+In welchem Jahr wurde die Terrakotta-Armee entdeckt? | 1974 | | Bauern stießen beim Brunnenbohren darauf. | Mitte der 1970er. | Im Jahr des ersten VW Golf.
+Wie viele Meter hoch sind die Präsidentenköpfe am Mount Rushmore ungefähr? | 18 | m | Washington, Jefferson, Roosevelt und Lincoln. | Zweistellig. | Weniger als 20 Meter.
+Wie viele Jahre dauerte die Arbeit am Mount Rushmore? | 14 | Jahre | Von 1927 bis 1941. | Zweistellig. | Mehr als zehn Jahre.
+Wie viele Hektar groß ist die Tempelanlage von Angkor Wat ungefähr? | 162 | Hektar | Das größte religiöse Bauwerk der Welt. | Dreistellig. | Mehr als 150 Hektar.
+Wie viele Jahre alt ist die Stadt Jericho ungefähr – eine der ältesten Städte der Welt? | 11000 | Jahre | Die Mauern gehören zu den ältesten der Menschheit. | Fünfstellig. | Mehr als 10.000 Jahre.
+Wie viele Jahre alt ist der Tempel von Göbekli Tepe in der Türkei ungefähr? | 11500 | Jahre | Älter als Stonehenge und die Pyramiden – er veränderte das Bild der Steinzeit. | Fünfstellig. | Mehr als 11.000 Jahre.
+Wie viele Meter hoch ist das Atomium in Brüssel ungefähr? | 102 | m | Es stellt ein Eisenkristall dar – 165-milliardenfach vergrößert. | Dreistellig. | Etwas mehr als 100 Meter.
+Wie viele Kugeln hat das Atomium? | 9 | Kugeln | Wie die Atome eines Eisenkristalls. | Einstellig. | Weniger als zehn.
+Wie viele Meter hoch ist die Sphinx von Gizeh ungefähr? | 20 | m | Und rund 73 Meter lang. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter lang ist die Sphinx von Gizeh ungefähr? | 73 | m | Aus einem einzigen Kalksteinfelsen gehauen. | Zweistellig. | Mehr als 70 Meter.
