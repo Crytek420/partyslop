@@ -1,0 +1,26 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Weißt du noch?
+@beschreibung: Kult aus Kinderzimmer, Schulhof und Wohnzimmer
+@icon: 📼
+@reihenfolge: 112
+
+In welchem Jahr kam das Tamagotchi in Japan auf den Markt? | 1996 | | Weltweit wurden über 90 Millionen verkauft. | Mitte der 1990er. | Vier Jahre vor der Jahrtausendwende.
+Wie viele Tamagotchis wurden ungefähr weltweit verkauft (in Millionen)? | 90 | Millionen | Viele Schulen verboten die piependen Eier. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr kam der Furby auf den Markt? | 1998 | | Er sprach zuerst „Furbisch“ und lernte dann angeblich Deutsch. | Ende der 1990er. | Zwei Jahre vor der Jahrtausendwende.
+In welchem Jahr erfand Thomas Goletz die Comic-Maus „Diddl“? | 1990 | | Auf Briefpapier, Blöcken und Tassen ein Riesenerfolg. | Eine runde Jahreszahl. | Im Jahr der Wiedervereinigung.
+In welchem Jahr erschien die erste „Bravo“? | 1956 | | Auf dem ersten Titelbild war Marilyn Monroe. | Mitte der 1950er. | Ein Jahr nach dem ersten Disneyland.
+In welchem Jahr erschien die erste „Bravo Hits“-CD? | 1992 | | Die Reihe ist bis heute eine der erfolgreichsten Compilations. | Anfang der 1990er. | Zwei Jahre nach der Wiedervereinigung.
+In welchem Jahr kam das Nokia 3310 auf den Markt? | 2000 | | Fast unzerstörbar – mit dem Spiel „Snake II“. | Eine runde Jahreszahl. | Im Jahr der Jahrtausendwende.
+Wie viele Exemplare des Nokia 3310 wurden ungefähr verkauft (in Millionen)? | 126 | Millionen | Eines der meistverkauften Handys aller Zeiten. | Dreistellig. | Mehr als 120 Millionen.
+In welchem Jahr startete der Messenger ICQ? | 1996 | | Der Name klingt wie „I seek you“. | Mitte der 1990er. | Vier Jahre vor der Jahrtausendwende.
+Wie viele Minuten Musik passten auf eine klassische Kassette (C90)? | 90 | Minuten | 45 Minuten pro Seite. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr endete die Produktion des letzten Videorekorders (Funai)? | 2016 | | Er war über 40 Jahre lang das Heimkino schlechthin. | Mitte der 2010er. | Im Jahr der Fußball-EM in Frankreich.
+In welchem Jahr lief die erste Folge des „Sandmännchens“ im DDR-Fernsehen? | 1959 | | Wenige Tage vor dem westdeutschen Sandmann. | Ende der 1950er. | Ein Jahr vor 1960.
+In welchem Jahr startete der „Tigerenten Club“ in der ARD? | 1996 | | Benannt nach Janoschs Tigerente. | Mitte der 1990er. | Vier Jahre vor der Jahrtausendwende.
+In welchem Jahr lief die erste Folge der „Teletubbies“ in Großbritannien? | 1997 | | Ah-oh! | Ende der 1990er. | Drei Jahre vor der Jahrtausendwende.
+In welchem Jahr kam das erste Yps-Heft mit Gimmick heraus? | 1975 | | Berühmt wurden die Urzeitkrebse. | Mitte der 1970er. | Fünf Jahre nach 1970.
+In welchem Jahr erschien der Spielfilm „Pokémon – Der Film“ in den deutschen Kinos? | 2000 | | Mit Mewtu als Gegenspieler. | Eine runde Jahreszahl. | Im Jahr der Jahrtausendwende.
+In welchem Jahr kam der erste Discman (Sony D-50) auf den Markt? | 1984 | | Er war kaum größer als die CD selbst. | Mitte der 1980er. | Ein Jahr vor „Zurück in die Zukunft“.
+In welchem Jahr wurde MySpace gegründet? | 2003 | | Vor Facebook das größte soziale Netzwerk. | Anfang der 2000er. | Drei Jahre nach der Jahrtausendwende.
+In welchem Jahr stellte Microsoft den MSN Messenger ein? | 2013 | | Er wurde durch Skype ersetzt. | Anfang der 2010er. | Im Jahr nach Olympia in London.
+In welchem Jahr kam der Gameboy Color auf den Markt? | 1998 | | Endlich in Farbe! | Ende der 1990er. | Zwei Jahre vor der Jahrtausendwende.
