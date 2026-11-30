@@ -1,0 +1,21 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Raub & Rätsel
+@beschreibung: Berühmte Diebstähle, Ausbrüche und Kriminalfälle
+@icon: 🕵️
+@reihenfolge: 119
+
+Wie viele Jahre blieb die gestohlene Mona Lisa verschwunden? | 2 | Jahre | Erst durch den Diebstahl wurde sie weltberühmt. | Einstellig. | Weniger als drei.
+In welchem Jahr gab es den Einbruch ins Grüne Gewölbe in Dresden? | 2019 | | Die Täter erbeuteten historische Juwelen. | Ende der 2010er. | Ein Jahr vor der Corona-Pandemie.
+Wie viele Kilogramm wog die Goldmünze „Big Maple Leaf“, die 2017 aus dem Berliner Bode-Museum gestohlen wurde? | 100 | kg | Die Diebe transportierten sie mit einer Schubkarre ab. | Dreistellig. | Eine runde Zahl.
+Wie viele Minuten brauchten die Diebe beim Juwelenraub im Louvre im Oktober 2025 ungefähr? | 7 | Minuten | Sie kamen mit einem Möbellift durchs Fenster. | Einstellig. | Weniger als zehn.
+Wie hoch wurde der Wert der im Louvre 2025 gestohlenen Kronjuwelen geschätzt (in Millionen Euro)? | 88 | Millionen € | Darunter Schmuckstücke von Kaiserin Eugénie. | Zweistellig. | Weniger als 90.
+In welchem Jahr fand der große Postzugraub in England statt? | 1963 | | Die Bande erbeutete rund 2,6 Millionen Pfund. | Anfang der 1960er. | Im Jahr, in dem Kennedy ermordet wurde.
+Wie viele Kunstwerke wurden 1990 aus dem Isabella Stewart Gardner Museum in Boston gestohlen? | 13 | Werke | Darunter ein Vermeer – bis heute fehlt jede Spur. | Zweistellig. | Mehr als zwölf.
+Wie hoch ist die Belohnung für Hinweise auf die Gardner-Kunstwerke (in Millionen Dollar)? | 10 | Millionen $ | Die Rahmen hängen bis heute leer im Museum. | Zweistellig. | Eine runde Zahl.
+Wie oft wurde Edvard Munchs „Der Schrei“ bisher gestohlen (verschiedene Fassungen)? | 2 | Mal | 1994 und 2004 – beide Male tauchte das Bild wieder auf. | Einstellig. | Weniger als drei.
+In welchem Jahr gelang drei Häftlingen die berühmte Flucht aus Alcatraz? | 1962 | | Ob sie überlebten, ist bis heute ungeklärt. | Anfang der 1960er. | Ein Jahr nach dem Mauerbau.
+Wie viele Jahre Haft bekam Al Capone 1931 – wegen Steuerhinterziehung? | 11 | Jahre | Für seine anderen Verbrechen konnte man ihm nichts nachweisen. | Zweistellig. | Mehr als zehn.
+In welchem Jahr mordete „Jack the Ripper“ in London? | 1888 | | Seine Identität ist bis heute ungeklärt. | Ende des 19. Jahrhunderts. | Im Dreikaiserjahr.
+Wie viele Opfer werden „Jack the Ripper“ klassisch zugeschrieben? | 5 | Opfer | Die sogenannten „kanonischen Fünf“. | Einstellig. | Eine Hand voll.
+Welche Hausnummer hat Sherlock Holmes in der Baker Street? | 221 | | Mit dem Zusatz „B“. | Dreistellig. | Mehr als 200.
+In welchem Jahr erschien die erste Sherlock-Holmes-Geschichte? | 1887 | | „Eine Studie in Scharlachrot“ von Arthur Conan Doyle. | Ende des 19. Jahrhunderts. | Ein Jahr nach dem Benz-Automobil.
