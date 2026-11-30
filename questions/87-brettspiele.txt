@@ -1,0 +1,28 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Spieleabend
+@beschreibung: Brett-, Karten- und Würfelspiele in Zahlen
+@icon: 🎲
+@reihenfolge: 87
+
+Wie viele Figuren hat jeder Spieler zu Beginn einer Schachpartie? | 16 | Figuren | Acht Bauern und acht Offiziere. | Zweistellig. | Mehr als 15.
+Wie viele Felder hat ein Damebrett im internationalen Spiel? | 100 | Felder | Zehn mal zehn – in Deutschland spielt man oft auf 64 Feldern. | Dreistellig. | Eine runde Zahl.
+Wie viele Spielsteine hat jeder Spieler beim Backgammon? | 15 | Steine | Gespielt wird auf 24 Zungen. | Zweistellig. | Weniger als 16.
+Wie viele Häuser muss man bei Monopoly auf einer Straße haben, bevor man ein Hotel bauen darf? | 4 | Häuser | Das Hotel ersetzt dann die Häuser. | Einstellig. | Weniger als fünf.
+Wie viel Startgeld bekommt man bei Monopoly, wenn man über „Los“ zieht (Euro-Ausgabe)? | 200 | € | In der Mark-Ausgabe waren es 4.000 Mark. | Dreistellig. | Eine runde Zahl.
+Wie viele Punkte ist ein „Y“ im deutschen Scrabble wert? | 10 | Punkte | Ebenso wie das „Q“. | Zweistellig. | Eine runde Zahl.
+Wie viele Karten bekommt jeder Spieler zu Beginn bei Uno? | 7 | Karten | Wer nur noch eine hat, muss „Uno“ rufen. | Einstellig. | Mehr als sechs.
+Wie viele Karten liegen beim Skat im „Skat“? | 2 | Karten | Der Alleinspieler darf sie aufnehmen. | Einstellig. | Weniger als drei.
+Wie viele Augen braucht der Alleinspieler beim Skat mindestens zum Gewinnen? | 61 | Augen | Von insgesamt 120 – also mehr als die Hälfte. | Zweistellig. | Mehr als 60.
+Wie viele Augen gibt es beim Skat insgesamt? | 120 | Augen | Ass zählt elf, Zehn zählt zehn. | Dreistellig. | Mehr als 100.
+Wie viele Karten hat ein Tarot-Deck? | 78 | Karten | 22 große und 56 kleine Arkana. | Zweistellig. | Weniger als 80.
+Aus wie vielen Steinen besteht ein Jenga-Turm zu Beginn? | 54 | Steine | 18 Lagen mit je drei Steinen. | Zweistellig. | Mehr als 50.
+Wie viele Ländergebiete gibt es auf dem Spielplan von „Risiko“? | 42 | Länder | Auf sechs Kontinente verteilt. | Zweistellig. | Mehr als 40.
+
+Wie viele Steine hat ein Rummikub-Spiel? | 106 | Steine | Zahlen von 1 bis 13 in vier Farben, zweimal – plus zwei Joker. | Dreistellig. | Etwas mehr als 100.
+Wie viele Karten hat ein „Wizard“-Spiel? | 60 | Karten | 52 Zahlenkarten, vier Zauberer und vier Narren. | Zweistellig. | Eine runde Zahl.
+Wie viele Augen braucht eine Partei beim Doppelkopf mindestens zum Gewinnen (Re-Partei)? | 121 | Augen | Von insgesamt 240 – die Kontra-Partei gewinnt schon mit 120. | Dreistellig. | Mehr als die Hälfte von 240.
+Wie viele Karten hat beim Kartenspiel „Schwimmen“ jeder Spieler auf der Hand? | 3 | Karten | Ziel sind 31 Punkte in einer Farbe. | Einstellig. | Weniger als vier.
+Wie viele Punkte sind beim Kartenspiel „Schwimmen“ (auch „31“) das Höchste in einer Farbe? | 31 | Punkte | Ass, König und Zehn – oder eine andere Bildkarte. | Zweistellig. | Mehr als 30.
+Wie viele Fragekarten-Kategorien gibt es bei „Trivial Pursuit“? | 6 | Kategorien | Für jede gibt es ein farbiges Wissensteil. | Einstellig. | Mehr als fünf.
+Wie viele Sekunden zeigt die Sanduhr bei „Activity“ ungefähr an? | 60 | Sekunden | Erklären, zeichnen oder pantomimisch darstellen. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr erschien das Spiel „Monopoly“ bei Parker Brothers? | 1935 | | Die Idee stammt von Lizzie Magie und ihrem „Landlord's Game“. | Mitte der 1930er. | Ein Jahr vor den Olympischen Spielen in Berlin.
