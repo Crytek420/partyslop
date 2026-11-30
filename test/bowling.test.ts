@@ -1,0 +1,193 @@
+// Bowling: the swing model (tested with recorded phone data), scoring, the lane physics and a
+// game over the network.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadSamples, THROWS } from './fixtures/bowling-imu.ts';
+import { SwingTracker, timingClass, motionOk, type ImuSample, type SwingThrow } from '../shared/bowling-swing.ts';
+import { scoreCard, scoreNow, splitFrames, isSplit, PINS, HEAD_PIN, LANE_HALF } from '../shared/games/bowling.ts';
+import { launchOf, simulate, randomThrow } from '../server/games/bowling/sim.ts';
+
+// ------------------------------------------------------------------ swing model (recorded data)
+
+const SAMPLES = loadSamples();
+
+/** The moment of the fastest forward swing (the bottom of the pendulum) of a recorded throw. */
+function bottomOf(th: (typeof THROWS)[number]): number {
+  const tr = track(th, th.end);
+  let best = tr.hist[0];
+  for (const h of tr.hist) if (h.sw > best.sw) best = h;
+  return best.t;
+}
+
+function track(th: (typeof THROWS)[number], until: number): SwingTracker {
+  const tr = new SwingTracker(SAMPLES.filter((s) => s.t <= th.press && s.t > th.press - 200));
+  for (const s of SAMPLES) if (s.t > th.press && s.t <= until) tr.push(s);
+  return tr;
+}
+
+/** Plays a recorded throw: touch at `press`, finger lifted `offset` ms after the bottom of the swing. */
+function throwAt(th: (typeof THROWS)[number], offset: number): SwingThrow {
+  const rel = bottomOf(th) + offset;
+  const tr = track(th, rel);
+  tr.release();
+  for (const s of SAMPLES) {
+    if (s.t <= rel || tr.complete) continue;
+    tr.push(s);
+  }
+  assert.ok(tr.complete, 'recorded the follow-through');
+  return tr.result();
+}
+
+test('bowling swing: the fixture has gyro and acceleration at ~60 Hz', () => {
+  assert.ok(SAMPLES.length > 1000);
+  const dt = (SAMPLES[SAMPLES.length - 1].t - SAMPLES[0].t) / (SAMPLES.length - 1);
+  assert.ok(dt > 10 && dt < 25, `${dt} ms`);
+  assert.ok(motionOk({ samples: 60, interval: dt, gyro: true, accel: true }));
+  assert.ok(!motionOk({ samples: 60, interval: dt, gyro: false, accel: true }), 'no gyroscope');
+  assert.ok(!motionOk({ samples: 2, interval: dt, gyro: true, accel: true }), 'no data');
+  assert.ok(!motionOk({ samples: 60, interval: 200, gyro: true, accel: true }), 'too slow');
+});
+
+test('bowling swing: the bottom of every recorded swing is found', () => {
+  // seconds_elapsed of the fastest forward swing, read from the raw gyro data
+  const expected = [6.70, 11.48, 15.0, 17.77];
+  THROWS.forEach((th, i) => assert.ok(Math.abs(bottomOf(th) / 1000 - expected[i]) < 0.06, `${th.name}: ${bottomOf(th)}`));
+});
+
+test('bowling swing: the stages while swinging', () => {
+  const th = THROWS[0];
+  assert.equal(track(th, th.press + 50).stage, 'ready');
+  assert.equal(track(th, 6200).stage, 'back');
+  assert.equal(track(th, 6600).stage, 'forward');
+});
+
+test('bowling swing: a release at the bottom is perfect and strong', () => {
+  for (const th of THROWS) {
+    const t = throwAt(th, 0);
+    assert.equal(timingClass(t.timing), 'perfect', `${th.name}: ${t.timing}`);
+    assert.ok(t.backswing > 60, `${th.name}: backswing ${t.backswing}°`);
+    assert.ok(t.speed > 3.5 && t.speed <= 9, `${th.name}: ${t.speed} m/s`);
+    assert.equal(t.loft, false);
+  }
+});
+
+test('bowling swing: too early or too late costs power, late lofts the ball', () => {
+  for (const th of THROWS) {
+    const ok = throwAt(th, 0);
+    const early = throwAt(th, -120);
+    const late = throwAt(th, 120);
+    assert.ok(early.timing < -25, `${th.name} early: ${early.timing}`);
+    assert.ok(late.timing > 25, `${th.name} late: ${late.timing}`);
+    assert.ok(early.speed < ok.speed * 0.8, `${th.name}: early ${early.speed} vs ${ok.speed}`);
+    assert.ok(late.speed < ok.speed * 0.8, `${th.name}: late ${late.speed} vs ${ok.speed}`);
+    assert.ok(late.loft, `${th.name}: lofted`);
+    assert.ok(['early', 'wayEarly'].includes(timingClass(early.timing)));
+  }
+});
+
+test('bowling swing: the twist of the wrist becomes spin, straight throws have none', () => {
+  const [s1, s2, left, right] = THROWS.map((th) => throwAt(th, 0));
+  for (const s of [s1, s2]) assert.ok(Math.abs(s.spin) < 2.5, `straight: ${s.spin}`);
+  assert.ok(left.spin < -5, `left: ${left.spin}`);
+  assert.ok(right.spin > 5, `right: ${right.spin}`);
+});
+
+test('bowling swing: on the lane the twisted throws curve to their side', () => {
+  const all = Array(10).fill(true);
+  const seeded = () => {
+    let s = 7;
+    return () => (s = (s * 16807) % 2147483647) / 2147483647;
+  };
+  const xAt = (t: SwingThrow, y: number) => {
+    const { sim } = simulate(launchOf(t), all, seeded());
+    return sim.frames.find((f) => f[1] >= y)?.[0] ?? NaN;
+  };
+  const [s1, s2, left, right] = THROWS.map((th) => throwAt(th, 0));
+  // the straight ones hit the pins
+  for (const s of [s1, s2]) assert.ok(Math.abs(xAt(s, HEAD_PIN - 0.3)) < 0.25, `straight at the pins: ${xAt(s, HEAD_PIN - 0.3)}`);
+  // the twisted ones bend: further left / right at the pins than on the way
+  assert.ok(xAt(left, HEAD_PIN - 0.3) < xAt(left, 10) - 0.15, 'left hook');
+  assert.ok(xAt(right, HEAD_PIN - 0.3) > xAt(right, 10) + 0.15, 'right hook');
+  assert.ok(xAt(left, HEAD_PIN - 0.3) < xAt(right, HEAD_PIN - 0.3), 'left ends left of right');
+});
+
+test('bowling swing: an upside-down acceleration sign (some browsers) is corrected', () => {
+  const th = THROWS[1];
+  const flip = (s: ImuSample): ImuSample => ({ ...s, ax: -s.ax, ay: -s.ay, az: -s.az });
+  const a = new SwingTracker(SAMPLES.filter((s) => s.t <= th.press && s.t > th.press - 200));
+  const b = new SwingTracker(SAMPLES.filter((s) => s.t <= th.press && s.t > th.press - 200).map(flip));
+  assert.deepEqual(a.up.map((v) => v.toFixed(3)), b.up.map((v) => v.toFixed(3)));
+});
+
+// ------------------------------------------------------------------ scoring
+
+test('bowling scoring: strikes, spares, open frames and the last frame', () => {
+  const total = (rolls: number[], frames = 10) => scoreNow(rolls, frames);
+  assert.equal(total(Array(12).fill(10)), 300, 'perfect game');
+  assert.equal(total(Array(21).fill(5)), 150, 'all spares');
+  assert.equal(total(Array(20).fill(0)), 0, 'gutter game');
+  assert.equal(total([10, 3, 4]), 24, 'strike then 7');
+  assert.equal(total([7, 3, 4, 2]), 20, 'spare then 6');
+  assert.equal(total([10, 10, 10], 3), 30, 'three frames, last frame strikes');
+  assert.equal(total([9, 0, 9, 1, 10, 10, 10], 3), 9 + 20 + 30);
+
+  const card = scoreCard([10, 7, 3, 9, 0, 0, 10, 10, 2, 8], 5);
+  assert.deepEqual(card.map((f) => f.marks), [['X'], ['7', '/'], ['9', '-'], ['-', '/'], ['X', '2', '/']]);
+  assert.deepEqual(card.map((f) => f.total), [20, 39, 48, 68, 88]);
+  // undecided frames: a strike waits for two more rolls
+  const open = scoreCard([10, 4], 10);
+  assert.equal(open[0].total, null);
+  assert.deepEqual(splitFrames([10, 4, 6, 3], 10), [[10], [4, 6], [3]]);
+  assert.deepEqual(splitFrames([3, 7, 10, 10], 2), [[3, 7], [10, 10]]);
+});
+
+test('bowling: split detection', () => {
+  const standing = (...nums: number[]) => PINS.map((_, i) => nums.includes(i + 1));
+  assert.ok(isSplit(standing(7, 10)), '7-10');
+  assert.ok(isSplit(standing(4, 6)), '4-6');
+  assert.ok(!isSplit(standing(1, 7, 10)), 'head pin standing');
+  assert.ok(!isSplit(standing(2, 4)), 'neighbours');
+  assert.ok(!isSplit(standing(10)), 'single pin');
+});
+
+// ------------------------------------------------------------------ physics
+
+test('bowling physics: a ball into the pocket knocks over most pins, a gutter ball none', () => {
+  const all = Array(10).fill(true);
+  let pins = 0;
+  for (let i = 0; i < 20; i++) pins += simulate({ x: 0.06, speed: 7, angle: 0, hook: 0, loft: false }, all).after.filter((s) => !s).length;
+  assert.ok(pins / 20 > 8, `pocket: ${pins / 20}`);
+  const g = simulate({ x: 0.4, speed: 6, angle: 2, hook: 0, loft: false }, all);
+  assert.ok(g.gutter);
+  assert.deepEqual(g.after, all);
+  assert.ok(g.sim.gutterAt > 0 && g.sim.hitAt === -1);
+  // the ball stays in the gutter
+  assert.ok(g.sim.frames.every((f) => f[1] < 1 || Math.abs(f[0]) <= LANE_HALF + 0.3));
+});
+
+test('bowling physics: knocked pins stay down, the frames can be replayed', () => {
+  const r = simulate({ x: 0, speed: 8, angle: 0, hook: 0, loft: false }, Array(10).fill(true));
+  assert.ok(r.hit);
+  assert.equal(r.sim.frames[0].length, 2 + 10 * 4);
+  const last = r.sim.frames[r.sim.frames.length - 1];
+  r.after.forEach((up, i) => {
+    if (up) assert.equal(last[2 + i * 4 + 2], 0, `pin ${i + 1} stands`);
+  });
+  // a second roll with only some pins: knocked pins are not on the deck
+  const second = simulate({ x: -0.5, speed: 5, angle: 0, hook: 0, loft: false }, r.after);
+  r.after.forEach((up, i) => { if (!up) assert.equal(second.after[i], false); });
+  // a few seconds, not a minute of data
+  assert.ok(r.sim.frames.length < 25 * 10, `${r.sim.frames.length} frames`);
+});
+
+test('bowling physics: bots knock over pins, better bots more', () => {
+  const avg = (skill: number) => {
+    let s = 0;
+    for (let i = 0; i < 120; i++) s += simulate(launchOf(randomThrow(skill)), Array(10).fill(true)).after.filter((x) => !x).length;
+    return s / 120;
+  };
+  const weak = avg(0.1);
+  const good = avg(0.9);
+  assert.ok(weak > 4, `weak: ${weak}`);
+  assert.ok(good > weak, `good ${good} > weak ${weak}`);
+});
