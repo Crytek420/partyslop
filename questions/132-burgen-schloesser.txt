@@ -1,0 +1,14 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Burgen & Schlösser
+@beschreibung: Ritterburgen, Märchenschlösser und Königspaläste
+@icon: 🏰
+@reihenfolge: 132
+
+Wie viele Tage wohnte Ludwig II. ungefähr in Schloss Neuschwanstein? | 172 | Tage | Wenige Wochen nach seinem Auszug starb er im Starnberger See. | Dreistellig. | Weniger als 200.
+Wie viele Jahre alt ist Windsor Castle ungefähr? | 950 | Jahre | Das älteste bewohnte Schloss der Welt. | Dreistellig. | Knapp unter 1.000.
+Wie viele Räume hat Schloss Schönbrunn in Wien ungefähr? | 1441 | Räume | Nur ein kleiner Teil ist für Besucher geöffnet. | Vierstellig. | Mehr als 1.400.
+Wie viele Meter lang ist die Prager Burg ungefähr – laut Guinness das größte geschlossene Burgareal der Welt? | 570 | m | Sie ist rund 130 Meter breit. | Dreistellig. | Mehr als 500 Meter.
+In welchem Jahr wurde die Wartburg der Sage nach gegründet? | 1067 | | „Wart', Berg, du sollst mir eine Burg werden!“ | Im 11. Jahrhundert. | Ein Jahr nach der Schlacht von Hastings.
+In welchem Jahr wurde Schloss Sanssouci fertiggestellt? | 1747 | | „Sans souci“ heißt „ohne Sorge“. | Mitte des 18. Jahrhunderts. | Drei Jahre vor 1750.
+Wie viele Generationen gehört Burg Eltz schon derselben Familie ungefähr? | 33 | Generationen | Seit über 850 Jahren. | Zweistellig. | Mehr als 30.
+Auf welchem D-Mark-Schein war Burg Eltz abgebildet (Wert in Mark)? | 500 | DM | Auf der Rückseite des 500-Mark-Scheins. | Dreistellig. | Einer der größten Scheine.
