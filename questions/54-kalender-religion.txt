@@ -1,0 +1,36 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kalenderblatt
+@beschreibung: Zeitrechnung, Kalender und Weltreligionen
+@icon: 📅
+@reihenfolge: 54
+
+Wie viele Tage hatte ein Jahr im alten römischen Kalender von Romulus ungefähr? | 304 | Tage | Nur zehn Monate – der Winter wurde einfach nicht gezählt. | Dreistellig. | Weniger als 365.
+In welchem Jahr (v. Chr.) führte Julius Caesar den Julianischen Kalender ein? | 45 | v. Chr. | Ein Jahr vor seiner Ermordung. | Zweistellig. | Weniger als 50.
+In welchem Jahr wurde der Gregorianische Kalender eingeführt? | 1582 | | Auf den 4. Oktober folgte direkt der 15. Oktober. | Im 16. Jahrhundert. | Spätes 16. Jahrhundert.
+Wie viele Tage wurden bei der Einführung des Gregorianischen Kalenders 1582 übersprungen? | 10 | Tage | Auf den 4. folgte direkt der 15. Oktober. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr übernahm Russland den Gregorianischen Kalender? | 1918 | | Deshalb fand die „Oktoberrevolution“ nach unserem Kalender im November statt. | Nach der Revolution. | Im letzten Jahr des Ersten Weltkriegs.
+Wie viele Tage hat ein Jahr im islamischen Mondkalender ungefähr? | 354 | Tage | Deshalb wandert der Ramadan jedes Jahr um etwa elf Tage nach vorne. | Dreistellig. | Weniger als 365.
+Wie viele Tage dauert der Fastenmonat Ramadan ungefähr? | 30 | Tage | Je nach Mondsichtung 29 oder 30 Tage. | Eine runde Zahl. | Etwa ein Monat.
+Wie viele Tiere gibt es im chinesischen Tierkreis? | 12 | Tiere | Von der Ratte bis zum Schwein. | Zweistellig. | Ein Dutzend.
+Wie viele Sternzeichen gibt es in der westlichen Astrologie? | 12 | Sternzeichen | Vom Widder bis zu den Fischen. | Zweistellig. | Ein Dutzend.
+Wie viele Tage dauert ein Jahr auf der Erde genau gerechnet ungefähr? | 365,24 | Tage | Deshalb braucht es alle vier Jahre einen Schalttag. | Etwas mehr als 365. | Ein Vierteltag zu viel.
+Wie viele Schaltsekunden wurden seit 1972 ungefähr eingefügt? | 27 | Sekunden | Ab 2035 soll es keine neuen Schaltsekunden mehr geben. | Zweistellig. | Weniger als 30.
+Wie viele Christen gibt es ungefähr auf der Welt (in Milliarden)? | 2,4 | Milliarden | Die größte Religionsgemeinschaft der Welt. | Mehr als zwei Milliarden. | Weniger als 2,5 Milliarden.
+Wie viele Muslime gibt es ungefähr auf der Welt (in Milliarden)? | 2 | Milliarden | Die am schnellsten wachsende große Religion. | Einstellig, in Milliarden. | Etwa ein Viertel der Menschheit.
+Wie viele Hindus gibt es ungefähr auf der Welt (in Milliarden)? | 1,2 | Milliarden | Die allermeisten leben in Indien und Nepal. | Mehr als eine Milliarde. | Weniger als 1,5 Milliarden.
+Wie viele Buddhisten gibt es ungefähr auf der Welt (in Millionen)? | 500 | Millionen | Vor allem in Ost- und Südostasien. | Dreistellig. | Eine halbe Milliarde.
+Wie viele Juden gibt es ungefähr auf der Welt (in Millionen)? | 15,8 | Millionen | Rund die Hälfte lebt in Israel. | Mehr als 15 Millionen. | Weniger als 16 Millionen.
+Wie viel Prozent der Menschen in Deutschland gehören ungefähr einer der beiden großen christlichen Kirchen an (2024)? | 45 | % | 1990 waren es noch über 70 Prozent. | Weniger als die Hälfte. | Mehr als 40 Prozent.
+Wie viele Menschen traten 2023 in Deutschland ungefähr aus der katholischen Kirche aus (in Tausend)? | 400 | Tausend | Im Rekordjahr 2022 waren es über eine halbe Million. | Dreistellig, in Tausend. | Eine runde Zahl.
+Wie viele Päpste gab es ungefähr bisher (bis Leo XIV.)? | 267 | Päpste | Leo XIV. wurde 2025 gewählt – der erste Papst aus den USA. | Dreistellig. | Weniger als 300.
+In welchem Jahr wurde Leo XIV. zum Papst gewählt? | 2025 | | Er ist der erste Papst aus den USA. | Mitte der 2020er. | Nach dem Tod von Papst Franziskus.
+Wie viele Kardinäle wählen den Papst höchstens (unter 80 Jahren)? | 120 | Kardinäle | Die Regel stammt von Papst Paul VI. | Dreistellig. | Eine runde Zahl.
+Welche Mehrheit (in Prozent, gerundet) braucht ein Kandidat bei der Papstwahl? | 67 | % | Eine Zweidrittelmehrheit. | Zwei Drittel. | Mehr als die Hälfte.
+Wie viele Gebote stehen in der Bibel auf den Steintafeln? | 10 | Gebote | Laut der Bibel bekam Mose sie auf dem Berg Sinai. | Zweistellig. | Eine runde Zahl.
+Wie viele Apostel hatte Jesus? | 12 | Apostel | Nach dem Verrat des Judas wurde Matthias nachgewählt. | Zweistellig. | Ein Dutzend.
+Wie viele Tage war Noah laut Bibel mit der Arche auf der Flut unterwegs (Regen)? | 40 | Tage | 40 Tage und 40 Nächte regnete es. | Eine runde Zahl. | Zweistellig.
+Wie viele Säulen des Islam gibt es? | 5 | Säulen | Glaubensbekenntnis, Gebet, Almosen, Fasten und Pilgerfahrt. | Einstellig. | Weniger als sechs.
+Wie oft betet ein gläubiger Muslim täglich? | 5 | Mal | Zu festen Zeiten in Richtung Mekka. | Einstellig. | Weniger als sechs.
+Wie viele Arme hat die hinduistische Göttin Durga häufig in Darstellungen? | 10 | Arme | In jeder Hand hält sie eine Waffe. | Zweistellig. | Eine runde Zahl.
+Wie viele Kerzen hat ein jüdischer Chanukka-Leuchter? | 9 | Kerzen | Acht für die Festtage und eine zum Anzünden. | Einstellig. | Acht plus eine.
+Wie viele Tage dauert das jüdische Lichterfest Chanukka? | 8 | Tage | Jeden Abend wird eine Kerze mehr angezündet. | Einstellig. | Weniger als neun.
