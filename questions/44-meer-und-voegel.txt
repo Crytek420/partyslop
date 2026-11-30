@@ -1,0 +1,36 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Flossen & Federn
+@beschreibung: Meerestiere und Vögel in Zahlen
+@icon: 🐧
+@reihenfolge: 44
+
+Wie viele Arme hat ein Oktopus? | 8 | Arme | Zwei Drittel seiner Nervenzellen sitzen in den Armen. | Einstellig. | Steckt im Namen („okto“).
+Wie viele Arme (inklusive Fangarme) hat ein Kalmar? | 10 | Arme | Acht Arme und zwei lange Tentakel. | Zweistellig. | Zwei mehr als ein Oktopus.
+Wie viele Meter lang kann ein Riesenkalmar ungefähr werden? | 13 | m | Lebend wurde er erst 2004 zum ersten Mal fotografiert. | Zweistellig. | Mehr als zehn Meter.
+Wie viele Zentimeter Durchmesser hat das Auge eines Riesenkalmars ungefähr? | 27 | cm | Das größte Auge im Tierreich – so groß wie ein Fußball. | Zweistellig. | So groß wie ein Fußball.
+Wie viele Haiarten gibt es ungefähr? | 500 | Arten | Die meisten sind für Menschen völlig harmlos. | Dreistellig. | Eine runde Zahl.
+Wie viele Menschen sterben weltweit ungefähr pro Jahr durch Haiangriffe? | 6 | Menschen | Durch Kokosnüsse sterben angeblich mehr. | Einstellig. | Weniger als zehn.
+Wie viele Haie töten Menschen ungefähr pro Jahr (in Millionen)? | 100 | Millionen | Vor allem wegen der Flossen. | Dreistellig. | Eine runde Zahl.
+Wie viele Tonnen Krill frisst ein Blauwal ungefähr pro Tag? | 4 | Tonnen | Rund 40 Millionen winzige Krebse. | Einstellig. | Mehr als drei Tonnen.
+Wie viele Liter Blut hat ein Blauwal ungefähr? | 7000 | Liter | Sein Herz wiegt so viel wie ein erwachsener Mensch – oder mehr. | Vierstellig. | Mehr als 5.000 Liter.
+Wie viele Kilometer pro Stunde schwimmt der schnellste Fisch, der Fächerfisch, ungefähr? | 110 | km/h | Er kann seine riesige Rückenflosse wie ein Segel aufstellen. | Dreistellig. | Mehr als 100 km/h.
+Wie viele Eier legt ein Mondfisch ungefähr auf einmal (in Millionen)? | 300 | Millionen | Mehr als jedes andere Wirbeltier. | Dreistellig, in Millionen. | Eine runde Zahl.
+Wie viele Kilogramm wiegt ein ausgewachsener Mondfisch ungefähr? | 1000 | kg | Der schwerste Knochenfisch der Welt. | Vierstellig. | Eine Tonne.
+Wie viele Herzen hat ein Hai? | 1 | Herz | Im Gegensatz zum Oktopus mit drei. | Weniger als zwei. | Kleiner geht nicht.
+Wie viele Pinguinarten gibt es ungefähr? | 18 | Arten | Fast alle leben auf der Südhalbkugel. | Zweistellig. | Weniger als 20.
+Wie viele Zentimeter groß wird ein Kaiserpinguin ungefähr? | 120 | cm | Der größte Pinguin der Welt. | Dreistellig. | Mehr als ein Meter.
+Wie viele Meter tief kann ein Kaiserpinguin ungefähr tauchen? | 500 | m | Er hält dabei bis zu 20 Minuten die Luft an. | Dreistellig. | Eine runde Zahl.
+Bei wie viel Grad Celsius Kälte brüten Kaiserpinguine im antarktischen Winter teilweise? | -40 | °C | Die Männchen wärmen das Ei rund zwei Monate auf ihren Füßen. | Unter null. | Kälter als -30 Grad.
+Wie viele Tage brütet ein Kaiserpinguin-Männchen das Ei auf den Füßen ungefähr aus? | 65 | Tage | In dieser Zeit frisst es nichts. | Etwa zwei Monate. | Mehr als 60 Tage.
+Wie viele Vogelarten brüten ungefähr in Deutschland? | 300 | Arten | Am häufigsten sind Buchfink und Amsel. | Dreistellig. | Eine runde Zahl.
+Wie viele Brutpaare von Buchfinken gibt es ungefähr in Deutschland (in Millionen)? | 8 | Millionen | Der häufigste Brutvogel Deutschlands. | Einstellig, in Millionen. | Mehr als sieben Millionen.
+Wie viele Kilometer fliegen Störche aus Deutschland ungefähr bis in ihr Winterquartier in Afrika? | 10000 | km | Manche überwintern inzwischen schon in Spanien. | Fünfstellig. | Eine runde Zahl.
+Wie viele Meter Spannweite hat ein Wanderalbatros ungefähr? | 3,5 | m | Die größte Spannweite aller lebenden Vögel. | Mehr als drei Meter. | Weniger als vier Meter.
+Wie viele Jahre alt ist der älteste bekannte wilde Vogel, die Laysan-Albatros-Dame „Wisdom“ (Stand 2025)? | 74 | Jahre | Sie legte 2024 mit über 70 Jahren noch ein Ei. | Mehr als 70. | Weniger als 75.
+Wie viele Kilometer pro Stunde schnell fliegt eine Brieftaube ungefähr? | 70 | km/h | Sie findet aus Hunderten Kilometern Entfernung nach Hause. | Zweistellig. | Mehr als 60 km/h.
+Wie viele Federn hat ein Kolibri ungefähr? | 1000 | Federn | Die wenigsten von allen Vögeln. | Vierstellig. | Eine runde Zahl.
+Wie viele Gramm wiegt der kleinste Vogel der Welt, die Bienenelfe, ungefähr? | 2 | g | Etwa so viel wie eine Büroklammer. | Einstellig. | Weniger als drei Gramm.
+Wie viele Monate kann ein Mauersegler ununterbrochen in der Luft bleiben? | 10 | Monate | Er frisst, trinkt und schläft im Flug. | Zweistellig. | Fast ein Jahr.
+Wie viele Mal pro Sekunde kann ein Specht mit dem Schnabel klopfen? | 20 | Mal | Sein Gehirn ist durch einen speziellen Schädel geschützt. | Zweistellig. | Eine runde Zahl.
+Wie viele Eier legt ein Kuckuck ungefähr pro Jahr in fremde Nester? | 20 | Eier | Jedes in ein anderes Nest. | Zweistellig. | Eine runde Zahl.
+Wie viele Tauben leben ungefähr in Berlin? | 10000 | Tauben | Schätzungen schwanken stark. | Fünfstellig. | Eine runde Zahl.
