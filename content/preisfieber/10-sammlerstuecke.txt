@@ -1,0 +1,16 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Auktionspreise inklusive Aufgeld, gerundet.
+@titel: Sammlerstücke
+@beschreibung: Briefmarken, Münzen, Uhren und andere Rekorde
+@icon: 🏺
+@reihenfolge: 10
+Die Briefmarke „British Guiana 1c magenta“ (Auktion 2021) | 8,3 | Mio. $ | Die teuerste Briefmarke der Welt – es gibt nur ein einziges Exemplar.
+Eine 20-Dollar-Goldmünze „Double Eagle“ von 1933 (Auktion 2021) | 18,9 | Mio. $ | Die teuerste je versteigerte Münze.
+Das „Bay Psalm Book“, das erste in Nordamerika gedruckte Buch (Auktion 2013) | 14,2 | Mio. $ | Gedruckt im Jahr 1640.
+Die Uhr „Patek Philippe Grandmaster Chime“ (Auktion 2019) | 31 | Mio. CHF | Die teuerste je versteigerte Armbanduhr.
+Die allererste Birkin-Tasche von Hermès (Auktion 2025) | 8,6 | Mio. € | Sie gehörte der Sängerin und Schauspielerin Jane Birkin.
+Eine Flasche Romanée-Conti von 1945 (Auktion 2018) | 558000 | $ | Die teuerste je versteigerte Flasche Wein.
+Steve Jobs' handgeschriebene Bewerbung von 1973 (Auktion 2022) | 343000 | $ | Darin gab er „Computer“ als Fähigkeit an – ohne Telefonnummer.
+Ein Brief von Albert Einstein mit der Formel E = mc² (Auktion 2021) | 1,2 | Mio. $ | Er schrieb ihn 1946 an einen Physiker.
+Eine Gitarre von Jimi Hendrix … nein: Eine Gitarre von David Gilmour („Black Strat“, Auktion 2019) | 3,975 | Mio. $ | Der Erlös ging an eine Klimaschutzorganisation.
+Ein Original-Apple-1-Computer (Auktion 2014) | 905000 | $ | Steve Wozniak hatte ihn von Hand gebaut.
