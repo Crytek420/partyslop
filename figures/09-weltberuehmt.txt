@@ -1,0 +1,480 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Weltberühmt
+@beschreibung: Noch mehr Stars, Legenden und Köpfe der Geschichte
+@icon: 🌟
+@reihenfolge: 9
+
+= Julius Caesar
+auch: Caesar, Cäsar
+- Ich wurde einmal von Piraten entführt und forderte, dass sie mehr Lösegeld verlangen.
+- Nach mir ist ein Monat benannt.
+- Ich überschritt mit meinem Heer einen kleinen Fluss namens Rubikon.
+- „Ich kam, ich sah, ich siegte.“
+- An den Iden des März wurde ich im Senat erstochen – auch von Brutus.
+
+= Karl der Große
+wiki: en:Charlemagne
+auch: Charlemagne, Karl
+- Ich konnte angeblich kaum schreiben, obwohl ich Bildung sehr förderte.
+- Meine Lieblingspfalz lag in Aachen, wo ich auch begraben bin.
+- Ich gelte als „Vater Europas“.
+- Am Weihnachtstag des Jahres 800 krönte mich der Papst in Rom.
+- Ich war König der Franken und wurde Kaiser.
+
+= Martin Luther
+auch: Luther
+- Auf der Wartburg lebte ich eine Zeit lang unter dem Namen „Junker Jörg“.
+- Ich heiratete eine ehemalige Nonne namens Katharina.
+- Ich übersetzte die Bibel ins Deutsche.
+- 1517 veröffentlichte ich 95 Thesen gegen den Ablasshandel.
+- Nach mir ist eine evangelische Kirche benannt.
+
+= Jeanne d'Arc
+wiki: en:Joan of Arc
+auch: Johanna von Orléans, Jeanne d Arc, Johanna
+- Ich war die Tochter eines Bauern aus Lothringen.
+- Ich hörte als Jugendliche Stimmen von Heiligen.
+- Ich führte das französische Heer im Hundertjährigen Krieg.
+- 1431 wurde ich in Rouen als Ketzerin verbrannt.
+- Man nennt mich auch „die Jungfrau von Orléans“.
+
+= Abraham Lincoln
+auch: Lincoln
+- Ich war zeitweise Ringer und wurde in nur einer von rund 300 Kämpfen besiegt.
+- Ich bin in einer Blockhütte in Kentucky aufgewachsen.
+- Mein Gesicht ist auf dem 5-Dollar-Schein und am Mount Rushmore.
+- Ich schaffte die Sklaverei in den USA ab.
+- Ich war der 16. Präsident der USA und wurde 1865 in einem Theater erschossen.
+
+= Winston Churchill
+auch: Churchill
+- Ich bekam 1953 den Nobelpreis für Literatur.
+- Zigarren gehörten zu meinem Markenzeichen.
+- Ich versprach meinem Volk „Blut, Mühe, Tränen und Schweiß“.
+- Im Zweiten Weltkrieg führte ich Großbritannien gegen Hitler.
+- Ich war britischer Premierminister.
+
+= John F. Kennedy
+auch: Kennedy, JFK
+- Im Zweiten Weltkrieg rettete ich die Crew meines versenkten Schnellboots.
+- Meine Frau Jacqueline war eine Stilikone.
+- 1963 sagte ich in Berlin einen Satz auf Deutsch, den jeder kennt.
+- „Ich bin ein Berliner.“
+- Ich war US-Präsident und wurde 1963 in Dallas erschossen.
+
+= Willy Brandt
+auch: Brandt
+- Mein Geburtsname war Herbert Frahm.
+- Ich war Regierender Bürgermeister von West-Berlin, als die Mauer gebaut wurde.
+- 1970 kniete ich vor dem Denkmal des Warschauer Ghettos nieder.
+- Ich bekam für meine Ostpolitik den Friedensnobelpreis.
+- Ich war der erste SPD-Bundeskanzler.
+
+= Nelson Mandela
+auch: Mandela, Madiba
+- Mein Clanname, mit dem mich viele liebevoll ansprechen, lautet Madiba.
+- Ich habe Jura studiert.
+- 27 Jahre lang saß ich im Gefängnis, viele davon auf Robben Island.
+- Ich kämpfte gegen die Apartheid.
+- Ich wurde 1994 der erste schwarze Präsident Südafrikas.
+
+= Mutter Teresa
+wiki: en:Mother Teresa
+auch: Mutter Theresa, Teresa
+- Ich wurde in Skopje geboren und hieß eigentlich Anjezë Gonxhe Bojaxhiu.
+- Ich trug einen weißen Sari mit blauen Streifen.
+- Ich gründete den Orden der Missionarinnen der Nächstenliebe.
+- 1979 bekam ich den Friedensnobelpreis.
+- Ich kümmerte mich in Kalkutta um die Ärmsten der Armen.
+
+= Papst Franziskus
+wiki: en:Pope Francis
+auch: Franziskus, Jorge Mario Bergoglio, Bergoglio
+- Als junger Mann arbeitete ich unter anderem als Türsteher.
+- Ich bin großer Fan des Fußballclubs San Lorenzo.
+- Ich war der erste Jesuit in meinem Amt.
+- Ich stammte aus Buenos Aires.
+- Ich war von 2013 bis 2025 Papst.
+
+= Coco Chanel
+auch: Chanel, Gabrielle Chanel
+- Ich bin in einem Waisenhaus aufgewachsen.
+- Ich machte das „kleine Schwarze“ berühmt.
+- Ein Parfum von mir trägt nur eine Nummer.
+- „Nr. 5“ ist weltberühmt.
+- Ich bin eine französische Modeschöpferin – mein Logo besteht aus zwei C.
+
+= Walt Disney
+auch: Disney
+- Ich wurde in Chicago geboren und war im Ersten Weltkrieg Krankenwagenfahrer.
+- Ich habe mehr Oscars gewonnen als jeder andere Mensch.
+- Ich sprach anfangs selbst die Stimme meiner berühmtesten Figur.
+- 1955 eröffnete ich einen Freizeitpark in Kalifornien.
+- Ich erfand Micky Maus.
+
+= Albert Schweitzer
+auch: Schweitzer
+- Ich war Theologe, Organist und Arzt zugleich.
+- Ich gründete ein Krankenhaus in Lambaréné im heutigen Gabun.
+- Ich sprach von der „Ehrfurcht vor dem Leben“.
+- Ich bekam 1952 den Friedensnobelpreis.
+- Ich war der „Urwalddoktor“ aus dem Elsass.
+
+= Pablo Picasso
+auch: Picasso
+- Mein vollständiger Name hat über ein Dutzend Vornamen.
+- Ich hatte eine „Blaue Periode“ und eine „Rosa Periode“.
+- Mein Bild „Guernica“ zeigt die Schrecken des Krieges.
+- Ich gelte als Mitbegründer des Kubismus.
+- Ich war ein spanischer Maler und bin in Málaga geboren.
+
+= Salvador Dalí
+auch: Dali, Dalí
+- Ich hielt einmal einen Vortrag im Taucheranzug und wäre darin fast erstickt.
+- Mein Schnurrbart war nach oben gezwirbelt.
+- Ich malte zerfließende Uhren.
+- Ich gehöre zu den bekanntesten Surrealisten.
+- Ich war ein spanischer Maler aus Katalonien.
+
+= Andy Warhol
+auch: Warhol
+- Ich hatte eine silberne Perücke.
+- Mein Atelier hieß „The Factory“.
+- Ich sagte: In Zukunft wird jeder 15 Minuten berühmt sein.
+- Ich malte Suppendosen und Marilyn Monroe in bunten Farben.
+- Ich war der König der Pop-Art.
+
+= Albrecht Dürer
+auch: Dürer, Duerer
+- Ich habe mich selbst gemalt, als wäre ich Jesus.
+- Ich lebte in Nürnberg.
+- Mein Hase ist berühmter als viele Könige.
+- Meine „Betenden Hände“ hängen in vielen Wohnzimmern.
+- Ich war der berühmteste deutsche Maler der Renaissance.
+
+= Friedrich Schiller
+auch: Schiller
+- Ich habe Medizin studiert und war Regimentsarzt.
+- Ich floh aus Württemberg, nachdem der Herzog mir das Schreiben verbot.
+- Ich schrieb die Worte der Europahymne.
+- Ich schrieb „Die Räuber“ und „Wilhelm Tell“.
+- Ich war Goethes Freund in Weimar.
+
+= Anne Frank
+auch: Frank
+- Ich wurde in Frankfurt am Main geboren.
+- Zu meinem 13. Geburtstag bekam ich ein rot-weiß kariertes Büchlein.
+- Ich lebte mit meiner Familie zwei Jahre im Hinterhaus in Amsterdam versteckt.
+- Ich starb 1945 im KZ Bergen-Belsen.
+- Mein Tagebuch wurde weltberühmt.
+
+= Sophie Scholl
+auch: Scholl
+- Ich studierte Biologie und Philosophie in München.
+- Ich gehörte zur „Weißen Rose“.
+- Mit meinem Bruder verteilte ich Flugblätter in der Universität.
+- 1943 wurden wir von den Nazis hingerichtet.
+- Viele Schulen in Deutschland tragen meinen Namen.
+
+= Otto von Bismarck
+auch: Bismarck
+- Ich führte Kranken-, Unfall- und Rentenversicherung ein.
+- Man nannte mich den „Eisernen Kanzler“.
+- Nach mir sind ein Hering und viele Türme benannt.
+- Ich gründete 1871 das Deutsche Reich mit.
+- Ich war der erste Reichskanzler.
+
+= Marlene Dietrich
+auch: Dietrich
+- Ich wurde in Berlin-Schöneberg geboren.
+- Im Zweiten Weltkrieg sang ich für amerikanische Soldaten.
+- Ich trug Hosenanzüge, als das für Frauen noch ein Skandal war.
+- Mein Durchbruch war „Der blaue Engel“.
+- Ich sang „Ich bin von Kopf bis Fuß auf Liebe eingestellt“.
+
+= Romy Schneider
+auch: Schneider
+- Ich wurde in Wien geboren.
+- Ich spielte später vor allem in französischen Filmen.
+- Meine Mutter war ebenfalls Schauspielerin und spielte meine Mutter im Film.
+- Ich war mit Alain Delon verlobt.
+- Ich wurde als „Sissi“ berühmt.
+
+= Heinz Rühmann
+auch: Rühmann
+- Ich war auch leidenschaftlicher Pilot.
+- Ich spielte den Hauptmann von Köpenick.
+- Ich sang „Ein Freund, ein guter Freund“.
+- Ich spielte „Pater Brown“.
+- Mein berühmtester Film ist „Die Feuerzangenbowle“.
+
+= Bruce Lee
+auch: Lee
+- Ich wurde in San Francisco geboren, wuchs aber in Hongkong auf.
+- Ich entwickelte eine eigene Kampfkunst namens Jeet Kune Do.
+- Ich sagte: „Sei wie Wasser, mein Freund.“
+- Ich starb 1973 mit nur 32 Jahren.
+- Ich bin der berühmteste Kung-Fu-Star der Filmgeschichte.
+
+= Jackie Chan
+auch: Chan
+- Ich war Stuntman in Bruce-Lee-Filmen.
+- Ich habe mir bei Stunts fast jeden Knochen gebrochen.
+- Im Abspann meiner Filme zeigt man die misslungenen Szenen.
+- Ich drehte „Rush Hour“ mit Chris Tucker.
+- Ich bin Actionstar aus Hongkong und mache meine Stunts selbst.
+
+= Sylvester Stallone
+auch: Stallone, Sly
+- Durch eine Komplikation bei der Geburt ist eine Seite meines Gesichts teilweise gelähmt.
+- Das Drehbuch zu meinem Durchbruch schrieb ich selbst in drei Tagen.
+- Ich spielte einen Vietnam-Veteranen namens John.
+- Ich bin „Rambo“.
+- Als Boxer „Rocky“ lief ich die Treppen in Philadelphia hoch.
+
+= Dwayne Johnson
+auch: The Rock, Johnson
+- Ich spielte in der Uni American Football, bevor mich eine Verletzung stoppte.
+- Ich bin in der Familie eines Wrestlers aufgewachsen.
+- Ich sprach den Halbgott Maui in „Vaiana“.
+- Mein Spitzname ist ein Gestein.
+- Ich war Wrestler und bin heute einer der bestbezahlten Schauspieler.
+
+= Brad Pitt
+auch: Pitt
+- Ich jobbte früher als Hühnchen-Maskottchen vor einem Restaurant.
+- Für „Once Upon a Time in Hollywood“ bekam ich einen Oscar.
+- Ich war mit Jennifer Aniston verheiratet.
+- Ich spielte Tyler Durden in „Fight Club“.
+- Mit Angelina Jolie nannte man uns „Brangelina“.
+
+= Angelina Jolie
+auch: Jolie
+- Mein Vater ist der Schauspieler Jon Voight.
+- Ich ließ mir vorsorglich die Brüste abnehmen und machte das öffentlich.
+- Ich spielte die böse Fee „Maleficent“.
+- Ich wurde als Lara Croft berühmt.
+- Mit Brad Pitt war ich als „Brangelina“ bekannt.
+
+= Meryl Streep
+auch: Streep
+- Ich habe mehr Oscar-Nominierungen als jeder andere Schauspieler.
+- Ich spielte Margaret Thatcher.
+- In „Mamma Mia!“ sang ich ABBA-Songs.
+- Ich spielte die gefürchtete Chefredakteurin Miranda Priestly.
+- „Der Teufel trägt Prada“.
+
+= Morgan Freeman
+auch: Freeman
+- Ich wurde erst mit über 50 Jahren richtig berühmt.
+- Ich habe Nelson Mandela gespielt.
+- Ich spielte sogar Gott.
+- Meine Stimme erzählt viele Dokumentationen.
+- Ich spielte den Häftling Red in „Die Verurteilten“.
+
+= Robin Williams
+auch: Williams
+- Ich spielte einen Außerirdischen namens Mork.
+- Ich sprach den Dschinni in Disneys „Aladdin“.
+- Ich spielte einen Lehrer, der „Carpe Diem“ predigt.
+- Ich verkleidete mich in einem Film als Kindermädchen.
+- „Mrs. Doubtfire“ war ich.
+
+= Jim Carrey
+auch: Carrey
+- Ich lebte als Teenager mit meiner Familie zeitweise in einem Kleinbus.
+- Mein Gesicht ist berühmt für seine Grimassen.
+- Ich spielte einen Mann, dessen Leben eine Fernsehshow ist.
+- Ich trug eine grüne Maske.
+- Ich war „Ace Ventura“, der Tierdetektiv.
+
+= Charlie Sheen
+auch: Sheen
+- Mein Vater ist Martin Sheen.
+- Mein Geburtsname ist Carlos Estévez.
+- Ich spielte in „Platoon“ und „Wall Street“.
+- In einer Sitcom spielte ich einen Jingle-Komponisten mit Strandhaus.
+- „Two and a Half Men“ war meine Serie – bis zu meinem Rauswurf.
+
+= Elton John
+auch: Elton
+- Mein Geburtsname ist Reginald Dwight.
+- Ich trage gern riesige, schrille Brillen.
+- Ich habe die Musik für „Der König der Löwen“ geschrieben.
+- „Candle in the Wind“ sang ich für Prinzessin Diana neu.
+- Ich bin ein britischer Sänger am Klavier.
+
+= David Bowie
+auch: Bowie
+- Meine Pupillen waren nach einem Schlag unterschiedlich groß.
+- Ich nahm in Berlin drei Alben auf.
+- Eine meiner Kunstfiguren hieß Ziggy Stardust.
+- Ich sang „Heroes“ – auch an der Berliner Mauer.
+- Ich sang „Space Oddity“ über Major Tom.
+
+= Bob Marley
+auch: Marley
+- Ich hatte einen weißen Vater und eine jamaikanische Mutter.
+- Ich trug Dreadlocks und war Rastafari.
+- Meine Band hieß „The Wailers“.
+- Ich sang „No Woman, No Cry“.
+- Ich bin der König des Reggae.
+
+= Kurt Cobain
+auch: Cobain
+- Ich wuchs in Aberdeen im US-Bundesstaat Washington auf.
+- Meine Frau war Courtney Love.
+- Auf meinem berühmtesten Albumcover schwimmt ein Baby nach einem Dollar.
+- Ich starb mit 27 Jahren.
+- Ich war Sänger von Nirvana.
+
+= Whitney Houston
+auch: Houston
+- Meine Cousine war Dionne Warwick.
+- Ich spielte neben Kevin Costner in „Bodyguard“.
+- Mein größter Hit war ein Lied von Dolly Parton.
+- Ich sang „I Will Always Love You“.
+- Ich war eine der erfolgreichsten Sängerinnen aller Zeiten und starb 2012.
+
+= Tina Turner
+auch: Turner
+- Mein Geburtsname ist Anna Mae Bullock.
+- Ich lebte zuletzt am Zürichsee in der Schweiz.
+- Mit meinem Ex-Mann Ike stand ich jahrelang auf der Bühne.
+- Ich sang „The Best“ – das Lied lief ständig im Fernsehen.
+- Man nannte mich die „Queen of Rock 'n' Roll“.
+
+= Shakira
+- In „Zoomania“ sprach ich die Popsängerin Gazelle.
+- Ich komme aus Barranquilla in Kolumbien.
+- Ich war lange mit dem Fußballer Gerard Piqué zusammen.
+- Ich sang den WM-Song „Waka Waka“.
+- „Hips Don't Lie“.
+
+= Justin Bieber
+auch: Bieber
+- Ich komme aus Kanada.
+- Ich wurde durch YouTube-Videos entdeckt.
+- Meine Fans nennen sich „Beliebers“.
+- Ich bin mit Hailey Baldwin verheiratet.
+- Mein erster großer Hit hieß „Baby“.
+
+= Billie Eilish
+auch: Eilish
+- Mein Bruder Finneas produziert meine Musik.
+- Ich trug lange extrem weite Kleidung.
+- Ich habe einen Bond-Song gesungen.
+- Ich habe schon zwei Oscars gewonnen, unter anderem für einen Barbie-Song.
+- Mein Hit „bad guy“ machte mich als Teenager weltberühmt.
+
+= Herbert Grönemeyer
+auch: Grönemeyer
+- Ich spielte den Leutnant Werner in „Das Boot“.
+- Ich bin in Bochum aufgewachsen.
+- Ich sang „Mensch“ nach dem Tod meiner Frau.
+- Ich fragte: „Wann ist ein Mann ein Mann?“
+- Ich sang „Männer“ und „Bochum“.
+
+= Peter Maffay
+auch: Maffay
+- Ich wurde in Rumänien geboren.
+- Ich habe einen kleinen grünen Drachen erfunden.
+- Mein Drache heißt Tabaluga.
+- Ich sang „Über sieben Brücken musst du gehn“.
+- Mein erster Hit war „Du“.
+
+= Udo Jürgens
+auch: Jürgens
+- Ich habe den Eurovision Song Contest 1966 für Österreich gewonnen.
+- Am Ende meiner Konzerte trug ich einen Bademantel.
+- Ich sang über das Leben mit 66 Jahren.
+- „Griechischer Wein“ ist einer meiner Hits.
+- „Mit 66 Jahren, da fängt das Leben an.“
+
+= Roland Kaiser
+auch: Kaiser
+- Ich wurde in Berlin geboren und wuchs bei einer Pflegemutter auf.
+- Ich hatte eine Lungentransplantation.
+- Ich sang ein Duett mit Maite Kelly: „Warum hast du nicht nein gesagt“.
+- Mein Hit „Santa Maria“ ist ein Partyklassiker.
+- Man nennt mich den „Kaiser“ des Schlagers.
+
+= Jürgen Klopp
+auch: Klopp, Kloppo
+- Ich spielte meine ganze Profikarriere bei Mainz 05.
+- Ich bezeichnete mich als „The Normal One“.
+- Mit Dortmund wurde ich zweimal Meister.
+- Ich gewann mit Liverpool die Champions League und die Meisterschaft.
+- Ich bin ein Fußballtrainer mit breitem Grinsen und Baseballcap.
+
+= Thomas Müller
+auch: Müller
+- Ich wuchs in Pähl in Oberbayern auf.
+- Ich nenne mich selbst einen „Raumdeuter“.
+- Bei der WM 2010 wurde ich Torschützenkönig.
+- Ich spielte über 20 Jahre lang für denselben Verein.
+- Ich war ein Urgestein des FC Bayern München und Weltmeister 2014.
+
+= Manuel Neuer
+auch: Neuer
+- Ich bin in Gelsenkirchen geboren und spielte für Schalke.
+- Ich spiele oft weit vor meinem Tor, wie ein Libero.
+- Ich wurde 2014 Weltmeister.
+- Ich war lange Kapitän der Nationalmannschaft.
+- Ich bin Torwart des FC Bayern.
+
+= Boris Becker
+auch: Becker, Bum-Bum-Boris
+- Ich komme aus Leimen bei Heidelberg.
+- Man nannte mich „Bum-Bum-Boris“.
+- 2022 saß ich in London im Gefängnis.
+- Ich gewann dreimal Wimbledon.
+- Mit 17 war ich der jüngste Wimbledonsieger aller Zeiten.
+
+= Sebastian Vettel
+auch: Vettel
+- Ich komme aus Heppenheim.
+- Ich gab meinen Rennautos Frauennamen.
+- Ich fuhr für Red Bull, Ferrari und Aston Martin.
+- Ich setzte mich auch nach meiner Karriere für den Klimaschutz ein.
+- Ich wurde viermal in Folge Formel-1-Weltmeister.
+
+= Serena Williams
+auch: Williams
+- Meine Schwester ist ebenfalls eine Tennislegende.
+- Ich gewann ein Grand-Slam-Turnier, während ich schwanger war.
+- Ich gewann 23 Grand-Slam-Titel im Einzel.
+- Ich bin mit dem Reddit-Gründer Alexis Ohanian verheiratet.
+- Ich bin eine der besten Tennisspielerinnen aller Zeiten – meine Schwester heißt Venus.
+
+= Michael Phelps
+auch: Phelps
+- Als Kind wurde bei mir ADHS diagnostiziert.
+- Meine Armspannweite ist größer als meine Körpergröße.
+- Man nannte mich den „Baltimore Bullet“.
+- 2008 gewann ich acht Goldmedaillen bei einem Spiel.
+- Ich bin der erfolgreichste Olympionike aller Zeiten.
+
+= Mark Twain
+auch: Twain, Samuel Clemens
+- Mein echter Name war Samuel Langhorne Clemens.
+- Ich arbeitete als Lotse auf dem Mississippi.
+- Mein Pseudonym ist ein Ruf der Flusslotsen.
+- Ich schrieb „Die Abenteuer des Huckleberry Finn“.
+- Ich schrieb „Tom Sawyer“.
+
+= J. K. Rowling
+auch: Rowling, Joanne K. Rowling, JK Rowling
+- Ich hatte die Idee zu meiner berühmtesten Figur in einem verspäteten Zug.
+- Meine ersten Manuskripte wurden von zwölf Verlagen abgelehnt.
+- Ich schrieb Krimis unter dem Namen Robert Galbraith.
+- Ich lebe in Edinburgh.
+- Ich habe Harry Potter erfunden.
+
+= Astrid Lindgren
+auch: Lindgren
+- Ich arbeitete als Sekretärin, bevor ich berühmt wurde.
+- Meine berühmteste Figur erfand ich für meine kranke Tochter.
+- Ich schrieb über „Die Kinder aus Bullerbü“.
+- Michel aus Lönneberga stammt von mir.
+- Ich erfand Pippi Langstrumpf.
