@@ -1,0 +1,27 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Mathe-Magie
+@beschreibung: Zahlen, Formen und Rätsel der Mathematik
+@icon: 📐
+@reihenfolge: 92
+
+Wie lautet die kleinste Primzahl? | 2 | | Sie ist auch die einzige gerade Primzahl. | Einstellig. | Weniger als drei.
+Wie viele platonische Körper gibt es? | 5 | Körper | Tetraeder, Würfel, Oktaeder, Dodekaeder und Ikosaeder. | Einstellig. | Eine Hand voll.
+Wie viele Flächen hat ein klassischer Fußball (Fünf- und Sechsecke zusammen)? | 32 | Flächen | Zwölf Fünfecke und 20 Sechsecke. | Zweistellig. | Mehr als 30.
+Welche Zahl ist die nächste in der Fibonacci-Folge 1, 1, 2, 3, 5, 8, 13, …? | 21 | | Jede Zahl ist die Summe der beiden davor. | Zweistellig. | Mehr als 20.
+Was ist 0! (null Fakultät)? | 1 | | Klingt komisch, ist aber per Definition so. | Einstellig. | Nicht null.
+Was ist 5! (fünf Fakultät)? | 120 | | 1 · 2 · 3 · 4 · 5. | Dreistellig. | Mehr als 100.
+Wie viele Stellen hat die Zahl der Möglichkeiten, 52 Spielkarten anzuordnen? | 68 | Stellen | Eine Zahl mit 68 Stellen – jede gut gemischte Reihenfolge gab es vermutlich noch nie. | Zweistellig. | Weniger als 70.
+Wie viele Farben braucht man höchstens, um jede Landkarte so einzufärben, dass Nachbarländer verschieden sind? | 4 | Farben | Der Vierfarbensatz wurde 1976 mit Computerhilfe bewiesen. | Einstellig. | Weniger als fünf.
+Wie viele Millennium-Probleme der Mathematik gibt es? | 7 | Probleme | Für jedes ist eine Million Dollar ausgesetzt – nur eines ist gelöst. | Einstellig. | Mehr als sechs.
+Wie hoch ist das Preisgeld für die Lösung eines Millennium-Problems (in Millionen Dollar)? | 1 | Million $ | Grigori Perelman lehnte es ab. | Einstellig. | Weniger als zwei.
+Wie viel ist die Eulersche Zahl e, auf zwei Nachkommastellen gerundet? | 2,72 | | Sie steckt im Zinseszins und in jedem natürlichen Wachstum. | Mehr als zweieinhalb. | Weniger als drei.
+Wie viele Flächen hat ein Dodekaeder? | 12 | Flächen | Alles regelmäßige Fünfecke. | Zweistellig. | Ein Dutzend.
+Wie viele Teiler hat die Zahl 12 (inklusive 1 und 12)? | 6 | Teiler | 1, 2, 3, 4, 6 und 12. | Einstellig. | Mehr als fünf.
+Welche ist die kleinste vollkommene Zahl (Summe ihrer echten Teiler)? | 6 | | 1 + 2 + 3 ergibt wieder die Zahl selbst. | Einstellig. | Mehr als fünf.
+Welche ist die zweitkleinste vollkommene Zahl? | 28 | | 1 + 2 + 4 + 7 + 14. | Zweistellig. | Weniger als 30.
+Wie viele Quadratzahlen gibt es von 1 bis 100 (einschließlich)? | 10 | Quadratzahlen | Von 1 · 1 bis 10 · 10. | Zweistellig. | Eine runde Zahl.
+Was ist die Quersumme von 999? | 27 | | Ein Vielfaches von neun. | Zweistellig. | Weniger als 30.
+Welche ist die kleinste Zahl, die sich auf zwei Arten als Summe zweier Kubikzahlen schreiben lässt (Taxi-Zahl)? | 1729 | | Der Mathematiker Ramanujan erkannte das sofort an einer Taxinummer. | Vierstellig. | Weniger als 2.000.
+Mit wie vielen Nachkommastellen von Pi rechnet die NASA für Raumfahrtberechnungen? | 15 | Stellen | Das reicht für Flüge durchs ganze Sonnensystem. | Zweistellig. | Mehr als zwölf.
+Wie viel Prozent sind ein Achtel? | 12,5 | % | Die Hälfte von einem Viertel. | Mehr als zwölf. | Weniger als 13.
+Wie viele Ecken hat ein Ikosaeder? | 12 | Ecken | Dazu 20 Flächen und 30 Kanten. | Zweistellig. | Ein Dutzend.
