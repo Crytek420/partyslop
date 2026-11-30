@@ -1,0 +1,36 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kopfrechnen
+@beschreibung: Schnell geschätzt oder genau gerechnet – ohne Taschenrechner!
+@icon: ➗
+@reihenfolge: 58
+
+Wie viel ist 17 × 23? | 391 | | Trick: 20 × 20 = 400, minus 3 × 3 = 9. | Knapp unter 400. | Dreistellig.
+Wie viel ist 25 × 48? | 1200 | | Trick: 25 × 4 = 100, also 100 × 12. | Vierstellig. | Eine runde Zahl.
+Wie viel ist 99 × 99? | 9801 | | Trick: 100 × 99 minus 99. | Knapp unter 10.000. | Vierstellig.
+Wie viel ist 12 × 12 × 12? | 1728 | | Ein „Gros“ mal zwölf – ein „Großgros“. | Vierstellig. | Weniger als 2.000.
+Wie viel ist 2 hoch 16? | 65536 | | So viele Werte passen in zwei Byte. | Fünfstellig. | Mehr als 60.000.
+Wie viel ist die Quadratwurzel aus 1.444? | 38 | | 38 × 38 = 1.444. | Zweistellig. | Weniger als 40.
+Wie viel ist 15 Prozent von 240? | 36 | | 10 % sind 24, 5 % sind 12. | Zweistellig. | Weniger als 40.
+Wie viel sind 19 Prozent Mehrwertsteuer auf 250 Euro? | 47,5 | € | Der Bruttopreis wäre dann 297,50 Euro. | Weniger als 50. | Mehr als 45.
+Wie viele Sekunden hat ein Tag mit 25 Stunden (Zeitumstellung im Herbst)? | 90000 | Sekunden | Ein normaler Tag hat 86.400 Sekunden. | Fünfstellig. | Eine runde Zahl.
+Wie viele Minuten sind 3,75 Stunden? | 225 | Minuten | Drei Stunden und 45 Minuten. | Dreistellig. | Mehr als 200.
+Wie viele Tage alt ist man ungefähr an seinem 30. Geburtstag? | 10957 | Tage | Mit sieben bis acht Schalttagen. | Fünfstellig. | Knapp unter 11.000.
+Wie viele Stunden hat ein Monat mit 30 Tagen? | 720 | Stunden | 30 × 24. | Dreistellig. | Mehr als 700.
+Wie viele Kilometer fährt ein Auto mit 120 km/h in 25 Minuten? | 50 | km | 120 km pro Stunde sind 2 km pro Minute. | Zweistellig. | Eine runde Zahl.
+Wie viele Minuten braucht man für 10 Kilometer mit 6 Minuten pro Kilometer? | 60 | Minuten | Genau eine Stunde. | Zweistellig. | Eine runde Zahl.
+Wie viele Euro sind 100 Euro nach zwei Jahren mit 5 Prozent Zinsen (Zinseszins)? | 110,25 | € | Im zweiten Jahr gibt es Zinsen auf die Zinsen. | Etwas mehr als 110. | Weniger als 111.
+Wie viele Jahre dauert es ungefähr, bis sich Geld bei 7 Prozent Zinsen verdoppelt? | 10 | Jahre | Faustregel: 72 geteilt durch den Zinssatz. | Zweistellig. | Eine runde Zahl.
+Wie viele Händedrücke gibt es, wenn sich zehn Personen gegenseitig je einmal die Hand geben? | 45 | Händedrücke | 10 × 9 ÷ 2. | Zweistellig. | Weniger als 50.
+Wie viele Spiele gibt es in einer Liga mit 18 Teams (Hin- und Rückrunde)? | 306 | Spiele | So viele Partien hat eine Bundesliga-Saison. | Dreistellig. | Mehr als 300.
+Wie viele Möglichkeiten gibt es, vier verschiedene Bücher nebeneinander ins Regal zu stellen? | 24 | Möglichkeiten | 4 × 3 × 2 × 1. | Zweistellig. | Zwei Dutzend.
+Wie viele Möglichkeiten gibt es, 10 Personen in einer Reihe aufzustellen (in Millionen)? | 3,6 | Millionen | 10! = 3.628.800. | Mehr als drei Millionen. | Weniger als vier Millionen.
+Wie viele Personen braucht man mindestens, damit zwei mit über 50 Prozent Wahrscheinlichkeit am selben Tag Geburtstag haben? | 23 | Personen | Das Geburtstagsparadoxon – die meisten schätzen viel zu hoch. | Zweistellig. | Weniger als 30.
+Wie hoch ist die Wahrscheinlichkeit, mit zwei Würfeln eine Doppelsechs zu werfen (in Prozent)? | 2,78 | % | Eins zu 36. | Weniger als drei Prozent. | Mehr als zwei Prozent.
+Wie hoch ist die Wahrscheinlichkeit, beim Münzwurf fünfmal hintereinander Kopf zu werfen (in Prozent)? | 3,125 | % | Eins zu 32. | Weniger als vier Prozent. | Mehr als drei Prozent.
+Wie viele Quadratmeter hat ein Fußballfeld (105 × 68 Meter)? | 7140 | m² | Etwa ein Hektar ist 10.000 m². | Vierstellig. | Mehr als 7.000.
+Wie viele Liter passen in einen Würfel mit einem Meter Kantenlänge? | 1000 | Liter | Ein Liter ist ein Kubikdezimeter. | Vierstellig. | Eine runde Zahl.
+Wie viele Zentimeter Umfang hat ein Kreis mit 10 Zentimeter Durchmesser ungefähr? | 31,4 | cm | Durchmesser mal Pi. | Mehr als 30. | Weniger als 32.
+Wie viele Grad Fahrenheit sind 37 Grad Celsius (Körpertemperatur) ungefähr? | 98,6 | °F | Celsius mal 1,8 plus 32. | Fast 100. | Weniger als 100.
+Wie viele Euro sind 1 Million Cent? | 10000 | € | 100 Cent sind ein Euro. | Fünfstellig. | Eine runde Zahl.
+Wie viele Sekunden sind eine Million Millisekunden? | 1000 | Sekunden | Etwas mehr als eine Viertelstunde. | Vierstellig. | Eine runde Zahl.
+Wie viele Gigabyte sind 2,5 Terabyte? | 2500 | GB | Im Dezimalsystem, wie es Festplattenhersteller rechnen. | Vierstellig. | Mehr als 2.000.
