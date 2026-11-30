@@ -1,0 +1,75 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Berufe, Fantasie & Technik
+@beschreibung: Wer macht was – und was gibt es nur im Märchen?
+@icon: 🧙
+@reihenfolge: 8
+Feuerwehrmann | Feuerwehrfrau, Feuerwehr
+Imker | Imkerin
+Dirigent | Dirigentin
+Hexe
+Geist | Gespenst
+Fee
+Kobold
+Troll
+Alien | Außerirdischer
+Zeitmaschine
+Laserschwert
+Fliegender Teppich
+Flaschengeist
+Wunderlampe | Öllampe
+Drohne
+Solarzelle | Solarpanel
+Windrad | Windkraftanlage
+Steckdose
+Akku | Batterie
+Lautsprecher | Box
+Spielkonsole | Konsole
+Ladekabel | Kabel
+Fernglas
+Wasserwaage
+Gartenschlauch
+Vogelhäuschen
+Türklingel | Klingel
+Schlüsselbund
+Vorhängeschloss | Schloss
+Tresor
+Feuerspucker
+Seiltänzer | Seiltänzerin
+Bauchredner
+Tiefseetaucher
+Rettungsschwimmer
+Verkehrspolizist | Polizist
+Hufschmied | Schmied
+Schäfer | Schäferin, Hirte
+Leuchtturmwärter
+Lokführer | Lokführerin
+Kapitän | Kapitänin
+Bauarbeiter | Bauarbeiterin
+Tierarzt | Tierärztin
+Gespensterschloss | Spukschloss
+Drachenei
+Zauberhut
+Feenstaub
+Schatztruhe
+Piratenschiff
+Holzbein
+Augenklappe
+Regenbogenfisch
+Schneeengel
+Wasserpistole
+Kartenhaus
+Papierflieger
+Schiffchen | Papierschiff
+Drachensteigen | Drachen
+Hüpfburg
+Trampolin
+Wippe
+Klettergerüst
+Sandkasten
+Kaugummiblase
+Autoscooter
+Geisterbahn
+Karussell
+Schießbude
+Losbude
+Eisdiele
