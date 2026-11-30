@@ -1,0 +1,32 @@
+# Song-Quiz: Interpret | Titel | Jahr
+@titel: Weihnachtshits
+@beschreibung: Last Christmas, Feliz Navidad und andere Festtagsklassiker
+@icon: 🎄
+@reihenfolge: 12
+
+Band Aid | Do They Know It's Christmas? | 1984
+Chris Rea | Driving Home for Christmas | 1986
+Shakin' Stevens | Merry Christmas Everyone | 1985
+José Feliciano | Feliz Navidad | 1970
+Bing Crosby | White Christmas | 1942
+Brenda Lee | Rockin' Around the Christmas Tree | 1958
+Bobby Helms | Jingle Bell Rock | 1957
+John Lennon & Yoko Ono | Happy Xmas (War Is Over) | 1971
+Slade | Merry Xmas Everybody | 1973
+The Pogues | Fairytale of New York | 1987
+Dean Martin | Let It Snow! Let It Snow! Let It Snow! | 1959
+Andy Williams | It's the Most Wonderful Time of the Year | 1963
+Paul McCartney | Wonderful Christmastime | 1979
+Elvis Presley | Blue Christmas | 1957
+Eartha Kitt | Santa Baby | 1953
+Darlene Love | Christmas (Baby Please Come Home) | 1963
+Boney M. | Mary's Boy Child – Oh My Lord | 1978
+The Jackson 5 | Santa Claus Is Coming to Town | 1970
+Justin Bieber | Mistletoe | 2011
+Coldplay | Christmas Lights | 2010
+Ariana Grande | Santa Tell Me | 2014
+Sia | Snowman | 2017
+Kelly Clarkson | Underneath the Tree | 2013
+Ed Sheeran & Elton John | Merry Christmas | 2021
+Michael Bublé | Holly Jolly Christmas | 2011
+Rolf Zuckowski | In der Weihnachtsbäckerei | 1987
