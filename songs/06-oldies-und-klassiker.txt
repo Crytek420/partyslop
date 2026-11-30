@@ -1,0 +1,80 @@
+@titel: Oldies & Klassiker
+@beschreibung: Rock, Pop und Soul von den 60ern bis zu den 90ern
+@icon: 📻
+@reihenfolge: 6
+
+Ben E. King | Stand by Me | 1961
+The Beatles | She Loves You | 1963
+The Animals | The House of the Rising Sun | 1964
+The Kinks | You Really Got Me | 1964
+The Righteous Brothers | You've Lost That Lovin' Feelin' | 1964
+Simon & Garfunkel | The Sound of Silence | 1965
+The Mamas & the Papas | California Dreamin' | 1965
+The Rolling Stones | Paint It Black | 1966
+The Doors | Light My Fire | 1967
+Procol Harum | A Whiter Shade of Pale | 1967
+Otis Redding | (Sittin' On) The Dock of the Bay | 1968
+Steppenwolf | Born to Be Wild | 1968
+The Beatles | Come Together | 1969
+Simon & Garfunkel | Bridge over Troubled Water | 1970
+Deep Purple | Smoke on the Water | 1972
+John Lennon | Imagine | 1971
+Lynyrd Skynyrd | Sweet Home Alabama | 1974
+Elton John | Rocket Man | 1972
+Bill Withers | Ain't No Sunshine | 1971
+Stevie Wonder | Superstition | 1972
+The Eagles | Hotel California | 1976
+Blondie | Heart of Glass | 1979
+The Knack | My Sharona | 1979
+Michael Jackson | Don't Stop 'Til You Get Enough | 1979
+The Buggles | Video Killed the Radio Star | 1979
+AC/DC | Back in Black | 1980
+Blondie | Call Me | 1980
+Queen | Under Pressure | 1981
+Journey | Don't Stop Believin' | 1981
+Soft Cell | Tainted Love | 1981
+The Human League | Don't You Want Me | 1981
+Joan Jett & the Blackhearts | I Love Rock 'n' Roll | 1981
+Kim Wilde | Kids in America | 1981
+Duran Duran | Hungry Like the Wolf | 1982
+Lionel Richie | All Night Long (All Night) | 1983
+Culture Club | Karma Chameleon | 1983
+Spandau Ballet | True | 1983
+Prince | Purple Rain | 1984
+Tina Turner | What's Love Got to Do with It | 1984
+Ray Parker Jr. | Ghostbusters | 1984
+Dire Straits | Money for Nothing | 1985
+Tears for Fears | Everybody Wants to Rule the World | 1985
+Simple Minds | Don't You (Forget About Me) | 1985
+Madonna | Like a Virgin | 1984
+Berlin | Take My Breath Away | 1986
+Bon Jovi | You Give Love a Bad Name | 1986
+Starship | Nothing's Gonna Stop Us Now | 1987
+U2 | With or Without You | 1987
+George Michael | Faith | 1987
+Belinda Carlisle | Heaven Is a Place on Earth | 1987
+Bobby McFerrin | Don't Worry, Be Happy | 1988
+Phil Collins | Another Day in Paradise | 1989
+Technotronic | Pump Up the Jam | 1989
+Sinéad O'Connor | Nothing Compares 2 U | 1990
+Depeche Mode | Enjoy the Silence | 1990
+R.E.M. | Losing My Religion | 1991
+Bryan Adams | (Everything I Do) I Do It for You | 1991
+Queen | The Show Must Go On | 1991
+Michael Jackson | Black or White | 1991
+Red Hot Chili Peppers | Under the Bridge | 1992
+4 Non Blondes | What's Up? | 1993
+Meat Loaf | I'd Do Anything for Love (But I Won't Do That) | 1993
+The Cranberries | Zombie | 1994
+Green Day | Basket Case | 1994
+Wet Wet Wet | Love Is All Around | 1994
+Blur | Song 2 | 1997
+Oasis | Don't Look Back in Anger | 1996
+Spice Girls | Spice Up Your Life | 1997
+The Verve | Bitter Sweet Symphony | 1997
+Natalie Imbruglia | Torn | 1997
+Robbie Williams | Angels | 1997
+All Saints | Never Ever | 1997
+Britney Spears | Oops!... I Did It Again | 2000
+TLC | No Scrubs | 1999
+Santana feat. Rob Thomas | Smooth | 1999

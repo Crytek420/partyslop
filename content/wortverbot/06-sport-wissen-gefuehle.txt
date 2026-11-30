@@ -1,0 +1,82 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Sport, Wissen & Gefühle
+@beschreibung: Von Abseits bis Zeitreise – und alles dazwischen
+@icon: 🧠
+@reihenfolge: 6
+Abseits | Fußball, Regel, Linie, Schiedsrichter, Pfiff
+Eigentor | Fußball, falsch, Tor, eigene, Mannschaft
+Torwart | Fußball, Tor, halten, Handschuhe, Keeper
+Fallrückzieher | Fußball, Schuss, rückwärts, Kopf, Akrobatik
+Rote Karte | Platzverweis, Schiedsrichter, Foul, Spieler, rot
+Halbzeit | Pause, Spiel, Hälfte, Fußball, Kabine
+Verlängerung | Spiel, unentschieden, Minuten, länger, Elfmeter
+Weltrekord | Rekord, beste, Welt, schnellste, Guinness
+Doping | Sport, verboten, Mittel, Betrug, Test
+Trainer | Mannschaft, Coach, Training, Taktik, Sport
+Fan | Verein, Anhänger, Stadion, Schal, jubeln
+Stadion | Fußball, Zuschauer, Tribüne, Spiel, Arena
+Turnhalle | Schule, Sport, Geräte, Halle, Bock
+Bockspringen | springen, Turnen, Sport, Schule, Kasten
+Purzelbaum | rollen, Rolle, vorwärts, Kinder, Boden
+Handstand | Hände, Kopf, umgekehrt, Turnen, Beine
+Hula-Hoop | Reifen, Hüfte, drehen, Kinder, kreisen
+Schwimmflügel | Kinder, Arme, Wasser, aufblasen, schwimmen
+Sauna | heiß, schwitzen, Aufguss, Finnland, Handtuch
+Massage | Rücken, kneten, entspannen, Hände, Öl
+Diät | abnehmen, Gewicht, essen, Kalorien, weniger
+Vegetarier | Fleisch, essen, Gemüse, Tiere, vegan
+Allergie | Pollen, Niesen, Reaktion, Arzt, Heuschnupfen
+Impfung | Spritze, Arzt, Schutz, Virus, Krankheit
+Erkältung | Schnupfen, Husten, krank, Nase, Winter
+Narkose | Operation, schlafen, Arzt, Krankenhaus, betäuben
+Röntgen | Knochen, Bild, Strahlen, Arzt, Krankenhaus
+Blutdruck | Herz, messen, Arzt, hoch, Arm
+Gehirn | Kopf, denken, Organ, Nerven, schlau
+Gedächtnis | erinnern, vergessen, merken, Gehirn, Kopf
+Traum | schlafen, Nacht, Bilder, träumen, Albtraum
+Gähnen | müde, Mund, ansteckend, schlafen, offen
+Kitzeln | lachen, Füße, berühren, kichern, Finger
+Atom | klein, Teilchen, Kern, Elektron, Physik
+Magnet | anziehen, Metall, Nordpol, Südpol, Kühlschrank
+Schwerkraft | Erde, fallen, Newton, Apfel, Gravitation
+Lichtgeschwindigkeit | schnell, Licht, Sekunde, Einstein, Kilometer
+Mikroskop | klein, sehen, Linse, Biologie, vergrößern
+Dinosaurier | ausgestorben, T-Rex, Fossilien, Urzeit, groß
+Evolution | Darwin, Affe, Entwicklung, Arten, Mensch
+Photosynthese | Pflanze, Licht, Sauerstoff, grün, Blatt
+Vulkanausbruch | Lava, Asche, Berg, heiß, Magma
+Klimawandel | Erwärmung, CO2, Erde, Temperatur, Klima
+Recycling | Müll, wiederverwerten, Plastik, trennen, Tonne
+Solarenergie | Sonne, Strom, Dach, Platten, Energie
+Windrad | Wind, Strom, drehen, Flügel, Energie
+Rechenschieber | rechnen, Mathe, alt, schieben, Zahlen
+Bruchrechnung | Mathe, Zähler, Nenner, Brüche, Schule
+Einmaleins | Mathe, rechnen, Grundschule, malnehmen, auswendig
+Primzahl | Zahl, teilbar, Mathe, eins, sich selbst
+Unendlichkeit | Ende, nie, Zahl, liegende Acht, ewig
+Zeitreise | Zeit, Vergangenheit, Zukunft, Maschine, reisen
+Verliebtsein | Liebe, Schmetterlinge, Herz, Partner, Bauch
+Eifersucht | neidisch, Partner, Liebe, Angst, verlieren
+Langeweile | nichts, öde, langweilig, Zeit, gähnen
+Vorfreude | freuen, bald, warten, Erwartung, kommen
+Peinlich | schämen, rot, Situation, unangenehm, Gesicht
+Wut | sauer, ärgern, Zorn, Gefühl, schreien
+Sehnsucht | vermissen, wollen, Gefühl, Heimweh, fern
+Glück | Freude, glücklich, Zufall, Pech, Kleeblatt
+Pech | Unglück, schwarze Katze, Glück, Missgeschick, Freitag
+Aberglaube | Glück, Pech, Katze, Freitag, schwarze
+Horoskop | Sternzeichen, Zukunft, Zeitung, Astrologie, Sterne
+Wahrsagerin | Zukunft, Kristallkugel, Karten, Hand, Jahrmarkt
+Lügendetektor | Lüge, Polizei, Maschine, Wahrheit, Test
+Alibi | Verbrechen, Polizei, Beweis, Zeit, Zeuge
+Phantombild | Polizei, Zeichnung, Täter, Gesicht, Zeuge
+Tresor | Geld, Safe, Bank, sicher, Code
+Banküberfall | Bank, Geld, Räuber, Maske, Polizei
+Lottoschein | Lotto, Zahlen, ankreuzen, Gewinn, Samstag
+Glückskeks | Keks, China, Spruch, Zettel, Restaurant
+Kalender | Datum, Tage, Monat, Jahr, Termin
+Sommerzeit | Uhr, Stunde, umstellen, März, Zeit
+Muttertag | Mutter, Mai, Blumen, Sonntag, Geschenk
+Valentinstag | Liebe, Februar, Rosen, Paare, Herz
+Junggesellenabschied | Hochzeit, Party, Bräutigam, Freunde, Alkohol
+Flitterwochen | Hochzeit, Urlaub, Ehepaar, Reise, frisch
