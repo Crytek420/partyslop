@@ -1,0 +1,30 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Wissenschaft & Technik
+@beschreibung: Seltsame Fakten aus Labor, Weltall und Werkstatt
+@icon: 🔭
+@reihenfolge: 6
+Welches Metall ist bei Zimmertemperatur flüssig? | Quecksilber | Quecksilber, Hg | Früher steckte es in jedem Fieberthermometer.
+Welches chemische Element ist nach einem Planeten benannt, der kein Planet mehr ist? | Plutonium | Plutonium | Benannt nach Pluto – der seit 2006 als Zwergplanet gilt.
+Welches chemische Element wurde zuerst auf der Sonne entdeckt, bevor man es auf der Erde fand? | Helium | Helium | „Helios“ ist das griechische Wort für Sonne.
+Welches Element ist nach Deutschland benannt? | Germanium | Germanium | Entdeckt 1886 von Clemens Winkler in Freiberg.
+Welche Farbe hat ein Sonnenuntergang auf dem Mars? | Blau | Bläulich | Der feine Staub streut das Licht anders als unsere Atmosphäre.
+Wonach riecht der Mond laut den Apollo-Astronauten? | Nach verbranntem Schießpulver | Schießpulver, Pulver, verbrannt | Der Mondstaub roch nach dem Rückflug im Raumschiff so.
+Wie heißt der größte Vulkan im Sonnensystem? | Olympus Mons | Olympus Mons | Er steht auf dem Mars und ist fast dreimal so hoch wie der Everest.
+Wie viele Mal schwerer wäre man auf dem Jupiter ungefähr? | Etwa zweieinhalbmal | 2,5, zweieinhalb, 2,4 | Ein 80-Kilo-Mensch würde dort rund 190 Kilo wiegen.
+Welches Tier überlebte Versuche im Weltall ganz ohne Schutzanzug? | Das Bärtierchen | Bärtierchen, Wasserbär, Tardigrade | Die winzigen Tiere überstanden 2007 zehn Tage im offenen All.
+Was war das erste Lebewesen, das den Mond umrundete? | Schildkröten | Schildkröte, Steppenschildkröten | 1968 flogen zwei sowjetische Steppenschildkröten mit Sonde 5 um den Mond – und zurück.
+Womit wurden die ersten Computerfehler „Bugs“ in Verbindung gebracht? | Mit einer Motte | Motte, Insekt, Käfer | 1947 klebte Grace Hopper eine Motte aus einem Relais ins Logbuch.
+Wie viel Speicher hatte der Bordcomputer der Apollo-11-Mission ungefähr? | Etwa 4 Kilobyte Arbeitsspeicher | 4 KB, 4 Kilobyte, 2 KB, 64 KB | Weniger als ein heutiger Taschenrechner.
+Was war das erste Video, das auf MTV lief? | Video Killed the Radio Star | Video Killed the Radio Star, The Buggles | Am 1. August 1981 – passender ging's kaum.
+Wie hieß das erste Computerspiel, das kommerziell erfolgreich war? | Pong | Pong | 1972 von Atari – ein elektronisches Tischtennis.
+Welche Farbe hatte der Original-Game-Boy-Bildschirm? | Grünlich | Grün, olivgrün, gelbgrün | Vier Graustufen – auf grünlichem Hintergrund.
+Wie hieß die Firma Nintendo bei ihrer Gründung 1889? | Nintendo Koppai | Koppai | Gegründet 1889 als Spielkartenhersteller.
+Wofür wurde Luftpolsterfolie beworben, nachdem sie als Tapete gefloppt war? | Als Isolierung für Gewächshäuser | Gewächshaus, Isolierung | Erst später verpackte IBM damit Computer.
+Was wurde zuerst erfunden: das Feuerzeug oder das Streichholz? | Das Feuerzeug | Feuerzeug | Das erste Feuerzeug (Döbereiner) gab es 1823 – das Reibe-Streichholz erst 1826.
+Was wurde zuerst erfunden: das Fax oder das Telefon? | Das Fax | Fax, Faxgerät | Alexander Bain patentierte 1843 einen Vorläufer des Fax – das Telefon kam 1876.
+Was wurde zuerst erfunden: der Dosenöffner oder die Konservendose? | Die Konservendose | Dose, Konservendose | Erst rund 50 Jahre nach der Dose kam der Öffner – vorher nahm man Hammer und Meißel.
+Woraus bestand der erste Kaugummi der Neuzeit? | Aus Chicle-Baumharz | Chicle, Baumharz, Harz | Der Saft des Sapotillbaums aus Mittelamerika.
+Woraus besteht eine Bleistiftmine? | Aus Graphit und Ton | Graphit, Grafit, Ton und Graphit | Blei war nie darin – der Name ist ein historischer Irrtum.
+Welche Farbe hat Sauerstoff in flüssiger Form? | Hellblau | Blau, blassblau | Er ist sogar leicht magnetisch.
+Welches Organ des Menschen verbraucht am meisten Energie? | Das Gehirn | Gehirn, Hirn | Rund 20 Prozent der Energie – bei nur 2 Prozent des Gewichts.
+Welcher Sinn ist bei Neugeborenen am besten entwickelt? | Der Geruchssinn | Riechen, Geruch, Geruchssinn | Babys erkennen ihre Mutter am Geruch.
