@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Grüner Daumen
+@beschreibung: Schrebergarten, Kompost, Tulpen und Zimmerpflanzen
+@icon: 🪴
+@reihenfolge: 156
+
+Wie viele Quadratmeter groß darf ein Kleingarten laut Bundeskleingartengesetz höchstens sein? | 400 | m² | Ein Drittel davon soll für Obst und Gemüse genutzt werden. | Dreistellig. | Eine runde Zahl.
+Wie viele Quadratmeter darf eine Gartenlaube im Kleingarten höchstens groß sein (mit Veranda)? | 24 | m² | Wohnen darf man darin nicht dauerhaft. | Zweistellig. | Zwei Dutzend.
+Wie viele Monate dauert es ungefähr, bis aus Gartenabfällen fertiger Kompost wird? | 9 | Monate | Regenwürmer und Mikroorganismen machen die Arbeit. | Einstellig. | Weniger als ein Jahr.
+Wie viele Regenwürmer leben ungefähr in einem Quadratmeter gesunder Gartenerde? | 100 | Würmer | In Wiesen sind es oft noch mehr. | Dreistellig. | Eine runde Zahl.
+Wie viele Tulpenzwiebeln exportieren die Niederlande ungefähr pro Jahr (in Milliarden)? | 2 | Milliarden | Die Tulpe stammt ursprünglich aus Zentralasien. | Einstellig. | Weniger als drei.
+In welchem Jahr platzte die erste Spekulationsblase der Geschichte, die „Tulpenmanie“? | 1637 | | Einzelne Zwiebeln kosteten zeitweise so viel wie ein Haus. | Im 17. Jahrhundert. | Mitten im Dreißigjährigen Krieg.
+Wie viele Zentimeter hoch sollte Rasen nach dem Mähen ungefähr sein? | 4 | cm | Zu kurz gemähter Rasen trocknet schneller aus. | Einstellig. | Weniger als fünf.
+Wie viele Liter Wasser braucht ein Quadratmeter Rasen im Sommer ungefähr pro Woche? | 20 | Liter | Lieber selten und viel gießen als oft und wenig. | Zweistellig. | Eine runde Zahl.
+Wie viele Kilogramm Kartoffeln erntet man ungefähr aus einem Kilogramm Saatkartoffeln? | 10 | kg | Je nach Sorte und Boden auch mehr. | Zweistellig. | Eine runde Zahl.
+Bei wie viel Grad Celsius keimen Tomatensamen ungefähr am besten? | 25 | °C | Deshalb zieht man sie im Frühjahr auf der Fensterbank vor. | Zweistellig. | Mehr als 20.
