@@ -1,0 +1,46 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Weltreise
+@beschreibung: Amerika, Asien, Afrika und Ozeanien in Zahlen
+@icon: ✈️
+@reihenfolge: 32
+
+Wie viele Einwohner haben die USA ungefähr (in Millionen)? | 340 | Millionen | Das drittbevölkerungsreichste Land der Welt. | Mehr als 300 Millionen. | Weniger als 350 Millionen.
+Wie viele Einwohner hat China ungefähr (in Milliarden)? | 1,41 | Milliarden | Seit 2023 knapp hinter Indien. | Etwas weniger als Indien. | Mehr als 1,4 Milliarden.
+Wie viele Einwohner hat Brasilien ungefähr (in Millionen)? | 212 | Millionen | Das größte Land Südamerikas. | Mehr als 200 Millionen. | Weniger als 250 Millionen.
+Wie viele Einwohner hat Nigeria ungefähr (in Millionen)? | 230 | Millionen | Das bevölkerungsreichste Land Afrikas. | Mehr als 200 Millionen. | Weniger als 250 Millionen.
+Wie viele Einwohner hat Japan ungefähr (in Millionen)? | 124 | Millionen | Die Bevölkerung schrumpft seit Jahren. | Mehr als 120 Millionen. | Weniger als 130 Millionen.
+Wie viele Einwohner hat Australien ungefähr (in Millionen)? | 27 | Millionen | Die meisten leben an der Küste. | Weniger als 30 Millionen. | Mehr als 25 Millionen.
+Wie viele Einwohner hat Kanada ungefähr (in Millionen)? | 41 | Millionen | Das zweitgrößte Land der Welt nach Fläche. | Etwa halb so viele wie Deutschland. | Mehr als 40 Millionen.
+Wie viele Einwohner hat Mexiko-Stadt im Großraum ungefähr (in Millionen)? | 22 | Millionen | Die Stadt sinkt jedes Jahr um bis zu 50 cm ab. | Mehr als 20 Millionen. | Weniger als 25 Millionen.
+Wie viele Bundesstaaten hat Brasilien? | 26 | Bundesstaaten | Dazu kommt der Bundesdistrikt mit der Hauptstadt Brasília. | Mehr als 25. | Weniger als 30.
+Wie viele Provinzen hat Kanada? | 10 | Provinzen | Dazu kommen drei Territorien im Norden. | Zweistellig. | Eine runde Zahl.
+Wie viele Bundesstaaten hat Australien? | 6 | Bundesstaaten | Dazu kommen zwei Territorien. | Einstellig. | Mehr als fünf.
+Wie viele Inseln gehören ungefähr zu den Philippinen? | 7600 | Inseln | Nur etwa 2.000 davon sind bewohnt. | Vierstellig. | Mehr als 7.000.
+Wie viele Inseln gehören zu Japan ungefähr? | 14000 | Inseln | 2023 neu gezählt – vorher ging man von 6.852 aus. | Fünfstellig. | Mehr als 10.000.
+Wie viele Meter hoch ist der Mount Fuji? | 3776 | m | Der letzte Ausbruch war 1707. | Höher als die Zugspitze. | Weniger als 4.000 Meter.
+Wie viele Meter hoch ist der Denali in Alaska, der höchste Berg Nordamerikas? | 6190 | m | Früher hieß er Mount McKinley. | Mehr als 6.000 Meter. | Weniger als 6.500 Meter.
+Wie viele Meter tief ist der Grand Canyon an seiner tiefsten Stelle ungefähr? | 1800 | m | Der Colorado River hat ihn in Millionen Jahren gegraben. | Vierstellig. | Weniger als 2.000 Meter.
+Wie viele Kilometer lang ist der Grand Canyon ungefähr? | 446 | km | An manchen Stellen ist er fast 30 km breit. | Dreistellig. | Weniger als 500 km.
+Wie viele Kilometer lang ist der Mississippi (mit Missouri) ungefähr? | 6275 | km | Das längste Flusssystem Nordamerikas. | Mehr als 6.000 km. | Weniger als 6.500 km.
+Wie viele Kilometer lang ist der Jangtse ungefähr? | 6300 | km | Der längste Fluss Asiens. | Mehr als 6.000 km. | Weniger als der Amazonas.
+Wie viele Kilometer lang ist der Ganges ungefähr? | 2500 | km | Der heiligste Fluss der Hindus. | Vierstellig. | Eine runde Zahl.
+Wie viele Quadratkilometer ist Grönland ungefähr groß (in Millionen)? | 2,2 | Mio. km² | Die größte Insel der Welt – zu 80 Prozent von Eis bedeckt. | Mehr als zwei Millionen. | Mehr als sechsmal so groß wie Deutschland.
+Wie viele Einwohner hat Grönland ungefähr? | 57000 | Einwohner | Weniger als in vielen deutschen Kleinstädten. | Fünfstellig. | Weniger als 60.000.
+Wie viele Länder gibt es in Südamerika? | 12 | Länder | Dazu kommt Französisch-Guayana als Teil Frankreichs. | Zweistellig. | Ein Dutzend.
+Wie viele Länder gibt es in Asien ungefähr? | 48 | Länder | Je nach Zählweise (Russland, Türkei) etwas mehr oder weniger. | Weniger als 50. | Mehr als 45.
+Wie viele Länder gibt es in Europa ungefähr? | 44 | Länder | Je nach Zählweise (Russland, Türkei, Kosovo) etwas mehr oder weniger. | Mehr als 40. | Weniger als 50.
+Wie viele Sprachen werden in Papua-Neuguinea ungefähr gesprochen? | 840 | Sprachen | Das Land mit den meisten Sprachen der Welt. | Dreistellig. | Mehr als 800.
+Wie viele Amtssprachen hat Indien auf Bundesebene? | 2 | Sprachen | Hindi und Englisch – die Verfassung nennt zusätzlich 22 anerkannte Sprachen. | Einstellig. | Weniger als drei.
+Wie viele Meter über dem Meer liegt der Titicacasee ungefähr? | 3812 | m | Der höchstgelegene schiffbare See der Welt. | Höher als die Zugspitze. | Mehr als 3.800 Meter.
+Wie viele Kilometer lang ist die Panamericana ungefähr? | 30000 | km | Von Alaska bis Feuerland – nur im Darién-Dschungel unterbrochen. | Fünfstellig. | Eine runde Zahl.
+Wie viele Kilometer lang ist die Route 66 ungefähr? | 3940 | km | Von Chicago nach Santa Monica. | Vierstellig. | Fast 4.000 km.
+Wie viele Stufen hat die Treppe zum Gipfel der Sonnenpyramide in Teotihuacán ungefähr? | 248 | Stufen | Die drittgrößte Pyramide der Welt. | Dreistellig. | Weniger als 250.
+Wie viele Tempel gibt es in Kyoto ungefähr? | 1600 | Tempel | Dazu kommen rund 400 Schreine. | Vierstellig. | Weniger als 2.000.
+Wie viele Kilometer lang ist der Mekong ungefähr? | 4900 | km | Er fließt durch sechs Länder. | Vierstellig. | Knapp unter 5.000 km.
+Wie viele Kilometer misst Afrika von Nord nach Süd ungefähr? | 8000 | km | Von Tunesien bis zum Kap Agulhas. | Vierstellig. | Eine runde Zahl.
+Wie viele Länder Afrikas haben keinen Zugang zum Meer? | 16 | Länder | Darunter Äthiopien, Uganda und Mali. | Zweistellig. | Mehr als 15.
+Wie viele Tiere ziehen bei der großen Gnuwanderung in der Serengeti ungefähr mit (in Millionen)? | 1,5 | Millionen | Dazu kommen Hunderttausende Zebras und Gazellen. | Mehr als eine Million. | Weniger als zwei Millionen.
+Wie viele Kilometer lang ist das Great Barrier Reef ungefähr? | 2300 | km | Das größte Korallenriff der Welt – vom Weltall aus sichtbar. | Vierstellig. | Mehr als 2.000 km.
+Wie viele Schafe kommen in Neuseeland ungefähr auf einen Menschen? | 5 | Schafe | Früher waren es sogar mehr als 20. | Einstellig. | Mehr als vier.
+Wie viele Kängurus leben ungefähr in Australien (in Millionen)? | 40 | Millionen | Je nach Jahr und Dürre schwankt die Zahl stark. | Mehr Kängurus als Menschen. | Zweistellig, in Millionen.
+Wie viele Zeitzonen haben die USA ungefähr (mit Alaska und Hawaii, ohne Außengebiete)? | 6 | Zeitzonen | Mit allen Außengebieten sind es elf. | Einstellig. | Mehr als vier.
