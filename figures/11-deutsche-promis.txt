@@ -1,0 +1,245 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Deutsche Promis
+@beschreibung: Fernsehen, Musik, Sport und Politik aus Deutschland
+@icon: 🇩🇪
+@reihenfolge: 11
+
+= Günther Jauch
+auch: Jauch
+- Ich moderierte früher „Stern TV“.
+- Ich besitze ein Weingut an der Saar.
+- Bei mir gibt es Telefon-, Publikums- und 50:50-Joker.
+- Ich frage seit 1999 nach der Million.
+- Ich moderiere „Wer wird Millionär?“.
+
+= Otto Waalkes
+auch: Otto
+- Ich komme aus Emden in Ostfriesland.
+- Ich habe einen Ottifanten erfunden.
+- Ich sprach Sid das Faultier in „Ice Age“ auf Deutsch.
+- Ich habe in „7 Zwerge“ mitgespielt.
+- Ich bin der blonde Komiker mit dem Hüpfgang – „Holladihoo“.
+
+= Hape Kerkeling
+auch: Kerkeling
+- Ich wurde als „Königin Beatrix“ verkleidet vor dem Schloss Bellevue vorgefahren.
+- Ich schrieb ein Buch über meinen Weg nach Santiago de Compostela.
+- „Ich bin dann mal weg“ ist mein Bestseller.
+- Eine meiner Figuren ist der Reporter Horst Schlämmer.
+- „Hurz!“ – meine Opernparodie ist legendär.
+
+= Michael „Bully“ Herbig
+auch: Bully Herbig, Bully, Michael Herbig
+- Ich komme aus München und hatte eine Radio-Comedy-Sendung.
+- In meiner TV-Show „Bullyparade“ spielte ich Winnetous Bruder und Mr. Spuck.
+- Ich drehte „(T)Raumschiff Surprise“.
+- 2025 kam meine Fortsetzung „Das Kanu des Manitu“ ins Kino.
+- Mein Film „Der Schuh des Manitu“ ist der erfolgreichste deutsche Film.
+
+= Barbara Schöneberger
+auch: Schöneberger
+- Ich bin in München aufgewachsen; mein Vater war Klarinettist.
+- Ich habe auch Musikalben mit Swing und Chansons veröffentlicht.
+- Ich moderiere seit Jahren den deutschen ESC-Vorentscheid.
+- Ich habe eine eigene Zeitschrift, die „Barbara“ heißt.
+- Ich bin eine blonde Moderatorin mit großer Klappe – „Blondes Gift“.
+
+= Heino
+- Mein Geburtsname ist Heinz Georg Kramm.
+- Ich war gelernter Bäcker und Konditor.
+- 2013 nahm ich ein Album mit Rock- und Metal-Coverversionen auf.
+- Ich sang „Blau blüht der Enzian“.
+- Ich trage immer eine dunkle Sonnenbrille und habe blonde Haare.
+
+= Florian Silbereisen
+auch: Silbereisen
+- Ich habe schon als Kind Steirische Harmonika gespielt.
+- Ich spiele seit 2019 den Kapitän auf dem „Traumschiff“.
+- Ich war lange mit Helene Fischer zusammen.
+- Ich moderiere große Schlagershows in der ARD.
+- „Das Fest der Feste“ – ich bin der Schlager-Showmaster schlechthin.
+
+= Jan Böhmermann
+auch: Böhmermann
+- Ich komme aus Bremen.
+- Ich sorgte 2016 mit einem Schmähgedicht über den türkischen Präsidenten für eine Staatsaffäre.
+- Mit Olli Schulz mache ich den Podcast „Fest & Flauschig“.
+- Meine Sendung heißt „ZDF Magazin Royale“.
+- Ich bin Satiriker – früher mit dem „Neo Magazin Royale“.
+
+= Joachim Löw
+auch: Löw, Jogi Löw, Jogi
+- Ich spielte als Stürmer für den SC Freiburg.
+- Ich war zuerst Co-Trainer von Jürgen Klinsmann.
+- Ich trage gern Schal und eng geschnittene Hemden.
+- Ich war 15 Jahre lang Bundestrainer.
+- Mit mir wurde Deutschland 2014 Weltmeister.
+
+= Oliver Kahn
+auch: Kahn, Titan
+- Ich wurde in Karlsruhe geboren.
+- Bei der WM 2002 wurde ich zum besten Spieler des Turniers gewählt – als Torwart.
+- Man nannte mich den „Titan“.
+- „Eier, wir brauchen Eier!“
+- Ich war Torwart des FC Bayern und der Nationalmannschaft.
+
+= Bastian Schweinsteiger
+auch: Schweinsteiger, Schweini
+- Ich war als Kind auch ein guter Skirennfahrer.
+- Ich bin mit der Tennisspielerin Ana Ivanović verheiratet.
+- Im WM-Finale 2014 blutete ich unter dem Auge und kämpfte weiter.
+- Mein Spitzname ist „Schweini“.
+- Ich war Mittelfeldspieler beim FC Bayern und Weltmeister 2014.
+
+= Mario Götze
+auch: Götze
+- Ich spielte für Dortmund, Bayern, Eindhoven und Frankfurt.
+- Ich wurde in Memmingen geboren.
+- Joachim Löw sagte zu mir: „Zeig der Welt, dass du besser bist als Messi.“
+- Ich wurde im WM-Finale 2014 eingewechselt.
+- Ich schoss das Siegtor im WM-Finale gegen Argentinien.
+
+= Jan Ullrich
+auch: Ullrich
+- Ich wuchs in Rostock auf.
+- Ich wurde 1997 Deutschlands Sportler des Jahres.
+- Mein großer Rivale war Lance Armstrong.
+- Später gestand ich Doping.
+- Ich gewann 1997 als erster Deutscher die Tour de France.
+
+= Katarina Witt
+auch: Witt, Kati Witt
+- Ich wuchs in Karl-Marx-Stadt auf.
+- Man nannte mich „das schönste Gesicht des Sozialismus“.
+- Ich posierte 1998 für den „Playboy“.
+- Ich wurde 1984 und 1988 Olympiasiegerin.
+- Ich bin eine Eiskunstläuferin aus der DDR.
+
+= Franziska van Almsick
+auch: van Almsick, Franzi
+- Ich bin in Ost-Berlin geboren.
+- Mit 14 Jahren gewann ich bei Olympia 1992 vier Medaillen.
+- 2002 schwamm ich Weltrekord über 200 Meter Freistil.
+- Man nannte mich „Franzi“.
+- Ich war eine der bekanntesten deutschen Schwimmerinnen.
+
+= Helmut Schmidt
+auch: Schmidt
+- Ich war 1962 als Innensenator der Krisenmanager bei der Sturmflut in Hamburg.
+- Ich rauchte sogar in Talkshows Menthol-Zigaretten.
+- Ich trug oft eine Schiffermütze.
+- Ich war später Herausgeber der Zeitung „Die Zeit“.
+- Ich war Bundeskanzler von 1974 bis 1982.
+
+= Konrad Adenauer
+auch: Adenauer
+- Ich war vorher Oberbürgermeister von Köln.
+- Die Nazis setzten mich ab.
+- Man nannte mich „der Alte“.
+- Ich war bei Amtsantritt schon 73 Jahre alt.
+- Ich war der erste Bundeskanzler der Bundesrepublik.
+
+= Gerhard Schröder
+auch: Schröder
+- Ich rüttelte einmal am Zaun des Kanzleramts: „Ich will da rein!“
+- Ich war Ministerpräsident von Niedersachsen.
+- Ich war schon fünfmal verheiratet.
+- Ich führte die Agenda 2010 ein.
+- Ich war Bundeskanzler von 1998 bis 2005.
+
+= Olaf Scholz
+auch: Scholz
+- Ich war Erster Bürgermeister von Hamburg.
+- Man nannte mich wegen meiner nüchternen Art den „Scholzomat“.
+- Ich war Finanzminister unter Angela Merkel.
+- Ich führte die „Ampel“-Koalition an.
+- Ich war Bundeskanzler von 2021 bis 2025.
+
+= Karl Marx
+auch: Marx
+- Ich wurde in Trier geboren.
+- Ich lebte lange im Exil in London und bin dort begraben.
+- Mein Freund Friedrich Engels unterstützte mich finanziell.
+- Ich schrieb „Das Kapital“.
+- „Proletarier aller Länder, vereinigt euch!“
+
+= Johann Sebastian Bach
+auch: Bach
+- Ich hatte 20 Kinder.
+- Ich war Thomaskantor in Leipzig.
+- Ich bin in Eisenach geboren.
+- Ich schrieb die „Brandenburgischen Konzerte“ und das „Weihnachtsoratorium“.
+- Ich bin einer der berühmtesten Barock-Komponisten.
+
+= Brüder Grimm
+auch: Grimm, Jacob und Wilhelm Grimm, Gebrüder Grimm
+wiki: en:Brothers Grimm
+- Wir waren Sprachwissenschaftler und begannen ein riesiges Wörterbuch.
+- Wir wurden in Hanau geboren.
+- Wir gehörten zu den „Göttinger Sieben“, die gegen den König protestierten.
+- Wir sammelten Märchen wie „Rotkäppchen“ und „Hänsel und Gretel“.
+- Wir sind zwei Brüder und unsere Märchensammlung kennt die ganze Welt.
+
+= Claudia Schiffer
+auch: Schiffer
+- Ich komme aus Rheinberg am Niederrhein.
+- Ich wurde in einer Düsseldorfer Disko entdeckt.
+- Ich war mit dem Zauberer David Copperfield verlobt.
+- Ich war eines der ersten Supermodels der 1990er.
+- Ich bin das berühmteste deutsche Model der Welt.
+
+= Lena Meyer-Landrut
+auch: Lena
+- Ich komme aus Hannover.
+- Ich wurde in der Castingshow „Unser Star für Oslo“ entdeckt.
+- Ich war Coach bei „The Voice Kids“.
+- Ich trat zweimal für Deutschland beim ESC an.
+- Ich gewann 2010 mit „Satellite“ den Eurovision Song Contest.
+
+= Till Lindemann
+auch: Lindemann
+- Ich war in meiner Jugend Leistungsschwimmer in der DDR.
+- Ich habe eine Ausbildung zum Pyrotechniker gemacht.
+- Auf der Bühne fange ich gern Feuer.
+- Ich singe mit rollendem R.
+- Ich bin der Sänger von Rammstein.
+
+= Nina Hagen
+auch: Hagen
+- Ich bin die Tochter der Schauspielerin Eva-Maria Hagen.
+- Ich sang „Du hast den Farbfilm vergessen“.
+- Ich zog 1976 aus der DDR in den Westen.
+- Man nennt mich die „Godmother of Punk“.
+- Ich bin eine schrille Punk-Sängerin aus Berlin.
+
+= Elyas M'Barek
+auch: M'Barek, Elyas MBarek
+- Ich bin in München geboren und habe tunesische Wurzeln.
+- Ich spielte in der Serie „Türkisch für Anfänger“.
+- Ich spielte im Film „Der Fall Collini“ einen Anwalt.
+- Ich bin der Lehrer Zeki Müller.
+- Ich wurde mit „Fack ju Göhte“ zum Kinostar.
+
+= Wolfgang Petry
+auch: Wolle, Petry
+- Ich komme aus Köln.
+- Ich habe mich 2006 von der Bühne zurückgezogen.
+- Ich trug immer Freundschaftsbänder am Handgelenk.
+- Ich hatte einen Schnauzbart und eine Lockenmähne.
+- „Wahnsinn – warum schickst du mich in die Hölle?“
+
+= Heinz Erhardt
+auch: Erhardt
+- Ich wurde in Riga geboren.
+- Ich war ein Meister der Wortspiele.
+- Mein Markenzeichen war eine dicke Hornbrille.
+- „Noch'n Gedicht!“
+- Ich war ein Komiker der Wirtschaftswunderzeit.
+
+= Rudi Carrell
+auch: Carrell
+- Ich bin in den Niederlanden geboren.
+- In meiner Show „Am laufenden Band“ gewannen Kandidaten, was sie sich merken konnten.
+- Ich sang „Wann wird's mal wieder richtig Sommer?“
+- Ich moderierte als Erster die Kuppelshow „Herzblatt“.
+- Ich war ein niederländischer Showmaster im deutschen Fernsehen.
