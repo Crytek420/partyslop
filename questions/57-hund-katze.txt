@@ -1,0 +1,29 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Hund & Katz
+@beschreibung: Alles über die beliebtesten Haustiere
+@icon: 🐕
+@reihenfolge: 57
+
+Wie viele Zähne hat eine erwachsene Katze? | 30 | Zähne | Kätzchen haben 26 Milchzähne. | Weniger als ein Hund (42). | Eine runde Zahl.
+Wie viele Milchzähne hat ein Welpe? | 28 | Zähne | Mit etwa sieben Monaten hat er sein bleibendes Gebiss. | Zweistellig. | Weniger als 30.
+Wie viele Tage dauert die Trächtigkeit einer Katze ungefähr? | 63 | Tage | Etwa neun Wochen. | Etwa zwei Monate. | Mehr als 60 Tage.
+Wie viele Welpen bekommt eine Hündin im Schnitt pro Wurf? | 6 | Welpen | Große Rassen bekommen oft mehr Welpen als kleine. | Einstellig. | Mehr als fünf.
+Wie viele Kätzchen bekommt eine Katze im Schnitt pro Wurf? | 4 | Kätzchen | Rekord sind 19 Kätzchen in einem Wurf. | Einstellig. | Weniger als fünf.
+Wie viele Muskeln hat eine Katze in jedem Ohr? | 32 | Muskeln | Damit kann sie die Ohren fast um 180 Grad drehen. | Mehr als 30. | Zweistellig.
+Wie viele Grad kann eine Katze ihre Ohren ungefähr drehen? | 180 | Grad | Jedes Ohr unabhängig vom anderen. | Dreistellig. | Ein halber Kreis.
+Wie viele Meter hoch kann eine Katze aus dem Stand ungefähr springen? | 1,5 | m | Etwa das Fünffache ihrer Körpergröße. | Mehr als einen Meter. | Weniger als zwei Meter.
+Wie schnell kann eine Hauskatze ungefähr rennen? | 48 | km/h | Auf kurzen Strecken – schneller als Usain Bolt. | Zweistellig. | Weniger als 50 km/h.
+Wie schnell kann ein Windhund (Greyhound) ungefähr laufen? | 70 | km/h | Der schnellste Hund der Welt. | Zweistellig. | Mehr als 60 km/h.
+Wie viele Stunden schläft ein Hund ungefähr pro Tag? | 13 | Stunden | Welpen und alte Hunde schlafen noch mehr. | Zweistellig. | Mehr als die Hälfte des Tages.
+Wie viele Jahre wird ein Hund im Schnitt ungefähr alt? | 13 | Jahre | Kleine Rassen leben meist länger als große. | Zweistellig. | Mehr als zehn Jahre.
+Wie viele Wörter kann ein besonders schlauer Hund (Border Collie „Chaser“) ungefähr verstehen? | 1000 | Wörter | Chaser kannte über 1.000 Spielzeuge beim Namen. | Vierstellig. | Eine runde Zahl.
+Wie viele Riechzellen hat ein Schäferhund ungefähr (in Millionen)? | 220 | Millionen | Ein Mensch hat nur rund 5 bis 20 Millionen. | Dreistellig. | Mehr als 200 Millionen.
+Wie viele Kilogramm wiegt eine Dogge ungefähr? | 70 | kg | Doggen gehören zu den größten Hunden der Welt. | Zweistellig. | Mehr als 60 kg.
+Wie viele Zentimeter Schulterhöhe hatte der größte Hund der Welt (Dogge „Zeus“) ungefähr? | 112 | cm | So groß wie ein Grundschulkind. | Dreistellig. | Mehr als einen Meter.
+Wie viele Gramm wiegt ein Chihuahua mindestens laut Rassestandard? | 1500 | g | Der kleinste Hund der Welt war nur 9,65 cm hoch. | Vierstellig. | Anderthalb Kilo.
+Mit welcher Frequenz (in Hertz) schnurrt eine Katze ungefähr mindestens? | 25 | Hertz | Diese Frequenz soll sogar bei der Heilung von Knochen helfen. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Stunden am Tag putzt sich eine Katze ungefähr? | 4 | Stunden | Etwa ein Drittel ihrer wachen Zeit. | Einstellig. | Weniger als fünf.
+Wie viele Katzenrassen gibt es ungefähr (anerkannt)? | 70 | Rassen | Die beliebtesten in Deutschland sind Britisch Kurzhaar und Maine Coon. | Zweistellig. | Eine runde Zahl.
+Wie viele Kilogramm kann ein Maine-Coon-Kater ungefähr wiegen? | 9 | kg | Eine der größten Hauskatzenrassen. | Einstellig. | Fast zehn Kilogramm.
+Wie viele Euro kostet ein Hund im Leben ungefähr (Futter, Tierarzt, Steuer, Versicherung)? | 15000 | € | Je nach Rasse und Größe deutlich mehr. | Fünfstellig. | Mehr als 10.000 Euro.
+Wie viele Tiere leben ungefähr in deutschen Tierheimen (pro Jahr aufgenommen, in Tausend)? | 300 | Tausend | Darunter viele Katzen und Kleintiere. | Dreistellig, in Tausend. | Eine runde Zahl.
