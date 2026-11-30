@@ -1,0 +1,15 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Zufall oder Genie?
+@beschreibung: Erfindungen, die eigentlich ein Versehen waren
+@icon: 💡
+@reihenfolge: 23
+Was brachte Georges de Mestral auf die Idee des Klettverschlusses? | Kletten im Fell seines Hundes | Kletten, Hundefell, Pflanzensamen | Er untersuchte die Kletten nach einem Spaziergang unter dem Mikroskop.
+Warum erfand ein Koch 1853 angeblich die Kartoffelchips? | Weil sich ein Gast über zu dicke Pommes beschwerte | Beschwerde, Gast, Ärger über Pommes | Aus Trotz schnitt er die Kartoffeln hauchdünn.
+Was ließ ein elfjähriger Junge 1905 versehentlich über Nacht draußen stehen und erfand so das Stieleis? | Ein Glas Limonade mit Rührstab | Limonade, Saft, Getränk mit Stab | Er nannte es später „Popsicle“.
+Wofür sollte der Sekundenkleber ursprünglich verwendet werden? | Für durchsichtige Zielfernrohre | Zielfernrohre, Visiere, Gewehre | Der Stoff klebte so stark, dass man ihn zuerst wegwarf.
+Wofür wurde das Medikament Viagra ursprünglich entwickelt? | Gegen Herzbeschwerden | Herz, Herzkrankheit, Bluthochdruck, Angina | Die Nebenwirkung wurde zum Welterfolg.
+Was fiel Charles Goodyear angeblich auf den heißen Ofen, wodurch er den haltbaren Gummi erfand? | Eine Gummi-Schwefel-Mischung | Gummi, Kautschuk mit Schwefel, Gummimischung | So entstand das Vulkanisieren.
+Wofür wurden Cornflakes ursprünglich erfunden? | Als gesunde Kost für Patienten eines Sanatoriums | Sanatorium, Krankenkost, gesunde Ernährung | Die Brüder Kellogg ließen versehentlich gekochten Weizen stehen.
+Was suchten die Forscher eigentlich, als sie den Teflon-Kunststoff entdeckten? | Ein neues Kühlmittel | Kühlmittel, Kältemittel, Kühlgas | Eine Gasflasche war plötzlich innen beschichtet.
+Wobei entdeckte Wilhelm Conrad Röntgen zufällig seine Strahlen? | Ein Leuchtschirm leuchtete, obwohl die Röhre abgedeckt war | Leuchtschirm, Fluoreszenz, Leuchten | Er nannte sie zuerst „X-Strahlen“.
+Wofür sollte die Firma Kleenex ihre Papiertücher ursprünglich verkaufen? | Zum Abschminken | Abschminken, Make-up entfernen, Kosmetik | Erst Kunden nutzten sie als Taschentuch.
