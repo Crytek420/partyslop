@@ -89,6 +89,22 @@ export interface AdminLobby {
   hosts: number;
   createdAt: number;
   lastActive: number;
+  /** Discord channels that show this lobby (bot on) */
+  discord?: number;
+}
+
+/** The Discord bot on the admin page (null in the overview: DISCORD is off). */
+export interface AdminDiscord {
+  state: 'connecting' | 'online' | 'error';
+  error?: string;
+  /** the bot user, e.g. "PartyBot#1234" */
+  user?: string;
+  /** OAuth URL that adds the bot to a server */
+  inviteUrl?: string;
+  /** without PUBLIC_URL the join button leads to the TV's (LAN) address */
+  publicUrlMissing: boolean;
+  guilds: { id: string; name: string }[];
+  channels: { id: string; guildName: string; channelName: string; addedBy: string; addedAt: number }[];
 }
 
 /** GET /api/admin/overview (admin port). */
@@ -97,6 +113,7 @@ export interface AdminOverview {
   startedAt: number;
   profiles: AdminProfile[];
   lobbies: AdminLobby[];
+  discord: AdminDiscord | null;
 }
 
 export interface StatLine {
@@ -345,6 +362,8 @@ export interface HostRoomMsg {
   games: GameInfo[];
   teams: TeamsInfo;
   emotes: Emote[];
+  /** Discord bot online: whether this lobby is hidden there ("Auf Discord" switch) */
+  discord?: { hidden: boolean };
 }
 
 export interface PlayerRoomMsg {
@@ -356,7 +375,7 @@ export interface PlayerRoomMsg {
   players: RoomPlayer[];
   teams: TeamsInfo;
   /** VIP phones: what the TV lobby shows (remote control) */
-  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean };
+  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean } };
 }
 
 export interface GameEventMsg<D = unknown> {
@@ -431,6 +450,8 @@ export type HostToServer =
   | { t: 'removeBot'; id: string }
   | { t: 'teamCount'; n: number }
   | { t: 'teamMode'; on: boolean }
+  /** hide this lobby from the Discord channels (or show it again) */
+  | { t: 'discord'; hidden: boolean }
   | { t: 'setTeam'; pid: string; team: number }
   | GameMsg;
 

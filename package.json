@@ -18,6 +18,7 @@
   "dependencies": {
     "@fontsource/press-start-2p": "^5.1.0",
     "@fontsource/vt323": "^5.1.0",
+    "discord.js": "^14.28.1",
     "qrcode": "^1.5.4",
     "sharp": "^0.34.0",
     "world-atlas": "^2.0.2",

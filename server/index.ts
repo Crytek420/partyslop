@@ -55,6 +55,15 @@ deps.music = music;
 // every TV opens its own lobby (see server/rooms.ts)
 deps.rooms = new RoomManager(deps);
 deps.demos = new DemoManager(deps);
+// optional Discord bot: discord.js is only loaded when it's switched on
+if (config.discord.enabled) {
+  try {
+    const { startDiscord } = await import('./discord/index.ts');
+    deps.discord = startDiscord(deps);
+  } catch (e) {
+    console.error('[discord] Bot konnte nicht gestartet werden:', e);
+  }
+}
 music.init().catch((e) => console.error('[music]', e));
 
 const servers: (http.Server | https.Server)[] = [];
@@ -76,6 +85,7 @@ console.log(`[partypack] Lobby öffnen: http://<server>:${config.playerPort}/ �
 
 function shutdown() {
   console.log('[partypack] Beende…');
+  try { deps.discord?.stop(); } catch (e) { console.error(e); }
   try { store.flush(); } catch (e) { console.error(e); }
   for (const s of servers) s.close();
   process.exit(0);

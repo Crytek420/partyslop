@@ -45,6 +45,10 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       }
     },
   }, emojiImg('📋', 20));
+  // Discord bot online: show/hide this lobby in the Discord channels (server/discord/)
+  const discordBtn = h('button.btn.small.icon.hidden', {
+    onclick: () => { audio.click(); if (room?.discord) api.send({ t: 'discord', hidden: !room.discord.hidden }); },
+  }, emojiImg('📣', 20));
   const manageBtn = h('button.btn.ghost.small.icon', { title: t('lobby.manage'), 'aria-label': t('lobby.manage'), onclick: () => openManage() }, emojiImg('👥', 20));
   // closes this lobby: all phones are sent back to the code entry
   const closeBtn = confirmBtn('btn.red.small.icon', '✕', () => api.send({ t: 'closeLobby' }));
@@ -61,7 +65,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       h('div.code-label', t('lobby.code')),
       codeEl,
       warnEl,
-      h('div.row.wrap', newCodeBtn, copyBtn, manageBtn, closeBtn)));
+      h('div.row.wrap', newCodeBtn, copyBtn, discordBtn, manageBtn, closeBtn)));
 
   // ------------------------------------------------------------ right: players (or teams)
   const playersGrid = h('div.players-grid');
@@ -289,6 +293,11 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       urlEl.textContent = r.joinUrl.replace(/^https?:\/\//, '');
       codeEl.textContent = r.code;
       warnEl.classList.toggle('hidden', !/\/\/(localhost|127\.)/.test(r.joinUrl));
+      discordBtn.classList.toggle('hidden', !r.discord);
+      discordBtn.classList.toggle('ghost', !!r.discord?.hidden);
+      discordBtn.classList.toggle('cyan', !!r.discord && !r.discord.hidden);
+      discordBtn.title = t(r.discord?.hidden ? 'lobby.discordOff' : 'lobby.discordOn');
+      discordBtn.setAttribute('aria-label', discordBtn.title);
       renderPlayers();
       renderPicker();
       renderManage();

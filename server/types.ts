@@ -17,7 +17,7 @@ import type { DrawOp } from '../shared/draw-core.ts';
 import type { ContentReport } from './report.ts';
 import type { ContentTrack } from './tracking.ts';
 import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
-import type { GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
+import type { AdminDiscord, GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
 
 export type { GamePart, GameTypes, HostMsg } from '../shared/protocol.ts';
 
@@ -79,6 +79,40 @@ export interface DbData {
   gameData: Record<string, Record<string, any>>;
   /** per-VIP content tracking (server/tracking.ts): VIP profile id → tracking */
   contentTracking?: Record<string, VipContentTracking>;
+  /** Discord bot (server/discord/): subscribed channels and the posted lobby cards */
+  discord?: DiscordState;
+}
+
+/** A Discord channel the bot posts lobbies to (/join there). */
+export interface DiscordChannel {
+  guildId: string;
+  guildName: string;
+  channelName: string;
+  addedBy: string;
+  addedAt: number;
+}
+
+export interface DiscordState {
+  /** channel id → channel */
+  channels: Record<string, DiscordChannel>;
+  /** lobby code → channel id → message id of its card */
+  messages: Record<string, Record<string, string>>;
+}
+
+/** RoomManager.events: what happened to a lobby (the Discord bot listens). */
+export type LobbyEvent =
+  | { type: 'open' | 'change' | 'close'; code: string }
+  | { type: 'rekey'; code: string; old: string };
+
+/** The running Discord bot (server/discord/index.ts) as the rest of the server sees it. */
+export interface DiscordService {
+  /** logged in and ready (the "Auf Discord" switch is only shown then) */
+  readonly online: boolean;
+  status(): AdminDiscord;
+  unsubscribe(channelId: string): boolean;
+  /** number of channels that show this lobby */
+  channelsOf(code: string): number;
+  stop(): void;
 }
 
 /** Content used in the lobbies of one VIP, per content namespace (usually the game id). */
@@ -115,6 +149,7 @@ export interface Deps {
   music?: MusicLibrary;
   rooms?: RoomManager;
   demos?: DemoManager;
+  discord?: DiscordService;
 }
 
 // ------------------------------------------------------------------ websockets

@@ -36,3 +36,8 @@ body.admin #app { max-width: 1100px; margin: 0 auto; padding: 16px; display: fle
 .admin-content-num { min-width: 7em; }
 .admin-content-foot { gap: 12px; margin-top: 4px; }
 @media (max-width: 600px) { .admin-content { margin-left: 0; } }
+
+/* Discord bot panel */
+.admin-discord { display: flex; flex-direction: column; gap: 8px; }
+.admin-discord-head { align-items: center; gap: 16px; }
+.admin-discord-channel { align-items: center; gap: 12px; padding: 4px 0; border-bottom: 2px solid var(--panel2); }

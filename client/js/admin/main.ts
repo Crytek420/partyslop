@@ -2,7 +2,7 @@ import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t } from '../common/i18n.js';
 import { faceEl, emojiImg } from '../common/pixel.js';
 import { confirmBtn } from '../common/ui.js';
-import type { AdminContent, AdminLobby, AdminOverview, AdminProfile } from '/shared/protocol.js';
+import type { AdminContent, AdminDiscord, AdminLobby, AdminOverview, AdminProfile } from '/shared/protocol.js';
 
 /**
  * The admin page (admin port, LAN only): open lobbies and games (end them), profiles (VIP on/off,
@@ -28,6 +28,7 @@ const versionEl = h('div.admin-version');
 const statusEl = h('div.err');
 const lobbiesEl = h('div.admin-lobbies');
 const profilesEl = h('div.admin-profiles');
+const discordEl = h('div.admin-discord');
 
 // ------------------------------------------------------------- new VIP
 const nameIn = h('input.input', { maxlength: '20', placeholder: t('admin.name'), autocomplete: 'off' });
@@ -54,6 +55,7 @@ app.append(
   h('header.admin-head', h('div.logo', t('app.name')), h('h1', t('admin.title')), versionEl),
   statusEl,
   h('section.panel', h('h2', emojiImg('📺', 22), ` ${t('admin.lobbies')}`), lobbiesEl),
+  h('section.panel', h('h2', emojiImg('📣', 22), ` ${t('discord.admin.title')}`), discordEl),
   h('section.panel',
     h('h2', emojiImg('👥', 22), ` ${t('admin.profiles')}`),
     h('div.muted.admin-hint', emojiImg('⭐', 16), ` ${t('admin.vipHint')}`),
@@ -80,9 +82,35 @@ function renderLobbies(list: AdminLobby[]) {
         h('div', h('b', t('admin.host')), ` ${l.owner?.name ?? '–'} · `, l.hosts ? t('admin.screens', { n: l.hosts }) : h('span.muted', t('admin.noScreen'))),
         h('div', h('b', t('admin.phase')), ` ${t(`admin.phases.${l.phase}`)}${l.phase === 'lobby' ? '' : ` – ${game}`} · ${since(l.createdAt)}`),
         h('div.admin-players', h('b', `${t('admin.players')} (${l.players.filter((p) => p.online).length})`), ' ',
-          ...l.players.map((p) => h(`span.admin-player${p.online ? '' : '.off'}`, p.name, p.playing ? ' 🎮' : '')))),
+          ...l.players.map((p) => h(`span.admin-player${p.online ? '' : '.off'}`, p.name, p.playing ? ' 🎮' : ''))),
+        l.discord ? h('div.muted', t('discord.admin.inChannels', { n: l.discord })) : ''),
       confirmBtn('btn.red.small', t('admin.kill'), async () => {
         const r = await call('POST', `/api/admin/lobbies/${l.code}/close`);
+        if (!r.ok) toast(t('admin.error'), { cls: 'err' });
+        refresh();
+      })));
+  }
+}
+
+/** The Discord bot: status, invite link and the channels it posts to (✕ = like /leave there). */
+function renderDiscord(d: AdminDiscord | null) {
+  const el = clear(discordEl);
+  if (!d) return void el.append(h('div.muted', t('discord.admin.off')));
+  const state = d.state === 'online' ? t('discord.admin.online', { user: d.user ?? '?' })
+    : d.state === 'error' ? t('discord.admin.error', { error: d.error ?? '?' })
+      : t('discord.admin.connecting');
+  el.append(h('div.row.wrap.admin-discord-head',
+    h('span', h('span', { class: `dot${d.state === 'online' ? ' on' : ''}` }), state),
+    d.inviteUrl ? h('a.btn.small.yellow', { href: d.inviteUrl, target: '_blank', rel: 'noopener' }, emojiImg('➕', 14), ` ${t('discord.admin.invite')}`) : ''));
+  if (d.publicUrlMissing) el.append(h('div.err', t('discord.admin.publicUrl')));
+  if (d.guilds.length) el.append(h('div', h('b', `${t('discord.admin.guilds')}: `), d.guilds.map((g) => g.name).join(', ')));
+  el.append(h('div', h('b', `${t('discord.admin.channels')}:`)));
+  if (!d.channels.length) el.append(h('div.muted', t('discord.admin.noChannels')));
+  for (const c of d.channels) {
+    el.append(h('div.row.admin-discord-channel',
+      h('span.grow', h('b', `#${c.channelName}`), h('span.muted', ` · ${c.guildName} · ${t('discord.admin.addedBy', { name: c.addedBy })} · ${since(c.addedAt)}`)),
+      confirmBtn('btn.ghost.small', t('discord.admin.remove'), async () => {
+        const r = await call('POST', '/api/admin/discord/unsubscribe', { channelId: c.id });
         if (!r.ok) toast(t('admin.error'), { cls: 'err' });
         refresh();
       })));
@@ -187,6 +215,7 @@ async function refresh() {
     statusEl.textContent = '';
     clear(versionEl).append(h('span', `${t('admin.version')} `, h('b', o.version)), h('span.muted', ` · ${t('admin.uptime', { since: since(o.startedAt) })}`));
     renderLobbies(o.lobbies);
+    renderDiscord(o.discord);
     if (!editing) renderProfiles(o.profiles);
   } catch {
     statusEl.textContent = t('admin.offlineServer');

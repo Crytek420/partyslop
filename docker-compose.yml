@@ -25,6 +25,9 @@ services:
       MUSIC_MODE: auto          # download | stream | auto
       YTDLP_UPDATE: "1"         # yt-dlp beim Start aktualisieren
       # FACE_LOOKUP: "0"        # "Wer bin ich?": keine Gesichter von Wikipedia laden
+      # Discord-Bot: postet offene Lobbys in Kanäle (dort /join eingeben), siehe README
+      # DISCORD: "1"
+      # DISCORD_TOKEN: "…"      # Discord Developer Portal → Bot → Token
       TZ: Europe/Berlin
     volumes:
       - ./data:/data                         # Profile, Statistiken, Avatare

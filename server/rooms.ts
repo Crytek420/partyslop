@@ -1,6 +1,7 @@
+import { EventEmitter } from 'node:events';
 import { Room } from './room.ts';
 import { genCode, hashPin, PIN_RE } from './auth.ts';
-import type { Deps, Profile } from './types.ts';
+import type { Deps, LobbyEvent, Profile } from './types.ts';
 import type { AdminContent, AdminLobby, AdminProfile, ProfileDetails, PublicProfile } from '../shared/protocol.ts';
 
 export const CODE_RE = /^[A-Z]{5}$/;
@@ -24,6 +25,8 @@ export class RoomManager {
   /** room-independent helpers (public profile, stats …): a room that is never opened */
   profiles: Room;
   timer: NodeJS.Timeout;
+  /** 'lobby' events: a lobby opened, changed (players, game, phase …), got a new code or closed */
+  events = new EventEmitter<{ lobby: [LobbyEvent] }>();
 
   constructor(deps: Deps) {
     this.deps = deps;
@@ -49,6 +52,7 @@ export class RoomManager {
     room.owner = owner;
     this.rooms.set(c, room);
     console.log(`[partypack] Lobby ${c} geöffnet (${this.rooms.size} offen)`);
+    this.events.emit('lobby', { type: 'open', code: c });
     return room;
   }
 
@@ -75,12 +79,14 @@ export class RoomManager {
     room.code = code;
     this.rooms.set(code, room);
     this.deps.auth.renameRoom(old, code);
+    this.events.emit('lobby', { type: 'rekey', code, old });
   }
 
   /** Closes a lobby: all phones are sent back to the code entry, the TVs get the "closed" screen. */
   close(room: Room, reason = 'closed') {
     if (this.rooms.get(room.code) !== room) return;
     this.rooms.delete(room.code);
+    this.events.emit('lobby', { type: 'close', code: room.code });
     room.disposeGame();
     room.bots.removeAll();
     this.deps.auth.forgetRoom(room.code);
@@ -167,6 +173,7 @@ export class RoomManager {
         hosts: r.hosts.size,
         createdAt: r.createdAt,
         lastActive: r.lastActive,
+        discord: this.deps.discord?.channelsOf(r.code),
       };
     });
   }

@@ -47,6 +47,7 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
         startedAt,
         profiles: rooms.adminProfiles(),
         lobbies: rooms.adminLobbies(),
+        discord: deps.discord?.status() ?? null,
       };
       return sendJson(res, 200, overview);
     }
@@ -84,6 +85,14 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
       const id = String(body.id || '');
       if (!store.profile(id)) return sendJson(res, 404, { error: 'not_found' });
       store.resetTracking(id, typeof body.ns === 'string' && body.ns ? body.ns : undefined);
+      return sendJson(res, 200, { ok: true });
+    }
+
+    // stop posting lobbies in a Discord channel (like /leave there)
+    if (p === '/api/admin/discord/unsubscribe' && m === 'POST') {
+      const body = await readJson(req);
+      if (!deps.discord) return sendJson(res, 404, { error: 'discord_off' });
+      if (!deps.discord.unsubscribe(String(body.channelId || ''))) return sendJson(res, 404, { error: 'not_found' });
       return sendJson(res, 200, { ok: true });
     }
 

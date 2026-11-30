@@ -99,6 +99,15 @@ export const config = {
   hostAllow: list(env.HOST_ALLOW, 'private'),
   /** Trust X-Forwarded-For / X-Forwarded-Proto from a reverse proxy in front of the player port. */
   trustProxy: env.TRUST_PROXY === '1' || env.TRUST_PROXY === 'true',
+  /** Discord bot that posts the open lobbies (server/discord/) */
+  discord: {
+    enabled: env.DISCORD === '1' || env.DISCORD === 'true',
+    token: (env.DISCORD_TOKEN || '').trim(),
+    /** application id for the invite link (read from the login when empty) */
+    clientId: (env.DISCORD_CLIENT_ID || '').trim(),
+    /** upload selfies in the roster picture (0: color tiles with initials only) */
+    avatars: env.DISCORD_AVATARS !== '0' && env.DISCORD_AVATARS !== 'false',
+  },
 };
 
 export type Config = typeof config;

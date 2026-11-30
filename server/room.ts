@@ -12,6 +12,7 @@ import { LobbyBots } from './lobbybots.ts';
 import { ContentTrack } from './tracking.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
+import type { LobbySnapshot } from './discord/card.ts';
 import type { Deps, GameCtx, GameDef, GameInstance, PlayerSocket, Profile, Socket } from './types.ts';
 import type {
   AchievementInfo, GameInfo, HostRoomMsg, HostToServer, HostView, Phase, PlayerRoomMsg, PlayerToServer,
@@ -27,7 +28,7 @@ type PlayerOut = Unstamped<ServerToPlayer>;
 const IN_DOCKER = fs.existsSync('/.dockerenv');
 
 /** Host commands a VIP may send from their phone. */
-const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby']);
+const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord']);
 /** Remote commands that only the TV can execute (sound toggles). */
 const REMOTE_ONLY = new Set<string>(['music', 'sfx']);
 
@@ -88,6 +89,8 @@ export class Room {
   settingsTimer?: NodeJS.Timeout;
   /** bots the host added to try out games */
   bots: LobbyBots = new LobbyBots(this);
+  /** the VIP hid this lobby from the Discord channels (server/discord/) */
+  discordHidden = false;
 
   /**
    * @param deps shared services (store, games, i18n, …); `manager` is the RoomManager (null for demo rooms)
@@ -235,6 +238,52 @@ export class Room {
     return `http://${hostname}${port === 80 ? '' : `:${port}`}`;
   }
 
+  /** The address for links outside of the TV (Discord): PUBLIC_URL or what the TV was opened with; null without TV. */
+  externalJoinBase(): string | null {
+    if (this.d.config.publicUrl) return this.d.config.publicUrl;
+    const tv = [...this.hosts][0];
+    return tv ? this.joinUrl(tv) : null;
+  }
+
+  /** What the Discord bot shows of this lobby. */
+  discordSnapshot(): LobbySnapshot {
+    const { store, i18n, media } = this.d;
+    const id = this.gameId || this.selectedGame;
+    const def = this.gameDef(id);
+    const players = this.playerList().map((p) => {
+      const prof = store.profile(p.id);
+      const image = prof?.image || 0;
+      return {
+        id: p.id, name: p.name, color: p.color,
+        avatar: image ? media.avatarPath(p.id) : null, avatarV: image,
+        online: p.online, playing: p.playing, watching: p.watching, bot: p.bot,
+      };
+    });
+    return {
+      code: this.code,
+      hidden: this.discordHidden,
+      joinBase: this.externalJoinBase(),
+      phase: this.phase,
+      host: (this.owner && store.profile(this.owner)?.name) || null,
+      createdAt: this.createdAt,
+      game: {
+        id, icon: def?.icon || '🎮', name: i18n.t(`${id}.name`), tagline: i18n.t(`${id}.tagline`),
+        minPlayers: def?.minPlayers ?? 1, maxPlayers: def?.maxPlayers ?? 1,
+      },
+      players,
+    };
+  }
+
+  /** Tells the Discord bot (via the RoomManager) that something about this lobby changed. */
+  notifyLobby() {
+    if (this.manager?.rooms.get(this.code) === this) this.manager.events.emit('lobby', { type: 'change', code: this.code });
+  }
+
+  /** The "Auf Discord" switch: only while the bot is online. */
+  discordInfo(): { hidden: boolean } | undefined {
+    return this.d.discord?.online && this.manager ? { hidden: this.discordHidden } : undefined;
+  }
+
   roomMsgForHost(ws: Socket): HostRoomMsg {
     return {
       t: 'room',
@@ -247,6 +296,7 @@ export class Room {
       games: this.gamesList(),
       teams: this.teamsInfo(),
       emotes: this.d.media.emotes,
+      discord: this.discordInfo(),
     };
   }
 
@@ -256,7 +306,7 @@ export class Room {
       selectedName: this.d.i18n.t(`${this.selectedGame}.name`), players, teams,
     };
     // the VIP remote control needs what the TV lobby shows
-    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl };
+    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo() };
     return msg;
   }
 
@@ -265,6 +315,7 @@ export class Room {
     const players = this.playerList();
     const teams = this.teamsInfo();
     for (const pid of this.socks.keys()) this.toPlayer(pid, this.roomMsgForPlayer(pid, players, teams));
+    this.notifyLobby();
   }
 
   playerView(pid: string): PlayerView {
@@ -289,6 +340,8 @@ export class Room {
 
   addHost(ws: Socket) {
     this.hosts.add(ws);
+    // the first TV gives the lobby its address (without PUBLIC_URL)
+    if (this.hosts.size === 1) this.notifyLobby();
     this.send(ws, this.roomMsgForHost(ws));
     this.send(ws, { t: 'view', view: this.phase === 'lobby' ? null : this.hostView });
   }
@@ -429,6 +482,10 @@ export class Room {
       case 'shuffleTeams':
         if (this.phase === 'game') return;
         this.teamOf = shuffleTeams([...this.socks.keys()].filter((pid) => !this.watchers.has(pid)), this.teamsInfo().count);
+        this.broadcastRoom();
+        break;
+      case 'discord':
+        this.discordHidden = !!msg.hidden;
         this.broadcastRoom();
         break;
       case 'setTeam': {

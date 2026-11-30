@@ -84,10 +84,14 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
         h('span', t('lobby.teamCount', { n: teams.count })),
         h('button.btn.small.ghost', { onclick: () => vip({ t: 'teamCount', n: teams.count + 1 }), disabled: teams.count >= teams.max }, '+'),
         h('button.btn.small.ghost', { onclick: () => vip({ t: 'shuffleTeams' }) }, emojiImg('🎲', 18), t('lobby.shuffleTeams'))) : null;
+      // Discord bot online: show/hide this lobby in the Discord channels
+      const discord = remote.discord ? h(`button.btn.small${remote.discord.hidden ? '.ghost' : '.selected'}`, {
+        onclick: () => vip({ t: 'discord', hidden: !remote.discord!.hidden }),
+      }, emojiImg('📣', 18), t('lobby.discordShow'), remote.discord.hidden ? ' ✕' : ' ✓') : null;
       // append() skips the missing parts (the DOM's own append would print "null")
       append(body, [
         h('div.remote-code', h('span.muted', t('lobby.code')), h('b', remote.code),
-          h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode'))),
+          h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode')), discord),
         h('h3', t('lobby.chooseGame')), games, teamMode, teamTools,
         h('h3', t('lobby.settings')), form, startBtn,
         confirmBtn('btn.block.red', t('lobby.close'), () => vip({ t: 'closeLobby' }))]);

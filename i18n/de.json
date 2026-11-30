@@ -85,7 +85,10 @@
     "kick": "Abmelden",
     "revokeAll": "Alle Geräte abmelden",
     "revokeAllHint": "Alle Handys müssen sich danach mit dem neuen Code neu anmelden. Profile bleiben erhalten.",
-    "notYours": "Diese Lobby gehört einem anderen VIP."
+    "notYours": "Diese Lobby gehört einem anderen VIP.",
+    "discordOn": "Lobby wird auf Discord gezeigt – antippen zum Verstecken",
+    "discordOff": "Lobby ist auf Discord versteckt – antippen zum Zeigen",
+    "discordShow": "Auf Discord zeigen"
   },
   "admin": {
     "title": "Admin",
@@ -414,5 +417,45 @@
     "loggedIn": "angemeldet",
     "noVips": "Noch keine VIP-Profile. Lege auf der Admin-Seite (Port 8081, nur im LAN) einen VIP an.",
     "open": "Lobby öffnen"
+  },
+  "discord": {
+    "title": "Lobby {code}",
+    "host": "Host: {name}",
+    "selected": "{game} ausgewählt",
+    "range": "{range} Spieler",
+    "running": "Läuft gerade: {game}",
+    "podium": "Siegerehrung: {game}",
+    "players": "{n} Spieler",
+    "watchers": "{n} schauen zu",
+    "empty": "Noch niemand da – sei der Erste!",
+    "join": "Lobby beitreten",
+    "joinRunning": "Zuschauen / mitmachen",
+    "footer": "Code {code} · offen seit {since}",
+    "cmd": {
+      "join": "Partypack postet offene Lobbys in diesem Kanal",
+      "leave": "Partypack hört auf, in diesem Kanal Lobbys zu posten",
+      "guildOnly": "Das geht nur in einem Server-Kanal.",
+      "missing": "Mir fehlen in diesem Kanal Rechte: {perms}",
+      "joined": "🎮 Alles klar – ich poste hier ab jetzt offene Lobbys (gerade offen: {n}).",
+      "already": "Ich poste in diesem Kanal schon.",
+      "left": "👋 Ich poste hier keine Lobbys mehr.",
+      "notJoined": "Ich poste in diesem Kanal gar nicht."
+    },
+    "admin": {
+      "title": "Discord",
+      "off": "Der Discord-Bot ist aus. Einschalten mit DISCORD=1 und DISCORD_TOKEN (siehe README).",
+      "connecting": "Verbinde…",
+      "online": "Online als {user}",
+      "error": "Fehler: {error}",
+      "noToken": "DISCORD_TOKEN fehlt",
+      "invite": "Bot einladen",
+      "publicUrl": "PUBLIC_URL ist nicht gesetzt: der Beitreten-Knopf führt auf die Adresse des TVs – meist nur im selben WLAN nutzbar.",
+      "guilds": "Server",
+      "channels": "Kanäle",
+      "noChannels": "Noch kein Kanal – in Discord in einem Kanal /join eingeben.",
+      "addedBy": "von {name}",
+      "remove": "Abmelden",
+      "inChannels": "📣 in {n} Kanälen"
+    }
   }
 }

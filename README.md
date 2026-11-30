@@ -177,6 +177,10 @@ Players of a running game are never taken out (locking the phone while waiting i
 | `PROFILE_LIMIT` | `30` | New profiles per hour and IP. |
 | `REPORT_URL` | `https://github.com/teasit/partypack` | GitHub repository for problem reports from VIP phones (🚩). Empty = no report button. |
 | `CONTENT_DIR` | `/content` | Folder with your own content for the newer games (one sub folder per game, see [Content files](#content-files-of-the-newer-games)). |
+| `DISCORD` | `0` | `1` starts the [Discord bot](#discord-bot) that posts open lobbies. |
+| `DISCORD_TOKEN` | – | Bot token from the Discord Developer Portal (required with `DISCORD=1`). |
+| `DISCORD_CLIENT_ID` | from the token | Application id for the invite link (only needed if it can't be read from the token). |
+| `DISCORD_AVATARS` | `1` | `0` = the roster picture in Discord shows color tiles with initials instead of the players' selfies. |
 
 ### Volumes
 
@@ -375,6 +379,31 @@ results) and appear in every profile's shop. The file name is the item name. Boo
 the left foot (toe pointing left) and mirrored for the right one. Built-in items are pixel art in
 [`shared/items.ts`](shared/items.ts).
 
+## Discord bot
+
+Optional: a bot that posts every open lobby as a live card to your Discord channels – the host,
+the selected or running game, a picture of everyone in the lobby (selfie or color tile + name)
+and a **Lobby beitreten** button with the same link as the QR code. The card updates when players
+come and go or a game starts, and is deleted when the lobby closes.
+
+1. [Discord Developer Portal](https://discord.com/developers/applications) → *New Application* →
+   *Bot* → *Reset Token* and copy it. No privileged intents are needed.
+2. Start the container with `DISCORD=1`, `DISCORD_TOKEN=<token>` and – so the button works outside
+   your Wi-Fi – `PUBLIC_URL=https://party.example.com`. Without `PUBLIC_URL` the button uses the
+   address the TV was opened with (usually only reachable in the LAN).
+3. Add the bot to your server: the log prints the invite link
+   (`[discord] Eingeloggt als … – einladen: https://discord.com/oauth2/authorize?…`), and the admin
+   page has a **Bot einladen** button in its *Discord* panel.
+4. In a Discord channel type `/join` – the bot posts open lobbies there from now on. `/leave` stops
+   it (and removes its cards). Both commands need *Manage Channels* by default (server settings →
+   Integrations to change that). The bot needs *View Channel*, *Send Messages* and *Attach Files*
+   in the channel.
+
+The admin page lists the channels (✕ removes one). The VIP can hide a lobby from Discord with the
+📣 button next to the lobby code on the TV (or *Auf Discord zeigen* on the VIP remote). Channels and
+cards are stored in `db.json`; after a restart the cards of lobbies the TV reopens are kept, the
+others are removed after two minutes. Without `DISCORD=1` discord.js isn't even loaded.
+
 ## VIP remote control
 
 1. Admin page (`:8081`) → enter a 4–8 digit PIN next to a profile → **VIP** (or create a new VIP
@@ -446,6 +475,8 @@ server/            Node.js server (no framework): HTTP, WebSockets (ws), JSON st
   cards.ts         decks, hands and cheat tracking for card games
   geo.ts           pixel maps (Natural Earth) and distances for Kartenraten
   wikiimg.ts       cached Wikipedia pictures (faces, photos)
+  discord/         optional Discord bot: index.ts (discord.js, /join /leave), bot.ts (keeps the lobby
+                   cards in sync), card.ts (the message), roster.ts (the player picture, sharp)
   games/base.ts    base class for round based games (timers, scores)
   games/<id>/      server side of each game (+ i18n/<lang>.json)
 shared/            code and types for server and browser
@@ -459,7 +490,7 @@ client/            browser code (compiled to dist/web, served as /js/… and /ga
                    drawing pad, cards (hands, piles, touch drag & drop), text input, settings form
   js/host/         host screen: lobby, podium, stats
   js/player/       start page (HOST / JOIN, host login), phone app: auth, profiles, selfie editor, emote bar
-  js/admin/        admin page: lobbies, profiles, version
+  js/admin/        admin page: lobbies, Discord bot, profiles, version
   games/<id>/      host.ts + player.ts of each game
 public/            static files: HTML, CSS (incl. games/<id>/*.css), images
 types/             declarations for the untyped bits of packages (qrcode)
