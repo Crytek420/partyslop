@@ -1,0 +1,25 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Flaggenparade
+@beschreibung: Flaggen, Wappen und Nationalsymbole zum Zählen
+@icon: 🏳️
+@reihenfolge: 76
+
+Wie viele Sterne hat die Flagge der USA? | 50 | Sterne | Einer für jeden Bundesstaat. | Zweistellig. | Eine runde Zahl.
+Wie viele Streifen hat die Flagge der USA? | 13 | Streifen | Für die 13 Gründungskolonien. | Zweistellig. | Eine Unglückszahl.
+Wie viele Sterne hat die Flagge Brasiliens? | 27 | Sterne | Einer für jeden Bundesstaat und den Hauptstadtdistrikt. | Zweistellig. | Mehr als 25.
+Wie viele Sterne sind auf der Flagge Chinas? | 5 | Sterne | Ein großer und vier kleine. | Einstellig. | Weniger als sechs.
+Wie viele Sterne hat die Flagge Australiens? | 6 | Sterne | Fünf für das Kreuz des Südens und ein großer „Commonwealth-Stern“. | Einstellig. | Mehr als fünf.
+Wie viele Zacken hat das Ahornblatt auf der Flagge Kanadas? | 11 | Zacken | Die Flagge gibt es erst seit 1965. | Zweistellig. | Mehr als zehn.
+Wie viele Ecken hat die Flagge Nepals? | 5 | Ecken | Die einzige Nationalflagge, die nicht rechteckig ist. | Einstellig. | Mehr als vier.
+Wie viele Farben hat die deutsche Flagge? | 3 | Farben | Schwarz, Rot und Gold. | Einstellig. | Weniger als vier.
+In welchem Jahr wurde Schwarz-Rot-Gold zur Flagge der Bundesrepublik? | 1949 | | Die Farben stammen aus den Befreiungskriegen gegen Napoleon. | Ende der 1940er. | Mit dem Grundgesetz.
+Wie viele Farben hat die Flagge Südafrikas? | 6 | Farben | Eine der buntesten Flaggen der Welt. | Einstellig. | Mehr als fünf.
+Wie viele Streifen hat die Flagge Griechenlands? | 9 | Streifen | Angeblich für die neun Silben des Freiheitsrufs „Eleftheria i Thanatos“. | Einstellig. | Weniger als zehn.
+Wie viele Köpfe hat der Adler im Wappen von Albanien? | 2 | Köpfe | Ein Doppeladler – wie früher in Russland und Österreich. | Einstellig. | Weniger als drei.
+Wie viele Jahre alt ist die Flagge Dänemarks ungefähr (älteste noch genutzte Nationalflagge)? | 800 | Jahre | Der „Dannebrog“ soll 1219 vom Himmel gefallen sein. | Dreistellig. | Eine runde Zahl.
+Wie viele Länder haben einen Drachen auf der Flagge? | 1 | Land | Bhutan – Wales ist kein eigener Staat. | Kleiner geht kaum. | Weniger als zwei.
+Wie viele Länder haben eine quadratische Flagge? | 2 | Länder | Die Schweiz und der Vatikan. | Einstellig. | Weniger als drei.
+Wie viele Strophen hat das „Lied der Deutschen“? | 3 | Strophen | Nur die dritte ist die Nationalhymne. | Einstellig. | Weniger als vier.
+Welche Strophe des „Lieds der Deutschen“ ist die Nationalhymne? | 3 | Strophe | „Einigkeit und Recht und Freiheit …“ | Einstellig. | Die letzte.
+In welchem Jahr schrieb Hoffmann von Fallersleben das „Lied der Deutschen“? | 1841 | | Auf der damals britischen Insel Helgoland. | Mitte des 19. Jahrhunderts. | Kurz nach 1840.
+Wie viele Strophen hat die griechische Nationalhymne? | 158 | Strophen | Die längste Hymne der Welt – gesungen werden nur die ersten beiden. | Dreistellig. | Mehr als 150.
