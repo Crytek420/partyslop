@@ -1,0 +1,50 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Rund ums Leder
+@beschreibung: Fußball – WM, Bundesliga und Rekorde
+@icon: 🥅
+@reihenfolge: 25
+
+Wie viele Länder haben bisher eine Fußball-WM der Männer gewonnen (Stand 2025)? | 8 | Länder | Brasilien, Deutschland, Italien, Argentinien, Frankreich, Uruguay, England und Spanien. | Einstellig. | Weniger als zehn.
+In welchem Jahr wurde Deutschland zum vierten Mal Fußball-Weltmeister? | 2014 | | 1:0 nach Verlängerung gegen Argentinien – Tor durch Mario Götze. | In Brasilien. | Mitte der 2010er.
+Wie viele Tore schoss Deutschland im WM-Halbfinale 2014 gegen Brasilien? | 7 | Tore | 7:1 in Belo Horizonte – eines der denkwürdigsten Spiele der WM-Geschichte. | Einstellig. | Brasilien schoss ein Tor.
+In welchem Jahr wurde Deutschland zum dritten Mal Fußball-Weltmeister? | 1990 | | In Rom gegen Argentinien, Elfmetertor von Andreas Brehme. | Im Jahr der Wiedervereinigung. | Eine runde Zahl.
+In welchem Jahr gewann die deutsche Nationalmannschaft der Frauen ihre erste WM? | 2003 | | 2007 verteidigte sie den Titel. | Anfang der 2000er. | Vier Jahre vor ihrem zweiten WM-Titel.
+Wie viele Europameistertitel hat die deutsche Männer-Nationalmannschaft? | 3 | Titel | 1972, 1980 und 1996. | Einstellig. | Genauso viele wie Spanien bis 2012.
+Wie viele Europameistertitel haben die deutschen Fußballfrauen gewonnen? | 8 | Titel | Rekord – zuletzt 2013. | Mehr als die Männer. | Einstellig.
+Wie viele Länderspiele bestritt Lothar Matthäus für Deutschland? | 150 | Spiele | Deutscher Rekord – über 20 Jahre lang. | Dreistellig. | Eine runde Zahl.
+Wie viele Tore schoss Miroslav Klose für die deutsche Nationalmannschaft? | 71 | Tore | Deutscher Rekord. | Mehr als Gerd Müller (68). | Mehr als 70.
+Wie viele Tore schoss Gerd Müller für die deutsche Nationalmannschaft? | 68 | Tore | In nur 62 Spielen. | Mehr Tore als Spiele. | Knapp unter 70.
+Wie viele Bundesliga-Tore schoss Gerd Müller insgesamt? | 365 | Tore | Bundesliga-Rekord bis heute. | So viele wie das Jahr Tage hat. | Mehr als 350.
+Wie viele Bundesliga-Spiele bestritt Rekordspieler Charly Körbel? | 602 | Spiele | Alle für Eintracht Frankfurt. | Mehr als 600. | Weniger als 650.
+In welchem Jahr startete die Fußball-Bundesliga? | 1963 | | Erster Meister wurde der 1. FC Köln. | Anfang der 1960er. | Im Jahr von Kennedys Berlin-Besuch.
+Wie viele Tore fielen im torreichsten Bundesligaspiel (Gladbach gegen Dortmund, 1978)? | 12 | Tore | Gladbach gewann 12:0 – bis heute Rekord. | Ein Team schoss alle. | Zweistellig.
+Wie viele Punkte holte der FC Bayern in seiner Rekordsaison 2012/13? | 91 | Punkte | Damals gewann Bayern das Triple. | Mehr als 90. | Weniger als 95.
+Wie viele Meistertitel holte der FC Bayern von 2013 bis 2023 in Folge? | 11 | Titel | Rekord in den europäischen Top-Ligen. | Zweistellig. | Mehr als zehn.
+In welchem Jahr wurde Bayer Leverkusen erstmals Deutscher Meister? | 2024 | | Ohne eine einzige Niederlage – unter Trainer Xabi Alonso. | Vor kurzem. | Mitte der 2020er.
+Wie viele Spiele blieb Bayer Leverkusen 2023/24 in allen Wettbewerben ungeschlagen (bis zum Europa-League-Finale)? | 51 | Spiele | Erst im Europa-League-Finale gegen Bergamo gab es die erste Niederlage. | Mehr als 50. | Etwas über 50.
+Wie viele Champions-League-Titel (inkl. Europapokal der Landesmeister) hat Real Madrid (Stand 2025)? | 15 | Titel | Mit Abstand Rekord. | Zweistellig. | Mehr als doppelt so viele wie der AC Mailand (7).
+Wie viele Champions-League-Titel (inkl. Landesmeister-Pokal) hat der FC Bayern? | 6 | Titel | Zuletzt 2020 im Finale gegen Paris. | Einstellig. | Weniger als der AC Mailand (7).
+Wie viele Ballon-d'Or-Titel hat Lionel Messi gewonnen? | 8 | Titel | Rekord – zuletzt 2023. | Einstellig. | Drei mehr als Cristiano Ronaldo.
+Wie viele Ballon-d'Or-Titel hat Cristiano Ronaldo gewonnen? | 5 | Titel | Drei weniger als Messi. | Einstellig. | Drei weniger als Messi.
+Wie viele Tore schoss Cristiano Ronaldo ungefähr in offiziellen Pflichtspielen insgesamt (Stand Ende 2025)? | 950 | Tore | Er will als Erster die 1.000 knacken. | Dreistellig. | Knapp unter 1.000.
+Wie viele Tore schoss Pelé nach eigenen Angaben in seiner Karriere insgesamt ungefähr? | 1280 | Tore | Inklusive vieler Freundschaftsspiele. | Vierstellig. | Mehr als 1.200.
+Wie viele Tore schoss Robert Lewandowski in der Bundesliga-Saison 2020/21? | 41 | Tore | Er brach damit Gerd Müllers Rekord von 1972. | Mehr als 40. | Einer mehr als Gerd Müller.
+Wie viele Minuten brauchte Lewandowski 2015 gegen Wolfsburg für seine fünf Tore? | 9 | Minuten | Er war erst zur Halbzeit eingewechselt worden. | Einstellig. | Weniger als zehn Minuten.
+Wie viele Minuten dauert eine Verlängerung im Fußball? | 30 | Minuten | Zweimal 15 Minuten. | Zwei Halbzeiten. | Eine halbe Stunde.
+Wie viele Auswechslungen sind seit 2022 pro Team in einem Pflichtspiel erlaubt (ohne Verlängerung)? | 5 | Wechsel | Vorher waren es lange Zeit drei. | Einstellig. | Mehr als drei.
+Wie viele Meter muss die Mauer bei einem Freistoß vom Ball entfernt stehen? | 9,15 | m | Das sind genau 10 Yards. | Mehr als neun Meter. | Weniger als zehn Meter.
+Wie viele Meter ist ein Fußballfeld laut FIFA-Empfehlung für Länderspiele lang? | 105 | m | Und 68 Meter breit. | Mehr als 100 Meter. | Etwas mehr als 100.
+Wie viele Meter breit ist ein Fußballfeld laut FIFA-Empfehlung für Länderspiele? | 68 | m | Und 105 Meter lang. | Weniger als 70 Meter. | Mehr als 65 Meter.
+Wie viele Zentimeter Umfang hat ein Fußball der Größe 5? | 69 | cm | Erlaubt sind 68 bis 70 cm. | Knapp unter 70 cm. | Mehr als 65 cm.
+Wie viele Zuschauer kamen zum WM-Finale 1950 ins Maracanã-Stadion ungefähr? | 200000 | Zuschauer | Uruguay schlug Brasilien – das „Maracanaço“. | Sechsstellig. | Eine runde Zahl.
+Wie viele Länder nahmen an der Fußball-EM 2024 in Deutschland teil? | 24 | Mannschaften | Spanien wurde Europameister. | Zweistellig. | Zwei Dutzend.
+Wie viele Tore fielen bei der EM 2024 insgesamt? | 117 | Tore | In 51 Spielen. | Mehr als 100. | Weniger als 120.
+Wie viele Spiele gibt es bei der WM 2026 insgesamt? | 104 | Spiele | Durch die Aufstockung auf 48 Teams – vorher waren es 64. | Mehr als 100. | Dreistellig.
+Wie viele Mannschaften spielen in der englischen Premier League? | 20 | Mannschaften | Zwei mehr als in der Bundesliga. | Mehr als in der Bundesliga. | Eine runde Zahl.
+Wie viele Meisterschaften gewann Manchester United unter Sir Alex Ferguson? | 13 | Titel | In 27 Jahren als Trainer. | Zweistellig. | Eine Unglückszahl.
+Wie viele Jahre war Sir Alex Ferguson Trainer von Manchester United? | 27 | Jahre | Von 1986 bis 2013. | Mehr als ein Vierteljahrhundert. | Weniger als 30.
+Wie viele Jahre war Joachim Löw Bundestrainer? | 15 | Jahre | Von 2006 bis 2021 – mit dem WM-Titel 2014. | Zweistellig. | Mehr als zwölf.
+Wie viele Bundestrainer hatte die Männer-Nationalmannschaft bis Julian Nagelsmann (einschließlich)? | 12 | Trainer | Von Otto Nerz bis Julian Nagelsmann. | Zweistellig. | Ein Dutzend.
+Wie viele Zuschauer passen ungefähr in das größte Stadion Europas, das Camp Nou? | 105000 | Plätze | So viele Plätze soll es nach dem großen Umbau haben. | Sechsstellig. | Mehr als 100.000.
+Wie viele Zuschauer kommen im Schnitt ungefähr zu einem Bundesligaspiel? | 39000 | Zuschauer | Die Bundesliga hat den höchsten Schnitt aller Ligen der Welt. | Fünfstellig. | Weniger als 40.000.
+Wie viele Mitglieder hat der FC Bayern München ungefähr (Stand 2025)? | 400000 | Mitglieder | Der mitgliederstärkste Sportverein der Welt. | Sechsstellig. | Eine runde Zahl.
