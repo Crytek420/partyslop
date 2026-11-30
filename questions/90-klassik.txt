@@ -1,0 +1,18 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Klassik & Orchester
+@beschreibung: Komponisten, Instrumente und Konzertsäle
+@icon: 🎻
+@reihenfolge: 90
+
+In welchem Jahr wurde Beethovens Neunte Sinfonie uraufgeführt? | 1824 | | Beethoven war da schon fast völlig taub. | Im 19. Jahrhundert. | Drei Jahre vor seinem Tod.
+Wie alt war Mozart, als er seine erste Komposition schrieb? | 5 | Jahre | Ein kleines Andante für Klavier. | Einstellig. | Eine Hand voll.
+Wie viele Konzerte gehören zu Vivaldis „Die vier Jahreszeiten“? | 4 | Konzerte | Für jede Jahreszeit eines. | Einstellig. | Steht im Titel.
+In welchem Jahr fanden die ersten Bayreuther Festspiele statt? | 1876 | | Mit der Uraufführung des kompletten „Rings“. | Im 19. Jahrhundert. | Fünf Jahre nach der Reichsgründung.
+Wie viele Minuten dauert John Cages Stück „4′33″“? | 4,55 | Minuten | Der Pianist spielt keinen einzigen Ton. | Fast fünf Minuten. | Steht im Titel.
+Wie viele Musiker hat ein großes Sinfonieorchester ungefähr? | 100 | Musiker | Davon sind die meisten Streicher. | Dreistellig. | Eine runde Zahl.
+Wie viele Pedale hat ein Konzertflügel? | 3 | Pedale | Das rechte lässt die Töne nachklingen. | Einstellig. | Weniger als vier.
+Wie viele Meter Rohr hat ein Waldhorn ungefähr (ausgerollt)? | 3,7 | m | Aufgewickelt passt es in die Hände. | Mehr als drei Meter. | Weniger als vier Meter.
+In welchem Jahr wurde die Elbphilharmonie eröffnet? | 2017 | | Geplant waren Kosten von 77 Millionen Euro – am Ende waren es 866 Millionen. | Ende der 2010er. | Drei Jahre vor der Corona-Pandemie.
+Wie viele Jahre alt wurde Giuseppe Verdi? | 87 | Jahre | Er komponierte unter anderem „Aida“ und „La Traviata“. | Zweistellig. | Weniger als 90.
+Wie viele Walzer komponierte Johann Strauss (Sohn) ungefähr? | 150 | Walzer | Der bekannteste: „An der schönen blauen Donau“. | Dreistellig. | Mehr als 100.
+Wie viele Ungarische Tänze schrieb Johannes Brahms? | 21 | Tänze | Ursprünglich für Klavier zu vier Händen. | Zweistellig. | Mehr als 20.
