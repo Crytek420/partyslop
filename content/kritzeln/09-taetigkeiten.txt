@@ -1,0 +1,55 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Was machst du da?
+@beschreibung: Tätigkeiten und Szenen zum Zeichnen
+@icon: 🤸
+@reihenfolge: 9
+Haare föhnen | föhnen
+Schnürsenkel binden | Schuhe binden
+Staubsaugen | Staub saugen
+Bügeln
+Abwaschen | Spülen, Geschirr spülen
+Wäsche aufhängen
+Kochen
+Angeln
+Zelten | Camping
+Wandern
+Joggen | Laufen
+Schwimmen
+Tauchen
+Segeln
+Hula-Hoop
+Jonglieren
+Zaubern
+Fotografieren
+Malen
+Stricken
+Nähen
+Holzhacken | Holz hacken
+Schneeschippen | Schnee schippen
+Schlittschuhlaufen | Eislaufen
+Skifahren
+Snowboarden
+Purzelbaum
+Rad schlagen | Radschlag
+Liegestütze
+Verstecken spielen | Verstecken
+Fangen spielen | Fangen
+Eierlaufen
+Schaukeln
+Rutschen
+Seifenblasen machen
+Kerzen auspusten
+Geschenk auspacken
+Händeschütteln | Hände schütteln
+Umarmen | Umarmung
+Winken
+Schlafwandeln
+Flüstern
+Telefonieren
+Tanzen
+Singen
+Dirigieren
+Kartenspielen | Karten spielen
+Würfeln
+Minigolf
+Tischtennis
