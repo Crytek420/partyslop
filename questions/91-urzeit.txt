@@ -1,0 +1,28 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Urzeit
+@beschreibung: Dinosaurier, Mammuts und Steinzeitmenschen
+@icon: 🦖
+@reihenfolge: 91
+
+Wie viele Meter lang wurde ein Tyrannosaurus rex ungefähr? | 12 | m | Seine Zähne waren bis zu 30 Zentimeter lang – mit Wurzel. | Zweistellig. | Ein Dutzend.
+Wie viele Tonnen wog ein Tyrannosaurus rex ungefähr? | 8 | Tonnen | So viel wie ein großer Elefant – oder mehr. | Einstellig. | Mehr als sieben.
+Wie viele Finger hatte ein Tyrannosaurus rex an jeder Hand? | 2 | Finger | Seine Arme waren kurz, aber sehr kräftig. | Einstellig. | Weniger als drei.
+Wie viele Meter lang wurde ein Brachiosaurus ungefähr? | 25 | m | Sein Kopf ragte bis zu 13 Meter hoch. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Meter hoch ist das Brachiosaurus-Skelett im Berliner Naturkundemuseum ungefähr? | 13 | m | Das höchste aufgestellte Dinosaurierskelett der Welt. | Zweistellig. | Mehr als zwölf.
+Wie viele Platten hatte ein Stegosaurus ungefähr auf dem Rücken? | 17 | Platten | Dazu kamen vier Stacheln am Schwanz. | Zweistellig. | Weniger als 20.
+Wie viele Hörner hatte ein Triceratops? | 3 | Hörner | Der Name bedeutet „Dreihorngesicht“. | Einstellig. | Steht im Namen.
+Wie viele Millionen Jahre lang lebten Dinosaurier ungefähr auf der Erde? | 165 | Millionen Jahre | Der Mensch existiert erst seit rund 300.000 Jahren. | Dreistellig. | Mehr als 150 Millionen.
+In welchem Jahr wurde der Urvogel Archaeopteryx in Bayern entdeckt (erstes Skelett)? | 1861 | | Bei Solnhofen – kurz nach Darwins Evolutionstheorie. | Anfang der 1860er. | Ein Jahr nach 1860.
+Wie viele Meter Spannweite hatte der Flugsaurier Quetzalcoatlus ungefähr? | 11 | m | So groß wie ein kleines Flugzeug. | Zweistellig. | Mehr als zehn Meter.
+Wie viele Meter lang wurde der Riesenhai Megalodon ungefähr? | 18 | m | Dreimal so lang wie ein Weißer Hai. | Zweistellig. | Weniger als 20 Meter.
+Vor wie vielen Jahren starben die letzten Mammuts aus ungefähr? | 4000 | Jahre | Auf der Wrangelinsel – da standen die Pyramiden schon. | Vierstellig. | Eine runde Zahl.
+Wie viele Meter lang konnten die Stoßzähne eines Wollhaarmammuts ungefähr werden? | 4 | m | Sie waren stark gebogen. | Einstellig. | Weniger als fünf.
+Wie viele Jahre ist Ötzi ungefähr alt? | 5300 | Jahre | Die Gletschermumie wurde 1991 in den Ötztaler Alpen gefunden. | Vierstellig. | Mehr als 5.000 Jahre.
+Wie viele Tätowierungen hat Ötzi ungefähr? | 61 | Tattoos | Vermutlich zur Schmerzbehandlung. | Zweistellig. | Mehr als 60.
+In welchem Jahr wurde der Neandertaler im Neandertal bei Düsseldorf gefunden? | 1856 | | Zuerst hielt man die Knochen für die eines Höhlenbären. | Mitte des 19. Jahrhunderts. | Drei Jahre vor Darwins Hauptwerk.
+Vor wie vielen Jahren starben die Neandertaler ungefähr aus? | 40000 | Jahre | Ein wenig Neandertaler-Erbgut steckt in den meisten Menschen bis heute. | Fünfstellig. | Eine runde Zahl.
+Wie viel Prozent ihres Erbguts haben heutige Europäer ungefähr vom Neandertaler? | 2 | % | Es beeinflusst sogar unser Immunsystem. | Einstellig. | Weniger als drei.
+Wie viele Jahre alt ist die „Venus vom Hohlefels“ ungefähr – eine der ältesten Menschenfiguren? | 40000 | Jahre | Sie wurde 2008 auf der Schwäbischen Alb gefunden. | Fünfstellig. | Eine runde Zahl.
+In welchem Jahr wurde die Höhle von Lascaux entdeckt? | 1940 | | Von vier Jugendlichen, die ihren Hund suchten. | Mitten im Zweiten Weltkrieg. | Eine runde Jahreszahl.
+Wie viele Jahre alt ist „Lucy“, das berühmte Vormenschen-Skelett, ungefähr (in Millionen)? | 3,2 | Millionen Jahre | Benannt nach dem Beatles-Song „Lucy in the Sky with Diamonds“. | Mehr als drei Millionen. | Weniger als vier Millionen.
+Wie viele Zentimeter groß war „Lucy“ ungefähr? | 110 | cm | Etwa so groß wie ein heutiges sechsjähriges Kind. | Dreistellig. | Etwas mehr als ein Meter.
