@@ -1,0 +1,18 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ausdauer!
+@beschreibung: Radsport, Marathon, Triathlon und andere Quälereien
+@icon: 🚴
+@reihenfolge: 129
+
+In welchem Jahr fand die erste Tour de France statt? | 1903 | | Sie wurde von einer Sportzeitung erfunden, um mehr Zeitungen zu verkaufen. | Anfang des 20. Jahrhunderts. | Im Jahr des ersten Motorflugs.
+In welchem Jahr gewann Jan Ullrich die Tour de France? | 1997 | | Als bislang einziger Deutscher. | Ende der 1990er. | Drei Jahre vor der Jahrtausendwende.
+Wie viele Kilokalorien verbraucht ein Radprofi bei einer schweren Bergetappe ungefähr? | 7000 | kcal | Drei- bis viermal so viel wie ein normaler Erwachsener. | Vierstellig. | Eine runde Zahl.
+Wie viele Kilometer fuhr Filippo Ganna beim Stundenweltrekord 2022 ungefähr? | 56,8 | km | Auf einer Radrennbahn in der Schweiz. | Mehr als 56 Kilometer. | Weniger als 57 Kilometer.
+Wie viele Kilometer schwimmt man beim Ironman? | 3,86 | km | Danach geht es weiter aufs Rad. | Fast vier Kilometer. | Mehr als dreieinhalb Kilometer.
+Wie viele Stunden brauchte der schnellste Triathlet bisher für eine Langdistanz ungefähr (Rekord in Roth)? | 7,4 | Stunden | Der Rekord wurde im fränkischen Roth aufgestellt. | Mehr als sieben Stunden. | Weniger als siebeneinhalb Stunden.
+Wie viele Teilnehmer laufen beim Berlin-Marathon ungefähr mit (in Tausend)? | 50 | Tausend | Einer der schnellsten Kurse der Welt – viele Weltrekorde fielen hier. | Zweistellig. | Eine runde Zahl.
+Wie viele Kilometer ist der Rennsteiglauf (Supermarathon) lang ungefähr? | 74 | km | Der größte Crosslauf Europas – durch den Thüringer Wald. | Zweistellig. | Mehr als 70.
+Wie viele Kilometer lang ist der Spartathlon von Athen nach Sparta ungefähr? | 246 | km | Nach dem Lauf des Boten Pheidippides. | Dreistellig. | Weniger als 250.
+Wie viele Minuten brauchte Paula Radcliffe für ihren Marathon-Weltrekord 2003 ungefähr? | 135 | Minuten | Er hielt 16 Jahre lang. | Dreistellig. | Mehr als 130.
+Wie viele Kilometer lang ist die Strecke beim Engadiner Skimarathon? | 42 | km | Über zugefrorene Seen im Oberengadin. | Zweistellig. | Mehr als 40.
+Wie viele Kilometer lang ist der Wasalauf in Schweden? | 90 | km | Das größte Skilanglauf-Rennen der Welt. | Zweistellig. | Weniger als 100.
