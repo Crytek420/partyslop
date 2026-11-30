@@ -1,0 +1,29 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Made in Germany
+@beschreibung: Deutsche Erfindungen und ihre Jahreszahlen
+@icon: ⚙️
+@reihenfolge: 80
+
+In welchem Jahr ließ Artur Fischer den Spreizdübel patentieren? | 1958 | | Er meldete in seinem Leben über 1.000 Patente an. | Ende der 1950er. | Zwei Jahre vor 1960.
+In welchem Jahr erfanden Jürgen Dethloff und Helmut Gröttrup die Chipkarte (Patent)? | 1969 | | Heute steckt sie in jeder Bank- und Krankenkassenkarte. | Ende der 1960er. | Im Jahr der Mondlandung.
+In welchem Jahr kam das erste Auto mit Antiblockiersystem (ABS) von Bosch in Serie? | 1978 | | In der Mercedes-S-Klasse. | Ende der 1970er. | Zwei Jahre vor 1980.
+In welchem Jahr kam der erste Airbag in Serie (Mercedes S-Klasse)? | 1981 | | Ein Münchner hatte schon 1951 ein Patent darauf angemeldet. | Anfang der 1980er. | Ein Jahr nach 1980.
+In welchem Jahr ließ Paul Nipkow seine Bildzerlegungs-Scheibe patentieren – die Grundlage des Fernsehens? | 1884 | | Damals war er noch Student in Berlin. | Ende des 19. Jahrhunderts. | Zwei Jahre vor dem Benz-Automobil.
+In welchem Jahr ließ Reinhold Burger die Thermoskanne patentieren? | 1903 | | Der Name „Thermos“ entstand bei einem Wettbewerb. | Anfang des 20. Jahrhunderts. | Im Jahr des ersten Motorflugs.
+In welchem Jahr erfand Robert Bunsen seinen Gasbrenner? | 1855 | | Bis heute steht er in jedem Chemielabor. | Mitte des 19. Jahrhunderts. | Fünf Jahre nach 1850.
+In welchem Jahr erfand Carl von Linde die Kältemaschine (Kühlschrank-Prinzip)? | 1876 | | Die ersten Kunden waren Bierbrauereien. | Im letzten Viertel des 19. Jahrhunderts. | Im selben Jahr wie Bells Telefon.
+In welchem Jahr stellte Werner von Siemens die erste elektrische Lokomotive vor? | 1879 | | Auf der Berliner Gewerbeausstellung – sie zog drei kleine Wagen. | Ende der 1870er. | Ein Jahr vor 1880.
+In welchem Jahr fuhr die erste elektrische Straßenbahn der Welt in Berlin-Lichterfelde? | 1881 | | Gebaut von Siemens & Halske. | Anfang der 1880er. | Zwei Jahre nach der ersten E-Lok.
+In welchem Jahr baute Gottlieb Daimler das erste Motorrad („Reitwagen“)? | 1885 | | Es hatte noch Holzräder und Stützräder. | Mitte der 1880er. | Ein Jahr vor dem Benz-Automobil.
+In welchem Jahr flog mit der Heinkel He 178 das erste Düsenflugzeug der Welt? | 1939 | | Nur wenige Tage vor Beginn des Zweiten Weltkriegs. | Ende der 1930er. | Im Jahr des Kriegsbeginns.
+In welchem Jahr flog der Focke-Wulf Fw 61, der erste voll steuerbare Hubschrauber? | 1936 | | Die Pilotin Hanna Reitsch flog ihn sogar in einer Halle. | Mitte der 1930er. | Im Jahr der Olympischen Spiele in Berlin.
+In welchem Jahr erfand Wilhelm Bartelmann den Strandkorb? | 1882 | | Für eine Rheumapatientin in Warnemünde. | Anfang der 1880er. | Ein Jahr nach der ersten E-Straßenbahn.
+In welchem Jahr kam die Zahnpasta „Chlorodont“ aus Dresden auf den Markt – die erste Zahnpasta in der Tube in Deutschland? | 1907 | | Erfunden von einem Apotheker in Dresden. | Anfang des 20. Jahrhunderts. | Ein Jahr vor dem Kaffeefilter.
+In welchem Jahr gelang Otto Hahn die erste Kernspaltung? | 1938 | | Gemeinsam mit Fritz Straßmann – Lise Meitner lieferte die Erklärung. | Ende der 1930er. | Ein Jahr vor dem Zweiten Weltkrieg.
+In welchem Jahr stellte Philipp Reis sein Telefon vor? | 1861 | | Der erste Satz: „Das Pferd frisst keinen Gurkensalat.“ | Anfang der 1860er. | 15 Jahre vor Bells Patent.
+In welchem Jahr erfand Hermann Anschütz-Kaempfe den Kreiselkompass? | 1908 | | Für Schiffe, die viel Eisen an Bord hatten. | Anfang des 20. Jahrhunderts. | Im selben Jahr wie der Kaffeefilter.
+In welchem Jahr wurde die Mundharmonika-Firma Hohner gegründet? | 1857 | | In Trossingen – sie wurde zum weltgrößten Hersteller. | Mitte des 19. Jahrhunderts. | Sieben Jahre nach 1850.
+In welchem Jahr gründete Margarete Steiff ihre Spielwarenfirma? | 1880 | | Angefangen hat sie mit einem Nadelkissen in Elefantenform. | Ende des 19. Jahrhunderts. | Neun Jahre nach der Reichsgründung.
+In welchem Jahr wurde in Deutschland der erste Kindergarten gegründet (Friedrich Fröbel)? | 1840 | | In Bad Blankenburg in Thüringen. | Mitte des 19. Jahrhunderts. | Eine runde Jahreszahl.
+In welchem Jahr erfand Emil Berliner die Schallplatte (Grammophon)? | 1887 | | Ein Deutscher, der in die USA ausgewandert war. | Ende des 19. Jahrhunderts. | Ein Jahr nach dem Benz-Automobil.
+In welchem Jahr entwickelte Rudolf Hell den „Hellschreiber“, einen Vorläufer des Fax? | 1929 | | Er wurde vor allem für Nachrichtenagenturen genutzt. | Ende der 1920er. | Im Jahr des großen Börsencrashs.
