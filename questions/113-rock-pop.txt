@@ -1,0 +1,23 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Rock & Pop
+@beschreibung: Bands, Festivals und Rekorde der Musikgeschichte
+@icon: 🎸
+@reihenfolge: 113
+
+In welchem Jahr gründeten sich die Rolling Stones? | 1962 | | Mick Jagger und Keith Richards kannten sich schon aus der Grundschule. | Anfang der 1960er. | Ein Jahr nach dem Mauerbau.
+Wie alt war Mick Jagger, als er 2016 zum achten Mal Vater wurde? | 73 | Jahre | Die Rolling Stones touren bis heute. | Zweistellig. | Mehr als 70.
+In welchem Jahr gründeten sich Rammstein? | 1994 | | In Berlin – Sänger Till Lindemann war früher Leistungsschwimmer. | Mitte der 1990er. | Vier Jahre nach der Wiedervereinigung.
+In welchem Jahr gründeten sich Die Toten Hosen? | 1982 | | In Düsseldorf – ihr größter Hit wurde „Tage wie diese“. | Anfang der 1980er. | Im Jahr der ersten Kanzlerschaft Helmut Kohls.
+In welchem Jahr gründeten sich Die Ärzte? | 1982 | | In Berlin – „Die beste Band der Welt“, wie sie selbst sagen. | Anfang der 1980er. | Im selben Jahr wie Die Toten Hosen.
+In welchem Jahr gründeten sich die Scorpions? | 1965 | | In Hannover – „Wind of Change“ wurde zur Hymne der Wende. | Mitte der 1960er. | Fünf Jahre nach 1960.
+Wie viele Exemplare verkaufte „Wind of Change“ von den Scorpions ungefähr (in Millionen)? | 14 | Millionen | Eine der meistverkauften Singles eines deutschen Künstlers. | Zweistellig. | Mehr als zwölf.
+In welchem Jahr erschien Nirvanas „Nevermind“? | 1991 | | Mit „Smells Like Teen Spirit“ – das Album verdrängte Michael Jackson von Platz eins. | Anfang der 1990er. | Ein Jahr nach der Wiedervereinigung.
+Wie alt wurde Kurt Cobain? | 27 | Jahre | Wie Jimi Hendrix, Janis Joplin, Jim Morrison und Amy Winehouse – der „Club 27“. | Zweistellig. | Mehr als 25.
+Wie viele Mitglieder hatten Led Zeppelin? | 4 | Mitglieder | Robert Plant, Jimmy Page, John Paul Jones und John Bonham. | Einstellig. | Weniger als fünf.
+In welchem Jahr gründete sich U2 in Dublin? | 1976 | | Damals waren die Mitglieder noch Schüler. | Mitte der 1970er. | Ein Jahr nach 1975.
+In welchem Jahr gründete sich Metallica? | 1981 | | In Los Angeles. | Anfang der 1980er. | Ein Jahr nach 1980.
+Wie viele Menschen sahen Coldplays „Music of the Spheres“-Tour ungefähr (in Millionen)? | 13 | Millionen | Eine der erfolgreichsten Tourneen aller Zeiten. | Zweistellig. | Mehr als zwölf.
+In welchem Jahr fand das erste Rock am Ring statt? | 1985 | | Auf dem Nürburgring in der Eifel. | Mitte der 1980er. | Fünf Jahre nach 1980.
+In welchem Jahr fand das erste Wacken Open Air statt? | 1990 | | Damals mit rund 800 Besuchern – heute sind es über 80.000. | Eine runde Jahreszahl. | Im Jahr der Wiedervereinigung.
+Wie viele Tonträger haben die Beatles ungefähr verkauft (in Millionen)? | 600 | Millionen | Die erfolgreichste Band aller Zeiten. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr erschien die erste CD mit Musik (in Deutschland gepresst)? | 1982 | | Das erste Album war „The Visitors“ von ABBA. | Anfang der 1980er. | Im Jahr der Fußball-WM in Spanien.
