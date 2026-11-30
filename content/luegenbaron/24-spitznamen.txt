@@ -1,0 +1,20 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Spitznamen
+@beschreibung: Wer verbirgt sich hinter dem Beinamen?
+@icon: 🏷️
+@reihenfolge: 24
+Wer wurde „Der Kaiser“ genannt? | Franz Beckenbauer | Beckenbauer, Franz | Er wurde als Spieler und als Trainer Weltmeister.
+Wer wurde „Der Bomber der Nation“ genannt? | Gerd Müller | Müller, Gerd | Er schoss 365 Bundesliga-Tore.
+Wer wurde „Der Titan“ genannt? | Oliver Kahn | Kahn, Olli Kahn | Der Torwart wurde 2002 bester Spieler der WM.
+Wer bekam nach seinem Wimbledonsieg 1985 den Spitznamen „Bum Bum“? | Boris Becker | Becker, Boris | Wegen seines harten Aufschlags.
+Welcher Sportler war als „Der Größte“ bekannt? | Muhammad Ali | Ali, Cassius Clay | „Ich bin der Größte!“
+Wen nannte man „His Airness“? | Michael Jordan | Jordan | Wegen seiner unglaublichen Sprungkraft.
+Wer war „Der Blitz“ aus Jamaika? | Usain Bolt | Bolt | Seine Siegerpose war ein Blitz-Pfeil.
+Welcher Fußballer wird „CR7“ genannt? | Cristiano Ronaldo | Ronaldo, Cristiano | Seine Initialen und seine Rückennummer.
+Wer wurde „Die Zecke“ genannt? | Andreas Möller | Möller | Ein Spitzname, den er selbst gar nicht mochte.
+Welcher Fußballtrainer wird „Kloppo“ genannt? | Jürgen Klopp | Klopp | Er wurde mit Liverpool englischer Meister.
+Wer wurde „Der Schwarze Panther“ genannt? | Eusébio | Eusebio | Der portugiesische Stürmer war WM-Torschützenkönig 1966.
+Welcher Formel-1-Fahrer wurde „Schumi“ genannt? | Michael Schumacher | Schumacher, Michael | Siebenmaliger Weltmeister.
+Wen nannte man „Die Eiserne Lady“? | Margaret Thatcher | Thatcher | Die britische Premierministerin.
+Welcher Musiker wurde „Der King“ genannt? | Elvis Presley | Elvis, Presley | Der „King of Rock 'n' Roll“.
+Welcher Skirennläufer wurde „Herminator“ genannt? | Hermann Maier | Maier, Hermann | Nach einem schweren Sturz bei Olympia 1998 gewann er trotzdem zweimal Gold.
