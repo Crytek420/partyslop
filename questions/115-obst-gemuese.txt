@@ -1,0 +1,21 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Obst & Gemüse
+@beschreibung: Vitamine, Ernte und Rekorde vom Acker
+@icon: 🥕
+@reihenfolge: 115
+
+Wie viele Milligramm Vitamin C sollte ein Erwachsener pro Tag ungefähr zu sich nehmen? | 100 | mg | Eine Paprika liefert schon mehr als genug. | Dreistellig. | Eine runde Zahl.
+Wie viele Milligramm Vitamin C enthalten 100 Gramm rote Paprika ungefähr? | 120 | mg | Deutlich mehr als eine Orange. | Dreistellig. | Mehr als 100.
+Wie viele Milligramm Vitamin C enthalten 100 Gramm Orange ungefähr? | 50 | mg | Die Zitrone hat etwa genauso viel. | Zweistellig. | Eine runde Zahl.
+An welchem Tag im Juni endet traditionell die Spargelsaison? | 24 | Juni | Am Johannistag – „Kirschen rot, Spargel tot“. | Zweistellig. | Mehr als 20.
+Wie viele Kilogramm wog die schwerste Wassermelone der Welt ungefähr? | 159 | kg | Gezüchtet in Tennessee, USA. | Dreistellig. | Mehr als 150.
+Wie viele Kerne hat ein Granatapfel ungefähr? | 600 | Kerne | Je nach Größe auch mehr. | Dreistellig. | Eine runde Zahl.
+Wie viele Bananen wachsen ungefähr an einer einzigen Bananenstaude (Fruchtstand)? | 150 | Bananen | Verteilt auf rund zehn „Hände“. | Dreistellig. | Mehr als 100.
+Wie viele Tonnen Erdbeeren werden in Deutschland pro Jahr ungefähr geerntet (in Tausend)? | 120 | Tausend | Das meiste wird in der Hauptsaison im Juni gepflückt. | Dreistellig. | Mehr als 100.000.
+Wie viele Sorten Chilis gibt es ungefähr? | 4000 | Sorten | Die schärfsten haben über zwei Millionen Scoville-Einheiten. | Vierstellig. | Eine runde Zahl.
+Wie viele Scoville-Einheiten hat die schärfste Chili der Welt („Pepper X“) ungefähr (in Millionen)? | 2,7 | Millionen | Eine Jalapeño hat nur rund 5.000. | Mehr als zweieinhalb Millionen. | Weniger als drei Millionen.
+Wie viele Bananen werden weltweit pro Jahr geerntet (in Millionen Tonnen)? | 135 | Mio. Tonnen | Das meistgegessene Obst der Welt. | Dreistellig. | Mehr als 130.
+Wie viel Prozent Fett hat das Fruchtfleisch einer Avocado ungefähr? | 15 | % | Vor allem gesunde ungesättigte Fettsäuren. | Zweistellig. | Mehr als zwölf Prozent.
+Wie viele Tage braucht ein Radieschen ungefähr von der Aussaat bis zur Ernte? | 30 | Tage | Deshalb heißt es auch „Monatsrettich“. | Zweistellig. | Eine runde Zahl.
+Im wievielten Jahr nach dem Pflanzen wird ein Spargelfeld normalerweise zum ersten Mal richtig beerntet? | 3 | Jahr | Vorher muss die Pflanze kräftige Wurzeln bilden. | Einstellig. | Weniger als vier.
+Wie viele Jahre lang kann ein Spargelfeld ungefähr beerntet werden? | 10 | Jahre | Danach lässt der Ertrag stark nach. | Zweistellig. | Eine runde Zahl.
