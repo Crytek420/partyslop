@@ -1,0 +1,29 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Osteuropa & Balkan
+@beschreibung: Von Polen bis Bulgarien, vom Baltikum bis zur Adria
+@icon: 🏰
+@reihenfolge: 110
+
+Wie viele Einwohner hat Warschau ungefähr (in Millionen)? | 1,9 | Millionen | Die Altstadt wurde nach dem Zweiten Weltkrieg originalgetreu wieder aufgebaut. | Fast zwei Millionen. | Mehr als anderthalb Millionen.
+In welchem Jahr trat Polen der EU bei? | 2004 | | Zusammen mit neun weiteren Ländern – die größte Erweiterung der EU. | Mitte der 2000er. | Im Jahr der Olympischen Spiele in Athen.
+Wie viele Länder traten bei der großen EU-Osterweiterung 2004 bei? | 10 | Länder | Darunter Polen, Tschechien, Ungarn und die baltischen Staaten. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter tief reicht das Salzbergwerk Wieliczka bei Krakau ungefähr? | 327 | m | Mit einer Kapelle ganz aus Salz. | Dreistellig. | Mehr als 300 Meter.
+Wie viele Einwohner hat Tschechien ungefähr (in Millionen)? | 10,9 | Millionen | Weltmeister im Biertrinken pro Kopf. | Mehr als zehn Millionen. | Weniger als elf Millionen.
+Wie viele Jahre ist die Prager Rathausuhr (Aposteluhr) ungefähr alt? | 615 | Jahre | 1410 eingebaut – die älteste noch funktionierende astronomische Uhr. | Dreistellig. | Mehr als 600 Jahre.
+In welchem Jahr teilte sich die Tschechoslowakei in Tschechien und die Slowakei? | 1993 | | Friedlich – man spricht von der „samtenen Scheidung“. | Anfang der 1990er. | Drei Jahre nach der Wiedervereinigung.
+Wie viele Einwohner hat Ungarn ungefähr (in Millionen)? | 9,6 | Millionen | Rund ein Fünftel davon lebt in Budapest. | Fast zehn Millionen. | Weniger als zehn Millionen.
+In welchem Jahr wurden Buda und Pest zu Budapest vereinigt? | 1873 | | Zusammen mit dem Stadtteil Óbuda. | Im 19. Jahrhundert. | Zwei Jahre nach der Reichsgründung.
+Wie viele Quadratkilometer groß ist der Plattensee (Balaton) ungefähr? | 592 | km² | Der größte See Mitteleuropas. | Dreistellig. | Mehr als 500.
+Wie viele Brücken überspannen in Budapest die Donau ungefähr? | 9 | Brücken | Die berühmteste ist die Kettenbrücke. | Einstellig. | Weniger als zehn.
+Wie viele Einwohner hat Rumänien ungefähr (in Millionen)? | 19 | Millionen | Die Hauptstadt ist Bukarest. | Zweistellig. | Weniger als 20 Millionen.
+Wie viele Räume hat der Parlamentspalast in Bukarest ungefähr? | 1100 | Räume | Eines der größten Verwaltungsgebäude der Welt. | Vierstellig. | Mehr als 1.000.
+Wie viele Einwohner hat Bulgarien ungefähr (in Millionen)? | 6,4 | Millionen | Die Bevölkerung schrumpft stark durch Abwanderung. | Mehr als sechs Millionen. | Weniger als sieben Millionen.
+Wie viele Länder entstanden aus dem ehemaligen Jugoslawien (inklusive Kosovo)? | 7 | Länder | Slowenien, Kroatien, Bosnien und Herzegowina, Serbien, Montenegro, Nordmazedonien und Kosovo. | Einstellig. | Mehr als sechs.
+Wie viele Inseln hat Kroatien ungefähr? | 1200 | Inseln | Nur rund 50 sind bewohnt. | Vierstellig. | Mehr als 1.000.
+In welchem Jahr führte Kroatien den Euro ein? | 2023 | | Als 20. Land der Eurozone. | In den 2020ern. | Ein Jahr nach der Fußball-WM in Katar.
+Wie viele Seen gibt es im Nationalpark Plitvicer Seen? | 16 | Seen | Verbunden durch zahlreiche Wasserfälle. | Zweistellig. | Mehr als 15.
+Wie viele Einwohner hat Slowenien ungefähr (in Millionen)? | 2,1 | Millionen | Mehr als die Hälfte des Landes ist bewaldet. | Mehr als zwei Millionen. | Weniger als drei Millionen.
+Wie viele Einwohner haben Estland, Lettland und Litauen zusammen ungefähr (in Millionen)? | 6 | Millionen | Weniger als in der Schweiz. | Einstellig. | Mehr als fünf.
+In welchem Jahr bildeten rund zwei Millionen Menschen eine Menschenkette durch das Baltikum („Baltischer Weg“)? | 1989 | | Über 600 Kilometer lang – von Tallinn bis Vilnius. | Ende der 1980er. | Im Jahr des Mauerfalls.
+Wie viele Kilometer lang war die Menschenkette des „Baltischen Wegs“ ungefähr? | 675 | km | Ein friedlicher Protest für die Unabhängigkeit. | Dreistellig. | Mehr als 600 Kilometer.
+Wie viele Einwohner hatte die Ukraine vor dem Krieg ungefähr (2021, in Millionen)? | 41 | Millionen | Flächenmäßig das größte Land, das ganz in Europa liegt. | Zweistellig. | Mehr als 40 Millionen.
