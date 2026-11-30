@@ -1,0 +1,26 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Post & Funk
+@beschreibung: Briefe, Telegramme, Radio und Zeitungen
+@icon: 📮
+@reihenfolge: 116
+
+In welchem Jahr erschien die erste Briefmarke der Welt, die „Penny Black“? | 1840 | | In Großbritannien – mit dem Porträt von Königin Victoria. | Mitte des 19. Jahrhunderts. | Eine runde Jahreszahl.
+In welchem Jahr gab es in Deutschland die ersten fünfstelligen Postleitzahlen? | 1993 | | Nach der Wiedervereinigung mussten alle Postleitzahlen neu vergeben werden. | Anfang der 1990er. | Drei Jahre nach der Wiedervereinigung.
+Wie viele Briefe stellt die Deutsche Post ungefähr pro Werktag zu (in Millionen)? | 45 | Millionen | Die Zahl sinkt seit Jahren durch E-Mails. | Zweistellig. | Mehr als 40 Millionen.
+Wie viele Pakete stellt DHL in Deutschland an einem normalen Werktag ungefähr zu (in Millionen)? | 6 | Millionen | In der Vorweihnachtszeit deutlich mehr. | Einstellig. | Mehr als fünf Millionen.
+Wie viele Briefkästen gibt es in Deutschland ungefähr (in Tausend)? | 108 | Tausend | Die meisten sind gelb – in Bayern früher auch blau. | Dreistellig. | Mehr als 100.000.
+Wie viele Briefe bekommt das Weihnachtspostamt in Himmelpfort ungefähr pro Jahr (in Tausend)? | 300 | Tausend | Jeder Brief mit Absender bekommt eine Antwort vom Weihnachtsmann. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr wurde das Morsealphabet erfunden (erste Version)? | 1838 | | Samuel Morse und Alfred Vail entwickelten es. | Im 19. Jahrhundert. | Zwei Jahre vor der ersten Briefmarke.
+Aus wie vielen Zeichen besteht das Notsignal SOS im Morsecode? | 9 | Zeichen | Drei kurz, drei lang, drei kurz. | Einstellig. | Weniger als zehn.
+In welchem Jahr wurde das letzte Telegramm in Deutschland verschickt? | 2022 | | Die Deutsche Post stellte den Dienst nach über 150 Jahren ein. | In den 2020ern. | Im Jahr der Fußball-WM in Katar.
+Wie viele öffentliche Telefonzellen und -säulen gab es in Deutschland 1997 ungefähr (in Tausend)? | 165 | Tausend | 2025 wurden die letzten abgeschaltet. | Dreistellig. | Mehr als 150.000.
+In welchem Jahr wurden die letzten öffentlichen Telefonzellen in Deutschland abgeschaltet? | 2025 | | Zuletzt funktionierten sie nur noch mit Karte. | Mitte der 2020er. | Ein Jahr nach der Fußball-EM in Deutschland.
+In welchem Jahr ging in Deutschland die erste Rundfunksendung über den Äther? | 1923 | | Aus dem Berliner Vox-Haus. | Anfang der 1920er. | Im Jahr der großen Inflation.
+In welchem Jahr wurde in Deutschland das UKW-Radio eingeführt? | 1949 | | Deutschland war das erste Land mit regelmäßigem UKW-Betrieb. | Ende der 1940er. | Im Gründungsjahr der Bundesrepublik.
+Wie viele Minuten hören Menschen in Deutschland pro Tag ungefähr Radio? | 180 | Minuten | Drei Stunden – vor allem im Auto und bei der Arbeit. | Dreistellig. | Drei Stunden.
+In welchem Jahr erschien die erste Zeitung der Welt („Relation“ in Straßburg)? | 1605 | | Herausgegeben von Johann Carolus. | Anfang des 17. Jahrhunderts. | Fünf Jahre nach 1600.
+In welchem Jahr erschien die erste Ausgabe der „Bild“-Zeitung? | 1952 | | Damals kostete sie zehn Pfennig. | Anfang der 1950er. | Zwei Jahre vor dem „Wunder von Bern“.
+In welchem Jahr erschien die erste Ausgabe des „Spiegel“? | 1947 | | Gegründet von Rudolf Augstein in Hannover. | Ende der 1940er. | Zwei Jahre nach Kriegsende.
+Wie viele Tageszeitungen gibt es in Deutschland ungefähr? | 300 | Zeitungen | Viele davon sind regionale Ausgaben derselben Verlage. | Dreistellig. | Eine runde Zahl.
+Wie viele Tage braucht ein Brief in Deutschland seit 2025 laut Vorgabe höchstens in 95 Prozent der Fälle? | 3 | Tage | Vorher sollte er meist schon am nächsten Werktag ankommen. | Einstellig. | Weniger als vier.
+In welchem Jahr wurde die erste Fax-Maschine patentiert (Alexander Bain)? | 1843 | | Noch vor dem Telefon! | Mitte des 19. Jahrhunderts. | Drei Jahre nach der ersten Briefmarke.
