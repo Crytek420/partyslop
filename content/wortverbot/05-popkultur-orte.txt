@@ -1,0 +1,84 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Popkultur & berühmte Orte
+@beschreibung: Filme, Figuren, Marken und Sehenswürdigkeiten
+@icon: 🎬
+@reihenfolge: 5
+Harry Potter | Zauberer, Hogwarts, Brille, Narbe, Rowling
+Star Wars | Jedi, Laserschwert, Darth Vader, Weltraum, Luke
+Titanic | Schiff, Eisberg, DiCaprio, untergehen, Rose
+James Bond | 007, Agent, Martini, Spion, Geheimdienst
+Der König der Löwen | Simba, Disney, Afrika, Löwe, Mufasa
+Findet Nemo | Fisch, Clownfisch, Dorie, Meer, Vater
+Die Simpsons | Homer, gelb, Bart, Zeichentrick, Springfield
+Tatort | Krimi, Sonntag, ARD, Kommissar, Mord
+Wetten, dass..? | Gottschalk, Samstag, Show, Wette, ZDF
+Sendung mit der Maus | Maus, Elefant, Kinder, Sonntag, Lachgeschichten
+Sandmännchen | Schlafen, Kinder, Abend, Sand, DDR
+Biene Maja | Biene, Willi, gelb, Zeichentrick, Wiese
+Pumuckl | Kobold, rote Haare, Meister Eder, Schreiner, unsichtbar
+Super Mario | Nintendo, Klempner, Luigi, Pilz, Prinzessin
+Pac-Man | gelb, Geister, fressen, Punkte, Spielhalle
+Tetris | Blöcke, Steine, Reihe, Game Boy, fallen
+Minecraft | Blöcke, bauen, Pixel, Creeper, Spiel
+Pokémon | Pikachu, fangen, Ball, Ash, Monster
+Barbie | Puppe, Ken, rosa, blond, Mattel
+Lego | Steine, bauen, Dänemark, bunt, Klemmbausteine
+Playmobil | Figuren, Spielzeug, Plastik, Lego, Kinder
+Rubik's Cube | Zauberwürfel, drehen, Farben, Würfel, lösen
+Coca-Cola | Cola, Getränk, rot, Flasche, Pepsi
+Nutella | Schokolade, Haselnuss, Brot, Glas, Ferrero
+Haribo | Gummibärchen, Bonn, Goldbären, Kinder, froh
+Ikea | Schweden, Möbel, Billy, aufbauen, Köttbullar
+Aldi | Supermarkt, Discounter, billig, Lidl, einkaufen
+McDonald's | Burger, Pommes, Fast Food, Big Mac, gelb
+Google | Suchmaschine, suchen, Internet, googeln, Browser
+WhatsApp | Nachricht, Chat, Handy, schreiben, Haken
+Netflix | Serien, Streaming, Filme, gucken, Abo
+YouTube | Videos, Kanal, Abonnieren, YouTuber, Google
+Instagram | Fotos, Story, Follower, Filter, posten
+TikTok | Videos, kurz, tanzen, App, China
+Eiffelturm | Paris, Frankreich, Turm, Stahl, hoch
+Freiheitsstatue | New York, Fackel, Frau, USA, grün
+Brandenburger Tor | Berlin, Tor, Quadriga, Mauer, Pariser Platz
+Kölner Dom | Köln, Kirche, Türme, gotisch, Rhein
+Neuschwanstein | Schloss, Bayern, Ludwig, Märchen, Disney
+Chinesische Mauer | China, lang, Mauer, Weltraum, Steine
+Pyramiden | Ägypten, Pharao, Wüste, Gizeh, Stein
+Kolosseum | Rom, Gladiatoren, Arena, antik, Italien
+Big Ben | London, Uhr, Glocke, Turm, Parlament
+Schiefer Turm von Pisa | Italien, schief, Turm, Pisa, umfallen
+Mount Everest | Berg, höchster, Himalaya, Gipfel, Nepal
+Niagarafälle | Wasserfall, Kanada, USA, Wasser, Fluss
+Bermuda-Dreieck | verschwinden, Schiffe, Flugzeuge, Meer, Geheimnis
+Atlantis | versunken, Stadt, Meer, Platon, Legende
+Hollywood | Filme, Stars, Los Angeles, Schild, Kino
+Las Vegas | Casino, Wüste, Glücksspiel, USA, Hochzeit
+Disneyland | Freizeitpark, Micky Maus, Schloss, Paris, Achterbahn
+Oktoberfest-Zelt | Bier, Wiesn, München, Blasmusik, Maß
+Mallorca | Insel, Spanien, Ballermann, Urlaub, Strand
+Sylt | Insel, Nordsee, reich, Westerland, Strand
+Zugspitze | Berg, höchster, Deutschland, Bayern, Gipfel
+Ruhrgebiet | Pott, Zechen, Kohle, Dortmund, Essen
+Schwarzwald | Wald, Kuckucksuhr, Torte, Baden-Württemberg, Schinken
+Nordsee | Meer, Ebbe, Flut, Watt, Küste
+Elbphilharmonie | Hamburg, Konzerthaus, Musik, teuer, Hafen
+Wembley | Stadion, London, Fußball, Tor, England
+Olympische Fackel | Feuer, Olympia, laufen, Griechenland, Flamme
+Woodstock | Festival, Hippies, 1969, Musik, Schlamm
+Mondlandung | Mond, Armstrong, Apollo, 1969, Astronaut
+Mauerfall | Berlin, 1989, DDR, Grenze, Wende
+Titanic-Untergang | Schiff, Eisberg, 1912, sinken, Rettungsboote
+Elvis | King, Rock 'n' Roll, Hüfte, Graceland, Sänger
+Beatles | Band, Liverpool, John Lennon, Pilzköpfe, Yesterday
+ABBA | Schweden, Band, Waterloo, Mamma Mia, Dancing Queen
+Eurovision Song Contest | ESC, Lied, Länder, Punkte, Europa
+Dschungelcamp | RTL, Promis, Australien, Ekel, Prüfung
+Germany's Next Topmodel | Heidi Klum, Model, Laufsteg, Foto, Casting
+Bauer sucht Frau | Landwirt, Liebe, RTL, Hof, Inka
+Glücksrad | Buchstaben, drehen, Rad, Vokal, kaufen
+Wer wird Millionär? | Jauch, Quiz, Joker, Million, Fragen
+Hogwarts | Schule, Zauberer, Harry Potter, Schloss, Häuser
+Gotham City | Batman, Stadt, Joker, dunkel, Comic
+Entenhausen | Donald, Duck, Dagobert, Stadt, Comic
+Bikini Bottom | SpongeBob, Meer, Ananas, Patrick, Stadt
+Mittelerde | Herr der Ringe, Hobbit, Tolkien, Frodo, Land

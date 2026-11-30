@@ -1,0 +1,83 @@
+@titel: Hits seit 2010
+@beschreibung: Charts, Streaming und Ohrwürmer der letzten Jahre
+@icon: 🎧
+@reihenfolge: 5
+
+Katy Perry | California Gurls | 2010
+Bruno Mars | Just the Way You Are | 2010
+Rihanna | Only Girl (In the World) | 2010
+Shakira | Waka Waka (This Time for Africa) | 2010
+Adele | Someone Like You | 2011
+Maroon 5 | Moves like Jagger | 2011
+Rihanna | We Found Love | 2011
+Foster the People | Pumped Up Kicks | 2011
+Michel Teló | Ai Se Eu Te Pego | 2011
+Fun. | We Are Young | 2012
+Imagine Dragons | Radioactive | 2012
+Taylor Swift | We Are Never Ever Getting Back Together | 2012
+Asaf Avidan | One Day / Reckoning Song (Wankelmut Remix) | 2012
+Psy | Gentleman | 2013
+Lorde | Royals | 2013
+Katy Perry | Roar | 2013
+Imagine Dragons | Demons | 2013
+Passenger | Let Her Go | 2012
+Avicii | Hey Brother | 2013
+Taylor Swift | Shake It Off | 2014
+Meghan Trainor | All About That Bass | 2014
+Sam Smith | Stay with Me | 2014
+Ed Sheeran | Thinking Out Loud | 2014
+Hozier | Take Me to Church | 2013
+Kygo | Firestone | 2014
+Clean Bandit | Rather Be | 2014
+Wiz Khalifa | See You Again | 2015
+Adele | Hello | 2015
+Justin Bieber | Sorry | 2015
+Major Lazer & DJ Snake | Lean On | 2015
+Felix Jaehn | Ain't Nobody (Loves Me Better) | 2015
+Lost Frequencies | Are You with Me | 2014
+Drake | One Dance | 2016
+Justin Bieber | Love Yourself | 2015
+Sia | Cheap Thrills | 2016
+Twenty One Pilots | Stressed Out | 2015
+The Chainsmokers | Closer | 2016
+Alan Walker | Faded | 2015
+Imagine Dragons | Believer | 2017
+Ed Sheeran | Perfect | 2017
+Camila Cabello | Havana | 2017
+Dua Lipa | New Rules | 2017
+Portugal. The Man | Feel It Still | 2017
+Childish Gambino | This Is America | 2018
+Drake | God's Plan | 2018
+Ariana Grande | thank u, next | 2018
+Lady Gaga & Bradley Cooper | Shallow | 2018
+Marshmello & Bastille | Happier | 2018
+Lil Nas X | Old Town Road | 2018
+Tones and I | Dance Monkey | 2019
+Shawn Mendes & Camila Cabello | Señorita | 2019
+Harry Styles | Watermelon Sugar | 2019
+Doja Cat | Say So | 2019
+Dua Lipa | Physical | 2020
+Olivia Rodrigo | drivers license | 2021
+Lil Nas X | MONTERO (Call Me by Your Name) | 2021
+Glass Animals | Heat Waves | 2020
+Ed Sheeran | Bad Habits | 2021
+Adele | Easy on Me | 2021
+Harry Styles | Late Night Talking | 2022
+Lizzo | About Damn Time | 2022
+David Guetta & Bebe Rexha | I'm Good (Blue) | 2022
+Sam Smith & Kim Petras | Unholy | 2022
+SZA | Kill Bill | 2022
+Rema & Selena Gomez | Calm Down | 2022
+Taylor Swift | Anti-Hero | 2022
+Loreen | Tattoo | 2023
+Dua Lipa | Dance the Night | 2023
+Tate McRae | greedy | 2023
+Benson Boone | Beautiful Things | 2024
+Sabrina Carpenter | Espresso | 2024
+Billie Eilish | Birds of a Feather | 2024
+Lady Gaga & Bruno Mars | Die with a Smile | 2024
+Rosé & Bruno Mars | APT. | 2024
+Teddy Swims | Lose Control | 2023
+Hozier | Too Sweet | 2024
+Shaboozey | A Bar Song (Tipsy) | 2024
+Alex Warren | Ordinary | 2025
