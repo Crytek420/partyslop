@@ -1,0 +1,39 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Porto Deutsche Post (2025), Lotto-Einsätze, Bußgeldkatalog (2025), Monopoly in der Euro-Ausgabe.
+@titel: Porto, Lotto & Bußgeld
+@beschreibung: Was Briefe, Tippscheine und kleine Sünden kosten
+@icon: ✉️
+@reihenfolge: 5
+Porto für eine Postkarte (2025) | 0,95 | € | Seit 2025 kostet sie genauso viel wie ein Standardbrief.
+Porto für einen Kompaktbrief bis 50 g (2025) | 1,10 | € | Etwas größer und schwerer als ein Standardbrief.
+Porto für einen Großbrief bis 500 g (2025) | 1,80 | € | Für Briefe bis DIN A4.
+Porto für einen Maxibrief bis 1.000 g (2025) | 2,90 | € | Bis 5 cm dick.
+Ein Tipp beim Eurojackpot | 2 | € | Der Jackpot ist bei 120 Millionen Euro gedeckelt.
+Der maximale Jackpot beim Eurojackpot | 120 | Mio. € | Ist er erreicht, wandert das Geld in die nächste Gewinnklasse.
+Ein Spiel bei der Zusatzlotterie „Spiel 77“ | 2,50 | € | Die siebenstellige Losnummer steht auf dem Spielschein.
+Ein Spiel bei der Zusatzlotterie „Super 6“ | 1,25 | € | Höchstgewinn sind 100.000 €.
+Der Höchstgewinn bei „Super 6“ | 100000 | € | Dafür müssen alle sechs Endziffern stimmen.
+Ein Kinderreisepass (2025) | 13 | € | Gilt höchstens ein Jahr.
+Ein Personalausweis für unter 24-Jährige | 22,80 | € | Er gilt dann sechs Jahre.
+Ein Wunschkennzeichen fürs Auto (Gebühr) | 10,20 | € | Dazu kommen die normalen Zulassungskosten.
+Bußgeld: 41–50 km/h zu schnell innerorts | 560 | € | Dazu zwei Monate Fahrverbot und zwei Punkte.
+Bußgeld: 16–20 km/h zu schnell innerorts | 70 | € | Dazu ein Punkt in Flensburg.
+Bußgeld: 11–15 km/h zu schnell außerorts | 40 | € | Punkte gibt es dafür noch keine.
+Bußgeld: Rechts überholen außerorts | 100 | € | Dazu ein Punkt.
+Bußgeld: Ohne Sicherheitsgurt fahren | 30 | € | Für Mitfahrende gilt dasselbe.
+Bußgeld: Unnötig hupen | 10 | € | Hupen ist nur zur Warnung erlaubt.
+Bußgeld: Motor im Stand unnötig laufen lassen | 10 | € | Auch beim Freikratzen der Scheibe!
+Bußgeld: Parken in zweiter Reihe | 55 | € | Mit Behinderung oder länger als eine Stunde wird es teurer.
+Bußgeld: Parken auf einem Schwerbehinderten-Parkplatz | 55 | € | Abgeschleppt werden kann man zusätzlich.
+Bußgeld: Parken auf einem Radweg | 55 | € | Seit 2021 deutlich teurer als vorher.
+Bußgeld: Als Fußgänger bei Rot über die Ampel | 5 | € | Mit Gefährdung wird es teurer.
+Bußgeld: Mit dem Fahrrad in der falschen Richtung auf dem Radweg | 20 | € | Mit Behinderung anderer wird es teurer.
+Monopoly: Die Goethestraße | 280 | € | Die teuerste Straße der gelben Gruppe.
+Monopoly: Die Neue Straße | 160 | € | Die teuerste der rosa Straßen.
+Monopoly: Die Berliner Straße | 200 | € | Die teuerste der orangen Gruppe.
+Monopoly: Die Poststraße | 120 | € | Die teuerste der hellblauen Straßen.
+Monopoly: Der Rathausplatz | 300 | € | Gehört zur grünen Gruppe.
+Monopoly: Die Zusatzsteuer (Feld kurz vor der Schlossallee) | 100 | € | Die Einkommensteuer kostet das Doppelte.
+Monopoly: Ein Haus auf der Schlossallee bauen | 200 | € | In der blauen Gruppe sind Häuser am teuersten.
+Monopoly: Miete auf der Schlossallee mit Hotel | 2000 | € | Der Albtraum jedes Spielers.
+Monopoly: Startgeld pro Spieler (Euro-Ausgabe) | 1500 | € | Das gibt die Bank jedem zu Beginn.

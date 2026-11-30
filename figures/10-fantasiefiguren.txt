@@ -1,0 +1,305 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Fantasiefiguren
+@beschreibung: Helden, Schurken und Kultfiguren aus Büchern, Filmen und Spielen
+@icon: 🧙
+@reihenfolge: 10
+
+= Frodo Beutlin
+auch: Frodo, Frodo Baggins
+wiki: en:Frodo Baggins
+- Ich wohne in einer Höhle mit runder Tür.
+- Mein Onkel hat mir etwas sehr Gefährliches vererbt.
+- Mein treuester Begleiter heißt Sam.
+- Ich muss etwas in den Schicksalsberg werfen.
+- Ich bin der Hobbit, der den Einen Ring trägt.
+
+= Lord Voldemort
+auch: Voldemort, Tom Riddle, Tom Vorlost Riddle, Du-weißt-schon-wer
+wiki: en:Lord Voldemort
+- Ich wuchs in einem Waisenhaus auf.
+- Ich habe meine Seele in sieben Teile gespalten.
+- Viele trauen sich nicht, meinen Namen auszusprechen.
+- Ich habe keine Nase.
+- Ich bin Harry Potters Erzfeind.
+
+= Albus Dumbledore
+auch: Dumbledore
+wiki: en:Albus Dumbledore
+- Ich mag Brausebonbons und Zitronenbrause.
+- Mein Phönix heißt Fawkes.
+- Ich besiegte einst den dunklen Zauberer Grindelwald.
+- Ich habe einen langen silbernen Bart.
+- Ich bin Schulleiter von Hogwarts.
+
+= Luke Skywalker
+auch: Luke
+wiki: en:Luke Skywalker
+- Ich wuchs bei Onkel und Tante auf einem Wüstenplaneten auf.
+- Ein alter Einsiedler namens Ben brachte mir die ersten Lektionen bei.
+- Ich zerstörte den ersten Todesstern.
+- Ich verlor meine rechte Hand im Kampf gegen meinen Vater.
+- Mein Vater ist Darth Vader.
+
+= Prinzessin Leia
+auch: Leia, Leia Organa
+wiki: en:Princess Leia
+- Ich wurde auf Alderaan adoptiert.
+- Ich versteckte die Pläne des Todessterns in einem kleinen Droiden.
+- Meine Frisur mit zwei Haarschnecken ist legendär.
+- Mein Zwillingsbruder heißt Luke.
+- Ich bin Prinzessin und Anführerin der Rebellen in Star Wars.
+
+= Chewbacca
+auch: Chewie
+- Ich bin über 200 Jahre alt.
+- Ich stamme vom Planeten Kashyyyk.
+- Ich bin Co-Pilot des Millennium Falken.
+- Mein bester Freund ist Han Solo.
+- Ich bin ein großer, haariger Wookiee.
+
+= Captain Kirk
+auch: Kirk, James T. Kirk, James Kirk
+wiki: en:James T. Kirk
+- Ich habe als Kadett einen unlösbaren Test durch Schummeln bestanden.
+- Mein bester Freund ist ein Halb-Vulkanier.
+- „Beam mich hoch, Scotty!“
+- Ich bin Captain eines berühmten Raumschiffs.
+- Ich kommandiere die USS Enterprise.
+
+= Paddington
+auch: Paddington Bär, Paddington Bear
+wiki: en:Paddington Bear
+- Ich komme aus dem dunkelsten Peru.
+- Ich trage einen Hut und einen blauen Dufflecoat.
+- Ich esse am liebsten Orangenmarmelade.
+- Eine Familie fand mich an einem Londoner Bahnhof.
+- Der Bahnhof, nach dem ich benannt bin, heißt wie ich.
+
+= Winnie Puuh
+auch: Winnie Pooh, Pu der Bär, Puuh
+wiki: en:Winnie-the-Pooh
+- Ich lebe im Hundertmorgenwald.
+- Mein bester Freund ist ein kleines Ferkel.
+- Ein Esel namens I-Aah ist oft traurig.
+- Ich liebe Honig über alles.
+- Ich bin ein Bär von sehr geringem Verstand.
+
+= Garfield
+wiki: en:Garfield (character)
+- Ich wurde in der Küche eines italienischen Restaurants geboren.
+- Mein Besitzer heißt Jon.
+- Ich hasse Montage.
+- Ich liebe Lasagne.
+- Ich bin ein dicker, fauler, orangefarbener Kater.
+
+= Snoopy
+wiki: en:Snoopy
+- Ich habe einen Vogel als besten Freund, er heißt Woodstock.
+- In meiner Fantasie kämpfe ich gegen den Roten Baron.
+- Ich schlafe auf dem Dach meiner Hundehütte.
+- Mein Besitzer ist Charlie Brown.
+- Ich bin ein weißer Beagle aus den „Peanuts“.
+
+= Bugs Bunny
+wiki: en:Bugs Bunny
+- Ich habe einen Stern auf dem Hollywood Walk of Fame.
+- Ein Jäger namens Elmer Fudd ist hinter mir her.
+- Ich esse gern Karotten.
+- „Was gibt's Neues, Doc?“
+- Ich bin ein grauer Hase von den Looney Tunes.
+
+= Donald Duck
+auch: Donald
+wiki: en:Donald Duck
+- Ich habe drei Neffen: Tick, Trick und Track.
+- Mein Onkel ist der reichste Erpel der Welt.
+- Ich trage einen Matrosenanzug, aber keine Hose.
+- Ich wohne in Entenhausen.
+- Ich bin eine cholerische Disney-Ente.
+
+= Dagobert Duck
+auch: Onkel Dagobert, Scrooge McDuck
+wiki: en:Scrooge McDuck
+- Ich habe mein Vermögen beim Goldrausch am Klondike gemacht.
+- Mein erster selbst verdienter Kreuzer ist mein Glückszehner.
+- Die Panzerknacker wollen an mein Geld.
+- Ich bade gern in meinem Geldspeicher.
+- Ich bin der reichste Erpel der Welt.
+
+= Obelix
+wiki: en:Obelix
+- Ich bin als Kind in einen Kessel mit Zaubertrank gefallen.
+- Ich liebe Wildschweinbraten.
+- Mein Hündchen heißt Idefix.
+- Ich trage Hinkelsteine durch die Gegend.
+- Ich bin nicht dick!
+
+= Lucky Luke
+wiki: en:Lucky Luke
+- Am Ende jedes Abenteuers reite ich in den Sonnenuntergang.
+- Mein Pferd heißt Jolly Jumper.
+- Die Daltons sind meine Erzfeinde.
+- Ich bin ein einsamer Cowboy.
+- Ich schieße schneller als mein Schatten.
+
+= Tim
+auch: Tintin
+wiki: en:Tintin (character)
+- Mein Freund Kapitän Haddock flucht gern.
+- Ich bin Reporter, schreibe aber fast nie einen Artikel.
+- Ich war schon auf dem Mond – lange vor Armstrong.
+- Mein Hund ist ein weißer Foxterrier.
+- Ich habe eine rote Haartolle und mein Hund heißt Struppi.
+
+= Dr. Watson
+auch: Watson, Dr. Watson, John Watson
+wiki: en:Dr. Watson
+- Ich war Militärarzt in Afghanistan.
+- Ich wohne mit einem Detektiv in der Baker Street.
+- Ich schreibe die Abenteuer meines Freundes auf.
+- „Elementar, mein lieber …“ – so werde ich angeblich angesprochen.
+- Ich bin der treue Begleiter von Sherlock Holmes.
+
+= Hercule Poirot
+auch: Poirot
+wiki: en:Hercule Poirot
+- Ich bin Belgier – kein Franzose!
+- Mein Schnurrbart ist mein ganzer Stolz.
+- Ich nutze meine „kleinen grauen Zellen“.
+- Ich ermittelte im Orient-Express.
+- Ich bin der Meisterdetektiv von Agatha Christie.
+
+= Miss Marple
+auch: Jane Marple, Marple
+wiki: en:Miss Marple
+- Ich lebe im englischen Dorf St. Mary Mead.
+- Ich stricke gern, während ich nachdenke.
+- Die Menschen unterschätzen alte Damen wie mich.
+- Ich löse Mordfälle aus Neugier.
+- Ich bin Agatha Christies Hobby-Detektivin.
+
+= Pinocchio
+wiki: en:Pinocchio
+- Ein Holzschnitzer namens Geppetto hat mich gemacht.
+- Eine Grille sollte mein Gewissen sein.
+- Ich wurde von einem riesigen Fisch verschluckt.
+- Wenn ich lüge, passiert etwas mit meinem Gesicht.
+- Meine Nase wächst beim Lügen.
+
+= Peter Pan
+wiki: en:Peter Pan
+- Mein Schatten ist mir einmal davongelaufen.
+- Ich lebe im Nimmerland mit den verlorenen Jungs.
+- Mein Erzfeind hat einen Haken statt einer Hand.
+- Eine Fee namens Tinker Bell begleitet mich.
+- Ich bin der Junge, der niemals erwachsen wird.
+
+= Aladdin
+wiki: en:Aladdin (Disney character)
+- Ich bin ein Straßenjunge aus Agrabah.
+- Mein Affe heißt Abu.
+- Ich habe einen fliegenden Teppich.
+- Ein Dschinni erfüllt mir drei Wünsche.
+- Ich fand eine Wunderlampe.
+
+= Simba
+wiki: en:Simba
+- Ich bin auf dem Königsfelsen geboren.
+- Ein Erdmännchen und ein Warzenschwein haben mich großgezogen.
+- „Hakuna Matata“ ist mein Lebensmotto geworden.
+- Mein Onkel Scar ist schuld am Tod meines Vaters.
+- Ich bin der König der Löwen.
+
+= Nemo
+wiki: en:Finding Nemo
+- Meine rechte Flosse ist kleiner als die linke.
+- Ich wurde von einem Taucher gefangen und landete in einem Aquarium.
+- Mein Vater Marlin sucht mich durch den ganzen Ozean.
+- Eine vergessliche Doktorfisch-Dame namens Dorie hilft ihm.
+- Ich bin ein kleiner Clownfisch.
+
+= Woody
+wiki: en:Woody (Toy Story)
+- Ich trage einen Sheriff-Stern.
+- An meinem Rücken ist eine Schnur, an der man ziehen kann.
+- Ein Astronaut namens Buzz machte mir Konkurrenz.
+- Mein Besitzer heißt Andy.
+- Ich bin der Cowboy aus „Toy Story“.
+
+= Hulk
+wiki: en:Hulk
+- Mein Name ist eigentlich Bruce Banner.
+- Ich bin Wissenschaftler und wurde von Gammastrahlen getroffen.
+- „Du würdest mich nicht mögen, wenn ich wütend bin.“
+- Wenn ich mich ärgere, verwandle ich mich.
+- Ich bin ein riesiger grüner Superheld.
+
+= Iron Man
+auch: Tony Stark
+wiki: en:Iron Man
+- Mein Vater Howard war ein berühmter Erfinder.
+- Ich wurde in Afghanistan entführt und baute mir eine Rüstung.
+- In meiner Brust leuchtet ein Reaktor.
+- Ich bin Milliardär, Genie, Playboy und Philanthrop.
+- Ich trage eine rot-goldene Rüstung und gehöre zu den Avengers.
+
+= Wonder Woman
+wiki: en:Wonder Woman
+- Ich bin eine Prinzessin der Amazonen.
+- Ich stamme von der Insel Themyscira.
+- Mein goldenes Lasso zwingt jeden zur Wahrheit.
+- Ich gehöre zur Justice League.
+- Ich bin die berühmteste Superheldin von DC.
+
+= Der Grinch
+auch: Grinch
+wiki: en:The Grinch
+- Mein Herz ist zwei Nummern zu klein.
+- Mein Hund heißt Max.
+- Ich wohne auf einem Berg über Whoville.
+- Ich hasse Weihnachten.
+- Ich bin grün und wollte Weihnachten stehlen.
+
+= Der kleine Prinz
+auch: kleiner Prinz
+wiki: en:The Little Prince
+- Ich lebe auf einem Asteroiden, der kaum größer ist als ein Haus.
+- Ich kümmere mich um eine eitle Rose.
+- Ein Fuchs bat mich, ihn zu zähmen.
+- Ich traf einen Piloten, der in der Wüste notgelandet war.
+- „Man sieht nur mit dem Herzen gut.“
+
+= Heidi
+wiki: en:Heidi
+- Mein Großvater heißt Alm-Öhi.
+- Meine Freundin Klara sitzt im Rollstuhl.
+- Mein Freund Peter hütet die Ziegen.
+- In Frankfurt hatte ich schreckliches Heimweh.
+- Ich bin ein Mädchen aus den Schweizer Bergen.
+
+= Räuber Hotzenplotz
+auch: Hotzenplotz
+wiki: de:Der Räuber Hotzenplotz
+- Ich habe einen Zauberer namens Petrosilius Zwackelmann als Freund.
+- Ich stahl der Großmutter ihre Kaffeemühle.
+- Kasperl und Seppel sind hinter mir her.
+- Ich habe sieben Messer und eine Pfefferpistole.
+- Ich bin der bekannteste Räuber der Kinderbücher.
+
+= Michel aus Lönneberga
+auch: Michel, Emil
+wiki: en:Emil of Lönneberga
+- Ich wohne auf dem Hof Katthult in Småland.
+- Ich habe meinen Kopf in einer Suppenschüssel stecken lassen.
+- Meine Schwester habe ich mal an einer Fahnenstange hochgezogen.
+- Nach jedem Streich muss ich in den Tischlerschuppen.
+- Ich schnitze dort Holzmännchen – über 300 schon.
+
+= Mowgli
+auch: Mogli
+wiki: en:Mowgli
+- Ich wurde von Wölfen großgezogen.
+- Der Tiger Shir Khan will mich fressen.
+- Ein Panther namens Baghira beschützt mich.
+- Ein Bär namens Balu bringt mir das Leben bei.
+- Ich bin das Menschenkind aus dem „Dschungelbuch“.
