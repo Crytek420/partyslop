@@ -1,0 +1,37 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Wörter & Alltag
+@beschreibung: Woher Wörter kommen und was im Alltag steckt
+@icon: 🔤
+@reihenfolge: 5
+Was bedeutet das Wort „Hamburger“ ursprünglich? | Jemand aus Hamburg | Aus Hamburg, Hamburger Bürger, Einwohner Hamburgs | Das „Hamburg Steak“ kam mit Auswanderern nach Amerika.
+Woher kommt das Wort „Kaffee“ ursprünglich? | Aus dem Arabischen | Arabisch, qahwa, Arabien | Über das Türkische „kahve“ kam es nach Europa.
+Woher kommt das Wort „Tomate“? | Aus der Sprache der Azteken | Aztekisch, Nahuatl, tomatl | Im Nahuatl hieß sie „tomatl“.
+Woher kommt das Wort „Schokolade“? | Aus der Sprache der Azteken | Aztekisch, Nahuatl, xocolatl | Ursprünglich ein bitteres Getränk.
+Was bedeutet „Ananas“ in der Sprache der Tupí, von denen das Wort stammt? | Köstliche Frucht | Leckere Frucht, gute Frucht, ausgezeichnete Frucht | Die Tupí lebten im heutigen Brasilien.
+Woher hat der Tesafilm seinen Namen? | Von der Sekretärin Elsa Tesmer | Elsa Tesmer, Tesmer, Sekretärin | Aus dem Namen der Beiersdorf-Sekretärin wurde ein Markenname.
+Woher hat der Kugelschreiber seinen englischen Spitznamen „Biro“? | Vom Erfinder László Bíró | László Bíró, Biro, Bíró | Ein ungarischer Journalist meldete ihn 1938 zum Patent an.
+Wie nennt man den Punkt auf dem kleinen i? | Tüttel | I-Punkt, Tüttelchen | Auch das Wort „Tüpfelchen“ ist üblich – wie im „i-Tüpfelchen“.
+Wie nennt man die Vertiefung über der Oberlippe? | Philtrum | Oberlippenrinne, Amorbogen | Jeder Mensch hat eines – manche sagen, ein Engel habe dort seinen Finger hingelegt.
+Wie heißt der Geruch von Regen auf trockener Erde? | Petrichor | Petrichor | Das Wort wurde 1964 von zwei australischen Forschern erfunden.
+Wie heißt die Angst, dass einem eine Ente zusieht? | Anatidaephobie | Anatidaephobie | Erfunden für einen Comic – eine echte Diagnose ist es nicht.
+Wie nennt man die Furcht vor langen Wörtern? | Hippopotomonstrosesquippedaliophobie | Hippopotomonstrosesquippedaliophobie | Ironischerweise eines der längsten Wörter überhaupt.
+Wie nennt man das Geräusch, das ein leerer Magen macht? | Borborygmus | Borborygmen, Magenknurren | Das Wort klingt schon fast selbst wie ein Knurren.
+Wie heißt das Zeichen „&“? | Et-Zeichen | Kaufmanns-Und, Und-Zeichen, Ampersand | Es entstand aus den ineinandergeschriebenen Buchstaben E und T – lateinisch „et“.
+Wie heißt das Zeichen „#“ offiziell auf Deutsch? | Doppelkreuz | Raute, Hashtag, Lattenzaun | Im Alltag sagt man meist Raute.
+Wie heißt das Zeichen „@“ auf Deutsch? | Klammeraffe | At-Zeichen, Affenschwanz | In anderen Ländern heißt es Schnecke, Rüssel oder Strudel.
+Wie nennt man in den Niederlanden das „@“-Zeichen? | Affenschwanz | Apenstaartje, Affenschwänzchen | „Apenstaartje“ – ganz ähnlich wie der deutsche Klammeraffe.
+Wie nennt man in Italien das „@“-Zeichen? | Schnecke | Chiocciola, Schneckchen | Wegen der eingerollten Form.
+Woher kommt der Ausdruck „blau machen“? | Von den Färbern | Färber, Blaufärber, Indigo-Färber | Beim Blaufärben mussten die Stoffe lange an der Luft trocknen – die Färber hatten frei.
+Woher kommt der Ausdruck „Pech gehabt“? | Von Vogelfängern | Vogelfang, Leimruten, Vogelleim | Vögel blieben an mit Pech bestrichenen Ästen kleben.
+Woher kommt der Ausdruck „jemanden über den Löffel balbieren“? | Von Barbieren | Barbier, Rasieren | Zahnlosen Kunden schob der Barbier einen Löffel in den Mund, um die Wangen zu straffen.
+Woher kommt der Ausdruck „etwas auf dem Kerbholz haben“? | Von Schuldenhölzern | Kerbholz, Schulden, Schuldenbuchführung | Schulden wurden früher als Kerben in Holzstäbe geschnitzt.
+Woher kommt der Ausdruck „Schwein gehabt“? | Von Wettkämpfen im Mittelalter | Trostpreis, Turnier, Wettkampf | Der Letzte bekam oft ein Schwein als Trostpreis – und hatte damit trotzdem Glück.
+Welches deutsche Wort benutzen Japaner für einen Teilzeitjob? | Arubaito | Arbeit, Arubaito | Aus dem deutschen „Arbeit“.
+Woher kommt das Wort „Zombie“? | Aus Haiti | Haitianisch, Westafrika, Voodoo | Aus dem Voodoo-Glauben in Haiti mit westafrikanischen Wurzeln.
+Woher kommt das Wort „Tsunami“? | Aus dem Japanischen | Japanisch, Japan | Es bedeutet wörtlich „Hafenwelle“.
+Was bedeutet „Karaoke“ auf Japanisch? | Leeres Orchester | Leeres Orchester | „Kara“ heißt leer, „oke“ kommt von Orchester.
+Was bedeutet „Tycoon“ ursprünglich? | Großer Herrscher | Großer Fürst, großer Herr | Aus dem Japanischen „taikun“ – ein Titel für den Shogun.
+Was bedeutet „Ketchup“ ursprünglich in der Sprache, aus der es stammt? | Fischsoße | Fischsauce, fermentierte Fischsoße | Aus dem südchinesischen Hokkien-Dialekt.
+Welches Haushaltsgerät wurde ursprünglich als Beatmungsgerät eingesetzt? | Der Staubsauger | Staubsauger | Erste „eiserne Lungen“ wurden teilweise mit Staubsaugermotoren betrieben.
+Was ist das meistgestohlene Lebensmittel der Welt? | Käse | Käse | Laut Studien wird nichts so häufig im Supermarkt gestohlen.
+Was ist das teuerste Gewürz der Welt? | Safran | Safran | Für ein Kilo braucht man rund 150.000 Krokusblüten.
