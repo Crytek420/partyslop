@@ -3,15 +3,12 @@
 @beschreibung: Wer macht was – und was gibt es nur im Märchen?
 @icon: 🧙
 @reihenfolge: 8
-Feuerwehrmann | Feuerwehrfrau, Feuerwehr
 Imker | Imkerin
 Dirigent | Dirigentin
 Hexe
-Geist | Gespenst
 Fee
 Kobold
 Troll
-Alien | Außerirdischer
 Zeitmaschine
 Laserschwert
 Fliegender Teppich
@@ -28,10 +25,9 @@ Ladekabel | Kabel
 Fernglas
 Wasserwaage
 Gartenschlauch
-Vogelhäuschen
 Türklingel | Klingel
 Schlüsselbund
-Vorhängeschloss | Schloss
+Vorhängeschloss
 Tresor
 Feuerspucker
 Seiltänzer | Seiltänzerin
@@ -60,7 +56,6 @@ Wasserpistole
 Kartenhaus
 Papierflieger
 Schiffchen | Papierschiff
-Drachensteigen | Drachen
 Hüpfburg
 Trampolin
 Wippe
