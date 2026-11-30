@@ -1,0 +1,29 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Essen & Trinken
+@beschreibung: Was wirklich in Topf, Glas und Teller steckt
+@icon: 🍝
+@reihenfolge: 7
+Woraus wird Gummibärchen-Gelatine traditionell hergestellt? | Aus Schweineschwarte | Schwein, Schweinehaut, Knochen, Schweineschwarte | Es gibt auch vegetarische Varianten mit Pektin.
+Woraus wird der Farbstoff Karmin (E 120) gewonnen? | Aus Schildläusen | Läuse, Schildläuse, Cochenilleläuse, Insekten | Er färbt manche Joghurts und Süßigkeiten rot.
+Mit welchem Tier sucht man außer dem Hund traditionell nach Trüffeln? | Mit Schweinen | Schwein, Trüffelschwein, Sau | Schweine fressen die Trüffel allerdings gern selbst.
+Was ist Wasabi in den meisten Sushi-Restaurants außerhalb Japans wirklich? | Gefärbter Meerrettich | Meerrettich, Senf und Meerrettich | Echter Wasabi ist sehr teuer und schnell verderblich.
+Was ist der Hauptbestandteil von Tofu? | Sojabohnen | Soja, Sojamilch | Er wird ähnlich wie Käse aus Sojamilch hergestellt.
+Woraus wird Tequila hergestellt? | Aus Agaven | Agave, blaue Agave | Nur aus der blauen Agave und nur in bestimmten Regionen Mexikos.
+Was bedeutet „Espresso“ auf Italienisch ungefähr? | Ausgedrückt | Gepresst, schnell, ausdrücklich | Das Wasser wird mit Druck durch das Kaffeepulver gepresst.
+Was bedeutet „Spaghetti“ wörtlich? | Kleine Schnüre | Schnüre, Bindfäden, Fäden | Von „spago“ – Schnur.
+Wovon soll laut einer Legende aus Bologna die Form der Tortellini inspiriert sein? | Vom Bauchnabel der Venus | Bauchnabel, Nabel der Venus | So erzählt es zumindest eine Legende aus Bologna.
+Woher hat das Wort „Fanta“ seinen Namen? | Von „Fantasie“ | Fantasie, Phantasie | Der Werbechef forderte die Mitarbeiter auf, ihre Fantasie spielen zu lassen.
+Welches Gemüse wurde früher als „Liebesapfel“ bezeichnet? | Die Tomate | Tomate, Tomaten | Man hielt sie lange für giftig und nur für Zierpflanzen.
+Was ist botanisch gesehen eine Frucht: Tomate, Gurke oder beides? | Beides | Beide, Tomate und Gurke | Beide entstehen aus Blüten und enthalten Samen.
+Woher kommt die Kartoffel ursprünglich? | Aus Südamerika | Südamerika, Anden, Peru | Seefahrer brachten sie im 16. Jahrhundert nach Europa.
+Welcher preußische König sorgte dafür, dass die Deutschen Kartoffeln aßen? | Friedrich der Große | Friedrich II., Friedrich II | Er ließ die Felder angeblich bewachen, damit die Bauern sie für wertvoll hielten.
+Was legen Menschen in Gedenken an Friedrich den Großen auf sein Grab in Potsdam? | Kartoffeln | Kartoffel | Der „Kartoffelkönig“ führte die Knolle in Preußen ein.
+Was ist Hummus? | Ein Kichererbsenpüree | Kichererbsen, Kichererbsenmus | Mit Sesampaste, Zitrone und Knoblauch.
+Woraus wird Couscous gemacht? | Aus Hartweizengrieß | Grieß, Weizen, Hartweizen | Ein Grundnahrungsmittel in Nordafrika.
+Was ist „Labskaus“? | Ein Seemannsgericht aus Pökelfleisch, Kartoffeln und Roter Bete | Seemannsgericht, Kartoffelbrei mit Fleisch, Pökelfleisch | Mit Spiegelei, Rollmops und Gewürzgurke.
+Was ist „Himmel un Ääd“? | Kartoffelbrei mit Apfelmus und Blutwurst | Kartoffeln und Äpfel, Kartoffelpüree mit Apfel | Himmel (Äpfel) und Erde (Kartoffeln) – ein rheinisches Gericht.
+Was ist ein „Halver Hahn“ in Köln? | Ein Roggenbrötchen mit Käse | Käsebrötchen, Brötchen mit Gouda | Trotz des Namens – kein halbes Hähnchen.
+Was ist „Handkäs mit Musik“? | Sauermilchkäse mit Zwiebeln | Käse mit Zwiebeln, Handkäse mit Zwiebeln | Die „Musik“ sind die Zwiebeln – und was sie später im Bauch veranstalten.
+Welchen Spitznamen haben Maultaschen in Schwaben? | Herrgottsbscheißerle | Herrgottsbescheißerle, Herrgottsbscheisserle | Mönche sollen das Fleisch in der Fastenzeit im Teig vor Gott versteckt haben.
+Was ist eine „Bulette“ auf Hochdeutsch? | Eine Frikadelle | Frikadelle, Fleischpflanzerl, Fleischküchle | In Bayern sagt man Fleischpflanzerl.
+Wie heißt ein Pfannkuchen in Berlin? | Eierkuchen | Eierkuchen | Ein „Pfannkuchen“ ist in Berlin ein Berliner (Krapfen).
