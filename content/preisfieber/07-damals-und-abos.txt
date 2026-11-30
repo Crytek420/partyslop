@@ -1,0 +1,22 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Historische Preise (DM) und Abo-Preise (Stand 2025).
+@titel: Damals & heute
+@beschreibung: Was es früher kostete – und was Abos heute kosten
+@icon: ⏰
+@reihenfolge: 7
+Die erste Ausgabe der „Bild“-Zeitung (1952) | 10 | Pfennig | Am Anfang hatte sie nur vier Seiten.
+Das Porto für einen Standardbrief 1990 | 1 | DM | Bis 1993 kostete der Brief eine glatte Mark.
+Das Porto für einen Standardbrief bei der Euro-Einführung 2002 | 0,56 | € | Bis 2025 stieg es auf 95 Cent.
+Der Rundfunkbeitrag pro Monat bei seiner Einführung 2013 | 17,98 | € | 2015 wurde er sogar auf 17,50 € gesenkt.
+Das Deutschlandticket pro Monat bei seinem Start 2023 | 49 | € | Deshalb hieß es zuerst „49-Euro-Ticket“.
+Das 9-Euro-Ticket pro Monat (Sommer 2022) | 9 | € | Es galt drei Monate lang im ganzen Nahverkehr.
+Der VW Golf I zum Marktstart 1974 | 7995 | DM | Heute kostet ein neuer Golf ein Vielfaches.
+Das erste iPhone in Deutschland mit T-Mobile-Vertrag (2007) | 399 | € | Nur mit einem Zwei-Jahres-Vertrag.
+Amazon Prime in Deutschland pro Jahr (2025) | 89,90 | € | Im Monatsabo kostet es 8,99 €.
+Netflix Standard ohne Werbung pro Monat in Deutschland (2025) | 13,99 | € | Das Abo mit Werbung ist deutlich günstiger.
+YouTube Premium pro Monat in Deutschland (2025) | 12,99 | € | Ohne Werbung und mit Hintergrundwiedergabe.
+ChatGPT Plus pro Monat | 20 | $ | Das Pro-Abo kostet das Zehnfache.
+Die österreichische 10-Tages-Vignette für Autos (2025) | 12,40 | € | Die Jahresvignette kostet 103,80 €.
+Ein Lotto-6aus49-Tipp bis September 2020 | 1 | € | Dann wurde der Preis auf 1,20 € erhöht.
+Das Kindergeld für das erste Kind im Jahr 2000 (in Euro umgerechnet) | 138 | € | Damals noch umgerechnet aus 270 DM.
+Der Mindestlohn bei seiner Einführung 2015 | 8,50 | € | Ab 2026 sind es 13,90 €.
