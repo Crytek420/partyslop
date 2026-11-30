@@ -1,0 +1,38 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Großstadtdschungel
+@beschreibung: Metropolen der Welt in Zahlen
+@icon: 🏙️
+@reihenfolge: 46
+
+Wie viele Einwohner hat New York City ungefähr (in Millionen)? | 8,3 | Millionen | Verteilt auf fünf Stadtbezirke (Boroughs). | Mehr als acht Millionen. | Weniger als neun Millionen.
+Wie viele Stadtbezirke (Boroughs) hat New York City? | 5 | Bezirke | Manhattan, Brooklyn, Queens, die Bronx und Staten Island. | Einstellig. | Weniger als sechs.
+Wie viele Hektar groß ist der Central Park in New York ungefähr? | 341 | Hektar | Größer als das Fürstentum Monaco. | Dreistellig. | Mehr als 300 Hektar.
+Wie viele Meter hoch ist das One World Trade Center (mit Antenne)? | 541 | m | Genau 1.776 Fuß – das Jahr der amerikanischen Unabhängigkeit. | Mehr als 500 Meter. | Weniger als 550 Meter.
+Wie viele Einwohner hat Istanbul ungefähr (in Millionen)? | 15,7 | Millionen | Die einzige Millionenstadt, die auf zwei Kontinenten liegt. | Mehr als 15 Millionen. | Weniger als 16 Millionen.
+Wie viele Einwohner hat Moskau ungefähr (in Millionen)? | 13 | Millionen | Die größte Stadt Europas. | Zweistellig, in Millionen. | Mehr als zwölf Millionen.
+Wie viele Einwohner hat Wien ungefähr (in Millionen)? | 2 | Millionen | Vor dem Ersten Weltkrieg waren es schon über zwei Millionen. | Einstellig, in Millionen. | Etwa so viele wie Hamburg.
+Wie viele Einwohner hat Rom ungefähr (in Millionen)? | 2,8 | Millionen | In der Antike lebten dort vermutlich schon über eine Million Menschen. | Mehr als 2,5 Millionen. | Weniger als drei Millionen.
+Wie viele Einwohner hat Madrid ungefähr (in Millionen)? | 3,4 | Millionen | Die größte Stadt Spaniens. | Mehr als drei Millionen. | Weniger als Berlin (3,7 Millionen).
+Wie viele Einwohner hat Kairo im Großraum ungefähr (in Millionen)? | 22 | Millionen | Die größte Metropolregion Afrikas – neben Lagos. | Mehr als 20 Millionen. | Weniger als 25 Millionen.
+Wie viele Einwohner hat Shanghai ungefähr (in Millionen)? | 25 | Millionen | Die bevölkerungsreichste Stadt Chinas. | Mehr als 20 Millionen. | Ein Vierteljahrhundert in Millionen.
+Wie viele Einwohner hat Singapur ungefähr (in Millionen)? | 6 | Millionen | Ein Stadtstaat auf rund 730 km². | Einstellig, in Millionen. | Mehr als fünf Millionen.
+Wie viele Einwohner hat Dubai ungefähr (in Millionen)? | 3,8 | Millionen | 1960 waren es nur rund 40.000. | Mehr als 3,5 Millionen. | Weniger als vier Millionen.
+Wie viele Menschen leben in Dubai, die keine Staatsbürger der Emirate sind (Prozent)? | 90 | % | Die meisten kommen aus Indien und Pakistan. | Die große Mehrheit. | Eine runde Zahl.
+Wie viele Brücken überqueren die Seine in Paris? | 37 | Brücken | Die älteste ist ausgerechnet der Pont Neuf („Neue Brücke“). | Mehr als 35. | Weniger als 40.
+Wie viele Metrostationen hat die Pariser Métro ungefähr? | 300 | Stationen | Fast nirgends in Paris ist man weiter als 500 Meter von einer Station entfernt. | Dreistellig. | Eine runde Zahl.
+Wie viele Linien hat die Londoner U-Bahn („Tube“)? | 11 | Linien | Die älteste U-Bahn der Welt, seit 1863. | Zweistellig. | Mehr als zehn.
+Wie viele Stufen hat der Uhrturm Big Ben bis zur Glocke ungefähr? | 334 | Stufen | Besucher dürfen seit der Renovierung wieder hinauf. | Dreistellig. | Mehr als 300.
+Wie viele Taxis gibt es ungefähr in London (Black Cabs)? | 15000 | Taxis | Fahrer müssen „The Knowledge“ bestehen – 25.000 Straßen auswendig. | Fünfstellig. | Eine runde Zahl.
+Wie viele Jahre dauert es ungefähr, „The Knowledge“ für Londoner Taxifahrer zu lernen? | 4 | Jahre | Danach kennen sie rund 25.000 Straßen auswendig. | Einstellig. | Mehr als drei Jahre.
+Wie viele Kanäle hat Venedig ungefähr? | 150 | Kanäle | Der Canal Grande ist knapp vier Kilometer lang. | Dreistellig. | Eine runde Zahl.
+Wie viele Gondeln fahren ungefähr noch in Venedig? | 400 | Gondeln | Im 18. Jahrhundert waren es mehrere Tausend. | Dreistellig. | Eine runde Zahl.
+Wie viele Einwohner hat die Altstadt von Venedig noch ungefähr (in Tausend)? | 49 | Tausend | 1951 waren es noch rund 175.000. | Weniger als 50.000. | Zweistellig, in Tausend.
+Wie viele Meter über dem Meer liegt Mexiko-Stadt ungefähr? | 2240 | m | Höher als die meisten Alpenpässe. | Vierstellig. | Mehr als 2.000 Meter.
+Wie viele Kilometer lang ist die Copacabana in Rio ungefähr? | 4 | km | Der berühmteste Strand Brasiliens. | Einstellig. | Weniger als fünf Kilometer.
+Wie viele Meter hoch ist der Zuckerhut in Rio de Janeiro? | 396 | m | Eine Seilbahn fährt seit 1912 hinauf. | Dreistellig. | Weniger als 400 Meter.
+Wie viele Tonnen wiegt die Christusstatue in Rio de Janeiro ungefähr? | 635 | Tonnen | Aus Stahlbeton und Speckstein. | Dreistellig. | Mehr als 600 Tonnen.
+Wie viele Einwohner hat Tokio als Stadt ungefähr (Präfektur, in Millionen)? | 14 | Millionen | Im Großraum sind es fast dreimal so viele. | Zweistellig, in Millionen. | Mehr als 13 Millionen.
+Wie viele Fahrgäste nutzen den Bahnhof Shinjuku in Tokio ungefähr pro Tag (in Millionen)? | 3,5 | Millionen | Der verkehrsreichste Bahnhof der Welt. | Mehr als drei Millionen. | Weniger als vier Millionen.
+Wie viele Ausgänge hat der Bahnhof Shinjuku ungefähr? | 200 | Ausgänge | Selbst Einheimische verlaufen sich dort. | Dreistellig. | Eine runde Zahl.
+Wie viele Einwohner hat Sydney ungefähr (in Millionen)? | 5,5 | Millionen | Die größte Stadt Australiens – aber nicht die Hauptstadt. | Mehr als fünf Millionen. | Weniger als sechs Millionen.
+Wie viele Einwohner hat Reykjavík ungefähr? | 140000 | Einwohner | Die nördlichste Hauptstadt eines souveränen Staates. | Sechsstellig. | Weniger als 150.000.
