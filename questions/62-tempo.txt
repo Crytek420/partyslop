@@ -1,0 +1,35 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Tempo!
+@beschreibung: Wie schnell ist eigentlich …?
+@icon: ⚡
+@reihenfolge: 62
+
+Wie schnell geht ein Mensch im Schnitt ungefähr? | 5 | km/h | Ältere Menschen gehen etwas langsamer. | Einstellig. | Weniger als sechs km/h.
+Wie schnell war Usain Bolt bei seinem 100-m-Weltrekord in der Spitze ungefähr? | 44,7 | km/h | Zwischen 60 und 80 Metern war er am schnellsten. | Mehr als 40 km/h. | Weniger als 45 km/h.
+Wie schnell fährt ein Radprofi bei einer flachen Tour-de-France-Etappe im Schnitt ungefähr? | 45 | km/h | Im Zielsprint deutlich über 60 km/h. | Zweistellig. | Mehr als 40 km/h.
+Wie schnell ist ein Weltklasse-Schwimmer über 50 m Freistil ungefähr? | 8,6 | km/h | Viel langsamer, als es im Fernsehen aussieht. | Einstellig. | Weniger als zehn km/h.
+Wie schnell fliegt ein Ball beim härtesten gemessenen Fußballschuss ungefähr? | 211 | km/h | Ronny Heberson 2006 in Portugal. | Dreistellig. | Mehr als 200 km/h.
+Wie schnell fliegt ein Federball beim Rekordschmetterschlag ungefähr? | 565 | km/h | Der schnellste Ball aller Sportarten – bremst aber auch schnell ab. | Dreistellig. | Mehr als 500 km/h.
+Wie schnell fliegt ein Golfball beim Abschlag eines Profis ungefähr? | 290 | km/h | Die Rekorde liegen über 330 km/h. | Dreistellig. | Weniger als 300 km/h.
+Wie schnell rast ein Bobschlitten in der Spitze ungefähr? | 150 | km/h | Die Fahrer erleben dabei bis zu 5 g. | Dreistellig. | Eine runde Zahl.
+Wie schnell ist ein Skirennfahrer bei der Abfahrt in Wengen maximal ungefähr? | 160 | km/h | Die schnellste Stelle im Weltcup. | Dreistellig. | Mehr als 150 km/h.
+Wie schnell ist ein Fallschirmspringer im freien Fall (Bauchlage) ungefähr? | 200 | km/h | Kopfüber geht es noch schneller. | Dreistellig. | Eine runde Zahl.
+Wie schnell schwimmt ein Delfin ungefähr in der Spitze? | 55 | km/h | Er springt dabei oft aus dem Wasser, um Kraft zu sparen. | Zweistellig. | Mehr als 50 km/h.
+Wie schnell ist eine Schnecke ungefähr (in Metern pro Stunde)? | 3 | m/h | Manche schaffen etwas mehr. | Einstellig. | Weniger als fünf.
+Wie schnell wächst Bambus maximal pro Tag ungefähr (in Zentimetern)? | 90 | cm | Schneller als jede andere Pflanze. | Zweistellig. | Fast einen Meter.
+Wie schnell bewegen sich Kontinente ungefähr pro Jahr (in Zentimetern)? | 3 | cm | Etwa so schnell, wie Fingernägel wachsen. | Einstellig. | Weniger als fünf Zentimeter.
+Wie schnell ist der Wind bei einem schweren Sturm (Windstärke 10) mindestens? | 89 | km/h | Ab 118 km/h spricht man von Orkan. | Zweistellig. | Weniger als 90 km/h.
+Wie schnell fließt der Rhein ungefähr? | 6 | km/h | Bei Hochwasser auch deutlich schneller. | Einstellig. | Etwas schneller als ein Fußgänger.
+Wie schnell breitet sich ein Gerücht in sozialen Netzwerken aus – Studien sagen: Wie viel Mal schneller als die Wahrheit? | 6 | -mal | Eine MIT-Studie von 2018 untersuchte Millionen Tweets. | Einstellig. | Mehr als fünfmal.
+Wie schnell fliegt ein Verkehrsflugzeug auf Reiseflughöhe ungefähr? | 900 | km/h | Mit Rückenwind über dem Atlantik auch über 1.100 km/h über Grund. | Dreistellig. | Weniger als 1.000 km/h.
+Wie schnell fliegt ein Airbus A380 beim Start ungefähr (Abhebegeschwindigkeit)? | 280 | km/h | Er braucht dafür rund drei Kilometer Startbahn. | Dreistellig. | Weniger als 300 km/h.
+Wie schnell fährt der schnellste Rad-Schiene-Zug im Linienbetrieb in China ungefähr? | 350 | km/h | Der Fuxing-Hochgeschwindigkeitszug. | Dreistellig. | Mehr als 300 km/h.
+Wie schnell darf ein E-Scooter in Deutschland maximal fahren? | 20 | km/h | Auf Gehwegen ist er verboten. | Zweistellig. | Eine runde Zahl.
+Wie schnell darf ein Pedelec (E-Bike ohne Zulassung) maximal mit Motorunterstützung fahren? | 25 | km/h | Schnellere S-Pedelecs brauchen ein Kennzeichen. | Zweistellig. | Ein Vierteljahrhundert.
+Wie schnell darf ein Traktor in Deutschland ohne besondere Zulassung ungefähr fahren? | 40 | km/h | Neuere Modelle mit Zulassung dürfen 60 km/h. | Zweistellig. | Eine runde Zahl.
+Wie schnell darf ein Lkw über 7,5 Tonnen auf deutschen Autobahnen maximal fahren? | 80 | km/h | Viele fahren trotzdem schneller – und machen Elefantenrennen. | Zweistellig. | Eine runde Zahl.
+Wie schnell darf ein Auto mit Anhänger auf der Autobahn ungefähr maximal fahren (ohne Tempo-100-Plakette)? | 80 | km/h | Mit Plakette sind 100 km/h erlaubt. | Zweistellig. | Eine runde Zahl.
+Wie schnell fliegt eine Gewehrkugel ungefähr? | 3000 | km/h | Schneller als der Schall. | Vierstellig. | Eine runde Zahl.
+Wie schnell fliegt ein Satellit auf einer niedrigen Erdumlaufbahn ungefähr? | 28000 | km/h | Fast achtmal so schnell wie eine Gewehrkugel. | Fünfstellig. | Mehr als 25.000 km/h.
+Wie schnell bewegt sich die Sonne ungefähr um das Zentrum der Milchstraße? | 830000 | km/h | Für eine Runde braucht sie trotzdem rund 230 Millionen Jahre. | Sechsstellig. | Fast eine Million km/h.
+Wie schnell rast die Raumsonde Parker Solar Probe in Sonnennähe ungefähr? | 690000 | km/h | Das schnellste je von Menschen gebaute Objekt. | Sechsstellig. | Mehr als eine halbe Million.
