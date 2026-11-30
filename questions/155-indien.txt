@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Namaste, Indien!
+@beschreibung: Bundesstaaten, Bahn, Cricket, Feste und Raumfahrt
+@icon: 🛺
+@reihenfolge: 155
+
+Wie viele Bundesstaaten hat Indien? | 28 | Bundesstaaten | Dazu kommen acht Unionsterritorien. | Zweistellig. | Mehr als 25.
+Wie viele Menschen arbeiten ungefähr bei der staatlichen indischen Eisenbahn (in Millionen)? | 1,2 | Millionen | Einer der größten Arbeitgeber der Welt. | Mehr als eine Million. | Weniger als anderthalb Millionen.
+Wie viele Fahrgäste befördert die indische Eisenbahn ungefähr pro Tag (in Millionen)? | 23 | Millionen | Mehr Menschen, als Australien Einwohner hat. | Zweistellig. | Mehr als 20.
+Wie viele Kilometer legte Mahatma Gandhi beim Salzmarsch 1930 ungefähr zurück? | 385 | km | Ein friedlicher Protest gegen die britische Salzsteuer. | Dreistellig. | Weniger als 400.
+Wie viele Tage dauerte Gandhis Salzmarsch ungefähr? | 24 | Tage | Am Ende hob er am Meer symbolisch Salz auf. | Zweistellig. | Zwei Dutzend.
+Wie viele Tage dauert das Lichterfest Diwali normalerweise? | 5 | Tage | Das wichtigste Fest der Hindus. | Einstellig. | Eine Hand voll.
+In welchem Jahr landete die indische Sonde Chandrayaan-3 in der Nähe des Mond-Südpols? | 2023 | | Als erste Mission überhaupt in dieser Region. | In den 2020ern. | Ein Jahr nach der Fußball-WM in Katar.
+Wie viele Spieler hat eine Cricket-Mannschaft auf dem Feld? | 11 | Spieler | Cricket ist in Indien der mit Abstand beliebteste Sport. | Zweistellig. | Mehr als zehn.
+Wie viele Mittagessen liefern die Dabbawalas in Mumbai ungefähr pro Tag aus (in Tausend)? | 200 | Tausend | Fast ohne Fehler – mit einem Code-System aus Farben und Zeichen. | Dreistellig. | Eine runde Zahl.
+Wie viele Jahre wurde Indien direkt von der britischen Krone regiert? | 89 | Jahre | Davor herrschte die Britische Ostindien-Kompanie. | Zweistellig. | Weniger als 90.
+Wie viele Meter hoch ist der Kangchendzönga, der höchste Berg Indiens? | 8586 | m | Der dritthöchste Berg der Welt. | Vierstellig. | Mehr als 8.500 Meter.
