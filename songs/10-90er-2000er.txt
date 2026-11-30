@@ -1,0 +1,49 @@
+# Song-Quiz: Interpret | Titel | Jahr
+@titel: 90er & 2000er
+@beschreibung: Eurodance, Boybands und Popkracher der Jahrtausendwende
+@icon: 💿
+@reihenfolge: 10
+
+Corona | The Rhythm of the Night | 1993
+La Bouche | Be My Lover | 1995
+Real McCoy | Another Night | 1993
+Captain Jack | Captain Jack | 1995
+Mr. President | Coco Jamboo | 1996
+Scatman John | Scatman (Ski-Ba-Bop-Ba-Dop-Bop) | 1994
+Ace of Base | The Sign | 1993
+Lou Bega | Mambo No. 5 (A Little Bit of...) | 1999
+O-Zone | Dragostea din tei | 2003
+Backstreet Boys | Everybody (Backstreet's Back) | 1997
+*NSYNC | Bye Bye Bye | 2000
+Take That | Back for Good | 1995
+Britney Spears | Toxic | 2004
+Christina Aguilera | Genie in a Bottle | 1999
+Shakira | Whenever, Wherever | 2001
+Nelly Furtado | Maneater | 2006
+Gwen Stefani | Hollaback Girl | 2005
+Destiny's Child | Survivor | 2001
+Usher | Yeah! | 2004
+Sean Paul | Get Busy | 2003
+Amy Winehouse | Rehab | 2006
+Kelly Clarkson | Since U Been Gone | 2004
+Avril Lavigne | Complicated | 2002
+James Blunt | You're Beautiful | 2005
+Daniel Powter | Bad Day | 2005
+Gnarls Barkley | Crazy | 2006
+Mika | Relax, Take It Easy | 2006
+Timbaland | Apologize | 2007
+Leona Lewis | Bleeding Love | 2007
+Katy Perry | I Kissed a Girl | 2008
+Lady Gaga | Just Dance | 2008
+Kate Ryan | Désenchantée | 2002
+ATB | 9 PM (Till I Come) | 1998
+Alice Deejay | Better Off Alone | 1999
+Darude | Sandstorm | 1999
+Daft Punk | One More Time | 2000
+Eric Prydz | Call on Me | 2004
+Benny Benassi | Satisfaction | 2002
+Cascada | Everytime We Touch | 2005
+Basshunter | Boten Anna | 2006
+Fragma | Toca's Miracle | 2000
+Sash! | Ecuador | 1997
+Mark 'Oh | Tears Don't Lie | 1994
