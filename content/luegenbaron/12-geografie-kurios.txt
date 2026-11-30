@@ -1,0 +1,30 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Geografie kurios
+@beschreibung: Seltsame Grenzen, Orte und Rekorde der Welt
+@icon: 🧭
+@reihenfolge: 12
+Welches Land hat die meisten Nachbarländer? | China | China, Russland | Gleichauf mit Russland – je 14 Nachbarn.
+Welches Land liegt komplett innerhalb eines anderen Landes – neben dem Vatikan und San Marino? | Lesotho | Lesotho | Es ist vollständig von Südafrika umgeben.
+Welche Hauptstadt liegt am nördlichsten auf der Welt? | Reykjavík | Reykjavik | Die nördlichste Hauptstadt eines souveränen Staates.
+Wie heißt der deutsche Ort, der ganz von der Schweiz umgeben ist? | Büsingen am Hochrhein | Büsingen | Dort zahlt man mit Franken und hat zwei Postleitzahlen.
+Welches europäische Land hat keine Flughäfen? | Liechtenstein | Liechtenstein, Monaco, Andorra, San Marino, Vatikan | Liechtenstein, Monaco, Andorra und San Marino haben keinen eigenen Verkehrsflughafen.
+In welchem Land liegt der Ort mit dem längsten Namen Europas („Llanfairpwllgwyngyll…“)? | Wales | Wales, Großbritannien | Der volle Name hat 58 Buchstaben.
+Welches Land hat die Form einer Bohnenstange – 4.300 km lang, im Schnitt nur 180 km breit? | Chile | Chile | Von der Atacama-Wüste bis zum Kap Hoorn.
+Welcher Fluss fließt durch die meisten Länder? | Die Donau | Donau | Zehn Länder von Deutschland bis zur Ukraine.
+Welches Land hat die meisten Vulkane? | Indonesien | Indonesien | Rund 130 aktive Vulkane.
+In welchem Land liegt der Ort „Hell“? | Norwegen | Norwegen | Im Winter friert die „Hölle“ dort regelmäßig zu.
+Welches Land hat eine Flagge, die auf beiden Seiten verschieden aussieht? | Paraguay | Paraguay | Vorder- und Rückseite tragen unterschiedliche Wappen.
+Welches Land hat einen Drachen auf der Flagge? | Bhutan | Bhutan, Wales | Auch Wales hat einen Drachen – ist aber kein eigener Staat.
+Welches Land hat eine Kalaschnikow auf der Flagge? | Mosambik | Mosambik | Dazu ein Buch und eine Hacke.
+Welches Land hat die meisten Seen der Welt? | Kanada | Kanada | Mehr als die Hälfte aller Seen der Erde.
+Welches Land hat die längste Küste der Welt? | Kanada | Kanada | Über 200.000 Kilometer – dank Tausender Inseln.
+In welchem Land steht das größte Schloss der Welt (nach Fläche)? | Polen | Polen, Marienburg, Malbork | Die Marienburg des Deutschen Ordens.
+In welchem Land liegt die größte Sandinsel der Welt? | Australien | Australien, Fraser Island, K'gari | K'gari (früher Fraser Island) vor Queensland.
+In welchem Land liegt der tiefste Punkt der Landoberfläche? | Zwischen Israel und Jordanien | Totes Meer, Israel, Jordanien | Am Ufer des Toten Meeres – über 430 Meter unter dem Meeresspiegel.
+Welches Land hat zwei Hauptstädte – eine für die Regierung, eine laut Verfassung? | Bolivien | Bolivien, Niederlande, Südafrika | Sucre laut Verfassung, La Paz als Regierungssitz.
+Welche Stadt war früher Hauptstadt Brasiliens? | Rio de Janeiro | Rio | Bis 1960 – dann zog die Regierung nach Brasília.
+Welche Stadt war früher die Hauptstadt Japans? | Kyoto | Kyoto, Kioto | Über 1.000 Jahre lang – bis 1869.
+Welche Stadt war Hauptstadt der Türkei, bevor Ankara es wurde? | Istanbul | Istanbul, Konstantinopel | Ankara ist erst seit 1923 Hauptstadt.
+In welcher Stadt steht das Atomium? | Brüssel | Brüssel | Gebaut für die Weltausstellung 1958.
+In welcher Stadt steht die Statue „Manneken Pis“? | Brüssel | Brüssel | Er besitzt über 1.000 Kostüme.
+In welchem Land wurde die Glühbirne angeblich auch erfunden – lange vor Edison? | In Deutschland | Deutschland, Heinrich Göbel | Heinrich Göbel soll schon 1854 eine Glühlampe gebaut haben – bewiesen ist es nicht.
