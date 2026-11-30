@@ -1,0 +1,24 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ballgefühl
+@beschreibung: Tennis, Basketball, Football, Golf und Badminton
+@icon: 🎾
+@reihenfolge: 130
+
+Wie viele Grand-Slam-Turniere gibt es im Tennis pro Jahr? | 4 | Turniere | Australian Open, French Open, Wimbledon und US Open. | Einstellig. | Weniger als fünf.
+Wie viele Wimbledon-Einzeltitel gewann Roger Federer? | 8 | Titel | Rekord bei den Männern. | Einstellig. | Mehr als sieben.
+Wie viele French-Open-Titel gewann Rafael Nadal? | 14 | Titel | Auf Sand war er fast unschlagbar. | Zweistellig. | Mehr als zwölf.
+Wie viele Punkte braucht man im Tischtennis, um einen Satz zu gewinnen? | 11 | Punkte | Mit mindestens zwei Punkten Vorsprung. | Zweistellig. | Mehr als zehn.
+Wie viele Punkte braucht man im Volleyball, um einen normalen Satz zu gewinnen? | 25 | Punkte | Im Entscheidungssatz reichen 15 Punkte. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Punkte braucht man im Badminton, um einen Satz zu gewinnen? | 21 | Punkte | Bei 29:29 entscheidet der nächste Punkt. | Zweistellig. | Mehr als 20.
+Wie viele Gramm wiegt ein Federball ungefähr? | 5 | g | Er hat 16 Federn – meist von Gänsen. | Einstellig. | Eine Hand voll.
+Wie viele Sekunden hat ein Basketball-Team in der NBA höchstens für einen Angriff? | 24 | Sekunden | Danach muss ein Wurf den Ring berühren. | Zweistellig. | Zwei Dutzend.
+Wie viele NBA-Meisterschaften gewann Michael Jordan? | 6 | Titel | Alle mit den Chicago Bulls. | Einstellig. | Mehr als fünf.
+Wie viele Punkte erzielte Wilt Chamberlain 1962 in einem einzigen NBA-Spiel? | 100 | Punkte | Ein Rekord, der bis heute steht. | Dreistellig. | Eine runde Zahl.
+Wie viele Spieler stehen beim Baseball pro Team auf dem Feld? | 9 | Spieler | Gespielt werden auch neun Innings. | Einstellig. | Weniger als zehn.
+Wie viele Yards misst ein American-Football-Feld zwischen den Endzonen? | 100 | Yards | Mit Endzonen sind es 120 Yards. | Dreistellig. | Eine runde Zahl.
+Wie viele Punkte gibt es im American Football für einen Touchdown? | 6 | Punkte | Danach kann man mit einem Kick noch einen Extrapunkt holen. | Einstellig. | Mehr als fünf.
+Wie viele Super-Bowl-Siege hat Tom Brady? | 7 | Siege | Mehr als jedes einzelne NFL-Team. | Einstellig. | Mehr als sechs.
+Wie viele Schläge sind auf einem Standard-Golfplatz mit 18 Löchern meist „Par“? | 72 | Schläge | Wer weniger braucht, spielt „unter Par“. | Zweistellig. | Mehr als 70.
+Wie viele Major-Turniere gewann Tiger Woods? | 15 | Majors | Nur Jack Nicklaus hat mehr (18). | Zweistellig. | Mehr als zwölf.
+Wie viele Minuten dauert ein Viertel beim Wasserball? | 8 | Minuten | Reine Spielzeit – die Uhr stoppt bei Unterbrechungen. | Einstellig. | Mehr als sieben.
+Wie viele Spieler hat eine Feldhockey-Mannschaft auf dem Platz (inklusive Torwart)? | 11 | Spieler | So viele wie beim Fußball. | Zweistellig. | Mehr als zehn.
