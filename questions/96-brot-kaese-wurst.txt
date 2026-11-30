@@ -1,0 +1,24 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Brot, Käse & Wurst
+@beschreibung: Deftiges aus Bäckerei, Käsetheke und Metzgerei
+@icon: 🧀
+@reihenfolge: 96
+
+Wie viele Bäckereibetriebe gibt es in Deutschland ungefähr (Handwerk, in Tausend)? | 9 | Tausend | Vor 20 Jahren waren es fast doppelt so viele. | Einstellig. | Weniger als zehn.
+Wie viele Liter Milch braucht man ungefähr für ein Kilogramm Hartkäse? | 12 | Liter | Für Weichkäse reichen etwa sechs bis acht Liter. | Zweistellig. | Ein Dutzend.
+Wie viele Kilogramm Käse isst ein Mensch in Deutschland ungefähr pro Jahr? | 25 | kg | Gouda und Mozzarella gehören zu den Favoriten. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Kilogramm wiegt ein ganzer Laib Emmentaler ungefähr? | 90 | kg | Einer der größten Käselaibe der Welt. | Zweistellig. | Weniger als 100 Kilogramm.
+Wie viele Kilogramm wiegt ein Laib Parmigiano Reggiano ungefähr? | 40 | kg | Er reift mindestens zwölf Monate. | Zweistellig. | Eine runde Zahl.
+Wie viele Monate muss Parmigiano Reggiano mindestens reifen? | 12 | Monate | Viele Laibe reifen zwei Jahre oder länger. | Zweistellig. | Ein Jahr.
+Wie viele Käsesorten soll es in Frankreich geben – laut einem berühmten Zitat von Charles de Gaulle? | 246 | Sorten | „Wie soll man ein Land regieren, das 246 Käsesorten hat?“ | Dreistellig. | Weniger als 250.
+Wie viel Prozent Fett in der Trockenmasse hat ein „Doppelrahmkäse“ mindestens? | 60 | % | Bei „Magerstufe“ sind es unter zehn Prozent. | Zweistellig. | Eine runde Zahl.
+Wie viele Zentimeter lang muss eine echte Nürnberger Rostbratwurst höchstens sein? | 9 | cm | Und sie darf höchstens 25 Gramm wiegen. | Einstellig. | Weniger als zehn.
+Wie viele Gramm darf eine Nürnberger Rostbratwurst höchstens wiegen? | 25 | g | Man isst sie meist zu dritt im Weckla – „Drei im Weggla“. | Zweistellig. | Ein Vierteljahrhundert.
+Wie viele Zentimeter lang muss eine Thüringer Rostbratwurst mindestens sein? | 15 | cm | Sie ist seit 2003 EU-weit geschützt. | Zweistellig. | Mehr als zwölf.
+In welchem Jahr wurde die Thüringer Rostbratwurst erstmals urkundlich erwähnt? | 1404 | | In einer Rechnung aus Arnstadt. | Anfang des 15. Jahrhunderts. | Vier Jahre nach 1400.
+Bis wie viel Uhr soll man traditionell eine Weißwurst essen (vor dem „Zwölfuhrläuten“)? | 12 | Uhr | Früher wegen fehlender Kühlung. | Zweistellig. | Mittag.
+In welchem Jahr wurde die Münchner Weißwurst der Legende nach erfunden? | 1857 | | Ein Metzger hatte keine Schafsdärme mehr und nahm Schweinedärme. | Mitte des 19. Jahrhunderts. | Sieben Jahre nach 1850.
+Wie viele Currywürste essen die Deutschen ungefähr pro Jahr (in Millionen)? | 800 | Millionen | Erfunden 1949 von Herta Heuwer in Berlin. | Dreistellig. | Eine runde Zahl.
+In welchem Jahr erfand Herta Heuwer die Currywurst? | 1949 | | An ihrem Imbiss in Berlin-Charlottenburg. | Ende der 1940er. | Im Gründungsjahr der Bundesrepublik.
+Wie viele Tage muss ein Schwarzwälder Schinken mindestens reifen? | 90 | Tage | Er wird kalt geräuchert über Tannenholz. | Zweistellig. | Weniger als 100.
+Wie viele Monate reift ein Parmaschinken mindestens? | 12 | Monate | Er darf nur aus Meersalz und Schweinekeule bestehen. | Zweistellig. | Ein Jahr.
