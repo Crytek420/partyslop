@@ -1,0 +1,49 @@
+@titel: Rock & Punk
+@beschreibung: Gitarren, Riffs und Stadionhymnen
+@icon: 🎸
+@reihenfolge: 8
+
+Led Zeppelin | Whole Lotta Love | 1969
+Black Sabbath | Paranoid | 1970
+Lynyrd Skynyrd | Free Bird | 1973
+Bruce Springsteen | Born to Run | 1975
+Pink Floyd | Wish You Were Here | 1975
+Ramones | Blitzkrieg Bop | 1976
+Queen | We Will Rock You | 1977
+Sex Pistols | God Save the Queen | 1977
+Dire Straits | Sultans of Swing | 1978
+Kiss | I Was Made for Lovin' You | 1979
+The Clash | London Calling | 1979
+The Cure | Boys Don't Cry | 1979
+Joy Division | Love Will Tear Us Apart | 1980
+The Rolling Stones | Start Me Up | 1981
+Billy Idol | White Wedding | 1982
+Toto | Rosanna | 1982
+U2 | Sunday Bloody Sunday | 1983
+Queen | Radio Ga Ga | 1984
+Queen | I Want to Break Free | 1984
+Scorpions | Still Loving You | 1984
+Bonnie Tyler | Holding Out for a Hero | 1984
+Guns N' Roses | Welcome to the Jungle | 1987
+Def Leppard | Pour Some Sugar on Me | 1987
+Die Ärzte | Westerland | 1988
+AC/DC | Thunderstruck | 1990
+Metallica | Enter Sandman | 1991
+Pearl Jam | Alive | 1991
+Radiohead | Creep | 1992
+Rage Against the Machine | Killing in the Name | 1992
+Die Toten Hosen | Zehn kleine Jägermeister | 1996
+Foo Fighters | Everlong | 1997
+Rammstein | Engel | 1997
+Aerosmith | I Don't Want to Miss a Thing | 1998
+Coldplay | Yellow | 2000
+Bon Jovi | It's My Life | 2000
+System of a Down | Chop Suey! | 2001
+Coldplay | Clocks | 2002
+Linkin Park | Numb | 2003
+Evanescence | Bring Me to Life | 2003
+The White Stripes | Seven Nation Army | 2003
+Green Day | Boulevard of Broken Dreams | 2004
+Kings of Leon | Sex on Fire | 2008
+Muse | Uprising | 2009
+Arctic Monkeys | Do I Wanna Know? | 2013
