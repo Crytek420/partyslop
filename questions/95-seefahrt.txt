@@ -1,0 +1,23 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ahoi!
+@beschreibung: Seefahrt, Häfen, Leuchttürme und Piraten
+@icon: ⚓
+@reihenfolge: 95
+
+Wie viele Meter hoch ist der Leuchtturm Westerhever ungefähr? | 40 | m | Das wohl meistfotografierte Leuchtfeuer Deutschlands – samt Warften. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter hoch ist der höchste Leuchtturm der Welt in Dschidda (Saudi-Arabien) ungefähr? | 133 | m | Er steht im Hafen von Dschidda. | Dreistellig. | Mehr als 130 Meter.
+Wie viele Meter hoch war der Leuchtturm von Alexandria ungefähr? | 120 | m | Eines der sieben antiken Weltwunder. | Dreistellig. | Mehr als 100 Meter.
+Wie viele Meter lang sind die größten Containerschiffe der Welt ungefähr? | 400 | m | Länger als vier Fußballfelder. | Dreistellig. | Eine runde Zahl.
+Wie viele Tage blockierte die „Ever Given“ 2021 den Suezkanal? | 6 | Tage | Hunderte Schiffe stauten sich. | Einstellig. | Weniger als eine Woche.
+Wie viele Millionen Container schlägt der Hamburger Hafen pro Jahr ungefähr um (TEU)? | 8 | Millionen | Der größte Hafen Deutschlands. | Einstellig. | Weniger als zehn Millionen.
+In welchem Jahr wurde das Wrack der „Titanic“ entdeckt? | 1985 | | In fast 4.000 Metern Tiefe. | Mitte der 1980er. | Fünf Jahre vor der Wiedervereinigung.
+Wie viele Meter lang ist die „Gorch Fock“ ungefähr? | 89 | m | Das Segelschulschiff der Deutschen Marine. | Zweistellig. | Weniger als 90 Meter.
+Wie viele Masten hat die „Gorch Fock“? | 3 | Masten | Eine Bark mit 23 Segeln. | Einstellig. | Weniger als vier.
+In welchem Jahr umsegelte die Expedition von Ferdinand Magellan als erste die Welt (Rückkehr)? | 1522 | | Magellan selbst starb unterwegs auf den Philippinen. | Im 16. Jahrhundert. | Anfang der 1520er.
+Wie viele Schiffe brachen zu Magellans Weltumsegelung auf? | 5 | Schiffe | Nur eines kam zurück. | Einstellig. | Eine Hand voll.
+Wie viele Schiffe hatte Kolumbus bei seiner ersten Reise 1492? | 3 | Schiffe | Santa María, Pinta und Niña. | Einstellig. | Weniger als vier.
+In welchem Jahr wurde der Pirat Klaus Störtebeker hingerichtet (laut Überlieferung)? | 1401 | | In Hamburg – der Sage nach lief er nach seiner Enthauptung noch an Männern vorbei. | Anfang des 15. Jahrhunderts. | Ein Jahr nach 1400.
+Wie viele Kanonen hatte Blackbeards Schiff „Queen Anne's Revenge“ ungefähr? | 40 | Kanonen | Das Wrack wurde 1996 vor North Carolina gefunden. | Zweistellig. | Eine runde Zahl.
+Wie viele Schleusenkammern hat der Panamakanal auf jeder Seite (alte Schleusen)? | 3 | Stufen | Die Schiffe werden rund 26 Meter angehoben. | Einstellig. | Weniger als vier.
+Wie viele Kreuzfahrtpassagiere gab es weltweit 2024 ungefähr (in Millionen)? | 35 | Millionen | Ein neuer Rekord. | Zweistellig. | Mehr als 30 Millionen.
+Wie viele Seenotretter-Stationen hat die DGzRS an Nord- und Ostsee ungefähr? | 55 | Stationen | Die Arbeit wird ausschließlich durch Spenden finanziert. | Zweistellig. | Mehr als 50.
