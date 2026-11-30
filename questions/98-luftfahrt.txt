@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Über den Wolken
+@beschreibung: Flugzeuge, Flughäfen und Luftfahrtgeschichte
+@icon: ✈️
+@reihenfolge: 98
+
+In welchem Jahr überquerte Charles Lindbergh als Erster allein und nonstop den Atlantik? | 1927 | | Von New York nach Paris in rund 33,5 Stunden. | Ende der 1920er. | Zwei Jahre vor dem Börsencrash.
+Wie viele Stunden dauerte Lindberghs Atlantikflug ungefähr? | 33,5 | Stunden | Er hatte kaum Sicht nach vorn – ein Zusatztank versperrte sie. | Mehr als 30 Stunden. | Weniger als 35 Stunden.
+Wie viele Meter lang war das Luftschiff „Hindenburg“ ungefähr? | 245 | m | Fast so lang wie die Titanic. | Dreistellig. | Weniger als 250 Meter.
+In welchem Jahr flog die Concorde zum letzten Mal? | 2003 | | Sie flog mit doppelter Schallgeschwindigkeit. | Anfang der 2000er. | Drei Jahre nach der Jahrtausendwende.
+Wie viele Stunden brauchte die Concorde ungefähr von London nach New York? | 3,5 | Stunden | Normale Flugzeuge brauchen rund acht Stunden. | Mehr als drei Stunden. | Weniger als vier Stunden.
+Wie viele Meter Spannweite hat das größte Flugzeug der Welt, die „Stratolaunch“, ungefähr? | 117 | m | Es hat zwei Rümpfe und sechs Triebwerke. | Dreistellig. | Mehr als 110 Meter.
+Wie viele Boeing 737 wurden ungefähr gebaut (in Tausend)? | 12 | Tausend | Das meistgebaute Verkehrsflugzeug der Welt. | Zweistellig. | Ein Dutzend.
+Wie viel Grad Celsius ist es in Reiseflughöhe ungefähr draußen? | -55 | °C | Die Fenster haben deshalb mehrere Scheiben. | Unter minus 50 Grad. | Nicht kälter als minus 60 Grad.
+In welchem Jahr wurde der Flughafen Berlin-Tegel geschlossen? | 2020 | | Nach der Eröffnung des BER. | Im Jahr der Corona-Pandemie. | 30 Jahre nach der Wiedervereinigung.
+In welchem Jahr wurde die Lufthansa (heutiges Unternehmen) gegründet? | 1953 | | Den Namen gab es schon 1926 – der Flugbetrieb startete 1955 neu. | Anfang der 1950er. | Ein Jahr vor dem „Wunder von Bern“.
+Wie viele Kilogramm Freigepäck hat man in der Economy-Klasse auf Langstrecken meist? | 23 | kg | Auf manchen Strecken auch zwei Koffer. | Zweistellig. | Weniger als 25 Kilogramm.
