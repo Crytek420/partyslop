@@ -1,0 +1,17 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Very British
+@beschreibung: Großbritannien, das Königshaus und die britischen Eigenheiten
+@icon: 💂
+@reihenfolge: 144
+
+Wie viele Einwohner hat das Vereinigte Königreich ungefähr (in Millionen)? | 69 | Millionen | England, Schottland, Wales und Nordirland zusammen. | Zweistellig. | Weniger als 70.
+Aus wie vielen Landesteilen besteht das Vereinigte Königreich? | 4 | Landesteile | England, Schottland, Wales und Nordirland. | Einstellig. | Weniger als fünf.
+In welchem Jahr wurde Charles III. gekrönt? | 2023 | | König wurde er schon 2022 beim Tod seiner Mutter. | In den 2020ern. | Ein Jahr nach dem Tod der Queen.
+Wie viele Tassen Tee trinken die Briten ungefähr pro Tag (in Millionen)? | 100 | Millionen | Meist mit einem Schuss Milch. | Dreistellig. | Eine runde Zahl.
+Wie viele Raben müssen laut Legende immer im Tower of London leben? | 6 | Raben | Sonst würde das Königreich untergehen – heute leben dort sogar sieben. | Einstellig. | Mehr als fünf.
+In welchem Jahr wurde die Tower Bridge in London eröffnet? | 1894 | | Ihre Klappen öffnen sich noch heute für große Schiffe. | Ende des 19. Jahrhunderts. | Sechs Jahre vor 1900.
+Wie viele Meter hoch ist das London Eye? | 135 | m | Eine Runde dauert rund 30 Minuten. | Dreistellig. | Mehr als 130.
+Wie viele Stationen hat die Londoner U-Bahn ungefähr? | 272 | Stationen | Die „Tube“ ist die älteste U-Bahn der Welt. | Dreistellig. | Mehr als 250.
+Wie viele Glocken hat das Geläut von Big Ben insgesamt (Stundenglocke und Viertelglocken)? | 5 | Glocken | „Big Ben“ ist eigentlich nur der Name der großen Glocke. | Einstellig. | Eine Hand voll.
+Wie viele Meter hoch ist Ben Nevis, der höchste Berg Großbritanniens? | 1345 | m | Er liegt in Schottland. | Vierstellig. | Weniger als 1.400 Meter.
+Wie viele Whisky-Brennereien gibt es in Schottland ungefähr? | 150 | Brennereien | Scotch muss mindestens drei Jahre im Fass reifen. | Dreistellig. | Mehr als 100.
