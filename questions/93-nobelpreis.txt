@@ -1,0 +1,26 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Geniale Köpfe
+@beschreibung: Nobelpreise, Forscherinnen und Entdeckungen
+@icon: 🏅
+@reihenfolge: 93
+
+In welchem Jahr wurden die ersten Nobelpreise verliehen? | 1901 | | Wilhelm Conrad Röntgen bekam den ersten Physik-Nobelpreis. | Anfang des 20. Jahrhunderts. | Im ersten Jahr des Jahrhunderts.
+In wie vielen Kategorien wurde der Nobelpreis ursprünglich vergeben? | 5 | Kategorien | Physik, Chemie, Medizin, Literatur und Frieden – Wirtschaft kam 1969 dazu. | Einstellig. | Eine Hand voll.
+Wie viele Nobelpreise hat das Internationale Komitee vom Roten Kreuz gewonnen? | 3 | Friedensnobelpreise | 1917, 1944 und 1963. | Einstellig. | Weniger als vier.
+Wie alt war Malala Yousafzai, als sie den Friedensnobelpreis bekam? | 17 | Jahre | Die jüngste Preisträgerin aller Zeiten. | Zweistellig. | Weniger als 18.
+Wie viele Millionen Schwedische Kronen beträgt das Preisgeld eines Nobelpreises (2025)? | 11 | Millionen SEK | Rund eine Million Euro. | Zweistellig. | Mehr als zehn.
+An welchem Tag im Dezember werden die Nobelpreise verliehen? | 10 | Dezember | Am Todestag von Alfred Nobel. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr erfand Alfred Nobel das Dynamit? | 1867 | | Mit seinem Vermögen stiftete er später die Preise. | Im 19. Jahrhundert. | Vier Jahre vor der Reichsgründung.
+In welchem Jahr bekam Albert Einstein den Physik-Nobelpreis (für das Jahr 1921)? | 1922 | | Nicht für die Relativitätstheorie, sondern für den Fotoeffekt. | Anfang der 1920er. | Ein Jahr nach dem Preisjahr.
+In welchem Jahr bekam Willy Brandt den Friedensnobelpreis? | 1971 | | Für seine Ostpolitik. | Anfang der 1970er. | Ein Jahr nach dem Kniefall von Warschau.
+In welchem Jahr bekam Günter Grass den Literaturnobelpreis? | 1999 | | Sein bekanntestes Buch: „Die Blechtrommel“. | Ende der 1990er. | Ein Jahr vor der Jahrtausendwende.
+In welchem Jahr bekam Herta Müller den Literaturnobelpreis? | 2009 | | Sie wurde in Rumänien geboren. | Ende der 2000er. | Ein Jahr vor 2010.
+Wie viele Doppelhelix-Stränge hat die DNA? | 2 | Stränge | Watson und Crick beschrieben die Struktur 1953. | Einstellig. | Weniger als drei.
+In welchem Jahr beschrieben Watson und Crick die Doppelhelix der DNA? | 1953 | | Wichtige Röntgenbilder stammten von Rosalind Franklin. | Anfang der 1950er. | Ein Jahr vor dem „Wunder von Bern“.
+In welchem Jahr wurde das menschliche Genom vollständig entschlüsselt (Lücken geschlossen)? | 2022 | | Ein erster Entwurf lag schon 2001 vor. | In den 2020ern. | Zwei Jahre nach der Corona-Pandemie.
+In welchem Jahr veröffentlichte Charles Darwin „Über die Entstehung der Arten“? | 1859 | | Die Erstauflage war am ersten Tag ausverkauft. | Mitte des 19. Jahrhunderts. | Ein Jahr vor 1860.
+In welchem Jahr veröffentlichte Isaac Newton seine Gravitationsgesetze („Principia“)? | 1687 | | Die Geschichte mit dem Apfel erzählte er selbst erst im Alter. | Im 17. Jahrhundert. | Ende des 17. Jahrhunderts.
+In welchem Jahr veröffentlichte Albert Einstein die Allgemeine Relativitätstheorie? | 1915 | | Zehn Jahre nach der Speziellen. | Mitten im Ersten Weltkrieg. | Ein Jahr nach Kriegsbeginn.
+In welchem Jahr entdeckte Galileo Galilei die vier großen Jupitermonde? | 1610 | | Man nennt sie bis heute die Galileischen Monde. | Im 17. Jahrhundert. | Zu Beginn des 17. Jahrhunderts.
+Wie viele Patente hielt Thomas Edison ungefähr? | 1093 | Patente | Darunter die Glühbirne und der Phonograph. | Vierstellig. | Etwas mehr als 1.000.
+In welchem Jahr brach Alexander von Humboldt zu seiner großen Amerika-Reise auf? | 1799 | | Die Reise dauerte fünf Jahre. | Ende des 18. Jahrhunderts. | Ein Jahr vor 1800.
