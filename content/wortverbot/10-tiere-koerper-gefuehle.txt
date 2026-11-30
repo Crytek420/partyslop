@@ -1,0 +1,83 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Tiere, Körper & Kram
+@beschreibung: Tiere, Körperteile, Gegenstände und Redewendungen
+@icon: 🦔
+@reihenfolge: 10
+Waschbär | Maske, Müll, Nacht, Pfoten, Bär
+Chamäleon | Farbe, Zunge, Echse, Tarnung, Augen
+Krake | Arme, Tinte, Meer, acht, Saugnapf
+Wellensittich | Vogel, Käfig, grün, sprechen, Haustier
+Hamster | Backen, Rad, Käfig, Nager, Haustier
+Kuckuck | Uhr, Ei, Nest, Vogel, rufen
+Schnecke | langsam, Haus, Schleim, Salat, kriechen
+Ameise | klein, Haufen, Kolonie, Königin, krabbeln
+Zecke | beißen, Blut, Wald, Borreliose, Hund
+Ellenbogen | Arm, Gelenk, Musikantenknochen, Tisch, stoßen
+Augenbraue | Auge, Haare, zupfen, Stirn, heben
+Zwerchfell | Atmung, Muskel, Schluckauf, Bauch, Lunge
+Kniescheibe | Knie, Bein, Knochen, Gelenk, Scheibe
+Sommersprossen | Gesicht, Punkte, Sonne, rot, Haut
+Linkshänder | Hand, schreiben, links, rechts, Schere
+Wimper | Auge, Haar, Tusche, wünschen, blinzeln
+Kleiderbügel | Schrank, Hemd, aufhängen, Haken, Kleidung
+Wäscheklammer | Leine, Wäsche, aufhängen, trocknen, Holz
+Schneekugel | schütteln, Schnee, Glas, Souvenir, Winter
+Thermoskanne | Kaffee, Tee, warm, heiß, Becher
+Haargummi | Zopf, Haare, Pferdeschwanz, Gummi, binden
+Lupe | vergrößern, Glas, Detektiv, klein, Sherlock
+Sanduhr | Sand, Zeit, umdrehen, Glas, Minuten
+Sparschwein | Geld, sparen, Münzen, Schwein, Schlitz
+Die Katze im Sack kaufen | Katze, Sack, kaufen, unbesehen, reinfallen
+Tomaten auf den Augen haben | Tomate, Augen, sehen, übersehen, blind
+Den Nagel auf den Kopf treffen | Nagel, Kopf, Hammer, genau, richtig
+Ins Fettnäpfchen treten | Fett, peinlich, treten, Fehler, Napf
+Die Nadel im Heuhaufen | Nadel, Heu, suchen, finden, unmöglich
+Schwein haben | Schwein, Glück, Zufall, Pech, Tier
+Jemandem einen Bären aufbinden | Bär, lügen, Geschichte, glauben, binden
+Auf den Hund kommen | Hund, schlecht, Armut, runter, Tier
+Da steppt der Bär | Bär, Party, tanzen, steppen, Stimmung
+Mit dem falschen Fuß aufstehen | Fuß, Laune, morgens, schlecht, falsch
+Eine Extrawurst bekommen | Wurst, extra, Sonderbehandlung, bevorzugt, Ausnahme
+Kopfkino | Fantasie, vorstellen, Film, Kopf, Gedanken
+Torschlusspanik | Angst, spät, Tor, alt, verpassen
+Kummerspeck | essen, Trauer, dick, Kummer, Speck
+Sitzfleisch | sitzen, Geduld, lange, Hintern, ausdauern
+Weltschmerz | Traurigkeit, Welt, Schmerz, Melancholie, Leid
+Die Kuh vom Eis holen | Kuh, Eis, Problem, lösen, retten
+Um den heißen Brei reden | Brei, heiß, drumherum, ausweichen, direkt
+Ins Gras beißen | Gras, sterben, beißen, tot, Wiese
+Jemandem auf den Keks gehen | Keks, nerven, stören, ärgern, Geduld
+Alles in Butter | Butter, gut, okay, Ordnung, Problem
+Hals- und Beinbruch | Glück, Hals, Bein, wünschen, Bruch
+Tomaten auf den Ohren | Tomate, Ohren, hören, zuhören, taub
+Den Löffel abgeben | Löffel, sterben, tot, abgeben, Besteck
+Die Daumen drücken | Daumen, Glück, drücken, hoffen, Finger
+Sich zum Affen machen | Affe, peinlich, lächerlich, blamieren, Tier
+Blau machen | blau, schwänzen, krank, Arbeit, Schule
+Die Hosen anhaben | Hose, bestimmen, Chef, Beziehung, Macht
+Kalte Füße bekommen | kalt, Füße, Angst, zögern, Hochzeit
+Den Faden verlieren | Faden, vergessen, reden, Gedanke, verlieren
+Schmetterlinge im Bauch | verliebt, Bauch, Schmetterling, Liebe, Kribbeln
+Auf Wolke sieben | Wolke, glücklich, verliebt, sieben, Himmel
+Ein Brett vor dem Kopf | Brett, Kopf, dumm, verstehen, Holz
+Wie ein Elefant im Porzellanladen | Elefant, Porzellan, tollpatschig, kaputt, Laden
+Perlen vor die Säue werfen | Perlen, Schwein, Sau, wertvoll, verschwenden
+Das fünfte Rad am Wagen | Rad, Wagen, fünf, überflüssig, allein
+Mit allen Wassern gewaschen | Wasser, waschen, schlau, gerissen, erfahren
+Ein Auge zudrücken | Auge, zudrücken, verzeihen, nachsichtig, Fehler
+Jemandem die Leviten lesen | Leviten, lesen, schimpfen, tadeln, Moralpredigt
+Hummeln im Hintern | Hummel, Hintern, unruhig, zappeln, stillsitzen
+Nicht alle Tassen im Schrank | Tasse, Schrank, verrückt, spinnen, Kopf
+Butter bei die Fische | Butter, Fisch, Klartext, ehrlich, endlich
+Grünes Licht geben | grün, Licht, erlauben, Ampel, starten
+Kurzer Prozess | kurz, Prozess, schnell, Gericht, kurzerhand
+Fersengeld geben | Ferse, Geld, flüchten, weglaufen, rennen
+Jemandem reinen Wein einschenken | Wein, ehrlich, Wahrheit, einschenken, rein
+Spinnennetz | Spinne, Netz, Fäden, Fliege, kleben
+Ohrläppchen | Ohr, Ohrring, weich, Lappen, unten
+Bauchnabel | Bauch, Nabel, Loch, Piercing, Mitte
+Achselhöhle | Arm, Schweiß, Deo, Haare, kitzeln
+Kinngrübchen | Kinn, Grübchen, Gesicht, Delle, Grube
+Strohhalm | trinken, Glas, saugen, Plastik, Stroh
+Zahnstocher | Zähne, Holz, spitz, Essen, pulen
+Briefbeschwerer | Papier, schwer, Schreibtisch, Wind, Brief
