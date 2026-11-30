@@ -1,0 +1,20 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Naschkatze
+@beschreibung: Süßigkeiten, Kuchen und Leckereien
+@icon: 🍬
+@reihenfolge: 99
+
+Wie viele Haselnüsse stecken ungefähr in einem 400-Gramm-Glas Nutella? | 50 | Nüsse | Nutella besteht zu rund 13 Prozent aus Haselnüssen. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr wurde das „Kinder Überraschung“-Ei erfunden? | 1974 | | In Deutschland heißt es oft einfach „Ü-Ei“. | Mitte der 1970er. | Im Jahr der Fußball-WM in Deutschland.
+Wie viel Prozent Kakao hat Vollmilchschokolade in der EU mindestens? | 25 | % | Bei Zartbitter sind es mindestens 35 Prozent. | Zweistellig. | Ein Viertel.
+In welchem Jahr erfand Rodolphe Lindt das Conchieren der Schokolade? | 1879 | | Dadurch wurde Schokolade zartschmelzend. | Ende der 1870er. | Ein Jahr vor 1880.
+Wie viele Rippen hat eine klassische Tafel Ritter Sport (100 g)? | 16 | Stücke | Quadratisch, praktisch, gut – vier mal vier. | Zweistellig. | Eine Quadratzahl.
+In welchem Jahr wurde die quadratische Ritter-Sport-Tafel eingeführt? | 1932 | | Sie sollte in jede Sakkotasche passen, ohne zu brechen. | Anfang der 1930er. | Ein Jahr vor der Machtergreifung der Nazis.
+Wie viele Kilogramm Lakritz isst ein Mensch in den Niederlanden ungefähr pro Jahr? | 2 | kg | Die Niederländer sind Weltmeister im Lakritzessen. | Einstellig. | Weniger als drei.
+In welchem Jahr kam der erste moderne Kaugummi auf den Markt (aus Chicle)? | 1871 | | Erfinder war Thomas Adams aus New York. | Im 19. Jahrhundert. | Im Jahr der Reichsgründung.
+Wie viele Kilokalorien hat ein Schokoriegel „Mars“ (51 g) ungefähr? | 230 | kcal | Etwa so viel wie zwei Äpfel und ein Glas Milch. | Dreistellig. | Weniger als 250.
+Wie viele Eier braucht man ungefähr für einen klassischen Biskuitboden (26 cm)? | 4 | Eier | Die Luftigkeit kommt nur vom aufgeschlagenen Ei. | Einstellig. | Weniger als fünf.
+In welchem Jahr wurde der Dominostein erfunden? | 1936 | | In Dresden – als preiswerte Praline in schwerer Zeit. | Mitte der 1930er. | Im Jahr der Olympischen Spiele in Berlin.
+Wie viele Eiskugeln passen ungefähr in einen Liter Eis? | 20 | Kugeln | Eine Kugel hat rund 50 Milliliter. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr wurde die Waffeleistüte bei der Weltausstellung in St. Louis berühmt? | 1904 | | Ein Waffelbäcker half dem Eisverkäufer nebenan aus. | Anfang des 20. Jahrhunderts. | Vier Jahre nach 1900.
+Wie viele Kilogramm Zucker isst ein Mensch in Deutschland ungefähr pro Jahr? | 33 | kg | Die WHO empfiehlt deutlich weniger. | Zweistellig. | Mehr als 30.
