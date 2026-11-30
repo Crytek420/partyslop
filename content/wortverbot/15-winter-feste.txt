@@ -1,0 +1,35 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+@titel: Winter & Feiertage
+@beschreibung: Advent, Weihnachten, Silvester und kalte Tage
+@icon: ❄️
+@reihenfolge: 15
+Adventskranz | Kerzen, Advent, Tannenzweige, vier, Sonntag
+Christstollen | Dresden, Puderzucker, Rosinen, Kuchen, Weihnachten
+Plätzchen | backen, Kekse, Ausstecher, Weihnachten, Teig
+Christbaumkugel | Baum, Glas, Schmuck, rund, hängen
+Lametta | Silber, Baum, Fäden, glitzern, Schmuck
+Krippe | Jesus, Stall, Figuren, Maria, Ochse
+Wichteln | Geschenk, Los, geheim, Büro, Kollegen
+Bescherung | Geschenke, Heiligabend, auspacken, Weihnachten, Familie
+Rentier | Weihnachtsmann, Schlitten, Rudolph, Geweih, Nase
+Nikolausstiefel | Nikolaus, Schuh, sechster Dezember, Süßigkeiten, putzen
+Knecht Ruprecht | Nikolaus, Rute, Begleiter, böse, Kinder
+Bleigießen | Silvester, Figur, Löffel, Wasser, Zukunft
+Feuerwerk | Silvester, Raketen, Knall, Himmel, bunt
+Neujahrsvorsatz | Silvester, vornehmen, Januar, abnehmen, Plan
+Glücksschwein | Glück, Marzipan, Silvester, Schwein, Neujahr
+Dinner for One | Butler, Silvester, Tigerfell, Miss Sophie, Sketch
+Fondue | Käse, Topf, Gabel, tunken, Schweiz
+Schneeflocke | Schnee, weiß, Kristall, fallen, kalt
+Eiszapfen | Eis, Dach, hängen, spitz, tropfen
+Schlittschuh | Eis, Kufen, laufen, Halle, Winter
+Rodelbahn | Schlitten, Hang, Schnee, runter, fahren
+Skilift | Ski, Berg, hoch, Bügel, Piste
+Wollmütze | Kopf, warm, stricken, Bommel, Winter
+Fäustlinge | Handschuhe, Daumen, warm, Winter, Wolle
+Kaminfeuer | Holz, warm, Flammen, Wohnzimmer, knistern
+Heiße Schokolade | Kakao, warm, Sahne, trinken, Tasse
+Winterreifen | Auto, Schnee, Profil, wechseln, Glätte
+Streusalz | Glätte, Straße, Schnee, Salz, streuen
+Dreikönigstag | Sternsinger, Januar, Könige, Krone, Weihrauch
+Sternsinger | Könige, Segen, Tür, Kreide, Spenden
