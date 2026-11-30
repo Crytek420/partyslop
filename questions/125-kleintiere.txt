@@ -1,0 +1,21 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Kleintier-Zoo
+@beschreibung: Kaninchen, Meerschweinchen, Ponys, Enten und Co.
+@icon: 🐹
+@reihenfolge: 125
+
+Wie viele Jahre kann ein Meerschweinchen ungefähr alt werden? | 7 | Jahre | Meerschweinchen sollten nie allein gehalten werden. | Einstellig. | Mehr als sechs.
+Wie viele Zähne hat ein Meerschweinchen? | 20 | Zähne | Sie wachsen ein Leben lang nach. | Zweistellig. | Eine runde Zahl.
+Wie viele Junge bekommt ein Kaninchen pro Wurf ungefähr? | 6 | Junge | Und das bis zu fünfmal im Jahr. | Einstellig. | Mehr als fünf.
+Wie viele Tage dauert die Trächtigkeit eines Kaninchens ungefähr? | 31 | Tage | Etwa einen Monat. | Zweistellig. | Mehr als 30.
+Wie viele Kleintiere wie Kaninchen, Meerschweinchen und Hamster leben in deutschen Haushalten ungefähr (in Millionen)? | 4 | Millionen | Kaninchen sind darunter die beliebtesten. | Einstellig. | Weniger als fünf.
+Wie viele Zentimeter Stockmaß darf ein Pony höchstens haben? | 148 | cm | Alles darüber gilt als Pferd. | Dreistellig. | Weniger als 150 Zentimeter.
+Wie viele Liter Wasser trinkt ein Pferd ungefähr pro Tag? | 40 | Liter | An heißen Tagen deutlich mehr. | Zweistellig. | Eine runde Zahl.
+Wie viele Tage brütet eine Ente ungefähr? | 28 | Tage | Küken schwimmen schon wenige Stunden nach dem Schlüpfen. | Zweistellig. | Vier Wochen.
+Wie viele Tage brütet eine Gans ungefähr? | 30 | Tage | Gänse bleiben oft ein Leben lang zusammen. | Zweistellig. | Eine runde Zahl.
+Wie viele Tage brütet ein Huhn ungefähr? | 21 | Tage | Genau drei Wochen. | Zweistellig. | Mehr als 20.
+Wie viele Eier legt ein Hobby-Huhn ungefähr pro Jahr? | 250 | Eier | Hochleistungshennen schaffen über 300. | Dreistellig. | Ein Vierteltausend.
+Wie viele Jahre kann ein Esel ungefähr alt werden? | 40 | Jahre | Deutlich älter als die meisten Pferde. | Zweistellig. | Eine runde Zahl.
+Wie viele Liter Milch gibt eine Ziege ungefähr pro Tag? | 3 | Liter | Eine Milchkuh gibt das Zehnfache. | Einstellig. | Weniger als vier.
+Wie viele Wörter konnte der berühmte Graupapagei „Alex“ ungefähr? | 100 | Wörter | Er konnte sogar Farben und Formen unterscheiden. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilometer kann ein Hamster nachts im Laufrad ungefähr zurücklegen? | 9 | km | In freier Natur legt er ähnliche Strecken zurück. | Einstellig. | Weniger als zehn.
