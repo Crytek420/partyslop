@@ -1,0 +1,35 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Planetenparade
+@beschreibung: Unser Sonnensystem in Zahlen
+@icon: 🪐
+@reihenfolge: 75
+
+Wie viele Kilometer Durchmesser hat der Mars ungefähr? | 6779 | km | Etwa halb so groß wie die Erde. | Vierstellig. | Etwa halb so viel wie die Erde (12.742 km).
+Wie viele Kilometer Durchmesser hat der Jupiter ungefähr? | 139820 | km | Elfmal so groß wie die Erde. | Sechsstellig. | Weniger als 150.000 km.
+Wie viele Kilometer Durchmesser hat die Erde ungefähr? | 12742 | km | Am Äquator etwas mehr als an den Polen. | Fünfstellig. | Mehr als 12.000 km.
+Wie viele Kilometer Durchmesser hat der Zwergplanet Pluto ungefähr? | 2377 | km | Kleiner als unser Mond. | Vierstellig. | Weniger als der Mond (3.475 km).
+Wie viele Erdtage dauert ein Jahr auf dem Merkur? | 88 | Tage | Der sonnennächste Planet ist auch der schnellste. | Zweistellig. | Weniger als 100.
+Wie viele Erdtage dauert ein Jahr auf der Venus ungefähr? | 225 | Tage | Ein Venustag ist sogar länger als ein Venusjahr. | Dreistellig. | Weniger als 250.
+Wie viele Erdjahre dauert ein Jahr auf dem Jupiter ungefähr? | 11,9 | Jahre | Fast zwölf Erdjahre. | Etwas weniger als zwölf. | Mehr als elf.
+Wie viele Erdjahre dauert ein Jahr auf dem Uranus ungefähr? | 84 | Jahre | Seit seiner Entdeckung 1781 hat er die Sonne erst rund dreimal umrundet. | Zweistellig. | Mehr als 80.
+Wie viele Stunden dauert ein Tag auf dem Mars ungefähr? | 24,6 | Stunden | Fast genauso lang wie auf der Erde. | Etwas mehr als 24. | Weniger als 25.
+Wie viel Grad ist die Achse des Uranus ungefähr geneigt? | 98 | Grad | Er rollt quasi auf seiner Bahn um die Sonne. | Fast 100. | Mehr als 90 Grad.
+Wie viel Grad ist die Erdachse ungefähr geneigt? | 23,4 | Grad | Deshalb gibt es Jahreszeiten. | Mehr als 20 Grad. | Weniger als 25 Grad.
+Wie viel Grad Celsius ist es auf dem Mars im Durchschnitt ungefähr? | -63 | °C | Am Äquator kann es mittags aber über 20 Grad warm werden. | Unter null. | Kälter als -60 Grad.
+Wie viel Grad Celsius heiß wird die Mondoberfläche tagsüber ungefähr? | 120 | °C | Nachts fällt die Temperatur auf rund −130 Grad. | Dreistellig. | Heißer als kochendes Wasser.
+Wie viele Millionen Grad Celsius heiß ist der Kern der Sonne ungefähr? | 15 | Millionen °C | An der Oberfläche sind es „nur“ rund 5.500 Grad. | Zweistellig, in Millionen. | Mehr als zehn Millionen.
+Wie viele Milliarden Jahre ist die Sonne ungefähr alt? | 4,6 | Milliarden Jahre | Etwa die Hälfte ihres Lebens hat sie hinter sich. | Mehr als vier Milliarden. | Weniger als fünf Milliarden.
+Wie viele Millionen Kilometer ist die Erde im Mittel von der Sonne entfernt? | 150 | Millionen km | Diese Entfernung nennt man eine Astronomische Einheit. | Dreistellig. | Eine runde Zahl.
+Wie viele Millionen Kilometer ist der Mars der Erde bei größter Annäherung ungefähr nah? | 55 | Millionen km | Am weitesten entfernt sind es über 400 Millionen. | Zweistellig, in Millionen. | Mehr als 50 Millionen.
+Wie viele Billionen Kilometer misst ein Lichtjahr ungefähr? | 9,46 | Billionen km | So weit kommt das Licht in einem Jahr. | Fast zehn Billionen. | Mehr als neun Billionen.
+Wie viele Jahre braucht der Halleysche Komet ungefähr für eine Runde um die Sonne? | 76 | Jahre | Zuletzt war er 1986 zu sehen. | Zweistellig. | Mehr als 70.
+In welchem Jahr wird der Halleysche Komet wieder in Erdnähe sein? | 2061 | | Zuletzt war er 1986 am Himmel zu sehen. | In der zweiten Hälfte des 21. Jahrhunderts. | In den 2060ern.
+Wie viel Gramm pro Kubikzentimeter beträgt die Dichte des Saturn ungefähr? | 0,69 | g/cm³ | Er ist leichter als Wasser – in einer riesigen Badewanne würde er schwimmen. | Weniger als eins. | Weniger als Wasser.
+Wie viele Kilometer breit ist das Ringsystem des Saturn ungefähr (Hauptringe, in Tausend)? | 280 | Tausend km | Dabei sind die Ringe oft nur zehn Meter dick. | Dreistellig, in Tausend. | Mehr als 250.000 km.
+Wie viele Erden passen ungefähr in den Großen Roten Fleck auf dem Jupiter? | 1,3 | Erden | Ein Wirbelsturm, der seit über 350 Jahren tobt. | Mehr als eine Erde. | Weniger als zwei.
+Wie viele Stunden braucht das Licht von der Sonne bis zum Neptun ungefähr? | 4,2 | Stunden | Zur Erde sind es nur gut acht Minuten. | Mehr als vier Stunden. | Weniger als fünf Stunden.
+Wie viele Jahre würde ein Auto mit 100 km/h ungefähr bis zur Sonne brauchen? | 171 | Jahre | Ohne Pause, Tag und Nacht. | Dreistellig. | Weniger als 200 Jahre.
+Wie viele Tage bräuchte ein Auto mit 100 km/h ungefähr bis zum Mond? | 160 | Tage | Etwa ein halbes Jahr ohne Pause. | Dreistellig. | Weniger als 200 Tage.
+Wie viele Planeten unseres Sonnensystems haben Ringe? | 4 | Planeten | Jupiter, Saturn, Uranus und Neptun. | Einstellig. | Weniger als fünf.
+Wie viele Planeten unseres Sonnensystems haben keinen Mond? | 2 | Planeten | Merkur und Venus. | Einstellig. | Weniger als drei.
+Wie viele Zwergplaneten im Sonnensystem sind offiziell anerkannt? | 5 | Zwergplaneten | Pluto, Ceres, Eris, Haumea und Makemake. | Einstellig. | Weniger als sechs.
