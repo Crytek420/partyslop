@@ -1,0 +1,73 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Welt – Teil 2
+@beschreibung: Hauptstädte, Naturwunder und entlegene Orte
+@icon: 🌏
+@karte: world
+@reihenfolge: 6
+Washington, D.C. | 38.907 | -77.037 | Hauptstadt der USA | de:Kapitol (Washington, D.C.)
+Chicago | 41.878 | -87.630 | Die „Windy City“ am Michigansee
+San Francisco | 37.775 | -122.419 | Golden Gate Bridge | de:Golden Gate Bridge
+Miami | 25.762 | -80.192 | Südspitze Floridas
+New Orleans | 29.951 | -90.072 | Wiege des Jazz
+Seattle | 47.606 | -122.332 | Heimat von Starbucks und Amazon
+Montréal | 45.502 | -73.567 | Größte französischsprachige Stadt Amerikas
+Québec | 46.813 | -71.208 | Altstadt mit Stadtmauer
+Cancún | 21.161 | -86.851 | Badeort auf der Halbinsel Yucatán
+Guatemala-Stadt | 14.634 | -90.506 | Hauptstadt Guatemalas
+San José (Costa Rica) | 9.928 | -84.091 | Hauptstadt Costa Ricas
+Caracas | 10.481 | -66.904 | Hauptstadt Venezuelas
+Quito | -0.180 | -78.468 | Hauptstadt fast genau am Äquator
+La Paz | -16.490 | -68.119 | Höchstgelegener Regierungssitz der Welt
+Brasília | -15.794 | -47.882 | Am Reißbrett geplante Hauptstadt Brasiliens
+São Paulo | -23.551 | -46.633 | Größte Stadt Südamerikas
+Montevideo | -34.901 | -56.164 | Hauptstadt Uruguays
+Iguazú-Wasserfälle | -25.695 | -54.437 | An der Grenze von Argentinien und Brasilien | de:Iguazú-Wasserfälle
+Atacama-Wüste (San Pedro) | -22.911 | -68.200 | Eine der trockensten Gegenden der Welt | de:Atacama-Wüste
+Kap Hoorn | -55.979 | -67.275 | Südspitze Amerikas – gefürchtet von Seeleuten
+Marrakesch | 31.629 | -7.981 | Markt am Djemaa el Fna | de:Djemaa el Fna
+Casablanca | 33.573 | -7.590 | Größte Stadt Marokkos
+Tunis | 36.806 | 10.181 | Hauptstadt Tunesiens, nahe dem antiken Karthago
+Dakar | 14.716 | -17.467 | Westlichster Punkt des afrikanischen Festlands
+Accra | 5.604 | -0.187 | Hauptstadt Ghanas
+Luanda | -8.839 | 13.289 | Hauptstadt Angolas
+Windhoek | -22.560 | 17.084 | Hauptstadt Namibias
+Johannesburg | -26.204 | 28.047 | Größte Stadt Südafrikas
+Sansibar | -6.165 | 39.202 | Gewürzinsel vor Tansania
+Kilimandscharo | -3.068 | 37.356 | Höchster Berg Afrikas | de:Kilimandscharo
+Serengeti | -2.333 | 34.833 | Große Tierwanderung | de:Serengeti
+Gizeh (Pyramiden) | 29.979 | 31.134 | Das letzte erhaltene Weltwunder der Antike | de:Cheops-Pyramide
+Khartum | 15.501 | 32.560 | Hier fließen Blauer und Weißer Nil zusammen
+Jerusalem | 31.768 | 35.214 | Heilige Stadt dreier Religionen | de:Felsendom
+Beirut | 33.894 | 35.502 | Hauptstadt des Libanon
+Bagdad | 33.315 | 44.366 | Am Tigris
+Riad | 24.713 | 46.675 | Hauptstadt Saudi-Arabiens
+Mekka | 21.389 | 39.857 | Heiligste Stadt des Islam
+Doha | 25.286 | 51.534 | Austragungsort der Fußball-WM 2022
+Kabul | 34.555 | 69.207 | Hauptstadt Afghanistans
+Karatschi | 24.861 | 67.010 | Größte Stadt Pakistans
+Colombo | 6.927 | 79.861 | Größte Stadt Sri Lankas
+Dhaka | 23.810 | 90.413 | Hauptstadt von Bangladesch
+Lhasa | 29.652 | 91.172 | Potala-Palast in Tibet | de:Potala-Palast
+Shanghai | 31.230 | 121.474 | Größte Stadt Chinas | de:Bund (Shanghai)
+Hongkong | 22.320 | 114.169 | Sonderverwaltungszone mit Skyline
+Taipeh | 25.033 | 121.565 | Taipei 101 | de:Taipei 101
+Kyoto | 35.012 | 135.768 | Alte Kaiserstadt mit 1.600 Tempeln
+Fuji | 35.361 | 138.727 | Höchster Berg Japans | de:Fuji (Vulkan)
+Hiroshima | 34.385 | 132.455 | Friedensdenkmal | de:Friedensdenkmal in Hiroshima
+Pjöngjang | 39.039 | 125.762 | Hauptstadt Nordkoreas
+Angkor Wat | 13.412 | 103.867 | Größte Tempelanlage der Welt | de:Angkor Wat
+Ho-Chi-Minh-Stadt | 10.823 | 106.630 | Früher Saigon
+Kuala Lumpur | 3.139 | 101.687 | Petronas Towers | de:Petronas Towers
+Bali (Denpasar) | -8.650 | 115.217 | Insel der Götter
+Darwin | -12.463 | 130.842 | Hauptstadt des australischen Northern Territory
+Melbourne | -37.814 | 144.963 | Austragungsort der Australian Open
+Great Barrier Reef (Cairns) | -16.920 | 145.771 | Größtes Korallenriff der Welt | de:Great Barrier Reef
+Wellington | -41.287 | 174.776 | Südlichste Hauptstadt der Welt
+Queenstown | -45.031 | 168.663 | Abenteuer-Hauptstadt Neuseelands
+Fidschi (Suva) | -18.124 | 178.450 | Hauptstadt der Fidschi-Inseln
+Sankt Helena | -15.965 | -5.708 | Napoleons letztes Exil
+Tristan da Cunha | -37.105 | -12.278 | Die abgelegenste bewohnte Insel der Welt
+Kīlauea (Hawaii) | 19.421 | -155.287 | Einer der aktivsten Vulkane der Welt
+Yellowstone | 44.428 | -110.588 | Erster Nationalpark der Welt | de:Old Faithful
+Mount Rushmore | 43.880 | -103.459 | Vier Präsidenten im Fels | de:Mount Rushmore
+Death Valley | 36.505 | -117.079 | Heißester Ort der Erde

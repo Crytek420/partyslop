@@ -1,0 +1,72 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Deutschland – Teil 2
+@beschreibung: Ruhrpott, Provinz, Inseln und Ausflugsziele
+@icon: 🗺️
+@karte: de
+@reihenfolge: 4
+Essen | 51.456 | 7.012 | Größte Stadt des Ruhrgebiets | de:Zeche Zollverein
+Duisburg | 51.435 | 6.762 | Größter Binnenhafen Europas
+Bochum | 51.482 | 7.216 | Grönemeyers „tief im Westen“
+Wuppertal | 51.256 | 7.150 | Stadt der Schwebebahn | de:Wuppertaler Schwebebahn
+Gelsenkirchen | 51.518 | 7.086 | Heimat von Schalke 04
+Chemnitz | 50.833 | 12.924 | Kulturhauptstadt Europas 2025
+Halle (Saale) | 51.483 | 11.970 | Geburtsstadt von Georg Friedrich Händel
+Karlsruhe | 49.007 | 8.404 | Sitz des Bundesverfassungsgerichts
+Mannheim | 49.488 | 8.466 | Die Quadratestadt
+Braunschweig | 52.269 | 10.521 | Stadt Heinrichs des Löwen
+Osnabrück | 52.279 | 8.047 | Stadt des Westfälischen Friedens
+Paderborn | 51.718 | 8.757 | Bischofsstadt in Ostwestfalen
+Koblenz | 50.356 | 7.594 | Am Deutschen Eck fließt die Mosel in den Rhein | de:Deutsches Eck
+Ingolstadt | 48.766 | 11.426 | Heimat von Audi
+Rosenheim | 47.857 | 12.122 | Bekannt aus den „Rosenheim-Cops“
+Garmisch-Partenkirchen | 47.492 | 11.096 | Neujahrsspringen der Vierschanzentournee
+Berchtesgaden | 47.630 | 13.002 | Am Fuß des Watzmanns
+Königssee | 47.594 | 12.987 | Berühmt für das Echo und St. Bartholomä | de:Königssee
+Lindau | 47.546 | 9.684 | Inselstadt im Bodensee
+Insel Mainau | 47.705 | 9.195 | Die Blumeninsel im Bodensee | de:Mainau
+Tübingen | 48.521 | 9.057 | Universitätsstadt am Neckar
+Baden-Baden | 48.762 | 8.240 | Kurstadt mit Spielbank
+Titisee | 47.899 | 8.150 | See im Hochschwarzwald
+Feldberg (Schwarzwald) | 47.874 | 8.004 | Höchster Berg im Schwarzwald
+Stralsund | 54.309 | 13.081 | Tor zur Insel Rügen
+Wismar | 53.893 | 11.465 | Hansestadt und UNESCO-Welterbe
+Greifswald | 54.096 | 13.388 | Universitätsstadt an der Ostsee
+Heringsdorf (Usedom) | 53.955 | 14.165 | Kaiserbad mit der längsten Seebrücke Deutschlands
+Prerow (Darß) | 54.446 | 12.574 | Ostseebad auf dem Darß
+Burg auf Fehmarn | 54.437 | 11.196 | Hauptort der Ostseeinsel Fehmarn
+Cuxhaven | 53.861 | 8.694 | Wo die Elbe in die Nordsee mündet
+Bremerhaven | 53.540 | 8.581 | Hafenstadt mit dem Klimahaus
+Wilhelmshaven | 53.530 | 8.111 | Einziger Tiefwasserhafen Deutschlands
+Norderney | 53.707 | 7.150 | Ostfriesische Insel
+Amrum | 54.637 | 8.355 | Nordfriesische Insel mit riesigem Sandstrand
+Hildesheim | 52.152 | 9.951 | Tausendjähriger Rosenstock am Dom
+Celle | 52.625 | 10.081 | Fachwerkstadt in der Lüneburger Heide
+Lüneburg | 53.249 | 10.411 | Salzstadt, Drehort von „Rote Rosen“
+Goslar | 51.906 | 10.430 | Kaiserpfalz am Harz | de:Kaiserpfalz Goslar
+Quedlinburg | 51.789 | 11.147 | Fachwerk-Weltkulturerbe
+Lutherstadt Wittenberg | 51.866 | 12.646 | Hier begann 1517 die Reformation
+Dessau | 51.835 | 12.243 | Wiege des Bauhaus | de:Bauhaus Dessau
+Wartburg (Eisenach) | 50.966 | 10.307 | Hier übersetzte Luther das Neue Testament | de:Wartburg
+Fulda | 50.551 | 9.676 | Barockstadt in Osthessen
+Marburg | 50.810 | 8.771 | Universitätsstadt an der Lahn
+Darmstadt | 49.873 | 8.651 | Wissenschaftsstadt mit Mathildenhöhe
+Worms | 49.632 | 8.359 | Nibelungenstadt am Rhein
+Speyer | 49.317 | 8.441 | Kaiserdom am Rhein | de:Speyerer Dom
+Kaiserslautern | 49.444 | 7.769 | „Betze“ – Heimat des 1. FC Kaiserslautern
+Zwickau | 50.718 | 12.496 | Wiege des Trabant
+Bautzen | 51.181 | 14.424 | Hauptstadt der Sorben, berühmt für Senf
+Frankfurt (Oder) | 52.347 | 14.550 | Grenzstadt zu Polen
+Lübbenau (Spreewald) | 51.867 | 13.967 | Kahnfahrten und Spreewaldgurken
+Bastei (Sächsische Schweiz) | 50.962 | 14.074 | Felsenbrücke über der Elbe | de:Basteibrücke
+Externsteine | 51.869 | 8.917 | Sandsteinfelsen im Teutoburger Wald | de:Externsteine
+Hermannsdenkmal | 51.912 | 8.840 | Erinnert an die Varusschlacht | de:Hermannsdenkmal
+Kyffhäuserdenkmal | 51.413 | 11.108 | Barbarossa schläft der Sage nach im Berg | de:Kyffhäuserdenkmal
+Watzmann | 47.555 | 12.922 | Dritthöchster Berg Deutschlands
+Rothenburg ob der Tauber | 49.377 | 10.179 | Mittelalterliche Stadtmauer, Touristenmagnet | de:Plönlein
+Erlangen | 49.590 | 11.004 | Siemens- und Universitätsstadt
+Landshut | 48.537 | 12.152 | Landshuter Hochzeit alle vier Jahre
+Coburg | 50.258 | 10.964 | Veste Coburg, Samba-Festival
+Aschaffenburg | 49.977 | 9.152 | Schloss Johannisburg am Main
+Heilbronn | 49.142 | 9.219 | Weinstadt am Neckar
+Siegen | 50.874 | 8.024 | Geburtsstadt von Peter Paul Rubens
+Hagen | 51.367 | 7.463 | Tor zum Sauerland

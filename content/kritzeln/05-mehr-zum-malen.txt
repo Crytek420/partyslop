@@ -1,0 +1,220 @@
+# Kritzeln: ein Wort pro Zeile, optional | weitere richtige Antworten (Komma)
+@titel: Mehr zum Malen
+@beschreibung: Tiere, Dinge, Sport und Berufe – quer durch den Alltag
+@icon: 🖍️
+@reihenfolge: 5
+Flamingo
+Papagei | Ara
+Pfau
+Storch
+Adler
+Fledermaus
+Eichhörnchen
+Biber
+Waschbär
+Faultier
+Zebra
+Nashorn
+Nilpferd
+Kamel | Dromedar
+Lama | Alpaka
+Gorilla
+Panda | Pandabär
+Koala
+Seehund | Robbe
+Walross
+Qualle
+Seestern
+Seepferdchen
+Hummer
+Marienkäfer
+Libelle
+Regenwurm | Wurm
+Skorpion
+Dinosaurier | Dino, T-Rex
+Hirsch
+Wolf
+Eisbär
+Schwan
+Hahn
+Ziege
+Esel
+Dackel | Hund
+Goldfisch | Fisch
+Hamster
+Kleeblatt | Glücksklee
+Tulpe
+Ahornblatt | Blatt
+Tannenzapfen
+Eichel
+Kürbis
+Paprika
+Mais | Maiskolben
+Aubergine
+Avocado
+Kokosnuss
+Weintrauben | Trauben
+Pfirsich
+Pfannkuchen | Pfannkuchen, Crêpe
+Waffel
+Lebkuchenherz
+Zuckerwatte
+Milchshake
+Salzstreuer
+Nudelholz
+Schneebesen
+Trichter
+Gießkanne
+Schubkarre
+Spaten | Schaufel
+Säge
+Schraubenzieher | Schraubendreher
+Zange
+Bohrmaschine | Bohrer
+Pinsel
+Farbeimer | Eimer
+Wecker
+Sanduhr
+Kompass
+Lupe
+Mikroskop
+Teleskop | Fernrohr
+Globus
+Landkarte | Karte
+Bleistift | Stift
+Radiergummi
+Lineal
+Tafel
+Schulranzen | Ranzen
+Taschenrechner
+Laptop | Computer
+Tastatur
+Computermaus | Maus
+Drucker
+Fernbedienung
+Joystick | Controller
+Glocke
+Trompete
+Trommel | Schlagzeug
+Geige | Violine
+Mikrofon
+Kronleuchter
+Lampe | Stehlampe
+Kamin
+Sessel
+Hängematte
+Spiegel
+Kissen
+Teddybär | Teddy
+Puppe
+Würfel
+Puzzle
+Kreisel
+Murmel
+Seifenkiste
+Skateboard
+Rollschuhe | Inliner
+Schlittschuh
+Ski
+Snowboard
+Surfbrett
+Tennisschläger | Tennis
+Golfschläger | Golf
+Basketball
+Federball | Badminton
+Pokal
+Medaille
+Boxhandschuh | Boxen
+Taucher | Taucherbrille
+Bergsteiger | Klettern
+Krankenwagen
+Polizeiauto
+Bus
+Traktor
+Bagger
+Kran
+Hubschrauber | Helikopter
+U-Boot
+Segelboot | Boot
+Kanu | Kajak
+Motorrad
+Roller | Tretroller
+Ufo
+Satellit
+Burg | Schloss
+Kirche
+Lagerfeuer | Feuer
+Brunnen
+Hundehütte
+Vogelhaus | Vogelhäuschen
+Bienenstock
+Spinnennetz
+Fußabdruck
+Fingerabdruck
+Herz
+Totenkopf
+Zauberstab
+Hexenbesen | Besen
+Kristallkugel
+Schatzkarte
+Kanone
+Schwert
+Schild
+Bogen und Pfeil | Pfeil und Bogen, Bogen
+Tipi | Indianerzelt
+Mumie
+Zombie
+Werwolf
+Engel
+Teufel
+Zwerg
+Riese
+Prinzessin
+König
+Bauer
+Bäcker
+Maler
+Friseur
+Pilot
+Kellner
+Briefträger | Postbote
+Schornsteinfeger
+Fotograf
+Sänger
+Tänzerin | Ballerina
+Jongleur
+Schneeballschlacht
+Picknick
+Kissenschlacht
+Seilspringen
+Tauziehen
+Sackhüpfen
+Gähnen
+Niesen
+Schnarchen
+Weinen
+Lachen
+Schwitzen
+Frieren
+Kopfstand
+Spagat
+Hochsprung
+Liegestütz
+Schlafwandler
+Albtraum
+Wunschzettel
+Sternschnuppe
+Mondfinsternis | Finsternis
+Polarlicht | Nordlicht
+Tornado | Wirbelsturm
+Erdbeben
+Lawine
+Tsunami | Flutwelle
+Sandsturm
+Oase
+Dschungel
+Gletscher
+Nordpol
+Weltkugel | Erde
+Schwarzes Loch
+Saturn | Planet

@@ -307,7 +307,7 @@ test('geo: projection, distance, points, built-in places', async () => {
   assert.equal(geoPoints(0, 60), 1000);
   assert.equal(geoPoints(60, 60), 500);
   const sets = loadPlaceSets(null);
-  assert.deepEqual(sets.map((s) => s.region).sort(), ['de', 'europe', 'world']);
+  assert.deepEqual([...new Set(sets.map((s) => s.region))].sort(), ['de', 'europe', 'world']);
   for (const s of sets) {
     assert.deepEqual(s.errors, [], s.file);
     assert.ok(s.places.length >= 50, s.title);

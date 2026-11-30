@@ -1,0 +1,69 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Europa – Teil 2
+@beschreibung: Großstädte, Inseln, Berge und Urlaubsziele
+@icon: 🧭
+@karte: europe
+@reihenfolge: 5
+Lyon | 45.764 | 4.836 | Hauptstadt der französischen Küche
+Nizza | 43.710 | 7.262 | An der Côte d'Azur
+Bordeaux | 44.838 | -0.579 | Weltberühmte Weinregion
+Toulouse | 43.605 | 1.444 | Sitz von Airbus
+Straßburg | 48.573 | 7.752 | Sitz des Europäischen Parlaments | de:Straßburger Münster
+Florenz | 43.770 | 11.256 | Wiege der Renaissance | de:Florentiner Dom
+Pisa | 43.716 | 10.402 | Der schiefe Turm | de:Schiefer Turm von Pisa
+Turin | 45.070 | 7.687 | Heimat von Fiat und Juventus
+Bologna | 44.494 | 11.343 | Älteste Universität Europas
+Palermo | 38.116 | 13.361 | Hauptstadt Siziliens
+Valencia | 39.470 | -0.376 | Heimat der Paella
+Granada | 37.177 | -3.599 | Die Alhambra | de:Alhambra
+Bilbao | 43.263 | -2.935 | Guggenheim-Museum | de:Guggenheim-Museum Bilbao
+Málaga | 36.721 | -4.421 | Geburtsstadt Picassos
+Ibiza | 38.907 | 1.432 | Partyinsel der Balearen
+Manchester | 53.481 | -2.243 | Zwei große Fußballclubs
+Liverpool | 53.408 | -2.991 | Heimatstadt der Beatles
+Cardiff | 51.481 | -3.179 | Hauptstadt von Wales
+Belfast | 54.597 | -5.930 | Hier wurde die Titanic gebaut
+Glasgow | 55.861 | -4.250 | Größte Stadt Schottlands
+Rotterdam | 51.924 | 4.478 | Größter Hafen Europas
+Antwerpen | 51.219 | 4.402 | Diamantenhauptstadt der Welt
+Brügge | 51.209 | 3.225 | Das „Venedig des Nordens“
+Zürich | 47.377 | 8.541 | Größte Stadt der Schweiz
+Salzburg | 47.809 | 13.055 | Mozarts Geburtsstadt
+Innsbruck | 47.269 | 11.404 | Hauptstadt der Alpen
+Graz | 47.071 | 15.439 | Zweitgrößte Stadt Österreichs
+Göteborg | 57.709 | 11.975 | Heimat von Volvo
+Malmö | 55.605 | 13.004 | Über die Öresundbrücke mit Kopenhagen verbunden
+Aarhus | 56.163 | 10.204 | Zweitgrößte Stadt Dänemarks
+Tromsø | 69.649 | 18.956 | Nordlichter jenseits des Polarkreises
+Rovaniemi | 66.503 | 25.729 | Offizielle Heimat des Weihnachtsmanns
+Sankt Petersburg | 59.934 | 30.336 | Die Eremitage | de:Eremitage (Sankt Petersburg)
+Minsk | 53.904 | 27.562 | Hauptstadt von Belarus
+Chișinău | 47.011 | 28.864 | Hauptstadt der Republik Moldau
+Odessa | 46.482 | 30.723 | Die Potemkinsche Treppe
+Lwiw | 49.840 | 24.030 | Früher Lemberg
+Thessaloniki | 40.640 | 22.944 | Zweitgrößte Stadt Griechenlands
+Split | 43.508 | 16.440 | Diokletianpalast | de:Diokletianspalast
+Podgorica | 42.441 | 19.263 | Hauptstadt von Montenegro
+Skopje | 41.998 | 21.425 | Hauptstadt von Nordmazedonien
+Pristina | 42.663 | 21.164 | Hauptstadt des Kosovo
+Nikosia | 35.185 | 33.382 | Geteilte Hauptstadt Zyperns
+Matterhorn | 45.976 | 7.658 | Der Berg auf der Toblerone | de:Matterhorn
+Mont Blanc | 45.833 | 6.865 | Höchster Berg der Alpen | de:Mont Blanc
+Ätna | 37.751 | 14.993 | Aktivster Vulkan Europas | de:Ätna
+Vesuv | 40.821 | 14.426 | Begrub 79 n. Chr. Pompeji | de:Vesuv
+Ajaccio | 41.919 | 8.738 | Napoleons Geburtsstadt auf Korsika
+Cagliari | 39.223 | 9.122 | Hauptstadt Sardiniens
+Heraklion | 35.339 | 25.144 | Größte Stadt Kretas
+Mykonos | 37.446 | 25.329 | Kykladeninsel mit Windmühlen
+Tórshavn | 62.009 | -6.772 | Hauptstadt der Färöer
+Lofoten (Reine) | 67.932 | 13.089 | Fischerdörfer vor steilen Bergen | de:Reine (Norwegen)
+Geirangerfjord | 62.101 | 7.094 | UNESCO-Welterbe in Norwegen | de:Geirangerfjord
+Cliffs of Moher | 52.972 | -9.426 | Steilküste in Irland | de:Cliffs of Moher
+Plitvicer Seen | 44.880 | 15.616 | Wasserfälle in Kroatien | de:Nationalpark Plitvicer Seen
+Hallstatt | 47.562 | 13.649 | Postkartendorf am See | de:Hallstatt
+Cinque Terre (Vernazza) | 44.135 | 9.684 | Bunte Dörfer an der Ligurischen Küste | de:Cinque Terre
+Gardasee (Riva) | 45.886 | 10.841 | Größter See Italiens
+Auschwitz | 50.027 | 19.204 | Gedenkstätte des größten deutschen Vernichtungslagers
+Kaliningrad | 54.710 | 20.511 | Das frühere Königsberg
+Ålesund | 62.472 | 6.150 | Jugendstilstadt in Norwegen
+Saint-Tropez | 43.270 | 6.640 | Glamour an der Côte d'Azur
