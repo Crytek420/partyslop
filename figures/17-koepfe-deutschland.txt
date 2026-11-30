@@ -1,0 +1,140 @@
+# Wer bin ich? – Figuren (Format: siehe mounts/figures/beispiel.txt)
+@titel: Deutschsprachige Köpfe
+@beschreibung: Herrscher, Forscherinnen, Dichter und Pioniere
+@icon: 🦅
+@reihenfolge: 17
+
+= Hildegard von Bingen
+auch: Hildegard
+wiki: en:Hildegard of Bingen
+- Ich lebte im 12. Jahrhundert.
+- Ich war Äbtissin eines Klosters am Rhein.
+- Ich schrieb über Heilkräuter und komponierte Musik.
+- Ich hatte Visionen und schrieb sie auf.
+- Heute gelte ich als Heilige und Kirchenlehrerin.
+
+= Friedrich Barbarossa
+auch: Barbarossa, Friedrich I.
+wiki: en:Frederick Barbarossa
+- Ich war im 12. Jahrhundert Kaiser des Heiligen Römischen Reiches.
+- Ich ertrank auf einem Kreuzzug in einem Fluss.
+- Der Sage nach schlafe ich im Kyffhäuser-Berg.
+- Mein Bart wächst dort angeblich durch einen Steintisch.
+- Mein Beiname bedeutet „Rotbart“.
+
+= Kaiser Wilhelm II.
+auch: Wilhelm II., Wilhelm der Zweite
+wiki: en:Wilhelm II
+- Ich war der letzte deutsche Kaiser.
+- Mein Schnurrbart war an den Enden steil nach oben gezwirbelt.
+- Ich war ein Enkel der britischen Königin Victoria.
+- Nach dem Ersten Weltkrieg ging ich ins Exil in die Niederlande.
+- Ich dankte 1918 ab.
+
+= Robert Koch
+auch: Koch
+wiki: en:Robert Koch
+- Ich war Landarzt, bevor ich berühmt wurde.
+- Ich entdeckte den Erreger der Tuberkulose.
+- Ich bekam 1905 den Nobelpreis für Medizin.
+- Ein Berliner Institut für Seuchenbekämpfung trägt meinen Namen.
+- Ich gelte als Begründer der modernen Bakteriologie.
+
+= Lise Meitner
+auch: Meitner
+wiki: en:Lise Meitner
+- Ich wurde 1878 in Wien geboren.
+- Ich forschte jahrzehntelang mit Otto Hahn in Berlin.
+- Ich musste 1938 vor den Nazis nach Schweden fliehen.
+- Ich lieferte die physikalische Erklärung der Kernspaltung.
+- Ein chemisches Element ist nach mir benannt: Meitnerium.
+
+= Max Planck
+auch: Planck
+wiki: en:Max Planck
+- Ich gelte als Begründer der Quantentheorie.
+- Ich bekam 1918 den Physik-Nobelpreis.
+- Ein Physiker riet mir, nicht Physik zu studieren – da sei schon alles erforscht.
+- Eine Naturkonstante ist nach mir benannt.
+- Eine große deutsche Forschungsgesellschaft trägt meinen Namen.
+
+= Clara Schumann
+auch: Clara Wieck
+wiki: en:Clara Schumann
+- Ich war schon als Kind eine gefeierte Pianistin.
+- Ich heiratete gegen den Willen meines Vaters.
+- Ich war eng mit Johannes Brahms befreundet.
+- Mein Porträt war auf dem 100-D-Mark-Schein.
+- Mein Mann Robert war ein berühmter Komponist.
+
+= Rosa Luxemburg
+auch: Luxemburg
+wiki: en:Rosa Luxemburg
+- Ich wurde in Polen geboren.
+- Ich war eine sozialistische Politikerin und Theoretikerin.
+- Ich gründete mit Karl Liebknecht den Spartakusbund.
+- Ich wurde 1919 in Berlin ermordet.
+- „Freiheit ist immer die Freiheit der Andersdenkenden.“
+
+= Heinrich Heine
+auch: Heine
+wiki: en:Heinrich Heine
+- Ich wurde 1797 in Düsseldorf geboren.
+- Ich lebte lange im Exil in Paris.
+- „Denk ich an Deutschland in der Nacht, dann bin ich um den Schlaf gebracht.“
+- Ich schrieb „Deutschland. Ein Wintermärchen“.
+- Mein Gedicht über die Loreley wurde ein Volkslied.
+
+= Bertolt Brecht
+auch: Brecht
+wiki: en:Bertolt Brecht
+- Ich wurde in Augsburg geboren.
+- Ich gründete das Berliner Ensemble.
+- Ich erfand das „epische Theater“.
+- Ich schrieb „Mutter Courage und ihre Kinder“.
+- Mein bekanntestes Stück ist „Die Dreigroschenoper“.
+
+= Hannah Arendt
+auch: Arendt
+wiki: en:Hannah Arendt
+- Ich wurde 1906 in Linden bei Hannover geboren.
+- Ich floh vor den Nazis in die USA.
+- Ich prägte den Ausdruck „Banalität des Bösen“.
+- Ich berichtete über den Eichmann-Prozess in Jerusalem.
+- Ich war politische Philosophin.
+
+= Gottlieb Daimler
+auch: Daimler
+wiki: en:Gottlieb Daimler
+- Ich wurde 1834 in Schorndorf geboren.
+- Ich baute 1885 den „Reitwagen“, das erste Motorrad.
+- Mein Partner war Wilhelm Maybach.
+- Ein dreizackiger Stern wurde zum Symbol meiner Firma.
+- Mein Name steckt bis heute in einem großen Autokonzern.
+
+= Alexander Gerst
+auch: Gerst
+wiki: en:Alexander Gerst
+- Ich bin Geophysiker und Vulkanologe.
+- Ich war zweimal auf der Internationalen Raumstation.
+- 2018 war ich der erste deutsche Kommandant der ISS.
+- Meine Mission hieß „Horizons“.
+- Ich bin ein deutscher ESA-Astronaut.
+
+= Kaiserin Maria Theresia
+auch: Maria Theresia
+wiki: en:Maria Theresa
+- Ich lebte im 18. Jahrhundert in Wien.
+- Ich bekam 16 Kinder.
+- Eine meiner Töchter war Marie Antoinette.
+- Ich führte die allgemeine Schulpflicht in Österreich ein.
+- Ich war die einzige Frau an der Spitze der Habsburger.
+
+= Hildegard Knef
+auch: Knef
+wiki: en:Hildegard Knef
+- Ich wurde in Ulm geboren und wuchs in Berlin auf.
+- Mein Film „Die Sünderin“ löste 1951 einen Skandal aus.
+- Ich spielte auch in Hollywood und am Broadway.
+- Ich sang „Für mich soll's rote Rosen regnen“.
+- Ich war Schauspielerin, Sängerin und Autorin.
