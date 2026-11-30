@@ -1,0 +1,39 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Länderspiel
+@beschreibung: Die 16 Bundesländer in Zahlen
+@icon: 🗺️
+@reihenfolge: 40
+
+Wie viele Einwohner hat Nordrhein-Westfalen ungefähr (in Millionen)? | 18 | Millionen | Das bevölkerungsreichste Bundesland. | Mehr Einwohner als die Niederlande. | Zweistellig, in Millionen.
+Wie viele Einwohner hat Bayern ungefähr (in Millionen)? | 13,4 | Millionen | Das zweitbevölkerungsreichste Bundesland. | Mehr als 13 Millionen. | Weniger als 14 Millionen.
+Wie viele Einwohner hat Bremen (Bundesland) ungefähr? | 690000 | Einwohner | Das kleinste Bundesland – inklusive Bremerhaven. | Sechsstellig. | Weniger als 700.000.
+Wie viele Einwohner hat das Saarland ungefähr (in Millionen)? | 1 | Million | Das kleinste Flächenland. | Einstellig, in Millionen. | Eine runde Zahl.
+Wie viele Quadratkilometer ist Bayern ungefähr groß? | 70550 | km² | Das flächenmäßig größte Bundesland – fast ein Fünftel Deutschlands. | Fünfstellig. | Mehr als 70.000 km².
+Wie viele Quadratkilometer ist Niedersachsen ungefähr groß? | 47600 | km² | Das zweitgrößte Bundesland. | Fünfstellig. | Weniger als 50.000 km².
+Wie viele Quadratkilometer ist das Saarland ungefähr groß? | 2570 | km² | Oft als Vergleichsgröße benutzt: „So groß wie das Saarland“. | Vierstellig. | Mehr als 2.500 km².
+Wie viele Quadratkilometer ist das Bundesland Bremen ungefähr groß? | 420 | km² | Das kleinste Bundesland. | Dreistellig. | Weniger als 500 km².
+Wie viele Quadratkilometer ist Berlin ungefähr groß? | 891 | km² | Größer als München, Frankfurt und Stuttgart zusammen. | Dreistellig. | Weniger als 900 km².
+Wie viele Bundesländer gehörten bis 1990 zur DDR (als „neue Länder“ wieder gegründet)? | 5 | Länder | Brandenburg, Mecklenburg-Vorpommern, Sachsen, Sachsen-Anhalt und Thüringen. | Einstellig. | Dazu kommt Ost-Berlin.
+Wie viele Bundesländer sind Stadtstaaten? | 3 | Länder | Berlin, Hamburg und Bremen. | Einstellig. | Weniger als vier.
+Wie viele Bundesländer grenzen an Bayern? | 4 | Länder | Baden-Württemberg, Hessen, Thüringen und Sachsen. | Einstellig. | Weniger als fünf.
+Wie viele Bundesländer grenzen an Niedersachsen? | 9 | Länder | Rekord – inklusive Bremen, das ganz von Niedersachsen umschlossen ist. | Einstellig. | Mehr als acht.
+Wie viele Landkreise gibt es in Bayern? | 71 | Landkreise | Dazu kommen 25 kreisfreie Städte. | Mehr als 70. | Weniger als 80.
+Wie viele Landkreise gibt es in ganz Deutschland ungefähr? | 294 | Landkreise | Dazu kommen 106 kreisfreie Städte. | Dreistellig. | Weniger als 300.
+In welchem Jahr wurde Baden-Württemberg gegründet? | 1952 | | Durch den Zusammenschluss von drei Ländern nach einer Volksabstimmung. | Anfang der 1950er. | Drei Jahre nach der Bundesrepublik.
+In welchem Jahr trat das Saarland der Bundesrepublik bei? | 1957 | | Vorher stand es unter französischer Verwaltung. | Ende der 1950er. | Zwölf Jahre nach Kriegsende.
+Wie viele Mitglieder hat der Bayerische Landtag (Wahl 2023)? | 203 | Abgeordnete | Durch Überhang- und Ausgleichsmandate mehr als die Sollgröße von 180. | Mehr als 200. | Dreistellig.
+Wie viele Jahre regierte die CSU in Bayern ununterbrochen (Stand 2025)? | 68 | Jahre | Seit 1957 stellt sie den Ministerpräsidenten. | Mehr als 60 Jahre. | Fast 70 Jahre.
+Wie viele Seen hat Mecklenburg-Vorpommern ungefähr (größer als ein Hektar)? | 2000 | Seen | Das „Land der tausend Seen“ – und sogar mehr. | Vierstellig. | Eine runde Zahl.
+Wie viele Einwohner pro Quadratkilometer hat Mecklenburg-Vorpommern ungefähr? | 69 | Einwohner/km² | Das am dünnsten besiedelte Bundesland. | Zweistellig. | Weniger als 70.
+Wie viele Einwohner pro Quadratkilometer hat Berlin ungefähr? | 4200 | Einwohner/km² | Das am dichtesten besiedelte Bundesland. | Vierstellig. | Mehr als 4.000.
+Wie viele Weinbaugebiete hat Rheinland-Pfalz? | 6 | Gebiete | Unter anderem Mosel, Pfalz und Rheinhessen. | Einstellig. | Fast die Hälfte der deutschen Gebiete (13).
+Wie viel Prozent der Fläche Hessens sind ungefähr Wald? | 42 | % | Zusammen mit Rheinland-Pfalz das waldreichste Bundesland. | Mehr als 40 Prozent. | Weniger als die Hälfte.
+Wie viele Burgen und Schlösser hat allein Sachsen-Anhalt ungefähr? | 1000 | Burgen und Schlösser | Dazu gehört zum Beispiel die Burg Falkenstein. | Vierstellig. | Eine runde Zahl.
+Wie viele Meter hoch ist der höchste Berg Thüringens, der Große Beerberg? | 983 | m | Im Thüringer Wald. | Knapp unter 1.000 Meter. | Mehr als 950 Meter.
+Wie viele Meter hoch ist der höchste Berg Sachsens, der Fichtelberg? | 1215 | m | Im Erzgebirge – an der Grenze zu Tschechien. | Mehr als 1.200 Meter. | Höher als der Brocken (1.141 m).
+Wie viele Meter hoch ist der höchste Berg Nordrhein-Westfalens, der Langenberg? | 843 | m | Im Rothaargebirge im Sauerland. | Weniger als 900 Meter. | Mehr als 800 Meter.
+Wie viele Meter hoch ist die höchste Erhebung Schleswig-Holsteins, der Bungsberg? | 168 | m | Er hat sogar einen kleinen Skilift. | Dreistellig. | Weniger als 200 Meter.
+Wie viele Meter hoch ist die höchste Erhebung Hamburgs, der Hasselbrack? | 116 | m | In den Harburger Bergen. | Dreistellig. | Weniger als 120 Meter.
+Wie viele Meter hoch ist die höchste Erhebung Bremens ungefähr? | 33 | m | Eine Bodenerhebung im Friedehorstpark. | Zweistellig. | Weniger als 40 Meter.
+Wie viele Brauereien gibt es allein in Bayern ungefähr? | 600 | Brauereien | Fast die Hälfte aller deutschen Brauereien. | Dreistellig. | Eine runde Zahl.
+Wie viele Gemeinden hat Rheinland-Pfalz ungefähr? | 2300 | Gemeinden | So viele wie kein anderes Bundesland – viele davon winzig. | Vierstellig. | Mehr als 2.000.
