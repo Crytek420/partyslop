@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Badezimmer & Schreibtisch
+@beschreibung: Zahnbürste, Seife, Parfüm, Bleistift und andere Alltagsdinge
+@icon: 🪥
+@reihenfolge: 158
+
+Wie viele Minuten sollte man laut Zahnärzten mindestens Zähne putzen? | 2 | Minuten | Zweimal am Tag. | Einstellig. | Weniger als drei.
+Nach wie vielen Monaten sollte man die Zahnbürste ungefähr wechseln? | 3 | Monate | Spätestens wenn die Borsten auseinanderstehen. | Einstellig. | Weniger als vier.
+In welchem Jahr kam die erste elektrische Zahnbürste auf den Markt? | 1954 | | Erfunden in der Schweiz. | Mitte der 1950er. | Im Jahr des „Wunders von Bern“.
+Wie viele Sekunden sollte man sich laut Empfehlung mindestens die Hände waschen? | 20 | Sekunden | Etwa so lange, wie man zweimal „Happy Birthday“ singt. | Zweistellig. | Eine runde Zahl.
+Wie viele Jahre alt ist das älteste bekannte Seifenrezept ungefähr (aus Mesopotamien)? | 4500 | Jahre | Es stand auf einer Tontafel. | Vierstellig. | Mehr als 4.000 Jahre.
+Wie viele Kilometer lang ist ungefähr die Linie, die man mit einem einzigen Bleistift ziehen kann? | 56 | km | Ein Bleistift enthält gar kein Blei, sondern Grafit. | Zweistellig. | Mehr als 50.
+Wie viele Kilometer kann man ungefähr mit einem Kugelschreiber schreiben? | 3 | km | Je nach Mine auch deutlich mehr. | Einstellig. | Weniger als vier.
+In welchem Jahr wurde der Radiergummi aus Kautschuk erfunden? | 1770 | | Vorher radierte man mit Brotkrumen. | Im 18. Jahrhundert. | Sechs Jahre vor der US-Unabhängigkeit.
+Wie viele Mal kann man ein Blatt Papier höchstens zur Hälfte falten (Rekord mit sehr langem Papier)? | 12 | Mal | Mit normalem Papier schafft man meist nur sieben. | Zweistellig. | Ein Dutzend.
+Wie viele Liter Wasser fließen ungefähr pro Minute aus einem normalen Duschkopf? | 12 | Liter | Ein Sparduschkopf schafft es mit rund sechs Litern. | Zweistellig. | Ein Dutzend.
