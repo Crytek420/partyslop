@@ -1,0 +1,42 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Chemiekasten
+@beschreibung: Elemente, Stoffe und Reaktionen
+@icon: ⚗️
+@reihenfolge: 43
+
+Welche Ordnungszahl hat Wasserstoff? | 1 | | Das leichteste und häufigste Element im Universum. | Kleiner geht es nicht. | Einstellig.
+Welche Ordnungszahl hat Kohlenstoff? | 6 | | Grundlage allen Lebens auf der Erde. | Einstellig. | Mehr als fünf.
+Welche Ordnungszahl hat Eisen? | 26 | | Der Erdkern besteht zum größten Teil daraus. | Zweistellig. | Weniger als 30.
+Welche Ordnungszahl hat Silber? | 47 | | Das chemische Symbol „Ag“ kommt von „argentum“. | Weniger als Gold (79). | Weniger als 50.
+Welche Ordnungszahl hat Uran? | 92 | | Lange das schwerste natürlich vorkommende Element. | Mehr als 90. | Weniger als 100.
+Wie viele chemische Elemente kommen ungefähr natürlich auf der Erde vor? | 92 | Elemente | Die übrigen wurden künstlich erzeugt. | Mehr als 90. | Weniger als 100.
+Wie viele Elemente sind bei Zimmertemperatur gasförmig? | 11 | Elemente | Darunter die sechs Edelgase, Wasserstoff, Stickstoff, Sauerstoff, Fluor und Chlor. | Zweistellig. | Mehr als zehn.
+Wie viele Elemente sind bei Zimmertemperatur flüssig? | 2 | Elemente | Quecksilber und Brom. | Einstellig. | Weniger als drei.
+Wie viele Edelgase gibt es (stabile, natürlich vorkommende)? | 6 | Edelgase | Helium, Neon, Argon, Krypton, Xenon und Radon. | Einstellig. | Mehr als fünf.
+Wie viele Atome hat ein Wassermolekül? | 3 | Atome | Zwei Wasserstoffatome und ein Sauerstoffatom. | Einstellig. | H₂O.
+Wie viel Prozent der Masse des menschlichen Körpers sind ungefähr Sauerstoff? | 65 | % | Vor allem im Wasser gebunden. | Fast zwei Drittel. | Mehr als 60 Prozent.
+Wie viel Prozent der Erdkruste bestehen ungefähr aus Sauerstoff? | 46 | % | Gebunden in Gesteinen und Mineralien. | Fast die Hälfte. | Weniger als 50 Prozent.
+Wie viel Prozent der Erdkruste bestehen ungefähr aus Silizium? | 28 | % | Das zweithäufigste Element der Erdkruste. | Mehr als ein Viertel. | Weniger als 30 Prozent.
+Welchen pH-Wert hat reines Wasser? | 7 | | Neutral – darunter ist es sauer, darüber basisch. | Einstellig. | Genau in der Mitte der Skala.
+Welchen pH-Wert hat Magensäure ungefähr? | 1,5 | | Sie ist stark genug, um Metall anzugreifen. | Weniger als zwei. | Mehr als eins.
+Welchen pH-Wert hat Cola ungefähr? | 2,5 | | Saurer als Essig – wegen der Phosphorsäure. | Weniger als drei. | Mehr als zwei.
+Welchen pH-Wert hat die menschliche Haut ungefähr? | 5,5 | | Der „Säureschutzmantel“ hält Keime fern. | Leicht sauer. | Zwischen 5 und 6.
+Wie viel Prozent Alkohol hat Wein ungefähr? | 12 | % | Je nach Sorte zwischen 8 und 15 Prozent. | Zweistellig. | Ein Dutzend.
+Wie viel Prozent Alkohol hat Wodka normalerweise mindestens (in der EU)? | 37,5 | % | Viele Marken haben 40 Prozent. | Weniger als 40 Prozent. | Mehr als 35 Prozent.
+Wie viel Karat hat reines Gold? | 24 | Karat | 18-karätiges Gold enthält 75 Prozent Gold. | Zweistellig. | Zwei Dutzend.
+Wie viel Prozent Gold enthält 585er-Gold? | 58,5 | % | Das entspricht 14 Karat. | Mehr als die Hälfte. | Steht in der Stempelung.
+Wie viele Karat hat ein Diamant, der ein Gramm wiegt? | 5 | Karat | Ein Karat sind 0,2 Gramm. | Einstellig. | Ein Karat ist ein Fünftel Gramm.
+Wie viele Karat hatte der größte je gefundene Diamant, der „Cullinan“, ungefähr? | 3106 | Karat | Er wurde 1905 in Südafrika gefunden und zu Kronjuwelen geschliffen. | Vierstellig. | Mehr als 3.000.
+Wie viel Grad Celsius heiß ist eine Kerzenflamme an der heißesten Stelle ungefähr? | 1400 | °C | Der blaue Teil ist heißer als der gelbe. | Vierstellig. | Mehr als 1.000 Grad.
+Bei wie viel Grad Celsius entzündet sich Papier ungefähr von selbst? | 233 | °C | Das entspricht 451 Grad Fahrenheit – daher der Romantitel „Fahrenheit 451“. | Dreistellig. | Mehr als 200 Grad.
+Bei wie viel Grad Celsius schmilzt Schokolade ungefähr? | 34 | °C | Knapp unter der Körpertemperatur – deshalb zergeht sie im Mund. | Zweistellig. | Weniger als die Körpertemperatur.
+Bei wie viel Grad Celsius schmilzt Butter ungefähr? | 35 | °C | Je nach Fettzusammensetzung zwischen 30 und 38 Grad. | Zweistellig. | Weniger als die Körpertemperatur.
+Bei wie viel Grad Celsius gefriert Salzwasser (Meerwasser) ungefähr? | -2 | °C | Deshalb streut man im Winter Salz. | Unter null. | Knapp unter null.
+Wie viele Liter Gas entstehen ungefähr aus einem Liter flüssigem Stickstoff? | 700 | Liter | Deshalb dürfen Behälter mit Flüssigstickstoff nie dicht verschlossen sein. | Dreistellig. | Eine runde Zahl.
+Wie viel Prozent der Atmosphäre besteht ungefähr aus Argon? | 0,93 | % | Das dritthäufigste Gas der Luft – häufiger als CO₂. | Weniger als ein Prozent. | Fast ein Prozent.
+Wie viele Kilogramm wiegt ein Liter Quecksilber ungefähr? | 13,5 | kg | Selbst eine Bowlingkugel schwimmt darauf. | Mehr als 13 Kilogramm. | Weniger als 14 Kilogramm.
+Wie viele Kilogramm wiegt ein Liter Benzin ungefähr? | 0,75 | kg | Leichter als Wasser – deshalb schwimmt es oben. | Weniger als ein Kilogramm. | Drei Viertel Kilo.
+Wie viel Gramm Zucker steckt ungefähr in einem Teelöffel? | 4 | g | Ein gestrichener Esslöffel hat etwa 12 Gramm. | Einstellig. | Weniger als fünf.
+In welchem Jahr stellte Dmitri Mendelejew sein Periodensystem vor? | 1869 | | Er ließ Lücken für Elemente, die erst später entdeckt wurden. | Im 19. Jahrhundert. | Ein Jahr vor dem Deutsch-Französischen Krieg.
+Wie viele Nobelpreise gewann Marie Curie? | 2 | Nobelpreise | Für Physik (1903) und Chemie (1911) – in zwei verschiedenen Fächern. | Einstellig. | Weniger als drei.
+Welche Ordnungszahl hat Polonium, das Marie Curie nach ihrem Heimatland benannte? | 84 | | Sie entdeckte es 1898 – kurz vor dem Radium. | Zweistellig. | Mehr als 80.
