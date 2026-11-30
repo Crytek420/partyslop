@@ -1,0 +1,33 @@
+# Lügenbaron: Frage | Wahrheit | weitere richtige Schreibweisen (Komma) | Info
+@titel: Woher kommt das Wort?
+@beschreibung: Überraschende Herkunft alltäglicher Wörter
+@icon: 📖
+@reihenfolge: 14
+Was war ein „Tollpatsch“ ursprünglich? | Ein ungarischer Fußsoldat | Fußsoldat, ungarischer Soldat, Soldat | Vom ungarischen „talpas“ – breitfüßig.
+Woher kommt das Wort „Schlamassel“? | Aus dem Jiddischen | Jiddisch, Hebräisch | „Schlimm“ und „Masel“ (Glück) – also Unglück.
+Woher kommt das Wort „Pleite“? | Aus dem Hebräischen | Hebräisch, Jiddisch | „Pleta“ bedeutet Flucht – vor den Gläubigern.
+Was bedeutet „Kohldampf“ ursprünglich? | Doppelt gemoppelter Hunger | Hunger, Rotwelsch | Aus der Gaunersprache Rotwelsch: „Kohler“ und „Dampf“ bedeuteten beide Hunger.
+Woher kommt das Wort „Moos“ für Geld? | Aus dem Jiddischen | Jiddisch, Hebräisch, maos | Von „maos“ – Münzen.
+Woher kommt „Tschüss“? | Vom spanischen „adiós“ bzw. französischen „adieu“ | adieu, adiós, Französisch, Spanisch | Über das plattdeutsche „atschüs“.
+Was bedeutet „Servus“ wörtlich? | Diener | Sklave, Ihr Diener, Knecht | Aus dem Lateinischen – „Ich bin Ihr Diener“.
+Was bedeutet „Ciao“ ursprünglich? | Ihr Sklave | Sklave, Diener, Ihr Diener | Aus dem Venezianischen „s'ciavo“.
+Woher kommt das Wort „okay“ vermutlich? | Von „oll korrect“ | oll korrect, all correct | Ein Scherz in Bostoner Zeitungen im Jahr 1839.
+Was bedeutet das russische Wort „Sputnik“? | Weggefährte | Begleiter, Gefährte, Reisebegleiter | So hieß der erste künstliche Satellit 1957.
+Was bedeutet „Kamikaze“ wörtlich? | Göttlicher Wind | Götterwind, heiliger Wind | Ein Taifun soll im 13. Jahrhundert Japan vor den Mongolen gerettet haben.
+Was bedeutet „Emoji“ auf Japanisch? | Bildschriftzeichen | Bild und Schriftzeichen, Bildzeichen | Mit „Emotion“ hat es nichts zu tun.
+Was bedeutet „Sushi“ ursprünglich? | Sauer | sauer, säuerlich | Wegen des mit Essig gewürzten Reises.
+Was bedeutet „Hummus“ auf Arabisch? | Kichererbse | Kichererbsen | Also eigentlich nur: „Kichererbse“.
+Was bedeutet „Döner“ auf Türkisch? | Sich drehend | drehend, Drehen, das Drehende | Wegen des Drehspießes.
+Was bedeutet „Avocado“ ursprünglich in der Sprache der Azteken? | Hoden | Hoden | Von „ahuacatl“ – wegen der Form.
+Wonach wurde die Kiwi-Frucht benannt? | Nach dem Vogel Kiwi | Kiwi, Vogel, Kiwivogel | Neuseeländische Exporteure benannten sie in den 1950ern nach dem Nationalvogel.
+Was bedeutet „Orang-Utan“ auf Malaiisch? | Waldmensch | Mensch des Waldes, Waldmensch | „Orang“ heißt Mensch, „hutan“ Wald.
+Was bedeutet „Hippopotamus“ auf Griechisch? | Flusspferd | Flusspferd, Pferd des Flusses | Genau wie das deutsche „Nilpferd“.
+Was bedeutet „Dinosaurier“ wörtlich? | Schreckliche Echse | schreckliche Echse, furchtbare Echse | Der Begriff wurde 1842 geprägt.
+Was bedeutet „Marmelade“ ursprünglich auf Portugiesisch? | Quittenmus | Quitte, Quittenmus | Von „marmelo“ – die Quitte.
+Aus welcher Sprache kommt das Wort „Zucker“ ursprünglich? | Aus dem Sanskrit | Sanskrit, Indien | Von „sharkara“ – über Arabisch und Italienisch zu uns.
+Was bedeutet „Algebra“ ursprünglich auf Arabisch? | Das Einrenken | Einrenken, Ergänzung, Wiederherstellung | Aus dem Titel eines Mathebuchs von al-Chwarizmi.
+Woher kommt das Wort „Hurrikan“? | Vom Namen eines Sturmgottes der Maya | Sturmgott, Maya, Taíno, Huracán | Über das Spanische in andere Sprachen.
+Woher kommt das Wort „Pyjama“? | Aus dem Persischen | Persisch, Hindi, Urdu | „Pai“ = Bein, „jama“ = Kleidung.
+Woher kommt das Wort „Schach“? | Aus dem Persischen | Persisch, Schah, König | „Schah“ heißt König – „Schachmatt“ bedeutet „Der König ist hilflos“.
+Woher kommt das Wort „Bus“? | Vom lateinischen „omnibus“ | omnibus, Latein, für alle | „Omnibus“ heißt „für alle“.
+Woher kommt das Wort „Kiosk“? | Aus dem Persischen bzw. Türkischen | Türkisch, Persisch | Ursprünglich ein Gartenpavillon.
