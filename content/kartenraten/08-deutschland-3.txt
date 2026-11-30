@@ -1,0 +1,63 @@
+# Kartenraten: Ort | Breite | Länge | Info (optional) | Wikipedia-Artikel für den Foto-Modus (optional)
+@titel: Deutschland – Teil 3
+@beschreibung: Burgen, Berge, Seen und berühmte Bauwerke
+@icon: 🏰
+@karte: de
+@reihenfolge: 8
+Burg Hohenzollern | 48.323 | 8.968 | Stammsitz der preußischen Könige
+Burg Eltz | 50.205 | 7.337 | Seit über 850 Jahren im Besitz derselben Familie
+Zwinger | 51.053 | 13.734 | Barockbau in Dresden | de:Dresdner Zwinger
+Völkerschlachtdenkmal | 51.312 | 12.413 | Erinnert an die Schlacht bei Leipzig 1813
+Hambacher Schloss | 49.326 | 8.135 | Wiege der deutschen Demokratie (1832)
+Fichtelberg | 50.429 | 12.954 | Höchster Berg Sachsens
+Wasserkuppe | 50.498 | 9.938 | Wiege des Segelflugs in der Rhön
+Kreidefelsen Rügen | 54.574 | 13.664 | Der Königsstuhl im Nationalpark Jasmund | de:Königsstuhl
+Chiemsee | 47.870 | 12.430 | Das „Bayerische Meer“
+Müritz | 53.430 | 12.700 | Größter See, der komplett in Deutschland liegt
+Steinhuder Meer | 52.470 | 9.340 | Größter See Niedersachsens
+Edersee | 51.180 | 9.050 | Bei Niedrigwasser tauchen alte Dörfer auf
+Mosel-Schleife bei Bremm | 50.104 | 7.111 | Steilster Weinberg Europas: der Bremmer Calmont | de:Calmont (Mosel)
+Deutsches Eck | 50.365 | 7.606 | Hier fließt die Mosel in den Rhein
+Sylt Ellenbogen | 55.050 | 8.420 | Nördlichster Punkt Deutschlands | de:Ellenbogen (Sylt)
+Selfkant | 51.030 | 5.980 | Westlichster Punkt Deutschlands
+Wernigerode | 51.834 | 10.785 | „Bunte Stadt am Harz“
+Kloster Maulbronn | 49.000 | 8.813 | Besterhaltene mittelalterliche Klosteranlage nördlich der Alpen
+Aachener Dom | 50.775 | 6.084 | Grabstätte Karls des Großen
+Bergpark Wilhelmshöhe | 51.316 | 9.393 | Mit dem Herkules hoch über Kassel
+Schweriner Schloss | 53.624 | 11.419 | Sitz des Landtags von Mecklenburg-Vorpommern
+Hafen Hamburg Speicherstadt | 53.544 | 9.990 | Größter Lagerhauskomplex der Welt | de:Speicherstadt
+Allianz Arena | 48.219 | 11.625 | Stadion des FC Bayern München
+Signal Iduna Park | 51.493 | 7.452 | Stadion mit der „Gelben Wand“
+Nürburgring | 50.335 | 6.948 | Die „Grüne Hölle“ der Rennstrecken
+Europa-Park | 48.266 | 7.722 | Größter Freizeitpark Deutschlands in Rust
+Phantasialand | 50.799 | 6.879 | Freizeitpark in Brühl
+Bayreuther Festspielhaus | 51.442 | 11.590 | Hier wird nur Wagner gespielt | de:Bayreuther Festspielhaus
+Schloss Linderhof | 47.570 | 10.960 | Das kleinste Schloss Ludwigs II.
+Herrenchiemsee | 47.860 | 12.400 | Ludwigs Versailles auf einer Insel im Chiemsee | de:Schloss Herrenchiemsee
+Kloster Andechs | 47.975 | 11.183 | Bekannt für sein Klosterbier
+Walhalla | 49.031 | 12.222 | Ruhmeshalle hoch über der Donau
+Befreiungshalle | 48.919 | 11.854 | Rundbau über Kelheim
+Weltenburg | 48.897 | 11.820 | Älteste Klosterbrauerei der Welt am Donaudurchbruch | de:Kloster Weltenburg
+Mummelsee | 48.598 | 8.201 | Sagenumwobener See an der Schwarzwaldhochstraße
+Triberger Wasserfälle | 48.131 | 8.231 | Höchste Wasserfälle Deutschlands außerhalb der Alpen
+Blautopf | 48.419 | 9.785 | Leuchtend blaue Karstquelle in Blaubeuren
+Schloss Lichtenstein | 48.406 | 9.258 | Das „Märchenschloss Württembergs“
+Burg Rheinfels | 50.154 | 7.703 | Größte Burgruine am Mittelrhein | de:Burg Rheinfels
+Burg Cochem | 50.146 | 7.163 | Reichsburg hoch über der Mosel | de:Reichsburg Cochem
+Drachenfels | 50.665 | 7.210 | Meistbestiegener Berg Europas – im Siebengebirge
+Kloster Eberbach | 50.042 | 8.047 | Drehort von „Der Name der Rose“
+Saarschleife | 49.505 | 6.551 | Berühmte Flussschleife bei Mettlach
+Lemgo | 52.028 | 8.900 | Alte Hansestadt im Lipperland | de:Lemgo
+Kahler Asten | 51.180 | 8.489 | Höchster Berg des Sauerlands
+Möhnesee | 51.490 | 8.120 | Großer Stausee im Sauerland
+Teufelsmauer | 51.788 | 11.020 | Felsformation im Harzvorland
+Rappbodetalsperre | 51.741 | 10.893 | Höchste Staumauer Deutschlands
+Kloster Chorin | 52.900 | 13.880 | Backsteingotik in Brandenburg
+Schloss Moritzburg | 51.168 | 13.680 | Drehort von „Drei Haselnüsse für Aschenbrödel“
+Festung Königstein | 50.919 | 14.071 | Eine der größten Bergfestungen Europas
+Kloster Banz | 50.140 | 10.990 | Gegenüber von Vierzehnheiligen am Main
+Insel Hiddensee | 54.540 | 13.100 | Autofreie Insel westlich von Rügen | de:Hiddensee
+Prora | 54.440 | 13.570 | Der „Koloss von Rügen“ – 4,5 Kilometer lang
+Westerhever Leuchtturm | 54.373 | 8.641 | Das wohl bekannteste Leuchtfeuer Deutschlands | de:Leuchtturm Westerheversand
+Halligen | 54.580 | 8.630 | Kleine Inseln ohne Deich im Wattenmeer | de:Hallig
+Worpswede | 53.218 | 8.928 | Berühmte Künstlerkolonie im Teufelsmoor
