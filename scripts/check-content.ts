@@ -4,6 +4,7 @@
  *
  *   node scripts/check-content.ts          → summary, exit code 1 on errors or duplicates
  *   node scripts/check-content.ts -v       → also every set
+ *   node scripts/check-content.ts -s       → also warn about similar questions
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +50,20 @@ for (const s of checks[0].sets) {
     if (q.hints?.length !== 2 || nums.includes(q.a)) {
       bad++;
       console.log(`  ✗ ${path.basename(s.file)}: Hinweise fehlen oder verraten die Antwort – ${q.q}`);
+    }
+  }
+}
+// near duplicates among the questions (same important words) – only a warning, with -s
+if (process.argv.includes('-s')) {
+  const STOP = new Set(['wie', 'viele', 'viel', 'ungefähr', 'welchem', 'jahr', 'eine', 'einer', 'einem', 'einen', 'der', 'die', 'das', 'den', 'dem', 'des', 'hat', 'ist', 'war', 'wurde', 'mit', 'von', 'auf', 'für', 'und', 'oder', 'stand', 'insgesamt', 'pro']);
+  const words = (q: string) => new Set(norm(q).split(' ').filter((w) => w.length > 2 && !STOP.has(w)));
+  const all = checks.slice(0, 2).flatMap((c) => c.sets.flatMap((s) => (s[c.field] as any[]).map((it) => ({ q: c.label(it) as string, a: it.a, f: path.basename(s.file), w: words(c.label(it)) }))));
+  for (let i = 0; i < all.length; i++) {
+    for (let j = i + 1; j < all.length; j++) {
+      const [x, y] = [all[i], all[j]];
+      const inter = [...x.w].filter((w) => y.w.has(w)).length;
+      const sim = inter / Math.max(1, Math.min(x.w.size, y.w.size));
+      if (Math.min(x.w.size, y.w.size) >= 3 && sim >= 0.75 && (sim === 1 || x.a === y.a)) console.log(`  ~ ähnlich: "${x.q}" (${x.f}) ↔ "${y.q}" (${y.f})`);
     }
   }
 }

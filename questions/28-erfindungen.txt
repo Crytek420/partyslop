@@ -1,0 +1,53 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Erfinderzeit
+@beschreibung: Wann wurde was erfunden?
+@icon: 💡
+@reihenfolge: 28
+
+In welchem Jahr meldete Thomas Edison seine Glühbirne zum Patent an? | 1879 | | Es gab schon vorher Glühlampen – seine hielt aber lange genug. | Ende des 19. Jahrhunderts. | Ein Jahr vor 1880.
+In welchem Jahr meldete Carl Benz sein Automobil zum Patent an? | 1886 | | Der „Benz Patent-Motorwagen Nummer 1“ hatte drei Räder. | Ende des 19. Jahrhunderts. | Im selben Jahr wurde Coca-Cola erfunden.
+In welchem Jahr ließ Alexander Graham Bell das Telefon patentieren? | 1876 | | Philipp Reis hatte schon 1861 einen Fernsprecher vorgeführt. | Im letzten Viertel des 19. Jahrhunderts. | 100 Jahre nach der Unabhängigkeit der USA.
+In welchem Jahr stellte Konrad Zuse den Z3 vor, den ersten funktionsfähigen programmierbaren Computer? | 1941 | | In Berlin – das Original wurde 1943 im Krieg zerstört. | Während des Zweiten Weltkriegs. | Anfang der 1940er.
+In welchem Jahr wurde der erste Transistor gebaut? | 1947 | | In den Bell Labs in den USA – Grundlage aller heutigen Chips. | Kurz nach dem Zweiten Weltkrieg. | Ende der 1940er.
+In welchem Jahr kam der erste Mikrowellenherd für zu Hause auf den Markt? | 1967 | | Das erste Gerät von 1947 war fast zwei Meter hoch. | In den 1960ern. | Zwei Jahre vor der Mondlandung.
+In welchem Jahr wurde der Kühlschrank für Privathaushalte populär (erstes Massenmodell „Monitor Top“ von GE)? | 1927 | | Vorher nutzte man Eisschränke mit Eisblöcken. | In den 1920ern. | Kurz vor der Weltwirtschaftskrise.
+In welchem Jahr erfand Melitta Bentz den Kaffeefilter? | 1908 | | Sie benutzte Löschpapier aus dem Schulheft ihres Sohnes. | Anfang des 20. Jahrhunderts. | Kurz vor 1910.
+In welchem Jahr erfand Levi Strauss mit Jacob Davis die Jeans mit Nieten? | 1873 | | Ursprünglich für Goldgräber und Arbeiter. | Im 19. Jahrhundert. | Zwei Jahre nach der deutschen Reichsgründung.
+In welchem Jahr wurde der Reißverschluss in seiner heutigen Form patentiert? | 1917 | | Erfunden von Gideon Sundback. | Während des Ersten Weltkriegs. | Kurz vor 1920.
+In welchem Jahr erfand Rudolf Diesel seinen Motor (Patent)? | 1893 | | Der erste lief 1897 zuverlässig. | Ende des 19. Jahrhunderts. | Sieben Jahre vor 1900.
+In welchem Jahr gelang den Brüdern Wright der erste Motorflug? | 1903 | | Der erste Flug dauerte zwölf Sekunden. | Anfang des 20. Jahrhunderts. | Drei Jahre nach 1900.
+In welchem Jahr flog Otto Lilienthal zum ersten Mal mit einem Gleiter? | 1891 | | Er stürzte 1896 tödlich ab. | Ende des 19. Jahrhunderts. | Zwölf Jahre vor den Brüdern Wright.
+In welchem Jahr wurde der erste Fernseher öffentlich vorgeführt (John Logie Baird)? | 1926 | | In London zeigte er bewegte Bilder eines Bauchredner-Puppenkopfs. | In den 1920ern. | Ein Jahr vor dem Kühlschrank-Massenmodell.
+In welchem Jahr startete das erste regelmäßige Fernsehprogramm in Deutschland? | 1935 | | In Berlin – zu sehen in öffentlichen Fernsehstuben. | In den 1930ern. | Ein Jahr vor den Olympischen Spielen in Berlin.
+In welchem Jahr kam das Farbfernsehen nach Deutschland? | 1967 | | Willy Brandt drückte auf der Funkausstellung symbolisch den Startknopf. | Ende der 1960er. | Im selben Jahr wie die erste Haushaltsmikrowelle.
+In welchem Jahr wurde die erste Mobilfunk-Verbindung mit einem Handy hergestellt (Martin Cooper)? | 1973 | | Das Gerät wog über ein Kilogramm. | In den 1970ern. | Ein Jahr vor dem ersten Golf.
+In welchem Jahr kam das erste Handy in den Verkauf (Motorola DynaTAC 8000X)? | 1983 | | Es kostete fast 4.000 Dollar und hatte 30 Minuten Gesprächszeit. | In den 1980ern. | Zehn Jahre nach dem ersten Handy-Telefonat.
+In welchem Jahr wurde die Compact Disc (CD) eingeführt? | 1982 | | Entwickelt von Philips und Sony. | Anfang der 1980er. | Im selben Jahr wie der C64.
+In welchem Jahr wurde das MP3-Format in Deutschland entwickelt (Fraunhofer, Name festgelegt)? | 1995 | | Die Endung „.mp3“ wurde am 14. Juli 1995 festgelegt. | Mitte der 1990er. | Im selben Jahr startete Windows 95.
+In welchem Jahr wurde der USB-Stick erfunden? | 2000 | | Er ersetzte schnell die Diskette. | Um die Jahrtausendwende. | Eine sehr runde Jahreszahl.
+In welchem Jahr wurde Bluetooth vorgestellt? | 1998 | | Benannt nach dem Wikingerkönig Harald Blauzahn. | Ende der 1990er. | Im selben Jahr wurde Google gegründet.
+In welchem Jahr erschien das erste Android-Smartphone? | 2008 | | Das HTC Dream. | Ende der 2000er. | Ein Jahr nach dem ersten iPhone.
+In welchem Jahr kam das erste iPad auf den Markt? | 2010 | | Steve Jobs stellte es im Januar vor. | Im Jahr der Fußball-WM in Südafrika. | Drei Jahre nach dem ersten iPhone.
+In welchem Jahr wurde ChatGPT veröffentlicht? | 2022 | | Nach fünf Tagen hatte es eine Million Nutzer. | In den 2020ern. | Zwei Jahre nach Beginn der Corona-Pandemie.
+In welchem Jahr wurde das Penicillin erstmals in großen Mengen hergestellt? | 1943 | | Während des Zweiten Weltkriegs rettete es unzählige Soldaten. | Während des Zweiten Weltkriegs. | 15 Jahre nach seiner Entdeckung.
+In welchem Jahr wurde das Aspirin von Bayer patentiert? | 1899 | | Eines der meistverkauften Medikamente der Welt. | Ende des 19. Jahrhunderts. | Ein Jahr vor 1900.
+In welchem Jahr wurde die erste Pockenimpfung durchgeführt (Edward Jenner)? | 1796 | | Mit Kuhpocken – daher das Wort „Vakzin“ (von lateinisch vacca = Kuh). | Ende des 18. Jahrhunderts. | Sieben Jahre nach der Französischen Revolution.
+In welchem Jahr gelang die erste Herztransplantation (Christiaan Barnard)? | 1967 | | In Kapstadt – der Patient überlebte 18 Tage. | Ende der 1960er. | Zwei Jahre vor der Mondlandung.
+In welchem Jahr kam das erste Retortenbaby, Louise Brown, zur Welt? | 1978 | | Durch künstliche Befruchtung in England. | Ende der 1970er. | Im selben Jahr flog Sigmund Jähn ins All.
+In welchem Jahr wurde das Fahrrad (Laufmaschine) von Karl Drais erfunden? | 1817 | | Noch ohne Pedale – man stieß sich mit den Füßen ab. | Anfang des 19. Jahrhunderts. | Zwei Jahre nach der Schlacht von Waterloo.
+In welchem Jahr erfand Johannes Gutenberg den Buchdruck mit beweglichen Lettern ungefähr? | 1450 | | Seine berühmte Bibel war um 1454 fertig. | Mitte des 15. Jahrhunderts. | Eine runde Jahreszahl.
+In welchem Jahr baute Galileo Galilei sein erstes Fernrohr? | 1609 | | Damit entdeckte er die Monde des Jupiter. | Anfang des 17. Jahrhunderts. | Kurz nach 1600.
+In welchem Jahr erfand Benjamin Franklin den Blitzableiter? | 1752 | | Angeblich ließ er dafür einen Drachen im Gewitter steigen. | Mitte des 18. Jahrhunderts. | 24 Jahre vor der US-Unabhängigkeit.
+In welchem Jahr erfand James Watt seine verbesserte Dampfmaschine (Patent)? | 1769 | | Nach ihm ist die Einheit Watt benannt. | Im 18. Jahrhundert. | 20 Jahre vor der Französischen Revolution.
+In welchem Jahr wurde die erste Fotografie aufgenommen, die erhalten ist (Niépce)? | 1826 | | Die Belichtung dauerte mehrere Stunden bis Tage. | Im 19. Jahrhundert. | Erstes Drittel des 19. Jahrhunderts.
+In welchem Jahr zeigten die Brüder Lumière den ersten öffentlichen Kinofilm? | 1895 | | Im Pariser Grand Café – Zuschauer sollen vor dem einfahrenden Zug geflohen sein. | Ende des 19. Jahrhunderts. | Im selben Jahr entdeckte Röntgen seine Strahlen.
+In welchem Jahr wurde das erste Lego-Steinchen mit Noppen und Röhren patentiert? | 1958 | | Bis heute passen die Steine von damals auf die von heute. | Ende der 1950er. | Zwei Jahre vor 1960.
+In welchem Jahr wurde der Teddybär erfunden? | 1902 | | Margarete Steiff und Morris Michtom hatten fast gleichzeitig die Idee. | Anfang des 20. Jahrhunderts. | Benannt nach US-Präsident Theodore Roosevelt.
+In welchem Jahr kam die erste Barbie-Puppe auf den Markt? | 1959 | | Vorbild war die deutsche Puppe „Bild-Lilli“. | Ende der 1950er. | Ein Jahr vor 1960.
+In welchem Jahr wurde der Zauberwürfel erfunden? | 1974 | | Der ungarische Architekt Ernő Rubik nutzte ihn im Unterricht. | Mitte der 1970er. | Im selben Jahr kam der erste VW Golf.
+In welchem Jahr erschien das Brettspiel „Die Siedler von Catan“? | 1995 | | Erfunden von Klaus Teuber – heute heißt es nur noch „Catan“. | Mitte der 1990er. | Im selben Jahr startete Windows 95.
+In welchem Jahr wurde „Mensch ärgere Dich nicht“ erfunden? | 1907 | | Von Josef Friedrich Schmidt aus München. | Anfang des 20. Jahrhunderts. | Kurz nach 1905.
+In welchem Jahr erschien das Kartenspiel UNO? | 1971 | | Erfunden von einem Friseur aus Ohio. | Anfang der 1970er. | Ein Jahr nach 1970.
+In welchem Jahr wurde Playmobil erfunden? | 1974 | | Die ersten Figuren waren Ritter, Indianer und Bauarbeiter. | Mitte der 1970er. | Im selben Jahr wie der Zauberwürfel.
+In welchem Jahr wurde das Kreuzworträtsel erfunden (erste Veröffentlichung)? | 1913 | | In der New York World – von Arthur Wynne. | Kurz vor dem Ersten Weltkrieg. | Ein Jahr vor dem Ersten Weltkrieg.
+In welchem Jahr wurde das Sudoku in Japan populär (Name „Sudoku“ eingeführt)? | 1984 | | Erfunden wurde es aber in den USA. | In den 1980ern. | Ein Jahr vor Super Mario Bros.

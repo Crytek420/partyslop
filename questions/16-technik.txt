@@ -36,7 +36,6 @@ Wie viele Liter Kerosin fasst der Tank eines Airbus A380 ungefähr? | 320000 | L
 Wie hoch fliegt ein Verkehrsflugzeug auf Reiseflughöhe ungefähr? | 11000 | m | Das sind etwa 36.000 Fuß. | Höher als der Mount Everest (8.849 m). | Fünfstellig.
 Wie viele Flugzeuge sind ungefähr gleichzeitig weltweit in der Luft (zu Spitzenzeiten)? | 20000 | Flugzeuge | Inklusive Privat- und Frachtflugzeugen. | Fünfstellig. | Eine runde Zahl.
 Wie viele Flugbewegungen hatte der Frankfurter Flughafen 2024 ungefähr pro Tag? | 1200 | Starts und Landungen | Rund 440.000 im ganzen Jahr. | Vierstellig. | Weniger als 1.500.
-Wie viele Kilometer lang ist der längste Eisenbahntunnel der Welt, der Gotthard-Basistunnel? | 57 | km | Eröffnet 2016. | Mehr als 50 km. | Weniger als 60 km.
 Wie viele Meter hoch ist das höchste Riesenrad der Welt, das „Ain Dubai“? | 250 | m | Eröffnet 2021 – und schon 2022 wieder geschlossen. | Dreistellig. | Eine runde Zahl.
 Wie viele Kilometer hat ein Tesla Model 3 (Long Range) nach WLTP ungefähr Reichweite? | 630 | km | Je nach Modelljahr und Ausstattung etwas mehr oder weniger. | Mehr als 500 km. | Weniger als 700 km.
 Wie viele Elektroautos waren Anfang 2025 in Deutschland ungefähr zugelassen (in Millionen)? | 1,65 | Millionen | Rund 3 Prozent aller Pkw. | Mehr als eine Million. | Weniger als zwei Millionen.

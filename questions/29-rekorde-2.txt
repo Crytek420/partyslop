@@ -1,0 +1,36 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Noch mehr Rekorde
+@beschreibung: Höher, schneller, weiter, verrückter
+@icon: 🏆
+@reihenfolge: 29
+
+Wie viele Meter hoch ist der Merdeka 118 in Kuala Lumpur, das zweithöchste Gebäude der Welt? | 679 | m | Eröffnet 2023 – nur der Burj Khalifa ist höher. | Weniger als der Burj Khalifa (828 m). | Mehr als 650 Meter.
+Wie viele Stockwerke hat der Burj Khalifa? | 163 | Stockwerke | Dazu kommen noch technische Etagen in der Spitze. | Mehr als 150. | Weniger als 170.
+Wie viele Meter hoch ist das höchste Gebäude Deutschlands, der Commerzbank Tower in Frankfurt (mit Antenne)? | 300 | m | Ohne Antenne 259 Meter. | Eine runde Zahl. | Dreistellig.
+Wie viele Meter hoch ist der Tokyo Skytree, der höchste Turm der Welt? | 634 | m | Eröffnet 2012. | Mehr als 600 Meter. | Weniger als 650 Meter.
+Wie viele Kilometer pro Stunde schnell ist die schnellste Achterbahn der Welt (Formula Rossa in Abu Dhabi)? | 240 | km/h | In 4,9 Sekunden von 0 auf 240. | Schneller als die meisten Autos fahren können. | Dreistellig.
+Wie viele Meter hoch ist die höchste Achterbahn der Welt (Falcon's Flight in Saudi-Arabien)? | 195 | m | Sie soll auch die schnellste und längste werden. | Fast 200 Meter. | Höher als der Kölner Dom (157 m).
+Wie viele Loopings hat die Achterbahn mit den meisten Überschlägen (The Smiler, England)? | 14 | Inversionen | Eröffnet 2013 im Alton Towers Resort. | Zweistellig. | Mehr als zwölf.
+Wie viele Meter tief ist die tiefste Bohrung der Welt (Kola-Bohrung) ungefähr? | 12262 | m | Abgebrochen wurde sie 1992 – wegen der Hitze. | Mehr als zwölf Kilometer. | Weniger als 12.500 Meter.
+Wie viele Meter tief ist der tiefste Pool der Welt (Deep Dive Dubai) ungefähr? | 60 | m | Darin liegt eine versunkene Stadt zum Tauchen. | Tiefer als ein 15-stöckiges Haus hoch ist. | Eine runde Zahl.
+Wie viele Minuten hielt der Rekordhalter mit Sauerstoff-Voratmung die Luft an (Budimir Šobat, 2021)? | 24 | Minuten | Vorher atmete er reinen Sauerstoff ein. | Mehr als 20 Minuten. | Weniger als eine halbe Stunde.
+Aus wie vielen Kilometern Höhe sprang Felix Baumgartner 2012 mit dem Fallschirm ab? | 39 | km | Er durchbrach dabei im freien Fall die Schallmauer. | Mehr als 35 km. | Weniger als 40 km.
+Wie viele Kilometer pro Stunde schnell war Felix Baumgartner bei seinem Sprung höchstens? | 1357 | km/h | Schneller als der Schall – ohne Flugzeug. | Vierstellig. | Mehr als 1.300 km/h.
+Wie viele Kilometer pro Stunde erreichte das schnellste Auto an Land (Thrust SSC, 1997)? | 1228 | km/h | Als erstes Auto durchbrach es die Schallmauer. | Vierstellig. | Mehr als 1.200 km/h.
+Wie viele Kilometer pro Stunde erreichte das schnellste Serienauto der Welt ungefähr (Rekordfahrt 2025, BYD Yangwang U9 Xtreme)? | 472 | km/h | Ein Elektroauto aus China. | Mehr als 450 km/h. | Weniger als 500 km/h.
+Wie viele Kilometer pro Stunde schnell war das schnellste bemannte Flugzeug (X-15, 1967)? | 7274 | km/h | Fast siebenmal so schnell wie der Schall. | Vierstellig. | Mehr als 7.000 km/h.
+Wie viele Kilometer pro Stunde fuhr ein Fahrradfahrer beim Weltrekord hinter einem Windschatten-Fahrzeug (Denise Mueller-Korenek, 2018)? | 296 | km/h | Im Windschatten eines Dragsters in der Salzwüste. | Fast 300 km/h. | Weniger als 300 km/h.
+Wie viele Stunden sprach US-Senator Cory Booker 2025 bei der längsten Rede in der Geschichte des US-Senats ungefähr? | 25 | Stunden | Cory Booker sprach 25 Stunden und 5 Minuten am Stück. | Mehr als einen ganzen Tag. | Etwas mehr als 24 Stunden.
+Wie viele Tage blieb ein Mensch am längsten wach (Randy Gardner, 1964) ungefähr? | 11 | Tage | Ein Experiment eines Schülers – heute nimmt Guinness solche Rekorde nicht mehr auf. | Mehr als eine Woche. | Weniger als zwei Wochen.
+Wie viele Kilogramm wog der schwerste Mensch der Geschichte, Jon Brower Minnoch, ungefähr? | 635 | kg | So wurde es geschätzt – gewogen werden konnte er nicht. | Mehr als 600 kg. | Dreistellig.
+Wie viele Zentimeter ist der kleinste erwachsene Mensch der Welt (Chandra Bahadur Dangi) groß gewesen? | 54,6 | cm | Er stammte aus Nepal. | Weniger als 60 cm. | Mehr als ein halber Meter.
+Wie viele Meter lang waren die längsten Fingernägel (Lee Redmond, alle zusammen) ungefähr? | 8,6 | m | Sie verlor sie 2009 bei einem Autounfall. | Mehr als acht Meter. | Weniger als neun Meter.
+Wie viele Meter lang ist der längste Bart der Welt (Hans Langseth, gemessen nach seinem Tod)? | 5,33 | m | Er liegt heute im Smithsonian-Museum. | Mehr als fünf Meter. | Weniger als sechs Meter.
+Wie viele Kinder bekam die Frau mit den meisten Geburten (Walentina Wassiljewa, 18. Jahrhundert) laut Überlieferung? | 69 | Kinder | 16 Zwillings-, 7 Drillings- und 4 Vierlingsgeburten. | Mehr als 60. | Weniger als 70.
+Wie viele Dominosteine fielen beim Weltrekord im Domino-Day 2009 ungefähr (in Millionen)? | 4,5 | Millionen | Live im Fernsehen von RTL übertragen. | Mehr als vier Millionen. | Weniger als fünf Millionen.
+Wie viele Menschen machten beim größten Schneeballschlacht-Weltrekord mit (Saskatoon, Kanada, 2016)? | 7681 | Teilnehmer | Bei −20 Grad. | Vierstellig. | Mehr als 7.500.
+Wie viele Paare küssten sich beim Weltrekord im Massenküssen ungefähr? | 39897 | Paare | 2010 in Mexiko-Stadt am Valentinstag. | Fünfstellig. | Knapp unter 40.000.
+Wie viele Gramm wog die schwerste Erdbeere der Welt (Israel, 2021) ungefähr? | 289 | g | So schwer wie fünf Hühnereier. | Mehr als ein Viertelkilo. | Weniger als 300 Gramm.
+Wie viele Tage blieb Michel Siffre ohne Uhr in einer Höhle (Experiment 1972)? | 205 | Tage | Er wollte herausfinden, wie die innere Uhr funktioniert. | Mehr als ein halbes Jahr. | Dreistellig.
+Wie viele Jahre hat der älteste Hund der Welt ungefähr gelebt (Bluey, Australien)? | 29 | Jahre | Er starb 1939. | Fast 30 Jahre. | Mehr als 25 Jahre.
+Wie viele Jahre wurde die älteste Katze der Welt (Creme Puff) alt? | 38 | Jahre | Sie lebte in Texas und starb 2005. | Mehr als 35. | Weniger als 40.
