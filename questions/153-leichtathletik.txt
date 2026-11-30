@@ -1,0 +1,16 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Auf die Plätze!
+@beschreibung: Weltrekorde und Regeln der Leichtathletik
+@icon: 🏃
+@reihenfolge: 153
+
+Wie viele Meter weit warf Juri Sedych 1986 beim Hammerwurf-Weltrekord? | 86,74 | m | Einer der ältesten Weltrekorde der Leichtathletik. | Mehr als 86 Meter. | Weniger als 87 Meter.
+Wie viele Kilogramm wiegt der Hammer beim Hammerwurf der Männer? | 7,26 | kg | Genauso viel wie die Kugel beim Kugelstoßen. | Mehr als sieben. | Weniger als siebeneinhalb.
+Wie viele Sekunden dauerte David Rudishas 800-Meter-Weltrekord von 2012 ungefähr? | 100,91 | Sekunden | Er lief ihn bei Olympia in London – ohne Tempomacher. | Etwas mehr als 100 Sekunden. | Weniger als 101 Sekunden.
+Wie viele Minuten brauchte Hicham El Guerrouj für seinen Weltrekord über eine Meile (1999) ungefähr? | 3,7 | Minuten | 3:43,13 Minuten – bis heute unerreicht. | Mehr als dreieinhalb Minuten. | Weniger als vier Minuten.
+Wie viele Hürden stehen beim 110-Meter-Hürdenlauf auf der Strecke? | 10 | Hürden | Sie sind 1,067 Meter hoch. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter weit sprang Jonathan Edwards 1995 beim Dreisprung-Weltrekord? | 18,29 | m | Als erster Mensch über 18 Meter. | Mehr als 18 Meter. | Weniger als 18,5 Meter.
+Wie viele Meter hoch sprang Jaroslawa Mahutschich 2024 beim Hochsprung-Weltrekord der Frauen? | 2,1 | m | Sie brach einen Rekord von 1987. | Mehr als zwei Meter. | Weniger als 2,2 Meter.
+Wie viele Sekunden lief Marita Koch 1985 beim 400-Meter-Weltrekord der Frauen? | 47,6 | Sekunden | Der Rekord der DDR-Läuferin steht bis heute. | Mehr als 47 Sekunden. | Weniger als 48 Sekunden.
+Wie viele Meter weit warf Gabriele Reinsch 1988 beim Diskus-Weltrekord der Frauen? | 76,8 | m | Ein Rekord, der seit Jahrzehnten Bestand hat. | Mehr als 76 Meter. | Weniger als 77 Meter.
+In welchem Jahr lief Roger Bannister als erster Mensch eine Meile unter vier Minuten? | 1954 | | Viele hielten das vorher für körperlich unmöglich. | Mitte der 1950er. | Im Jahr des „Wunders von Bern“.
