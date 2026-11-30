@@ -1,0 +1,20 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Alles im Fluss
+@beschreibung: Wasser, Meere, Flüsse und Seen
+@icon: 💧
+@reihenfolge: 85
+
+Wie viele Meter tief ist das Meer im Durchschnitt ungefähr? | 3700 | m | Viel tiefer, als die meisten denken. | Vierstellig. | Weniger als 4.000 Meter.
+Durch wie viele Länder fließt die Donau? | 10 | Länder | Von Deutschland bis Rumänien und die Ukraine – mehr als jeder andere Fluss. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter hoch sind die Angel Falls in Venezuela ungefähr – der höchste Wasserfall der Welt? | 979 | m | Das Wasser verdunstet teils, bevor es unten ankommt. | Dreistellig. | Knapp unter 1.000 Meter.
+Bei wie viel Grad Celsius hat Wasser seine größte Dichte? | 4 | °C | Deshalb frieren Seen von oben zu – unten bleibt es rund vier Grad warm. | Einstellig. | Weniger als fünf.
+Bei wie viel Grad Celsius kocht Wasser auf dem Gipfel des Mount Everest ungefähr? | 70 | °C | Wegen des geringen Luftdrucks – Nudeln werden dort kaum gar. | Zweistellig. | Eine runde Zahl.
+Wie viele Tage bleibt ein Wassertropfen im Durchschnitt ungefähr in der Atmosphäre? | 9 | Tage | Dann fällt er als Regen oder Schnee wieder herunter. | Einstellig. | Etwas mehr als eine Woche.
+Wie viele Meter hoch schwappte die Flutwelle in der Lituya Bay in Alaska 1958 ungefähr – die höchste je gemessene? | 524 | m | Ein Bergsturz in die enge Bucht löste sie aus. | Dreistellig. | Mehr als 500 Meter.
+Wie viele Tropfen ergeben ungefähr einen Milliliter Wasser? | 20 | Tropfen | Deshalb werden Medikamente oft in Tropfen dosiert. | Zweistellig. | Eine runde Zahl.
+Um wie viele Meter würde der Meeresspiegel ungefähr steigen, wenn alles Eis der Erde schmilzt? | 70 | m | Der Großteil davon käme aus der Antarktis. | Zweistellig. | Eine runde Zahl.
+Wie viel Prozent der Weltbevölkerung haben ungefähr keinen sicheren Zugang zu sauberem Trinkwasser? | 25 | % | Rund zwei Milliarden Menschen. | Ein Viertel. | Weniger als ein Drittel.
+Wie viele Kilogramm wiegt ein Kubikmeter Wasser? | 1000 | kg | Eine Tonne – deshalb sind Wasserbetten so schwer. | Vierstellig. | Eine runde Zahl.
+Wie viele Meter tief tauchte ein Pottwal laut Messungen ungefähr? | 2200 | m | Er kann über eine Stunde unter Wasser bleiben. | Vierstellig. | Mehr als 2.000 Meter.
+Wie viele Meter tief kommt Sonnenlicht im klaren Meer ungefähr noch an? | 200 | m | Darunter beginnt die Dämmerzone, ab 1.000 Metern ist es völlig dunkel. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilometer pro Stunde schnell fließt der Golfstrom an seiner stärksten Stelle ungefähr? | 9 | km/h | Er bringt warmes Wasser bis nach Europa. | Einstellig. | Weniger als zehn.
