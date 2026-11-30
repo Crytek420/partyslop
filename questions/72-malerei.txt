@@ -1,0 +1,30 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Pinselstriche
+@beschreibung: Maler, Gemälde und Museen
+@icon: 🖼️
+@reihenfolge: 72
+
+In welchem Jahr malte Leonardo da Vinci ungefähr die Mona Lisa (Beginn)? | 1503 | | Er arbeitete viele Jahre daran. | Anfang des 16. Jahrhunderts. | Kurz nach 1500.
+In welchem Jahr vollendete Leonardo da Vinci „Das Abendmahl“ ungefähr? | 1498 | | Ein Wandgemälde in Mailand – es begann schon zu seinen Lebzeiten zu zerfallen. | Ende des 15. Jahrhunderts. | Kurz vor 1500.
+Wie viele Personen sind auf Leonardos „Abendmahl“ zu sehen? | 13 | Personen | Jesus und seine zwölf Jünger. | Zweistellig. | Zwölf plus einer.
+In welchem Jahr malte Vincent van Gogh „Die Sternennacht“? | 1889 | | In der Nervenheilanstalt von Saint-Rémy. | Ende des 19. Jahrhunderts. | Im selben Jahr wurde der Eiffelturm eröffnet.
+Wie viele Sonnenblumen-Bilder malte Vincent van Gogh ungefähr (große Vasenbilder)? | 7 | Bilder | Eines davon wurde 1945 in Japan zerstört. | Einstellig. | Mehr als fünf.
+Wie viele Selbstporträts malte Vincent van Gogh ungefähr? | 35 | Selbstporträts | Modelle konnte er sich oft nicht leisten. | Zweistellig. | Mehr als 30.
+In welchem Jahr malte Edvard Munch „Der Schrei“ (erste Fassung)? | 1893 | | Es gibt mehrere Versionen – eine wurde 2012 für fast 120 Millionen Dollar versteigert. | Ende des 19. Jahrhunderts. | Sieben Jahre vor 1900.
+In welchem Jahr malte Picasso „Guernica“? | 1937 | | Als Reaktion auf die Bombardierung der baskischen Stadt im Spanischen Bürgerkrieg. | In den 1930ern. | Zwei Jahre vor dem Zweiten Weltkrieg.
+Wie viele Meter breit ist Picassos „Guernica“ ungefähr? | 7,8 | m | Es hängt heute im Museo Reina Sofía in Madrid. | Mehr als sieben Meter. | Weniger als acht Meter.
+Wie viele Werke schuf Pablo Picasso ungefähr insgesamt (Gemälde, Zeichnungen, Skulpturen …)? | 50000 | Werke | Darunter rund 1.900 Gemälde. | Fünfstellig. | Eine runde Zahl.
+Wie viele Quadratmeter groß ist das Deckengemälde der Sixtinischen Kapelle ungefähr? | 500 | m² | Michelangelo malte es fast allein. | Dreistellig. | Eine runde Zahl.
+Wie viele Jahre arbeitete Michelangelo an der David-Statue? | 3 | Jahre | Von 1501 bis 1504 – aus einem einzigen Marmorblock. | Einstellig. | Weniger als vier.
+Wie viele Meter hoch ist Michelangelos David (ohne Sockel)? | 5,17 | m | Das Original steht heute in der Galleria dell'Accademia in Florenz. | Mehr als fünf Meter. | Weniger als sechs Meter.
+Wie viele Museen gibt es ungefähr in Deutschland? | 6800 | Museen | Vom Kunstmuseum bis zum Currywurst-Museum. | Vierstellig. | Weniger als 7.000.
+Wie viele Jahre alt sind die ältesten bekannten Höhlenmalereien ungefähr (in Tausend)? | 51 | Tausend Jahre | Auf Sulawesi in Indonesien gefunden. | Zweistellig, in Tausend. | Mehr als 50.000 Jahre.
+Wie viele Jahre alt ist die „Venus vom Hohle Fels“ ungefähr (in Tausend)? | 40 | Tausend Jahre | Die älteste bekannte Darstellung eines Menschen – gefunden auf der Schwäbischen Alb. | Zweistellig, in Tausend. | Eine runde Zahl.
+Wie viele Jahre alt sind die Höhlenmalereien von Lascaux ungefähr (in Tausend)? | 17 | Tausend Jahre | Die Originalhöhle ist für Besucher gesperrt. | Zweistellig, in Tausend. | Weniger als 20.000 Jahre.
+Wie viele Gemälde von Johannes Vermeer sind ungefähr erhalten? | 37 | Gemälde | Darunter „Das Mädchen mit dem Perlenohrgehänge“. | Weniger als 40. | Mehr als 35.
+Wie viele Jahre alt war Pablo Picasso, als er sein erstes großes Gemälde malte („Der Picador“)? | 8 | Jahre | Er soll gesagt haben: „Ich male nicht, was ich sehe, sondern was ich denke.“ | Einstellig. | Noch ein Kind.
+In welchem Jahr wurde Gustav Klimts „Der Kuss“ fertiggestellt? | 1908 | | Mit echtem Blattgold. | Anfang des 20. Jahrhunderts. | Im selben Jahr wie Melittas Kaffeefilter.
+Wie viele Bilder malte Bob Ross ungefähr in seiner Fernsehsendung? | 400 | Bilder | Insgesamt malte er über 30.000 Bilder. | Dreistellig. | Eine runde Zahl.
+Wie viele Minuten dauerte eine Folge „The Joy of Painting“ mit Bob Ross ungefähr? | 30 | Minuten | In dieser Zeit entstand ein ganzes Bild. | Eine halbe Stunde. | Zweistellig.
+Wie viele Farben verwendete Bob Ross in seiner Sendung meistens? | 13 | Farben | Immer dieselbe Grundpalette. | Zweistellig. | Eine Unglückszahl.
+In welchem Jahr wurde das Bauhaus in Weimar gegründet? | 1919 | | Von Walter Gropius. | Kurz nach dem Ersten Weltkrieg. | Im Jahr des Versailler Vertrags.
