@@ -1,0 +1,23 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Blaulicht & Paragrafen
+@beschreibung: Polizei, Feuerwehr, Rettung und Recht
+@icon: 🚨
+@reihenfolge: 100
+
+Welche Notrufnummer hat die Polizei in Deutschland? | 110 | | Die Feuerwehr und der Rettungsdienst haben die 112. | Dreistellig. | Mehr als 100.
+Welche Notrufnummer gilt in der ganzen EU für Feuerwehr und Rettungsdienst? | 112 | | Sie funktioniert auch ohne SIM-Karte. | Dreistellig. | Etwas mehr als 110.
+Welche Nummer hat der ärztliche Bereitschaftsdienst in Deutschland? | 116117 | | Für Notfälle, die nicht lebensbedrohlich sind. | Sechsstellig. | Mehr als 116.000.
+Wie viele Minuten soll die Feuerwehr in Deutschland meist spätestens nach dem Notruf vor Ort sein (Hilfsfrist)? | 10 | Minuten | Die genaue Frist legt jedes Bundesland selbst fest. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter lang ist die Drehleiter eines typischen Feuerwehr-Leiterwagens (DLK 23/12)? | 30 | m | Die Rettungshöhe liegt bei 23 Metern. | Zweistellig. | Eine runde Zahl.
+In welchem Jahr wurde die erste Berufsfeuerwehr Deutschlands gegründet (Berlin)? | 1851 | | Nach einem großen Brand in der Stadt. | Mitte des 19. Jahrhunderts. | Ein Jahr nach 1850.
+Ab wie vielen Jahren ist man in Deutschland strafmündig? | 14 | Jahre | Bis 21 kann noch Jugendstrafrecht gelten. | Zweistellig. | Mehr als zwölf.
+Wie viele Schöffen sitzen bei einem großen Strafverfahren am Landgericht in der Kammer? | 2 | Schöffen | Dazu kommen zwei oder drei Berufsrichter. | Einstellig. | Weniger als drei.
+Wie viele Jahre dauert eine lebenslange Freiheitsstrafe in Deutschland mindestens, bevor man entlassen werden kann? | 15 | Jahre | Bei besonderer Schwere der Schuld deutlich länger. | Zweistellig. | Mehr als zwölf.
+Wie viele Gefangene sitzen in Deutschland ungefähr in Haft (in Tausend)? | 56 | Tausend | Die meisten Haftanstalten sind voll belegt. | Zweistellig. | Mehr als 50.000.
+Wie viele Paragraphen hat das Bürgerliche Gesetzbuch (BGB) ungefähr? | 2385 | Paragraphen | Viele davon mit Buchstaben-Zusätzen. | Vierstellig. | Mehr als 2.300.
+In welchem Jahr trat das Bürgerliche Gesetzbuch in Kraft? | 1900 | | Pünktlich zum Jahrhundertwechsel. | Eine runde Jahreszahl. | Am 1. Januar eines neuen Jahrhunderts.
+Wie viele Promille sind für Autofahrer in Deutschland die Grenze für eine Ordnungswidrigkeit? | 0,5 | Promille | Für Fahranfänger gilt 0,0. | Weniger als eins. | Ein halbes Promille.
+Wie viele Kilometer pro Stunde dürfen Autos in Deutschland außerorts höchstens fahren (ohne Schild)? | 100 | km/h | Auf Autobahnen gibt es oft kein Tempolimit, nur eine Richtgeschwindigkeit. | Dreistellig. | Eine runde Zahl.
+Wie viele Rettungshubschrauber gibt es in Deutschland ungefähr? | 90 | Hubschrauber | Fast jeder Ort ist so in 15 Minuten aus der Luft erreichbar. | Zweistellig. | Weniger als 100.
+Wie viele Einsätze hat der Rettungsdienst in Deutschland ungefähr pro Jahr (in Millionen)? | 14 | Millionen | Tendenz steigend. | Zweistellig. | Mehr als zwölf Millionen.
+In welchem Jahr wurde Scotland Yard gegründet? | 1829 | | Die Londoner Polizei gilt als erste moderne Polizei. | Im 19. Jahrhundert. | Ein Jahr vor 1830.
