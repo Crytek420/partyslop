@@ -1,0 +1,22 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Fernost
+@beschreibung: Japan, Korea, China, Südostasien und Indien
+@icon: 🏯
+@reihenfolge: 109
+
+Wie viele Kilometer pro Stunde fährt der Shinkansen im Regelbetrieb höchstens? | 320 | km/h | Seit 1964 gab es keinen tödlichen Unfall durch Entgleisung oder Zusammenstoß. | Dreistellig. | Mehr als 300 km/h.
+In welchem Jahr fuhr der erste Shinkansen? | 1964 | | Pünktlich zu den Olympischen Spielen in Tokio. | Mitte der 1960er. | Im Jahr der Olympischen Spiele in Tokio.
+Wie viele Sekunden Verspätung hat ein Shinkansen im Durchschnitt ungefähr? | 60 | Sekunden | Pro Zug und Jahr gerechnet – weniger als eine Minute. | Zweistellig. | Eine Minute.
+Wie viele Getränkeautomaten gibt es in Japan ungefähr (in Millionen)? | 4 | Millionen | Etwa einer für 30 Menschen. | Einstellig. | Weniger als fünf.
+Wie viele Schriftzeichen muss ein japanisches Kind bis zum Ende der Schulzeit ungefähr lernen (Jōyō-Kanji)? | 2136 | Zeichen | Dazu kommen zwei Silbenschriften. | Vierstellig. | Mehr als 2.000.
+Wie viele Einwohner hat Südkorea ungefähr (in Millionen)? | 52 | Millionen | Die Hälfte davon lebt im Großraum Seoul. | Zweistellig. | Mehr als 50 Millionen.
+Wie viele Kinder bekommt eine Frau in Südkorea im Durchschnitt ungefähr (2024)? | 0,75 | Kinder | Die niedrigste Geburtenrate der Welt. | Weniger als eins. | Drei Viertel.
+In welchem Jahr fanden die Olympischen Sommerspiele in Seoul statt? | 1988 | | Ein Jahr später fiel die Berliner Mauer. | Ende der 1980er. | Ein Jahr vor dem Mauerfall.
+Wie viele Buchstaben hat das koreanische Alphabet Hangul (Grundzeichen)? | 24 | Buchstaben | Erfunden im 15. Jahrhundert von König Sejong. | Zweistellig. | Zwei Dutzend.
+Wie viele Einwohner hat Vietnam ungefähr (in Millionen)? | 101 | Millionen | Der zweitgrößte Kaffeeproduzent der Welt. | Dreistellig. | Etwas mehr als 100 Millionen.
+Wie viele Einwohner hat Thailand ungefähr (in Millionen)? | 71 | Millionen | Das einzige Land Südostasiens, das nie Kolonie war. | Zweistellig. | Mehr als 70 Millionen.
+Wie viele Buchstaben hat der volle zeremonielle Name von Bangkok ungefähr? | 168 | Buchstaben | Der längste Ortsname der Welt – Einheimische sagen „Krung Thep“. | Dreistellig. | Mehr als 150.
+Wie viele Einwohner hat Singapur pro Quadratkilometer ungefähr (in Tausend)? | 8 | Tausend | Einer der am dichtesten besiedelten Staaten der Welt. | Einstellig. | Mehr als sieben.
+In welchem Jahr wurde Singapur unabhängig? | 1965 | | Nach der Trennung von Malaysia. | Mitte der 1960er. | Fünf Jahre nach 1960.
+Wie viele Amtssprachen erkennt die indische Verfassung an (Liste der Sprachen)? | 22 | Sprachen | Hindi und Englisch sind Amtssprachen des Bundes. | Zweistellig. | Mehr als 20.
+Wie viele Einwohner hat die Mongolei pro Quadratkilometer ungefähr? | 2 | Einwohner | Der am dünnsten besiedelte Staat der Welt. | Einstellig. | Weniger als drei.
