@@ -1,0 +1,39 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Küchenphysik
+@beschreibung: Strom, Wärme und Technik im Haushalt
+@icon: 🔌
+@reihenfolge: 38
+
+Wie viele Watt hat ein typischer Wasserkocher ungefähr? | 2000 | Watt | Deshalb kocht er Wasser schneller als der Herd. | Vierstellig. | Eine runde Zahl.
+Wie viele Watt hat eine moderne LED-Lampe, die so hell ist wie eine 60-Watt-Glühbirne, ungefähr? | 8 | Watt | Sie spart rund 85 Prozent Strom. | Einstellig. | Weniger als zehn Watt.
+Wie viele Stunden hält eine LED-Lampe ungefähr? | 25000 | Stunden | Eine Glühbirne hielt etwa 1.000 Stunden. | Fünfstellig. | Ein Vierteljahrhundert in Tausendern.
+Wie viele Kilowattstunden verbraucht ein moderner Kühlschrank ungefähr pro Jahr? | 150 | kWh | Alte Geräte brauchen oft dreimal so viel. | Dreistellig. | Weniger als 200 kWh.
+Wie viele Liter Wasser verbraucht eine moderne Spülmaschine ungefähr pro Spülgang? | 10 | Liter | Weniger als beim Spülen von Hand. | Zweistellig, rund. | Weniger als ein Eimer.
+Wie viele Liter Wasser verbraucht eine moderne Waschmaschine ungefähr pro Waschgang? | 45 | Liter | Vor 40 Jahren war es mehr als das Dreifache. | Zweistellig. | Weniger als 50 Liter.
+Wie viele Umdrehungen pro Minute schleudert eine gute Waschmaschine maximal ungefähr? | 1400 | U/min | Manche schaffen sogar 1.600. | Vierstellig. | Mehr als 1.000.
+Wie viele Minuten braucht ein Wasserkocher ungefähr für einen Liter Wasser? | 2,5 | Minuten | Mit 2.000 Watt. | Weniger als drei Minuten. | Mehr als zwei Minuten.
+Wie viele Grad Celsius hat das Wasser in einem Haushalts-Boiler ungefähr mindestens (gegen Legionellen)? | 60 | °C | Darunter können sich gefährliche Bakterien vermehren. | Eine runde Zahl. | Mehr als 50 Grad.
+Bei wie viel Grad Celsius sollte ein Kühlschrank ungefähr eingestellt sein? | 7 | °C | Jedes Grad weniger braucht rund sechs Prozent mehr Strom. | Einstellig. | Mehr als fünf Grad.
+Bei wie viel Grad Celsius friert ein Gefrierschrank normalerweise? | -18 | °C | Bei dieser Temperatur halten Lebensmittel monatelang. | Unter null. | Kälter als -15 Grad.
+Wie viele Watt hat ein typischer Staubsauger seit der EU-Regel 2017 höchstens? | 900 | Watt | Vorher waren 2.000 Watt und mehr üblich. | Dreistellig. | Weniger als 1.000 Watt.
+Wie viele Watt verbraucht ein Fernseher im Stand-by-Modus laut EU-Regel höchstens? | 0,5 | Watt | Früher waren es oft über 10 Watt. | Weniger als ein Watt. | Ein halbes Watt.
+Wie viel Euro kostet eine Kilowattstunde Strom für Haushalte in Deutschland 2025 ungefähr (Durchschnitt)? | 0,40 | € | Deutschland hat einen der höchsten Strompreise Europas. | Weniger als 50 Cent. | Mehr als 30 Cent.
+Wie viele Stunden muss man ungefähr Fahrrad fahren (mit 100 Watt), um eine Kilowattstunde zu erzeugen? | 10 | Stunden | Strom aus der Steckdose ist erstaunlich günstig. | Zweistellig, rund. | Länger als ein normaler Arbeitstag.
+Wie viele Kilowattstunden Strom erzeugt eine Solaranlage auf einem Einfamilienhaus (10 kWp) in Deutschland ungefähr pro Jahr? | 9500 | kWh | Pro Kilowatt-Peak rund 900 bis 1.000 kWh. | Vierstellig. | Fast 10.000 kWh.
+Wie viele Wärmepumpen wurden 2024 in Deutschland ungefähr verkauft (in Tausend)? | 193 | Tausend | Nach dem Rekordjahr 2023 brach der Absatz ein. | Dreistellig, in Tausend. | Weniger als 200.000.
+Wie viele Liter Heizöl verbraucht ein Einfamilienhaus (älter, 150 m²) ungefähr pro Jahr? | 3000 | Liter | Neubauten brauchen nur einen Bruchteil davon. | Vierstellig. | Eine runde Zahl.
+Wie viel Prozent der Heizkosten kann man ungefähr sparen, wenn man die Raumtemperatur um ein Grad senkt? | 6 | % | Eine Faustregel der Verbraucherzentralen. | Einstellig. | Mehr als fünf Prozent.
+Wie viel Grad Celsius gilt als empfohlene Raumtemperatur im Wohnzimmer? | 20 | °C | Im Schlafzimmer reichen 16 bis 18 Grad. | Eine runde Zahl. | Zweistellig.
+Wie viel Prozent Luftfeuchtigkeit sind in Wohnräumen ideal ungefähr? | 50 | % | Zwischen 40 und 60 Prozent – darüber droht Schimmel. | Eine runde Zahl. | Die Hälfte.
+Wie viele Minuten sollte man laut Faustregel stoßlüften (im Winter)? | 5 | Minuten | Lieber mehrmals täglich kurz als dauernd gekippt. | Einstellig. | Weniger als zehn Minuten.
+Wie viele Dezibel hat eine normale Unterhaltung ungefähr? | 60 | dB | Ein Rasenmäher hat etwa 90 dB. | Zweistellig. | Eine runde Zahl.
+Wie viele Dezibel mehr bedeuten ungefähr eine doppelt so laut empfundene Lautstärke? | 10 | dB | Physikalisch verdoppelt sich die Schallenergie schon alle 3 dB. | Zweistellig, rund. | Eine Zehnerpotenz.
+Wie viele Megapixel hatte die Kamera des ersten iPhones? | 2 | Megapixel | Heute haben Smartphones oft 48 Megapixel und mehr. | Einstellig. | Weniger als drei.
+Wie viele Stunden hält ein Smartphone-Akku ungefähr bei normaler Nutzung? | 24 | Stunden | Etwa einen Tag. | Zweistellig. | Ein Tag.
+Wie viele Ladezyklen hält ein Smartphone-Akku ungefähr, bis er merklich schwächer wird? | 500 | Zyklen | Danach hat er meist noch rund 80 Prozent der Kapazität. | Dreistellig. | Eine runde Zahl.
+Wie viele Minuten Mikrowelle (800 Watt) braucht man ungefähr, um eine Tasse Wasser zu erhitzen? | 2 | Minuten | Achtung: Ohne Löffel kann das Wasser beim Herausnehmen explodieren – Siedeverzug! | Einstellig. | Weniger als drei.
+Wie viel Grad Celsius heiß wird ein Bügeleisen ungefähr maximal (Leinen-Stufe)? | 220 | °C | Bei Seide reicht ein Drittel davon. | Dreistellig. | Mehr als 200 Grad.
+Wie viele Grad Celsius heiß wird die Kochplatte eines Elektroherds ungefähr maximal? | 500 | °C | Induktionsfelder selbst bleiben dagegen recht kühl. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilogramm Wäsche passen in eine normale Waschmaschine ungefähr? | 8 | kg | Trockene Wäsche – nass wiegt sie viel mehr. | Einstellig. | Mehr als sechs Kilogramm.
+Wie viel Gramm Waschpulver braucht man ungefähr für eine Maschine (normale Verschmutzung, mittelhartes Wasser)? | 75 | g | Die meisten Menschen nehmen zu viel. | Zweistellig. | Weniger als 100 Gramm.
+Wie viele Jahre hält eine Waschmaschine im Schnitt ungefähr? | 11 | Jahre | Hochwertige Geräte halten oft viel länger. | Zweistellig. | Etwas mehr als ein Jahrzehnt.
