@@ -1,0 +1,53 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Quer durch Europa
+@beschreibung: Nachbarländer, Hauptstädte und europäische Eigenheiten
+@icon: 🇪🇺
+@reihenfolge: 27
+
+Wie viele Einwohner hat Österreich ungefähr (in Millionen)? | 9,2 | Millionen | Fast ein Viertel davon lebt in Wien. | Mehr als neun Millionen. | Weniger als zehn Millionen.
+Wie viele Einwohner hat die Schweiz ungefähr (in Millionen)? | 9 | Millionen | Etwa ein Viertel hat keinen Schweizer Pass. | Einstellig, in Millionen. | Etwa so viele wie Österreich.
+Wie viele Einwohner hat Luxemburg ungefähr? | 670000 | Einwohner | Täglich pendeln rund 230.000 Menschen aus den Nachbarländern ein. | Sechsstellig. | Weniger als 700.000.
+Wie viele Einwohner hat Liechtenstein ungefähr? | 40000 | Einwohner | Ein Fürstentum zwischen Österreich und der Schweiz. | Fünfstellig. | Eine runde Zahl.
+Wie viele Einwohner hat Monaco ungefähr? | 39000 | Einwohner | Auf nur gut zwei Quadratkilometern – das am dichtesten besiedelte Land der Welt. | Fünfstellig. | Weniger als 40.000.
+Wie viele Einwohner hat der Vatikan ungefähr? | 800 | Einwohner | Der kleinste Staat der Welt – auch nach Einwohnern. | Dreistellig. | Weniger als 1.000.
+Wie viele Einwohner hat Frankreich ungefähr (in Millionen)? | 68 | Millionen | Inklusive der Überseegebiete. | Weniger als Deutschland. | Zwischen 65 und 70 Millionen.
+Wie viele Einwohner hat Polen ungefähr (in Millionen)? | 37 | Millionen | Das fünftgrößte Land der EU nach Einwohnern. | Weniger als 40 Millionen. | Mehr als 35 Millionen.
+Wie viele Einwohner hat Paris (Stadtgebiet) ungefähr (in Millionen)? | 2,1 | Millionen | Im Großraum sind es über zwölf Millionen. | Mehr als zwei Millionen. | Etwas mehr als Hamburg (1,9 Millionen).
+Wie viele Einwohner hat London ungefähr (in Millionen)? | 9 | Millionen | Die größte Stadt Westeuropas. | Einstellig, in Millionen. | Mehr als doppelt so viele wie Berlin.
+Wie viele Kilometer sind es von Berlin nach Paris (Luftlinie) ungefähr? | 880 | km | Mit dem Zug dauert es rund acht Stunden. | Weniger als 1.000 km. | Mehr als 800 km.
+Wie viele Kilometer sind es von München nach Rom (Luftlinie) ungefähr? | 700 | km | Mit dem Auto über den Brenner etwa neun Stunden. | Dreistellig. | Eine runde Zahl.
+Wie viele Brücken gibt es in Venedig ungefähr? | 400 | Brücken | Die Stadt liegt auf 118 kleinen Inseln. | Dreistellig. | Eine runde Zahl.
+Auf wie vielen Inseln liegt Venedig ungefähr? | 118 | Inseln | Verbunden durch rund 400 Brücken. | Dreistellig. | Weniger als 150.
+Wie viele Kanäle hat Amsterdam ungefähr (Grachten)? | 165 | Grachten | Der Grachtengürtel ist UNESCO-Welterbe. | Dreistellig. | Mehr als 150.
+Wie viele Stufen hat der Eiffelturm bis zur zweiten Etage? | 674 | Stufen | Bis ganz nach oben sind es 1.665 – aber die sind gesperrt. | Dreistellig. | Weniger als 700.
+In welchem Jahr wurde der Eiffelturm fertiggestellt? | 1889 | | Zur Weltausstellung – zum 100. Jahrestag der Französischen Revolution. | Ende des 19. Jahrhunderts. | 100 Jahre nach dem Sturm auf die Bastille.
+Wie viele Tonnen Stahl stecken ungefähr im Eiffelturm? | 7300 | Tonnen | Insgesamt wiegt er rund 10.000 Tonnen. | Vierstellig. | Mehr als 7.000 Tonnen.
+Wie viele Zentimeter kann der Eiffelturm bei Hitze ungefähr wachsen? | 15 | cm | Das Metall dehnt sich in der Sonne aus. | Zweistellig. | Weniger als 20 cm.
+Wie viele Jahre sollte der Eiffelturm ursprünglich nur stehen bleiben? | 20 | Jahre | Er wurde gerettet, weil man ihn als Funkturm brauchte. | Zweistellig. | Eine runde Zahl.
+Wie viele Meter hoch ist der Big-Ben-Turm (Elizabeth Tower) ungefähr? | 96 | m | „Big Ben“ ist eigentlich nur der Name der großen Glocke. | Weniger als 100 Meter. | Mehr als 90 Meter.
+Wie viele Tonnen wiegt die Glocke „Big Ben“ ungefähr? | 13,7 | Tonnen | Sie hat einen Riss und klingt deshalb leicht schief. | Mehr als 13 Tonnen. | Weniger als 15 Tonnen.
+Wie viele Meter hoch ist der Varso Tower in Warschau, das höchste Gebäude der EU? | 310 | m | Mit Spitze – eröffnet 2022. | Mehr als 300 Meter. | Weniger als 320 Meter.
+Wie viele Länder sind Mitglied im Schengen-Raum (Stand 2025)? | 29 | Länder | Seit 2025 sind auch Rumänien und Bulgarien vollständig dabei. | Weniger als 30. | Mehr als 25.
+Wie viele Länder sind Mitglied der NATO (Stand 2025)? | 32 | Länder | Zuletzt kamen Finnland (2023) und Schweden (2024) dazu. | Mehr als 30. | Weniger als 35.
+In welchem Jahr trat Großbritannien aus der EU aus? | 2020 | | Am 31. Januar – das Referendum war 2016. | Vier Jahre nach dem Referendum. | Eine runde Jahreszahl.
+Wie viele Abgeordnete hat das Europäische Parlament (Wahl 2024)? | 720 | Abgeordnete | Deutschland stellt mit 96 die meisten. | Mehr als 700. | Weniger als 750.
+Wie viele Abgeordnete stellt Deutschland im Europäischen Parlament? | 96 | Abgeordnete | Das Maximum für ein Land. | Weniger als 100. | Zweistellig.
+Wie viele Sterne hat die Europaflagge? | 12 | Sterne | Die Zahl hat nichts mit der Zahl der Mitglieder zu tun – sie steht für Vollkommenheit. | Zweistellig. | Ein Dutzend.
+Wie viele Kilometer lang ist die Öresundbrücke zwischen Dänemark und Schweden ungefähr? | 8 | km | Danach geht es im Tunnel weiter nach Kopenhagen. | Einstellig. | Mehr als sieben Kilometer.
+Wie viele Kilometer lang ist die Vasco-da-Gama-Brücke in Lissabon ungefähr? | 17 | km | Eine der längsten Brücken Europas. | Zweistellig. | Weniger als 20 km.
+Wie viele Meter hoch ist der höchste Berg Österreichs, der Großglockner? | 3798 | m | Die Großglockner-Hochalpenstraße führt bis fast an seinen Fuß. | Knapp unter 3.800 Meter. | Höher als die Zugspitze.
+Wie viele Meter hoch ist der höchste Berg der Schweiz, die Dufourspitze? | 4634 | m | Im Monte-Rosa-Massiv an der Grenze zu Italien. | Mehr als 4.500 Meter. | Weniger als der Mont Blanc (4.806 m).
+Wie viele Viertausender gibt es in den Alpen ungefähr? | 82 | Gipfel | So zählt es die offizielle Liste der UIAA. | Zweistellig. | Mehr als 80.
+Wie viele Kilometer lang sind die Alpen ungefähr? | 1200 | km | Sie erstrecken sich von Nizza bis Wien. | Vierstellig. | Mehr als 1.000 km.
+Wie viele Länder haben Anteil an den Alpen? | 8 | Länder | Frankreich, Monaco, Italien, Schweiz, Liechtenstein, Deutschland, Österreich, Slowenien. | Einstellig. | Mehr als sechs.
+Wie viele Länder grenzen an die Ostsee? | 9 | Länder | Deutschland, Dänemark, Schweden, Finnland, Russland, Estland, Lettland, Litauen und Polen. | Einstellig. | Mehr als acht.
+Wie viele Länder grenzen ans Mittelmeer ungefähr? | 21 | Länder | Von Spanien bis zur Türkei, von Marokko bis Ägypten. | Mehr als 20. | Zweistellig.
+Wie viele Sprachen werden in Europa ungefähr gesprochen (inklusive Regionalsprachen)? | 200 | Sprachen | Allein die EU hat 24 Amtssprachen. | Dreistellig. | Eine runde Zahl.
+Wie viele Tage im Jahr regnet es in Bergen (Norwegen) ungefähr? | 230 | Tage | Bergen gilt als regenreichste Stadt Europas. | Mehr als jeden zweiten Tag. | Dreistellig.
+Wie viele Sonnenstunden hat Malaga ungefähr pro Jahr? | 2900 | Stunden | Fast doppelt so viele wie Hamburg. | Vierstellig. | Fast 3.000.
+Wie viele Stunden ist es in Island im Juni ungefähr hell? | 24 | Stunden | Die Mitternachtssonne geht kaum unter. | Fast den ganzen Tag. | Zweistellig.
+Wie viele Pubs gibt es in Irland ungefähr? | 7000 | Pubs | Viele kleine Dörfer haben mehr Pubs als Kirchen. | Vierstellig. | Weniger als 10.000.
+Wie viele Liter Wein trinkt ein Mensch in Frankreich ungefähr pro Jahr? | 40 | Liter | Vor 60 Jahren war es mehr als das Dreifache. | Zweistellig. | Eine runde Zahl.
+Wie viele Tassen Kaffee trinkt ein Mensch in Finnland ungefähr pro Tag? | 4 | Tassen | Die Finnen gehören zu den größten Kaffeetrinkern der Welt. | Einstellig. | Mehr als in Deutschland (3).
+Wie viele Saunen gibt es in Finnland ungefähr (in Millionen)? | 3 | Millionen | Bei 5,6 Millionen Einwohnern. | Einstellig, in Millionen. | Mehr als jede zweite Person hat eine.
+Wie viele Rentiere leben ungefähr in Finnland? | 200000 | Rentiere | Alle gehören jemandem – wilde Rentiere gibt es kaum. | Sechsstellig. | Eine runde Zahl.

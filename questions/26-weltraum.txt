@@ -1,0 +1,49 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Unendliche Weiten
+@beschreibung: Raumfahrt, Planeten und Sterne
+@icon: 🚀
+@reihenfolge: 26
+
+Wie viele Tage dauerte die Mission Apollo 11 ungefähr (Start bis Landung auf der Erde)? | 8 | Tage | Vom 16. bis 24. Juli 1969. | Etwas mehr als eine Woche. | Einstellig.
+Wie viele Stunden verbrachten Armstrong und Aldrin ungefähr außerhalb der Mondfähre auf dem Mond? | 2,5 | Stunden | Später blieben Apollo-Astronauten bis zu 22 Stunden draußen. | Weniger als drei Stunden. | Mehr als zwei Stunden.
+Wie viele Kilogramm Mondgestein brachten alle Apollo-Missionen zusammen ungefähr zur Erde? | 382 | kg | Proben werden bis heute untersucht. | Dreistellig. | Weniger als 400 kg.
+Wie viele Apollo-Missionen landeten bemannt auf dem Mond? | 6 | Missionen | Apollo 11, 12, 14, 15, 16 und 17 – Apollo 13 musste abbrechen. | Einstellig. | Apollo 13 schaffte es nicht.
+In welchem Jahr waren zuletzt Menschen auf dem Mond? | 1972 | | Mit Apollo 17 im Dezember. | Anfang der 1970er. | Drei Jahre nach der ersten Landung.
+Wie viele Tonnen wog die Saturn-V-Rakete beim Start ungefähr? | 2900 | Tonnen | Bis heute eine der stärksten Raketen. | Vierstellig. | Fast 3.000 Tonnen.
+Wie viele Meter hoch war die Saturn-V-Rakete? | 110 | m | Höher als die Freiheitsstatue mit Sockel. | Mehr als 100 Meter. | Etwas mehr als 100 Meter.
+Wie viele Meter hoch ist das Starship von SpaceX inklusive Booster ungefähr? | 123 | m | Die höchste je gebaute Rakete. | Höher als die Saturn V (110 m). | Mehr als 120 Meter.
+In welchem Jahr startete Sputnik 1, der erste künstliche Satellit? | 1957 | | Die Sowjetunion löste damit den „Sputnik-Schock“ aus. | Ende der 1950er. | Zwölf Jahre vor der Mondlandung.
+Wie viele Minuten braucht die ISS für eine Erdumrundung ungefähr? | 90 | Minuten | Die Crew erlebt 16 Sonnenaufgänge pro Tag. | Anderthalb Stunden. | Weniger als zwei Stunden.
+Wie viele Sonnenaufgänge erlebt die ISS-Crew ungefähr pro Tag? | 16 | Sonnenaufgänge | Alle 90 Minuten einmal. | Zweistellig. | Weniger als 20.
+In welchem Jahr flog Sigmund Jähn als erster Deutscher ins All? | 1978 | | Mit einer sowjetischen Sojus-Kapsel. | Ende der 1970er. | Ein Jahr vor der Erfindung des Walkman.
+Wie viele Tage war Alexander Gerst bei seiner zweiten Mission (2018) ungefähr im All? | 197 | Tage | Er war dabei auch Kommandant der ISS. | Mehr als ein halbes Jahr. | Knapp 200 Tage.
+Wie viele Menschen waren ungefähr bisher im Weltall (Stand 2025)? | 700 | Menschen | Je nach Definition der Weltraumgrenze. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilometer über der Erde beginnt laut gängiger Definition das Weltall (Kármán-Linie)? | 100 | km | Die US-Luftwaffe zieht die Grenze schon bei 80 km. | Dreistellig. | Eine runde Zahl.
+Wie viele Kilometer pro Stunde muss eine Rakete ungefähr fliegen, um die Erde zu verlassen (Fluchtgeschwindigkeit)? | 40000 | km/h | Das sind etwa 11,2 km pro Sekunde. | Fünfstellig. | Eine runde Zahl.
+Wie viele Jahre ist die Raumsonde Voyager 1 schon unterwegs (Stand 2025)? | 48 | Jahre | Sie startete 1977 und ist das am weitesten entfernte menschengemachte Objekt. | Gestartet 1977. | Fast ein halbes Jahrhundert.
+Wie viele Stunden braucht ein Funksignal von Voyager 1 zur Erde ungefähr (Stand 2025)? | 23 | Stunden | Die Sonde ist über 25 Milliarden Kilometer entfernt. | Fast ein ganzer Tag. | Mehr als 20 Stunden.
+Wie viele Monde hat Jupiter ungefähr (Stand 2025)? | 97 | Monde | Saturn hat inzwischen noch deutlich mehr. | Fast 100. | Zweistellig.
+Wie viele Erden passen ungefähr in den Jupiter? | 1300 | Erden | Der größte Planet des Sonnensystems. | Vierstellig. | Mehr als 1.000.
+Wie viele Stunden dauert ein Tag auf dem Jupiter ungefähr? | 10 | Stunden | Er dreht sich am schnellsten von allen Planeten. | Weniger als ein halber Erdtag. | Zweistellig, rund.
+Wie viele Jahre braucht der Saturn ungefähr für eine Runde um die Sonne? | 29,5 | Jahre | Wer auf dem Saturn geboren wäre, hätte kaum Geburtstag. | Fast 30 Jahre. | Mehr als 29.
+Wie viele Jahre braucht der Neptun für eine Runde um die Sonne ungefähr? | 165 | Jahre | Seit seiner Entdeckung 1846 hat er die Sonne erst einmal umrundet. | Dreistellig. | Weniger als 200.
+In welchem Jahr wurde Pluto entdeckt? | 1930 | | 2006 wurde er zum Zwergplaneten herabgestuft. | Zwischen den beiden Weltkriegen. | Eine runde Jahreszahl.
+In welchem Jahr wurde Pluto der Planetenstatus aberkannt? | 2006 | | Von der Internationalen Astronomischen Union in Prag. | Mitte der 2000er. | Im Jahr der Fußball-WM in Deutschland.
+Wie viel Grad Celsius kann es auf der Tagseite des Merkur ungefähr heiß werden? | 430 | °C | Nachts kühlt er auf etwa −180 Grad ab. | Heiß genug, um Blei zu schmelzen. | Mehr als 400 Grad.
+Wie viele Kilometer misst der Durchmesser des Mondes ungefähr? | 3475 | km | Etwa ein Viertel des Erddurchmessers. | Etwa ein Viertel der Erde. | Weniger als 3.500 km.
+Wie viele Zentimeter entfernt sich der Mond pro Jahr von der Erde? | 3,8 | cm | Etwa so schnell, wie Fingernägel wachsen. | Weniger als einen Millimeter pro Woche. | Weniger als vier Zentimeter.
+Wie viele Tage braucht der Mond für eine Runde um die Erde ungefähr? | 27,3 | Tage | Von Vollmond zu Vollmond dauert es etwas länger (29,5 Tage). | Etwas weniger als ein Mondmonat. | Mehr als 27 Tage.
+Wie viel Prozent der Mondoberfläche kann man von der Erde aus insgesamt ungefähr sehen? | 59 | % | Durch leichtes Taumeln (Libration) sieht man etwas mehr als die Hälfte. | Etwas mehr als die Hälfte. | Weniger als 60 Prozent.
+Wie viele Jahre braucht das Licht ungefähr, um die Milchstraße einmal zu durchqueren? | 100000 | Jahre | Unsere Galaxie ist rund 100.000 Lichtjahre groß. | Sechsstellig. | Eine runde Zahl.
+Wie viele Sterne hat die Milchstraße ungefähr (in Milliarden)? | 200 | Milliarden | Schätzungen reichen von 100 bis 400 Milliarden. | Dreistellig. | Eine runde Zahl.
+Wie viele Millionen Jahre braucht die Sonne ungefähr für eine Runde um das Zentrum der Milchstraße? | 230 | Millionen Jahre | Ein „galaktisches Jahr“. | Dreistellig. | Mehr als 200.
+Wie viele Milliarden Jahre wird die Sonne ungefähr noch scheinen? | 5 | Milliarden Jahre | Dann wird sie zum Roten Riesen. | Einstellig. | Etwa so lange, wie sie schon scheint.
+Wie viele Kilometer misst der Durchmesser der Sonne ungefähr? | 1400000 | km | 109-mal so viel wie die Erde. | Siebenstellig. | Mehr als eine Million.
+Wie viele Exoplaneten (Planeten anderer Sterne) sind ungefähr bestätigt (Stand 2025)? | 6000 | Planeten | Die ersten wurden 1992 und 1995 entdeckt. | Vierstellig. | Eine runde Zahl.
+Wie viele Sternbilder gibt es offiziell? | 88 | Sternbilder | Festgelegt 1922 von der Internationalen Astronomischen Union. | Weniger als 100. | Zweimal die gleiche Ziffer.
+Wie viele Sternschnuppen pro Stunde sieht man bei den Perseiden zum Höhepunkt ungefähr? | 100 | Sternschnuppen | Ihr Höhepunkt liegt um den 12. August. | Dreistellig. | Eine runde Zahl.
+Wie viele Meteoriten fallen ungefähr pro Jahr auf die Erde (Tonnen Material, in Tausend)? | 40 | Tausend Tonnen | Meist Staub – größere Brocken sind selten. | Zweistellig, in Tausend. | Eine runde Zahl.
+Wie viele Kilometer Durchmesser hatte der Asteroid, der die Dinosaurier auslöschte, ungefähr? | 10 | km | Er schlug vor 66 Millionen Jahren auf der Halbinsel Yucatán ein. | Zweistellig. | Eine runde Zahl.
+Vor wie vielen Millionen Jahren starben die Dinosaurier aus? | 66 | Millionen Jahre | Vögel sind ihre lebenden Nachfahren. | Zweistellig. | Zweimal die gleiche Ziffer.
+Wie viele Kilogramm Weltraumschrott umkreisen die Erde ungefähr (in Millionen)? | 13 | Millionen kg | Über 30.000 Teile werden verfolgt. | Zweistellig, in Millionen. | Mehr als zehn Millionen.
+Wie viele US-Dollar kostete die ISS ungefähr insgesamt (in Milliarden)? | 150 | Milliarden $ | Das teuerste Bauwerk der Menschheit. | Dreistellig. | Eine runde Zahl.
