@@ -1,0 +1,22 @@
+# Preisfieber: Produkt/Frage | Preis | Einheit | Info
+# Ablösesummen (ohne Bonuszahlungen) und Auktionspreise inklusive Aufgeld.
+@titel: Transfers & Kultobjekte
+@beschreibung: Was Fußballstars und Film-Requisiten gekostet haben
+@icon: 💰
+@reihenfolge: 8
+Kylian Mbappés Wechsel von Monaco zu Paris Saint-Germain (2018) | 180 | Mio. € | Der zweitteuerste Transfer der Geschichte.
+João Félix' Wechsel von Benfica zu Atlético Madrid (2019) | 127 | Mio. € | Damals 19 Jahre alt.
+Enzo Fernández' Wechsel von Benfica zum FC Chelsea (2023) | 121 | Mio. € | Ein halbes Jahr nach dem WM-Titel mit Argentinien.
+Jude Bellinghams Wechsel von Dortmund zu Real Madrid (2023) | 103 | Mio. € | Mit Bonuszahlungen bis zu 133 Millionen Euro.
+Ousmane Dembélés Wechsel von Dortmund zum FC Barcelona (2017) | 105 | Mio. € | Plus mögliche Bonuszahlungen.
+Paul Pogbas Rückkehr zu Manchester United (2016) | 105 | Mio. € | Juventus hatte ihn vier Jahre vorher ablösefrei bekommen.
+Gareth Bales Wechsel von Tottenham zu Real Madrid (2013) | 100 | Mio. € | Damals Weltrekord.
+Cristiano Ronaldos Wechsel von Manchester United zu Real Madrid (2009) | 94 | Mio. € | Damals der teuerste Transfer der Welt.
+Zinédine Zidanes Wechsel von Juventus zu Real Madrid (2001) | 77,5 | Mio. € | Acht Jahre lang Weltrekord.
+Lucas Hernández' Wechsel von Atlético Madrid zum FC Bayern (2019) | 80 | Mio. € | Damals Bundesliga-Rekord.
+Die roten Rubinschuhe aus „Der Zauberer von Oz“ (Auktion 2024) | 32,5 | Mio. $ | Ein Paar war 2005 aus einem Museum gestohlen worden.
+Marilyn Monroes weißes Kleid aus „Das verflixte 7. Jahr“ (Auktion 2011) | 5,5 | Mio. $ | Berühmt durch die Szene über dem U-Bahn-Schacht.
+Michael Jordans Schuhe aus den NBA-Finals 1998 (Auktion 2023) | 2,2 | Mio. $ | Die teuersten je versteigerten Sneaker.
+Der Aston Martin DB5 aus den James-Bond-Filmen (Auktion 2019) | 6,4 | Mio. $ | Mit allen Spionage-Extras aus „Feuerball“.
+Eine Gitarre von Kurt Cobain aus dem „MTV Unplugged“-Konzert (Auktion 2020) | 6 | Mio. $ | Damals die teuerste je versteigerte Gitarre.
+Ein Brief von Albert Einstein über die Atombombe an Präsident Roosevelt (Auktion 2024) | 3,9 | Mio. $ | Er warnte darin vor deutschen Atomwaffenplänen.
