@@ -1,0 +1,29 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Wald & Wiese
+@beschreibung: Heimische Tiere und Pflanzen in Deutschland
+@icon: 🦔
+@reihenfolge: 70
+
+Wie viele Stacheln hat ein ausgewachsener Igel ungefähr? | 7000 | Stacheln | Jungtiere kommen mit rund 100 weichen Stacheln zur Welt. | Vierstellig. | Weniger als 10.000.
+Wie viele Monate hält ein Igel ungefähr Winterschlaf? | 5 | Monate | Von November bis März oder April. | Einstellig. | Etwa ein halbes Jahr.
+Wie viele Mal pro Minute schlägt das Herz eines Igels im Winterschlaf ungefähr? | 8 | Schläge | Im Wachzustand sind es rund 200 Schläge pro Minute. | Einstellig. | Weniger als zehn.
+Wie viele Rehe werden in Deutschland ungefähr pro Jahr erlegt (in Tausend)? | 1200 | Tausend | Das häufigste Schalenwild Deutschlands. | Vierstellig, in Tausend. | Mehr als eine Million.
+Wie viele Wildschweine wurden in Deutschland in der Rekordsaison 2019/20 ungefähr erlegt (in Tausend)? | 880 | Tausend | Die Bestände sind stark gewachsen. | Dreistellig, in Tausend. | Weniger als eine Million.
+Wie viele Ferkel (Frischlinge) bekommt eine Wildsau ungefähr pro Wurf? | 6 | Frischlinge | Im Frühjahr mit hellen Längsstreifen. | Einstellig. | Mehr als vier.
+Wie viele Biber leben ungefähr in Deutschland? | 40000 | Biber | Vor 100 Jahren waren sie fast ausgerottet. | Fünfstellig. | Eine runde Zahl.
+Wie viele Meter lang kann ein Biberdamm werden? | 850 | m | Der längste bekannte steht in Kanada und ist vom Weltall aus sichtbar. | Dreistellig. | Fast ein Kilometer.
+Wie viele Seeadler-Paare brüten ungefähr in Deutschland? | 1100 | Paare | Vor 50 Jahren waren es nur rund 100. | Vierstellig. | Mehr als 1.000.
+Wie viele Meter Spannweite hat ein Seeadler ungefähr? | 2,4 | m | Der größte Greifvogel Deutschlands. | Mehr als zwei Meter. | Weniger als 2,5 Meter.
+Wie viele Kilometer fliegen Kraniche aus Deutschland ungefähr bis ins Winterquartier in Spanien? | 2500 | km | Im Herbst rasten Zehntausende in Mecklenburg-Vorpommern. | Vierstellig. | Weniger als 3.000 km.
+Wie viele Kraniche rasten im Herbst ungefähr in der Region Rügen-Bock (Höhepunkt)? | 70000 | Kraniche | Einer der größten Rastplätze Europas. | Fünfstellig. | Eine runde Zahl.
+Wie viele Jahre kann eine Eiche ungefähr alt werden? | 1000 | Jahre | Die ältesten Eichen Deutschlands sind über 1.000 Jahre alt. | Vierstellig. | Eine runde Zahl.
+Wie viele Meter hoch kann eine Rotbuche ungefähr werden? | 40 | m | Deutschland liegt im Zentrum ihres natürlichen Verbreitungsgebiets. | Zweistellig. | Eine runde Zahl.
+Wie viele Baumarten wachsen ungefähr natürlich in Deutschland? | 90 | Baumarten | Die häufigste ist die Fichte. | Zweistellig. | Weniger als 100.
+Wie viel Prozent des deutschen Waldes sind ungefähr Fichten? | 21 | % | Nach Dürre und Borkenkäfer sinkt ihr Anteil. | Etwa ein Fünftel. | Mehr als 20 Prozent.
+Wie viele Pilzarten gibt es ungefähr in Deutschland? | 14000 | Arten | Nur ein kleiner Teil davon ist essbar. | Fünfstellig. | Mehr als 10.000.
+Wie viele Arten Wildpflanzen gibt es ungefähr in Deutschland (Farn- und Blütenpflanzen)? | 4000 | Arten | Etwa ein Drittel davon gilt als gefährdet. | Vierstellig. | Eine runde Zahl.
+Wie viele Orchideenarten wachsen wild in Deutschland ungefähr? | 60 | Arten | Alle stehen unter Naturschutz. | Zweistellig. | Eine runde Zahl.
+Wie viele Wölfe gab es in Deutschland im Jahr 2000 (erstes Rudel seit über 100 Jahren)? | 2 | Wölfe | Ein Paar in der Lausitz – heute sind es weit über 1.000. | Einstellig. | Ein einziges Paar.
+Wie viele Naturparks gibt es ungefähr in Deutschland? | 105 | Naturparks | Dazu kommen 16 Nationalparks. | Dreistellig. | Mehr als 100.
+Wie viele Quadratkilometer groß ist der Nationalpark Schleswig-Holsteinisches Wattenmeer ungefähr? | 4400 | km² | Der größte Nationalpark Deutschlands. | Vierstellig. | Mehr als 4.000 km².
+Wie viele Glühwürmchen-Arten gibt es in Deutschland ungefähr? | 3 | Arten | Sie leuchten vor allem im Juni und Juli. | Einstellig. | Weniger als fünf.
