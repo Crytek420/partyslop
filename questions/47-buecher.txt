@@ -1,0 +1,36 @@
+# Eingebaute Fragen – Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Leseratten
+@beschreibung: Bücher, Autoren und Literatur
+@icon: 📚
+@reihenfolge: 47
+
+In welchem Jahr erschien Goethes „Faust. Der Tragödie erster Teil“? | 1808 | | Goethe arbeitete fast 60 Jahre an seinem Faust. | Anfang des 19. Jahrhunderts. | Kurz nach 1800.
+Wie alt wurde Johann Wolfgang von Goethe? | 82 | Jahre | Er starb 1832 in Weimar. | Älter als 80. | Weniger als 85.
+In welchem Jahr erschien „Die Leiden des jungen Werthers“? | 1774 | | Der Roman löste eine regelrechte Werther-Mode aus. | Im 18. Jahrhundert. | Zwei Jahre vor der US-Unabhängigkeit.
+In welchem Jahr veröffentlichten die Brüder Grimm den ersten Band ihrer Märchen? | 1812 | | Die „Kinder- und Hausmärchen“. | Anfang des 19. Jahrhunderts. | Drei Jahre vor der Schlacht von Waterloo.
+In welchem Jahr erschien „Max und Moritz“ von Wilhelm Busch? | 1865 | | Eine Bildergeschichte in sieben Streichen. | Mitte des 19. Jahrhunderts. | Sechs Jahre vor der Reichsgründung.
+Wie viele Streiche spielen Max und Moritz? | 7 | Streiche | Der letzte endet in der Mühle. | Einstellig. | Mehr als sechs.
+In welchem Jahr bekam Thomas Mann den Literaturnobelpreis? | 1929 | | Vor allem für „Die Buddenbrooks“. | Ende der 1920er. | Im Jahr des großen Börsencrashs.
+Wie viele deutschsprachige Literaturnobelpreisträger gibt es ungefähr (Stand 2025)? | 14 | Preisträger | Zuletzt Peter Handke 2019. | Zweistellig. | Mehr als zwölf.
+In welchem Jahr erschien „Die unendliche Geschichte“ von Michael Ende? | 1979 | | Das Buch ist zum Teil in roter und grüner Schrift gedruckt. | Ende der 1970er. | Ein Jahr vor 1980.
+In welchem Jahr erschien „Momo“ von Michael Ende? | 1973 | | Die grauen Herren stehlen den Menschen die Zeit. | Anfang der 1970er. | Sechs Jahre vor „Die unendliche Geschichte“.
+In welchem Jahr erschien „Pippi Langstrumpf“ zum ersten Mal? | 1945 | | Auf Schwedisch – geschrieben für Astrid Lindgrens kranke Tochter. | Im letzten Kriegsjahr. | Mitte der 1940er.
+In welchem Jahr erschien „Der Herr der Ringe“ (erster Band)? | 1954 | | Tolkien arbeitete über zwölf Jahre daran. | Mitte der 1950er. | Im Jahr des „Wunders von Bern“.
+In welchem Jahr erschien „Der kleine Prinz“? | 1943 | | Zuerst in New York – auf Englisch und Französisch. | Während des Zweiten Weltkriegs. | Zwei Jahre vor Kriegsende.
+In welchem Jahr erschien George Orwells „1984“? | 1949 | | Er schrieb es auf einer schottischen Insel. | Ende der 1940er. | Im Jahr der Gründung der Bundesrepublik.
+In welchem Jahr erschien „Don Quijote“ (erster Teil)? | 1605 | | Gilt als erster moderner Roman. | Anfang des 17. Jahrhunderts. | Kurz nach 1600.
+Wie viele „Fünf Freunde“-Bücher schrieb Enid Blyton? | 21 | Bücher | Die Reihe wurde später von anderen Autoren fortgesetzt. | Zweistellig. | Mehr als 20.
+Wie viele Bücher schrieb Enid Blyton ungefähr insgesamt? | 700 | Bücher | Eine der produktivsten Autorinnen aller Zeiten. | Dreistellig. | Eine runde Zahl.
+Wie viele Bücher hat Agatha Christie ungefähr verkauft (in Milliarden)? | 2 | Milliarden | Nur Shakespeare und die Bibel verkauften sich öfter. | Einstellig, in Milliarden. | Mehr als eine Milliarde.
+Wie viele Kriminalromane schrieb Agatha Christie ungefähr? | 66 | Romane | Dazu viele Kurzgeschichten und Theaterstücke. | Mehr als 60. | Weniger als 70.
+Wie viele Jahre lief Agatha Christies Theaterstück „Die Mausefalle“ in London ununterbrochen (bis 2020)? | 68 | Jahre | Das am längsten gespielte Theaterstück der Welt. | Mehr als 60 Jahre. | Fast 70 Jahre.
+Wie viele Bücher werden in Deutschland ungefähr pro Jahr neu veröffentlicht (Erstauflagen, in Tausend)? | 60 | Tausend | Laut Börsenverein des Deutschen Buchhandels. | Zweistellig, in Tausend. | Eine runde Zahl.
+Wie viele Besucher hat die Frankfurter Buchmesse ungefähr? | 230000 | Besucher | Die größte Buchmesse der Welt. | Sechsstellig. | Mehr als 200.000.
+Wie viele Bücher besitzt die Deutsche Nationalbibliothek ungefähr (Medien, in Millionen)? | 50 | Millionen | Von jedem deutschen Buch müssen zwei Exemplare abgegeben werden. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viele Medien besitzt die Library of Congress in Washington ungefähr (in Millionen)? | 178 | Millionen | Die größte Bibliothek der Welt. | Dreistellig. | Weniger als 200 Millionen.
+Wie viele Exemplare wurden von „Das Parfum“ ungefähr verkauft (in Millionen)? | 20 | Millionen | Patrick Süskinds Roman stand neun Jahre auf der Bestsellerliste. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viele Exemplare wurden von „Der Name der Rose“ ungefähr verkauft (in Millionen)? | 50 | Millionen | Umberto Ecos Klosterkrimi von 1980. | Zweistellig, in Millionen. | Eine runde Zahl.
+Wie viele Jahre arbeitete J. R. R. Tolkien ungefähr an „Der Herr der Ringe“? | 12 | Jahre | Von 1937 bis 1949. | Zweistellig. | Mehr als zehn.
+Wie viele Jahre alt war Mary Shelley, als sie „Frankenstein“ schrieb? | 18 | Jahre | Die Idee kam ihr bei einem Gruselwettbewerb am Genfer See. | Zweistellig. | Gerade volljährig.
+Wie viele Tage dauert die Reise in Jules Vernes berühmtem Roman um die Welt? | 80 | Tage | Phileas Fogg gewinnt seine Wette nur dank der Datumsgrenze. | Steht im Titel. | Zweistellig.
+Wie viele Meilen unter dem Meer reist Kapitän Nemo bei Jules Verne? | 20000 | Meilen | Gemeint ist die zurückgelegte Strecke, nicht die Tiefe. | Steht im Titel. | Fünfstellig.
