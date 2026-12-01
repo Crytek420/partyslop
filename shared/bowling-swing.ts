@@ -23,6 +23,18 @@
  *   (v = ω × arm: sideways speed = rate about "forward" × arm length) – its angle against the
  *   forward speed is the direction, its integral over the forward swing the sideways offset of
  *   the hand at the release. The twist of the wrist right at the release becomes spin (hook).
+ *   (Only the fallback now, see below.)
+ *
+ * Direction from positions (X0 / X1 / X2): the throw starts from a still phone (SteadyDetector:
+ * X0, velocity 0). The acceleration (gravity removed, in world coordinates x forward, y left,
+ * z up) is integrated twice. At the top of the backswing (X1: the swing turns from backwards to
+ * forwards) the hand stands still for a moment – the velocity the integration shows there is
+ * drift: it is taken as a constant sensor bias, the path is corrected and the bias is removed
+ * from then on (zero-velocity update; the same whenever the phone is still again). The throwing
+ * direction is the angle between X1→X0 (the backswing) and X1→X2 (X2 = the hand at the release),
+ * seen from above. It doesn't depend on how the phone is held. A practice swing (back, forward,
+ * not let go, back again) simply gives a new X1; X0 stays. Without a usable X1 the direction
+ * falls back to the tilt of the swing plane (gyroscope only).
  */
 
 export interface ImuSample {
@@ -54,7 +66,12 @@ export interface SwingThrow {
   backswing: number;
   /** the ball was thrown upwards (late release) – it bounces */
   loft: boolean;
+  /** how the direction was found: X0/X1/X2 positions, or the tilt of the swing plane */
+  method?: 'position' | 'plane';
 }
+
+/** A point in world coordinates (m): x forward, y left, z up – relative to X0. */
+export type Point = [number, number, number];
 
 export type SwingTiming = 'perfect' | 'good' | 'early' | 'late' | 'wayEarly' | 'wayLate';
 
@@ -73,6 +90,10 @@ export const MAX_SPEED = 9;
 export const FOLLOW_MS = 300;
 /** twist below this (rad/s) is just the natural turn of the hand */
 export const SPIN_DEADZONE = 2.5;
+/** a backswing (rad) that counts for X1 – smaller ones are wobbles */
+export const MIN_BACKSWING = 0.5;
+/** the hand must have moved this far from X1 (m, seen from above) before a direction is told */
+export const MIN_TRACE = 0.25;
 
 export function timingClass(deg: number): SwingTiming {
   const a = Math.abs(deg);
@@ -96,6 +117,7 @@ const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[
 const len = (a: V3) => Math.hypot(a[0], a[1], a[2]);
 const scale = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const norm = (a: V3): V3 => scale(a, 1 / (len(a) || 1));
 const DEG = 180 / Math.PI;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -158,6 +180,26 @@ export class SwingTracker {
   releasedAt: number | null = null;
   /** sign that makes the forward swing positive (+1: the instructed grip, swing about +x) */
   dir = 1;
+  /** gravity as this phone measures it (|a| at rest) */
+  g0: number;
+  /** the hand relative to X0 (m), its velocity and the estimated sensor bias (world) */
+  pos: Point = [0, 0, 0];
+  vel: Point = [0, 0, 0];
+  bias: Point = [0, 0, 0];
+  /** the last moment the hand stood still (X0, the phone at rest, or X1) */
+  zuptAt: number;
+  /** the top of the current backswing (null: no backswing yet since the phone was still) */
+  x1: { t: number; p: Point } | null = null;
+  /** every X1 so far (practice swings give several) */
+  x1s: { t: number; p: Point }[] = [];
+  /** highest swing angle since the last X1 / rest (to tell a real backswing) */
+  swingHigh = 0;
+  /** fastest backwards swing since the last X1 / rest (rad/s, negative) */
+  backRate = 0;
+  /** the phone is at rest (set by the ThrowSession): no integration, velocity 0 */
+  resting = false;
+  /** the hand position at every sample (X2 at the release, training records) */
+  posAt: { t: number; p: Point }[] = [];
 
   constructor(recent: ImuSample[]) {
     if (!recent.length) throw new Error('no samples');
@@ -170,9 +212,45 @@ export class SwingTracker {
     if (len(f) < 1e-3) f = sub([0, 0, -1], scale(this.up, dot([0, 0, -1], this.up)));
     this.fwd = norm(f);
     this.right = cross(this.fwd, this.up);
+    this.g0 = len(g) / Math.min(10, recent.length);
     const s0 = recent[recent.length - 1];
     this.last = s0.t;
+    this.zuptAt = s0.t;
     this.hist.push({ t: s0.t, sw: 0, sk: 0, tw: 0, ang: 0 });
+  }
+
+  /**
+   * Zero-velocity update: the hand stands still now, so the velocity is pure drift from a constant
+   * bias since the last still moment – remove it from the path (closed form: ½·b·T²) and from now on.
+   */
+  zupt(t: number) {
+    const T = (t - this.zuptAt) / 1000;
+    if (T > 0.05) {
+      for (let k = 0; k < 3; k++) {
+        const b = this.vel[k] / T;
+        this.pos[k] -= (b * T * T) / 2;
+        this.bias[k] += b;
+      }
+    }
+    this.vel = [0, 0, 0];
+    this.zuptAt = t;
+  }
+
+  /** The phone came to rest again (button still held): velocity 0, a new potential throw. */
+  rest(t: number) {
+    this.zupt(t);
+    this.resting = true;
+    // a new potential throw: X0 stays, earlier backswings don't count any more
+    this.x1 = null;
+    this.x1s = [];
+    this.swingHigh = this.hist[this.hist.length - 1].ang;
+    this.backRate = 0;
+  }
+
+  /** The phone leaves the rest: a swing may begin. */
+  unrest(t: number) {
+    this.resting = false;
+    this.zuptAt = t;
   }
 
   /** Feeds one sample. */
@@ -196,8 +274,62 @@ export class SwingTracker {
       this.right = cross(this.fwd, this.up);
     }
     const prev = this.hist[this.hist.length - 1];
-    this.hist.push({ t: s.t, sw, sk, tw: s.gy, ang: prev.ang + sw * dt });
+    const ang = prev.ang + sw * dt;
+    this.hist.push({ t: s.t, sw, sk, tw: s.gy, ang });
     if (this.hist.length > 1000) this.hist.shift();
+
+    const a: V3 = [s.ax, s.ay, s.az];
+    if (this.resting) {
+      // at rest: level the orientation softly with the measured gravity (against gyro drift)
+      const an = len(a);
+      if (an > 1) {
+        this.up = norm(add(scale(this.up, 0.95), scale(a, 0.05 / an)));
+        this.fwd = norm(sub(this.fwd, scale(this.up, dot(this.fwd, this.up))));
+        this.right = cross(this.fwd, this.up);
+      }
+      this.posAt.push({ t: s.t, p: [...this.pos] });
+      return;
+    }
+    // the hand's acceleration in the world (x forward, y left, z up), gravity and bias removed
+    const aw: Point = [dot(a, this.fwd) - this.bias[0], -dot(a, this.right) - this.bias[1], dot(a, this.up) - this.g0 - this.bias[2]];
+    for (let k = 0; k < 3; k++) {
+      this.vel[k] += aw[k] * dt;
+      this.pos[k] += this.vel[k] * dt;
+    }
+    this.posAt.push({ t: s.t, p: [...this.pos] });
+    if (this.posAt.length > 1000) this.posAt.shift();
+    // X1: the swing turns from backwards to forwards after a real backswing
+    this.swingHigh = Math.max(this.swingHigh, ang);
+    this.backRate = Math.min(this.backRate, sw);
+    if (prev.sw < 0 && sw >= 0 && this.backRate < -1 && this.swingHigh - ang > MIN_BACKSWING) {
+      this.zupt(s.t);
+      this.x1 = { t: s.t, p: [...this.pos] };
+      this.x1s.push(this.x1);
+      this.swingHigh = ang;
+      this.backRate = 0;
+    }
+  }
+
+  /** The angle (degrees, + = right) of the line X1→p against X1→X0, seen from above. */
+  static angleAt(x1: Point, p: Point): number | null {
+    const rx = -x1[0];
+    const ry = -x1[1];
+    const dx = p[0] - x1[0];
+    const dy = p[1] - x1[1];
+    if (Math.hypot(rx, ry) < 0.05 || Math.hypot(dx, dy) < MIN_TRACE) return null;
+    let a = (Math.atan2(dy, dx) - Math.atan2(ry, rx)) * DEG;
+    while (a > 180) a -= 360;
+    while (a < -180) a += 360;
+    // y points left: a positive angle turns left – a throw to the right is positive here
+    return -a;
+  }
+
+  /** How far p lies beside the line X1→X0 (m, + = right). */
+  static sideOf(x1: Point, p: Point): number {
+    const rx = -x1[0];
+    const ry = -x1[1];
+    const l = Math.hypot(rx, ry) || 1;
+    return -((rx * (p[1] - x1[1]) - ry * (p[0] - x1[0])) / l);
   }
 
   /** Where the swing is right now (for the live hint on the phone). */
@@ -228,7 +360,15 @@ export class SwingTracker {
    * plane over the last 250 ms – backswing and forward swing alike – and the sideways drift of
    * the hand since the top of the backswing. Same units as SwingThrow.angle / .offset.
    */
-  liveAim(): { angle: number; offset: number } {
+  liveAim(): { angle: number; offset: number } | null {
+    // the direction exists from the top of the backswing on (X1): X1→X0 is the reference
+    if (!this.x1) return null;
+    const a = SwingTracker.angleAt(this.x1.p, this.pos);
+    return { angle: round(clamp(a ?? 0, -45, 45), 10), offset: round(clamp(SwingTracker.sideOf(this.x1.p, this.pos), -0.4, 0.4), 1000) };
+  }
+
+  /** The old direction: tilt of the swing plane over the last 250 ms (gyroscope only). */
+  planeAim(): { angle: number; offset: number } {
     const H = this.hist;
     const now = this.last;
     const win = H.filter((h) => h.t > now - 250 && Math.abs(h.sw) > 0.5);
@@ -257,9 +397,12 @@ export class SwingTracker {
     const rel = this.releasedAt ?? this.last;
     let ri = H.findIndex((h) => h.t >= rel);
     if (ri < 0) ri = H.length - 1;
-    // top of the backswing: the lowest swing angle before the release
+    // top of the backswing: the last X1 before the release (practice swings before it don't count),
+    // without one the lowest swing angle
+    const x1 = [...this.x1s].reverse().find((x) => x.t <= rel) ?? null;
     let top = 0;
-    for (let i = 0; i <= ri; i++) if (H[i].ang < H[top].ang) top = i;
+    if (x1) top = Math.max(0, H.findIndex((h) => h.t >= x1.t));
+    else for (let i = 0; i <= ri; i++) if (H[i].ang < H[top].ang) top = i;
     // bottom of the swing: the fastest forward swing after the top (incl. the follow-through, ≤ 400 ms after the release)
     let peak = top;
     for (let i = top; i < H.length && H[i].t <= rel + 400; i++) if (H[i].sw > H[peak].sw) peak = i;
@@ -287,8 +430,16 @@ export class SwingTracker {
     const potential = 0.5 + 0.5 * Math.min(1, backswing / FULL_BACKSWING);
     speed = Math.min(speed, MAX_SPEED * potential) * timingFactor(timing);
     const cls = timingClass(timing);
-    // a bad release throws the ball off its line: early it drops and rolls off with the swing, late it slips
-    if (cls === 'early' || cls === 'late' || cls === 'wayEarly' || cls === 'wayLate') {
+    // the direction from the positions: X1→X2 against X1→X0 (X2 = the hand at the release)
+    let method: SwingThrow['method'] = 'plane';
+    const x2 = this.posAt.length ? this.posAtTime(rel) : null;
+    const posAngle = x1 && x2 ? SwingTracker.angleAt(x1.p, x2) : null;
+    if (x1 && x2 && posAngle !== null) {
+      method = 'position';
+      angle = posAngle;
+      offset = SwingTracker.sideOf(x1.p, x2);
+    } else if (cls === 'early' || cls === 'late' || cls === 'wayEarly' || cls === 'wayLate') {
+      // a bad release throws the ball off its line: early it drops and rolls off with the swing, late it slips
       angle += Math.sign(timing) * Math.min(6, (Math.abs(timing) - GOOD_DEG) / 8);
     }
     // twist right at the release (from 150 ms before to 100 ms after it)
@@ -302,6 +453,174 @@ export class SwingTracker {
       timing: round(clamp(timing, -180, 180), 10),
       backswing: Math.round(backswing),
       loft: cls === 'late' || cls === 'wayLate',
+      method,
     };
+  }
+
+  posAtTime(t: number): Point {
+    let best = this.posAt[0];
+    for (const q of this.posAt) if (q.t <= t) best = q;
+    return best.p;
+  }
+}
+
+// ------------------------------------------------------------------ rest detection
+
+/** Filter time constant and thresholds of the rest detection. */
+export const STEADY = {
+  /** low-pass time constant (s) */
+  tau: 0.1,
+  /** at rest below: |ω| (rad/s) and ||a| − g| (m/s²), filtered */
+  inGyro: 0.4,
+  inAcc: 0.6,
+  /** … for this long (ms) */
+  hold: 250,
+  /** moving again above (hysteresis) */
+  outGyro: 0.9,
+  outAcc: 1.6,
+};
+
+/**
+ * Tells whether the phone is at rest: |ω| and the deviation of |a| from gravity, both low-pass
+ * filtered, against thresholds (with a hold time to get in and hysteresis to get out). Browsers
+ * don't report "at rest" themselves – DeviceMotionEvent only has the raw values.
+ */
+export class SteadyDetector {
+  gyro = 0;
+  acc = 0;
+  steady = false;
+  since: number | null = null;
+  last: number | null = null;
+  g = G;
+
+  push(s: ImuSample): boolean {
+    const w = Math.hypot(s.gx, s.gy, s.gz);
+    const a = Math.abs(Math.hypot(s.ax, s.ay, s.az) - this.g);
+    if (this.last === null) {
+      this.gyro = w;
+      this.acc = a;
+    } else {
+      const k = 1 - Math.exp(-Math.max(0, s.t - this.last) / 1000 / STEADY.tau);
+      this.gyro += (w - this.gyro) * k;
+      this.acc += (a - this.acc) * k;
+    }
+    this.last = s.t;
+    if (this.steady) {
+      if (this.gyro > STEADY.outGyro || this.acc > STEADY.outAcc) {
+        this.steady = false;
+        this.since = null;
+      }
+    } else if (this.gyro < STEADY.inGyro && this.acc < STEADY.inAcc) {
+      this.since ??= s.t;
+      if (s.t - this.since >= STEADY.hold) this.steady = true;
+    } else this.since = null;
+    return this.steady;
+  }
+}
+
+// ------------------------------------------------------------------ one throw
+
+export type SessionState = 'settling' | 'steady' | 'swing' | 'released' | 'cancelled';
+export type SessionEvent = 'steady' | 'swing' | 'x1' | 'practice';
+
+/**
+ * One throw on the phone, from the touch to the result:
+ *
+ *   settling ─(at rest)→ steady ─(moving)→ swing ─(finger up)→ released → result
+ *                          ↑                  │
+ *                          └──(at rest again)─┘   finger up while settling/steady: cancelled
+ *
+ * X0 is where the phone first came to rest; it stays for the whole throw. Every backswing gives a
+ * new X1 (practice swings), X2 is the hand at the release. All samples are kept (training data).
+ */
+export class ThrowSession {
+  state: SessionState = 'settling';
+  detector = new SteadyDetector();
+  tracker: SwingTracker | null = null;
+  /** everything from shortly before the touch on (for training records) */
+  samples: ImuSample[];
+  pressAt: number;
+  events: { t: number; e: SessionEvent | 'press' | 'release' | 'cancel' }[] = [];
+  recent: ImuSample[] = [];
+  /** swings (backswing + forward) since X0 */
+  swings = 0;
+
+  constructor(before: ImuSample[], t: number) {
+    this.samples = before.slice(-30);
+    this.pressAt = t;
+    this.events.push({ t, e: 'press' });
+    for (const s of before.slice(-10)) {
+      this.detector.push(s);
+      this.recent.push(s);
+    }
+    // the steady state needs its hold time from the touch on
+    this.detector.since = null;
+    this.detector.steady = false;
+  }
+
+  /** Feeds a sample; returns what happened. */
+  push(s: ImuSample): SessionEvent[] {
+    const out: SessionEvent[] = [];
+    this.samples.push(s);
+    this.recent.push(s);
+    if (this.recent.length > 12) this.recent.shift();
+    const steady = this.detector.push(s);
+    if (this.state === 'settling') {
+      if (steady) {
+        this.tracker = new SwingTracker(this.recent);
+        this.tracker.resting = true;
+        this.state = 'steady';
+        out.push('steady');
+      }
+    } else if (this.state === 'steady' || this.state === 'swing' || this.state === 'released') {
+      const tr = this.tracker!;
+      const x1Before = tr.x1s.length;
+      tr.push(s);
+      if (this.state === 'steady' && !steady) {
+        tr.unrest(s.t);
+        this.state = 'swing';
+        out.push('swing');
+      } else if (this.state === 'swing' && steady) {
+        // came to rest without letting go: a practice swing (or none) – start over from here
+        if (tr.x1) out.push('practice');
+        tr.rest(s.t);
+        this.swings = 0;
+        this.state = 'steady';
+        out.push('steady');
+      } else if (tr.x1s.length > x1Before && this.state === 'swing') {
+        this.swings++;
+        // a second backswing without letting go: the first one was practice
+        if (this.swings > 1) out.push('practice');
+        out.push('x1');
+      }
+    }
+    for (const e of out) this.events.push({ t: s.t, e });
+    return out;
+  }
+
+  /** The finger lifts: a throw while swinging, otherwise nothing happens (cancelled). */
+  release(t: number): 'throw' | 'cancel' {
+    if (this.state !== 'swing' || !this.tracker) {
+      this.state = 'cancelled';
+      this.events.push({ t, e: 'cancel' });
+      return 'cancel';
+    }
+    this.state = 'released';
+    this.tracker.release(t);
+    this.events.push({ t, e: 'release' });
+    return 'throw';
+  }
+
+  get complete(): boolean {
+    return this.state === 'released' && !!this.tracker?.complete;
+  }
+
+  /** The live aiming line (null until the top of the backswing). */
+  liveAim() {
+    return this.state === 'swing' ? this.tracker?.liveAim() ?? null : null;
+  }
+
+  result(): SwingThrow | null {
+    return this.state === 'released' && this.tracker ? this.tracker.result() : null;
   }
 }
