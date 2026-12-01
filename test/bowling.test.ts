@@ -2,8 +2,9 @@
 // game over the network.
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadSamples, THROWS } from './fixtures/bowling-imu.ts';
-import { SwingTracker, ThrowSession, SteadyDetector, timingClass, motionOk, type ImuSample, type SwingThrow } from '../shared/bowling-swing.ts';
+import { loadSamples, loadTraining, THROWS, TRAINING_2026_12_01 } from './fixtures/bowling-imu.ts';
+import { SwingTracker, ThrowSession, SteadyDetector, timingClass, motionOk, defaultAxisOrder, detectAxisOrder, replayThrow, swingTilt, sampleOf, type ImuSample, type RawSample, type SwingThrow } from '../shared/bowling-swing.ts';
+import { cleanRecording } from '../server/games/bowling/training.ts';
 import { scoreCard, scoreNow, splitFrames, isSplit, aimAtPins, clampPos, spinOf, PINS, HEAD_PIN, LANE_HALF, POS_MAX } from '../shared/games/bowling.ts';
 import { launchOf, simulate, randomThrow } from '../server/games/bowling/sim.ts';
 import { startServer, setupTable, adminReq } from './helpers.ts';
@@ -275,6 +276,66 @@ test('bowling swing: letting go before the swing cancels, nothing is thrown', ()
   assert.deepEqual(session(STILL.throw1, 4800, 7300).names, ['steady', 'cancel']);
   // not even at rest yet
   assert.deepEqual(session(STILL.throw1, 4350, 7300).names, ['cancel']);
+});
+
+// ------------------------------------------------------------------ axis order (browsers)
+
+const TRAINING = loadTraining(TRAINING_2026_12_01);
+
+test('bowling axes: the guess per browser', () => {
+  const chrome = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+  assert.equal(defaultAxisOrder(chrome), 'xyz');
+  assert.equal(defaultAxisOrder('Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/25.0 Chrome/121.0 Mobile Safari/537.36'), 'xyz');
+  assert.equal(defaultAxisOrder('Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1'), 'spec');
+  assert.equal(defaultAxisOrder('Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0'), 'spec');
+  // the training data came from such a Chrome
+  assert.equal(defaultAxisOrder(TRAINING[0].ua), 'xyz');
+});
+
+test('bowling axes: the training throws (Chrome, Android) are detected as alpha = x, beta = y, gamma = z', () => {
+  assert.equal(TRAINING.length, 19);
+  const found = TRAINING.map((r) => detectAxisOrder(r.raw).order);
+  // never the wrong one; undecided only when the phone was held at an angle
+  assert.ok(!found.includes('spec'), JSON.stringify(found));
+  assert.ok(found.filter((o) => o === 'xyz').length >= 15, JSON.stringify(found));
+});
+
+test('bowling axes: a browser that follows the spec is detected as such (the Pixel recording)', () => {
+  const S = loadSamples();
+  for (const th of THROWS) {
+    const raw: RawSample[] = S.filter((x) => x.t > th.press - 500 && x.t < th.end).map((x) => ({ t: x.t, alpha: x.gz, beta: x.gx, gamma: x.gy, ax: x.ax, ay: x.ay, az: x.az }));
+    assert.equal(detectAxisOrder(raw).order, 'spec', th.name);
+  }
+});
+
+test('bowling axes: with the right order the training throws are real swings', () => {
+  const swings = TRAINING.flatMap((r) => {
+    if (r.release === null) return [];
+    const right = replayThrow(r.raw, 'xyz', 0, r.release);
+    const wrong = replayThrow(r.raw, 'spec', 0, r.release);
+    return right ? [{ right: right.result, wrong: wrong?.result ?? null, tilt: swingTilt(r.raw.map((x) => sampleOf(x, 'xyz'))) }] : [];
+  });
+  assert.ok(swings.length >= 18, `${swings.length}`);
+  const median = (v: number[]) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)];
+  // a level swing axis, a real backswing, the direction from the positions
+  assert.ok(swings.every((x) => x.tilt === null || x.tilt < 0.45), JSON.stringify(swings.map((x) => x.tilt)));
+  assert.ok(median(swings.map((x) => x.right.backswing)) > 80, `backswing ${median(swings.map((x) => x.right.backswing))}`);
+  assert.ok(median(swings.map((x) => x.right.speed)) > 3, `speed ${median(swings.map((x) => x.right.speed))}`);
+  assert.ok(swings.filter((x) => x.right.method === 'position').length >= 17);
+  assert.ok(swings.every((x) => Math.abs(x.right.angle) <= 25), JSON.stringify(swings.map((x) => x.right.angle)));
+  // with the spec order (as it was played) much less of a swing
+  const wrong = swings.flatMap((x) => (x.wrong ? [x.wrong.backswing] : []));
+  assert.ok(median(wrong) < median(swings.map((x) => x.right.backswing)) * 0.6, `wrong order: ${median(wrong)}`);
+});
+
+test('bowling axes: recordings keep the raw rotation (v2) and the order the phone used', () => {
+  const rec = cleanRecording({ v: 2, order: 'xyz', tilt: { spec: 0.8, xyz: 0.2 }, interval: 16.7, samples: [[0, 0.1, 0.2, 0.3, 0, 9.8, 0], [17, 0.1, 0.2, 0.3, 0, 9.8, 0]], events: [], x1s: [], x2: null });
+  assert.equal(rec?.v, 2);
+  assert.equal(rec?.order, 'xyz');
+  assert.deepEqual(rec?.tilt, { spec: 0.8, xyz: 0.2 });
+  assert.equal(cleanRecording({ v: 2, order: 'zyx', samples: [[0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0]] })?.order, undefined, 'unknown order dropped');
+  // the v1 recordings stay readable
+  assert.equal(cleanRecording({ samples: [[0, 0, 0, 0, 0, 9.8, 0], [17, 0, 0, 0, 0, 9.8, 0]] })?.v, 1);
 });
 
 test('bowling swing: a practice swing without letting go – X0 stays, X1 starts again', () => {

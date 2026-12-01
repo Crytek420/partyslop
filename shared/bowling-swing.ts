@@ -48,6 +48,8 @@ export interface ImuSample {
   ax: number;
   ay: number;
   az: number;
+  /** the browser's rotationRate (alpha, beta, gamma in rad/s) before it was assigned to axes */
+  raw?: [number, number, number];
 }
 
 /** What the phone sends when the ball leaves the hand. */
@@ -627,4 +629,103 @@ export class ThrowSession {
   result(): SwingThrow | null {
     return this.state === 'released' && this.tracker ? this.tracker.result() : null;
   }
+}
+
+// ------------------------------------------------------------------ axis order of rotationRate
+
+/**
+ * Browsers disagree which DeviceMotionEvent.rotationRate value belongs to which phone axis.
+ * The spec: alpha = z, beta = x, gamma = y ('spec'). Chrome on Android reports alpha = x,
+ * beta = y, gamma = z ('xyz' – found in the training data of 2026-12-01: with the spec order the
+ * swing axis pointed upwards, which no arm swing does). The phone starts with a guess per browser
+ * and checks every throw with `detectAxisOrder` (see client/js/common/motion.ts).
+ */
+export const AXIS_ORDERS = ['spec', 'xyz'] as const;
+export type AxisOrder = (typeof AXIS_ORDERS)[number];
+
+/** The guess before the first throw: Chromium browsers on Android use 'xyz', the others the spec. */
+export function defaultAxisOrder(ua: string): AxisOrder {
+  return /Android/i.test(ua) && /Chrome|Chromium|SamsungBrowser|EdgA|OPR|YaBrowser/i.test(ua) && !/Firefox/i.test(ua) ? 'xyz' : 'spec';
+}
+
+/** rotationRate (rad/s, as the browser reports alpha, beta, gamma) → rotation about the phone's x, y, z. */
+export function rotationOf(order: AxisOrder, alpha: number, beta: number, gamma: number): [number, number, number] {
+  return order === 'xyz' ? [alpha, beta, gamma] : [beta, gamma, alpha];
+}
+
+/** A sample as the browser delivered it (rotation in rad/s, not yet assigned to axes). */
+export interface RawSample {
+  t: number;
+  alpha: number;
+  beta: number;
+  gamma: number;
+  ax: number;
+  ay: number;
+  az: number;
+}
+
+export function sampleOf(r: RawSample, order: AxisOrder): ImuSample {
+  const [gx, gy, gz] = rotationOf(order, r.alpha, r.beta, r.gamma);
+  return { t: r.t, gx, gy, gz, ax: r.ax, ay: r.ay, az: r.az, raw: [r.alpha, r.beta, r.gamma] };
+}
+
+/**
+ * How far the rotation axis of the fast part of a swing leans out of the horizontal: 0 = level
+ * (an arm swing), 1 = vertical. With the wrong axis order the "swing" turns about a steep axis.
+ * null: no swing in the samples.
+ */
+export function swingTilt(samples: ImuSample[]): number | null {
+  if (samples.length < 20) return null;
+  // the orientation starts where the phone is calmest
+  let start = 0;
+  let best = Infinity;
+  for (let i = 0; i + 10 <= Math.min(samples.length, 120); i++) {
+    const w = samples.slice(i, i + 10).reduce((a, s) => a + Math.hypot(s.gx, s.gy, s.gz), 0);
+    if (w < best) {
+      best = w;
+      start = i;
+    }
+  }
+  const tr = new SwingTracker(samples.slice(start, start + 10));
+  let sum = 0;
+  let n = 0;
+  for (const s of samples.slice(start + 10)) {
+    tr.push(s);
+    const w = Math.hypot(s.gx, s.gy, s.gz);
+    if (w < 3) continue;
+    sum += Math.abs(dot([s.gx, s.gy, s.gz], tr.up)) / w;
+    n++;
+  }
+  return n >= 5 ? sum / n : null;
+}
+
+/**
+ * Which axis order fits the recorded throw: the one whose swing axis is level. null when there
+ * was no real swing or both fit about the same (then nothing changes).
+ */
+export function detectAxisOrder(raw: RawSample[]): { order: AxisOrder | null; tilt: Record<AxisOrder, number | null> } {
+  const tilt = Object.fromEntries(AXIS_ORDERS.map((o) => [o, swingTilt(raw.map((r) => sampleOf(r, o)))])) as Record<AxisOrder, number | null>;
+  const [a, b] = [tilt.spec, tilt.xyz];
+  if (a === null || b === null || Math.abs(a - b) < 0.15) return { order: null, tilt };
+  return { order: a < b ? 'spec' : 'xyz', tilt };
+}
+
+/** Recomputes a throw from its raw samples with an axis order (touch at `pressAt`, let go at `releaseAt`). */
+export function replayThrow(raw: RawSample[], order: AxisOrder, pressAt: number, releaseAt: number): { result: SwingThrow; session: ThrowSession } | null {
+  const S = raw.map((r) => sampleOf(r, order));
+  const before = S.filter((s) => s.t <= pressAt);
+  const ses = new ThrowSession(before.length ? before : S.slice(0, 1), pressAt);
+  let released = false;
+  for (const s of S) {
+    if (s.t <= pressAt) continue;
+    if (!released && s.t >= releaseAt) {
+      released = true;
+      if (ses.release(s.t) === 'cancel') return null;
+    }
+    ses.push(s);
+    if (ses.complete) break;
+  }
+  if (!released && ses.release(releaseAt) === 'cancel') return null;
+  const result = ses.result();
+  return result ? { result, session: ses } : null;
 }

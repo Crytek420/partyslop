@@ -61,7 +61,13 @@ export function cleanRecording(raw: unknown): TrainingRecording | null {
     return num(q?.t) !== null && p ? [{ t: q.t as number, p }] : [];
   });
   const ua = typeof r.ua === 'string' ? r.ua.slice(0, 300) : '';
-  return { v: 1, interval: num(r.interval) ?? 0, samples, events, x1s, x2: point(r.x2), ua };
+  const rec: TrainingRecording = { v: r.v === 2 ? 2 : 1, interval: num(r.interval) ?? 0, samples, events, x1s, x2: point(r.x2), ua };
+  if (r.v === 2) {
+    if (r.order === 'spec' || r.order === 'xyz') rec.order = r.order;
+    const tilt = r.tilt as Record<string, unknown> | undefined;
+    if (tilt && typeof tilt === 'object') rec.tilt = { spec: num(tilt.spec), xyz: num(tilt.xyz) };
+  }
+  return rec;
 }
 
 /** Writes atomically (temp file + rename): the admin page never reads a half-written file. */

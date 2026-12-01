@@ -4,7 +4,7 @@
  * (server/games/bowling/sim.ts) and replayed on the TV from the recorded frames.
  */
 import type { Pose } from '../items.ts';
-import type { SwingThrow } from '../bowling-swing.ts';
+import type { AxisOrder, SwingThrow } from '../bowling-swing.ts';
 
 // ------------------------------------------------------------------ lane (metres, real sizes)
 
@@ -225,10 +225,16 @@ export interface TrainingLabel {
 
 /**
  * The raw data of one throw (training mode), sent by the phone with the throw. Times in ms from
- * the touch. samples: [t, gx, gy, gz, ax, ay, az] (rad/s, m/s² incl. gravity, phone axes).
+ * the touch, acceleration in m/s² incl. gravity.
+ * - v1: samples [t, gx, gy, gz, ax, ay, az] – rotation already assigned to the phone axes in the
+ *   spec order (gx = beta, gy = gamma, gz = alpha; wrong on Chrome for Android)
+ * - v2: samples [t, alpha, beta, gamma, ax, ay, az] – rotation (rad/s) as the browser reported it;
+ *   `order` is the axis order the phone used, `tilt` its check (see detectAxisOrder)
  */
 export interface TrainingRecording {
-  v: 1;
+  v: 1 | 2;
+  order?: AxisOrder;
+  tilt?: Partial<Record<AxisOrder, number | null>>;
   /** median ms between sensor samples */
   interval: number;
   samples: number[][];

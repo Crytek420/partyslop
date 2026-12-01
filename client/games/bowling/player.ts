@@ -1,7 +1,7 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro, timerBar } from '/js/common/ui.js';
-import { motionState, motionStream, onMotionChange, probeMotion, requestMotion } from '/js/common/motion.js';
-import { ThrowSession, timingClass, FOLLOW_MS, type ImuSample, type SwingThrow } from '/shared/bowling-swing.js';
+import { axisOrder, motionState, motionStream, onMotionChange, probeMotion, requestMotion, setAxisOrder } from '/js/common/motion.js';
+import { ThrowSession, detectAxisOrder, replayThrow, timingClass, FOLLOW_MS, type AxisOrder, type ImuSample, type RawSample, type SwingThrow } from '/shared/bowling-swing.js';
 import { PINS, POS_MAX, POS_STEP, RECORDING_MAX_SAMPLES, clampPos, type TrainingLabel, type TrainingRecording } from '/shared/games/bowling.js';
 import type { PlayerApi } from '/js/common/api.js';
 import type { BowlingCard, BowlingMsg, BowlingPlayerView, BowlingTypes } from '/shared/games/bowling.js';
@@ -81,16 +81,22 @@ function wait(root: HTMLElement, d: V<'wait'>, api: Api) {
 // ------------------------------------------------------------------ aiming and throwing
 
 /** The raw data of a throw for the training mode (times relative to the touch, rounded). */
-function recording(ses: ThrowSession): TrainingRecording {
+function recording(ses: ThrowSession, order: AxisOrder, check: ReturnType<typeof detectAxisOrder>): TrainingRecording {
   const t0 = ses.pressAt;
   const r = (v: number, k = 1e4) => Math.round(v * k) / k;
   const gaps = ses.samples.slice(1).map((x, i) => x.t - ses.samples[i].t).sort((a, b) => a - b);
   const tr = ses.tracker;
   const rel = tr?.releasedAt ?? null;
   return {
-    v: 1,
+    // v2: the rotation as the browser reported it (alpha, beta, gamma) – reprocessable with any axis order
+    v: 2,
+    order,
+    tilt: check.tilt,
     interval: gaps.length ? r(gaps[Math.floor(gaps.length / 2)], 100) : 0,
-    samples: ses.samples.slice(-RECORDING_MAX_SAMPLES).map((x) => [r(x.t - t0, 10), r(x.gx), r(x.gy), r(x.gz), r(x.ax), r(x.ay), r(x.az)]),
+    samples: ses.samples.slice(-RECORDING_MAX_SAMPLES).map((x) => {
+      const [a, b, g] = x.raw ?? [x.gz, x.gx, x.gy];
+      return [r(x.t - t0, 10), r(a), r(b), r(g), r(x.ax), r(x.ay), r(x.az)];
+    }),
     events: ses.events.map((e) => ({ t: r(e.t - t0, 10), e: e.e })),
     x1s: (tr?.x1s || []).map((x) => ({ t: r(x.t - t0, 10), p: x.p.map((v) => r(v, 1000)) })),
     x2: tr && rel !== null ? tr.posAtTime(rel).map((v) => r(v, 1000)) : null,
@@ -241,14 +247,29 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
     };
     const finish = () => {
       if (!ses || thrown || ses.state !== 'released') return;
-      const r = ses.result();
+      let r = ses.result();
+      // check the axis order with this throw: the swing axis must be level. If the other order
+      // fits clearly better, this throw is computed again with it and the phone keeps it.
+      let order = axisOrder();
+      let used = ses;
+      const raw: RawSample[] = ses.samples.filter((x) => x.raw).map((x) => ({ t: x.t, alpha: x.raw![0], beta: x.raw![1], gamma: x.raw![2], ax: x.ax, ay: x.ay, az: x.az }));
+      const check = detectAxisOrder(raw);
+      if (check.order && check.order !== order && ses.tracker?.releasedAt != null) {
+        const again = replayThrow(raw, check.order, ses.pressAt, ses.tracker.releasedAt);
+        if (again) {
+          r = again.result;
+          used = again.session;
+        }
+        order = check.order;
+        setAxisOrder(check.order);
+      }
       if (!r || (r.backswing < 15 && r.speed < 1)) {
         ses = null;
         send({ a: 'cancel' });
         setStatus(t('bowling.player.noSwing'), 'err');
         return;
       }
-      throwIt(r, false, training ? recording(ses) : undefined);
+      throwIt(r, false, training ? recording(used, order, check) : undefined);
     };
     circle.addEventListener('touchstart', down, { passive: false });
     circle.addEventListener('touchend', up, { passive: false });

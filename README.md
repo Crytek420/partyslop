@@ -381,6 +381,10 @@ correction whenever the hand stops: at rest and at the top of the backswing X1);
 the angle between X1→X0 and X1→X2 (X2 = the hand at the release), the red line on the TV shows
 it live from X1 on. Details in [`shared/bowling-swing.ts`](shared/bowling-swing.ts).
 
+Browsers disagree which `rotationRate` value belongs to which phone axis (the spec: alpha = z;
+Chrome on Android: alpha = x). The phone starts with a guess per browser and checks every throw
+– only the right order gives a level swing axis – and keeps a better fit for the next throws.
+
 Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country borders
 (public domain, via the `world-atlas` package) and cached in `/data/cache/maps`.
 

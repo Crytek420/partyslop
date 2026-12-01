@@ -7,7 +7,7 @@
  * - browsers only deliver the sensors on secure pages (HTTPS) → 'insecure'
  * - desktops and phones without a gyroscope → 'none'
  */
-import { motionOk, type ImuSample, type MotionProbe } from '/shared/bowling-swing.js';
+import { motionOk, sampleOf, defaultAxisOrder, AXIS_ORDERS, type AxisOrder, type ImuSample, type MotionProbe } from '/shared/bowling-swing.js';
 import type { MotionState } from '/shared/protocol.js';
 
 type PermissionApi = { requestPermission?: () => Promise<'granted' | 'denied'> };
@@ -31,12 +31,41 @@ export function onMotionChange(fn: (s: MotionState) => void): () => void {
   return () => listeners.delete(fn);
 }
 
-/** DeviceMotionEvent → sample (rotation rate deg/s → rad/s: beta = x, gamma = y, alpha = z). */
+// ------------------------------------------------------------------ axis order
+// Browsers disagree which rotationRate value is which phone axis (see AxisOrder in
+// shared/bowling-swing.ts). Start with a guess per browser; every throw checks it
+// (detectAxisOrder) and a better fit is remembered on this device.
+
+const ORDER_KEY = 'pp_axis_order';
+
+let order: AxisOrder = (() => {
+  try {
+    const v = localStorage.getItem(ORDER_KEY);
+    if (v && (AXIS_ORDERS as readonly string[]).includes(v)) return v as AxisOrder;
+  } catch {
+    // no storage (private mode): the guess
+  }
+  return defaultAxisOrder(navigator.userAgent);
+})();
+
+export const axisOrder = () => order;
+
+/** A throw showed that the other order fits this phone: use it from now on. */
+export function setAxisOrder(o: AxisOrder) {
+  order = o;
+  try {
+    localStorage.setItem(ORDER_KEY, o);
+  } catch {
+    // remembered for this page only
+  }
+}
+
+/** DeviceMotionEvent → sample (rotation rate deg/s → rad/s, assigned to the phone axes by the current order). */
 export function toSample(e: DeviceMotionEvent): ImuSample | null {
   const r = e.rotationRate;
   const a = e.accelerationIncludingGravity;
   if (!r || !a || r.alpha == null || r.beta == null || r.gamma == null || a.x == null || a.y == null || a.z == null) return null;
-  return { t: e.timeStamp || performance.now(), gx: r.beta * D2R, gy: r.gamma * D2R, gz: r.alpha * D2R, ax: a.x, ay: a.y, az: a.z };
+  return sampleOf({ t: e.timeStamp || performance.now(), alpha: r.alpha * D2R, beta: r.beta * D2R, gamma: r.gamma * D2R, ax: a.x, ay: a.y, az: a.z }, order);
 }
 
 /** Listens to the sensors; returns the function that stops it. */
