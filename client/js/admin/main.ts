@@ -29,6 +29,7 @@ const statusEl = h('div.err');
 const lobbiesEl = h('div.admin-lobbies');
 const profilesEl = h('div.admin-profiles');
 const discordEl = h('div.admin-discord');
+const trainingEl = h('div.admin-training-box');
 
 // ------------------------------------------------------------- new VIP
 const nameIn = h('input.input', { maxlength: '20', placeholder: t('admin.name'), autocomplete: 'off' });
@@ -56,6 +57,7 @@ app.append(
   statusEl,
   h('section.panel', h('h2', emojiImg('📺', 22), ` ${t('admin.lobbies')}`), lobbiesEl),
   h('section.panel', h('h2', emojiImg('📣', 22), ` ${t('discord.admin.title')}`), discordEl),
+  h('section.panel', h('h2', emojiImg('🎳', 22), ` ${t('admin.training.title')}`), trainingEl),
   h('section.panel',
     h('h2', emojiImg('👥', 22), ` ${t('admin.profiles')}`),
     h('div.muted.admin-hint', emojiImg('⭐', 16), ` ${t('admin.vipHint')}`),
@@ -206,8 +208,39 @@ function renderProfiles(list: AdminProfile[]) {
 let editing = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
+/** Bowling training data: how many throws, download all, the latest ones. */
+interface TrainingRow { file: string; at: string; player: string; target: string | null; label: { dir?: string; timing?: string } | null; angle: number; method: string; knocked: number; samples: number }
+async function renderTraining() {
+  try {
+    const res = await fetch('/api/admin/bowling-training', { cache: 'no-store' });
+    if (!res.ok) return;
+    const { throws } = (await res.json()) as { throws: TrainingRow[] };
+    const el = clear(trainingEl);
+    el.append(h('div.muted.admin-hint', t('admin.training.hint')));
+    if (!throws.length) {
+      el.append(h('div.muted', t('admin.training.none')));
+      return;
+    }
+    el.append(h('div.row.wrap',
+      h('b', t('admin.training.count', { n: throws.length, labelled: throws.filter((x) => x.label && (x.label.dir || x.label.timing)).length })),
+      h('a.btn.small.yellow', { href: '/api/admin/bowling-training/export', download: '' }, emojiImg('💾', 16), ` ${t('admin.training.download')}`)));
+    el.append(h('table.admin-training',
+      h('tr', ['when', 'player', 'target', 'measured', 'label', 'pins'].map((k) => h('th', t(`admin.training.col.${k}`)))),
+      throws.slice(0, 15).map((x) => h('tr',
+        h('td', new Date(x.at).toLocaleString()),
+        h('td', x.player),
+        h('td', x.target || '–'),
+        h('td', `${x.angle}° (${x.method})`),
+        h('td', [x.label?.dir, x.label?.timing].filter(Boolean).join(' · ') || '–'),
+        h('td', String(x.knocked))))));
+  } catch {
+    // the server is gone – the overview says so
+  }
+}
+
 async function refresh() {
   clearTimeout(timer);
+  renderTraining();
   try {
     const res = await fetch('/api/admin/overview', { cache: 'no-store' });
     if (!res.ok) throw new Error(String(res.status));

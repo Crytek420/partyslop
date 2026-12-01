@@ -4,7 +4,9 @@
   "settings": {
     "frames": "Frames",
     "throwTime": "Zeit pro Wurf",
-    "how": "Das Handy ist die Kugel: aufrecht in die Wurfhand, roten Kreis gedrückt halten, ausholen, nach vorne schwingen und loslassen, wenn der Arm senkrecht nach unten zeigt. Drehen des Handgelenks gibt Effet."
+    "how": "Das Handy ist die Kugel: aufrecht in die Wurfhand, roten Kreis gedrückt halten, ausholen, nach vorne schwingen und loslassen, wenn der Arm senkrecht nach unten zeigt. Drehen des Handgelenks gibt Effet.",
+    "training": "Trainingsmodus (Wurfdaten sammeln)",
+    "trainingInfo": "Trainingsmodus: Jeder Wurf bekommt ein Ziel (gerade, links, rechts, mit Drall). Die Handys speichern die rohen Sensordaten jedes Wurfs auf dem Server, danach sagt der Spieler, wie sich der Wurf angefühlt hat. Download auf der Admin-Seite."
   },
   "noHttps": "Bewegungssensoren gibt es auf vielen Handys (iPhone, neuere Chrome-Versionen) nur über HTTPS. Ohne HTTPS spielen diese Spieler im Wisch-Modus.",
   "intro": {
@@ -25,7 +27,8 @@
     "roll": "Wurf {n}",
     "holding": "holt aus …",
     "auto": "Zeit um – automatisch geworfen",
-    "done": "Spiel vorbei!"
+    "done": "Spiel vorbei!",
+    "ready": "bereit"
   },
   "effect": {
     "strike": "STRIKE!",
@@ -77,7 +80,12 @@
     },
     "swipe": "Wisch-Modus: Wisch nach oben, um die Kugel zu werfen. Schneller = mehr Kraft, eine Kurve am Ende gibt Effet.",
     "left": "Startposition nach links",
-    "right": "Startposition nach rechts"
+    "right": "Startposition nach rechts",
+    "settle": "Ruhig halten …",
+    "ready": "Bereit! Jetzt ausholen",
+    "practice": "Probeschwung – nochmal ausholen und loslassen, oder ruhig halten",
+    "cancelled": "Abgebrochen – nicht geworfen",
+    "notReady": "Erst ruhig halten, bis der Kreis grün ist"
   },
   "stats": {
     "played": "Bowling gespielt",
@@ -102,6 +110,36 @@
     "gutter_king": {
       "name": "Rinnenkönig",
       "desc": "Dreimal in einem Spiel in die Rinne geworfen."
+    }
+  },
+  "training": {
+    "title": "Training",
+    "target": {
+      "straight": "gerade auf den Kopfpin",
+      "left": "leicht nach links",
+      "right": "leicht nach rechts",
+      "hookLeft": "gerade, mit Drall nach links",
+      "hookRight": "gerade, mit Drall nach rechts"
+    },
+    "goal": "🎯 Ziel: {target}",
+    "howDir": "Wohin ist dein Wurf gegangen?",
+    "howTiming": "Wann hast du losgelassen?",
+    "dir": {
+      "left": "◀ links",
+      "straight": "gerade",
+      "right": "rechts ▶"
+    },
+    "timing": {
+      "early": "zu früh",
+      "good": "gut",
+      "late": "zu spät"
+    },
+    "thanks": "Danke – gespeichert!",
+    "measured": "Gemessen: {angle}° ({method})",
+    "plane": "Schwungebene: {angle}°",
+    "method": {
+      "position": "Positionen",
+      "plane": "Schwungebene"
     }
   }
 }

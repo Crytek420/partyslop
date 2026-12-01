@@ -90,3 +90,17 @@
 .bw-poslane { position: relative; flex: 1; height: 26px; background: #3c1d64; border-left: 3px solid #ff3fa4; border-right: 3px solid #ff3fa4; box-shadow: inset 0 0 0 1px #3ef2ff; }
 .bw-posmid { position: absolute; left: 50%; top: 3px; bottom: 3px; width: 1px; background: rgba(255, 225, 77, .5); }
 .bw-posmark { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #ff3b4f; box-shadow: 0 0 8px #ff3b4f; transition: left .12s; }
+
+/* the circle while pressed: yellow = hold still, green = ready (X0), cyan = swinging */
+.bw-circle.settling { box-shadow: 0 0 0 6px #ffe14d, 0 0 40px rgba(255, 225, 77, .8); animation: bw-settle .5s ease-in-out infinite alternate; }
+.bw-circle.steady { background: radial-gradient(circle at 35% 30%, #8dffa0, #22c04a 55%, #0b6b25); box-shadow: 0 0 0 6px #0b3a18, 0 0 50px rgba(93, 255, 122, .9); }
+.bw-circle.swinging { box-shadow: 0 0 0 6px #3ef2ff, 0 0 50px rgba(62, 242, 255, .8); }
+@keyframes bw-settle { from { transform: scale(.92); } to { transform: scale(.97); } }
+
+/* training mode */
+.bw-target { margin-top: 4px; padding: 4px 10px; border: 2px dashed #ffe14d; color: #ffe14d; font-size: 14px; }
+.bw-labels { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 360px; }
+.bw-labelrow { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.bw-thanks { color: #5dff7a; }
+.chip.bw-ready { background: #22c04a; color: #06210e; }
+.chip.bw-target { border: 1px dashed #ffe14d; color: #ffe14d; }

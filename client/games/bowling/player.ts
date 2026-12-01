@@ -1,8 +1,8 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro, timerBar } from '/js/common/ui.js';
 import { motionState, motionStream, onMotionChange, probeMotion, requestMotion } from '/js/common/motion.js';
-import { SwingTracker, timingClass, FOLLOW_MS, type ImuSample, type SwingThrow } from '/shared/bowling-swing.js';
-import { PINS, POS_MAX, POS_STEP, clampPos } from '/shared/games/bowling.js';
+import { ThrowSession, timingClass, FOLLOW_MS, type ImuSample, type SwingThrow } from '/shared/bowling-swing.js';
+import { PINS, POS_MAX, POS_STEP, RECORDING_MAX_SAMPLES, clampPos, type TrainingLabel, type TrainingRecording } from '/shared/games/bowling.js';
 import type { PlayerApi } from '/js/common/api.js';
 import type { BowlingCard, BowlingMsg, BowlingPlayerView, BowlingTypes } from '/shared/games/bowling.js';
 
@@ -80,6 +80,24 @@ function wait(root: HTMLElement, d: V<'wait'>, api: Api) {
 
 // ------------------------------------------------------------------ aiming and throwing
 
+/** The raw data of a throw for the training mode (times relative to the touch, rounded). */
+function recording(ses: ThrowSession): TrainingRecording {
+  const t0 = ses.pressAt;
+  const r = (v: number, k = 1e4) => Math.round(v * k) / k;
+  const gaps = ses.samples.slice(1).map((x, i) => x.t - ses.samples[i].t).sort((a, b) => a - b);
+  const tr = ses.tracker;
+  const rel = tr?.releasedAt ?? null;
+  return {
+    v: 1,
+    interval: gaps.length ? r(gaps[Math.floor(gaps.length / 2)], 100) : 0,
+    samples: ses.samples.slice(-RECORDING_MAX_SAMPLES).map((x) => [r(x.t - t0, 10), r(x.gx), r(x.gy), r(x.gz), r(x.ax), r(x.ay), r(x.az)]),
+    events: ses.events.map((e) => ({ t: r(e.t - t0, 10), e: e.e })),
+    x1s: (tr?.x1s || []).map((x) => ({ t: r(x.t - t0, 10), p: x.p.map((v) => r(v, 1000)) })),
+    x2: tr && rel !== null ? tr.posAtTime(rel).map((v) => r(v, 1000)) : null,
+    ua: navigator.userAgent,
+  };
+}
+
 function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
   const { t, vibrate } = api;
   const send = (m: BowlingMsg) => api.send(m);
@@ -115,6 +133,9 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
 
   let thrown = false;
   let cleanup: () => void = () => {};
+  // training mode: the target of this throw, the raw data goes with it
+  const training = !!d.target;
+  if (d.target) root.querySelector('.bw-top')?.append(h('div.bw-target', t('bowling.training.goal', { target: t(`bowling.training.target.${d.target}`) })));
   const setStatus = (text: string, cls = '') => {
     status.className = `bw-status ${cls}`;
     status.textContent = text;
@@ -138,61 +159,80 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
   };
   const offState = onMotionChange(() => setup());
 
-  /** The real thing: hold the circle, swing, let go at the bottom. */
+  /**
+   * The real thing: press the circle and hold the phone still until it turns green (X0), swing
+   * back and forward, let go at the bottom. Letting go before the swing cancels; a swing without
+   * letting go is a practice swing (the next backswing counts).
+   */
   function motionMode(): () => void {
     pad.classList.remove('swipe');
     setStatus(t('bowling.player.hold'));
     const recent: ImuSample[] = [];
-    let tracker: SwingTracker | null = null;
+    let ses: ThrowSession | null = null;
     let lastArm = 0;
-    let lastStage = '';
-    const stop = motionStream((s) => {
-      recent.push(s);
+    const setCircle = (state: 'idle' | 'settling' | 'steady' | 'swing') => {
+      circle.classList.toggle('held', state !== 'idle');
+      circle.classList.toggle('settling', state === 'settling');
+      circle.classList.toggle('steady', state === 'steady');
+      circle.classList.toggle('swinging', state === 'swing');
+    };
+    const stop = motionStream((x) => {
+      recent.push(x);
       if (recent.length > 30) recent.shift();
-      if (!tracker) return;
-      tracker.push(s);
-      if (tracker.releasedAt === null) {
-        if (s.t - lastArm > 70) {
-          lastArm = s.t;
-          // the arm and the current direction: the TV shows the aiming line live
-          const aimNow = tracker.liveAim();
-          send({ a: 'arm', ang: tracker.armAngle, dir: aimNow.angle, off: aimNow.offset });
+      if (!ses) return;
+      // a long hold must not fill the memory: keep the last ~25 s
+      if (ses.samples.length > RECORDING_MAX_SAMPLES - 100) ses.samples.splice(0, 200);
+      const events = ses.push(x);
+      for (const e of events) {
+        if (e === 'steady') {
+          setCircle('steady');
+          setStatus(t('bowling.player.ready'), 'go');
+          vibrate(40);
+          send({ a: 'steady', on: true });
+        } else if (e === 'swing') {
+          setCircle('swing');
+          setStatus(t('bowling.player.back'), 'live');
+          send({ a: 'steady', on: false });
+        } else if (e === 'practice') {
+          setStatus(t('bowling.player.practice'), 'live');
+          vibrate([20, 40, 20]);
+        } else if (e === 'x1') {
+          setStatus(t('bowling.player.release'), 'go');
+          vibrate(15);
         }
-        const st = tracker.stage;
-        if (st !== lastStage) {
-          lastStage = st;
-          if (st === 'back') setStatus(t('bowling.player.back'), 'live');
-          if (st === 'forward') {
-            setStatus(t('bowling.player.release'), 'go');
-            vibrate(15);
-          }
-        }
-      } else if (tracker.complete) finish();
+      }
+      if (ses.state === 'swing' && x.t - lastArm > 70) {
+        lastArm = x.t;
+        // the arm and the current direction (null until the top of the backswing)
+        const aimNow = ses.liveAim();
+        send({ a: 'arm', ang: ses.tracker!.armAngle, dir: aimNow ? aimNow.angle : null, off: aimNow ? aimNow.offset : null });
+      }
+      if (ses.complete) finish();
     });
 
     const down = (e: Event) => {
       e.preventDefault();
-      if (thrown || tracker || !recent.length) return;
-      tracker = new SwingTracker(recent);
-      lastStage = 'ready';
-      circle.classList.add('held');
-      vibrate(30);
+      if (thrown || ses || !recent.length) return;
+      ses = new ThrowSession(recent, recent[recent.length - 1].t);
+      setCircle('settling');
+      vibrate(20);
       send({ a: 'hold' });
-      setStatus(t('bowling.player.back'), 'live');
+      setStatus(t('bowling.player.settle'), 'live');
     };
     const up = (e: Event) => {
       e.preventDefault();
-      if (!tracker || tracker.releasedAt !== null) return;
-      circle.classList.remove('held');
-      // no swing at all: start again
-      if (tracker.stage === 'ready') {
-        tracker = null;
+      if (!ses || ses.state === 'released') return;
+      const state = ses.state;
+      const what = ses.release(recent[recent.length - 1]?.t ?? performance.now());
+      setCircle('idle');
+      if (what === 'cancel') {
+        // let go before the swing: nothing thrown, press again
+        ses = null;
         send({ a: 'cancel' });
-        setStatus(t('bowling.player.noSwing'), 'err');
+        setStatus(t(state === 'settling' ? 'bowling.player.notReady' : 'bowling.player.cancelled'), 'err');
         vibrate([40, 30, 40]);
         return;
       }
-      tracker.release();
       send({ a: 'release' });
       vibrate(60);
       setStatus(t('bowling.player.measuring'), 'live');
@@ -200,15 +240,15 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
       setTimeout(() => finish(), FOLLOW_MS + 400);
     };
     const finish = () => {
-      if (!tracker || thrown) return;
-      const r = tracker.result();
-      if (r.backswing < 15 && r.speed < 1) {
-        tracker = null;
+      if (!ses || thrown || ses.state !== 'released') return;
+      const r = ses.result();
+      if (!r || (r.backswing < 15 && r.speed < 1)) {
+        ses = null;
         send({ a: 'cancel' });
         setStatus(t('bowling.player.noSwing'), 'err');
         return;
       }
-      throwIt(r, false);
+      throwIt(r, false, training ? recording(ses) : undefined);
     };
     circle.addEventListener('touchstart', down, { passive: false });
     circle.addEventListener('touchend', up, { passive: false });
@@ -294,10 +334,10 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
     };
   }
 
-  function throwIt(swing: SwingThrow, swipe: boolean) {
+  function throwIt(swing: SwingThrow, swipe: boolean, rec?: TrainingRecording) {
     if (thrown) return;
     thrown = true;
-    send({ a: 'throw', swing, swipe });
+    send({ a: 'throw', swing, swipe, rec });
     circle.classList.add('gone');
     setStatus(swipe ? '' : t(`bowling.timing.${timingClass(swing.timing)}`), timingClass(swing.timing) === 'perfect' ? 'go' : 'live');
   }
@@ -333,7 +373,38 @@ function rolled(root: HTMLElement, d: V<'rolled'>, api: Api) {
         h('span.chip', t('bowling.player.speed', { n: r.info.kmh })),
         r.info.swipe ? null : h('span.chip', t(`bowling.timing.${timingClass(r.info.timing)}`)),
         spin ? h('span.chip', spin) : null),
-    cardEl(api, d.card, d.frames, r.frame)));
+    cardEl(api, d.card, d.frames, r.frame),
+    d.training ? labelsEl(api, r.id, d.training) : null));
   api.vibrate(r.effect === 'strike' || r.effect === 'double' || r.effect === 'turkey' || r.effect === 'hambone' ? [80, 50, 80, 50, 200] : 40);
   return {};
+}
+
+/** Training mode: what was measured, and how the throw felt (sent as a label to the server). */
+function labelsEl(api: Api, roll: number, tr: NonNullable<V<'rolled'>['training']>): HTMLElement {
+  const { t } = api;
+  const label: TrainingLabel = { ...tr.label };
+  const box = h('div.panel.bw-labels');
+  const draw = () => {
+    clear(box);
+    box.append(
+      h('div.muted', t('bowling.training.measured', { angle: tr.angle, method: t(`bowling.training.method.${tr.method}`) }),
+        tr.planeAngle !== null && tr.method !== 'plane' ? ` · ${t('bowling.training.plane', { angle: tr.planeAngle })}` : ''),
+      h('div.lbl', t('bowling.training.howDir')),
+      h('div.bw-labelrow', (['left', 'straight', 'right'] as const).map((k) => h(`button.btn.small${label.dir === k ? '.yellow' : '.ghost'}`, {
+        onclick: () => set({ dir: k }),
+      }, t(`bowling.training.dir.${k}`)))),
+      h('div.lbl', t('bowling.training.howTiming')),
+      h('div.bw-labelrow', (['early', 'good', 'late'] as const).map((k) => h(`button.btn.small${label.timing === k ? '.yellow' : '.ghost'}`, {
+        onclick: () => set({ timing: k }),
+      }, t(`bowling.training.timing.${k}`)))),
+      ...(label.dir && label.timing ? [h('div.bw-thanks', t('bowling.training.thanks'))] : []));
+  };
+  const set = (l: TrainingLabel) => {
+    Object.assign(label, l);
+    api.vibrate(10);
+    api.send({ a: 'label', roll, label: l });
+    draw();
+  };
+  draw();
+  return box;
 }

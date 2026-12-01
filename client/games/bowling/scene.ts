@@ -203,8 +203,11 @@ export class BowlingStage {
   armTarget = 0;
   arm = 0;
   /** live direction from the phone (as SwingThrow.angle / .offset), smoothed */
-  aim = { dir: 0, off: 0 };
+  /** null: no direction yet (before the top of the backswing) – no line while swinging */
+  aim: { dir: number; off: number } | null = null;
   aimShown = { dir: 0, off: 0 };
+  /** the phone is held still (X0): the throw can start */
+  steady = false;
   runT = 0;
   bowlerY = STAND_Y;
   released = false;
@@ -265,8 +268,9 @@ export class BowlingStage {
     this.released = false;
     this.bowlerY = STAND_Y;
     this.arm = this.armTarget = 0;
-    this.aim = { dir: 0, off: 0 };
+    this.aim = null;
     this.aimShown = { dir: 0, off: 0 };
+    this.steady = false;
     this.cam = { x: pos, y: AIM_CAM.y, h: AIM_CAM.h };
     this.rollAngle = 0;
     this.spinAngle = 0;
@@ -283,15 +287,26 @@ export class BowlingStage {
     this.holding = on;
     if (!on) {
       this.armTarget = 0;
-      this.aim = { dir: 0, off: 0 };
+      this.aim = null;
+      this.steady = false;
     }
   }
 
   /** Live from the phone: arm angle (0 = down, + = in front) and the current direction. */
-  setArm(deg: number, dir = 0, off = 0) {
+  /** The phone is held still – or not any more. */
+  setSteady(on: boolean) {
+    this.steady = on;
+  }
+
+  setArm(deg: number, dir: number | null = null, off = 0) {
     if (this.mode !== 'aim') return;
     this.armTarget = Math.max(-110, Math.min(60, deg));
-    this.aim = { dir, off };
+    if (dir === null) this.aim = null;
+    else {
+      // the line appears at the top of the backswing: start from its first value, then follow
+      if (!this.aim) this.aimShown = { dir, off };
+      this.aim = { dir, off };
+    }
   }
 
   /** The finger lifted on the phone: the run-up starts right away. */
@@ -372,8 +387,10 @@ export class BowlingStage {
     }
     if (this.mode === 'idle') return;
     this.shownPos += (this.pos - this.shownPos) * Math.min(1, dt * 10);
-    this.aimShown.dir += (this.aim.dir - this.aimShown.dir) * Math.min(1, dt * 12);
-    this.aimShown.off += (this.aim.off - this.aimShown.off) * Math.min(1, dt * 12);
+    if (this.aim) {
+      this.aimShown.dir += (this.aim.dir - this.aimShown.dir) * Math.min(1, dt * 12);
+      this.aimShown.off += (this.aim.off - this.aimShown.off) * Math.min(1, dt * 12);
+    }
 
     let ballAt: [number, number, number] | null = null;
     if (this.mode === 'aim') {
@@ -645,6 +662,8 @@ export class BowlingStage {
     const { x0, x1 } = aimAtPins(this.aimShown.dir, this.aimShown.off, this.shownPos);
     const steps = 24;
     const live = this.holding || this.mode === 'runup';
+    // while swinging the line only exists from the top of the backswing on (X1)
+    if (live && !this.aim) return;
     for (let i = 0; i < steps; i++) {
       if (!live && i % 2) continue;
       const y0 = (i / steps) * HEAD_PIN;

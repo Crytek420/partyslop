@@ -29,6 +29,27 @@ export function loadSamples(): ImuSample[] {
 }
 
 /**
+ * Throws from the training mode (admin page → "Alle herunterladen"): one JSON array, every entry
+ * with the raw samples (ms from the touch) and the events (press/steady/swing/x1/release …).
+ * Use them as fixtures: replay `samples` through a ThrowSession and compare with `label`/`target`.
+ */
+export function loadTraining(file: string) {
+  const all = JSON.parse(fs.readFileSync(file, 'utf8')) as {
+    target: string | null;
+    label: { dir?: string; timing?: string } | null;
+    swing: { angle: number; method?: string };
+    recording: { samples: number[][]; events: { t: number; e: string }[] };
+  }[];
+  return all.map((r) => ({
+    target: r.target,
+    label: r.label,
+    swing: r.swing,
+    events: r.recording.events,
+    samples: r.recording.samples.map(([t, gx, gy, gz, ax, ay, az]): ImuSample => ({ t, gx, gy, gz, ax, ay, az })),
+  }));
+}
+
+/**
  * The swings in the recording: press = the phone is still and upright (touch), then backswing,
  * forward swing, the ball should leave the hand at the bottom.
  */

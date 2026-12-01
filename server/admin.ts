@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { exportTraining, listTraining } from './games/bowling/training.ts';
 import { fileURLToPath } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { sendJson, readJson, clientIp, hostAllowed, cleanName, PALETTE, type HttpError } from './util.ts';
@@ -50,6 +51,18 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
         discord: deps.discord?.status() ?? null,
       };
       return sendJson(res, 200, overview);
+    }
+    // Bowling training data (training mode): the list and everything as one JSON file
+    if (p === '/api/admin/bowling-training' && m === 'GET') return sendJson(res, 200, { throws: listTraining(config.dataDir) });
+    if (p === '/api/admin/bowling-training/export' && m === 'GET') {
+      const body = exportTraining(config.dataDir);
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Disposition': `attachment; filename="bowling-training-${new Date().toISOString().slice(0, 10)}.json"`,
+        'Cache-Control': 'no-store',
+      });
+      res.end(body);
+      return;
     }
     if (m !== 'GET' && !sameOrigin(req)) return sendJson(res, 403, { error: 'forbidden' });
 

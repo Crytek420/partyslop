@@ -68,6 +68,8 @@ export interface SwingThrow {
   loft: boolean;
   /** how the direction was found: X0/X1/X2 positions, or the tilt of the swing plane */
   method?: 'position' | 'plane';
+  /** the direction by the tilt of the swing plane (for comparison in the training data) */
+  planeAngle?: number;
 }
 
 /** A point in world coordinates (m): x forward, y left, z up – relative to X0. */
@@ -432,6 +434,7 @@ export class SwingTracker {
     const cls = timingClass(timing);
     // the direction from the positions: X1→X2 against X1→X0 (X2 = the hand at the release)
     let method: SwingThrow['method'] = 'plane';
+    const planeAngle = angle;
     const x2 = this.posAt.length ? this.posAtTime(rel) : null;
     const posAngle = x1 && x2 ? SwingTracker.angleAt(x1.p, x2) : null;
     if (x1 && x2 && posAngle !== null) {
@@ -454,6 +457,7 @@ export class SwingTracker {
       backswing: Math.round(backswing),
       loft: cls === 'late' || cls === 'wayLate',
       method,
+      planeAngle: round(clamp(planeAngle, -45, 45), 10),
     };
   }
 

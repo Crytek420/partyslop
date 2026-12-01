@@ -6,7 +6,7 @@ import { loadSamples, THROWS } from './fixtures/bowling-imu.ts';
 import { SwingTracker, ThrowSession, SteadyDetector, timingClass, motionOk, type ImuSample, type SwingThrow } from '../shared/bowling-swing.ts';
 import { scoreCard, scoreNow, splitFrames, isSplit, aimAtPins, clampPos, spinOf, PINS, HEAD_PIN, LANE_HALF, POS_MAX } from '../shared/games/bowling.ts';
 import { launchOf, simulate, randomThrow } from '../server/games/bowling/sim.ts';
-import { startServer, setupTable } from './helpers.ts';
+import { startServer, setupTable, adminReq } from './helpers.ts';
 
 // ------------------------------------------------------------------ swing model (recorded data)
 
@@ -413,6 +413,102 @@ describe('bowling over the network', () => {
     assert.ok(podium.view.ranking.every((r) => /Punkte/.test(r.label)));
     host.send({ t: 'lobby' });
     for (const ph of phones) ph.ws.close();
+    host.close();
+  });
+
+  test('bowling: training mode – targets, raw data saved with the outcome, labels, admin download', { timeout: 30_000 }, async () => {
+    const { host, phones } = await setupTable(srv, ['Tia']);
+    const [ph] = phones;
+    host.send({ t: 'start', gameId: 'bowling', settings: { frames: 1, throwTime: 30, training: true } });
+    await host.game('intro');
+    host.send({ t: 'next' });
+    const aim = await ph.ws.game('aim');
+    assert.equal(aim.target, 'straight', 'the first target');
+    // the phone is held still: the TV knows
+    ph.ws.send({ t: 'game', a: 'hold' });
+    ph.ws.send({ t: 'game', a: 'steady', on: true });
+    const st = await host.event((e) => e.e === 'steady');
+    assert.equal(st.on, true);
+    await host.game('lane', (d) => d.turn?.steady === true);
+
+    // a real throw from the recording, with its raw data
+    const { ses } = session(STILL.throw1, BOTTOM.throw1, 7300);
+    const swing = ses.result()!;
+    const rec = {
+      v: 1, interval: 16.9, ua: 'test',
+      samples: ses.samples.map((x) => [x.t - ses.pressAt, x.gx, x.gy, x.gz, x.ax, x.ay, x.az]),
+      events: ses.events.map((e) => ({ t: e.t - ses.pressAt, e: e.e })),
+      x1s: ses.tracker!.x1s.map((x) => ({ t: x.t - ses.pressAt, p: x.p })),
+      x2: ses.tracker!.posAtTime(ses.tracker!.releasedAt!),
+    };
+    ph.ws.send({ t: 'game', a: 'throw', swing, rec });
+    const rolled = await ph.ws.game('rolled');
+    assert.equal(rolled.training.target, 'straight');
+    assert.equal(rolled.training.method, 'position');
+    assert.equal(rolled.training.angle, swing.angle);
+
+    // saved: the admin page lists it
+    let list;
+    for (let i = 0; i < 20; i++) {
+      list = (await adminReq(srv, 'GET', '/api/admin/bowling-training')).json.throws;
+      if (list.length) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    assert.equal(list.length, 1);
+    assert.equal(list[0].target, 'straight');
+    assert.equal(list[0].player, 'Tia');
+    assert.equal(list[0].samples, rec.samples.length);
+    assert.equal(list[0].label, null);
+
+    // the label: only for one's own throw, merged into the file
+    ph.ws.send({ t: 'game', a: 'label', roll: rolled.result.id, label: { dir: 'straight' } });
+    ph.ws.send({ t: 'game', a: 'label', roll: rolled.result.id, label: { timing: 'good', dir: 'sideways' } });
+    await ph.ws.game('rolled', (d) => d.training.label.timing === 'good');
+    for (let i = 0; i < 20; i++) {
+      list = (await adminReq(srv, 'GET', '/api/admin/bowling-training')).json.throws;
+      if (list[0].label?.timing) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    assert.deepEqual(list[0].label, { dir: 'straight', timing: 'good' });
+
+    // everything as one download, with the raw samples and what happened on the lane
+    const all = await fetch(`${srv.H}/api/admin/bowling-training/export`);
+    assert.match(all.headers.get('content-disposition') || '', /attachment/);
+    const data = (await all.json()) as { recording: { samples: unknown[] }; swing: { method: string }; knocked: unknown }[];
+    assert.equal(data.length, 1);
+    assert.equal(data[0].recording.samples.length, rec.samples.length);
+    assert.equal(data[0].swing.method, 'position');
+    assert.equal(typeof data[0].knocked, 'number');
+    assert.ok('atPins' in data[0] && 'launch' in data[0]);
+
+    // the next throw has the next target; a broken recording is not saved
+    host.send({ t: 'next' });
+    const aim2 = await ph.ws.game('aim', (d) => d.roll === 1 || d.frame > 0, 10_000);
+    assert.equal(aim2.target, 'left');
+    ph.ws.send({ t: 'game', a: 'throw', swing: randomThrow(0.5), rec: { samples: [[1, 'x']] } });
+    await ph.ws.game('rolled', (d) => d.result.id !== rolled.result.id);
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal((await adminReq(srv, 'GET', '/api/admin/bowling-training')).json.throws.length, 1);
+    host.send({ t: 'abort' });
+    ph.ws.close();
+    host.close();
+  });
+
+  test('bowling: without training mode nothing is saved and there are no targets', async () => {
+    const { host, phones } = await setupTable(srv, ['Udo']);
+    host.send({ t: 'start', gameId: 'bowling', settings: { frames: 1, throwTime: 30 } });
+    await host.game('intro');
+    host.send({ t: 'next' });
+    const aim = await phones[0].ws.game('aim');
+    assert.equal(aim.target, null);
+    const before = (await adminReq(srv, 'GET', '/api/admin/bowling-training')).json.throws.length;
+    phones[0].ws.send({ t: 'game', a: 'throw', swing: randomThrow(0.5), rec: { samples: [[0, 0, 0, 0, 0, 9.8, 0], [16, 0, 0, 0, 0, 9.8, 0]] } });
+    const rolled = await phones[0].ws.game('rolled');
+    assert.equal(rolled.training, null);
+    await new Promise((r) => setTimeout(r, 200));
+    assert.equal((await adminReq(srv, 'GET', '/api/admin/bowling-training')).json.throws.length, before);
+    host.send({ t: 'abort' });
+    phones[0].ws.close();
     host.close();
   });
 

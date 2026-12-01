@@ -1,9 +1,10 @@
 import { RoundGame } from '../base.ts';
 import { shuffle } from '../../util.ts';
 import { launchOf, randomThrow, simulate } from './sim.ts';
-import { clampPos, isSplit, scoreCard, scoreNow, splitFrames, REACTION, type BowlingCard, type BowlingEffect, type BowlingMsg, type BowlingSettings, type BowlingTurn, type BowlingTypes, type RollResult } from '../../../shared/games/bowling.ts';
+import { clampPos, isSplit, scoreCard, TRAINING_TARGETS, HEAD_PIN, type TrainingLabel, type TrainingRecording, scoreNow, splitFrames, REACTION, type BowlingCard, type BowlingEffect, type BowlingMsg, type BowlingSettings, type BowlingTurn, type BowlingTypes, type RollResult } from '../../../shared/games/bowling.ts';
 import { GOOD_DEG, type SwingThrow } from '../../../shared/bowling-swing.ts';
 import type { GameDef } from '../../types.ts';
+import { cleanRecording, labelTraining, saveTraining } from './training.ts';
 import type { SchemaField } from '../../../shared/protocol.ts';
 
 const INTRO_MS = 10_000;
@@ -38,6 +39,17 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
   lastArm = new Map<string, number>();
   /** start position of every player on the approach (◀ ▶ on the phone), kept between rolls */
   pos = new Map<string, number>();
+  /** training mode: throws per player (for the next target), saved files and labels per roll id */
+  trained = new Map<string, number>();
+  trainingFiles = new Map<number, Promise<string | null>>();
+  labels = new Map<number, TrainingLabel>();
+  /** what the phone measured per roll id (shown on the phone in training mode) */
+  measured = new Map<number, SwingThrow>();
+  lastTarget: BowlingTurn['target'] = null;
+  /** roll id → who threw it */
+  ownerOf = new Map<number, string>();
+  /** pending label writes per roll id (kept in order) */
+  labelWrites = new Map<number, Promise<unknown>>();
 
   constructor(ctx: Bowling['ctx'], s: BowlingSettings) {
     super(ctx, s);
@@ -62,7 +74,8 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
     this.phase = 'aim';
     const pid = this.current;
     const ms = this.ctx.isOnline(pid) ? this.s.throwTime * 1000 : OFFLINE_MS;
-    this.turn = { pid, frame: this.frame, roll: this.roll, standing: [...this.standing], endsAt: Date.now() + ms, holding: false, pos: this.pos.get(pid) ?? 0 };
+    this.turn = { pid, frame: this.frame, roll: this.roll, standing: [...this.standing], endsAt: Date.now() + ms, holding: false, pos: this.pos.get(pid) ?? 0, steady: false,
+      target: this.s.training ? TRAINING_TARGETS[(this.trained.get(pid) || 0) % TRAINING_TARGETS.length] : null };
     this.turnCancel?.();
     this.turnCancel = this.ctx.timer(ms, () => {
       this.turnCancel = null;
@@ -77,7 +90,7 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
   }
 
   /** Simulates a throw of the current player and plays it on the TV. */
-  throwFor(pid: string, t: SwingThrow, { auto = false, swipe = false } = {}) {
+  throwFor(pid: string, t: SwingThrow, { auto = false, swipe = false, rec = null as TrainingRecording | null } = {}) {
     if (this.phase !== 'aim' || pid !== this.current) return;
     this.turnCancel?.();
     this.turnCancel = null;
@@ -86,6 +99,8 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
     const before = [...this.standing];
     const launch = launchOf(t, this.pos.get(pid) ?? 0);
     const res = simulate(launch, before);
+    const target = this.turn?.target ?? null;
+    this.lastTarget = target;
     const knocked = before.filter((s, i) => s && !res.after[i]).length;
     const rolls = this.rolls.get(pid)!;
     rolls.push(knocked);
@@ -132,6 +147,37 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
       info: { kmh: Math.round(launch.speed * 3.6), timing: t.timing, spin: t.spin, auto, swipe },
       loft: launch.loft,
     };
+    this.measured.set(this.rollId, t);
+    this.ownerOf.set(this.rollId, pid);
+    // training mode: keep the raw data with what happened on the lane
+    if (this.s.training && !auto) {
+      this.trained.set(pid, (this.trained.get(pid) || 0) + 1);
+      if (rec) {
+        const cross = res.sim.frames.find((f) => f[1] >= HEAD_PIN - 0.3);
+        const p = ctx.profile(pid);
+        const id = this.rollId;
+        this.trainingFiles.set(id, saveTraining(ctx.config.dataDir, {
+          v: 1,
+          at: new Date().toISOString(),
+          player: { id: pid, name: p?.name || '?' },
+          device: { ua: rec.ua || '' },
+          target,
+          frame: this.frame,
+          roll: this.roll,
+          pos: this.pos.get(pid) ?? 0,
+          swing: t,
+          launch,
+          knocked,
+          gutter: res.gutter,
+          atPins: cross ? cross[0] : null,
+          label: null,
+          recording: rec,
+        }).catch((e) => {
+          console.warn('[bowling] training data not saved:', (e as Error).message);
+          return null;
+        }));
+      }
+    }
     this.turn = null;
     this.standing = res.after;
     this.broadcast();
@@ -199,10 +245,14 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
     this.ctx.allPlayers((pid) => {
       const card = cards.find((c) => c.pid === pid) || this.card(pid);
       if (this.turn && this.turn.pid === pid) {
-        return { screen: 'aim', key: `aim-${this.rollId}`, frame: this.turn.frame, roll: this.turn.roll, frames: this.s.frames, standing: this.turn.standing, endsAt: this.turn.endsAt, card, pos: this.turn.pos };
+        return { screen: 'aim', key: `aim-${this.rollId}`, frame: this.turn.frame, roll: this.turn.roll, frames: this.s.frames, standing: this.turn.standing, endsAt: this.turn.endsAt, card, pos: this.turn.pos, target: this.turn.target };
       }
       if (this.last && this.last.pid === pid && this.phase === 'roll') {
-        return { screen: 'rolled', key: `rolled-${this.last.id}`, result: lastLite as Omit<RollResult, 'sim'>, card, frames: this.s.frames };
+        const m = this.measured.get(this.last.id);
+        const training = this.s.training && !this.last.info.auto && m
+          ? { target: this.last.id === this.rollId ? this.lastTarget : null, label: this.labels.get(this.last.id) || {}, angle: m.angle, method: m.method || 'plane', planeAngle: m.planeAngle ?? null }
+          : null;
+        return { screen: 'rolled', key: `rolled-${this.last.id}`, result: lastLite as Omit<RollResult, 'sim'>, card, frames: this.s.frames, training };
       }
       return { screen: 'wait', key: 'wait', turn: this.turn?.pid ?? (this.phase === 'roll' ? this.last?.pid ?? null : null), card, frames: this.s.frames, done };
     });
@@ -211,8 +261,17 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
   // --------------------------------------------------------------- messages
 
   onPlayer(pid: string, msg: BowlingMsg) {
-    if (!msg || typeof msg !== 'object' || this.phase !== 'aim' || pid !== this.current || !this.turn) return;
+    if (!msg || typeof msg !== 'object') return;
+    // training mode: how the throw felt – any time after the throw, only for one's own throws
+    if (msg.a === 'label') return this.onLabel(pid, msg.roll, msg.label);
+    if (this.phase !== 'aim' || pid !== this.current || !this.turn) return;
     switch (msg.a) {
+      case 'steady':
+        if (this.turn.steady === !!msg.on) return;
+        this.turn.steady = !!msg.on;
+        this.ctx.hostEvent({ e: 'steady', pid, on: !!msg.on });
+        this.broadcast();
+        break;
       case 'hold':
         this.turn.holding = true;
         this.ctx.hostEvent({ e: 'hold', pid });
@@ -230,7 +289,9 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
         if (!Number.isFinite(ang) || now - (this.lastArm.get(pid) || 0) < 40) return;
         this.lastArm.set(pid, now);
         const num = (v: unknown, lim: number) => (Number.isFinite(Number(v)) ? Math.max(-lim, Math.min(lim, Number(v))) : 0);
-        this.ctx.hostEvent({ e: 'arm', pid, ang: Math.max(-360, Math.min(360, Math.round(ang))), dir: num(msg.dir, 25), off: num(msg.off, 0.5) });
+        // dir null: no direction yet (before the top of the backswing)
+        const dir = msg.dir === null || msg.dir === undefined ? null : num(msg.dir, 45);
+        this.ctx.hostEvent({ e: 'arm', pid, ang: Math.max(-360, Math.min(360, Math.round(ang))), dir, off: num(msg.off, 0.5) });
         break;
       }
       case 'pos': {
@@ -246,11 +307,33 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
       }
       case 'throw': {
         const t = cleanThrow(msg.swing);
-        if (t) this.throwFor(pid, t, { swipe: !!msg.swipe });
+        if (t) this.throwFor(pid, t, { swipe: !!msg.swipe, rec: this.s.training ? cleanRecording(msg.rec) : null });
         break;
       }
       default:
     }
+  }
+
+  onLabel(pid: string, roll: unknown, raw: unknown) {
+    const id = Number(roll);
+    const file = this.trainingFiles.get(id);
+    if (!this.s.training || !file || !raw || typeof raw !== 'object') return;
+    const r = raw as Record<string, unknown>;
+    const label: TrainingLabel = {};
+    if (r.dir === 'left' || r.dir === 'straight' || r.dir === 'right') label.dir = r.dir;
+    if (r.timing === 'early' || r.timing === 'good' || r.timing === 'late') label.timing = r.timing;
+    // only the thrower labels
+    if (this.ownerOf.get(id) !== pid) return;
+    const merged = { ...(this.labels.get(id) || {}), ...label };
+    this.labels.set(id, merged);
+    // one write after the other per throw (labels come in quick succession), always the full label
+    const prev = this.labelWrites.get(id) || file;
+    const next = prev
+      .then(() => file)
+      .then((name) => (name ? labelTraining(this.ctx.config.dataDir, name, merged) : undefined))
+      .catch((e) => console.warn('[bowling] label not saved:', (e as Error).message));
+    this.labelWrites.set(id, next);
+    if (this.phase === 'roll' && this.last?.id === id) this.broadcast();
   }
 
   onJoin() {
@@ -289,7 +372,12 @@ export function cleanThrow(raw: unknown): SwingThrow | null {
   const timing = num('timing', -180, 180);
   const backswing = num('backswing', 0, 360);
   if (speed === null || angle === null || offset === null || spin === null || timing === null || backswing === null) return null;
-  return { speed, angle, offset, spin, timing, backswing, loft: r.loft === true && timing > GOOD_DEG };
+  const out: SwingThrow = { speed, angle, offset, spin, timing, backswing, loft: r.loft === true && timing > GOOD_DEG };
+  // how the direction was measured (kept for the training data)
+  if (r.method === 'position' || r.method === 'plane') out.method = r.method;
+  const plane = num('planeAngle', -45, 45);
+  if (plane !== null) out.planeAngle = plane;
+  return out;
 }
 
 const bowling: GameDef<BowlingSettings, BowlingTypes> = {
@@ -312,6 +400,9 @@ const bowling: GameDef<BowlingSettings, BowlingTypes> = {
     const fields: SchemaField[] = [
       { key: 'frames', type: 'number', min: 1, max: 10, step: 1, default: 5 },
       { key: 'throwTime', type: 'number', min: 15, max: 90, step: 5, default: 40, unit: 's' },
+      // training mode: targets per throw, raw sensor data saved for tuning the swing model
+      { key: 'training', type: 'bool', default: false },
+      { key: 'trainingInfo', type: 'info', icon: '🧪', text: t('bowling.settings.trainingInfo') },
       { key: 'how', type: 'info', icon: '📱', text: t('bowling.settings.how') },
     ];
     if (!secure) fields.push({ key: 'sensors', type: 'info', icon: '⚠️', text: t('bowling.noHttps'), warn: true });

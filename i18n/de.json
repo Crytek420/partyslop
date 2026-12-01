@@ -140,6 +140,21 @@
       "resetGame": "Zurücksetzen",
       "resetAll": "Alles zurücksetzen",
       "lastReset": "zuletzt zurückgesetzt vor {since}"
+    },
+    "training": {
+      "title": "Bowling-Trainingsdaten",
+      "hint": "Würfe aus dem Trainingsmodus (Bowling-Einstellung): rohe Sensordaten der Handys, das Ziel, was gemessen wurde und wie es sich für den Spieler angefühlt hat – zum Abstimmen der Wurferkennung.",
+      "none": "Noch keine Würfe im Trainingsmodus.",
+      "count": "{n} Würfe, {labelled} bewertet",
+      "download": "Alle herunterladen (JSON)",
+      "col": {
+        "when": "Wann",
+        "player": "Spieler",
+        "target": "Ziel",
+        "measured": "Gemessen",
+        "label": "Gefühlt",
+        "pins": "Pins"
+      }
     }
   },
   "game": {

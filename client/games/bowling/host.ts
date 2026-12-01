@@ -80,6 +80,7 @@ function lane(root: HTMLElement, d: V<'lane'>, api: Api) {
   let lastRoll = d.last?.id ?? 0;
   let turnKey = '';
   let holding = false;
+  let steady = false;
   const avatars = new Map<string, Bowler>();
   const bowler = (pid: string): Bowler => {
     let b = avatars.get(pid);
@@ -110,7 +111,8 @@ function lane(root: HTMLElement, d: V<'lane'>, api: Api) {
     append(clear(statusInfo), [
       faceEl(p, 32),
       h('div.bw-sname', h('b', t('bowling.board.up', { name: p.name })), h('div.muted', `${t('bowling.board.frame', { n: tn.frame + 1, total: x.frames })} · ${t('bowling.board.roll', { n: tn.roll + 1 })}`)),
-      holding ? h('span.chip.blink', t('bowling.board.holding')) : null,
+      holding ? h(`span.chip${steady ? '.bw-ready' : '.blink'}`, t(steady ? 'bowling.board.ready' : 'bowling.board.holding')) : null,
+      tn.target ? h('span.chip.bw-target', t('bowling.training.goal', { target: t(`bowling.training.target.${tn.target}`) })) : null,
       pinsEl(tn.standing),
     ]);
     bar.set(tn.endsAt);
@@ -164,8 +166,15 @@ function lane(root: HTMLElement, d: V<'lane'>, api: Api) {
     onEvent(e: BowlingHostEvent) {
       if (!cur.turn || e.pid !== cur.turn.pid) return;
       if (e.e === 'arm') stage.setArm(e.ang, e.dir, e.off);
+      else if (e.e === 'steady') {
+        stage.setSteady(e.on);
+        steady = e.on;
+        drawStatus(cur);
+        if (e.on) audio.blip();
+      }
       else if (e.e === 'hold' || e.e === 'cancel') {
         holding = e.e === 'hold';
+        steady = false;
         stage.setHolding(holding);
         drawStatus(cur);
         if (e.e === 'hold') audio.click();

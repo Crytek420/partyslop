@@ -207,7 +207,41 @@ export interface BowlingSettings {
   frames: number;
   /** seconds per throw (then the ball is thrown for you, weakly) */
   throwTime: number;
+  /** training mode: a target per throw, the phones record the raw sensor data, players label their throws */
+  training: boolean;
 }
+
+// ------------------------------------------------------------------ training mode
+
+/** What the player should try in training mode (one after the other). */
+export const TRAINING_TARGETS = ['straight', 'left', 'right', 'hookLeft', 'hookRight'] as const;
+export type TrainingTarget = (typeof TRAINING_TARGETS)[number];
+
+/** How the player felt the throw went (after the throw, on the phone). */
+export interface TrainingLabel {
+  dir?: 'left' | 'straight' | 'right';
+  timing?: 'early' | 'good' | 'late';
+}
+
+/**
+ * The raw data of one throw (training mode), sent by the phone with the throw. Times in ms from
+ * the touch. samples: [t, gx, gy, gz, ax, ay, az] (rad/s, m/s² incl. gravity, phone axes).
+ */
+export interface TrainingRecording {
+  v: 1;
+  /** median ms between sensor samples */
+  interval: number;
+  samples: number[][];
+  events: { t: number; e: string }[];
+  /** tops of the backswing (X1) and the hand at the release (X2), m relative to X0 (x forward, y left, z up) */
+  x1s: { t: number; p: number[] }[];
+  x2: number[] | null;
+  /** the phone's browser */
+  ua?: string;
+}
+
+/** Limits for recordings from phones. */
+export const RECORDING_MAX_SAMPLES = 3000;
 
 export interface BowlingCard {
   pid: string;
@@ -259,6 +293,10 @@ export interface BowlingTurn {
   holding: boolean;
   /** start position on the approach (m, + = right; ◀ ▶ on the phone) */
   pos: number;
+  /** the phone is held still: the throw can start (X0) */
+  steady: boolean;
+  /** training mode: what to try with this throw */
+  target: TrainingTarget | null;
 }
 
 export type BowlingHostView =
@@ -281,22 +319,28 @@ export type BowlingHostView =
 export type BowlingPlayerView =
   | { screen: 'intro'; key: string }
   | { screen: 'wait'; key: string; turn: string | null; card: BowlingCard; frames: number; done: boolean }
-  | { screen: 'aim'; key: string; frame: number; roll: number; frames: number; standing: boolean[]; endsAt: number; card: BowlingCard; pos: number }
-  | { screen: 'rolled'; key: string; result: Omit<RollResult, 'sim'>; card: BowlingCard; frames: number };
+  | { screen: 'aim'; key: string; frame: number; roll: number; frames: number; standing: boolean[]; endsAt: number; card: BowlingCard; pos: number; target: TrainingTarget | null }
+  | { screen: 'rolled'; key: string; result: Omit<RollResult, 'sim'>; card: BowlingCard; frames: number; training: { target: TrainingTarget | null; label: TrainingLabel; angle: number; method: string; planeAngle: number | null } | null };
 
 export type BowlingMsg =
   | { a: 'hold' }
   /** live while swinging: arm angle (degrees) and the current direction (dir = angle, off = offset, as in SwingThrow) */
-  | { a: 'arm'; ang: number; dir?: number; off?: number }
+  | { a: 'arm'; ang: number; dir?: number | null; off?: number | null }
   /** the start position (◀ ▶) */
   | { a: 'pos'; x: number }
   | { a: 'cancel' }
   | { a: 'release' }
-  | { a: 'throw'; swing: SwingThrow; swipe?: boolean };
+  /** the phone is held still now (X0) – or not any more */
+  | { a: 'steady'; on: boolean }
+  /** rec: the raw sensor data (training mode) */
+  | { a: 'throw'; swing: SwingThrow; swipe?: boolean; rec?: TrainingRecording }
+  /** training mode: how the throw felt (roll = RollResult.id) */
+  | { a: 'label'; roll: number; label: TrainingLabel };
 
 export type BowlingHostEvent =
   | { e: 'hold' | 'cancel' | 'release'; pid: string }
-  | { e: 'arm'; pid: string; ang: number; dir: number; off: number };
+  | { e: 'steady'; pid: string; on: boolean }
+  | { e: 'arm'; pid: string; ang: number; dir: number | null; off: number };
 
 export type BowlingTypes = {
   host: BowlingHostView;
