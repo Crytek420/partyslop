@@ -1,5 +1,5 @@
 import { h } from './dom.js';
-import { SLOTS, SLOT_DEFAULTS, BUILTIN_BY_ID, isCustomItem, slotOfCustom, FACE_EMOTIONS, type Build, type FaceEmotion, type Item, type ItemAnchors, type Pose, type Slot } from '/shared/items.js';
+import { SLOTS, SLOT_DEFAULTS, BUILTIN_BY_ID, isCustomItem, slotOfCustom, FACE_EMOTIONS, type Build, type FaceEmotion, type Facing, type Item, type ItemAnchors, type Pose, type Slot } from '/shared/items.js';
 import type { Emote, Title } from '/shared/protocol.js';
 
 /** What it takes to draw a player: any part of a public profile (missing parts get defaults). */
@@ -300,46 +300,56 @@ const FACES: Record<Pose, FaceArt> = {
  */
 export type HeadKind = 'face' | 'mystery';
 
-function drawHead(color: string, faceImg: Img | null, k = K, head: HeadKind = 'face', emotion: Pose = 'idle'): HTMLCanvasElement {
+function drawHead(color: string, faceImg: Img | null, k = K, head: HeadKind = 'face', emotion: Pose = 'idle', facing: Facing = 'front'): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = 20 * k;
   c.height = 20 * k;
   const ctx = c.getContext('2d')!;
   const px = (x: number, y: number, w: number, hh: number) => ctx.fillRect(x * k, y * k, w * k, hh * k);
   // a custom face image is shown as-is (its own shape/transparency), without the square head
-  const custom = faceImg && head !== 'mystery';
-  if (!custom) {
+  const custom = facing === 'front' && !!faceImg && head !== 'mystery';
+  if (facing === 'back') {
+    // the back of the head: no face, no selfie – a little shade at the neck and the ears
     ctx.fillStyle = shade(color, 0.55);
     px(0, 0, 20, 20);
-  }
-  if (head === 'mystery') {
-    ctx.fillStyle = shade(color, -0.2);
-    px(0, 0, 20, 20);
-    ctx.fillStyle = '#ffd23f';
-    QMARK.forEach((row, y) => [...row].forEach((ch, x) => ch === 'X' && px(6 + x, 4 + y, 1, 1)));
-  } else if (faceImg && k > 2) {
-    // high-res head (mystery figure reveal): pixelate the photo to 10*k px, then scale up 2x
-    const t = document.createElement('canvas');
-    t.width = 10 * k;
-    t.height = 10 * k;
-    const tc = t.getContext('2d')!;
-    tc.imageSmoothingEnabled = true;
-    tc.imageSmoothingQuality = 'high';
-    tc.drawImage(faceImg, 0, 0, t.width, t.height);
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(t, 0, 0, 20 * k, 20 * k);
-  } else if (faceImg) {
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(faceImg, 0, 0, 20 * k, 20 * k);
+    ctx.fillStyle = shade(color, 0.4);
+    px(2, 17, 16, 3);
+    px(0, 8, 1, 4);
+    px(19, 8, 1, 4);
   } else {
-    // pixel face on the fine 40×40 grid
-    const s = k / 2;
-    const f: Rect = (x, y, w, hh, col) => {
-      ctx.fillStyle = col;
-      ctx.fillRect(Math.round(x * s), Math.round(y * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(hh * s)));
-    };
-    (FACES[emotion] || FACES.idle)(f, shade(color, -0.75), shade(color, 0.2), '#ff7aa8', '#ffffff');
+    if (!custom) {
+      ctx.fillStyle = shade(color, 0.55);
+      px(0, 0, 20, 20);
+    }
+    if (head === 'mystery') {
+      ctx.fillStyle = shade(color, -0.2);
+      px(0, 0, 20, 20);
+      ctx.fillStyle = '#ffd23f';
+      QMARK.forEach((row, y) => [...row].forEach((ch, x) => ch === 'X' && px(6 + x, 4 + y, 1, 1)));
+    } else if (faceImg && k > 2) {
+      // high-res head (mystery figure reveal): pixelate the photo to 10*k px, then scale up 2x
+      const t = document.createElement('canvas');
+      t.width = 10 * k;
+      t.height = 10 * k;
+      const tc = t.getContext('2d')!;
+      tc.imageSmoothingEnabled = true;
+      tc.imageSmoothingQuality = 'high';
+      tc.drawImage(faceImg, 0, 0, t.width, t.height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(t, 0, 0, 20 * k, 20 * k);
+    } else if (faceImg) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(faceImg, 0, 0, 20 * k, 20 * k);
+    } else {
+      // pixel face on the fine 40×40 grid
+      const s = k / 2;
+      const f: Rect = (x, y, w, hh, col) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(Math.round(x * s), Math.round(y * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(hh * s)));
+      };
+      (FACES[emotion] || FACES.idle)(f, shade(color, -0.75), shade(color, 0.2), '#ff7aa8', '#ffffff');
+    }
   }
   if (custom) return c;
   // rounded corners
@@ -357,10 +367,12 @@ const BUILD: Record<Build, { side: number; leg: number }> = { slim: { side: -2, 
 
 const artCache = new Map<string, HTMLCanvasElement>();
 /** Renders item pixel art (1 canvas pixel per logical pixel), with the player color for 'C'/'D'. */
-function artCanvas(item: Item, color: string, width: number | null = null): HTMLCanvasElement {
-  const key = `${item.id}|${color}|${width}`;
+function artCanvas(item: Item, color: string, width: number | null = null, facing: Facing = 'front'): HTMLCanvasElement | null {
+  const key = `${item.id}|${color}|${width}|${facing}`;
   if (artCache.has(key)) return artCache.get(key)!;
-  const art = item.art!;
+  // seen from behind: the item's back art (null: not visible from behind)
+  const art = facing === 'back' ? item.back : item.art;
+  if (!art) return null;
   // outfits are generated for the torso width of the body build
   const rows = (width && art.torso ? art.torso(width) : art.rows) || [];
   const c = document.createElement('canvas');
@@ -383,18 +395,25 @@ function artCanvas(item: Item, color: string, width: number | null = null): HTML
 type GearPiece = { item: ItemAnchors & Partial<Item>; img: Img | null };
 type Gear = Partial<Record<Slot, GearPiece>>;
 
-/** The pictures of a player's equipped items: { slot: { item, img } } (custom items load async). */
-async function gearOf(player: Look | null | undefined): Promise<Gear> {
+/**
+ * The pictures of a player's equipped items: { slot: { item, img } } (custom items load async).
+ * From behind every item shows its back side; items without one (most glasses) are left out.
+ */
+async function gearOf(player: Look | null | undefined, facing: Facing = 'front'): Promise<Gear> {
   const out: Gear = {};
   for (const slot of SLOTS) {
     const id = player?.equip?.[slot];
     if (!id) continue;
     const item = BUILTIN_BY_ID.get(id);
-    // outfits are rendered in paintAvatar (their width depends on the body build)
-    if (item) out[slot] = { item, img: item.art?.torso ? null : artCanvas(item, player?.color || '#ff4f9a') };
-    else if (isCustomItem(id) && slotOfCustom(id) === slot) {
-      const img = await loadImg(`/media/items/${id}.png`);
-      if (img) out[slot] = { item: { id, slot, ...SLOT_DEFAULTS[slot] }, img };
+    if (item) {
+      if (facing === 'back' && !item.back) continue;
+      // outfits are rendered in paintAvatar (their width depends on the body build)
+      const torso = (facing === 'back' ? item.back : item.art)?.torso;
+      out[slot] = { item, img: torso ? null : artCanvas(item, player?.color || '#ff4f9a', null, facing) };
+    } else if (isCustomItem(id) && slotOfCustom(id) === slot) {
+      // the server prepares a back side for every custom item (own picture or mirrored)
+      const img = await loadImg(`/media/items/${id}${facing === 'back' ? '--back' : ''}.png`);
+      if (img && img.width > 1) out[slot] = { item: { id, slot, ...SLOT_DEFAULTS[slot] }, img };
     }
   }
   return out;
@@ -410,9 +429,11 @@ interface PaintOptions {
   k?: number;
   head?: HeadKind;
   build?: Build;
+  /** 'back': seen from behind (back of the head, back sides of the items, cape over the body) */
+  facing?: Facing;
 }
 
-function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idle', k = K, head = 'face', build = 'normal' }: PaintOptions, faceImg: Img | null, gear: Gear = {}) {
+function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idle', k = K, head = 'face', build = 'normal', facing = 'front' }: PaintOptions, faceImg: Img | null, gear: Gear = {}) {
   canvas.width = AVATAR_W * k;
   canvas.height = AVATAR_H * k;
   const ctx = canvas.getContext('2d')!;
@@ -427,7 +448,12 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
   const B = BUILD[build] || BUILD.normal;
   const leftSide = (x: number, w: number) => x + w / 2 < W / 2;
   // arms move out (fat) or in (slim) with the torso, legs get wider or thinner
-  const rArm: Rect = (x, y, w, hh, c) => r(x + (leftSide(x, w) ? -B.side : B.side), y, w, hh, c);
+  const back = facing === 'back';
+  // from behind left and right swap (only the arms differ between the sides, e.g. "thinking")
+  const rArm: Rect = (x, y, w, hh, c) => {
+    const mx = back ? mirror(x, w) : x;
+    r(mx + (leftSide(mx, w) ? -B.side : B.side), y, w, hh, c);
+  };
   const rLeg: Rect = (x, y, w, hh, c) => (leftSide(x, w) ? r(x - B.leg, y, w + B.leg, hh, c) : r(x, y, w + B.leg, hh, c));
   const put = (img: Img, x: number, y: number, flip = false) => {
     const w = img.width;
@@ -447,11 +473,13 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
   const tw = 12 + 2 * B.side;
   const tx = tx0 - B.side;
   const outfit = gear.outfit?.item;
-  // behind the body
-  if (gear.cape?.img) {
+  const cape = () => {
+    if (!gear.cape?.img) return;
     const { img, item } = gear.cape;
     put(img, tx + Math.floor((tw - img.width) / 2), ty + (item.y ?? -1));
-  }
+  };
+  // the cape hangs behind the body – seen from behind it covers it
+  if (!back) cape();
   const dark = shade(color, -0.35);
   P.legs(rLeg, outfit?.legs || dark);
   if (gear.boots?.img) {
@@ -462,18 +490,24 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
     put(img, rx + 4 + B.leg - img.width - dx, ly - img.height, true);
   }
   r(tx, ty, tw, 14, color);
+  const torsoArt = outfit && (back ? outfit.back : outfit.art)?.torso;
   if (outfit) {
-    if (outfit.art?.torso) {
+    if (torsoArt) {
       // built-in outfit: generated for this torso width (+ wrap columns when it replaces the arms)
       const wrap = outfit.wrap || 0;
-      put(artCanvas(outfit as Item, color, tw + 2 * wrap), tx - wrap, ty);
+      const img = artCanvas(outfit as Item, color, tw + 2 * wrap, facing);
+      if (img) put(img, tx - wrap, ty);
     } else if (gear.outfit?.img) put(gear.outfit.img, tx + Math.floor((tw - gear.outfit.img.width) / 2), ty);
+  } else if (back) {
+    // the spine
+    r(tx + Math.floor(tw / 2), ty + 3, 1, 9, shade(color, -0.1));
   } else {
     // little belly highlight
     r(tx + 2, ty + 2, 2, 8, shade(color, 0.25));
   }
   if (!outfit?.noArms) P.arms(rArm, outfit?.arms || shade(color, -0.12));
-  ctx.drawImage(drawHead(color, faceImg, k, head, pose), (hx + OX) * k, (hy + OY) * k);
+  if (back) cape();
+  ctx.drawImage(drawHead(color, back ? null : faceImg, k, head, pose, facing), (hx + OX) * k, (hy + OY) * k);
   // hair: over the head, under glasses and hats (not on the mystery head)
   if (gear.hair?.img && head !== 'mystery') {
     const { img, item } = gear.hair;
@@ -510,10 +544,12 @@ export interface AvatarOptions {
   gear?: boolean;
   /** acts out emote emotions */
   react?: boolean;
+  /** 'back': the avatar seen from behind */
+  facing?: Facing;
 }
 
 /** Returns an element with the full-body pixel avatar. */
-export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale = 4, name = false, cls = '', hd = 1, head = 'face', gear = true, react = true }: AvatarOptions = {}): LiveEl {
+export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale = 4, name = false, cls = '', hd = 1, head = 'face', gear = true, react = true, facing = 'front' }: AvatarOptions = {}): LiveEl {
   const canvas = h('canvas.px');
   canvas.style.width = `${AVATAR_W * scale}px`;
   canvas.style.height = `${AVATAR_H * scale}px`;
@@ -522,11 +558,12 @@ export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale
   /** (re)paints the avatar in a pose – the pixel body first, then selfie & items when loaded */
   const draw = (p: Pose) => {
     current = p;
-    const opts: PaintOptions = { color: player?.color || '#ff4f9a', pose: p, k, head, build: player?.build };
-    const src = head === 'mystery' ? null : faceFor(player, p);
+    const opts: PaintOptions = { color: player?.color || '#ff4f9a', pose: p, k, head, build: player?.build, facing };
+    // from behind there is no face to show
+    const src = head === 'mystery' || facing === 'back' ? null : faceFor(player, p);
     paintAvatar(canvas, opts, null);
     if (src || (gear && hasGear(player))) {
-      Promise.all([loadImg(src), gear ? gearOf(player) : ({} as Gear)]).then(([img, g]) => {
+      Promise.all([loadImg(src), gear ? gearOf(player, facing) : ({} as Gear)]).then(([img, g]) => {
         if (current === p) paintAvatar(canvas, opts, img, g);
       });
     }

@@ -18,7 +18,13 @@ before(async () => {
       const dir = path.join(tmp, 'content', 'shop', 'hut');
       fs.mkdirSync(dir, { recursive: true });
       await sharp({ create: { width: 120, height: 60, channels: 4, background: '#ffd23f' } }).png().toFile(path.join(dir, 'Goldene Krone.png'));
+      // its back side (seen from behind)
+      await sharp({ create: { width: 120, height: 60, channels: 4, background: '#ff0000' } }).png().toFile(path.join(dir, 'Goldene Krone.back.png'));
       fs.writeFileSync(path.join(dir, 'kaputt.png'), 'not an image');
+      // glasses without a back side: invisible from behind
+      const glasses = path.join(tmp, 'content', 'shop', 'brille');
+      fs.mkdirSync(glasses, { recursive: true });
+      await sharp({ create: { width: 36, height: 8, channels: 4, background: '#3366ff' } }).png().toFile(path.join(glasses, 'Lupe.png'));
     },
   });
 });
@@ -244,6 +250,20 @@ test('built-in items are valid pixel art', () => {
     }
     // hats must fit into the 8 rows above the head
     if (it.slot === 'hat') assert.ok(it.art!.rows!.length - it.sink! <= 8, `${it.id} too tall`);
+    // every item has a back side (null: can't be seen from behind – only glasses)
+    assert.ok(it.back !== undefined, `${it.id}: back side missing`);
+    if (it.back === null) assert.equal(it.slot, 'glasses', `${it.id}: only glasses may be invisible from behind`);
+    else {
+      const backs = it.back.torso ? [8, 12, 18].map((w) => it.back!.torso!(w + 2 * (it.wrap || 0))) : [it.back.rows];
+      for (const rows of backs) {
+        assert.ok(rows && rows.length, `${it.id}: back rows`);
+        if (it.back.torso) assert.equal(rows!.length, 14, `${it.id}: back 14 rows`);
+        for (const row of rows!) for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D') assert.ok(it.back.colors[ch], `${it.id}: back color for "${ch}"`);
+      }
+      // hair and hats keep their anchor: same height, so the back sits where the front does
+      if ((it.slot === 'hair' || it.slot === 'hat') && it.art!.rows) assert.equal(it.back.rows!.length, it.art!.rows.length, `${it.id}: back as tall as front`);
+      if (it.slot === 'hair') assert.notDeepEqual(it.back.rows, it.art!.rows, `${it.id}: hair looks different from behind`);
+    }
   }
   for (const slot of SLOTS) assert.ok(BUILTIN_ITEMS.filter((it) => it.slot === slot).length >= 4, slot);
 });
@@ -277,13 +297,19 @@ test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_0
   assert.ok(shop.items.filter((it) => it.kind !== 'achievement').every((it) => it.kind === 'gold' && it.price === ITEM_PRICE && !it.owned));
   assert.equal((await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: 'hat-propeller' } })).json.error, 'not_for_sale');
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'hat-propeller' } })).status, 403);
-  const custom = shop.items.find((it) => it.custom);
+  const custom = shop.items.find((it) => it.custom && it.slot === 'hat');
   assert.equal(custom.id, 'c-hat-goldene-krone');
-  assert.equal(custom.slot, 'hat');
-  assert.equal(shop.items.filter((it) => it.custom).length, 1, 'broken image skipped');
+  assert.deepEqual(shop.items.filter((it) => it.custom).map((it) => it.id).sort(), ['c-glasses-lupe', 'c-hat-goldene-krone'], 'broken image skipped, the back side is no item');
   const img = await fetch(`${srv.P}${custom.url}`);
   const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
   assert.ok(meta.width <= 24 && meta.height <= 10, `pixel size ${meta.width}x${meta.height}`);
+  // back sides: the own picture for the crown, nothing (1×1 transparent) for the glasses
+  const back = await fetch(`${srv.P}/media/items/c-hat-goldene-krone--back.png`);
+  assert.equal(back.status, 200);
+  const px = await sharp(Buffer.from(await back.arrayBuffer())).raw().toBuffer({ resolveWithObject: true });
+  assert.deepEqual([...px.data.subarray(0, 3)], [255, 0, 0], 'the red back picture');
+  const gBack = await sharp(Buffer.from(await (await fetch(`${srv.P}/media/items/c-glasses-lupe--back.png`)).arrayBuffer())).metadata();
+  assert.equal(gBack.width, 1);
   // equip
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'boots-clown' } })).status, 400, 'wrong slot');
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'nope' } })).status, 400);

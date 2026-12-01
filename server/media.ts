@@ -160,17 +160,25 @@ export class Media {
     const items: Item[] = [];
     for (const slot of SLOTS) {
       const dir = path.join(this.config.contentDir, 'shop', SLOT_FOLDERS[slot]);
-      for (const file of walk(dir)) {
+      const files = walk(dir);
+      // "<name>.back.png" is the back side of "<name>.png" (seen from behind, see shared/items.ts)
+      const isBack = (f: string) => /\.back$/i.test(path.basename(f).replace(/\.[^.]+$/, ''));
+      for (const file of files.filter((f) => !isBack(f))) {
         const name = path.basename(file).replace(/\.[^.]+$/, '');
         const id = customItemId(slot, slug(name).toLowerCase());
         if (items.some((x) => x.id === id)) continue;
         const [mw, mh] = SLOT_MAX[slot];
+        const scaled = (src: string) => sharp(src, { animated: false, limitInputPixels: 20e6 })
+          .trim({ threshold: 0 })
+          .resize(mw, mh, { fit: 'inside', kernel: 'nearest', withoutEnlargement: true });
         try {
-          await sharp(file, { animated: false, limitInputPixels: 20e6 })
-            .trim({ threshold: 0 })
-            .resize(mw, mh, { fit: 'inside', kernel: 'nearest', withoutEnlargement: true })
-            .png()
-            .toFile(path.join(dest, `${id}.png`));
+          await scaled(file).png().toFile(path.join(dest, `${id}.png`));
+          // the back side: its own picture, else the mirrored front (glasses: not visible from behind)
+          const backFile = files.find((f) => isBack(f) && path.basename(f).replace(/\.[^.]+$/, '').slice(0, -5).toLowerCase() === name.toLowerCase());
+          const backPath = path.join(dest, `${id}--back.png`);
+          if (backFile) await scaled(backFile).png().toFile(backPath);
+          else if (slot === 'glasses') await sharp({ create: { width: 1, height: 1, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).png().toFile(backPath);
+          else await scaled(file).flop().png().toFile(backPath);
           items.push({ id, slot, name: name.replace(/[_-]+/g, ' '), url: `/media/items/${id}.png`, price: ITEM_PRICE, unlock: null, custom: true });
         } catch (e) {
           console.warn(`[media] Shop-Bild übersprungen: ${file} (${(e as Error).message})`);
