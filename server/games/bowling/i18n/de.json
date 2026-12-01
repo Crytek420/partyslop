@@ -14,7 +14,8 @@
     "rule4": "Lass los, wenn dein Arm senkrecht nach unten zeigt! Zu früh oder zu spät kostet Kraft und Richtung.",
     "rule5": "Dreh beim Loslassen das Handgelenk nach links oder rechts: Die Kugel bekommt Effet und läuft in diese Richtung ein.",
     "order": "Reihenfolge",
-    "frames": "{n} Frames"
+    "frames": "{n} Frames",
+    "rule6": "Mit ◀ ▶ unten auf dem Handy stellst du dich weiter links oder rechts auf. Die rote Linie auf dem Fernseher zeigt beim Schwingen, wohin du gerade wirfst."
   },
   "board": {
     "player": "Spieler",
@@ -74,7 +75,9 @@
       "none": "Dein Gerät hat keine passenden Bewegungssensoren (Beschleunigung und Drehrate). Du spielst im Wisch-Modus.",
       "insecure": "Bewegungssensoren gibt es nur über HTTPS. Du spielst im Wisch-Modus."
     },
-    "swipe": "Wisch-Modus: Wisch nach oben, um die Kugel zu werfen. Schneller = mehr Kraft, eine Kurve am Ende gibt Effet."
+    "swipe": "Wisch-Modus: Wisch nach oben, um die Kugel zu werfen. Schneller = mehr Kraft, eine Kurve am Ende gibt Effet.",
+    "left": "Startposition nach links",
+    "right": "Startposition nach rechts"
   },
   "stats": {
     "played": "Bowling gespielt",
@@ -84,9 +87,21 @@
     "pins": "Pins umgeworfen"
   },
   "ach": {
-    "turkey": { "name": "Truthahn", "desc": "Drei Strikes hintereinander." },
-    "split_spare": { "name": "Zauberhand", "desc": "Einen Split noch abgeräumt." },
-    "clean_game": { "name": "Saubere Sache", "desc": "Ein Spiel mit mindestens 5 Frames ohne offenen Frame (nur Strikes und Spares)." },
-    "gutter_king": { "name": "Rinnenkönig", "desc": "Dreimal in einem Spiel in die Rinne geworfen." }
+    "turkey": {
+      "name": "Truthahn",
+      "desc": "Drei Strikes hintereinander."
+    },
+    "split_spare": {
+      "name": "Zauberhand",
+      "desc": "Einen Split noch abgeräumt."
+    },
+    "clean_game": {
+      "name": "Saubere Sache",
+      "desc": "Ein Spiel mit mindestens 5 Frames ohne offenen Frame (nur Strikes und Spares)."
+    },
+    "gutter_king": {
+      "name": "Rinnenkönig",
+      "desc": "Dreimal in einem Spiel in die Rinne geworfen."
+    }
   }
 }

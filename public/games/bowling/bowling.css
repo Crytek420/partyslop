@@ -83,3 +83,10 @@
 .bw-f .bw-marks span { width: auto; min-width: 10px; height: 14px; line-height: 14px; border: 0; padding: 0 1px; font-size: 9px; }
 .bw-f .bw-tot { min-height: 14px; font-family: var(--title); font-size: 9px; color: inherit; min-width: 0; padding: 0; }
 .bw-sum { align-self: center; padding: 0 6px; font-family: var(--title); color: var(--yellow); }
+
+/* start position: ◀ ▶ under the circle, a little lane shows where you stand */
+.bw-posbar { display: flex; align-items: center; gap: 10px; padding-bottom: 4px; }
+.bw-arrow { min-width: 64px; min-height: 52px; font-size: 22px; touch-action: manipulation; }
+.bw-poslane { position: relative; flex: 1; height: 26px; background: #3c1d64; border-left: 3px solid #ff3fa4; border-right: 3px solid #ff3fa4; box-shadow: inset 0 0 0 1px #3ef2ff; }
+.bw-posmid { position: absolute; left: 50%; top: 3px; bottom: 3px; width: 1px; background: rgba(255, 225, 77, .5); }
+.bw-posmark { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #ff3b4f; box-shadow: 0 0 8px #ff3b4f; transition: left .12s; }

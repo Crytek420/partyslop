@@ -2,7 +2,7 @@ import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro, timerBar } from '/js/common/ui.js';
 import { motionState, motionStream, onMotionChange, probeMotion, requestMotion } from '/js/common/motion.js';
 import { SwingTracker, timingClass, FOLLOW_MS, type ImuSample, type SwingThrow } from '/shared/bowling-swing.js';
-import { PINS } from '/shared/games/bowling.js';
+import { PINS, POS_MAX, POS_STEP, clampPos } from '/shared/games/bowling.js';
 import type { PlayerApi } from '/js/common/api.js';
 import type { BowlingCard, BowlingMsg, BowlingPlayerView, BowlingTypes } from '/shared/games/bowling.js';
 
@@ -20,7 +20,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, _d: V<'intro'>, api: Api) {
   const { t } = api;
-  playerIntro(root, api, { icon: '🎳', rules: [1, 2, 3, 4, 5].map((n) => t(`bowling.intro.rule${n}`)) });
+  playerIntro(root, api, { icon: '🎳', rules: [1, 2, 3, 4, 5, 6].map((n) => t(`bowling.intro.rule${n}`)) });
   const hint = sensorHint(api);
   if (hint) root.querySelector('.p-center')?.append(hint);
   return {};
@@ -89,9 +89,29 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
   const pad = h('div.bw-pad');
   const circle = h('div.bw-circle', h('span', '🎳'));
   pad.append(circle);
+  // the start position on the approach: ◀ ▶ move the bowler on the TV
+  let pos = d.pos;
+  const marker = h('div.bw-posmark');
+  const step = (dir: number) => {
+    if (thrown || circle.classList.contains('held')) return;
+    const next = clampPos(pos + dir * POS_STEP);
+    if (next === pos) return vibrate(30);
+    pos = next;
+    vibrate(8);
+    drawPos();
+    send({ a: 'pos', x: pos });
+  };
+  const drawPos = () => {
+    marker.style.left = `${50 + (pos / POS_MAX) * 42}%`;
+  };
+  const posBar = h('div.bw-posbar',
+    h('button.btn.bw-arrow', { onclick: () => step(-1), 'aria-label': t('bowling.player.left') }, '◀'),
+    h('div.bw-poslane', h('div.bw-posmid'), marker),
+    h('button.btn.bw-arrow', { onclick: () => step(1), 'aria-label': t('bowling.player.right') }, '▶'));
+  drawPos();
   root.append(h('div.g-col.bw-aim',
     h('div.bw-top', h('div.qp-big', t('bowling.player.yourTurn')), h('div.muted', t('bowling.player.frameRoll', { frame: d.frame + 1, frames: d.frames, roll: d.roll + 1 })), pinsEl(d.standing)),
-    bar.el, pad, status));
+    bar.el, pad, status, posBar));
 
   let thrown = false;
   let cleanup: () => void = () => {};
@@ -134,7 +154,9 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
       if (tracker.releasedAt === null) {
         if (s.t - lastArm > 70) {
           lastArm = s.t;
-          send({ a: 'arm', ang: tracker.armAngle });
+          // the arm and the current direction: the TV shows the aiming line live
+          const aimNow = tracker.liveAim();
+          send({ a: 'arm', ang: tracker.armAngle, dir: aimNow.angle, off: aimNow.offset });
         }
         const st = tracker.stage;
         if (st !== lastStage) {
@@ -282,6 +304,14 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
 
   setup();
   return {
+    update(x: V<'aim'>) {
+      bar.set(x.endsAt);
+      // the server confirms the position (or keeps the old one while swinging)
+      if (x.pos !== pos) {
+        pos = x.pos;
+        drawPos();
+      }
+    },
     destroy: () => {
       offState();
       cleanup();

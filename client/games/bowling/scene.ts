@@ -1,34 +1,38 @@
 /**
- * The Bowling stage on the TV (PixiJS, rendered at 480×270 and scaled up pixelated):
+ * The Bowling stage on the TV (PixiJS, rendered at 480×270 and scaled up pixelated). One lane,
+ * one camera:
  *
- * - aim:   side view of the approach – the player's avatar holds the ball, the arm follows the
- *          phone live (`arm` events)
- * - runup: the avatar runs to the foul line, swings and lets go
- * - roll:  perspective view behind the ball – the camera follows it down the lane into the pins
- *          (replaying the server's recorded simulation frames)
- * - after: the pins as they ended, one of the 10 pixel effects and the avatar's reaction
+ * - aim:   the camera stands behind the bowler (avatar seen from behind) and looks down the lane.
+ *          While the phone is held, a red line shows the current throwing direction (live from
+ *          the swing); ◀ ▶ on the phone moves the bowler, the camera stays right behind.
+ * - runup: the bowler steps to the foul line and lets go
+ * - roll:  the camera follows the ball into the pins (replaying the server's simulation frames);
+ *          the ball is shaded as a sphere: it rolls forward, spin turns it sideways
+ * - after: the pins as they ended, one of the 10 pixel effects, the bowler turns around and reacts
  */
 import { Application, Container, Graphics, Sprite, Texture, TextureSource } from '/vendor/pixi.mjs';
 import { audio } from '/js/common/audio.js';
-import { AVATAR_H } from '/js/common/pixel.js';
-import { BALL_R, GUTTER, HEAD_PIN, LANE_HALF, PINS, PIT, SIM_BALL, SIM_PIN, type RollResult } from '/shared/games/bowling.js';
-import { playEffect, pixelText, NEON, W, H, type Step } from './effects.js';
+import { BALL_R, GUTTER, HEAD_PIN, LANE_HALF, PINS, PIT, SIM_BALL, SIM_PIN, aimAtPins, spinOf, type RollResult } from '/shared/games/bowling.js';
+import { playEffect, NEON, W, H, type Step } from './effects.js';
 
-/** ms of the run-up before the ball leaves the hand (the server waits the same, RUNUP_MS) */
-export const RUNUP = 1600;
-const RELEASE_AT = 1.35;
+/** the ball leaves the hand this long after the run-up starts (s) */
+const RELEASE_AT = 0.85;
 const HORIZON = 70;
 const F = 270;
-const CAM_H = 1.15;
-const CAM_BACK = 2.7;
 const WALL = LANE_HALF + GUTTER;
 /** neighbour lanes (dim, for depth) */
 const LANE_PITCH = 1.75;
-/** side view: floor line, start and foul line of the run */
-const FLOOR = 222;
-const RUN_FROM = 70;
-const RUN_TO = 300;
-const FOUL_X = 336;
+/** the camera: behind the bowler while aiming, behind the ball while it rolls */
+const AIM_CAM = { y: -4.6, h: 1.8 };
+const ROLL_CAM = { back: 2.7, h: 1.15 };
+/** where the bowler stands while aiming, and how tall the avatar is in the scene (m) */
+const STAND_Y = -1.3;
+const FOUL_Y = -0.3;
+const BOWLER_H = 1.15;
+/** the ball is held at the right side of the body (m) */
+const HAND_X = 0.32;
+const SHOULDER_Z = 0.8;
+const ARM_L = 0.45;
 
 // ------------------------------------------------------------------ textures
 
@@ -56,38 +60,114 @@ function pinTexture(): Texture {
   });
 }
 
-/** The ball, 16×16, in the player's colour with finger holes and a neon swirl. */
-function ballTexture(color: string): Texture {
-  return canvasTex(16, 16, (c) => {
-    for (let y = 0; y < 16; y++) {
-      for (let x = 0; x < 16; x++) {
-        const dx = x - 7.5;
-        const dy = y - 7.5;
-        const d = Math.hypot(dx, dy);
-        if (d > 7.6) continue;
-        const swirl = Math.sin(Math.atan2(dy, dx) * 2 + d * 0.9) > 0.55;
-        c.fillStyle = d > 6.6 ? '#120726' : swirl ? '#ffffff55' : color;
-        c.fillRect(x, y, 1, 1);
-        if (dx < -2 && dy < -2 && d < 5 && d > 3) {
-          c.fillStyle = '#ffffff88';
-          c.fillRect(x, y, 1, 1);
+const hexRgb = (hex: string): [number, number, number] => {
+  const n = parseInt(hex.replace('#', '').padEnd(6, '0').slice(0, 6), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+/**
+ * The ball as a little shaded sphere, redrawn every frame for its orientation: `roll` turns it
+ * about the axis across the lane (it rolls away from the camera), `spin` about the direction of
+ * travel (a hook ball turns sideways). Finger holes and a neon band show the motion.
+ */
+export class BallSkin {
+  static SIZE = 20;
+  canvas = document.createElement('canvas');
+  ctx: CanvasRenderingContext2D;
+  img: ImageData;
+  texture: Texture;
+  rgb: [number, number, number] = [255, 63, 164];
+
+  constructor() {
+    const S = BallSkin.SIZE;
+    this.canvas.width = S;
+    this.canvas.height = S;
+    this.ctx = this.canvas.getContext('2d')!;
+    this.img = this.ctx.createImageData(S, S);
+    this.texture = Texture.from(this.canvas);
+  }
+
+  setColor(hex: string) {
+    this.rgb = hexRgb(hex);
+  }
+
+  /** Paints the ball for the given angles (radians). */
+  draw(roll: number, spin: number) {
+    const S = BallSkin.SIZE;
+    const d = this.img.data;
+    // rolling away from the camera: the side we see turns upwards
+    const cr = Math.cos(roll), sr = -Math.sin(roll), cs = Math.cos(spin), ss = Math.sin(spin);
+    // three finger holes and a band, fixed on the ball
+    const holes: [number, number, number][] = [[0.18, -0.25, 0.95], [-0.18, -0.25, 0.95], [0, 0.22, 0.97]].map(([x, y, z]) => {
+      const l = Math.hypot(x, y, z);
+      return [x / l, y / l, z / l];
+    });
+    const [r0, g0, b0] = this.rgb;
+    for (let py = 0; py < S; py++) {
+      for (let px = 0; px < S; px++) {
+        const u = (px + 0.5 - S / 2) / (S / 2);
+        const v = (py + 0.5 - S / 2) / (S / 2);
+        const q = u * u + v * v;
+        const i = (py * S + px) * 4;
+        if (q > 1) {
+          d[i + 3] = 0;
+          continue;
         }
+        // the visible side faces the camera (world: x right, y down the lane, z up)
+        const nx = u;
+        const nz = -v;
+        const ny = -Math.sqrt(1 - q);
+        // into ball coordinates: undo the spin (about y), then the roll (about x)
+        const x1 = cs * nx + ss * nz;
+        const z1 = -ss * nx + cs * nz;
+        const y2 = cr * ny + sr * z1;
+        const z2 = -sr * ny + cr * z1;
+        const bx = x1, by = y2, bz = z2;
+        // light from the top left, a bit towards the camera
+        const lit = 0.45 + 0.55 * Math.max(0, -0.45 * nx - 0.55 * ny + 0.7 * nz);
+        let r = r0 * lit, g = g0 * lit, b = b0 * lit;
+        // the neon band (a great circle)
+        if (Math.abs(0.8 * bx + 0.6 * bz) < 0.16) {
+          r = 255 * lit;
+          g = 255 * lit;
+          b = 255 * lit;
+        }
+        for (const [hx, hy, hz] of holes) {
+          if (bx * hx + by * hy + bz * hz > 0.985) {
+            r = 18;
+            g = 7;
+            b = 38;
+          }
+        }
+        // highlight and outline
+        if ((u + 0.35) ** 2 + (v + 0.4) ** 2 < 0.03) {
+          r = g = b = 255;
+        }
+        if (q > 0.8) {
+          r *= 0.5;
+          g *= 0.5;
+          b *= 0.5;
+        }
+        d[i] = r;
+        d[i + 1] = g;
+        d[i + 2] = b;
+        d[i + 3] = 255;
       }
     }
-    c.fillStyle = '#120726';
-    for (const [x, y] of [[9, 5], [11, 6], [10, 9]]) c.fillRect(x, y, 2, 2);
-  });
+    this.ctx.putImageData(this.img, 0, 0);
+    this.texture.source.update();
+  }
 }
 
 // ------------------------------------------------------------------ stage
 
 export interface Bowler {
-  /** the avatar canvas (pose idle), repainted when selfies/gear load */
-  canvas: HTMLCanvasElement;
+  /** the avatar seen from behind (repainted when gear arrives) */
+  back: HTMLCanvasElement;
   color: string;
 }
 
-type Mode = 'aim' | 'runup' | 'roll' | 'after' | 'idle';
+type Mode = 'idle' | 'aim' | 'runup' | 'roll' | 'after';
 
 export class BowlingStage {
   app = new Application();
@@ -97,35 +177,43 @@ export class BowlingStage {
   t = 0;
 
   // layers
-  side = new Container();
   lane = new Container();
   fx = new Container();
   laneG = new Graphics();
+  aimG = new Graphics();
   objects = new Container();
-  sideG = new Graphics();
-  armG = new Graphics();
-  charSprite = new Sprite();
-  heldBall = new Sprite();
-  sideBall = new Sprite();
   pinTex!: Texture;
-  ballTex!: Texture;
   pins: Sprite[] = [];
+  ballSkin = new BallSkin();
   ball = new Sprite();
+  bowlerSprite = new Sprite();
   reaction: Sprite | null = null;
+  reactionFront: Texture | null = null;
+  reactionT = 0;
   effectStep: Step | null = null;
   effectT = 0;
 
   // state
   bowler: Bowler | null = null;
-  charTex: Texture | null = null;
-  armTarget = 100;
-  arm = 100;
+  bowlerTex: Texture | null = null;
+  /** start position on the approach (m) and the shown one (smoothed) */
+  pos = 0;
+  shownPos = 0;
+  holding = false;
+  armTarget = 0;
+  arm = 0;
+  /** live direction from the phone (as SwingThrow.angle / .offset), smoothed */
+  aim = { dir: 0, off: 0 };
+  aimShown = { dir: 0, off: 0 };
   runT = 0;
+  bowlerY = STAND_Y;
   released = false;
   roll: RollResult | null = null;
   rollT = 0;
+  rollAngle = 0;
+  spinAngle = 0;
   standing: boolean[] = Array(10).fill(true);
-  camY = -CAM_BACK;
+  cam = { x: 0, y: AIM_CAM.y, h: AIM_CAM.h };
   onRollDone: (() => void) | null = null;
   rumbleAt = 0;
   crashed = false;
@@ -139,16 +227,13 @@ export class BowlingStage {
       cv.classList.add('bw-canvas');
       parent.append(cv);
       this.pinTex = pinTexture();
-      this.ballTex = ballTexture('#ff3fa4');
       this.build();
       this.app.ticker.add((tk) => this.tick(tk.deltaMS / 1000));
     });
   }
 
   build() {
-    const { stage } = this.app;
-    // ---- lane view
-    this.lane.addChild(this.laneG, this.objects);
+    this.lane.addChild(this.laneG, this.objects, this.aimG);
     this.objects.sortableChildren = true;
     for (let i = 0; i < 10; i++) {
       const s = new Sprite(this.pinTex);
@@ -156,46 +241,60 @@ export class BowlingStage {
       this.pins.push(s);
       this.objects.addChild(s);
     }
-    this.ball.texture = this.ballTex;
+    this.ball.texture = this.ballSkin.texture;
     this.ball.anchor.set(0.5);
-    this.objects.addChild(this.ball);
-    // ---- side view
-    this.charSprite.anchor.set(0.5, 1);
-    this.heldBall.anchor.set(0.5);
-    this.sideBall.anchor.set(0.5);
-    this.heldBall.texture = this.ballTex;
-    this.sideBall.texture = this.ballTex;
-    this.side.addChild(this.sideG, this.charSprite, this.armG, this.heldBall, this.sideBall);
-    stage.addChild(this.lane, this.side, this.fx);
-    this.drawSide();
-    this.lane.visible = false;
-    this.side.visible = false;
+    this.bowlerSprite.anchor.set(0.5, 1);
+    this.objects.addChild(this.ball, this.bowlerSprite);
+    this.ballSkin.draw(0, 0);
+    this.app.stage.addChild(this.lane, this.fx);
   }
 
   // ------------------------------------------------------------------ control
 
-  /** A player's turn: side view, avatar with the ball at the start. */
-  aim(bowler: Bowler, standing: boolean[]) {
+  /** A player's turn: behind the bowler at the start position, pins as they stand. */
+  aimAt(bowler: Bowler, standing: boolean[], pos: number) {
     this.setBowler(bowler);
     this.standing = [...standing];
+    this.roll = null;
     this.mode = 'aim';
     this.clearFx();
-    this.side.visible = true;
-    this.lane.visible = false;
+    this.pos = pos;
+    this.shownPos = pos;
+    this.holding = false;
     this.runT = 0;
     this.released = false;
-    this.arm = this.armTarget = 100;
-    this.sideBall.visible = false;
-    this.heldBall.visible = true;
+    this.bowlerY = STAND_Y;
+    this.arm = this.armTarget = 0;
+    this.aim = { dir: 0, off: 0 };
+    this.aimShown = { dir: 0, off: 0 };
+    this.cam = { x: pos, y: AIM_CAM.y, h: AIM_CAM.h };
+    this.rollAngle = 0;
+    this.spinAngle = 0;
+    this.ballSkin.draw(0, 0);
   }
 
-  /** Live arm angle from the phone (0 = down, + = in front). */
-  setArm(deg: number) {
+  /** The bowler stepped to another start position (◀ ▶). */
+  setPos(pos: number) {
+    this.pos = pos;
+  }
+
+  /** Touch down / up on the phone. */
+  setHolding(on: boolean) {
+    this.holding = on;
+    if (!on) {
+      this.armTarget = 0;
+      this.aim = { dir: 0, off: 0 };
+    }
+  }
+
+  /** Live from the phone: arm angle (0 = down, + = in front) and the current direction. */
+  setArm(deg: number, dir = 0, off = 0) {
     if (this.mode !== 'aim') return;
-    this.armTarget = Math.max(-110, Math.min(150, deg));
+    this.armTarget = Math.max(-110, Math.min(60, deg));
+    this.aim = { dir, off };
   }
 
-  /** The finger lifted on the phone: start the run-up right away. */
+  /** The finger lifted on the phone: the run-up starts right away. */
   release() {
     if (this.mode === 'aim') {
       this.mode = 'runup';
@@ -210,44 +309,41 @@ export class BowlingStage {
     this.onRollDone = onDone;
     this.standing = [...r.before];
     if (this.mode !== 'runup') {
+      // no live swing seen (bot, time up, a TV that joined late): the canned run-up
       this.mode = 'runup';
-      this.side.visible = true;
-      this.lane.visible = false;
       this.runT = 0;
       this.released = false;
-      this.arm = 100;
-      this.heldBall.visible = true;
-      this.sideBall.visible = false;
+      this.bowlerY = STAND_Y;
       this.clearFx();
     }
   }
 
   setBowler(b: Bowler) {
-    if (this.bowler?.canvas === b.canvas) return;
+    this.ballSkin.setColor(b.color);
+    if (this.bowler?.back === b.back) return;
     this.bowler = b;
-    this.charTex?.destroy(true);
-    this.charTex = Texture.from(b.canvas);
-    this.charSprite.texture = this.charTex;
-    this.ballTex = ballTexture(b.color);
-    this.ball.texture = this.ballTex;
-    this.heldBall.texture = this.ballTex;
-    this.sideBall.texture = this.ballTex;
+    this.bowlerTex?.destroy(false);
+    this.bowlerTex = Texture.from(b.back);
+    this.bowlerSprite.texture = this.bowlerTex;
   }
 
-  /** The bowler's reaction after the roll (pose canvas, e.g. happy after a strike). */
-  showReaction(canvas: HTMLCanvasElement) {
+  /** After the roll: the bowler turns around (back → front) and shows the reaction pose. */
+  showReaction(front: HTMLCanvasElement) {
     this.reaction?.destroy();
-    const s = new Sprite(Texture.from(canvas));
+    const s = new Sprite(this.bowlerTex || Texture.EMPTY);
     s.anchor.set(0.5, 1);
-    s.position.set(64, H - 4);
-    s.scale.set(0);
+    s.position.set(70, H - 4);
+    s.scale.set(1.1);
     this.fx.addChild(s);
     this.reaction = s;
+    this.reactionFront = Texture.from(front);
+    this.reactionT = 0;
   }
 
   clearFx() {
     for (const c of [...this.fx.children]) c.destroy({ children: true });
     this.reaction = null;
+    this.reactionFront = null;
     this.effectStep = null;
   }
 
@@ -256,113 +352,94 @@ export class BowlingStage {
     this.ready.then(() => this.app.destroy(true, { children: true, texture: true }));
   }
 
+  /** The effect and the turn-around after the roll. */
+  celebrate(effect: RollResult['effect'], label: string, pose: HTMLCanvasElement | null) {
+    if (effect) {
+      this.effectStep = playEffect(this.fx, effect, label);
+      this.effectT = 0;
+    }
+    if (pose) this.showReaction(pose);
+  }
+
   // ------------------------------------------------------------------ frame
 
   tick(dt: number) {
     this.t += dt;
     // avatars repaint when selfies/gear arrive: re-upload now and then
     if (++this.texTick % 20 === 0) {
-      this.charTex?.source.update();
-      this.reaction?.texture.source.update();
+      this.bowlerTex?.source.update();
+      this.reactionFront?.source.update();
     }
-    if (this.mode === 'aim' || this.mode === 'runup') this.tickSide(dt);
-    if (this.mode === 'roll' || this.mode === 'after') this.tickLane(dt);
+    if (this.mode === 'idle') return;
+    this.shownPos += (this.pos - this.shownPos) * Math.min(1, dt * 10);
+    this.aimShown.dir += (this.aim.dir - this.aimShown.dir) * Math.min(1, dt * 12);
+    this.aimShown.off += (this.aim.off - this.aimShown.off) * Math.min(1, dt * 12);
+
+    let ballAt: [number, number, number] | null = null;
+    if (this.mode === 'aim') {
+      this.arm += (this.armTarget - this.arm) * Math.min(1, dt * 18);
+      // the camera stays right behind the bowler
+      this.cam.x += (this.shownPos - this.cam.x) * Math.min(1, dt * 8);
+      ballAt = this.handPos(this.arm);
+    } else if (this.mode === 'runup') {
+      this.runT += dt;
+      const t = this.runT;
+      const k = Math.min(1, t / RELEASE_AT);
+      this.bowlerY = STAND_Y + (FOUL_Y - STAND_Y) * (1 - (1 - k) * (1 - k));
+      // the arm: back, then forward through the bottom
+      this.arm = t < RELEASE_AT * 0.55 ? -90 * (t / (RELEASE_AT * 0.55)) : -90 + 110 * Math.min(1, (t - RELEASE_AT * 0.55) / (RELEASE_AT * 0.45));
+      if (t >= RELEASE_AT && !this.released) {
+        this.released = true;
+        audio.knock();
+      }
+      // the ball rolls when the server's roll is there (it comes ~300 ms after the release)
+      if (this.released && this.roll) this.startRoll();
+      else ballAt = this.handPos(this.arm);
+    }
+
+    const r = this.roll;
+    let f: number[];
+    if (r && (this.mode === 'roll' || this.mode === 'after')) {
+      if (this.mode === 'roll') this.rollT += dt;
+      const sim = r.sim;
+      const dur = sim.frames.length / sim.fps;
+      f = this.frameAt(Math.min(this.rollT, dur));
+      this.followBall(f, dt);
+      this.rollSounds(f, r);
+      if (this.mode === 'roll' && this.rollT > dur + 0.3) {
+        this.mode = 'after';
+        this.onRollDone?.();
+      }
+    } else {
+      f = [ballAt ? ballAt[0] : 0, ballAt ? ballAt[1] : -10, ...PINS.flatMap(([x, y], i) => [x, y, this.standing[i] ? 0 : 1, 0])];
+    }
+    this.drawLane();
+    this.drawPins(f);
+    this.drawBowler();
+    this.drawBall(f, ballAt);
+    this.drawAim();
+
     if (this.effectStep) {
       this.effectT += dt;
       if (!this.effectStep(this.effectT)) this.effectStep = null;
     }
-    if (this.reaction) {
-      const k = Math.min(1, this.reaction.scale.x + dt * 4);
-      this.reaction.scale.set(k);
-      this.reaction.y = H - 4 - Math.abs(Math.sin(this.t * 5)) * 6;
-    }
+    this.tickReaction(dt);
   }
 
-  // ------------------------------------------------------------------ side view
-
-  drawSide() {
-    const g = this.sideG;
-    g.clear();
-    // back wall with neon tubes and the ceiling
-    g.rect(0, 0, W, FLOOR).fill(0x170a33);
-    g.rect(0, 0, W, 34).fill(0x0b0420);
-    for (let x = 20; x < W; x += 80) g.rect(x, 30, 40, 3).fill(NEON.cyan);
-    g.rect(0, 120, W, 2).fill(NEON.pink);
-    g.rect(0, 126, W, 1).fill(NEON.purple);
-    // a glowing sign
-    g.roundRect(300, 142, 160, 36, 4).stroke({ width: 2, color: NEON.pink });
-    const sign = pixelText('PARTY LANES', 12, NEON.yellow, NEON.pink);
-    sign.position.set(380, 160);
-    this.side.addChild(sign);
-    // floor: approach (boards) and the start of the lane
-    g.rect(0, FLOOR, W, H - FLOOR).fill(0x3a1d5c);
-    for (let x = 0; x < W; x += 12) g.rect(x, FLOOR, 1, H - FLOOR).fill(0x2b1447);
-    g.rect(FOUL_X, FLOOR, W - FOUL_X, H - FLOOR).fill(0x4b2a73);
-    g.rect(FOUL_X, FLOOR, W - FOUL_X, 2).fill(NEON.cyan);
-    g.rect(FOUL_X - 2, FLOOR, 3, H - FLOOR).fill(NEON.red);
-    g.rect(0, FLOOR, FOUL_X, 2).fill(NEON.purple);
-    // approach dots
-    for (const x of [120, 180, 240]) g.rect(x, FLOOR + 14, 3, 2).fill(NEON.yellow);
+  /** Where the hand (with the ball) is for an arm angle: x, y, z in the world. */
+  handPos(armDeg: number): [number, number, number] {
+    const a = (armDeg * Math.PI) / 180;
+    return [this.shownPos, this.bowlerY + Math.sin(a) * ARM_L, SHOULDER_Z - Math.cos(a) * ARM_L];
   }
-
-  tickSide(dt: number) {
-    let x = RUN_FROM;
-    let bob = 0;
-    let lean = 0;
-    if (this.mode === 'aim') {
-      // follow the phone, a bit smoothed
-      this.arm += (this.armTarget - this.arm) * Math.min(1, dt * 18);
-    } else {
-      this.runT += dt;
-      const t = this.runT;
-      const run = Math.min(1, t / 1.15);
-      x = RUN_FROM + (RUN_TO - RUN_FROM) * (1 - Math.pow(1 - run, 1.6));
-      bob = t < 1.15 ? -Math.abs(Math.sin(t * 15)) * 5 : 0;
-      lean = t > 1.0 ? Math.min(0.18, (t - 1.0) * 0.8) : 0;
-      // the arm: back during the steps, forward through the bottom, release
-      if (t < 0.9) this.arm = 100 - (170 * t) / 0.9;
-      else this.arm = -70 + Math.min(1, (t - 0.9) / (RELEASE_AT - 0.9)) * 95;
-      if (t >= RELEASE_AT && !this.released) {
-        this.released = true;
-        this.heldBall.visible = false;
-        this.sideBall.visible = true;
-        this.sideBall.position.set(this.heldBall.x, FLOOR - 8);
-        audio.knock();
-      }
-      if (this.released) {
-        this.sideBall.x += dt * 420;
-        this.sideBall.rotation += dt * 14;
-      }
-      // the server's roll is there: cut to the lane after the run-up
-      if (t * 1000 >= RUNUP && this.roll) this.startRoll();
-    }
-    this.charSprite.position.set(x, FLOOR + 1 + bob);
-    this.charSprite.rotation = lean;
-    // the throwing arm: from the shoulder, ball at the end
-    const top = FLOOR + bob - AVATAR_H * 2;
-    const sx = x + 9;
-    const sy = top + 2 * 32;
-    const a = (this.arm * Math.PI) / 180;
-    const L = 34;
-    const hx = sx + Math.sin(a) * L;
-    const hy = sy + Math.cos(a) * L;
-    const color = this.bowler ? parseInt(this.bowler.color.slice(1), 16) : NEON.pink;
-    this.armG.clear();
-    this.armG.moveTo(sx, sy).lineTo(hx, hy).stroke({ width: 5, color: NEON.ink });
-    this.armG.moveTo(sx, sy).lineTo(hx, hy).stroke({ width: 3, color });
-    this.heldBall.position.set(hx, hy);
-  }
-
-  // ------------------------------------------------------------------ lane view
 
   startRoll() {
     this.mode = 'roll';
-    this.side.visible = false;
-    this.lane.visible = true;
     this.rollT = 0;
     this.crashed = false;
     this.rumbleAt = 0;
-    this.camY = -CAM_BACK;
+    this.rollAngle = 0;
+    this.spinAngle = 0;
+    this.lastBall = null;
   }
 
   /** The simulation frame at the current time (interpolated). */
@@ -381,21 +458,18 @@ export class BowlingStage {
     });
   }
 
-  tickLane(dt: number) {
-    const r = this.roll;
-    if (!r) {
-      this.drawLane([0, -10, ...PINS.flatMap(([x, y], i) => [x, y, this.standing[i] ? 0 : 1, 0])]);
-      return;
-    }
-    if (this.mode === 'roll') this.rollT += dt;
+  followBall(f: number[], dt: number) {
+    const k = Math.min(1, dt * 3.2);
+    const ty = Math.min(HEAD_PIN - 3.4, Math.max(AIM_CAM.y, f[1] - ROLL_CAM.back));
+    this.cam.y += (ty - this.cam.y) * k;
+    this.cam.h += (ROLL_CAM.h - this.cam.h) * k;
+    this.cam.x += (f[0] * 0.5 - this.cam.x) * k;
+  }
+
+  rollSounds(f: number[], r: RollResult) {
     const sim = r.sim;
-    const dur = sim.frames.length / sim.fps;
-    const f = this.frameAt(Math.min(this.rollT, dur));
-    this.drawLane(f);
-    // sounds: rumble while rolling, crash at the pins
     const fi = this.rollT * sim.fps;
-    const ballOn = f[1] < PIT && this.mode === 'roll';
-    if (ballOn && this.rollT >= this.rumbleAt) {
+    if (f[1] < PIT && this.mode === 'roll' && this.rollT >= this.rumbleAt) {
       this.rumbleAt = this.rollT + 0.09;
       audio.noise({ dur: 0.12, vol: Math.abs(f[0]) > LANE_HALF ? 0.05 : 0.08, lp: 260 });
     }
@@ -403,30 +477,21 @@ export class BowlingStage {
       this.crashed = true;
       crash(r.knocked);
     }
-    if (this.mode === 'roll' && this.rollT > dur + 0.3) {
-      this.mode = 'after';
-      this.onRollDone?.();
-    }
   }
 
-  /** Projects a world point: x across, y down the lane, z up. */
+  /** Projects a world point (x across, y down the lane, z up): screen x, y and pixels per metre. */
   proj(x: number, y: number, z = 0): [number, number, number] {
-    const d = Math.max(0.35, y - this.camY);
-    return [W / 2 + (x * F) / d, HORIZON + ((CAM_H - z) * F) / d, F / d];
+    const d = Math.max(0.35, y - this.cam.y);
+    return [W / 2 + ((x - this.cam.x) * F) / d, HORIZON + ((this.cam.h - z) * F) / d, F / d];
   }
 
-  drawLane(f: number[]) {
+  drawLane() {
     const g = this.laneG;
-    const bx = f[0];
-    const by = f[1];
-    // the camera follows the ball, stops in front of the pins
-    const target = Math.min(HEAD_PIN - 3.4, Math.max(-CAM_BACK, by - CAM_BACK));
-    this.camY += (target - this.camY) * 0.25;
     g.clear();
     // ceiling with neon tubes running towards the pins
     g.rect(0, 0, W, H).fill(0x0b0420);
     for (const x of [-2.6, 2.6]) {
-      const p0 = this.proj(x, this.camY + 0.4, 2.6);
+      const p0 = this.proj(x, this.cam.y + 0.4, 2.6);
       const p1 = this.proj(x, PIT + 1, 2.6);
       g.moveTo(p0[0], p0[1]).lineTo(p1[0], p1[1]).stroke({ width: 2, color: NEON.purple });
     }
@@ -440,8 +505,8 @@ export class BowlingStage {
       const m1 = this.proj(k * LANE_PITCH + 0.5, PIT + 0.6, 0.7);
       g.rect(m0[0], m0[1], m1[0] - m0[0], m1[1] - m0[1]).fill(k === 0 ? NEON.purple : 0x2a1550);
     }
-    // the lanes (neighbours dim), back to front in 1 m slices
-    const near = this.camY + 0.4;
+    // the lanes (neighbours dim), back to front in 1 m slices; the approach before the foul line
+    const near = this.cam.y + 0.4;
     for (let k = -2; k <= 2; k++) {
       const ox = k * LANE_PITCH;
       const dim = k !== 0;
@@ -450,32 +515,39 @@ export class BowlingStage {
         const y1 = Math.min(PIT + 0.6, y + 1);
         if (y1 <= y0) continue;
         const deck = y0 >= HEAD_PIN - 0.6;
-        const col = y0 < 0 ? (dim ? 0x1a0c30 : 0x2b1447) : deck ? (dim ? 0x2d1750 : 0x5a3590) : (dim ? 0x24113f : (Math.floor(y) % 2 ? 0x41206c : 0x3c1d64));
+        const approach = y1 <= 0;
+        const col = approach ? (dim ? 0x170a2b : 0x231040) : deck ? (dim ? 0x2d1750 : 0x5a3590) : (dim ? 0x24113f : (Math.floor(y) % 2 ? 0x41206c : 0x3c1d64));
         quad(g, this, ox - LANE_HALF, ox + LANE_HALF, y0, y1, 0, col);
-        // gutters and the divider
-        quad(g, this, ox - WALL, ox - LANE_HALF, y0, y1, -0.04, 0x12082a);
-        quad(g, this, ox + LANE_HALF, ox + WALL, y0, y1, -0.04, 0x12082a);
+        quad(g, this, ox - WALL, ox - LANE_HALF, y0, y1, approach ? 0 : -0.04, approach ? (dim ? 0x170a2b : 0x231040) : 0x12082a);
+        quad(g, this, ox + LANE_HALF, ox + WALL, y0, y1, approach ? 0 : -0.04, approach ? (dim ? 0x170a2b : 0x231040) : 0x12082a);
       }
-      // neon edges of the lane
+      // neon edges of the lane (from the foul line on)
+      const from = Math.max(near, 0);
       for (const ex of [ox - LANE_HALF, ox + LANE_HALF]) {
-        const a = this.proj(ex, near, 0);
+        const a = this.proj(ex, from, 0);
         const b = this.proj(ex, PIT + 0.6, 0);
         g.moveTo(a[0], a[1]).lineTo(b[0], b[1]).stroke({ width: 1, color: dim ? 0x4b2a80 : NEON.cyan });
       }
       for (const ex of [ox - WALL, ox + WALL]) {
-        const a = this.proj(ex, near, 0.05);
+        const a = this.proj(ex, from, 0.05);
         const b = this.proj(ex, PIT + 0.6, 0.05);
         g.moveTo(a[0], a[1]).lineTo(b[0], b[1]).stroke({ width: 1, color: dim ? 0x3a1f66 : NEON.pink });
       }
     }
-    // foul line, dots and arrows
+    // foul line, approach dots, arrows
     if (near < 0.05) {
-      const a = this.proj(-LANE_HALF, 0.02);
-      const b = this.proj(LANE_HALF, 0.02);
-      g.moveTo(a[0], a[1]).lineTo(b[0], b[1]).stroke({ width: 2, color: NEON.red });
+      const a = this.proj(-WALL, 0.02);
+      const b = this.proj(WALL, 0.02);
+      // darker than the aiming line
+      g.moveTo(a[0], a[1]).lineTo(b[0], b[1]).stroke({ width: 1, color: 0x8a1f3c });
     }
     for (let i = -3; i <= 3; i++) {
       const x = i * 0.13;
+      for (const yd of [-1.2, -0.6]) {
+        if (yd < near + 0.1) continue;
+        const d = this.proj(x, yd);
+        g.rect(d[0] - 1, d[1], 2, 1).fill(NEON.yellow);
+      }
       const ya = 4.6 + Math.abs(i) * 0.3;
       if (ya < near + 0.1) continue;
       const tip = this.proj(x, ya + 0.25);
@@ -487,12 +559,14 @@ export class BowlingStage {
         g.rect(d[0] - 1, d[1], 2, 1).fill(NEON.yellow);
       }
     }
-    // pins
+  }
+
+  drawPins(f: number[]) {
     for (let i = 0; i < 10; i++) {
       const o = SIM_BALL + i * SIM_PIN;
       const [px, py, tilt, dir] = [f[o], f[o + 1], f[o + 2], f[o + 3]];
       const s = this.pins[i];
-      if (py > PIT + 0.4 || py - this.camY < 0.4) {
+      if (py > PIT + 0.4 || py - this.cam.y < 0.4) {
         s.visible = false;
         continue;
       }
@@ -507,28 +581,97 @@ export class BowlingStage {
       s.scale.set(scale, scale * (1 - tilt * 0.55 * Math.abs(Math.cos(dir))));
       s.tint = tilt > 0.99 ? 0xb8b0d8 : 0xffffff;
     }
-    // ball (in the gutter a little lower; lofted balls bounce at the start)
+  }
+
+  /** The bowler (from behind), standing at the start position or stepping to the foul line. */
+  drawBowler() {
+    const s = this.bowlerSprite;
+    const y = this.bowlerY;
+    if (!this.bowlerTex || y - this.cam.y < 0.5) {
+      s.visible = false;
+      return;
+    }
+    s.visible = true;
+    // the ball is held at the right side of the body
+    const bob = this.mode === 'runup' && !this.released ? Math.abs(Math.sin(this.runT * 16)) * 0.04 : 0;
+    const [sx, sy, k] = this.proj(this.shownPos - HAND_X, y, bob);
+    s.position.set(sx, sy);
+    s.scale.set((BOWLER_H * k) / this.bowlerTex.height);
+    s.zIndex = -y;
+  }
+
+  drawBall(f: number[], held: [number, number, number] | null) {
     const b = this.ball;
-    if (by > PIT + 0.3 || by - this.camY < 0.4) b.visible = false;
-    else {
-      b.visible = true;
-      const inGutter = Math.abs(bx) > LANE_HALF;
-      const z = (inGutter ? -0.05 : 0) + (this.roll?.loft && by < 3 ? Math.abs(Math.sin(by * 1.6)) * 0.25 * (1 - by / 3) : 0);
-      const [sx, sy, k] = this.proj(bx, by, z + BALL_R);
+    if (held) {
+      // in the hand: in front of the body when swung back (closer to the camera)
+      const [hx, hy, hz] = held;
+      const [sx, sy, k] = this.proj(hx, hy, hz);
+      b.visible = hy - this.cam.y > 0.4;
       b.position.set(sx, sy);
-      b.scale.set((BALL_R * 2 * k) / 16);
-      b.rotation = by * 4;
-      b.zIndex = -by + 0.01;
+      b.scale.set((BALL_R * 2 * k) / BallSkin.SIZE);
+      b.zIndex = -hy + (hy < this.bowlerY ? 0.05 : -0.05);
+      return;
+    }
+    const bx = f[0];
+    const by = f[1];
+    if (by > PIT + 0.3 || by - this.cam.y < 0.4 || !this.roll) {
+      b.visible = false;
+      return;
+    }
+    b.visible = true;
+    const inGutter = Math.abs(bx) > LANE_HALF;
+    const z = (inGutter ? -0.05 : 0) + (this.roll.loft && by < 3 ? Math.abs(Math.sin(by * 1.6)) * 0.25 * (1 - by / 3) : 0);
+    const [sx, sy, k] = this.proj(bx, by, z + BALL_R);
+    b.position.set(sx, sy);
+    b.scale.set((BALL_R * 2 * k) / BallSkin.SIZE);
+    b.zIndex = -by + 0.01;
+    // it rolls forward (slowed down for the eye – 60 fps can't show 60 rad/s); spin turns it sideways
+    const dist = Math.hypot(bx - (this.lastBall?.[0] ?? bx), by - (this.lastBall?.[1] ?? by));
+    this.lastBall = [bx, by];
+    if (this.mode === 'roll' && by < PIT) {
+      this.rollAngle += dist * 1.6;
+      this.spinAngle += spinOf(this.roll.info.spin) * (1 / 60);
+      this.ballSkin.draw(this.rollAngle, this.spinAngle);
     }
   }
 
-  /** The effect and the reaction after the roll. */
-  celebrate(effect: RollResult['effect'], label: string, pose: HTMLCanvasElement | null) {
-    if (effect) {
-      this.effectStep = playEffect(this.fx, effect, label);
-      this.effectT = 0;
+  lastBall: [number, number] | null = null;
+
+  /** The aiming line: from the ball to the pins – dotted while aiming, solid red while swinging. */
+  drawAim() {
+    const g = this.aimG;
+    g.clear();
+    if (this.mode !== 'aim' && !(this.mode === 'runup' && !this.released)) return;
+    const { x0, x1 } = aimAtPins(this.aimShown.dir, this.aimShown.off, this.shownPos);
+    const steps = 24;
+    const live = this.holding || this.mode === 'runup';
+    for (let i = 0; i < steps; i++) {
+      if (!live && i % 2) continue;
+      const y0 = (i / steps) * HEAD_PIN;
+      const y1 = ((i + 1) / steps) * HEAD_PIN;
+      if (y0 < this.cam.y + 0.5) continue;
+      const a = this.proj(x0 + ((x1 - x0) * y0) / HEAD_PIN, y0, 0.01);
+      const b = this.proj(x0 + ((x1 - x0) * y1) / HEAD_PIN, y1, 0.01);
+      g.moveTo(a[0], a[1]).lineTo(b[0], b[1]).stroke({ width: live ? 2 : 1, color: NEON.red, alpha: live ? 0.95 : 0.55 });
     }
-    if (pose) this.showReaction(pose);
+    // the target at the pins
+    const t = this.proj(x1, HEAD_PIN - 0.3, 0.01);
+    g.rect(t[0] - 2, t[1] - 1, 5, 3).fill({ color: NEON.red, alpha: live ? 1 : 0.6 });
+  }
+
+  /** The turn-around: the back narrows, the front widens (a quick flip), then a little hop. */
+  tickReaction(dt: number) {
+    const s = this.reaction;
+    if (!s) return;
+    this.reactionT += dt;
+    const t = this.reactionT;
+    const base = 1.1;
+    if (t < 0.18) s.scale.set(base * (1 - t / 0.18), base);
+    else {
+      if (this.reactionFront && s.texture !== this.reactionFront) s.texture = this.reactionFront;
+      s.scale.set(base * Math.min(1, (t - 0.18) / 0.18), base);
+      if (t > 0.36) s.y = H - 4 - Math.abs(Math.sin((t - 0.36) * 5)) * 6;
+    }
   }
 }
 

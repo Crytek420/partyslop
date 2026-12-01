@@ -156,6 +156,51 @@ export interface RollSim {
 export const SIM_BALL = 2;
 export const SIM_PIN = 4;
 
+// ------------------------------------------------------------------ swing → lane
+
+export interface Launch {
+  /** start x on the foul line (m, + = right) */
+  x: number;
+  /** m/s */
+  speed: number;
+  /** degrees, + = right */
+  angle: number;
+  /** sideways acceleration of the hook in m/s² (+ = curves right) */
+  hook: number;
+  /** lofted ball: lands a bit further down the lane */
+  loft: boolean;
+}
+
+/** Start positions on the approach (◀ ▶ on the phone): metres from the middle, in steps. */
+export const POS_MAX = 0.4;
+export const POS_STEP = 0.05;
+export const clampPos = (x: number) => Math.round(Math.round(Math.max(-POS_MAX, Math.min(POS_MAX, x)) / POS_STEP) * POS_STEP * 100) / 100;
+
+const dead = (v: number, d: number) => Math.sign(v) * Math.max(0, Math.abs(v) - d);
+
+/**
+ * Maps the measured swing to the lane (forgiving: nobody can aim to 0.5° with a phone).
+ * `pos` is the chosen start position on the approach.
+ */
+export function launchOf(t: SwingThrow, pos = 0): Launch {
+  const speed = Math.max(2.2, Math.min(10.5, 2.2 + t.speed * 0.95));
+  // a little drift is normal, a skewed swing plane counts
+  const angle = Math.max(-2.5, Math.min(2.5, dead(t.angle, 4) * 0.07));
+  const x = Math.max(-LANE_HALF + BALL_R, Math.min(LANE_HALF - BALL_R, pos + Math.max(-0.25, Math.min(0.25, t.offset * 0.3))));
+  // the twist of the wrist: hooks on the dry back end of the lane
+  const hook = Math.max(-1.5, Math.min(1.5, dead(t.spin, 2.5) * 0.24));
+  return { x, speed, angle, hook, loft: t.loft };
+}
+
+/** Where a ball with this direction would reach the head pin (without hook) – the aiming line on the TV. */
+export function aimAtPins(angle: number, offset: number, pos = 0): { x0: number; x1: number } {
+  const l = launchOf({ speed: 5, angle, offset, spin: 0, timing: 0, backswing: 80, loft: false }, pos);
+  return { x0: l.x, x1: l.x + Math.tan((l.angle * Math.PI) / 180) * HEAD_PIN };
+}
+
+/** Visual spin of the ball (rad/s about the direction of travel; 0 = it only rolls forward). */
+export const spinOf = (wristSpin: number) => Math.sign(wristSpin) * Math.min(9, dead(Math.abs(wristSpin), 2.5) * 0.9);
+
 // ------------------------------------------------------------------ contract
 
 export interface BowlingSettings {
@@ -212,6 +257,8 @@ export interface BowlingTurn {
   endsAt: number;
   /** the player holds the ball (touch down on the phone) */
   holding: boolean;
+  /** start position on the approach (m, + = right; ◀ ▶ on the phone) */
+  pos: number;
 }
 
 export type BowlingHostView =
@@ -234,19 +281,22 @@ export type BowlingHostView =
 export type BowlingPlayerView =
   | { screen: 'intro'; key: string }
   | { screen: 'wait'; key: string; turn: string | null; card: BowlingCard; frames: number; done: boolean }
-  | { screen: 'aim'; key: string; frame: number; roll: number; frames: number; standing: boolean[]; endsAt: number; card: BowlingCard }
+  | { screen: 'aim'; key: string; frame: number; roll: number; frames: number; standing: boolean[]; endsAt: number; card: BowlingCard; pos: number }
   | { screen: 'rolled'; key: string; result: Omit<RollResult, 'sim'>; card: BowlingCard; frames: number };
 
 export type BowlingMsg =
   | { a: 'hold' }
-  | { a: 'arm'; ang: number }
+  /** live while swinging: arm angle (degrees) and the current direction (dir = angle, off = offset, as in SwingThrow) */
+  | { a: 'arm'; ang: number; dir?: number; off?: number }
+  /** the start position (◀ ▶) */
+  | { a: 'pos'; x: number }
   | { a: 'cancel' }
   | { a: 'release' }
   | { a: 'throw'; swing: SwingThrow; swipe?: boolean };
 
 export type BowlingHostEvent =
   | { e: 'hold' | 'cancel' | 'release'; pid: string }
-  | { e: 'arm'; pid: string; ang: number };
+  | { e: 'arm'; pid: string; ang: number; dir: number; off: number };
 
 export type BowlingTypes = {
   host: BowlingHostView;

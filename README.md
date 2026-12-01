@@ -23,7 +23,7 @@ The UI is German, translations can be added (see [Translations](#translations)).
 | 🎤 | **Pointen Duell**: complete funny sentences. Every prompt goes to two players, their answers face off on the TV and everybody else votes for the funnier one (all votes = POINTE! bonus). The final round: everybody answers the same prompt. | 3–12 |
 | 🕵️ | **Wer bin ich?**: a mystery figure (pop culture, music, film, politics, fiction, sports legends) is described hint by hint while a question-mark avatar waits on the TV. Everybody has one guess per hint; the round always runs to the end, ending with the name popping in letter by letter. Earlier = more points, the quickest players get a bonus. At the end the figure's face is revealed on the avatar. | 1–24 |
 | 🃏 | **Pärchenjagd**: pairs on the TV. Tap two cards on your phone; a pair scores and you go again, a miss turns them back. **Jeder gegen jeden** (the next player is at turn after a miss) or **two teams** (everybody in the team at turn may flip any card – agree out loud who taps). Number of pairs (4–30) and time per card are configurable. | 1–16 |
-| 🎳 | **Bowling**: the phone is the ball (Wii Sports style, without an IR camera – gyroscope and accelerometer only). Hold the red circle, swing back, swing forward and let go when the arm points straight down; twist the wrist for a hook. The TV (PixiJS, neon pixel alley) shows your avatar running up and throwing, then follows the ball into the pins (simple physics: hook, gutters, flying pins), with 10 pixel celebrations (strike, double, turkey, hambone, spare, split converted, split, gutter, miss, so close), reactions of the avatar and a scoreboard TV at the ceiling. 1–10 frames, standard 10-pin scoring. Phones without motion sensors (or without [HTTPS](#karaoke--microphone--https)) are marked in the lobby and play by swiping. | 1–8 |
+| 🎳 | **Bowling**: the phone is the ball (Wii Sports style, without an IR camera – gyroscope and accelerometer only). Hold the red circle, swing back, swing forward and let go when the arm points straight down; twist the wrist for a hook, ◀ ▶ on the phone set the start position. The TV (PixiJS, neon pixel alley) shows your avatar from behind with a live red aiming line while you swing, the run-up and throw, then follows the rolling (and spinning) ball into the pins (simple physics: hook, gutters, flying pins), with 10 pixel celebrations (strike, double, turkey, hambone, spare, split converted, split, gutter, miss, so close), reactions of the avatar and a scoreboard TV at the ceiling. 1–10 frames, standard 10-pin scoring. Phones without motion sensors (or without [HTTPS](#karaoke--microphone--https)) are marked in the lobby and play by swiping. | 1–8 |
 
 | 🎙️ | **Karaoke**: the phone is the microphone, the TV shows scrolling notes (SingStar style) and lyrics with a syllable wipe. Scored by pitch (octave independent, golden notes, line bonus, automatic latency calibration) and/or by the audience with 1–5 stars. Modes: **Bühne frei** (solo, the others rate), **Duett** (pairs change every round; with an odd number one player is jury chair and counts double), **Battle** (everyone sings at once). UltraStar songs from `/content/karaoke`; the original vocals are turned down live. Needs [HTTPS](#karaoke--microphone--https) for the microphone. | 2–12 |
 
@@ -384,6 +384,11 @@ outfits 18×15 (drawn over the torso), capes 26×24, boots 9×6 avatar pixels �
 results) and appear in every profile's shop. The file name is the item name. Boots are drawn for
 the left foot (toe pointing left) and mirrored for the right one. Built-in items are pixel art in
 [`shared/items.ts`](shared/items.ts).
+
+**Back sides:** avatars can be seen from behind (the bowler in Bowling). Every built-in item has
+its own back art (hair covers the back of the head, hats lose their front details, capes hang
+over the body …). For your own items put a `<name>.back.png` next to `<name>.png` (seen from
+behind, left/right as on screen); without one the front is mirrored, glasses disappear.
 
 ## Discord bot
 

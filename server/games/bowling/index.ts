@@ -1,7 +1,7 @@
 import { RoundGame } from '../base.ts';
 import { shuffle } from '../../util.ts';
 import { launchOf, randomThrow, simulate } from './sim.ts';
-import { isSplit, scoreCard, scoreNow, splitFrames, REACTION, type BowlingCard, type BowlingEffect, type BowlingMsg, type BowlingSettings, type BowlingTurn, type BowlingTypes, type RollResult } from '../../../shared/games/bowling.ts';
+import { clampPos, isSplit, scoreCard, scoreNow, splitFrames, REACTION, type BowlingCard, type BowlingEffect, type BowlingMsg, type BowlingSettings, type BowlingTurn, type BowlingTypes, type RollResult } from '../../../shared/games/bowling.ts';
 import { GOOD_DEG, type SwingThrow } from '../../../shared/bowling-swing.ts';
 import type { GameDef } from '../../types.ts';
 import type { SchemaField } from '../../../shared/protocol.ts';
@@ -36,6 +36,8 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
   streak = new Map<string, number>();
   gutters = new Map<string, number>();
   lastArm = new Map<string, number>();
+  /** start position of every player on the approach (◀ ▶ on the phone), kept between rolls */
+  pos = new Map<string, number>();
 
   constructor(ctx: Bowling['ctx'], s: BowlingSettings) {
     super(ctx, s);
@@ -60,7 +62,7 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
     this.phase = 'aim';
     const pid = this.current;
     const ms = this.ctx.isOnline(pid) ? this.s.throwTime * 1000 : OFFLINE_MS;
-    this.turn = { pid, frame: this.frame, roll: this.roll, standing: [...this.standing], endsAt: Date.now() + ms, holding: false };
+    this.turn = { pid, frame: this.frame, roll: this.roll, standing: [...this.standing], endsAt: Date.now() + ms, holding: false, pos: this.pos.get(pid) ?? 0 };
     this.turnCancel?.();
     this.turnCancel = this.ctx.timer(ms, () => {
       this.turnCancel = null;
@@ -82,7 +84,7 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
     this.phase = 'roll';
     const { ctx } = this;
     const before = [...this.standing];
-    const launch = launchOf(t);
+    const launch = launchOf(t, this.pos.get(pid) ?? 0);
     const res = simulate(launch, before);
     const knocked = before.filter((s, i) => s && !res.after[i]).length;
     const rolls = this.rolls.get(pid)!;
@@ -197,7 +199,7 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
     this.ctx.allPlayers((pid) => {
       const card = cards.find((c) => c.pid === pid) || this.card(pid);
       if (this.turn && this.turn.pid === pid) {
-        return { screen: 'aim', key: `aim-${this.rollId}`, frame: this.turn.frame, roll: this.turn.roll, frames: this.s.frames, standing: this.turn.standing, endsAt: this.turn.endsAt, card };
+        return { screen: 'aim', key: `aim-${this.rollId}`, frame: this.turn.frame, roll: this.turn.roll, frames: this.s.frames, standing: this.turn.standing, endsAt: this.turn.endsAt, card, pos: this.turn.pos };
       }
       if (this.last && this.last.pid === pid && this.phase === 'roll') {
         return { screen: 'rolled', key: `rolled-${this.last.id}`, result: lastLite as Omit<RollResult, 'sim'>, card, frames: this.s.frames };
@@ -227,7 +229,19 @@ class Bowling extends RoundGame<BowlingTypes, BowlingSettings> {
         const now = Date.now();
         if (!Number.isFinite(ang) || now - (this.lastArm.get(pid) || 0) < 40) return;
         this.lastArm.set(pid, now);
-        this.ctx.hostEvent({ e: 'arm', pid, ang: Math.max(-360, Math.min(360, Math.round(ang))) });
+        const num = (v: unknown, lim: number) => (Number.isFinite(Number(v)) ? Math.max(-lim, Math.min(lim, Number(v))) : 0);
+        this.ctx.hostEvent({ e: 'arm', pid, ang: Math.max(-360, Math.min(360, Math.round(ang))), dir: num(msg.dir, 25), off: num(msg.off, 0.5) });
+        break;
+      }
+      case 'pos': {
+        // not while swinging: the ball is already on its way
+        const x = Number(msg.x);
+        if (!Number.isFinite(x) || this.turn.holding) return;
+        const p = clampPos(x);
+        if (p === this.turn.pos) return;
+        this.pos.set(pid, p);
+        this.turn.pos = p;
+        this.broadcast();
         break;
       }
       case 'throw': {

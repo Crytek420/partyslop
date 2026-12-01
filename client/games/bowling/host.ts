@@ -21,7 +21,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t, faceEl } = api;
   const r = hostIntro(root, api, {
     game: 'bowling', icon: '🎳', endsAt: d.endsAt,
-    rules: [1, 2, 3, 4, 5].map((n) => t(`bowling.intro.rule${n}`)),
+    rules: [1, 2, 3, 4, 5, 6].map((n) => t(`bowling.intro.rule${n}`)),
     info: t('bowling.intro.frames', { n: d.frames }),
   });
   root.querySelector('.g-intro .rules')?.after(h('div.bw-order',
@@ -85,7 +85,8 @@ function lane(root: HTMLElement, d: V<'lane'>, api: Api) {
     let b = avatars.get(pid);
     if (!b) {
       const p = api.player(pid);
-      b = { canvas: poseCanvas(api, p, 'idle'), color: p.color };
+      // the bowler is seen from behind while throwing
+      b = { back: api.avatarEl(p, { scale: 1, react: false, facing: 'back' }).querySelector('canvas')!, color: p.color };
       avatars.set(pid, b);
     }
     return b;
@@ -140,13 +141,13 @@ function lane(root: HTMLElement, d: V<'lane'>, api: Api) {
       playRoll(x.last);
     } else if (x.turn) {
       const key = `${x.turn.pid}/${x.turn.frame}/${x.turn.roll}`;
+      const tn = x.turn;
       if (key !== turnKey) {
         turnKey = key;
         holding = false;
-        const tn = x.turn;
-        stage.ready.then(() => stage.aim(bowler(tn.pid), tn.standing));
+        stage.ready.then(() => stage.aimAt(bowler(tn.pid), tn.standing, tn.pos));
         showTv(true);
-      }
+      } else stage.ready.then(() => stage.setPos(tn.pos));
     } else if (x.done) showTv(true);
     drawStatus(x);
   }
@@ -156,16 +157,16 @@ function lane(root: HTMLElement, d: V<'lane'>, api: Api) {
     stage.roll = null;
     stage.standing = d.last!.after;
     stage.mode = 'after';
-    stage.lane.visible = true;
   });
 
   return {
     update: draw,
     onEvent(e: BowlingHostEvent) {
       if (!cur.turn || e.pid !== cur.turn.pid) return;
-      if (e.e === 'arm') stage.setArm(e.ang);
+      if (e.e === 'arm') stage.setArm(e.ang, e.dir, e.off);
       else if (e.e === 'hold' || e.e === 'cancel') {
         holding = e.e === 'hold';
+        stage.setHolding(holding);
         drawStatus(cur);
         if (e.e === 'hold') audio.click();
       } else if (e.e === 'release') {

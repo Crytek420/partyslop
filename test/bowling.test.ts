@@ -4,7 +4,7 @@ import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSamples, THROWS } from './fixtures/bowling-imu.ts';
 import { SwingTracker, timingClass, motionOk, type ImuSample, type SwingThrow } from '../shared/bowling-swing.ts';
-import { scoreCard, scoreNow, splitFrames, isSplit, PINS, HEAD_PIN, LANE_HALF } from '../shared/games/bowling.ts';
+import { scoreCard, scoreNow, splitFrames, isSplit, aimAtPins, clampPos, spinOf, PINS, HEAD_PIN, LANE_HALF, POS_MAX } from '../shared/games/bowling.ts';
 import { launchOf, simulate, randomThrow } from '../server/games/bowling/sim.ts';
 import { startServer, setupTable } from './helpers.ts';
 
@@ -181,6 +181,38 @@ test('bowling physics: knocked pins stay down, the frames can be replayed', () =
   assert.ok(r.sim.frames.length < 25 * 10, `${r.sim.frames.length} frames`);
 });
 
+test('bowling: start position (◀ ▶), aiming line and the visual spin', () => {
+  assert.equal(clampPos(0.12), 0.1);
+  assert.equal(clampPos(9), POS_MAX);
+  assert.equal(clampPos(-9), -POS_MAX);
+  const straight: SwingThrow = { speed: 5, angle: 0, offset: 0, spin: 0, timing: 0, backswing: 80, loft: false };
+  // the start position moves the ball on the foul line, it stays on the lane
+  assert.equal(launchOf(straight, 0.3).x, 0.3);
+  assert.ok(launchOf(straight, 0.4).x <= LANE_HALF - 0.1);
+  // the aiming line: straight = parallel to the lane, a skewed swing points to one side
+  assert.deepEqual(aimAtPins(0, 0, 0.2), { x0: 0.2, x1: 0.2 });
+  assert.ok(aimAtPins(15, 0).x1 > 0.2, 'right');
+  assert.ok(aimAtPins(-15, 0).x1 < -0.2, 'left');
+  // no twist → the ball only rolls forward
+  assert.equal(spinOf(1.5), 0);
+  assert.ok(spinOf(8) > 0 && spinOf(-8) < 0);
+});
+
+test('bowling swing: the live direction while swinging (aiming line on the TV)', () => {
+  for (const th of THROWS) {
+    // during the backswing and the forward swing: a direction within range, every sample
+    for (const until of [bottomOf(th) - 400, bottomOf(th) - 150, bottomOf(th)]) {
+      const a = track(th, until).liveAim();
+      assert.ok(Number.isFinite(a.angle) && Math.abs(a.angle) <= 20, `${th.name}: ${a.angle}`);
+      assert.ok(Math.abs(a.offset) <= 0.4);
+    }
+  }
+  // right before the release it agrees with the measured throw
+  const th = THROWS[1];
+  const live = track(th, bottomOf(th) - 60).liveAim();
+  assert.ok(Math.abs(live.angle - throwAt(th, 0).angle) < 8, `${live.angle} vs ${throwAt(th, 0).angle}`);
+});
+
 test('bowling physics: bots knock over pins, better bots more', () => {
   const avg = (skill: number) => {
     let s = 0;
@@ -250,9 +282,25 @@ describe('bowling over the network', () => {
     // the swing is shown live on the TV
     first.ws.send({ t: 'game', a: 'hold' });
     await host.event((e) => e.e === 'hold' && e.pid === first.pid);
-    first.ws.send({ t: 'game', a: 'arm', ang: -42.4 });
+    first.ws.send({ t: 'game', a: 'arm', ang: -42.4, dir: 7.5, off: 0.1 });
     const arm = await host.event((e) => e.e === 'arm');
     assert.equal(arm.ang, -42);
+    assert.equal(arm.dir, 7.5);
+    assert.equal(arm.off, 0.1);
+    // no stepping aside while swinging
+    first.ws.send({ t: 'game', a: 'pos', x: 0.3 });
+    first.ws.send({ t: 'game', a: 'cancel' });
+    await host.event((e) => e.e === 'cancel');
+    assert.equal(host.msgs.filter((m) => m.t === 'view' && m.view?.data?.turn?.pos).length, 0);
+    // ◀ ▶: the position goes to the TV and the phone, clamped to the approach
+    first.ws.send({ t: 'game', a: 'pos', x: 0.3 });
+    const moved = await host.game('lane', (d) => d.turn?.pos === 0.3);
+    assert.equal(moved.turn.pid, first.pid);
+    assert.equal((await first.ws.game('aim', (d) => d.pos === 0.3)).pos, 0.3);
+    first.ws.send({ t: 'game', a: 'pos', x: 5 });
+    await host.game('lane', (d) => d.turn?.pos === POS_MAX);
+    first.ws.send({ t: 'game', a: 'pos', x: 0.25 });
+    await host.game('lane', (d) => d.turn?.pos === 0.25);
 
     // a recorded throw from the fixture
     const t = throwAt(THROWS[1], 0);
@@ -260,6 +308,8 @@ describe('bowling over the network', () => {
     const rolled = await host.game('lane', (d) => !!d.last);
     assert.equal(rolled.last.pid, first.pid);
     assert.ok(rolled.last.sim.frames.length > 20);
+    // the ball starts at the chosen position
+    assert.ok(rolled.last.sim.frames[0][0] > 0.2, `start x ${rolled.last.sim.frames[0][0]}`);
     assert.ok(rolled.last.knocked >= 0 && rolled.last.knocked <= 10);
     assert.equal(rolled.cards.find((c) => c.pid === first.pid).rolls.length, 1);
     assert.ok(!rolled.cards.find((c) => c.pid === second.pid).rolls.length, 'the out-of-turn throw was ignored');

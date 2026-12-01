@@ -278,15 +278,18 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
   function bowling(d: BowlingPlayerView) {
     if (d.screen !== 'aim' || d.key === lastKey) return;
     lastKey = d.key;
+    // now and then a step to the side (◀ ▶)
+    if (Math.random() < 0.4) later(() => send({ a: 'pos', x: d.pos + (Math.random() < 0.5 ? -1 : 1) * 0.05 * (1 + Math.floor(Math.random() * 3)) }), 300, 900);
     later(() => {
       send({ a: 'hold' });
       let ang = 0;
       let step = 0;
+      const drift = (Math.random() - 0.5) * 16;
       // a pendulum: back to −80°, then forward through the bottom
       every(() => {
         step++;
         ang = step < 8 ? -step * 10 : -80 + (step - 8) * 16;
-        send({ a: 'arm', ang });
+        send({ a: 'arm', ang, dir: drift * (step / 12), off: 0 });
         if (ang < 0) return true;
         send({ a: 'release' });
         later(() => send({ a: 'throw', swing: randomThrow(skill) }), 300, 300);

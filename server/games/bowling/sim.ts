@@ -12,21 +12,11 @@
  * The recorded frames are replayed on the TV, the server keeps the result: nobody has to agree on
  * floating point maths.
  */
-import { BALL_R, GUTTER, HEAD_PIN, LANE_HALF, PINS, PIN_R, PIT, type RollSim } from '../../../shared/games/bowling.ts';
+import { BALL_R, GUTTER, HEAD_PIN, LANE_HALF, PINS, PIN_R, PIT, type Launch, type RollSim } from '../../../shared/games/bowling.ts';
 import type { SwingThrow } from '../../../shared/bowling-swing.ts';
 
-export interface Launch {
-  /** start x on the foul line (m, + = right) */
-  x: number;
-  /** m/s */
-  speed: number;
-  /** degrees, + = right */
-  angle: number;
-  /** sideways acceleration of the hook in m/s² (+ = curves right) */
-  hook: number;
-  /** lofted ball: lands a bit further down the lane */
-  loft: boolean;
-}
+// the mapping swing → lane is shared with the phone (aiming line)
+export { launchOf, type Launch } from '../../../shared/games/bowling.ts';
 
 const DT = 1 / 240;
 const FPS = 25;
@@ -50,18 +40,6 @@ const FALL_TIME = 0.28;
 const WALL = LANE_HALF + GUTTER;
 /** the simulation ends at the latest after this many seconds */
 const MAX_T = 12;
-
-/** Maps the measured swing to the lane. Forgiving: nobody can aim to 0.5° with a phone. */
-export function launchOf(t: SwingThrow): Launch {
-  const speed = Math.max(2.2, Math.min(10.5, 2.2 + t.speed * 0.95));
-  // a little drift is normal, a skewed swing plane counts
-  const dead = (v: number, d: number) => Math.sign(v) * Math.max(0, Math.abs(v) - d);
-  const angle = Math.max(-2.5, Math.min(2.5, dead(t.angle, 4) * 0.07));
-  const x = Math.max(-0.25, Math.min(0.25, t.offset * 0.3));
-  // the twist of the wrist: hooks on the dry back end of the lane
-  const hook = Math.max(-1.5, Math.min(1.5, dead(t.spin, 2.5) * 0.24));
-  return { x, speed, angle, hook, loft: t.loft };
-}
 
 interface Pin {
   x: number;

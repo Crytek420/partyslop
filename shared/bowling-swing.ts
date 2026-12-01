@@ -223,6 +223,25 @@ export class SwingTracker {
     return this.hist[this.hist.length - 1].sw;
   }
 
+  /**
+   * The direction right now, while swinging (for the aiming line on the TV): the tilt of the swing
+   * plane over the last 250 ms – backswing and forward swing alike – and the sideways drift of
+   * the hand since the top of the backswing. Same units as SwingThrow.angle / .offset.
+   */
+  liveAim(): { angle: number; offset: number } {
+    const H = this.hist;
+    const now = this.last;
+    const win = H.filter((h) => h.t > now - 250 && Math.abs(h.sw) > 0.5);
+    const ssw = win.reduce((a, h) => a + h.sw * h.sw, 0);
+    const ssk = win.reduce((a, h) => a + h.sk * h.sw, 0);
+    const angle = win.length ? Math.atan2(-ssk, Math.max(0.25 * win.length, ssw)) * DEG : 0;
+    let top = 0;
+    for (let i = 0; i < H.length; i++) if (H[i].ang < H[top].ang) top = i;
+    let offset = 0;
+    for (let i = top + 1; i < H.length; i++) offset += -H[i].sk * ARM_LENGTH * ((H[i].t - H[i - 1].t) / 1000);
+    return { angle: round(clamp(angle, -20, 20), 10), offset: round(clamp(offset, -0.4, 0.4), 1000) };
+  }
+
   release(t = this.last) {
     this.releasedAt ??= t;
   }
