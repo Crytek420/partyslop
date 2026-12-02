@@ -279,11 +279,17 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   function renderManage() {
     if (!manageBody || !room) return;
     const body = clear(manageBody);
+    // big parties: lock new profiles – phones take an existing profile or play as a guest
+    const on = room.newProfiles;
+    body.append(h('div.row.wrap.new-profiles-row',
+      h(`button.btn.small${on ? '.cyan' : '.ghost'}`, { onclick: () => { audio.click(); api.send({ t: 'newProfiles', on: !on }); } },
+        emojiImg('🆕', 18), t('lobby.newProfiles'), on ? ' ✓' : ' ✕'),
+      h('div.muted', { style: { fontSize: '1rem' } }, t(on ? 'lobby.newProfilesOn' : 'lobby.newProfilesOff'))));
     if (!room.players.length) body.append(h('div.muted', t('lobby.noPlayers')));
     for (const p of room.players) {
       body.append(h('div.profile-row',
         faceEl(p, 44),
-        h('div.pname', p.name, p.vip ? emojiImg('⭐', 16) : ''),
+        h('div.pname', p.name, p.vip ? emojiImg('⭐', 16) : '', p.guest ? h('span.chip', t('lobby.guest')) : ''),
         h('div', h('span', { class: `dot${p.online ? ' on' : ''}` }), p.online ? t('lobby.online') : t('lobby.offline')),
         confirmBtn('btn.ghost.small', t('lobby.kick'), () => api.send({ t: 'kick', id: p.id }))));
     }

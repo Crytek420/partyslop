@@ -89,8 +89,12 @@
     "revokeAllHint": "Alle Handys müssen sich danach mit dem neuen Code neu anmelden. Profile bleiben erhalten.",
     "notYours": "Diese Lobby gehört einem anderen VIP.",
     "discordOn": "Lobby wird auf Discord gezeigt – antippen zum Verstecken",
-    "discordOff": "Lobby ist auf Discord versteckt – antippen zum Zeigen",
-    "discordShow": "Auf Discord zeigen"
+    "discordOff": "Lobby ist nicht auf Discord – antippen zum Zeigen",
+    "discordShow": "Auf Discord zeigen",
+    "newProfiles": "Neue Profile",
+    "newProfilesOn": "Handys dürfen neue Profile anlegen.",
+    "newProfilesOff": "Neue Profile gesperrt: nur vorhandene Profile und Gäste.",
+    "guest": "Gast"
   },
   "admin": {
     "title": "Admin",
@@ -281,7 +285,12 @@
     "idleText": "Damit nur echte Mitspieler in der Lobby stehen, wurdest du kurz rausgenommen.",
     "rejoin": "Zurück in die Lobby",
     "otherLobby": "Du bist jetzt in einer anderen Lobby.",
-    "secretAch": "Geheimer Erfolg – finde selbst heraus, wie man ihn bekommt."
+    "secretAch": "Geheimer Erfolg – finde selbst heraus, wie man ihn bekommt.",
+    "guest": "Gast",
+    "playAsGuest": "Als Gast spielen",
+    "guestTitle": "Gastprofil",
+    "guestHint": "Ein Gastprofil gibt es nur in dieser Lobby – es wird gelöscht, wenn die Lobby schließt.",
+    "newProfilesOff": "Neue Profile sind in dieser Lobby gesperrt. Wähle dein Profil oder spiel als Gast."
   },
   "editor": {
     "title": "Gesicht ausschneiden",

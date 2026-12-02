@@ -88,10 +88,14 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       const discord = remote.discord ? h(`button.btn.small${remote.discord.hidden ? '.ghost' : '.selected'}`, {
         onclick: () => vip({ t: 'discord', hidden: !remote.discord!.hidden }),
       }, emojiImg('📣', 18), t('lobby.discordShow'), remote.discord.hidden ? ' ✕' : ' ✓') : null;
+      // big parties: lock new profiles (existing profiles and guests only)
+      const newProfiles = h(`button.btn.small${remote.newProfiles ? '.selected' : '.ghost'}`, {
+        onclick: () => vip({ t: 'newProfiles', on: !remote.newProfiles }),
+      }, emojiImg('🆕', 18), t('lobby.newProfiles'), remote.newProfiles ? ' ✓' : ' ✕');
       // append() skips the missing parts (the DOM's own append would print "null")
       append(body, [
         h('div.remote-code', h('span.muted', t('lobby.code')), h('b', remote.code),
-          h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode')), discord),
+          h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode')), discord, newProfiles),
         h('h3', t('lobby.chooseGame')), games, teamMode, teamTools,
         h('h3', t('lobby.settings')), form, startBtn,
         confirmBtn('btn.block.red', t('lobby.close'), () => vip({ t: 'closeLobby' }))]);

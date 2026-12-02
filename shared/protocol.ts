@@ -30,6 +30,8 @@ export interface PublicProfile {
   title: Title | null;
   build: Build;
   vip: boolean;
+  /** guest profile: only exists for the current lobby */
+  guest?: boolean;
 }
 
 /** A player in the lobby list. */
@@ -375,8 +377,10 @@ export interface HostRoomMsg {
   games: GameInfo[];
   teams: TeamsInfo;
   emotes: Emote[];
-  /** Discord bot online: whether this lobby is hidden there ("Auf Discord" switch) */
+  /** Discord bot online: whether this lobby is hidden there ("Auf Discord" switch, hidden by default) */
   discord?: { hidden: boolean };
+  /** phones may create new profiles in this lobby (otherwise only existing profiles and guests) */
+  newProfiles: boolean;
 }
 
 export interface PlayerRoomMsg {
@@ -390,7 +394,7 @@ export interface PlayerRoomMsg {
   players: RoomPlayer[];
   teams: TeamsInfo;
   /** VIP phones: what the TV lobby shows (remote control) */
-  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean } };
+  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean }; newProfiles: boolean };
 }
 
 export interface GameEventMsg<D = unknown> {
@@ -467,6 +471,8 @@ export type HostToServer =
   | { t: 'teamMode'; on: boolean }
   /** hide this lobby from the Discord channels (or show it again) */
   | { t: 'discord'; hidden: boolean }
+  /** allow or forbid creating new profiles in this lobby (guests are always possible) */
+  | { t: 'newProfiles'; on: boolean }
   | { t: 'setTeam'; pid: string; team: number }
   | GameMsg;
 

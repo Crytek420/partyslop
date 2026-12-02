@@ -51,6 +51,8 @@ export interface Profile {
   achievements: Record<string, { at: number; count: number }>;
   /** best scores of the arcade minigames (server/arcade.ts) */
   arcade?: Partial<Record<string, number>>;
+  /** guest profile: only lives in memory for one lobby (Room.guests), gone when the lobby closes */
+  guest?: boolean;
 }
 
 export interface Device {

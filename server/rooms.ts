@@ -89,6 +89,7 @@ export class RoomManager {
     this.events.emit('lobby', { type: 'close', code: room.code });
     room.disposeGame();
     room.bots.removeAll();
+    room.dropGuests();
     this.deps.auth.forgetRoom(room.code);
     for (const pid of [...room.socks.keys()]) room.disconnectProfile(pid, 4004, reason);
     for (const ws of [...room.hosts]) ws.close(4004, reason);

@@ -225,6 +225,7 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
       authed: true,
       room: lobby.code,
       profile: prof ? room.publicProfile(prof) : null,
+      newProfiles: lobby.newProfiles,
       emotes: media.emotes,
       palette: PALETTE,
     });
@@ -248,7 +249,11 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     }
     if (dev) {
       // the device switches to this lobby (a profile can only be in one lobby at a time)
-      if (dev.rec.room !== lobby.code && dev.rec.profileId) rooms.disconnectProfile(dev.rec.profileId, 4002, 'other_lobby');
+      if (dev.rec.room !== lobby.code && dev.rec.profileId) {
+        rooms.disconnectProfile(dev.rec.profileId, 4002, 'other_lobby');
+        // a guest profile stays behind in its own lobby
+        if (store.profile(dev.rec.profileId)?.guest && !lobby.guests.has(dev.rec.profileId)) dev.rec.profileId = null;
+      }
       dev.rec.room = lobby.code;
       store.save();
       return sendJson(res, 200, { ok: true, room: lobby.code });
@@ -259,26 +264,47 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
   if (!dev) return sendJson(res, 401, { error: 'unauthorized' });
   dev.rec.lastSeen = Date.now();
   const prof = store.profile(dev.rec.profileId);
+  /** the lobby this device entered the code for */
+  const lobby = rooms.get(dev.rec.room);
+  /** a name is taken by a saved profile or by a guest of this lobby */
+  const nameTaken = (name: string, self?: string) => {
+    const other = store.findByName(name) || lobby?.guestByName(name);
+    return !!other && other.id !== self;
+  };
 
   if (p === '/api/gallery' && m === 'GET') return sendJson(res, 200, { gallery: media.gallery });
 
   if (p === '/api/profiles/free' && m === 'GET') {
     // VIP profiles are listed too (with their ⭐) – taking one needs the PIN
-    const list = store.profiles()
+    // plus the guests of this lobby that nobody uses right now (a guest who switched away can come back)
+    const guests = [...(lobby?.guests || [])].map((id) => store.profile(id)).filter((x): x is NonNullable<typeof x> => !!x);
+    const list = [...store.profiles(), ...guests]
       .filter((x) => !room.isOnline(x.id) && x.id !== prof?.id)
       .map((x) => room.publicProfile(x));
-    return sendJson(res, 200, { profiles: list });
+    return sendJson(res, 200, { profiles: list, newProfiles: lobby?.newProfiles ?? true });
   }
 
   if (p === '/api/profiles' && m === 'POST') {
     const body = await readJson(req);
     const name = cleanName(body.name);
     if (!name) return sendJson(res, 400, { error: 'name_empty' });
-    if (store.findByName(name)) return sendJson(res, 409, { error: 'name_taken' });
+    if (nameTaken(name)) return sendJson(res, 409, { error: 'name_taken' });
+    const color = PALETTE.includes(body.color) ? body.color : PALETTE[0];
+    if (body.guest) {
+      // a guest profile only lives in this lobby (no IP limit: a big party shares one Wi-Fi)
+      if (!lobby) return sendJson(res, 409, { error: 'no_lobby' });
+      const guest = lobby.addGuest(name, color);
+      if (!guest) return sendJson(res, 429, { error: 'too_many_guests' });
+      if (isBuild(body.build)) guest.build = body.build;
+      if (deps.config.startGold > 0) guest.gold = deps.config.startGold;
+      store.bindDevice(dev.hash, guest.id);
+      return sendJson(res, 200, { profile: room.publicProfile(guest) });
+    }
+    // the VIP locked new profiles for this lobby: existing profiles and guests only
+    if (lobby && !lobby.newProfiles) return sendJson(res, 403, { error: 'new_profiles_off' });
     const wait = auth.lockedFor(`profiles:${ip}`);
     if (wait) return sendJson(res, 429, { error: 'too_many', retry: Math.ceil(wait / 1000) });
     auth.fail(`profiles:${ip}`, LOCK_RULES.profiles);
-    const color = PALETTE.includes(body.color) ? body.color : PALETTE[0];
     const created = store.createProfile({ name, color });
     if (isBuild(body.build)) created.build = body.build;
     if (deps.config.startGold > 0) created.gold = deps.config.startGold;
@@ -289,7 +315,8 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
   if (p === '/api/profile/claim' && m === 'POST') {
     const body = await readJson(req);
     const target = store.profile(String(body.id || ''));
-    if (!target) return sendJson(res, 404, { error: 'not_found' });
+    // guests can only be taken back in their own lobby
+    if (!target || (target.guest && !lobby?.guests.has(target.id))) return sendJson(res, 404, { error: 'not_found' });
     // VIP profiles can only be taken with their PIN (POST /api/profile/vip)
     if (target.vip) return sendJson(res, 403, { error: 'vip' });
     if (room.isOnline(target.id)) return sendJson(res, 409, { error: 'taken' });
@@ -329,8 +356,7 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     if (body.name !== undefined) {
       const name = cleanName(body.name);
       if (!name) return sendJson(res, 400, { error: 'name_empty' });
-      const other = store.findByName(name);
-      if (other && other.id !== prof.id) return sendJson(res, 409, { error: 'name_taken' });
+      if (nameTaken(name, prof.id)) return sendJson(res, 409, { error: 'name_taken' });
       prof.name = name;
     }
     if (body.color !== undefined && PALETTE.includes(body.color)) prof.color = body.color;

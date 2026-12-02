@@ -75,6 +75,8 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
       const room = rooms.get(code);
       if (!room) return ws.close(4004, 'closed');
       if (dev.rec.room !== room.code) return ws.close(4002, 'unauthorized');
+      // guest profiles only exist in their own lobby
+      if (store.profile(pid)?.guest && !room.guests.has(pid)) return ws.close(4001, 'no_profile');
       const player = room.addPlayer(ws, pid);
       ws.on('message', handle((msg: PlayerToServer) => room.onPlayerMessage(player, msg)));
       ws.on('close', () => room.removePlayer(player));

@@ -81,6 +81,13 @@ export class Store {
     this.save();
   }
 
+  /** Removes a profile that only lived in memory (lobby guest) and unbinds its devices. */
+  dropTransient(id: string) {
+    if (!this.transient.delete(id)) return;
+    for (const d of Object.values(this.data.devices)) if (d.profileId === id) d.profileId = null;
+    this.save();
+  }
+
   /** Bind a device to a profile and unbind any other device from it. */
   bindDevice(hash: string, profileId: string | null) {
     for (const [h, d] of Object.entries(this.data.devices)) {

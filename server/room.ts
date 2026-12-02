@@ -2,7 +2,7 @@ import os from 'node:os';
 import fs from 'node:fs';
 
 import { genCode } from './auth.ts';
-import { PALETTE } from './util.ts';
+import { PALETTE, randomId } from './util.ts';
 import { payouts } from './gold.ts';
 import { saveDrawing } from './drawings.ts';
 import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
@@ -30,12 +30,14 @@ type PlayerOut = Unstamped<ServerToPlayer>;
 const IN_DOCKER = fs.existsSync('/.dockerenv');
 
 /** Host commands a VIP may send from their phone. */
-const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord']);
+const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord', 'newProfiles']);
 /** Remote commands that only the TV can execute (sound toggles). */
 const REMOTE_ONLY = new Set<string>(['music', 'sfx']);
 
 const EMOTE_RATE = 5; // tokens per second
 const EMOTE_BURST = 10;
+/** At most this many guest profiles per lobby. */
+export const MAX_GUESTS = 200;
 
 function lanAddress(): string | null {
   for (const list of Object.values(os.networkInterfaces())) {
@@ -91,8 +93,12 @@ export class Room {
   settingsTimer?: NodeJS.Timeout;
   /** bots the host added to try out games */
   bots: LobbyBots = new LobbyBots(this);
-  /** the VIP hid this lobby from the Discord channels (server/discord/) */
-  discordHidden = false;
+  /** the lobby is not shown in the Discord channels (server/discord/) unless the VIP opts in */
+  discordHidden = true;
+  /** phones may create new profiles here (the VIP can lock it for big parties: existing profiles and guests only) */
+  newProfiles = true;
+  /** guest profiles of this lobby (Store.transient, removed when the lobby closes) */
+  guests = new Set<string>();
   /** pid → motion sensors of the phone (reported by the phone, see client/js/common/motion.ts) */
   motion = new Map<string, MotionState>();
 
@@ -192,6 +198,7 @@ export class Room {
       title: this.d.shop ? this.d.shop.titleOf(p) : null,
       build: p.build || 'normal',
       vip: !!p.vip,
+      ...(p.guest ? { guest: true } : {}),
     };
   }
 
@@ -303,6 +310,7 @@ export class Room {
       teams: this.teamsInfo(),
       emotes: this.d.media.emotes,
       discord: this.discordInfo(),
+      newProfiles: this.newProfiles,
     };
   }
 
@@ -312,7 +320,7 @@ export class Room {
       selectedName: this.d.i18n.t(`${this.selectedGame}.name`), selectedNeeds: this.gameDef(this.selectedGame)?.needs || [], players, teams,
     };
     // the VIP remote control needs what the TV lobby shows
-    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo() };
+    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles };
     return msg;
   }
 
@@ -404,6 +412,45 @@ export class Room {
     this.broadcastRoom();
   }
 
+  // ----------------------------------------------------------------- guests
+
+  /** A guest of this lobby with that name (case-insensitive). */
+  guestByName(name: string): Profile | null {
+    const n = name.toLocaleLowerCase('de');
+    for (const id of this.guests) {
+      const p = this.d.store.profile(id);
+      if (p?.name.toLocaleLowerCase('de') === n) return p;
+    }
+    return null;
+  }
+
+  /** Creates a guest profile that only exists for this lobby (never saved). Null: too many guests. */
+  addGuest(name: string, color: string): Profile | null {
+    if (this.guests.size >= MAX_GUESTS) return null;
+    const id = `guest-${randomId(8)}`;
+    const p: Profile = {
+      id, name, color, image: 0, guest: true, createdAt: Date.now(),
+      stats: { gamesPlayed: 0, gamesWon: 0, games: {} },
+      achievements: {},
+    };
+    this.d.store.transient.set(id, p);
+    this.guests.add(id);
+    return p;
+  }
+
+  /** The lobby closes: its guest profiles (and their pictures) are gone. */
+  dropGuests() {
+    const { store, media } = this.d;
+    for (const id of this.guests) {
+      const p = store.profile(id);
+      if (p?.image || Object.keys(p?.faces || {}).length) {
+        try { media.removeAvatar(p!, null, { all: true }); } catch (e) { console.error(e); }
+      }
+      store.dropTransient(id);
+    }
+    this.guests.clear();
+  }
+
   // --------------------------------------------------------------- messages
 
   async onHostMessage(ws: Socket, msg: HostToServer) {
@@ -492,6 +539,10 @@ export class Room {
         break;
       case 'discord':
         this.discordHidden = !!msg.hidden;
+        this.broadcastRoom();
+        break;
+      case 'newProfiles':
+        this.newProfiles = !!msg.on;
         this.broadcastRoom();
         break;
       case 'setTeam': {

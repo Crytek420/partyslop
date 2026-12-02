@@ -104,10 +104,10 @@ function screen(...children: Node[]) {
 
 // ===================================================================== boot
 
-async function boot() {
-  // the lobby code comes from the address (/join/ABCDE, e.g. from the QR code) or ?k=ABCDE
+async function boot(code: string | null = null) {
+  // the lobby code comes from the code entry, the address (/join/ABCDE, e.g. from the QR code) or ?k=ABCDE
   const params = new URLSearchParams(location.search);
-  const k = (location.pathname.match(/^\/join\/([A-Za-z]{5})$/)?.[1] || params.get('k') || '').toUpperCase() || null;
+  const k = (code || location.pathname.match(/^\/join\/([A-Za-z]{5})$/)?.[1] || params.get('k') || '').toUpperCase() || null;
   // /?host: straight to the host login (a host screen whose login expired sends us here)
   if (!k && params.has('host')) {
     history.replaceState(null, '', '/');
@@ -120,9 +120,10 @@ async function boot() {
     if (r.ok) me = await call('GET', '/api/me');
     else codeError = r.error || null;
   }
-  if (!me.authed) {
+  if (!me.authed || (k && me.room !== k)) {
+    // the code didn't work (wrong, lobby closed, too many tries): the code entry, not the start page
     history.replaceState(null, '', '/');
-    return k ? showCodeEntry(codeError) : showLanding();
+    return k ? showCodeEntry(codeError, codeError === 'too_many' ? k : '') : showLanding();
   }
   // the start page offers HOST / JOIN – also to a phone that is still in a lobby
   if (!k) return showLanding(me.room);
@@ -251,7 +252,9 @@ function showCodeEntry(error: string | null = null, prefill = '') {
       setTimeout(() => input.classList.remove('shake'), 400);
       return;
     }
-    boot();
+    // straight into the lobby (the address bar is "/" here – boot() without a code would show the start page)
+    history.replaceState(null, '', `/join/${r.room}`);
+    boot(r.room);
   };
   input.addEventListener('input', () => { input.value = input.value.toUpperCase().replace(/[^A-Z]/g, ''); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
@@ -348,14 +351,21 @@ async function showProfilePicker() {
         state.me = c.profile;
         startPlaying();
       },
-    }, faceEl(p, 44), h('span', p.name), p.vip ? h('span.vip-star', { title: 'VIP' }, emojiImg('⭐', 18)) : null));
+    }, faceEl(p, 44), h('span', p.name), p.vip ? h('span.vip-star', { title: 'VIP' }, emojiImg('⭐', 18)) : null,
+      p.guest ? h('span.chip', t('player.guest')) : null));
   }
   if (!r.profiles?.length) list.append(h('div.muted', t('player.noFree')));
-  screen(h('div.col',
+  // the VIP can lock new profiles for a lobby (big parties): existing profiles and guests only
+  const canCreate = r.newProfiles !== false;
+  const col = h('div.col',
     h('h2', t('player.whoAreYou')),
-    h('div.muted', t('player.pickProfile')),
-    h('button.btn.block.yellow', { onclick: () => showProfileEditor('create') }, t('player.newProfile')),
-    list));
+    h('div.muted', t(canCreate ? 'player.pickProfile' : 'player.newProfilesOff')));
+  if (canCreate) col.append(h('button.btn.block.yellow', { onclick: () => showProfileEditor('create') }, t('player.newProfile')));
+  col.append(
+    h('button.btn.block.cyan', { onclick: () => showProfileEditor('guest') }, emojiImg('👤', 18), t('player.playAsGuest')),
+    h('div.muted.small-hint', t('player.guestHint')),
+    list);
+  screen(col);
 }
 
 // =============================================================== VIP login
@@ -407,7 +417,8 @@ function updateGameBar(news = false) {
 
 type DraftImage = { kind: 'keep' } | { kind: 'blob'; blob: Blob } | { kind: 'gallery'; id: string } | { kind: 'none' };
 
-function showProfileEditor(mode: 'create' | 'edit') {
+/** create: a saved profile, guest: a profile only for this lobby, edit: the current profile. */
+function showProfileEditor(mode: 'create' | 'guest' | 'edit') {
   leaveView();
   // room/game updates (e.g. after equipping an item) must not close the editor – see renderView
   state.editing = mode === 'edit';
@@ -501,7 +512,7 @@ function showProfileEditor(mode: 'create' | 'edit') {
   };
 
   const err = h('div.err');
-  const saveBtn = h('button.btn.block.green', { onclick: save }, t(mode === 'edit' ? 'common.save' : 'player.createProfile'));
+  const saveBtn = h('button.btn.block.green', { onclick: save }, t(mode === 'edit' ? 'common.save' : mode === 'guest' ? 'player.playAsGuest' : 'player.createProfile'));
 
   async function save() {
     err.textContent = '';
@@ -513,10 +524,11 @@ function showProfileEditor(mode: 'create' | 'edit') {
     saveBtn.disabled = true;
     try {
       let r;
-      if (mode === 'create') r = await call('POST', '/api/profiles', { name, color: draft.color, build: draft.build });
+      if (mode !== 'edit') r = await call('POST', '/api/profiles', { name, color: draft.color, build: draft.build, guest: mode === 'guest' });
       else r = await call('PATCH', '/api/profile', { name, color: draft.color, build: draft.build });
       if (!r.ok) {
-        err.textContent = t(r.error === 'name_taken' ? 'player.nameTaken' : r.error === 'name_empty' ? 'player.nameEmpty' : 'errors.generic');
+        err.textContent = t(r.error === 'name_taken' ? 'player.nameTaken' : r.error === 'name_empty' ? 'player.nameEmpty'
+          : r.error === 'new_profiles_off' ? 'player.newProfilesOff' : 'errors.generic');
         return;
       }
       state.me = r.profile;
@@ -528,8 +540,8 @@ function showProfileEditor(mode: 'create' | 'edit') {
         if (ir.ok) state.me = ir.profile;
         else toast(t('player.uploadFailed'), { cls: 'err' });
       }
-      if (mode === 'create') startPlaying();
-      else resumeView();
+      if (mode === 'edit') resumeView();
+      else startPlaying();
     } finally {
       saveBtn.disabled = false;
     }
@@ -539,7 +551,8 @@ function showProfileEditor(mode: 'create' | 'edit') {
   drawPreview();
   screen(h('div.col',
     mode === 'edit' ? gameBar : null,
-    h('h2', t(mode === 'edit' ? 'player.editProfile' : 'player.createProfile')),
+    h('h2', t(mode === 'edit' ? 'player.editProfile' : mode === 'guest' ? 'player.guestTitle' : 'player.createProfile')),
+    mode === 'guest' || (mode === 'edit' && state.me?.guest) ? h('div.muted', t('player.guestHint')) : null,
     previewBox,
     h('label.lbl', t('player.name')),
     nameInput,
