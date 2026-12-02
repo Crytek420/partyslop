@@ -9,3 +9,4 @@ mounts/config/*
 !mounts/music/.gitkeep
 dist/
 mounts/drawings/
+.claude
