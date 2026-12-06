@@ -54,8 +54,11 @@ All games share the question/song pools, the pixel avatars, podium, stats and ac
   icon top right) and after every game.
 - **Arcade** 🕹️ (next to the profile icon on the phone): single-player minigames for waiting
   times – between games or while the others take their time. *Korbwurf* (flick the ball into
-  a basket that swings faster the more you score; one miss resets the score) and *Hüpfer*
-  (jump from platform to platform, hold left/right to steer). They run on the phone only; the
+  a basket that swings faster the more you score; one miss resets the score), *Hüpfer*
+  (jump from platform to platform, hold left/right to steer) and *Hühnerschreck* (a 60-second
+  shooting gallery: tap the chickens flying across a night sky – the smaller and farther, the
+  more points, a rare golden one is worth 50 – with six shells, tap the strip at the bottom
+  to reload). They run on the phone only; the
   best score per game is kept in the profile, each has a hidden achievement. When the party
   needs the player again (a new game screen), the arcade shows a „Zum Spiel“ button.
 - **Emote spam**: players tap emojis that float up on the host screen. Configurable emoji

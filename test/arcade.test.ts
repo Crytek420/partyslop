@@ -12,7 +12,7 @@ test('arcade: best scores, hidden achievements, profile', async () => {
   const { cookie } = phones[0];
   const score = (game: string, n: unknown) => req('POST', `${srv.P}/api/arcade/score`, { cookie, body: { game, score: n } });
 
-  assert.deepEqual((await req('GET', `${srv.P}/api/arcade`, { cookie })).json.best, { hoops: 0, jump: 0 });
+  assert.deepEqual((await req('GET', `${srv.P}/api/arcade`, { cookie })).json.best, { hoops: 0, jump: 0, chickens: 0 });
 
   // the hidden achievements show as "???" until they are unlocked
   let det = (await req('GET', `${srv.P}/api/profile/details`, { cookie })).json;
@@ -41,12 +41,15 @@ test('arcade: best scores, hidden achievements, profile', async () => {
 
   r = (await score('jump', 1234)).json;
   assert.equal(r.ach.key, 'arcade:jump_1000');
-  assert.deepEqual((await req('GET', `${srv.P}/api/arcade`, { cookie })).json.best, { hoops: 21, jump: 1234 });
+  assert.equal((await score('chickens', 50_000)).status, 400, 'more than a 60-second run can give');
+  r = (await score('chickens', 800)).json;
+  assert.equal(r.ach.key, 'arcade:chickens_750');
+  assert.deepEqual((await req('GET', `${srv.P}/api/arcade`, { cookie })).json.best, { hoops: 21, jump: 1234, chickens: 800 });
 
   // the records are part of the profile, the achievements are revealed
   det = (await req('GET', `${srv.P}/api/profile/details`, { cookie })).json;
   const lines = det.stats.filter((l: { game?: string }) => l.game === 'Arcade');
-  assert.deepEqual(lines.map((l: { value: number }) => l.value), [21, 1234]);
+  assert.deepEqual(lines.map((l: { value: number }) => l.value), [21, 1234, 800]);
   assert.match(lines[0].label, /Korbwurf/);
   const ach = det.achievements.find((a: { key: string }) => a.key === 'arcade:hoops_20');
   assert.equal(ach.unlocked, true);

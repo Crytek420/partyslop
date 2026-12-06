@@ -9,12 +9,14 @@ import { emojiImg } from '../../common/pixel.js';
 import { runGame, type ArcadeHooks, type MiniGame, type Stage } from './engine.js';
 import { hoops } from './hoops.js';
 import { jump } from './jump.js';
+import { chickens } from './chickens.js';
 import type { ApiCall } from '../../common/api.js';
 import type { AchievementInfo, ArcadeGameId, ArcadeScoreResult } from '/shared/protocol.js';
 
 const GAMES: { id: ArcadeGameId; icon: string; make: (hooks: ArcadeHooks) => MiniGame }[] = [
   { id: 'hoops', icon: '🏀', make: hoops },
   { id: 'jump', icon: '🐸', make: jump },
+  { id: 'chickens', icon: '🐔', make: chickens },
 ];
 
 export interface Arcade {

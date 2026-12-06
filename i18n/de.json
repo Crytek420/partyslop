@@ -424,6 +424,16 @@
       "tagline": "Hüpf immer höher – nur nicht runterfallen!",
       "help": "Links/rechts gedrückt halten zum Lenken"
     },
+    "chickens": {
+      "name": "Hühnerschreck",
+      "tagline": "Hol die Hühner vom Nachthimmel – 60 Sekunden, sechs Schuss.",
+      "help": "Tippe auf die Hühner. Je kleiner, desto mehr Punkte! Unten tippen = nachladen.",
+      "start": "Tippen zum Start",
+      "reload": "Nachladen!",
+      "reloadShort": "LADEN",
+      "timeUp": "Zeit um!",
+      "hits": "Treffer: {hits}/{shots}"
+    },
     "ach": {
       "hoops_20": {
         "name": "Korbjäger",
@@ -432,6 +442,10 @@
       "jump_1000": {
         "name": "Himmelsstürmer",
         "desc": "1.000 Punkte beim Hüpfer."
+      },
+      "chickens_750": {
+        "name": "Fuchs im Hühnerstall",
+        "desc": "750 Punkte beim Hühnerschreck."
       }
     }
   },
