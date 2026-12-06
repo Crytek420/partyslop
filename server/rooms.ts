@@ -16,8 +16,9 @@ const SWEEP_MS = 2_000;
  *
  * Idle detection (sweep): phones send heartbeats with their visibility. Outside of a running
  * game (lobby, podium, audience) a phone that stopped answering (no heartbeat for IDLE_TIMEOUT)
- * or that was in the background for AWAY_TIMEOUT is removed from the lobby; it rejoins as soon
- * as it is back. Players of a running game are left alone (games have their own timeouts).
+ * or that was in the background for AWAY_TIMEOUT is disconnected; it rejoins as soon as it is
+ * back. Players of a running game are left alone (games have their own timeouts). A phone that
+ * lost its connection stays in the lobby list for RECONNECT_GRACE (Room.reconnecting).
  */
 export class RoomManager {
   deps: Deps;
@@ -90,6 +91,7 @@ export class RoomManager {
     room.disposeGame();
     room.bots.removeAll();
     room.dropGuests();
+    room.dropReconnecting();
     this.deps.auth.forgetRoom(room.code);
     for (const pid of [...room.socks.keys()]) room.disconnectProfile(pid, 4004, reason);
     for (const ws of [...room.hosts]) ws.close(4004, reason);
@@ -224,7 +226,8 @@ export class RoomManager {
         if (room.phase === 'game' && room.participants.has(pid)) continue;
         for (const ws of set) {
           if (ws.bot) continue;
-          if (idleTimeout && now - (ws.lastHb ?? now) > idleTimeout * 1000) ws.close(4003, 'idle');
+          // a phone in the background sends no heartbeats (Android freezes the tab): only AWAY_TIMEOUT counts
+          if (idleTimeout && !ws.hiddenSince && now - (ws.lastHb ?? now) > idleTimeout * 1000) ws.close(4003, 'idle');
           else if (awayTimeout && ws.hiddenSince && now - ws.hiddenSince > awayTimeout * 1000) ws.close(4003, 'away');
         }
       }

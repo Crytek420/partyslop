@@ -37,6 +37,8 @@ export interface PublicProfile {
 /** A player in the lobby list. */
 export interface RoomPlayer extends PublicProfile {
   online: boolean;
+  /** lost the connection a moment ago: keeps its place while the phone reconnects (grace period) */
+  reconnecting: boolean;
   playing: boolean;
   watching: boolean;
   team: number | null;
@@ -450,6 +452,9 @@ export interface HostRoomMsg {
   newProfiles: boolean;
   /** the AI moderator (only when the server has an API key, see server/moderator/) */
   moderator?: ModeratorInfo;
+  /** the running game is paused by the host / can be paused at all */
+  paused: boolean;
+  pausable: boolean;
 }
 
 // ------------------------------------------------------------------ AI moderator
@@ -502,8 +507,10 @@ export interface PlayerRoomMsg {
   selectedNeeds: GameNeed[];
   players: RoomPlayer[];
   teams: TeamsInfo;
+  /** the running game is paused by the host */
+  paused: boolean;
   /** VIP phones: what the TV lobby shows (remote control) */
-  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean }; newProfiles: boolean };
+  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean }; newProfiles: boolean; pausable: boolean };
 }
 
 export interface GameEventMsg<D = unknown> {
@@ -574,6 +581,8 @@ export type HostToServer =
   | { t: 'select'; gameId: string }
   | { t: 'start'; gameId: string; settings?: Settings }
   | { t: 'again' | 'next' | 'lobby' | 'abort' | 'newCode' | 'closeLobby' | 'revokeAll' | 'shuffleTeams' }
+  /** freeze the running game (timers, input) / let it go on */
+  | { t: 'pause' | 'resume' }
   | { t: 'kick'; id: string }
   | { t: 'addBot' }
   | { t: 'removeBot'; id: string }

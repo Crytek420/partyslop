@@ -647,7 +647,11 @@ function startPlaying() {
     onClose: () => toast(t('common.reconnecting'), { cls: 'err', ms: 1500 }),
     onFinal: (code, reason) => {
       state.ws = null;
-      if (code === 4003) showIdle();
+      // idle/away: back in the lobby right away if the phone is in use again (else when it is)
+      if (code === 4003) {
+        showIdle();
+        if (document.visibilityState === 'visible') rejoin();
+      }
       else if (code === 4004) {
         toast(t('player.lobbyClosed'), { cls: 'err' });
         history.replaceState(null, '', '/');
@@ -719,7 +723,9 @@ function onMessage(m: ServerToPlayer) {
   switch (m.t) {
     case 'room': {
       if (state.room) refreshChangedPlayers(new Map(state.room.players.map((p) => [p.id, p])), m.players);
+      const pauseChanged = isPaused() !== (m.phase === 'game' && m.paused);
       state.room = m;
+      if (pauseChanged) renderView();
       updateGameBar();
       const me = m.players.find((p) => p.id === state.me?.id);
       // everything that changes how I look (gear, title, emotion selfies …) updates right away
@@ -810,6 +816,10 @@ function mountView(key: string, factory: (el: HTMLElement) => Screen | void): Sc
   return inst;
 }
 
+function isPaused(): boolean {
+  return state.room?.phase === 'game' && !!state.room.paused;
+}
+
 let seq = 0;
 async function renderView() {
   const s = ++seq;
@@ -824,6 +834,14 @@ async function renderView() {
   if (v.screen !== 'game') {
     attention.set(null);
     attentionScope = null;
+  }
+  // the host paused the game: a pause screen until it goes on (then the game screen is mounted fresh)
+  if (v.screen === 'game' && isPaused()) {
+    if (current.key === 'paused') return;
+    leaveView();
+    current = { key: 'paused', inst: {} };
+    screen(h('div.p-center', emojiImg('☕', 96), h('h2', t('game.paused')), h('div.muted', t('player.pausedText'))));
+    return;
   }
   if (v.screen === 'lobby') {
     current.inst?.destroy?.();

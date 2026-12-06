@@ -83,6 +83,7 @@
     "manageTitle": "Spieler dieser Lobby",
     "online": "online",
     "offline": "offline",
+    "reconnecting": "verbindet neu …",
     "kick": "Abmelden",
     "revokeAll": "Alle Geräte abmelden",
     "revokeAllHint": "Alle Handys müssen sich danach mit dem neuen Code neu anmelden. Profile bleiben erhalten.",
@@ -163,6 +164,10 @@
   "game": {
     "abort": "Spiel abbrechen",
     "skip": "Weiter ▶",
+    "pause": "⏸ Pause",
+    "resume": "▶ Weiterspielen",
+    "paused": "Pause",
+    "pausedHint": "Das Spiel geht weiter, sobald der Gastgeber fortsetzt.",
     "menu": "Menü"
   },
   "podium": {
@@ -284,6 +289,7 @@
     "idleTitle": "Du warst eine Weile weg",
     "idleText": "Damit nur echte Mitspieler in der Lobby stehen, wurdest du kurz rausgenommen.",
     "rejoin": "Zurück in die Lobby",
+    "pausedText": "Kurze Pause – gleich geht's weiter.",
     "otherLobby": "Du bist jetzt in einer anderen Lobby.",
     "secretAch": "Geheimer Erfolg – finde selbst heraus, wie man ihn bekommt.",
     "guest": "Gast",

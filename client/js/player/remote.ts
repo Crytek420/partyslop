@@ -28,6 +28,7 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
   let body: HTMLElement = h('div');
   let lastPhase: string | null = null;
   let lastGame: string | null = null;
+  let lastPaused = false;
 
   function close() {
     sheet?.remove();
@@ -51,6 +52,7 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
     const keepScroll = body.scrollTop;
     lastPhase = r.phase;
     lastGame = r.selectedGame;
+    lastPaused = r.paused;
     clear(body).append(h('h2', emojiImg('⭐', 22), ` ${t('remote.title')}`));
     const sound = h('div.row.wrap',
       h('button.btn.small.ghost', { onclick: () => vip({ t: 'music' }) }, emojiImg('🎵', 18), t('remote.music')),
@@ -100,9 +102,12 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
         h('h3', t('lobby.settings')), form, startBtn,
         confirmBtn('btn.block.red', t('lobby.close'), () => vip({ t: 'closeLobby' }))]);
     } else if (r.phase === 'game') {
-      body.append(
-        h('button.btn.block.cyan', { onclick: () => vip({ t: 'next' }) }, t('game.skip')),
-        confirmBtn('btn.block.red', t('game.abort'), () => vip({ t: 'abort' })));
+      append(body, [
+        remote.pausable ? (r.paused
+          ? h('button.btn.block.yellow', { onclick: () => vip({ t: 'resume' }) }, t('game.resume'))
+          : h('button.btn.block.ghost', { onclick: () => vip({ t: 'pause' }) }, t('game.pause'))) : null,
+        r.paused ? null : h('button.btn.block.cyan', { onclick: () => vip({ t: 'next' }) }, t('game.skip')),
+        confirmBtn('btn.block.red', t('game.abort'), () => vip({ t: 'abort' }))]);
     } else {
       append(body, [
         h('button.btn.block.cyan', { onclick: () => vip({ t: 'next' }) }, t('common.next')),
@@ -121,7 +126,7 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       const r = room();
       if (!sheet) return;
       if (!r?.vip) return close();
-      if (r.phase !== lastPhase || r.selectedGame !== lastGame || r.phase === 'lobby') render();
+      if (r.phase !== lastPhase || r.selectedGame !== lastGame || r.paused !== lastPaused || r.phase === 'lobby') render();
     },
     onSettings(m: SettingsMsg) {
       schemas[m.gameId] = m.schema;

@@ -31,9 +31,18 @@ type PlayerOut = Unstamped<ServerToPlayer>;
 const IN_DOCKER = fs.existsSync('/.dockerenv');
 
 /** Host commands a VIP may send from their phone. */
-const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord', 'newProfiles']);
+const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'pause', 'resume', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord', 'newProfiles']);
 /** Remote commands that only the TV can execute (sound toggles). */
 const REMOTE_ONLY = new Set<string>(['music', 'sfx']);
+
+/** Game timers that can be frozen while the host pauses the game. */
+interface GameClock {
+  pause(): void;
+  resume(): void;
+}
+
+/** Timestamps (keys ending in "At") further in the future than this are not game deadlines. */
+const MAX_DEADLINE_MS = 24 * 3_600_000;
 
 const EMOTE_RATE = 5; // tokens per second
 const EMOTE_BURST = 10;
@@ -105,6 +114,13 @@ export class Room {
   /** the AI moderator of this lobby (created on first use; never in demo rooms) */
   modInst: RoomModerator | null = null;
   modSeq = 0;
+  /** pid → grace timer: lost the connection, keeps its place until the phone is back (RECONNECT_GRACE) */
+  reconnecting = new Map<string, NodeJS.Timeout>();
+  /** when the host paused the running game (null: running) */
+  pausedAt: number | null = null;
+  /** when the running game started (older timestamps are not shifted on resume) */
+  gameStartedAt = 0;
+  clocks = new WeakMap<GameCtx, GameClock>();
 
   /**
    * @param deps shared services (store, games, i18n, …); `manager` is the RoomManager (null for demo rooms)
@@ -245,7 +261,7 @@ export class Room {
   }
 
   playerList(): RoomPlayer[] {
-    const ids = new Set([...this.socks.keys(), ...this.participants]);
+    const ids = new Set([...this.socks.keys(), ...this.reconnecting.keys(), ...this.participants]);
     const out: RoomPlayer[] = [];
     for (const id of ids) {
       const p = this.d.store.profile(id);
@@ -253,6 +269,7 @@ export class Room {
       out.push({
         ...this.publicProfile(p),
         online: this.isOnline(id),
+        reconnecting: this.reconnecting.has(id),
         playing: this.participants.has(id),
         watching: this.watchers.has(id),
         team: this.teamOf.get(id) ?? null,
@@ -354,6 +371,8 @@ export class Room {
       discord: this.discordInfo(),
       newProfiles: this.newProfiles,
       moderator: this.mod ? this.d.moderator!.info(this.modPrefs(), (id) => this.d.i18n.t(`moderator.moods.${id}`)) : undefined,
+      paused: this.pausedAt !== null,
+      pausable: this.canPause(),
     };
   }
 
@@ -361,9 +380,10 @@ export class Room {
     const msg: PlayerRoomMsg = {
       t: 'room', phase: this.phase, gameId: this.gameId, selectedGame: this.selectedGame,
       selectedName: this.d.i18n.t(`${this.selectedGame}.name`), selectedNeeds: this.gameDef(this.selectedGame)?.needs || [], players, teams,
+      paused: this.pausedAt !== null,
     };
     // the VIP remote control needs what the TV lobby shows
-    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles };
+    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause() };
     return msg;
   }
 
@@ -415,6 +435,8 @@ export class Room {
     this.lastActive = Date.now();
     let set = this.socks.get(pid);
     const fresh = !set;
+    // back within the grace period: no "joined" fanfare on the TV
+    const back = this.endGrace(pid);
     if (!set) this.socks.set(pid, (set = new Set()));
     set.add(ws);
     const def = this.gameDef();
@@ -426,8 +448,8 @@ export class Room {
     } else if (this.game && fresh) {
       this.game.onReconnect?.(pid);
     }
+    if (fresh && !back) this.toHosts({ t: 'joined', pid });
     if (fresh) {
-      this.toHosts({ t: 'joined', pid });
       this.grantRetroactive(pid);
     }
     this.broadcastRoom();
@@ -441,14 +463,120 @@ export class Room {
     set.delete(ws);
     if (set.size === 0) {
       this.socks.delete(ws.pid);
+      // lost connection (network, browser in the background …): the player keeps their place for a
+      // while. A running game goes on without them (onLeave) – they are back in it when they reconnect.
+      if (!ws.final && !ws.bot) this.startGrace(ws.pid);
       this.game?.onLeave?.(ws.pid);
       this.broadcastRoom();
     }
   }
 
-  /** Close all sockets of a profile (code 4001 = choose profile again, 4002 = re-authenticate). */
+  /**
+   * Close all sockets of a profile on purpose (code 4001 = choose profile again, 4002 =
+   * re-authenticate, 4004 = lobby closed): no grace period, the player leaves the lobby list.
+   */
   disconnectProfile(pid: string, code: number, reason: string) {
-    for (const ws of [...(this.socks.get(pid) || [])]) ws.close(code, reason);
+    if (this.endGrace(pid)) this.broadcastRoom();
+    for (const ws of [...(this.socks.get(pid) || [])]) {
+      ws.final = true;
+      ws.close(code, reason);
+    }
+  }
+
+  // ------------------------------------------------------- reconnect grace
+
+  startGrace(pid: string) {
+    const sec = this.d.config.reconnectGrace;
+    if (!sec || !this.d.store.profile(pid)) return;
+    this.endGrace(pid);
+    const timer = setTimeout(() => {
+      this.reconnecting.delete(pid);
+      this.broadcastRoom();
+    }, sec * 1000);
+    timer.unref?.();
+    this.reconnecting.set(pid, timer);
+  }
+
+  /** Ends the grace period of a player (back or gone for good); true if there was one. */
+  endGrace(pid: string): boolean {
+    const timer = this.reconnecting.get(pid);
+    if (!timer) return false;
+    clearTimeout(timer);
+    this.reconnecting.delete(pid);
+    return true;
+  }
+
+  dropReconnecting() {
+    for (const timer of this.reconnecting.values()) clearTimeout(timer);
+    this.reconnecting.clear();
+  }
+
+  // ----------------------------------------------------------------- pause
+
+  /** A game is running that the host may pause (real-time games opt out with `pausable: false`). */
+  canPause(): boolean {
+    return this.phase === 'game' && !!this.game && this.gameDef(this.gameId || '')?.pausable !== false;
+  }
+
+  /** The host pauses the game: its timers stand still and phones can't play until it goes on. */
+  pauseGame() {
+    if (this.pausedAt !== null || !this.canPause() || !this.ctx) return;
+    this.pausedAt = Date.now();
+    this.clocks.get(this.ctx)?.pause();
+    this.broadcastRoom();
+  }
+
+  /**
+   * The game goes on: deadlines and start times move by the paused time, the timers run on with
+   * what was left, and every screen gets its view again (TV and phones redraw their countdowns).
+   */
+  resumeGame() {
+    if (this.pausedAt === null) return;
+    const at = this.pausedAt;
+    const delta = Date.now() - at;
+    this.pausedAt = null;
+    if (this.ctx) {
+      this.shiftDeadlines(delta, at);
+      this.clocks.get(this.ctx)?.resume();
+    }
+    // views first, then the room message: the screens redraw with the moved deadlines
+    this.sendHostView();
+    for (const pid of this.socks.keys()) this.sendPlayerView(pid);
+    this.broadcastRoom();
+  }
+
+  /**
+   * Games keep their deadlines as absolute timestamps (endsAt, turnEndsAt, startedAt …) in their
+   * state and in the views they sent. After a pause all of them move by the paused time.
+   */
+  shiftDeadlines(delta: number, pausedAt: number) {
+    const lo = this.gameStartedAt;
+    const hi = pausedAt + MAX_DEADLINE_MS;
+    const seen = new Set<object>();
+    const walk = (o: unknown, depth: number) => {
+      if (!o || typeof o !== 'object' || depth > 10 || seen.has(o)) return;
+      seen.add(o);
+      if (o instanceof Map || o instanceof Set || Array.isArray(o)) {
+        for (const v of o.values()) walk(v, depth + 1);
+        return;
+      }
+      // only game state: plain objects and the game itself – never class instances like engines,
+      // content trackers or services (they may reach the store with its persistent timestamps)
+      const proto = Object.getPrototypeOf(o);
+      if (o !== this.game && proto !== Object.prototype && proto !== null) return;
+      const rec = o as Record<string, unknown>;
+      for (const k of Object.keys(rec)) {
+        if (k === 'ctx') continue;
+        const v = rec[k];
+        if (typeof v === 'number') {
+          if (/At$/.test(k) && v >= lo && v <= hi) rec[k] = v + delta;
+        } else walk(v, depth + 1);
+      }
+    };
+    walk(this.game, 0);
+    walk(this.hostView, 0);
+    walk(this.audienceView, 0);
+    for (const v of this.playerViews.values()) walk(v, 0);
   }
 
   profileChanged() {
@@ -521,10 +649,16 @@ export class Room {
       case 'next':
         if (this.phase === 'podium') this.showStats();
         else if (this.phase === 'stats') this.toLobby();
-        else this.game?.onHost?.({ a: 'next' });
+        else if (this.pausedAt === null) this.game?.onHost?.({ a: 'next' });
+        break;
+      case 'pause':
+        this.pauseGame();
+        break;
+      case 'resume':
+        this.resumeGame();
         break;
       case 'game':
-        this.game?.onHost?.(msg);
+        if (this.pausedAt === null) this.game?.onHost?.(msg);
         break;
       case 'lobby':
       case 'abort':
@@ -692,6 +826,8 @@ export class Room {
         break;
       }
       case 'game':
+        // paused: nobody plays until the host lets the game go on
+        if (this.pausedAt !== null) return;
         if (this.participants.has(pid)) this.game?.onPlayer?.(pid, msg);
         else if (this.isAudience(pid)) this.game?.onAudience?.(pid, msg);
         break;
@@ -749,7 +885,16 @@ export class Room {
   }
 
   makeCtx(gameId: string): GameCtx {
-    const timers = new Set<NodeJS.Timeout>();
+    // timers can be frozen (host pause): each remembers what is left
+    type Timer = { fn: () => void; left: number; due: number; h: NodeJS.Timeout | null };
+    const timers = new Set<Timer>();
+    const arm = (e: Timer) => {
+      e.due = Date.now() + e.left;
+      e.h = setTimeout(() => {
+        timers.delete(e);
+        if (!ctx.disposed) e.fn();
+      }, e.left);
+    };
     const room = this;
     const { store, i18n } = this.d;
     const tracks = new Map<string, ContentTrack>();
@@ -804,14 +949,13 @@ export class Room {
       teams: () => (room.teamsActive ? room.teamsList() : []),
       teamOf: (pid) => (room.teamsActive ? room.teamOf.get(pid) ?? null : null),
       timer(ms, fn) {
-        const h = setTimeout(() => {
-          timers.delete(h);
-          if (!ctx.disposed) fn();
-        }, ms);
-        timers.add(h);
+        const e: Timer = { fn, left: Math.max(0, ms), due: 0, h: null };
+        timers.add(e);
+        // a timer started during a pause (e.g. somebody left) waits for the game to go on
+        if (room.pausedAt === null || room.ctx !== ctx) arm(e);
         return () => {
-          clearTimeout(h);
-          timers.delete(h);
+          if (e.h) clearTimeout(e.h);
+          timers.delete(e);
         };
       },
       unlock: (pid, achId) => room.unlock(pid, `${gameId}:${achId}`),
@@ -846,10 +990,24 @@ export class Room {
       },
       dispose() {
         ctx.disposed = true;
-        for (const h of timers) clearTimeout(h);
+        for (const e of timers) if (e.h) clearTimeout(e.h);
         timers.clear();
       },
     };
+    this.clocks.set(ctx, {
+      pause() {
+        const now = Date.now();
+        for (const e of timers) {
+          if (!e.h) continue;
+          clearTimeout(e.h);
+          e.h = null;
+          e.left = Math.max(0, e.due - now);
+        }
+      },
+      resume() {
+        for (const e of timers) if (!e.h) arm(e);
+      },
+    });
     return ctx;
   }
 
@@ -880,6 +1038,8 @@ export class Room {
     this.playerViews = new Map();
     this.audienceView = null;
     this.result = null;
+    this.pausedAt = null;
+    this.gameStartedAt = Date.now();
     const ctx = this.makeCtx(gameId);
     let game: GameInstance<any>;
     try {
@@ -920,6 +1080,7 @@ export class Room {
     }
     this.game = null;
     this.ctx = null;
+    this.pausedAt = null;
   }
 
   toLobby() {

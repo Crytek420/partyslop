@@ -176,6 +176,8 @@ export type Socket = WebSocket & {
   /** idle detection (see RoomManager.sweep) */
   lastHb?: number;
   hiddenSince?: number | null;
+  /** closed on purpose by the server (kicked, released, other lobby …): no reconnect grace */
+  final?: boolean;
   /** lobby bots (server/lobbybots.ts): in-process, no heartbeats */
   bot?: boolean;
 };
@@ -292,6 +294,8 @@ export interface GameDef<S = any, G = any> {
   audience?: boolean;
   /** what the phones need (e.g. motion sensors): the lobby marks players whose phone lacks it */
   needs?: GameNeed[];
+  /** false: the host can't pause it (real-time games: music, physics, live movement) */
+  pausable?: boolean;
   achievements?: GameAchievement[];
   /** keys of profile.stats.games.<id> shown in the profile */
   stats?: string[];

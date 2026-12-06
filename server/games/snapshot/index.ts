@@ -507,6 +507,8 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
 const snapshot: GameDef<SnapSettings, SnapTypes> = {
   id: 'snapshot',
   icon: '📸',
+  // real-time movement: no pause
+  pausable: false,
   minPlayers: 2,
   maxPlayers: 8,
   needs: ['motion'],

@@ -148,9 +148,20 @@ to are closed after 30 minutes; the admin page can end any lobby. In the *Spiele
 can sign out single players or all devices of the lobby.
 
 **Idle detection:** phones send a heartbeat every 10 seconds. Outside of a running game (lobby,
-podium, audience) a phone that stops answering (`IDLE_TIMEOUT`, e.g. it fell asleep) or stays in
-the background (`AWAY_TIMEOUT`) is taken out of the lobby – it rejoins by itself when it's back.
-Players of a running game are never taken out (locking the phone while waiting is fine).
+podium, audience) a visible phone that stops answering (`IDLE_TIMEOUT`, e.g. it fell asleep) or a
+phone that stays in the background (`AWAY_TIMEOUT`) is disconnected – it rejoins by itself when
+it's back. A phone in the background sends no heartbeats (Android freezes the tab), so only
+`AWAY_TIMEOUT` counts for it. Players of a running game are never disconnected (locking the phone
+while waiting is fine).
+
+**Reconnecting:** a phone that loses its connection (network, browser in the background, idle)
+keeps its place in the lobby for `RECONNECT_GRACE` seconds – the TV shows it greyed out with 📶.
+A running game goes on without it; when the phone is back it plays along again. Signed-out
+(kicked) players and phones that switch to another lobby or profile leave at once.
+
+**Pause:** the host can pause a running game (*⏸ Pause* on the TV, or the VIP remote): its
+timers stand still, phones can't play and see a pause screen, and on *▶ Weiterspielen* every
+countdown goes on where it stopped. Real-time games (Karaoke, Bowling, Snapshot) can't be paused.
 
 ### Environment variables
 
@@ -176,6 +187,7 @@ Players of a running game are never taken out (locking the phone while waiting i
 | `FACE_LOOKUP` | `1` | Fetch pictures from Wikipedia (once, cached in `/data/cache`): faces for „Wer bin ich?“ and photos for the Kartenraten photo mode. `0` = no internet lookups; figures without a local picture get a plain head, places are shown by name. |
 | `IDLE_TIMEOUT` | `30` | Seconds without a heartbeat after which a phone leaves the lobby (`0` = never). |
 | `AWAY_TIMEOUT` | `120` | Seconds in the background (app not visible) after which a phone leaves the lobby (`0` = never). |
+| `RECONNECT_GRACE` | `90` | Seconds a phone that lost its connection keeps its place in the lobby (`0` = removed at once). |
 | `DEMO` | `1` | Demo mode on the join page: watch bots play a 60 s demo of a game without a room code. `0` switches it off. |
 | `DEMO_STARTS` | `8` | Demo starts per minute and IP (at most 4 demos run at the same time, one per IP). |
 | `START_GOLD` | `0` | Gold every new profile starts with. |

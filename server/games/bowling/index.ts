@@ -383,6 +383,8 @@ export function cleanThrow(raw: unknown): SwingThrow | null {
 const bowling: GameDef<BowlingSettings, BowlingTypes> = {
   id: 'bowling',
   icon: '🎳',
+  // throws are physics on the TV: no pause
+  pausable: false,
   minPlayers: 1,
   maxPlayers: 8,
   needs: ['motion'],

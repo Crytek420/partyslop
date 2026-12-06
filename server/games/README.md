@@ -193,6 +193,16 @@ motion sensors. Every phone probes them after connecting (`client/js/common/moti
 `{ t: 'caps', motion }`; `RoomPlayer.motion` carries it to the TV, which marks players whose phone
 can't play while that game is selected. The game itself should still offer a fallback.
 
+### Pause
+
+The host can pause any game unless its definition says `pausable: false` (real-time games:
+music, physics, live movement). While paused, every `ctx.timer` (and so `after`) stands still,
+player and host game messages are dropped, and the screens show a pause screen. On resume the room
+moves every timestamp whose key ends in `At` (`endsAt`, `turnEndsAt`, `startedAt` …) in the game
+object and in the sent views by the paused time and sends the views again – so keep deadlines as
+absolute `Date.now()` timestamps under such names and schedule with `ctx.timer`/`after`, never
+with `setTimeout`.
+
 ### Phone as a game pad (`/js/common/controller/`)
 
 For action games the phone can be a game pad (Schnappschuss Spektakel uses it). The building blocks

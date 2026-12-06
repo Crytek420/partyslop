@@ -136,6 +136,10 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     // the selected game needs motion sensors this phone doesn't have (or hasn't allowed yet)
     if (lacksMotion(p)) a.append(h('div.motion-badge', { title: t('lobby.noMotion') }, emojiImg(p.motion === 'ask' ? '📱' : '📵', 20)));
     if (p.bot) a.classList.add('bot');
+    if (p.reconnecting) {
+      a.classList.add('offline');
+      a.append(h('div.reconnect-badge', { title: t('lobby.reconnecting') }, emojiImg('📶', 20)));
+    }
     // kick mode: a click kicks (in capture, so it wins over the team click)
     a.addEventListener('click', (e) => {
       if (!kickMode) return;
@@ -156,7 +160,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
 
   function renderPlayers() {
     if (!room) return;
-    const list = room.players.filter((p) => p.online);
+    // players whose phone is reconnecting keep their place (greyed out)
+    const list = room.players.filter((p) => p.online || p.reconnecting);
     const playing = list.filter((p) => !p.watching);
     playersCount.textContent = playing.length === list.length ? String(list.length) : `${playing.length} + ${list.length - playing.length} 👀`;
     addBotBtn.disabled = list.filter((p) => p.bot).length >= MAX_BOTS;
@@ -365,7 +370,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       body.append(h('div.profile-row',
         faceEl(p, 44),
         h('div.pname', p.name, p.vip ? emojiImg('⭐', 16) : '', p.guest ? h('span.chip', t('lobby.guest')) : ''),
-        h('div', h('span', { class: `dot${p.online ? ' on' : ''}` }), p.online ? t('lobby.online') : t('lobby.offline')),
+        h('div', h('span', { class: `dot${p.online ? ' on' : ''}` }), t(p.online ? 'lobby.online' : p.reconnecting ? 'lobby.reconnecting' : 'lobby.offline')),
         confirmBtn('btn.ghost.small', t('lobby.kick'), () => api.send({ t: 'kick', id: p.id }))));
     }
   }

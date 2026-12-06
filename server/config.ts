@@ -166,6 +166,8 @@ export const config = {
   idleTimeout: int(env.IDLE_TIMEOUT, 30),
   /** Seconds in the background (app hidden) after which a phone leaves the lobby (0 = never). */
   awayTimeout: int(env.AWAY_TIMEOUT, 120),
+  /** Seconds a phone that lost its connection keeps its place in the lobby list (0 = removed at once). */
+  reconnectGrace: int(env.RECONNECT_GRACE, 90),
   /** Demo mode on the join page (bots play a short demo of a game). DEMO=0 switches it off. */
   demo: env.DEMO !== '0' && env.DEMO !== 'false',
   /** Demo starts per minute and IP. */

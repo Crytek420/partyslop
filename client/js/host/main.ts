@@ -112,9 +112,12 @@ function updateMute() {
 updateMute();
 const skipBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: 'next' }) }, t('game.skip'));
 const abortBtn = confirmBtn('btn.red.small', t('game.abort'), () => ws.send({ t: 'abort' }));
+// pause: the game's timers stand still, the phones wait (real-time games can't be paused)
+const pauseBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: state.room?.paused ? 'resume' : 'pause' }) });
 skipBtn.classList.add('hidden');
 abortBtn.classList.add('hidden');
-const topbar = h('div.topbar', skipBtn, abortBtn, musicBtn, sfxBtn);
+pauseBtn.classList.add('hidden');
+const topbar = h('div.topbar', pauseBtn, skipBtn, abortBtn, musicBtn, sfxBtn);
 document.body.append(topbar);
 
 // ------------------------------------------------------------- screens
@@ -149,8 +152,13 @@ async function render() {
   const room = state.room;
   if (!room) return;
   const inGame = room.phase === 'game';
-  skipBtn.classList.toggle('hidden', !(inGame || room.phase === 'podium'));
+  const paused = inGame && room.paused;
+  skipBtn.classList.toggle('hidden', paused || !(inGame || room.phase === 'podium'));
   abortBtn.classList.toggle('hidden', room.phase === 'lobby');
+  pauseBtn.classList.toggle('hidden', !(inGame && room.pausable));
+  clear(pauseBtn).append(t(paused ? 'game.resume' : 'game.pause'));
+  pauseBtn.classList.toggle('yellow', paused);
+  pauseBtn.classList.toggle('ghost', !paused);
 
   if (room.phase === 'lobby' || !state.view) {
     if (room.phase === 'lobby') {
@@ -159,6 +167,15 @@ async function render() {
     } else {
       mountScreen('loading', (el) => { el.classList.add('center-screen'); el.append(h('h2.blink', t('common.loading'))); return {}; });
     }
+    return;
+  }
+  // paused: the game screen goes away (its countdowns and sounds stop) and comes back fresh
+  if (paused) {
+    mountScreen('paused', (el) => {
+      el.classList.add('center-screen', 'paused-screen');
+      el.append(emojiImg('☕', 120), h('h1', t('game.paused')), h('div.muted', t('game.pausedHint')));
+      return {};
+    });
     return;
   }
   const v = state.view;

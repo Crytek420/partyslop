@@ -70,6 +70,7 @@ export function fakePlayers(n: number, seed = 1): RoomPlayer[] {
       build: BUILDS[Math.floor(rand() * BUILDS.length)],
       vip: i === 0,
       online: true,
+      reconnecting: false,
       playing: true,
       watching: false,
       team: null,
