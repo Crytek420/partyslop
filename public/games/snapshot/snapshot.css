@@ -81,7 +81,6 @@
 
 .sn-pad { position: fixed; inset: 0; z-index: 40; background: #c3d3c4; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
 .sn-3d { position: absolute; inset: 0; }
-.sn-3dcanvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; image-rendering: pixelated; image-rendering: crisp-edges; }
 
 .sn-hud { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 8px;
   padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); pointer-events: none; z-index: 3; }

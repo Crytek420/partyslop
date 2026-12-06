@@ -1,13 +1,14 @@
 /**
  * The pictures of Schnappschuss Spektakel: what the camera of a player saw, rendered with the same
- * 3D forest the phones show (an offscreen PixiJS app, 448×252, copied into a 2D canvas).
+ * 3D forest the phones show (an offscreen Stage3D, 448×252, copied into a 2D canvas).
  *
  * The camera stands at the photographer's eye, looks along yaw and pitch, and its vertical field
  * of view is the one of the lens rules (`lens(zoom).fovV`), so somebody in the middle of the
- * picture really was in the middle of the frame.
+ * picture really was in the middle of the frame. The fog is thinner than on the phones: a photo
+ * is a clear day, not the haze that hides who is far away.
  */
-import { Application } from '/vendor/pixi.mjs';
-import { Forest3D } from './world3d.js';
+import { Stage3D } from '/js/common/3d/index.js';
+import { Forest3D, forestStage } from './world3d.js';
 import { groundCanvas } from './ground.js';
 import { lens, TINY_SCALE, type PhotoInfo, type SnapMap } from '/shared/games/snapshot.js';
 
@@ -23,33 +24,28 @@ export interface PhotoKit {
 
 /** One offscreen camera; photos are rendered one after the other. */
 export class PhotoCam {
-  app = new Application();
+  stage = new Stage3D(forestStage({ width: PW, height: PH, fog: { near: 40, far: 110 } }));
   forest!: Forest3D;
   ready: Promise<void>;
   queue: Promise<unknown> = Promise.resolve();
-  destroyed = false;
   pids: string[];
 
   constructor(kit: PhotoKit) {
     this.pids = kit.avatars.map((a) => a.pid);
-    this.ready = this.app
-      .init({ width: PW, height: PH, preference: 'webgl', antialias: false, resolution: 1, preserveDrawingBuffer: true, autoStart: false })
-      .then(() => {
-        if (this.destroyed) return;
-        this.app.ticker.stop();
-        this.forest = new Forest3D(kit.map, { width: PW, height: PH, ground: kit.ground ?? groundCanvas(kit.map) });
-        this.app.stage.addChild(this.forest.view);
-        for (const a of kit.avatars) this.forest.addPlayer(a.pid, a.front, a.back);
-      });
+    this.ready = this.stage.ready.then(() => {
+      if (this.stage.destroyed) return;
+      this.forest = new Forest3D(kit.map, this.stage.view, { ground: kit.ground ?? groundCanvas(kit.map) });
+      for (const a of kit.avatars) this.forest.addPlayer(a.pid, a.front, a.back);
+    });
   }
 
-  /** Draws the photo into `out` (a new canvas when not given); resolves when it is there. */
+  /** Draws the photo into `out` (a new canvas when not given); it appears as soon as it is rendered. */
   render(p: PhotoInfo, out?: HTMLCanvasElement): HTMLCanvasElement {
     const cv = out || document.createElement('canvas');
     cv.width = PW;
     cv.height = PH;
     const job = this.queue.then(() => this.ready).then(() => {
-      if (this.destroyed) return;
+      if (this.stage.destroyed) return;
       const f = this.forest;
       // avatars are painted asynchronously (selfies, gear): take the latest look
       f.refreshAvatars();
@@ -63,18 +59,13 @@ export class PhotoCam {
       }
       f.firstPerson(p.x, p.y, p.yaw, p.pitch, lens(p.zoom).fovV);
       f.update(0);
-      this.app.render();
-      cv.getContext('2d')!.drawImage(this.app.canvas, 0, 0, PW, PH);
+      this.stage.capture(cv);
     });
     this.queue = job.catch(() => {});
     return cv;
   }
 
   destroy() {
-    this.destroyed = true;
-    this.ready.then(() => {
-      this.forest?.destroy();
-      this.app.destroy(true, { children: true, texture: true });
-    });
+    this.stage.destroy();
   }
 }

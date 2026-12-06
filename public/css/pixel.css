@@ -301,3 +301,7 @@ h1, h2, h3, h4 { font-family: var(--title); font-weight: normal; margin: 0 0 .6e
 /* emote reactions: faces hop, avatars play their pose animation */
 .face.reacting { animation: pop-in .35s steps(5); }
 .avatar.reacting .avatar-body { filter: drop-shadow(0 0 4px rgba(255, 210, 63, .7)); }
+
+/* ------------------------------------------------------------------ 3D (client/js/common/3d) */
+/* the canvas renders below the CSS resolution (Stage3D scale): chunky pixels, not blur */
+.pp-3d { position: absolute; inset: 0; width: 100% !important; height: 100% !important; image-rendering: pixelated; image-rendering: crisp-edges; }

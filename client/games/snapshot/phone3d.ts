@@ -6,10 +6,10 @@
  * every frame, so walking and turning answer at once; the server's position only corrects drift
  * (and snaps after a respawn). The others are drawn one tick behind, interpolated.
  */
-import { Application, Container, Text } from '/vendor/pixi.mjs';
-import { Forest3D, AVATAR_H, type Look } from './world3d.js';
+import { ChaseCam, Stage3D } from '/js/common/3d/index.js';
+import { Forest3D, forestStage, AVATAR_H, type Look } from './world3d.js';
 import { groundCanvas } from './ground.js';
-import { lens, statusOf, step, FOV_V, MAX_ZOOM, SPEED_BOOST, STUNNED, TICK_MS, TINY_SPEED, ZOOM_MS, type GrenadeRow, type Hazard, type Mover, type Pickup, type SnapMap, type TickRow } from '/shared/games/snapshot.js';
+import { lens, statusOf, step, EYE, MAX_ZOOM, SPEED_BOOST, STUNNED, TICK_MS, TINY_SPEED, ZOOM_MS, type GrenadeRow, type Hazard, type Mover, type Pickup, type SnapMap, type TickRow } from '/shared/games/snapshot.js';
 import type { PadState } from '/shared/controller.js';
 
 export interface PhoneRunner {
@@ -45,12 +45,11 @@ export function frameSize(w: number, h: number) {
 }
 
 export class PhoneStage {
-  app = new Application();
+  stage: Stage3D;
   ready: Promise<void>;
-  destroyed = false;
   o: PhoneStageOptions;
   forest!: Forest3D;
-  tags = new Map<string, Container>();
+  chase!: ChaseCam;
   prev: TickRow[] = [];
   cur: TickRow[] = [];
   curAt = 0;
@@ -60,37 +59,26 @@ export class PhoneStage {
   synced = false;
   idx: number;
   texT = 0;
-  chaseCam = { x: 0, y: 0, z: 0 };
-  chaseInit = false;
+  /** name tags: can the eye see the head? (checked every few frames) */
+  seen = new Map<string, boolean>();
+  frameN = 0;
   /** first person right now (for the overlay) */
   first = false;
 
   constructor(parent: HTMLElement, o: PhoneStageOptions) {
     this.o = o;
     this.idx = o.order.indexOf(o.me);
-    this.ready = this.app
-      .init({ resizeTo: parent, preference: 'webgl', antialias: false, resolution: 1, background: 0xc3d3c4, powerPreference: 'high-performance' })
-      .then(() => {
-        if (this.destroyed) return;
-        const cv = this.app.canvas;
-        cv.classList.add('sn-3dcanvas');
-        parent.append(cv);
-        this.forest = new Forest3D(o.map, { width: this.app.screen.width, height: this.app.screen.height, autoResize: true, ground: groundCanvas(o.map) });
-        this.app.stage.addChild(this.forest.view);
-        for (const r of o.runners) {
-          this.forest.addPlayer(r.pid, r.front, r.back);
-          if (r.pid === o.me) continue;
-          const tag = new Container();
-          const label = new Text({ text: r.name, style: { fontFamily: 'VT323, monospace', fontSize: 16, fill: 0xffffff, stroke: { color: 0x000000, width: 3 } }, resolution: 2 });
-          label.anchor.set(0.5, 1);
-          const dot = new Text({ text: '▼', style: { fontSize: 10, fill: r.color }, resolution: 2 });
-          dot.anchor.set(0.5, 0);
-          tag.addChild(label, dot);
-          this.tags.set(r.pid, tag);
-          this.app.stage.addChild(tag);
-        }
-        this.app.ticker.add((t) => this.frame(Math.min(0.1, t.deltaMS / 1000)));
-      });
+    this.stage = new Stage3D(forestStage({ parent, scale: 'auto' }));
+    this.ready = this.stage.ready.then(() => {
+      if (this.stage.destroyed) return;
+      this.forest = new Forest3D(o.map, this.stage.view, { ground: groundCanvas(o.map) });
+      this.chase = new ChaseCam({ ground: (x, z) => this.forest.ground(x, z), blocked: this.forest.blocked });
+      for (const r of o.runners) {
+        this.forest.addPlayer(r.pid, r.front, r.back);
+        if (r.pid !== o.me) this.stage.tags.add(r.pid, r.name, { color: r.color });
+      }
+      this.stage.onFrame((dt) => this.frame(dt));
+    });
   }
 
   push(rows: TickRow[], grenades: GrenadeRow[]) {
@@ -105,7 +93,7 @@ export class PhoneStage {
       // the start, or a respawn after a grenade
       Object.assign(this.me, { x: s[0], y: s[1], yaw: s[2] });
       this.synced = true;
-      this.chaseInit = false;
+      this.chase?.reset();
     } else if (err > 0.6) {
       // drift: pull softly towards the server
       this.me.x += (s[0] - this.me.x) * 0.25;
@@ -168,10 +156,12 @@ export class PhoneStage {
     const ready = mine?.[5] === 1;
     if (aiming && ready) this.me.zoom = Math.min(MAX_ZOOM, this.me.zoom + ((MAX_ZOOM - 1) * dt * 1000) / ZOOM_MS);
     else if (!aiming) this.me.zoom = 1;
+    if (this.first && !aiming) this.chase.reset();
     this.first = aiming;
 
     // the camera
-    const { width: w, height: h } = this.app.screen;
+    const cam = f.view.camera;
+    const { width: w, height: h } = this.stage.app.screen;
     if (aiming) {
       // first person: the 16:9 photo frame of the overlay covers exactly what the photo gets
       const { fh } = frameSize(w, h);
@@ -179,19 +169,15 @@ export class PhoneStage {
       const fov = (2 * Math.atan((Math.tan(half) * h) / fh) * 180) / Math.PI;
       f.firstPerson(this.me.x, this.me.y, this.me.yaw, this.me.pitch, fov);
     } else {
-      if (!this.chaseInit) {
-        f.chase(this.me.x, this.me.y, this.me.yaw, this.me.pitch, 50);
-        const p = f.view.camera.position;
-        Object.assign(this.chaseCam, { x: p.x, y: p.y, z: p.z });
-        this.chaseInit = true;
-      }
-      f.chase(this.me.x, this.me.y, this.me.yaw, this.me.pitch, 50, this.chaseCam);
+      const at = this.chase.update(cam, this.me.x, this.me.y, this.me.yaw, this.me.pitch);
+      f.firs.hideNear(at, { x: this.me.x, z: this.me.y });
     }
-    const cam = f.view.camera.position;
-    const eye = { x: cam.x, y: cam.z };
+    const eye = { x: cam.position.x, y: cam.position.z };
+    const eyeH = aiming ? f.ground(this.me.x, this.me.y) + EYE : cam.position.y;
 
     // everybody
     const k = Math.max(0, Math.min(1, (performance.now() - this.curAt) / TICK_MS));
+    const check = this.frameN++ % 6 === 0;
     this.o.order.forEach((pid, i) => {
       if (pid === this.o.me) {
         const l = this.lookOf(i, 1);
@@ -200,15 +186,12 @@ export class PhoneStage {
       }
       const l = this.lookOf(i, k);
       f.setPlayer(pid, l, eye, dt);
-      const tag = this.tags.get(pid)!;
-      // the name above the head (not for the cloaked, not through the fog)
+      // the name above the head: not for the cloaked, not through the fog, not through trees and walls
       const d = l ? Math.hypot(l.x - eye.x, l.y - eye.y) : 99;
-      const sp = l && l.status !== 'cloak' && d < 55 ? f.view.worldToScreen({ x: l.x, y: f.ground(l.x, l.y) + AVATAR_H * (l.status === 'tiny' ? 0.6 : 1) + 0.35, z: l.y }) : null;
-      tag.visible = !!sp && sp.x > -50 && sp.x < w + 50 && sp.y > -20 && sp.y < h + 20;
-      if (sp) {
-        tag.position.set(Math.round(sp.x), Math.round(sp.y));
-        tag.scale.set(Math.max(0.6, Math.min(1.1, 9 / Math.max(1, d))));
-      }
+      const head = l ? f.ground(l.x, l.y) + AVATAR_H * (l.status === 'tiny' ? 0.6 : 1) + 0.35 : 0;
+      if (l && check) this.seen.set(pid, d < 8 || f.clear(eye.x, eyeH, eye.y, l.x, head - 0.3, l.y));
+      const show = !!l && l.status !== 'cloak' && d < 55 && this.seen.get(pid) !== false;
+      this.stage.tags.place(pid, show ? { x: l!.x, y: head, z: l!.y } : null, d);
     });
     f.setGrenades(this.grenades);
     f.update(dt);
@@ -220,12 +203,6 @@ export class PhoneStage {
   }
 
   destroy() {
-    this.destroyed = true;
-    this.ready.then(() => {
-      this.forest?.destroy();
-      this.app.destroy(true, { children: true, texture: true });
-    });
+    this.stage.destroy();
   }
 }
-
-export { FOV_V };
