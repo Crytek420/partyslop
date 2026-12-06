@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { leaksSecret, cleanComment } from '../server/moderator/spoiler.ts';
-import { normalizePrefs, DEFAULT_PREFS, systemPrompt, userPrompt } from '../server/moderator/persona.ts';
+import { normalizePrefs, DEFAULT_PREFS, systemPrompt, userPrompt, splitDelivery, voiceInstructions } from '../server/moderator/persona.ts';
 import { ModeratorService, RoomModerator, drawingPng } from '../server/moderator/index.ts';
 import { moderatorConfig } from '../server/config.ts';
 import { Store } from '../server/store.ts';
@@ -37,6 +37,17 @@ test('comments are cleaned up for speech', () => {
   assert.equal(cleanComment('  \n '), '');
   const long = cleanComment(`${'Das ist ein sehr langer Satz. '.repeat(20)}`);
   assert.ok(long.length <= 240 && long.endsWith('.'));
+});
+
+test('acting note: split from the comment, only asked for with server speech', () => {
+  assert.deepEqual(splitDelivery('Yikes.\nVortrag: fassungslos, lange Pause'), { text: 'Yikes.', delivery: 'fassungslos, lange Pause' });
+  assert.deepEqual(splitDelivery('Wow. (Vortrag: „schnell, laut“)'), { text: 'Wow.', delivery: 'schnell, laut' });
+  assert.deepEqual(splitDelivery('**Vortrag:** seufzend'), { text: '', delivery: 'seufzend' });
+  assert.deepEqual(splitDelivery('Nur ein Spruch.'), { text: 'Nur ein Spruch.', delivery: '' });
+  assert.match(voiceInstructions(DEFAULT_PREFS, 'flüsternd'), /flüsternd/);
+  assert.doesNotMatch(voiceInstructions(DEFAULT_PREFS), /diesen Satz/);
+  assert.match(systemPrompt(DEFAULT_PREFS, 'Kritzeln', 'draw', { delivery: true }), /Vortrag:/);
+  assert.doesNotMatch(systemPrompt(DEFAULT_PREFS, 'Kritzeln', 'draw'), /Vortrag:/);
 });
 
 test('prefs are normalized', () => {
@@ -115,6 +126,30 @@ function setup(replies: string[], env: Record<string, string> = {}, prefs = DEFA
   return { llm, svc, mod, said };
 }
 const ev = (o: Partial<ModEvent> = {}): ModEvent => ({ kind: 'x', what: 'etwas', weight: 1, ...o });
+
+test('moderator: the acting note goes to the voice, never to the TV', async () => {
+  const llm = new FakeLlm(['Yikes.\nVortrag: fassungslos, lange Pause', 'Schön.\nVortrag: wie eine Giraffe']);
+  const spoken: { text: string; instructions: string }[] = [];
+  const tts = { speak: async (text: string, _v: string, instructions: string) => { spoken.push({ text, instructions }); return Buffer.from('mp3'); } };
+  const svc = new ModeratorService(moderatorConfig({ MODERATOR_PROVIDER: 'mock' }), new Store(null), { llm, tts });
+  const said: string[] = [];
+  const mod = new RoomModerator(svc, {
+    prefs: () => DEFAULT_PREFS, gameId: () => 'draw', gameName: () => 'Kritzeln', send: (m) => said.push(m.text),
+    alive: () => true, lobby: () => 'ABCDE', vip: () => ({ id: 'vip1', name: 'Tom' }),
+  });
+  mod.offer(ev());
+  await sleep(40);
+  assert.match(llm.requests[0].system, /Vortrag:/, 'asked for an acting note');
+  assert.deepEqual(said, ['Yikes.']);
+  assert.equal(spoken[0].text, 'Yikes.');
+  assert.match(spoken[0].instructions, /fassungslos, lange Pause/);
+  assert.deepEqual(mod.history, ['Yikes.']);
+  mod.speakingUntil = 0;
+  mod.offer(ev({ secrets: ['Giraffe'] }));
+  await sleep(40);
+  assert.equal(said[1], 'Schön.');
+  assert.doesNotMatch(spoken[1].instructions, /Giraffe/, 'a note that names the secret is dropped');
+});
 
 test('moderator: speaks, filters spoilers, respects stale moments and the limit', async () => {
   const { llm, mod, said, svc } = setup(['Soll das deine Mutter sein?', 'Klar, eine Giraffe!', 'Zu spät.'], { MODERATOR_MAX_PER_HOUR: '3' });

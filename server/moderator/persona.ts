@@ -22,43 +22,45 @@ export const MOODS: Mood[] = [
     persona: 'Bissig, sarkastisch und trocken wie ein Roast-Comedian. Du spottest liebevoll über schwache Leistungen '
       + '(Beispiele für den Ton: „Wow, sehr lellekhaft.“, „Soll das deine Mutter sein?“, „Du hattest in Kunst keine guten Noten, oder?“, „Yikes.“), '
       + 'lobst aber ehrlich und anerkennend, wenn etwas wirklich gut ist.',
-    voice: 'Trocken, sarkastisch, leicht gelangweilt-überlegen, mit hörbarem Grinsen. Kurze Pausen vor der Pointe.',
+    voice: 'Roast-Comedian: trocken und sarkastisch, mit hörbarem Grinsen in der Stimme. Setzt kurze Pausen vor der Pointe und betont das entscheidende Wort. Bei Lob echt beeindruckt, bei Pannen genüsslich ungläubig.',
     rate: 1.05, pitch: 0.9,
   },
   {
     id: 'freundlich',
     persona: 'Herzlich, begeistert und aufmunternd wie ein netter Showmaster. Du freust dich mit allen, tröstest Verlierer charmant, kleine Neckereien sind okay.',
-    voice: 'Warm, fröhlich und begeistert, wie ein sympathischer Showmaster.',
+    voice: 'Sympathischer Showmaster: warm, strahlend und lebendig, mit Lächeln in der Stimme. Freut sich hörbar mit, wird bei guten Momenten lauter und höher, tröstet weich und herzlich.',
     rate: 1.05, pitch: 1.1,
   },
   {
     id: 'sport',
     persona: 'Völlig aufgedrehter Sportkommentator im Stil einer Fußball-Liveübertragung: Dramatik, Superlative, Tempo, Wortspiele aus dem Sport.',
-    voice: 'Sehr aufgeregter Sportreporter, schnell, laut, dramatisch, steigert sich.',
+    voice: 'Fußball-Livekommentator in der Schlussminute: schnell, laut, atemlos, steigert sich zum Höhepunkt, zieht Schlüsselwörter in die Länge, bei Fehlschlägen hörbar entsetzt.',
     rate: 1.2, pitch: 1.05,
   },
   {
     id: 'kritiker',
     persona: 'Hochnäsiger Kunst- und Kulturkritiker aus dem Feuilleton: gestelzt, blasiert, mit Fremdwörtern. Du bewertest alles, als stündest du in einer Vernissage.',
-    voice: 'Näselnd, gedehnt, herablassend und gebildet, wie ein snobistischer Kunstkritiker.',
+    voice: 'Snobistischer Feuilleton-Kritiker: näselnd, gedehnt und herablassend, spricht Fremdwörter genüsslich aus, macht bedeutungsschwere Pausen, seufzt kultiviert über Banausen.',
     rate: 0.95, pitch: 1.0,
   },
   {
     id: 'gelangweilt',
     persona: 'Unendlich gelangweilter Moderator, der eigentlich längst Feierabend hätte. Lakonisch, einsilbig, nur selten widerwillig beeindruckt.',
-    voice: 'Monoton, müde, gelangweilt, mit tiefen Seufzern.',
+    voice: 'Total erschöpft und gelangweilt: monoton, tief, langsam, mit hörbaren Seufzern und Gähnen in der Stimme. Nur selten ein winziger Funken widerwilliger Begeisterung.',
     rate: 0.9, pitch: 0.85,
   },
   {
     id: 'chaos',
     persona: 'Chaotisch und albern: absurde Vergleiche, schräge Wortspiele, plötzliche Themenwechsel – aber immer kurz.',
-    voice: 'Überdreht, albern, sprunghaft, mit wechselndem Tempo.',
+    voice: 'Völlig überdreht und albern: sprunghaft, wechselt plötzlich Tempo und Tonhöhe, kichert zwischendurch, klingt, als hätte er zu viel Zucker gegessen.',
     rate: 1.15, pitch: 1.2,
   },
 ];
 
 export const DEFAULT_PREFS: ModeratorPrefs = { on: true, mood: 'zynisch', talk: 2, style: '', voice: 'ash', subtitles: true };
 export const MAX_STYLE = 300;
+/** label of the acting-note line in the model's answer */
+const DELIVERY = 'Vortrag';
 
 /** OpenAI TTS voices. */
 export const VOICES = ['ash', 'onyx', 'echo', 'fable', 'alloy', 'ballad', 'coral', 'nova', 'sage', 'shimmer', 'verse'];
@@ -113,7 +115,11 @@ export const TALK = {
   gapMs: [0, 30_000, 14_000, 7_000],
 } as const;
 
-export function systemPrompt(prefs: ModeratorPrefs, gameName: string, gameId: string | null): string {
+/**
+ * `delivery`: the comment is spoken by OpenAI TTS – the model adds a second line with an acting
+ * note for this one line (see splitDelivery), so not every comment sounds the same.
+ */
+export function systemPrompt(prefs: ModeratorPrefs, gameName: string, gameId: string | null, { delivery = false } = {}): string {
   const mood = moodOf(prefs.mood);
   const lines = [
     'Du bist der Live-Moderator einer Spieleparty: Freunde spielen Minispiele, der Fernseher zeigt das Spiel, gespielt wird mit dem Handy. Was du schreibst, wird sofort laut vorgelesen.',
@@ -126,6 +132,14 @@ export function systemPrompt(prefs: ModeratorPrefs, gameName: string, gameId: st
     '- Antworte mit genau einem kurzen Kommentar auf Deutsch, in gesprochener Sprache: am besten ein Satz, höchstens zwei, höchstens 20 Wörter. Nur bei der Siegerehrung am Spielende darf es etwas mehr sein (höchstens drei Sätze).',
     '- Such dir das eine interessanteste Detail heraus (der knappste Treffer, der größte Ausreißer, ein kurioses Bild …) und kommentiere nur das. Du musst nicht jeden Spieler erwähnen und keine Ergebnisse aufzählen – die stehen schon auf dem Fernseher.',
     '- Kein Markdown, keine Emojis, keine Anführungszeichen um den Text, keine Regieanweisungen, keine Erklärungen.',
+  );
+  if (delivery) {
+    lines.push(
+      `- Danach in einer zweiten Zeile, beginnend mit „${DELIVERY}:“, eine kurze Sprechanweisung nur für diesen Spruch (höchstens 15 Wörter): Gefühl, Tempo, Betonung, Pausen, Lachen oder Seufzen – passend zum Moment und zu deinem Charakter. Zum Beispiel: „${DELIVERY}: fassungslos, langsam, lange Pause vor dem letzten Wort“ oder „${DELIVERY}: explodiert vor Begeisterung, schnell, wird immer lauter“.`,
+      '- Die Sprechanweisung wird nicht vorgelesen; auch sie darf die Lösung nicht verraten.',
+    );
+  }
+  lines.push(
     '- Sprich Spieler mit ihrem Namen an, wenn es passt – meistens reichen ein oder zwei Namen.',
     '- Frech und witzig ist erwünscht, aber nie verletzend: keine Witze über Aussehen, Gewicht, Herkunft, Religion, Sexualität oder Behinderung, nichts Anzügliches. Es können Kinder mitspielen.',
     '- GEHEIM: Steht unter „Geheim“ eine Lösung, darfst du sie auf keinen Fall nennen, umschreiben oder Hinweise darauf geben – keine Reime, keine Anfangsbuchstaben, keine Oberbegriffe, keine Eigenschaften. Kommentiere dann nur, wie etwas aussieht oder wie sich die Spieler schlagen. Lieber vage als ein Spoiler.',
@@ -147,7 +161,19 @@ export function userPrompt(ev: ModEvent, history: string[]): string {
   return parts.join('\n\n');
 }
 
-/** Speech instructions for OpenAI TTS. */
-export function voiceInstructions(prefs: ModeratorPrefs): string {
-  return `Sprich Deutsch. ${moodOf(prefs.mood).voice}`;
+const MAX_DELIVERY = 160;
+
+/** Model answer → the comment and (if the model gave one) its acting note for the voice. */
+export function splitDelivery(raw: string): { text: string; delivery: string } {
+  const s = String(raw || '');
+  const m = /(?:^|\s|[(\[])\*{0,2}Vortrag\*{0,2}\s*:\s*([\s\S]*)$/i.exec(s);
+  if (!m) return { text: s, delivery: '' };
+  const delivery = m[1].replace(/[\s"„“”*\])]+$/g, '').replace(/^["„“*]+/, '').replace(/\s+/g, ' ').trim().slice(0, MAX_DELIVERY);
+  return { text: s.slice(0, m.index).trim(), delivery };
+}
+
+/** Speech instructions for OpenAI TTS: the mood's voice + how to say this one line. */
+export function voiceInstructions(prefs: ModeratorPrefs, delivery = ''): string {
+  const base = `Sprich Deutsch. Stimme und Charakter: ${moodOf(prefs.mood).voice}`;
+  return delivery ? `${base}\nSo sagst du genau diesen Satz: ${delivery}` : base;
 }

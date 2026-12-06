@@ -14,7 +14,7 @@
 import sharp from 'sharp';
 import { DRAW_W, DRAW_H, rasterize, type DrawOp } from '../../shared/draw-core.ts';
 import { createLlm, createTts, type Llm, type Tts } from './providers.ts';
-import { DEFAULT_PREFS, MOODS, TALK, VOICES, gameProfile, normalizePrefs, systemPrompt, userPrompt, voiceInstructions } from './persona.ts';
+import { DEFAULT_PREFS, MOODS, TALK, VOICES, gameProfile, normalizePrefs, splitDelivery, systemPrompt, userPrompt, voiceInstructions } from './persona.ts';
 import { cleanComment, leaksSecret } from './spoiler.ts';
 import { ModeratorUsage, emptyCounters } from './usage.ts';
 import type { Config } from '../config.ts';
@@ -250,14 +250,18 @@ export class RoomModerator {
     try {
       const image = ev.image ? await ev.image() : undefined;
       const r = await svc.llm!.comment({
-        system: systemPrompt(prefs, this.host.gameName(), this.host.gameId()),
+        system: systemPrompt(prefs, this.host.gameName(), this.host.gameId(), { delivery: !!svc.tts }),
         user: userPrompt(ev, this.history),
         image,
       });
       tokens = { inTokens: r.inTokens, outTokens: r.outTokens };
-      text = cleanComment(r.text);
+      const split = splitDelivery(r.text);
+      text = cleanComment(split.text);
       if (!text) return done('empty');
-      if (leaksSecret(text, [...(ev.secrets || []), ...(ev.hidden || [])])) {
+      const secrets = [...(ev.secrets || []), ...(ev.hidden || [])];
+      // the acting note is never shown, but it goes to the speech API – dropped if it names the solution
+      const delivery = leaksSecret(split.delivery, secrets) ? '' : split.delivery;
+      if (leaksSecret(text, secrets)) {
         console.warn('[moderator] Kommentar verworfen (verrät die Lösung)');
         return done('spoiler');
       }
@@ -266,7 +270,7 @@ export class RoomModerator {
       let ttsError: string | undefined;
       if (svc.tts) {
         try {
-          audio = (await svc.tts.speak(text, prefs.voice, voiceInstructions(prefs))).toString('base64');
+          audio = (await svc.tts.speak(text, prefs.voice, voiceInstructions(prefs, delivery))).toString('base64');
           ttsChars = text.length;
         } catch (e) {
           // no voice this time: the TV shows the subtitle only
