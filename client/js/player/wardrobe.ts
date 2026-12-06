@@ -149,8 +149,8 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
       const tag = it.kind === 'achievement' ? h('span.shop-tag.ach', { title: t('shop.rewardHint') }, emojiImg('🏆', 14), t('shop.reward'))
         : forSale ? h('span.shop-tag.price', emojiImg('🪙', 14), String(it.price))
           : it.kind === 'gold' ? h('span.shop-tag.owned', '✔ ', t('shop.owned')) : null;
-      grid.append(h(`button.card.shop-item${s.equip[slot] === it.id ? '.on' : ''}${forSale ? '.for-sale' : ''}${asking ? '.asking' : ''}${it.rare ? '.rare' : ''}`, {
-        title: it.name,
+      grid.append(h(`button.card.shop-item${s.equip[slot] === it.id ? '.on' : ''}${forSale ? '.for-sale' : ''}${asking ? '.asking' : ''}${it.tier ? `.tier-${it.tier}` : ''}`, {
+        title: it.tier ? `${it.name} · ${t(`shop.tiers.${it.tier}`)}` : it.name,
         onclick: () => {
           if (!forSale) return equip(it.id);
           if (asking) return buy(it.id);
@@ -161,8 +161,6 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
       }, tryOn(it.id),
       h('div.shop-name', asking ? (s.gold >= it.price ? t('shop.buyConfirm', { n: it.price }) : t('shop.notEnough')) : it.name),
       tag,
-      // animated items are rare: shiny border and a badge
-      it.rare ? h('span.chip.rare', { title: t('shop.rareHint') }, '✦ ', t('shop.rare')) : null,
       it.custom ? h('span.chip.custom', t('lobby.custom')) : null));
     }
     const titles = h('div.title-list',

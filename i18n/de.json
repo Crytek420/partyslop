@@ -382,8 +382,11 @@
     "legend": "🪙 mit Gold kaufen (gibt es für jedes Spiel ab 2 Spielern) · 🏆 Belohnung für einen Erfolg",
     "owned": "gekauft",
     "reward": "Erfolg",
-    "rare": "Selten",
-    "rareHint": "Animiert!",
+    "tiers": {
+      "rare": "Selten",
+      "epic": "Episch",
+      "legendary": "Legendär"
+    },
     "rewardHint": "Belohnung für einen Erfolg – kann man nicht kaufen",
     "secret": "Geheim",
     "secretHint": "Wird durch einen Erfolg freigeschaltet",

@@ -87,12 +87,14 @@
 .shop-item.on { --bc: var(--yellow); background: var(--panel3); }
 .shop-item.locked { opacity: .5; }
 .shop-item .chip.custom { position: absolute; top: 2px; right: 2px; font-size: .7em; }
-/* rare (animated) items: a shimmering purple-gold border */
-.shop-item.rare { --bc: #c58cff; background: linear-gradient(160deg, #3a2366 0%, var(--panel2) 45%, #4a3a10 100%); animation: rare-glow 2.4s ease-in-out infinite; }
-.shop-item.rare.on { --bc: var(--yellow); }
-.shop-item .chip.rare { position: absolute; top: 2px; left: 2px; font-size: .65em; background: #5a2a99; color: #ffe9a0; --bc: #c58cff; }
-@keyframes rare-glow { 0%, 100% { filter: drop-shadow(0 0 2px #c58cff88); } 50% { filter: drop-shadow(0 0 6px #ffd23fcc); } }
-@media (prefers-reduced-motion: reduce) { .shop-item.rare { animation: none; } }
+/* rarity tiers: only the border (and a soft glow) changes – nothing covers the item */
+.shop-item[class*='tier-'] { --tier: #3a8aff; --bc: var(--tier); background: linear-gradient(170deg, color-mix(in srgb, var(--tier) 22%, var(--panel2)) 0%, var(--panel2) 55%); animation: tier-glow 2.4s ease-in-out infinite; }
+.shop-item.tier-rare { --tier: #3a8aff; }
+.shop-item.tier-epic { --tier: #ff4fd0; }
+.shop-item.tier-legendary { --tier: #ffd23f; }
+.shop-item[class*='tier-'].on { --bc: var(--yellow); background: var(--panel3); }
+@keyframes tier-glow { 0%, 100% { filter: drop-shadow(0 0 1px var(--tier)); } 50% { filter: drop-shadow(0 0 5px var(--tier)); } }
+@media (prefers-reduced-motion: reduce) { .shop-item[class*='tier-'] { animation: none; } }
 .shop-name { font-size: .8em; text-align: center; line-height: 1; overflow-wrap: anywhere; max-width: 100%; }
 .shop-lock { font-size: .75em; color: var(--orange); display: flex; gap: 2px; align-items: center; }
 .title-list { display: flex; flex-wrap: wrap; gap: 4px; }

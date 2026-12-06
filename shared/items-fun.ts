@@ -3,7 +3,7 @@
  * nonsense for grown-ups. Same format and anchors as the items in shared/items.ts (read the
  * comment there first); this file only adds art.
  *
- * Animated items have `frameMs` and `art.frames` – they are "rare": they cost RARE_PRICE and get a
+ * Animated items have `frameMs` and `art.frames` – they are (at least) "rare": they cost more and get a
  * shiny border in the shop.
  */
 import { grid, toRows, at, put, rect, hline, vline, ellipse, disk, line, poly, map, noise, bez, tube, symmetric, P, hair, faceWindow, strands, shine, type Grid, type Pt } from './pixelkit.ts';
@@ -704,6 +704,137 @@ const bathrobe = (back: boolean): Torso => (w) => {
   return toRows(g);
 };
 
+/** The lime-green sling swimsuit. Very nice. */
+const mankini = (back: boolean): Torso => (w) => {
+  const g = grid(w, TH, 's');
+  const c = w / 2;
+  map(g, (ch, x, y) => y > 4 && y < 15 && Math.abs(x + 0.5 - c) < w / 4 && noise(x, y, 5) < 0.14 && 'h');
+  if (back) {
+    for (const x of [3, w - 5]) rect(g, x, 0, 2, 23, 'g');
+    poly(g, [[3, 22], [w - 3, 22], [c + 1, TH], [c - 1, TH]], 'g');
+    vline(g, c - 1, 24, 27, 'n');
+    return toRows(g);
+  }
+  line(g, 3.5, 0, c - 1.5, 23, 'g', 2);
+  line(g, w - 4.5, 0, c + 0.5, 23, 'g', 2);
+  poly(g, [[c - 4, 22], [c + 4, 22], [c + 2.5, TH], [c - 2.5, TH]], 'g');
+  ellipse(g, c, 25, 2.2, 2, 'l', 'g');
+  return toRows(g);
+};
+
+/** Fully covered: a check mark right on each nipple, signal bars below. */
+const nippleShirt = (back: boolean): Torso => (w) => {
+  const g = grid(w, TH, 'w');
+  const c = w / 2;
+  rect(g, c - 4, 0, 8, 2, 'W');
+  if (back) return toRows(g);
+  const d = w >= 24 ? 6 : 4;
+  for (const cx of [c - d, c + d - 1]) {
+    line(g, cx - 3, 7, cx - 1, 9, 'r');
+    line(g, cx - 1, 9, cx + 3, 4, 'r');
+    disk(g, cx - 0.5, 8.5, 1.2, 'n');
+  }
+  for (let i = 0; i < 4; i++) rect(g, c - 4 + i * 2, 20 - i, 1, i + 1, i < 2 ? 'k' : 'K');
+  return toRows(g);
+};
+
+/** A T-shirt with a tuxedo printed on it (prom, budget edition). */
+const tuxedoTee = (back: boolean): Torso => (w) => {
+  const g = grid(w, TH, 'k');
+  const c = w / 2;
+  if (back) { rect(g, 0, 0, w, 2, 'K'); return toRows(g); }
+  poly(g, [[c - 5, 0], [c + 5, 0], [c + 1, 20], [c - 1, 20]], 'w');
+  line(g, c - 5, 0, c - 1, 20, 'K');
+  line(g, c + 4, 0, c, 20, 'K');
+  poly(g, [[c - 4, 1], [c, 3], [c - 4, 5]], 'b');
+  poly(g, [[c + 3, 1], [c - 1, 3], [c + 3, 5]], 'b');
+  for (const y of [8, 12, 16]) put(g, c - 1, y, 'b');
+  if (w >= 24) rect(g, 2, 7, 3, 2, 'w');
+  // printed a little crooked: the shirt shows through at the hem
+  hline(g, 0, w - 1, TH - 1, 'G');
+  return toRows(g);
+};
+
+const banana = (back: boolean): Torso => (w) => {
+  const g = grid(w, TH, 'y');
+  const c = w / 2;
+  map(g, (ch, x) => x > w * 0.7 && 'Y');
+  map(g, (ch, x) => x < 2 && 'l');
+  for (const [x, y] of [[c - 4, 6], [c + 3, 13], [c - 2, 19], [c + 5, 23], [3, 11]] as Pt[]) { put(g, x, y, 'b'); put(g, x + 1, y, 'b'); }
+  if (!back) for (const x of [Math.round(w * 0.35), Math.round(w * 0.68)]) vline(g, x, 2, 27, 'Y');
+  rect(g, c - 2, 0, 4, 2, 'b');
+  return toRows(g);
+};
+
+/** Hi-vis vest – and from behind the famous builder's crack. */
+const builder = (back: boolean): Torso => (w) => {
+  const g = grid(w, TH, 'o');
+  const c = w / 2;
+  if (!back) { poly(g, [[c - 4, 0], [c + 4, 0], [c, 7]], 'g'); vline(g, c - 1, 7, 23, 'O'); }
+  for (const y of [12, 19]) rect(g, 0, y, w, 2, 'r');
+  if (!back) for (const x of [3, w - 5]) rect(g, x, 0, 2, 12, 'r');
+  rect(g, 0, 23, w, 5, 'j');
+  if (back) {
+    rect(g, c - 5, 22, 10, 3, 's');
+    vline(g, c - 1, 23, 25, 'n');
+    hline(g, 0, w - 1, 25, 'J');
+  }
+  return toRows(g);
+};
+
+/** Bachelorette party classic: rubber boobs with a leopard bikini. */
+const rubberBoobs = (back: boolean): Torso => (w) => {
+  const g = grid(w, TH, 's');
+  const c = w / 2;
+  for (const x of [2, w - 4]) vline(g, x, 0, 4, 'S');
+  if (back) { hline(g, 0, w - 1, 9, 'p'); rect(g, c - 1, 8, 2, 3, 'p'); return toRows(g); }
+  const d = w >= 24 ? 5.5 : 4;
+  const r = w >= 24 ? 5.2 : 4;
+  for (const cx of [c - d, c + d]) {
+    disk(g, cx, 10, r, 'S');
+    disk(g, cx - 0.5, 9.5, r - 0.8, 's');
+    ellipse(g, cx, 9, r - 1, 2.6, 'p');
+    map(g, (ch, x, y) => ch === 'p' && noise(x, y, 13) < 0.3 && 'k');
+    put(g, cx - 2, 7, 'w');
+  }
+  line(g, 2, 0, c - d, 7, 'p');
+  line(g, w - 3, 0, c + d, 7, 'p');
+  put(g, c - 0.5, 18, 'n');
+  return toRows(g);
+};
+
+const dirndl = (back: boolean): Torso => (w) => {
+  const g = grid(w, TH, 'r');
+  const c = w / 2;
+  rect(g, 0, 0, w, 6, 'w');
+  if (!back) {
+    ellipse(g, c, 0, w / 2 - 3, 4, 's', 'w');
+    rect(g, 2, 6, w - 4, 12, 'g');
+    for (let y = 7; y < 17; y += 3) { line(g, c - 2, y, c + 1, y + 2, 'y'); line(g, c + 1, y, c - 2, y + 2, 'y'); }
+    rect(g, c - 5, 17, 10, 11, 'a');
+    map(g, (ch, x, y) => ch === 'a' && (x + y) % 4 === 0 && 'A');
+    rect(g, c + 3, 16, 3, 2, 'a');
+  } else {
+    rect(g, 2, 6, w - 4, 12, 'g');
+    rect(g, c - 6, 15, 12, 2, 'a');
+  }
+  map(g, (ch, x, y) => ch === 'r' && y > 18 && x % 3 === 0 && 'R');
+  return toRows(g);
+};
+
+/** One muscle too many: the shirt burst open. */
+const burstShirt = (back: boolean): Torso => (w) => {
+  const g = grid(w, TH, 'p');
+  const c = w / 2;
+  map(g, (ch, x, y) => {
+    const n = noise(x >> 2, y >> 2, back ? 19 : 23);
+    return (n < 0.16 || (y > 24 && noise(x, 0, 3) < 0.5)) && 's';
+  });
+  if (!back) { line(g, 3, 7, c - 2, 10, 'n'); line(g, w - 4, 7, c + 1, 10, 'n'); vline(g, c - 1, 12, 22, 'n'); }
+  map(g, (ch, x, y) => ch === 'p' && (at(g, x, y + 1) === 's' || at(g, x - 1, y) === 's') && 'P');
+  return toRows(g);
+};
+
 // ===================================================================== pants
 // art.torso(w) is the part over the torso (from torso row `y` on, it may reach below the torso).
 
@@ -1054,6 +1185,14 @@ const FOAM_FINGER = (() => {
 const both = (art: PixelArt) => ({ art, back: art });
 
 const SNAP = { k: '#22202e', K: '#3a3850', g: '#7aff3a', G: '#4ac81a', s: '#e0e0ec' };
+const MANKINI = { s: SKIN, h: '#3a2414', g: '#9aff2a', l: '#d4ff8a', n: '#c08a5a' };
+const NIPPLE = { w: '#ffffff', W: '#d8d8e4', r: '#e0202a', n: '#ff9aa0', k: '#22202e', K: '#b8b8c8' };
+const TUX = { k: '#1a1820', K: '#3a3850', w: '#ffffff', b: '#08080c', G: '#8a8a98' };
+const BANANA = { y: '#ffe14a', Y: '#e8b820', l: '#fff3a8', b: '#5a3a10' };
+const BUILDER = { o: '#ff7a1a', O: '#c85008', r: '#e8e8f0', g: '#8a8a98', j: '#3a4a6a', J: '#24304a', s: SKIN, n: '#8a5a3a' };
+const BOOBS = { s: '#f8d0b0', S: '#d8a080', p: '#e8b048', k: '#3a2410', w: '#ffffff', n: '#c08a5a' };
+const DIRNDL = { w: '#ffffff', s: SKIN, g: '#2a6a3a', y: '#ffd23f', r: '#c8283a', R: '#a01828', a: '#ff9ac8', A: '#ffd0e4' };
+const BURST = { p: '#7a3ab8', P: '#4a1a80', s: SKIN, n: '#c08a5a' };
 const XMAS = { r: '#c8283a', R: '#8a1424', g: '#2a8a3a', w: '#ffffff', b: '#8a5a30', n: '#ff2a2a', k: '#1a1410' };
 const HAWAII = { t: '#2fb8a8', T: '#1a8070', p: '#ff5aa0', y: '#ffd23f', w: '#ffffff', s: SKIN, l: '#8ff0e0' };
 const MALLE = { s: SKIN, w: '#ffffff', b: '#8a5a30', g: '#3ab04a', y: '#ffd23f', Y: '#e8dca0' };
@@ -1131,6 +1270,14 @@ export const FUN_ITEMS: Def[] = [
   { id: 'outfit-tracksuit', slot: 'outfit', name: 'Ballonseide-Trainingsanzug', arms: '#7a3ab8', legs: '#2fb8a8', art: { torso: tracksuit(false), colors: TRACK }, back: { torso: tracksuit(true), colors: TRACK } },
   { id: 'outfit-beerbelly', slot: 'outfit', name: 'Bierbauch-Shirt', arms: '#8a8a98', legs: '#3a5aa8', art: { torso: beerBelly(false), colors: BELLY }, back: { torso: beerBelly(true), colors: BELLY } },
   { id: 'outfit-bathrobe', slot: 'outfit', name: 'Homeoffice-Bademantel', arms: '#f4f0ec', art: { torso: bathrobe(false), colors: ROBE }, back: { torso: bathrobe(true), colors: ROBE } },
+  { id: 'outfit-mankini', slot: 'outfit', name: 'Mankini (Very nice!)', arms: SKIN, legs: SKIN, art: { torso: mankini(false), colors: MANKINI }, back: { torso: mankini(true), colors: MANKINI } },
+  { id: 'outfit-nipples', slot: 'outfit', name: 'Nippel-Netzabdeckung-Shirt', arms: '#ffffff', art: { torso: nippleShirt(false), colors: NIPPLE }, back: { torso: nippleShirt(true), colors: NIPPLE } },
+  { id: 'outfit-tuxedo', slot: 'outfit', name: 'Smoking-T-Shirt (Abiball-Edition)', arms: '#1a1820', art: { torso: tuxedoTee(false), colors: TUX }, back: { torso: tuxedoTee(true), colors: TUX } },
+  { id: 'outfit-banana', slot: 'outfit', name: 'Bananenkostüm', arms: '#ffe14a', legs: '#ffe14a', art: { torso: banana(false), colors: BANANA }, back: { torso: banana(true), colors: BANANA } },
+  { id: 'outfit-builder', slot: 'outfit', name: 'Bauarbeiter mit Maurerdekolleté', arms: '#8a8a98', legs: '#3a4a6a', art: { torso: builder(false), colors: BUILDER }, back: { torso: builder(true), colors: BUILDER } },
+  { id: 'outfit-rubberboobs', slot: 'outfit', name: 'Gummibrüste im Leo-Bikini (JGA)', arms: SKIN, art: { torso: rubberBoobs(false), colors: BOOBS }, back: { torso: rubberBoobs(true), colors: BOOBS } },
+  { id: 'outfit-dirndl', slot: 'outfit', name: 'Dirndl', arms: '#ffffff', legs: SKIN, art: { torso: dirndl(false), colors: DIRNDL }, back: { torso: dirndl(true), colors: DIRNDL } },
+  { id: 'outfit-burst', slot: 'outfit', name: 'Geplatztes Muskelshirt', arms: SKIN, art: { torso: burstShirt(false), colors: BURST }, back: { torso: burstShirt(true), colors: BURST } },
   // -------------------------------------------------------------------- pants
   { id: 'pants-bulge', slot: 'pants', name: 'Hose mit Ansage', y: 20, pants: { legs: '#c8b080' }, art: { torso: bulge(false), colors: BULGE }, back: { torso: bulge(true), colors: BULGE } },
   { id: 'pants-jogger', slot: 'pants', name: 'Kontrollverlust-Jogginghose', y: 24, pants: { legs: '#7a7a88', stripe: '#ffffff' }, art: { torso: waistband(9, 'g', (g, w) => { hline(g, 0, w - 1, 0, 'G'); vline(g, w / 2 - 2, 3, 8, 'w'); vline(g, w / 2 + 1, 3, 7, 'w'); }), colors: { g: '#7a7a88', G: '#5a5a68', w: '#ffffff' } }, back: { torso: waistband(4, 'g', (g, w) => hline(g, 0, w - 1, 0, 'G')), colors: { g: '#7a7a88', G: '#5a5a68' } } },

@@ -7,7 +7,7 @@ import { hashPin, verifyPin } from '../server/auth.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS, ITEM_PRICE, RARE_PRICE, isAnimated } from '../shared/items.ts';
+import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS, ITEM_PRICE, RARE_PRICE, TIERS, TIER_PRICE, isAnimated } from '../shared/items.ts';
 import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from '../server/emotes.ts';
 
 let srv;
@@ -238,9 +238,10 @@ test('built-in items are valid pixel art', () => {
     assert.ok(SLOTS.includes(it.slot), it.id);
     assert.ok(!ids.has(it.id), `duplicate ${it.id}`);
     ids.add(it.id);
-    // achievement rewards are never for sale, animated ("rare") items cost more, the rest the same
-    assert.equal(it.price, it.unlock ? 0 : it.rare ? RARE_PRICE : ITEM_PRICE, it.id);
-    assert.equal(!!it.rare, isAnimated(it), `${it.id}: rare = animated`);
+    // achievement rewards are never for sale, rare/epic/legendary items cost their tier's price, the rest the same
+    assert.equal(it.price, it.unlock ? 0 : it.tier ? TIER_PRICE[it.tier] : ITEM_PRICE, it.id);
+    if (it.tier) assert.ok(TIERS.includes(it.tier), `${it.id}: tier`);
+    if (isAnimated(it)) assert.ok(it.tier, `${it.id}: animated items are at least rare`);
     if (it.frameMs) assert.ok(it.art?.frames?.length, `${it.id}: frameMs without frames`);
     // arm skins may come without art: then they recolor or pattern the arms
     if (!it.art) {
@@ -306,8 +307,8 @@ test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_0
   assert.equal(prop.kind, 'achievement');
   assert.equal(prop.hidden, true);
   assert.equal(prop.name, '', 'name is a secret');
-  assert.ok(shop.items.filter((it) => it.kind !== 'achievement').every((it) => it.kind === 'gold' && it.price === (it.rare ? RARE_PRICE : ITEM_PRICE) && !it.owned));
-  assert.ok(shop.items.some((it) => it.rare && it.price === RARE_PRICE), 'animated items are rare');
+  assert.ok(shop.items.filter((it) => it.kind !== 'achievement').every((it) => it.kind === 'gold' && it.price === (it.tier ? TIER_PRICE[it.tier] : ITEM_PRICE) && !it.owned));
+  assert.ok(shop.items.some((it) => it.tier === 'rare' && it.price === RARE_PRICE), 'animated items are rare');
   assert.equal(shop.items.find((it) => it.id === 'arms-cat').arm, undefined, 'drawing details stay on the client');
   assert.equal((await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: 'hat-propeller' } })).json.error, 'not_for_sale');
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'hat-propeller' } })).status, 403);

@@ -142,8 +142,11 @@ export interface Item extends ItemAnchors {
   builtin?: boolean;
   price: number;
   unlock: UnlockRule | null;
-  /** animated – shown with a "rare" border in the shop, costs RARE_PRICE */
-  rare?: boolean;
+  /**
+   * Rarity: shown as a colored border in the shop (rare blue, epic pink, legendary gold) and
+   * priced by TIER_PRICE. Animated items are at least rare.
+   */
+  tier?: Tier;
 }
 
 /** Folder names of custom items (in CONTENT_DIR/shop/) */
@@ -930,16 +933,21 @@ const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unl
 
 /** What a buyable item costs. One win ≈ one item (see server/gold.ts). */
 export const ITEM_PRICE = 30;
-/** Animated ("rare") items cost more. */
-export const RARE_PRICE = 100;
+/** Rarity tiers, from common (none) up. */
+export const TIERS = ['rare', 'epic', 'legendary'] as const;
+export type Tier = (typeof TIERS)[number];
+/** What an item of a tier costs. */
+export const TIER_PRICE: Record<Tier, number> = { rare: 100, epic: 250, legendary: 500 };
+/** Animated items are rare (at least). */
+export const RARE_PRICE = TIER_PRICE.rare;
 
 /** Animated items (more than one frame) are rare. */
 export const isAnimated = (it: Pick<Item, 'art' | 'frameMs'>) => !!it.frameMs && !!it.art?.frames?.length;
 
 /** Every item: bought with gold (price), or – with `unlock` – a reward for an achievement (never for sale). */
 export const BUILTIN_ITEMS: Item[] = ITEMS.map((it) => {
-  const rare = isAnimated(it);
-  return { ...it, rare, price: it.unlock ? 0 : it.price ?? (rare ? RARE_PRICE : ITEM_PRICE), unlock: it.unlock ?? null };
+  const tier = it.tier ?? (isAnimated(it) ? 'rare' : undefined);
+  return { ...it, tier, price: it.unlock ? 0 : it.price ?? (tier ? TIER_PRICE[tier] : ITEM_PRICE), unlock: it.unlock ?? null };
 });
 export const BUILTIN_BY_ID = new Map(BUILTIN_ITEMS.map((it) => [it.id, it]));
 
