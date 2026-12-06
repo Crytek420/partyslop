@@ -39,6 +39,7 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
     bar.set(x.endsAt);
     clear(top).append(h('span', x.final ? t('quip.final') : t('common.round', { n: x.round, total: x.rounds })),
       x.current ? h('span', t('quip.player.promptOf', { n: x.answered + 1, total: x.count })) : h('span'));
+    api.attention(x.current ? { key: x.key, endsAt: x.endsAt } : null);
     const sig = x.current ? x.current.i : 'done';
     if (sig === shown) return;
     shown = sig;
@@ -68,6 +69,7 @@ function vote(root: HTMLElement, d: V<'vote'>, api: Api) {
     if (x.vote != null) mine = x.vote;
     if (mine != null && x.options[mine]?.censored) mine = null;
     clear(list);
+    api.attention(x.canVote && mine == null ? { key: x.key, endsAt: x.endsAt } : null);
     if (!x.canVote && !api.audience) {
       list.append(h('div.p-center', h('div.big', t('quip.player.yourDuel'))));
       return;

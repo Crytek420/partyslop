@@ -50,6 +50,7 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
   el.append(box);
   let entry: TextEntry | null = null;
   const draw = (x: PlayerWrite) => {
+    api.attention(x.lie ? null : { key: x.key, endsAt: x.endsAt });
     // still writing: keep the field (text, focus, open keyboard) through view updates
     if (!x.lie && entry) return;
     clear(box);
@@ -101,6 +102,7 @@ function vote(root: HTMLElement, d: V<'vote'>, api: Api) {
       }, h('span.ck', LETTERS[idx]), h('span.grow', o.text), 'mine' in o && o.mine ? h('span.chip', t('bluff.player.mine')) : null));
     });
     status.textContent = mine != null ? t('bluff.player.voted') : '';
+    api.attention(mine != null ? null : { key: x.key, endsAt: x.endsAt });
   };
   draw(d);
   return {

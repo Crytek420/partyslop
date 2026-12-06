@@ -82,6 +82,8 @@ function question(root: HTMLElement, data: V<'question'>, api: Api) {
   };
 
   function draw() {
+    // 📳 buzz shortly before the end if there is no answer yet
+    api.attention(submitted ? null : { key: data.key, endsAt: data.endsAt });
     clear(wrap);
     wrap.append(
       h('div.qp-round', h('span', t('quiz.round', { n: data.round, total: data.rounds }))),

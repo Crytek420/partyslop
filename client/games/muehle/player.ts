@@ -85,6 +85,9 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     clear(boardBox).append(boardEl(b, { can, selected, onTap: a ? tap : null }));
     if (b.hand[x.me]) boardBox.append(handEl(b.hand[x.me], x.me));
     bar.set(b.result ? null : b.endsAt);
+    // 📳 your move (every move has its own deadline): buzz now and shortly before the time is up;
+    // taking a stone right after your own mill needs no extra buzz
+    api.attention(a && !b.result ? { key: `${x.key}:${b.endsAt}`, endsAt: b.endsAt, turn: a.kind !== 'remove' } : null);
 
     clear(status);
     status.className = 'mhp-status';
@@ -111,7 +114,6 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
         status.textContent = t(key) === key ? e.error : t(key);
       } else if (e.e === 'mill' && e.pid !== api.me()?.id) vibrate([120, 60, 120]);
       else if (e.e === 'over') vibrate(e.winner === api.me()?.id ? [60, 40, 60, 40, 200] : 300);
-      else if ((e.e === 'place' || e.e === 'move' || e.e === 'remove') && e.pid !== api.me()?.id) vibrate(20);
     },
     destroy: () => bar.stop(),
   };

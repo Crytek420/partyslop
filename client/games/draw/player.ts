@@ -62,12 +62,15 @@ function drawerTurn(root: HTMLElement, d: DrawerTurn, api: Api) {
 
   function draw(x: DrawerTurn) {
     bar.set(x.endsAt);
+    // 📳 buzz when it's your turn to draw (choosing the word) and again shortly before the time is up
+    api.attention(x.phase === 'choose'
+      ? { key: `${x.key}:choose`, endsAt: x.endsAt, turn: true }
+      : { key: `${x.key}:draw`, endsAt: x.endsAt });
     clear(top).append(h('span', t('common.round', { n: x.round, total: x.rounds })));
     if (x.phase !== phase) {
       phase = x.phase;
       clear(body);
       if (x.phase === 'choose') {
-        vibrate([40, 30, 40]);
         body.append(h('div.qp-big', t('draw.player.chooseWord')),
           h('div.choices', (x.choices || []).map((c) => h('button.card.choice.drp-choice', {
             onclick: () => { vibrate(20); api.send({ a: 'choose', key: c.key }); },
@@ -120,6 +123,8 @@ function guesserTurn(root: HTMLElement, d: WatcherTurn, api: Api) {
     clear(waitEl);
     if (choosing) waitEl.append(faceEl(drawer, 64), h('div.blink', t('draw.player.isChoosing', { name: drawer.name })));
     entry.el.classList.toggle('hidden', choosing || !!solved);
+    // 📳 not guessed yet: buzz shortly before the time is up
+    api.attention(choosing || solved ? null : { key: `${x.key}:guess`, endsAt: x.endsAt });
     if (solved) {
       status.className = 'drp-status ok';
       status.textContent = t('draw.player.solved', { n: solved.points });

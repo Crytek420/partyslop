@@ -69,6 +69,8 @@ function ready(root: HTMLElement, d: V<'ready'>, api: Api) {
   };
   const draw = (x: V<'ready'>) => {
     if (x.role !== 'singer') return;
+    // 📳 your turn to sing
+    api.attention(x.ready ? null : { key: `${x.key}:sing`, turn: true });
     check?.destroy();
     check = null;
     append(clear(body), [
@@ -230,6 +232,7 @@ function rate(root: HTMLElement, d: V<'rate'>, api: Api) {
       }, '★'));
     }
     msg.textContent = mine != null ? t('karaoke.player.rated', { n: mine }) : '';
+    api.attention(mine == null ? { key: x.key, endsAt: x.endsAt } : null);
     bar.set(x.endsAt);
   };
   draw(d);

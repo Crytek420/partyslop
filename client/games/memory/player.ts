@@ -39,6 +39,8 @@ function board(root: HTMLElement, d: V<'board'>, api: Api) {
   function draw(x: V<'board'>) {
     grid.update(x.cards, x.teams);
     grid.setActive(x.myTurn);
+    // 📳 the turn passes on at endsAt (a new one after every flip): buzz shortly before
+    api.attention(x.myTurn && x.endsAt && !x.done ? { key: `${x.key}:${x.endsAt}`, endsAt: x.endsAt } : null);
     const me = api.me();
     const mine = x.players.find((p) => p.pid === me?.id)?.score || 0;
     const myTeam = x.teams.find((tm) => tm.id === x.myTeam);

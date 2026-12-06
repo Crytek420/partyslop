@@ -57,6 +57,7 @@ function guess(root: HTMLElement, d: V<'guess'>, api: Api) {
     h('div.g-top', h('span', t('common.round', { n: d.round, total: d.rounds })), h('span', d.name ? t('geo.whereIs') : t('geo.whereWas'))),
     bar.el, q, h('div.geo-map-wrap', map.el, zoom), status, btn));
   function show() {
+    api.attention(sent ? null : { key: d.key, endsAt: d.endsAt });
     if (sent) {
       btn.disabled = true;
       btn.textContent = t('geo.player.sent');

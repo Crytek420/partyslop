@@ -8,6 +8,7 @@ import { createReporter } from './report.js';
 import { createArcade } from './arcade/index.js';
 import { motionState, onMotionChange, probeMotion, requestMotion } from '../common/motion.js';
 import { keepScreenOn } from '../common/wakelock.js';
+import { createAttention } from '../common/attention.js';
 import { emotionFaces, wardrobe } from './wardrobe.js';
 import { BUILDS, type Build } from '/shared/items.js';
 import { unknownPlayer, type ApiCall, type GameScreen, type PlayerApi, type PlayerModule } from '../common/api.js';
@@ -760,7 +761,14 @@ function onMessage(m: ServerToPlayer) {
 type Screen = Partial<GameScreen<unknown>>;
 let current: { key: string | null; inst: Screen | null } = { key: null, inst: null };
 
+// 📳 "your turn" / "hurry up" buzzes of the game screens
+const attention = createAttention(vibrate, serverNow);
+/** screen + key of the last game view: a new one clears the pending attention */
+let attentionScope: string | null = null;
+
 function leaveView() {
+  attention.set(null);
+  attentionScope = null;
   current.inst?.destroy?.();
   current = { key: null, inst: null };
 }
@@ -786,6 +794,7 @@ const gameApi: PlayerApi = {
   h,
   serverNow,
   vibrate,
+  attention: (a) => attention.set(a),
   avatarEl,
   faceEl,
   emojiImg,
@@ -811,6 +820,10 @@ async function renderView() {
   if (state.editing) {
     updateGameBar(true);
     return;
+  }
+  if (v.screen !== 'game') {
+    attention.set(null);
+    attentionScope = null;
   }
   if (v.screen === 'lobby') {
     current.inst?.destroy?.();
@@ -856,7 +869,14 @@ async function renderView() {
     if (s !== seq) return;
     // audience members get the same game module with api.audience = true
     const aud = !!v.audience;
-    mountView(`game:${v.game}${aud ? ':audience' : ''}`, (el) => mod.mount(el, { ...gameApi, audience: aud })).update?.(v.data);
+    const d = v.data as { screen?: string; key?: string } | null;
+    const scope = `${v.game}:${aud}:${d?.screen}:${d?.key}`;
+    if (scope !== attentionScope) {
+      attention.set(null);
+      attentionScope = scope;
+    }
+    // the audience owes nothing: no buzzes
+    mountView(`game:${v.game}${aud ? ':audience' : ''}`, (el) => mod.mount(el, { ...gameApi, audience: aud, attention: aud ? () => {} : gameApi.attention })).update?.(v.data);
   }
 }
 

@@ -3,6 +3,7 @@
  * Types only. G is the game's types from shared/games/<id>.ts, e.g. PokerTypes.
  */
 import type { GamePart, HostMsg, HostRoomMsg, HostToServer, PlayerRoomMsg, PublicProfile, RoomPlayer } from '/shared/protocol.js';
+import type { Attention } from './attention.js';
 import type { audio } from './audio.js';
 import type { h } from './dom.js';
 import type { fmt, points, t } from './i18n.js';
@@ -45,6 +46,12 @@ export interface PlayerApi<G = {}> extends BaseApi {
   /** watching instead of playing (the audience view) */
   audience: boolean;
   vibrate(pattern: number | number[]): void;
+  /**
+   * 📳 The player owes an action (answer, vote, move, drawing …): buzz now if `turn`, and again
+   * shortly before `endsAt` if it is still pending. null once done. Cleared by the app whenever
+   * the game's screen (screen/key of the view) changes. Does nothing for the audience.
+   */
+  attention(a: Attention | null): void;
 }
 
 /** What mount() returns: the app calls update() with every new view of the game. */

@@ -85,6 +85,7 @@ function place(root: HTMLElement, data: V<'place'>, api: Api) {
     clear(wrap);
     wrap.append(topBar(d, api), timer.el);
     const done = d.placed != null;
+    api.attention(done ? null : { key: d.key, endsAt: d.endsAt });
     if (!done) {
       wrap.append(h('div.sqp-joker',
         h('button.btn.yellow', { disabled: d.tokens < d.costs.buy, onclick: () => { vibrate(30); api.send({ a: 'buy' }); } }, t('songs.player.buy', { n: d.costs.buy })),
@@ -150,6 +151,7 @@ function year(root: HTMLElement, data: V<'year'>, api: Api) {
   function draw(d: V<'year'>) {
     clear(wrap);
     wrap.append(topBar(d, api), timer.el);
+    api.attention(d.guess != null ? null : { key: d.key, endsAt: d.endsAt });
     if (d.decade != null) wrap.append(h('div.sqp-decade', t('songs.player.decadeHint', { d: d.decade })));
     else if (d.guess == null) wrap.append(h('div.sqp-joker', h('div'), h('button.btn.ghost', { disabled: d.tokens < d.costs.decade, onclick: () => api.send({ a: 'decade' }) }, t('songs.player.decade', { n: d.costs.decade }))));
     if (named) wrap.append(h('div.sqp-msg', t('songs.player.nameSent')));

@@ -139,6 +139,10 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
 
   let thrown = false;
   let cleanup: () => void = () => {};
+  let cur = d;
+  // 📳 your turn (first roll of a frame) and a buzz shortly before the time is up – but not
+  // while the ball is held in motion mode: the buzz would shake the sensors mid-swing
+  const nudge = () => api.attention(thrown || circle.classList.contains('held') ? null : { key: cur.key, endsAt: cur.endsAt, turn: cur.roll === 0 });
   // training mode: the target of this throw, the raw data goes with it
   const training = !!d.target;
   if (d.target) root.querySelector('.bw-top')?.append(h('div.bw-target', t('bowling.training.goal', { target: t(`bowling.training.target.${d.target}`) })));
@@ -181,6 +185,7 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
       circle.classList.toggle('settling', state === 'settling');
       circle.classList.toggle('steady', state === 'steady');
       circle.classList.toggle('swinging', state === 'swing');
+      nudge();
     };
     const stop = motionStream((x) => {
       recent.push(x);
@@ -358,14 +363,18 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
   function throwIt(swing: SwingThrow, swipe: boolean, rec?: TrainingRecording) {
     if (thrown) return;
     thrown = true;
+    nudge();
     send({ a: 'throw', swing, swipe, rec });
     circle.classList.add('gone');
     setStatus(swipe ? '' : t(`bowling.timing.${timingClass(swing.timing)}`), timingClass(swing.timing) === 'perfect' ? 'go' : 'live');
   }
 
   setup();
+  nudge();
   return {
     update(x: V<'aim'>) {
+      cur = x;
+      nudge();
       bar.set(x.endsAt);
       // the server confirms the position (or keeps the old one while swinging)
       if (x.pos !== pos) {

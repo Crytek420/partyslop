@@ -49,13 +49,14 @@ function turn(root: HTMLElement, d: V<'turn'>, api: Api) {
     bar.set(x.endsAt);
     const team = x.teams.find((tm) => tm.id === x.team);
     clear(top).append(myTeamChip(api, x) || h('span'), h('span', t('taboo.guessed', { n: x.count })));
+    // 📳 your turn to explain
+    api.attention(x.role === 'explainer' && x.phase === 'ready' ? { key: `${x.key}:explain`, endsAt: x.endsAt, turn: true } : null);
     const sig = `${x.phase}|${x.card?.key || ''}|${x.role}`;
     if (sig === shown) return;
     shown = sig;
     clear(body);
     if (x.role === 'explainer') {
       if (x.phase === 'ready') {
-        vibrate([60, 40, 60]);
         body.append(h('div.p-center', h('div.qp-big', t('taboo.player.youExplain')), h('div.muted', t('taboo.player.goHint')),
           h('button.btn.big.green.block', { onclick: () => { vibrate(30); api.send({ a: 'go' }); } }, t('taboo.player.go'))));
       } else if (x.card) {

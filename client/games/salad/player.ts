@@ -44,6 +44,7 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
     bar.set(x.endsAt);
     min = x.minWords;
     clear(top).append(...topRow(api, x, x.current ? t('salad.player.iceOf', { n: x.answered + 1, total: x.count }) : ''));
+    api.attention(x.current ? { key: x.key, endsAt: x.endsAt } : null);
     const sig = x.current ? x.current.i : 'done';
     if (sig === shown) return;
     shown = sig;
@@ -87,6 +88,7 @@ function build(root: HTMLElement, d: V<'build'>, api: Api) {
   const draw = (x: V<'build'>) => {
     bar.set(x.endsAt);
     clear(top).append(...topRow(api, x, x.current ? t('salad.player.questionOf', { n: x.answered + 1, total: x.count }) : ''));
+    api.attention(x.current ? { key: x.key, endsAt: x.endsAt } : null);
     const sig = x.current ? x.current.i : 'done';
     if (sig === shown) return;
     shown = sig;
@@ -153,6 +155,7 @@ function vote(root: HTMLElement, d: V<'vote'>, api: Api) {
     if (x.vote != null) mine = x.vote;
     if (mine != null && x.options[mine]?.censored) mine = null;
     clear(list);
+    api.attention(x.canVote && mine == null ? { key: x.key, endsAt: x.endsAt } : null);
     if (!x.canVote && !api.audience) {
       list.append(h('div.p-center', h('div.big', t('salad.player.yourDuel'))));
       return;

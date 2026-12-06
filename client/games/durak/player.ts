@@ -126,6 +126,10 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
     else if (x.canAttack || x.canPass) msg = t('durak.player.throwIn');
     status.className = 'dkp-status';
     status.textContent = msg;
+    // 📳 a move only I can make (defend, open the attack): buzz shortly before the time is up
+    // (the start of a bout already buzzes via the 'bout' event)
+    const mustAct = !mineSeat?.out && !x.closing && ((isDef && !x.taking && openPairs(x).length > 0) || (me === x.attacker && !x.table.length));
+    api.attention(mustAct ? { key: `${x.key}:${x.endsAt}`, endsAt: x.endsAt } : null);
 
     // with cheating on, everything is playable (illegal cards are marked)
     const dim = new Set(x.hand.filter((c) => !legal.has(c)));

@@ -76,6 +76,7 @@ function guess(root: HTMLElement, data: V<'guess'>, api: Api) {
       timer = timerBar(d.endsAt, api);
       timerEnds = d.endsAt;
     }
+    api.attention(d.guess != null ? null : { key: d.key, endsAt: d.endsAt });
     wrap.append(stats(d, api), timer.el, h('div.pkp-q', d.question));
     if (d.guess != null) {
       wrap.append(h('div.p-center',
@@ -111,6 +112,8 @@ function bet(root: HTMLElement, data: V<'bet'>, api: Api) {
     timer?.stop();
     timer = null;
     clear(wrap);
+    // 📳 your turn to bet: buzz now and shortly before the time is up
+    api.attention(d.myTurn && !d.folded && !d.allIn ? { key: `${d.key}:${d.seq}`, endsAt: d.endsAt, turn: true } : null);
     wrap.append(stats(d, api));
     if (d.myTurn && d.endsAt) {
       timer = timerBar(d.endsAt, api);
@@ -137,7 +140,6 @@ function bet(root: HTMLElement, data: V<'bet'>, api: Api) {
     }
     // ---- my turn
     if (d.seq !== lastSeq) {
-      vibrate([80, 60, 80]);
       lastSeq = d.seq;
       raiseTo = null;
     }
