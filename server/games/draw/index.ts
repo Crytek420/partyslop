@@ -17,6 +17,8 @@ type WordFile = LineFile<Word> & { words: Word[] };
 import { playerText, sameAnswer, closeAnswer } from '../../text.ts';
 import { sanitizeOp, pushOp } from '../../../shared/draw-core.ts';
 import { shuffle } from '../../util.ts';
+import { drawingPng } from '../../moderator/index.ts';
+import { leaksSecret } from '../../moderator/spoiler.ts';
 
 const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/kritzeln');
 const INTRO_MS = 12_000;
@@ -157,10 +159,64 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     for (let k = 1; k <= maxHints; k++) {
       this.hintTimers.push(this.ctx.timer((this.total * k) / (maxHints + 1), () => this.hint()));
     }
+    // the AI moderator looks at the picture twice per turn (if it is on)
+    for (const f of [0.4, 0.75]) this.hintTimers.push(this.ctx.timer(this.total * f, () => this.moderateDrawing()));
+    const turn = this.turnNo;
+    this.ctx.moderate({
+      kind: 'turnStart',
+      what: `${this.nameOf(this.drawer)} ist jetzt dran mit Malen. Das Wort ist geheim.`,
+      secrets: this.secrets(),
+      weight: 0.35,
+      stale: () => this.turnNo !== turn || this.ops.length > 30,
+    });
     this.ctx.broadcastEvent({ e: 'sync', ops: [] });
     this.ctx.hostEvent({ e: 'sync', ops: [] });
     this.broadcast();
     this.after(this.total, () => this.endTurn());
+  }
+
+  // ------------------------------------------------------------ AI moderator
+
+  nameOf(pid: string): string {
+    return this.ctx.profile(pid)?.name || '?';
+  }
+
+  /** the word and its alternatives (never said while the turn runs) */
+  secrets(): string[] {
+    return this.word ? [this.word.word, ...this.word.alt] : [];
+  }
+
+  /** wrong guesses that are safe to repeat (none that are close to the word) */
+  wrongGuesses(): { name: string; tipp: string }[] {
+    const secrets = this.secrets();
+    return this.feed
+      .filter((f) => f.text && !f.ok && !secrets.some((w) => closeAnswer(f.text, w)) && !leaksSecret(f.text!, secrets))
+      .slice(-8)
+      .map((f) => ({ name: this.nameOf(f.pid), tipp: f.text! }));
+  }
+
+  /** Mid-turn: the moderator comments on the picture so far (without giving the word away). */
+  moderateDrawing() {
+    if (this.phase !== 'draw') return;
+    const turn = this.turnNo;
+    const ops = [...this.ops];
+    const left = Math.max(0, Math.round((this.endsAt - Date.now()) / 1000));
+    const empty = ops.length < 4;
+    this.ctx.moderate({
+      kind: empty ? 'emptyCanvas' : 'drawing',
+      what: empty
+        ? `${this.nameOf(this.drawer)} soll malen, aber auf dem Bild ist noch fast nichts zu sehen.`
+        : `${this.nameOf(this.drawer)} malt gerade das geheime Wort, das Bild ist angehängt. Kommentiere die Zeichnung (wie sieht sie aus, woran erinnert sie dich?) oder die bisherigen Tipps – ohne die Lösung zu verraten.`,
+      facts: {
+        sekundenUebrig: left,
+        schonErraten: [...this.guessed.keys()].map((p) => this.nameOf(p)),
+        falscheTipps: this.wrongGuesses(),
+      },
+      secrets: this.secrets(),
+      image: empty ? undefined : () => drawingPng(ops),
+      weight: empty ? 0.5 : 0.9,
+      stale: () => this.phase !== 'draw' || this.turnNo !== turn,
+    });
   }
 
   hint() {
@@ -313,6 +369,16 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     this.addScore(pid, points);
     this.feed.push({ pid, ok: true, points });
     ctx.stat(pid, 'guessed');
+    if (order === 0) {
+      const turn = this.turnNo;
+      ctx.moderate({
+        kind: 'firstGuess',
+        what: `${this.nameOf(pid)} hat das Wort als Erste(r) erraten – nach ${Math.round((Date.now() - this.startedAt) / 1000)} Sekunden. Die anderen raten noch.`,
+        secrets: this.secrets(),
+        weight: 0.3,
+        stale: () => this.phase !== 'draw' || this.turnNo !== turn,
+      });
+    }
     if (Date.now() - this.startedAt <= 10_000) ctx.unlock(pid, 'eagle_eye');
     if (order === 0) {
       const st = this.stats.get(pid) || { firsts: 0 };
@@ -365,6 +431,28 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     ctx.host(view);
     ctx.allPlayers((pid) => ({ ...view, mine: deltas[pid] || 0 }));
     ctx.audience(view);
+    if (wasDrawing && this.word) {
+      const turn = this.turnNo;
+      const ops = [...this.ops];
+      const guessers = ctx.participants().filter((p) => p !== this.drawer);
+      ctx.moderate({
+        kind: 'turnEnd',
+        what: ops.length < 4
+          ? `Die Runde ist vorbei, ${this.nameOf(this.drawer)} hat praktisch nichts gemalt.`
+          : `Die Runde ist vorbei, das fertige Bild ist angehängt. Jetzt darfst du das Wort nennen. Bewerte das Bild: Passt es zum Wort? Lob ehrlich, wenn es gut ist, sonst spotte.`,
+        facts: {
+          wort: this.word.word,
+          maler: this.nameOf(this.drawer),
+          erratenVon: [...this.guessed.keys()].map((p) => this.nameOf(p)),
+          nichtErraten: guessers.filter((p) => !this.guessed.has(p)).map((p) => this.nameOf(p)),
+          falscheTipps: this.wrongGuesses(),
+        },
+        image: ops.length < 4 ? undefined : () => drawingPng(ops),
+        weight: 1,
+        // still fine while the next drawer chooses – not once they draw
+        stale: () => this.turnNo !== turn && this.phase === 'draw',
+      });
+    }
     this.after(TURN_END_MS, () => this.nextTurn());
   }
 

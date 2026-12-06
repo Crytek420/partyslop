@@ -4,6 +4,7 @@ import { connect, serverNow } from '../common/ws.js';
 import { audio } from '../common/audio.js';
 import { avatarEl, faceEl, emojiImg, emoteImg, crownEl, chipStack, reactAvatars, refreshChangedPlayers, type Pose } from '../common/pixel.js';
 import { mountLobby } from './lobby.js';
+import { createModerator } from './moderator.js';
 import { mountPodium, mountStats } from './results.js';
 import { confirmBtn } from '../common/ui.js';
 import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
@@ -239,6 +240,9 @@ function onRemote(cmd: string) {
 
 // ------------------------------------------------------------- messages
 
+// the AI moderator (only talks when the server has an API key and the VIP switched it on)
+const moderator = createModerator({ enabled: () => !!state.room?.moderator?.prefs.on });
+
 function onMessage(m: ServerToHost) {
   switch (m.t) {
     case 'room':
@@ -280,6 +284,9 @@ function onMessage(m: ServerToHost) {
       break;
     case 'remote':
       onRemote(m.cmd);
+      break;
+    case 'mod':
+      moderator.say(m);
       break;
     case 'error':
       toast(t(m.key, m.params || {}), { cls: 'err', icon: emojiImg('⚠️', 28) });

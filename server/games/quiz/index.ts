@@ -139,6 +139,16 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     this.ctx.host(this.hostQuestion());
     this.ctx.allPlayers((pid) => this.playerQuestion(pid));
     this.after(this.s.answerTime * 1000 + 250, () => this.reveal());
+    const round = this.round;
+    // the model never gets the answer here – it can only comment on the question
+    this.ctx.moderate({
+      kind: 'question',
+      what: `Frage ${round} von ${this.rounds}: Alle schätzen jetzt. Kommentiere die Frage kurz (ohne eine Zahl zu schätzen oder zu verraten).`,
+      facts: { frage: this.q.q, einheit: this.q.unit || (this.q.year ? 'Jahr' : '') },
+      hidden: [String(this.q.a)],
+      weight: 0.25,
+      stale: () => this.round !== round || this.phase !== 'question',
+    });
   }
 
   hostQuestion(): QuizHostView {
@@ -272,6 +282,23 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
         total: guesses.length,
       };
     });
+    const round = this.round;
+    const name = (pid: string) => ctx.profile(pid)?.name || '?';
+    ctx.moderate({
+      kind: 'reveal',
+      what: anyAnswer
+        ? 'Die richtige Antwort wird aufgedeckt. Kommentiere, wer gut lag und wer völlig daneben.'
+        : 'Die richtige Antwort wird aufgedeckt – aber niemand hat geantwortet.',
+      facts: {
+        frage: q.q,
+        richtig: `${q.a}${q.unit ? ` ${q.unit}` : ''}`,
+        info: q.info || undefined,
+        tipps: guesses.map((g) => ({ name: name(g.pid), tipp: g.value, abweichung: g.diff, platz: g.place, punkte: g.points, exakt: g.exact || undefined })),
+        keineAntwort: missing.map(name),
+      },
+      weight: 0.9,
+      stale: () => this.round !== round,
+    });
     const duration = anyAnswer ? Math.min(22_000, 8_500 + 650 * guesses.length) : 5_000;
     this.after(duration, () => this.showScores());
   }
@@ -292,6 +319,17 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
       return { screen: 'scores', key: `s${this.round}`, rank: r?.rank ?? null, score: r?.score ?? 0, delta: r?.delta ?? 0, players: standings.length, last };
     });
     this.after(SCORES_MS, () => this.question());
+    if (!last && standings.length > 1) {
+      const round = this.round;
+      const name = (pid: string) => this.ctx.profile(pid)?.name || '?';
+      this.ctx.moderate({
+        kind: 'standings',
+        what: `Zwischenstand nach Runde ${round} von ${this.rounds}.`,
+        facts: { stand: standings.map((r) => ({ platz: r.rank, name: name(r.pid), punkte: r.score, dieseRunde: r.delta })) },
+        weight: 0.35,
+        stale: () => this.round !== round || this.phase !== 'scores',
+      });
+    }
   }
 
   finish() {

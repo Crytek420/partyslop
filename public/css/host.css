@@ -190,3 +190,18 @@ body.focus .emote-fly .emote-sway { opacity: .4; }
 
 .stat-card .head .gold { display: flex; align-items: center; gap: .3rem; color: var(--yellow); }
 .join-panel .btn.red.icon { font-size: .8rem; line-height: 1; }
+
+/* ----------------------------------------------------------- AI moderator */
+.mod-bubble { position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); z-index: 390; pointer-events: none;
+  display: flex; align-items: center; gap: 1vw; max-width: min(70vw, 1100px); padding: 1.2vh 1.4vw; background: var(--panel2); --bc: var(--cyan);
+  animation: mod-in .3s steps(4); }
+.mod-bubble.out { animation: mod-out .35s steps(4) forwards; }
+.mod-bubble .mod-mic { flex: none; animation: mod-talk .5s steps(2) infinite; }
+.mod-bubble .mod-text { font-size: 1.6rem; line-height: 1.25; }
+@keyframes mod-in { from { transform: translate(-50%, 140%); } }
+@keyframes mod-out { to { transform: translate(-50%, 140%); opacity: 0; } }
+@keyframes mod-talk { 50% { transform: translateY(-3px); } }
+.mod-settings { display: flex; flex-direction: column; gap: 1.6vh; }
+.mod-settings .mod-row { display: flex; flex-direction: column; gap: .6vh; }
+.mod-settings .mod-label { font-family: var(--title); font-size: .6rem; color: var(--yellow); }
+.mod-settings .mod-style { width: 100%; resize: vertical; }

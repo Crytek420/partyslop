@@ -1,0 +1,143 @@
+/**
+ * The model behind the moderator: Claude (official SDK) or OpenAI (chat + speech over plain
+ * fetch), plus a mock for tests. Each call is one short comment, so no streaming, no retries
+ * (a late comment is worthless) and a hard timeout.
+ */
+import Anthropic from '@anthropic-ai/sdk';
+import type { Config } from '../config.ts';
+
+export interface CommentRequest {
+  system: string;
+  user: string;
+  /** PNG */
+  image?: Buffer;
+}
+
+export interface Llm {
+  comment(req: CommentRequest): Promise<string>;
+}
+
+export interface Tts {
+  /** MP3 */
+  speak(text: string, voice: string, instructions: string): Promise<Buffer>;
+}
+
+type ModConfig = Config['moderator'];
+
+/** Claude models that take the server-side refusal fallback (`fallbacks: 'default'`). */
+const FALLBACK_MODELS = /^claude-(fable-5|mythos-5|opus-5|sonnet-5-5)/;
+
+export class AnthropicLlm implements Llm {
+  client: Anthropic;
+  cfg: ModConfig;
+
+  constructor(cfg: ModConfig) {
+    this.cfg = cfg;
+    this.client = new Anthropic({ apiKey: cfg.apiKey, maxRetries: 0, timeout: cfg.timeoutMs });
+  }
+
+  async comment({ system, user, image }: CommentRequest): Promise<string> {
+    const content: Anthropic.Beta.BetaContentBlockParam[] = [];
+    if (image) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/png', data: image.toString('base64') } });
+    content.push({ type: 'text', text: user });
+    const fallback = FALLBACK_MODELS.test(this.cfg.model);
+    const res = await this.client.beta.messages.create({
+      model: this.cfg.model,
+      // thinking (on by default on current models) counts against max_tokens; the comment itself is short
+      max_tokens: 2000,
+      output_config: { effort: this.cfg.effort },
+      system,
+      messages: [{ role: 'user', content }],
+      ...(fallback ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
+    });
+    if (res.stop_reason === 'refusal') return '';
+    return res.content.map((b) => (b.type === 'text' ? b.text : '')).join(' ').trim();
+  }
+}
+
+async function openaiFetch(key: string, timeoutMs: number, path: string, body: unknown): Promise<Response> {
+  const res = await fetch(`https://api.openai.com/v1/${path}`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throw new Error(`OpenAI ${path}: HTTP ${res.status} ${text.slice(0, 300)}`);
+  }
+  return res;
+}
+
+export class OpenAiLlm implements Llm {
+  cfg: ModConfig;
+
+  constructor(cfg: ModConfig) {
+    this.cfg = cfg;
+  }
+
+  async comment({ system, user, image }: CommentRequest): Promise<string> {
+    const content: unknown[] = [{ type: 'text', text: user }];
+    if (image) content.push({ type: 'image_url', image_url: { url: `data:image/png;base64,${image.toString('base64')}`, detail: 'low' } });
+    const res = await openaiFetch(this.cfg.apiKey, this.cfg.timeoutMs, 'chat/completions', {
+      model: this.cfg.model,
+      max_completion_tokens: 400,
+      messages: [{ role: 'system', content: system }, { role: 'user', content }],
+    });
+    const json = await res.json() as { choices?: { message?: { content?: string | null; refusal?: string | null } }[] };
+    const msg = json.choices?.[0]?.message;
+    if (!msg || msg.refusal) return '';
+    return String(msg.content || '').trim();
+  }
+}
+
+export class OpenAiTts implements Tts {
+  cfg: ModConfig;
+
+  constructor(cfg: ModConfig) {
+    this.cfg = cfg;
+  }
+
+  async speak(text: string, voice: string, instructions: string): Promise<Buffer> {
+    const res = await openaiFetch(this.cfg.ttsKey, this.cfg.timeoutMs, 'audio/speech', {
+      model: this.cfg.ttsModel,
+      voice,
+      input: text,
+      instructions,
+      response_format: 'mp3',
+    });
+    return Buffer.from(await res.arrayBuffer());
+  }
+}
+
+/** Tests: answers MODERATOR_MOCK_REPLY ("{kind}" and "{n}" are replaced) and records the requests. */
+export class MockLlm implements Llm {
+  reply: string;
+  n = 0;
+  requests: CommentRequest[] = [];
+
+  constructor(reply: string) {
+    this.reply = reply || 'Testkommentar Nummer {n} zu {kind}.';
+  }
+
+  async comment(req: CommentRequest): Promise<string> {
+    this.requests.push(req);
+    this.n++;
+    const kind = /Ereignis-Art: (\S+)/.exec(req.user)?.[1] || '?';
+    await new Promise((r) => setTimeout(r, 20));
+    return this.reply.replace('{n}', String(this.n)).replace('{kind}', kind);
+  }
+}
+
+export function createLlm(cfg: ModConfig): Llm | null {
+  if (!cfg.enabled) return null;
+  if (cfg.provider === 'anthropic') return new AnthropicLlm(cfg);
+  if (cfg.provider === 'openai') return new OpenAiLlm(cfg);
+  if (cfg.provider === 'mock') return new MockLlm(cfg.mockReply);
+  return null;
+}
+
+export function createTts(cfg: ModConfig): Tts | null {
+  if (!cfg.enabled || cfg.tts !== 'openai' || !cfg.ttsKey) return null;
+  return new OpenAiTts(cfg);
+}

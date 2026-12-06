@@ -1,0 +1,229 @@
+// The AI moderator: spoiler filter, settings, ENV, when it speaks – and end to end with the mock provider.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+import { leaksSecret, cleanComment } from '../server/moderator/spoiler.ts';
+import { normalizePrefs, DEFAULT_PREFS, systemPrompt, userPrompt } from '../server/moderator/persona.ts';
+import { ModeratorService, RoomModerator, drawingPng } from '../server/moderator/index.ts';
+import { moderatorConfig } from '../server/config.ts';
+import { Store } from '../server/store.ts';
+import { startServer, setupTable, schemaOf, sleep, type TestServer } from './helpers.ts';
+import type { CommentRequest, Llm } from '../server/moderator/providers.ts';
+import type { ModEvent } from '../server/types.ts';
+
+test('spoiler filter: the word, inflected, in compounds, with typos – but not other words', () => {
+  const s = ['Giraffe', 'Giraffen'];
+  assert.ok(leaksSecret('Das ist doch eine Giraffe!', s));
+  assert.ok(leaksSecret('Was für ein Giraffenhals.', s));
+  assert.ok(leaksSecret('Eine Babygiraffe?', s));
+  assert.ok(leaksSecret('Girafe, eindeutig.', s));
+  assert.ok(!leaksSecret('Soll das deine Mutter sein?', s));
+  assert.ok(!leaksSecret('Yikes.', s));
+  assert.ok(leaksSecret('Die gelbe Karte gibt es dafür.', ['Rote Karte']), 'each meaningful word of a phrase');
+  assert.ok(!leaksSecret('Rot wie eine Tomate.', ['Rote Karte']));
+  assert.ok(leaksSecret('Ich sage 1889!', ['1889']));
+  assert.ok(!leaksSecret('Ich sage 1890!', ['1889']));
+  assert.ok(leaksSecret('Ein Ei!', ['Ei']), 'short words: exact');
+  assert.ok(!leaksSecret('Eine Eiche.', ['Ei']));
+  assert.ok(!leaksSecret('Irgendwas.', []));
+});
+
+test('comments are cleaned up for speech', () => {
+  assert.equal(cleanComment('„Wow, sehr lellekhaft.“ 😂'), 'Wow, sehr lellekhaft.');
+  assert.equal(cleanComment('Moderator: **Yikes.**'), 'Yikes.');
+  assert.equal(cleanComment('(seufzt) Na toll.'), 'Na toll.');
+  assert.equal(cleanComment('  \n '), '');
+  const long = cleanComment(`${'Das ist ein sehr langer Satz. '.repeat(20)}`);
+  assert.ok(long.length <= 240 && long.endsWith('.'));
+});
+
+test('prefs are normalized', () => {
+  assert.deepEqual(normalizePrefs(null), DEFAULT_PREFS);
+  const p = normalizePrefs({ on: false, mood: 'sport', talk: 3, style: ` x${'y'.repeat(400)}`, voice: 'nova' });
+  assert.equal(p.on, false);
+  assert.equal(p.mood, 'sport');
+  assert.equal(p.talk, 3);
+  assert.equal(p.style.length, 300);
+  assert.equal(p.voice, 'nova');
+  const bad = normalizePrefs({ mood: 'evil', talk: 9, voice: 'x', on: 'yes' as unknown as boolean }, p);
+  assert.deepEqual(bad, p, 'invalid values keep the previous ones');
+});
+
+test('ENV: provider, speech and limits', () => {
+  assert.equal(moderatorConfig({}).enabled, false, 'no key, no moderator');
+  const a = moderatorConfig({ ANTHROPIC_API_KEY: 'sk-ant-x' });
+  assert.deepEqual([a.enabled, a.provider, a.model, a.tts], [true, 'anthropic', 'claude-opus-5-5', 'browser']);
+  const o = moderatorConfig({ OPENAI_API_KEY: 'sk-x' });
+  assert.deepEqual([o.provider, o.tts, o.ttsKey], ['openai', 'openai', 'sk-x']);
+  const both = moderatorConfig({ ANTHROPIC_API_KEY: 'sk-ant-x', OPENAI_API_KEY: 'sk-o' });
+  assert.deepEqual([both.provider, both.apiKey, both.tts, both.ttsKey], ['anthropic', 'sk-ant-x', 'openai', 'sk-o'], 'Claude talks, OpenAI speaks');
+  assert.equal(moderatorConfig({ MODERATOR_API_KEY: 'sk-ant-y' }).provider, 'anthropic');
+  assert.equal(moderatorConfig({ MODERATOR_PROVIDER: 'openai', MODERATOR_API_KEY: 'k' }).provider, 'openai');
+  assert.equal(moderatorConfig({ OPENAI_API_KEY: 'k', MODERATOR: '0' }).enabled, false);
+  assert.equal(moderatorConfig({ OPENAI_API_KEY: 'k', MODERATOR_TTS: 'off' }).tts, 'off');
+  const lim = moderatorConfig({ OPENAI_API_KEY: 'k', MODERATOR_MAX_PER_HOUR: '5', MODERATOR_MAX_PER_DAY: '0', MODERATOR_MODEL: 'm' });
+  assert.deepEqual([lim.maxPerHour, lim.maxPerDay, lim.model], [5, 0, 'm']);
+});
+
+test('prompts: persona, game, facts, secrets, history', () => {
+  const sys = systemPrompt({ ...DEFAULT_PREFS, style: 'Nennt alle Schatzi' }, 'Kritzeln', 'draw');
+  assert.match(sys, /Roast/);
+  assert.match(sys, /Schatzi/);
+  assert.match(sys, /Kritzeln/);
+  const user = userPrompt({ kind: 'drawing', what: 'Ada malt.', facts: { a: 1 }, secrets: ['Kaktus'], weight: 1, image: async () => Buffer.alloc(0) }, ['Yikes.']);
+  assert.match(user, /Kaktus/);
+  assert.match(user, /"a":1/);
+  assert.match(user, /- Yikes\./);
+  assert.match(user, /Bild ist angehängt/);
+  const quiz = userPrompt({ kind: 'question', what: 'Frage', hidden: ['1889'], weight: 1 }, []);
+  assert.ok(!quiz.includes('1889'), 'hidden secrets are only filtered, never shown');
+});
+
+class FakeLlm implements Llm {
+  replies: string[];
+  requests: CommentRequest[] = [];
+  delay: number;
+  constructor(replies: string[], delay = 10) {
+    this.replies = replies;
+    this.delay = delay;
+  }
+  async comment(req: CommentRequest) {
+    this.requests.push(req);
+    await sleep(this.delay);
+    return this.replies.shift() ?? 'Noch ein Spruch.';
+  }
+}
+
+function setup(replies: string[], env: Record<string, string> = {}, prefs = DEFAULT_PREFS) {
+  const llm = new FakeLlm(replies);
+  const svc = new ModeratorService(moderatorConfig({ MODERATOR_PROVIDER: 'mock', ...env }), new Store(null), { llm, tts: null });
+  const said: string[] = [];
+  const mod = new RoomModerator(svc, {
+    prefs: () => prefs,
+    gameId: () => 'draw',
+    gameName: () => 'Kritzeln',
+    send: (m) => said.push(m.text),
+    alive: () => true,
+  });
+  return { llm, svc, mod, said };
+}
+const ev = (o: Partial<ModEvent> = {}): ModEvent => ({ kind: 'x', what: 'etwas', weight: 1, ...o });
+
+test('moderator: speaks, filters spoilers, respects stale moments and the limit', async () => {
+  const { llm, mod, said, svc } = setup(['Soll das deine Mutter sein?', 'Klar, eine Giraffe!', 'Zu spät.'], { MODERATOR_MAX_PER_HOUR: '3' });
+  assert.ok(mod.offer(ev({ secrets: ['Giraffe'] })));
+  assert.equal(mod.offer(ev()), false, 'busy');
+  await sleep(50);
+  assert.deepEqual(said, ['Soll das deine Mutter sein?']);
+  mod.speakingUntil = 0;
+  mod.offer(ev({ secrets: ['Giraffe'] }));
+  await sleep(50);
+  assert.equal(said.length, 1, 'the spoiler was dropped');
+  mod.speakingUntil = 0;
+  let stale = false;
+  mod.offer(ev({ stale: () => stale }));
+  stale = true;
+  await sleep(50);
+  assert.equal(said.length, 1, 'stale moments stay silent');
+  assert.equal(llm.requests.length, 3);
+  mod.speakingUntil = 0;
+  assert.ok(svc.limited, 'limit reached');
+  assert.equal(mod.offer(ev()), false);
+  assert.equal(llm.requests.length, 3);
+});
+
+test('moderator: chance, pause between comments, important moments wait', async () => {
+  const { llm, mod, said } = setup(['Eins.', 'Zwei.', 'Drei.'], {}, { ...DEFAULT_PREFS, talk: 1 });
+  mod.random = () => 0.99;
+  assert.equal(mod.offer(ev({ weight: 0.9 })), false, 'unlucky roll');
+  mod.random = () => 0;
+  assert.ok(mod.offer(ev({ weight: 0.9 })));
+  await sleep(40);
+  mod.speakingUntil = 0;
+  assert.equal(mod.offer(ev({ weight: 0.9 })), false, 'too soon after the last comment (talk 1)');
+  // while busy, an important moment is queued and said afterwards
+  mod.lastAt = 0;
+  assert.ok(mod.offer(ev({ weight: 0.9 })));
+  assert.equal(mod.offer(ev({ weight: 1, kind: 'turnEnd' })), false);
+  // said once the TV has (probably) finished speaking the current comment
+  await sleep(40 + 1200 + 'Zwei.'.length * 70 + 300 + 200);
+  assert.deepEqual(said, ['Eins.', 'Zwei.', 'Drei.']);
+  assert.match(llm.requests[2].user, /turnEnd/);
+  assert.match(llm.requests[2].user, /- Zwei\./, 'knows what it said before');
+});
+
+test('drawing as PNG for the model', async () => {
+  const png = await drawingPng([{ t: 'l', c: 1, s: 2, g: 1, p: [10, 10, 50, 50] }] as never);
+  const meta = await sharp(png).metadata();
+  assert.deepEqual([meta.format, meta.width, meta.height], ['png', 384, 288]);
+});
+
+// ------------------------------------------------------------------ end to end (mock provider)
+
+let srv: TestServer;
+before(async () => {
+  srv = await startServer({
+    env: { MODERATOR_PROVIDER: 'mock', MODERATOR_MOCK_REPLY: 'Mock {n}: {kind}' },
+    prepare(tmp) {
+      const c = path.join(tmp, 'content', 'kritzeln');
+      fs.mkdirSync(c, { recursive: true });
+      fs.writeFileSync(path.join(c, 't.txt'), '@titel: Test-Wörter\nKaktus\nGiraffe | Giraffen\nBanane\n');
+    },
+  });
+});
+after(() => srv?.stop());
+
+test('e2e: settings in the lobby, test comment, Kritzeln turn end', { timeout: 60_000 }, async () => {
+  const { host, phones, by } = await setupTable(srv, ['Ada', 'Bob', 'Cem']);
+  // an empty change just sends the room again (setupTable consumed the earlier ones)
+  host.send({ t: 'moderator', prefs: {} });
+  const room = await host.wait((m) => m.t === 'room' && m.moderator);
+  assert.equal(room.moderator.prefs.mood, 'zynisch');
+  assert.equal(room.moderator.voices, null, 'mock: no server voice → browser voice');
+  assert.ok(room.moderator.moods.some((m) => m.id === 'sport' && m.name === 'Sportreporter'));
+  host.send({ t: 'moderator', prefs: { mood: 'sport', talk: 3, style: 'Nennt alle Champion' } });
+  const upd = await host.wait((m) => m.t === 'room' && m.moderator?.prefs.mood === 'sport');
+  assert.equal(upd.moderator.prefs.style, 'Nennt alle Champion');
+  host.send({ t: 'moderatorTest' });
+  const say = await host.wait((m) => m.t === 'mod', 5000, 'test comment');
+  assert.match(say.text, /^Mock \d+: test$/);
+  assert.equal(say.mood, 'sport');
+  assert.equal(say.audio, undefined);
+  // phones never get comments
+  assert.ok(!phones[0].ws.msgs.some((m) => m.t === 'mod'));
+
+  const schema = await schemaOf(host, 'draw');
+  const sets = schema.find((f) => f.key === 'sets').options.filter((o) => o.label.includes('Test-Wörter')).map((o) => o.value);
+  host.send({ t: 'start', gameId: 'draw', settings: { rounds: 1, drawTime: 60, choices: 3, hints: 0, sets } });
+  await host.game('intro');
+  host.send({ t: 'next' });
+  const t1 = await host.game('turn', (d) => d.phase === 'choose');
+  const drawer = by(t1.drawer);
+  const dv = await drawer.ws.game('turn', (d) => d.role === 'drawer' && d.choices);
+  drawer.ws.send({ t: 'game', a: 'choose', key: dv.choices[0].key });
+  await host.game('turn', (d) => d.phase === 'draw');
+  drawer.ws.send({ t: 'game', a: 'draw', ops: [{ t: 'l', c: 1, s: 2, g: 1, p: [10, 10, 60, 60] }, { t: 'l', c: 1, s: 2, g: 1, p: [60, 10, 10, 60] }, { t: 'l', c: 2, s: 2, g: 1, p: [30, 30, 90, 40] }, { t: 'l', c: 3, s: 2, g: 1, p: [5, 5, 100, 100] }] });
+  await host.event((e) => e.e === 'ops');
+  // "Weiter" ends the turn → the moderator comments on the finished picture
+  host.send({ t: 'next' });
+  await host.game('end');
+  const end = await host.wait((m) => m.t === 'mod' && m.text.endsWith('turnEnd'), 8000, 'turn end comment');
+  assert.ok(end.text);
+  host.send({ t: 'abort' });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});
+
+test('e2e: switched off → silent', { timeout: 30_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['Eve', 'Fin']);
+  host.send({ t: 'moderator', prefs: { on: false } });
+  await host.wait((m) => m.t === 'room' && m.moderator?.prefs.on === false);
+  host.send({ t: 'moderatorTest' });
+  await sleep(500);
+  assert.ok(!host.msgs.some((m) => m.t === 'mod'));
+  host.send({ t: 'moderator', prefs: { on: true } });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});

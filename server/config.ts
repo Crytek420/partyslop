@@ -39,6 +39,52 @@ export function publicUrl(v: string | undefined): string {
   return url;
 }
 
+export type ModeratorProvider = 'openai' | 'anthropic' | 'mock';
+
+/**
+ * The AI moderator (server/moderator/): one server-wide API key, a provider, optional speech
+ * (OpenAI TTS – otherwise the TV's browser voice) and limits. No key → no moderator.
+ */
+export function moderatorConfig(e: NodeJS.ProcessEnv) {
+  const openaiKey = (e.OPENAI_API_KEY || '').trim();
+  const anthropicKey = (e.ANTHROPIC_API_KEY || '').trim();
+  const generic = (e.MODERATOR_API_KEY || '').trim();
+  const wanted = String(e.MODERATOR_PROVIDER || '').trim().toLowerCase();
+  let provider: ModeratorProvider | null = null;
+  if (wanted === 'openai' || wanted === 'anthropic' || wanted === 'mock') provider = wanted;
+  else if (wanted === 'claude') provider = 'anthropic';
+  else if (anthropicKey || generic.startsWith('sk-ant-')) provider = 'anthropic';
+  else if (openaiKey || generic) provider = 'openai';
+  const apiKey = provider === 'anthropic' ? generic || anthropicKey : provider === 'openai' ? generic || openaiKey : '';
+  const off = e.MODERATOR === '0' || e.MODERATOR === 'false';
+  const enabled = !off && !!provider && (provider === 'mock' || !!apiKey);
+  // speech: OpenAI TTS needs an OpenAI key (the moderator's own or OPENAI_API_KEY next to a Claude key)
+  const ttsKey = provider === 'openai' ? apiKey : openaiKey;
+  const ttsWanted = String(e.MODERATOR_TTS || 'auto').trim().toLowerCase();
+  const tts: 'openai' | 'browser' | 'off' = ttsWanted === 'off' || ttsWanted === '0' ? 'off'
+    : ttsWanted === 'browser' ? 'browser'
+      : ttsKey ? 'openai' : 'browser';
+  return {
+    enabled,
+    provider: enabled ? provider : null,
+    apiKey,
+    /** chat model; defaults per provider */
+    model: (e.MODERATOR_MODEL || '').trim() || (provider === 'anthropic' ? 'claude-opus-5-5' : provider === 'mock' ? 'mock' : 'gpt-4.1-mini'),
+    /** Claude: thinking effort (low keeps the comments quick) */
+    effort: (['low', 'medium', 'high'] as const).find((x) => x === e.MODERATOR_EFFORT) ?? 'low',
+    tts,
+    ttsKey,
+    ttsModel: (e.MODERATOR_TTS_MODEL || '').trim() || 'gpt-4o-mini-tts',
+    /** at most this many comments per hour / per day – all lobbies together (0 = no limit) */
+    maxPerHour: int(e.MODERATOR_MAX_PER_HOUR, 120),
+    maxPerDay: int(e.MODERATOR_MAX_PER_DAY, 600),
+    /** give up on a comment after this many ms (the moment would be gone) */
+    timeoutMs: int(e.MODERATOR_TIMEOUT_MS, 15_000),
+    /** tests: what the mock provider answers */
+    mockReply: e.MODERATOR_MOCK_REPLY || '',
+  };
+}
+
 /** Custom content of the newer games: one folder with a sub folder per game. */
 const contentDir = path.resolve(env.CONTENT_DIR || 'mounts/content');
 
@@ -131,6 +177,8 @@ export const config = {
     /** upload selfies in the roster picture (0: color tiles with initials only) */
     avatars: env.DISCORD_AVATARS !== '0' && env.DISCORD_AVATARS !== 'false',
   },
+  /** AI moderator (server/moderator/) */
+  moderator: moderatorConfig(env),
 };
 
 export type Config = typeof config;

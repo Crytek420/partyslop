@@ -187,6 +187,15 @@ Players of a running game are never taken out (locking the phone while waiting i
 | `DISCORD_TOKEN` | – | Bot token from the Discord Developer Portal (required with `DISCORD=1`). |
 | `DISCORD_CLIENT_ID` | from the token | Application id for the invite link (only needed if it can't be read from the token). |
 | `DISCORD_AVATARS` | `1` | `0` = the roster picture in Discord shows color tiles with initials instead of the players' selfies. |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | – | Switches on the [AI moderator](#ai-moderator) (Claude or OpenAI). With both, Claude talks and OpenAI provides the voice. |
+| `MODERATOR_API_KEY` + `MODERATOR_PROVIDER` | – | Alternative to the two keys above: one key, provider `anthropic` or `openai` (keys starting with `sk-ant-` are detected). |
+| `MODERATOR_MODEL` | `claude-opus-5-5` / `gpt-4.1-mini` | Chat model of the moderator (must understand images for Kritzeln). |
+| `MODERATOR_EFFORT` | `low` | Claude only: thinking effort (`low` / `medium` / `high`) – low keeps comments quick. |
+| `MODERATOR_TTS` | `auto` | Voice: `openai` (needs an OpenAI key), `browser` (the TV's own speech synthesis), `off` (subtitles only). `auto` = OpenAI if there is an OpenAI key. |
+| `MODERATOR_TTS_MODEL` | `gpt-4o-mini-tts` | OpenAI speech model. |
+| `MODERATOR_MAX_PER_HOUR` | `120` | At most this many comments per hour – all lobbies together, `0` = no limit. |
+| `MODERATOR_MAX_PER_DAY` | `600` | At most this many comments per day (stored in `db.json`, survives restarts), `0` = no limit. |
+| `MODERATOR` | `1` | `0` switches the moderator off although a key is set. |
 
 ### Volumes
 
@@ -436,6 +445,29 @@ The admin page lists the channels (✕ removes one). The VIP can hide a lobby fr
 cards are stored in `db.json`; after a restart the cards of lobbies the TV reopens are kept, the
 others are removed after two minutes. Without `DISCORD=1` discord.js isn't even loaded.
 
+## AI moderator
+
+Optional: a voice that watches the games and comments on them on the TV – cynical, friendly, like a
+sports reporter … Set an API key (`ANTHROPIC_API_KEY` or `OPENAI_API_KEY`, see
+[Environment variables](#environment-variables)) and the 🎙️ button appears next to the lobby code.
+There the VIP picks the **mood**, how much it talks, the voice and free-text wishes ("calls
+everybody Schatzi"); the settings are stored per VIP. *Probe-Spruch* tries it out.
+
+- **Kritzeln** gets the most comments: the moderator looks at the picture twice per turn (without
+  giving the word away – the word is filtered out of every comment before it is spoken) and judges
+  the finished picture when the word is revealed. **Schätzomat**, **Preisfieber** and
+  **Kartenraten** get comments on the reveal and the standings; every game gets a welcome and a
+  comment at the podium.
+- **Voice:** OpenAI TTS when there is an OpenAI key, otherwise the TV browser's own speech synthesis
+  (quality depends on the browser – Chrome/Edge have decent German voices). The music ducks while
+  it talks, the text is shown as a subtitle.
+- **Cost:** every comment is one model call (+ one speech call); Kritzeln calls also send a small
+  picture. A party evening is typically 30–80 comments. `MODERATOR_MAX_PER_HOUR` /
+  `MODERATOR_MAX_PER_DAY` cap it (all lobbies together); when the limit is reached, it pauses.
+- The key never leaves the server; phones get nothing from the moderator. Demo games stay silent.
+- **Privacy:** what the moderator comments on goes to the AI provider – player names, guesses and
+  answers, Kritzeln drawings. Switch it off per VIP (🎙️ → *Aus*) or leave the key unset.
+
 ## VIP remote control
 
 1. Admin page (`:8081`) → enter a 4–8 digit PIN next to a profile → **VIP** (or create a new VIP
@@ -521,6 +553,9 @@ server/            Node.js server (no framework): HTTP, WebSockets (ws), JSON st
   wikiimg.ts       cached Wikipedia pictures (faces, photos)
   discord/         optional Discord bot: index.ts (discord.js, /join /leave), bot.ts (keeps the lobby
                    cards in sync), card.ts (the message), roster.ts (the player picture, sharp)
+  moderator/       optional AI moderator: index.ts (when to speak, limits), persona.ts (moods,
+                   prompts), providers.ts (Claude / OpenAI / mock), spoiler.ts (solution filter);
+                   games offer moments with ctx.moderate({ kind, what, facts, secrets, weight })
   games/base.ts    base class for round based games (timers, scores)
   games/<id>/      server side of each game (+ i18n/<lang>.json)
 shared/            code and types for server and browser

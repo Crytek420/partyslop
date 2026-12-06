@@ -381,6 +381,42 @@ export interface HostRoomMsg {
   discord?: { hidden: boolean };
   /** phones may create new profiles in this lobby (otherwise only existing profiles and guests) */
   newProfiles: boolean;
+  /** the AI moderator (only when the server has an API key, see server/moderator/) */
+  moderator?: ModeratorInfo;
+}
+
+// ------------------------------------------------------------------ AI moderator
+
+/** How the AI moderator of a VIP's lobbies behaves (stored per VIP). */
+export interface ModeratorPrefs {
+  on: boolean;
+  /** a mood preset id (ModeratorInfo.moods) */
+  mood: string;
+  /** how much it talks: 1 = little, 2 = normal, 3 = a lot */
+  talk: number;
+  /** free text: extra wishes for its behaviour ("calls everybody 'Schatzi'") */
+  style: string;
+  /** voice of the server-side speech (ModeratorInfo.voices); ignored for the browser voice */
+  voice: string;
+}
+
+export interface ModeratorInfo {
+  prefs: ModeratorPrefs;
+  moods: { id: string; name: string }[];
+  /** voices to choose from – null: the TV speaks with the browser's own voice */
+  voices: string[] | null;
+  /** the comment limit of the server is used up (for now) */
+  limited: boolean;
+}
+
+/** A comment of the AI moderator for the TV: subtitle + (optional) speech as MP3. */
+export interface ModeratorSay {
+  t: 'mod';
+  id: number;
+  text: string;
+  /** base64 MP3; missing → the TV uses the browser voice (speechSynthesis) */
+  audio?: string;
+  mood: string;
 }
 
 export interface PlayerRoomMsg {
@@ -420,6 +456,7 @@ export type ServerToHost = Stamped<
   | ErrorMsg
   | AchievementMsg
   | GameEventMsg
+  | ModeratorSay
 >;
 
 export type ReportKind = 'ui' | 'bug' | 'content';
@@ -473,6 +510,9 @@ export type HostToServer =
   | { t: 'discord'; hidden: boolean }
   /** allow or forbid creating new profiles in this lobby (guests are always possible) */
   | { t: 'newProfiles'; on: boolean }
+  /** AI moderator: change the settings of the VIP (stored) / say something to try it out */
+  | { t: 'moderator'; prefs: Partial<ModeratorPrefs> }
+  | { t: 'moderatorTest' }
   | { t: 'setTeam'; pid: string; team: number }
   | GameMsg;
 

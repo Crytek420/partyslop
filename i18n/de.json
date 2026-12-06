@@ -509,5 +509,34 @@
       "remove": "Abmelden",
       "inChannels": "📣 in {n} Kanälen"
     }
+  },
+  "moderator": {
+    "title": "KI-Moderator",
+    "lobby": "Lobby",
+    "on": "An",
+    "off": "Aus",
+    "intro": "Der KI-Moderator schaut beim Spielen zu und gibt seinen Senf dazu – bei Kritzeln, Quiz und Kartenraten am meisten.",
+    "mood": "Laune",
+    "talk": "Redseligkeit",
+    "talkLevels": {
+      "1": "Wortkarg",
+      "2": "Normal",
+      "3": "Plaudertasche"
+    },
+    "style": "Besondere Wünsche",
+    "stylePlaceholder": "z. B. „Nennt alle Schatzi“ oder „Spricht wie ein Pirat“",
+    "voice": "Stimme",
+    "browserVoice": "Gesprochen wird mit der Stimme des Browsers (für eine bessere Stimme: OPENAI_API_KEY setzen).",
+    "test": "Probe-Spruch",
+    "saved": "Gespeichert",
+    "limited": "Das Kommentar-Limit des Servers ist erreicht – der Moderator macht Pause.",
+    "moods": {
+      "zynisch": "Zynisch",
+      "freundlich": "Freundlich",
+      "sport": "Sportreporter",
+      "kritiker": "Kunstkritiker",
+      "gelangweilt": "Gelangweilt",
+      "chaos": "Chaotisch"
+    }
   }
 }

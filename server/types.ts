@@ -17,7 +17,8 @@ import type { DrawOp } from '../shared/draw-core.ts';
 import type { ContentReport } from './report.ts';
 import type { ContentTrack } from './tracking.ts';
 import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
-import type { AdminDiscord, GameNeed, GamePart, HostMsg, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
+import type { AdminDiscord, GameNeed, GamePart, HostMsg, ModeratorPrefs, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
+import type { ModeratorService } from './moderator/index.ts';
 
 export type { GamePart, GameTypes, HostMsg } from '../shared/protocol.ts';
 
@@ -53,6 +54,8 @@ export interface Profile {
   arcade?: Partial<Record<string, number>>;
   /** guest profile: only lives in memory for one lobby (Room.guests), gone when the lobby closes */
   guest?: boolean;
+  /** VIPs: how the AI moderator of their lobbies behaves (server/moderator/) */
+  moderator?: ModeratorPrefs;
 }
 
 export interface Device {
@@ -83,6 +86,8 @@ export interface DbData {
   contentTracking?: Record<string, VipContentTracking>;
   /** Discord bot (server/discord/): subscribed channels and the posted lobby cards */
   discord?: DiscordState;
+  /** AI moderator: comments used in the current hour / day (MODERATOR_MAX_PER_HOUR/_DAY) */
+  moderatorUsage?: { hour: number; hourCount: number; day: string; dayCount: number };
 }
 
 /** A Discord channel the bot posts lobbies to (/join there). */
@@ -152,6 +157,8 @@ export interface Deps {
   rooms?: RoomManager;
   demos?: DemoManager;
   discord?: DiscordService;
+  /** the AI moderator (always there; `enabled` is false without an API key) */
+  moderator?: ModeratorService;
 }
 
 // ------------------------------------------------------------------ websockets
@@ -177,6 +184,29 @@ export type PlayerSocket = Socket & { pid: string };
 
 // ------------------------------------------------------------------ game modules
 
+
+/**
+ * Something the AI moderator may comment on (`ctx.moderate`). Games describe what happens in
+ * plain words + facts; the moderator decides whether it says something (see server/moderator/).
+ */
+export interface ModEvent {
+  /** short id of the moment, e.g. 'drawing', 'reveal' */
+  kind: string;
+  /** what happens, in plain words for the model (German, like the rest of the prompt) */
+  what: string;
+  /** details: names, answers, points … (player names, never pids) */
+  facts?: Record<string, unknown>;
+  /** the solution while it is still secret: never said (prompt + filter on the answer) */
+  secrets?: string[];
+  /** checked against the answer like `secrets`, but never shown to the model (it doesn't need to know) */
+  hidden?: string[];
+  /** 0…1: how worth a comment the moment is (1 = comment whenever possible) */
+  weight: number;
+  /** a picture to look at (PNG) – only rendered when the moderator actually comments */
+  image?: () => Promise<Buffer>;
+  /** checked before speaking: the moment has passed (next turn …) → stay silent */
+  stale?: () => boolean;
+}
 
 /** The API a game module gets from its room. */
 export interface GameCtx<G = {}> {
@@ -221,6 +251,8 @@ export interface GameCtx<G = {}> {
   save(): void;
   /** Saves a drawing as PNG in DRAWINGS_DIR; resolves with the file name. */
   saveDrawing(ops: DrawOp[], meta: { word: string; artist: string }): Promise<string>;
+  /** Offer a moment to the AI moderator (no-op when it is off). */
+  moderate(ev: ModEvent): void;
   /** End the game → podium. `teams`: [{ id, score }] for team games. */
   finish(ranking: RankingInput[], extra?: { teams?: { id: number; score: number }[] }): void;
   dispose(): void;

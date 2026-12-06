@@ -1,9 +1,9 @@
-import { h, clear, toast } from '../common/dom.js';
+import { h, clear, toast, type Child } from '../common/dom.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
 import { confirmBtn } from '../common/ui.js';
 import type { HostApi } from '../common/api.js';
 import type { HostScreen } from './main.js';
-import type { HostRoomMsg, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
+import type { HostRoomMsg, ModeratorPrefs, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
 
 /** keep in sync with MAX_BOTS in server/lobbybots.ts */
 const MAX_BOTS = 8;
@@ -49,6 +49,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const discordBtn = h('button.btn.small.icon.hidden', {
     onclick: () => { audio.click(); if (room?.discord) api.send({ t: 'discord', hidden: !room.discord.hidden }); },
   }, emojiImg('📣', 20));
+  // AI moderator (only when the server has an API key): its settings
+  const modBtn = h('button.btn.small.icon.hidden', { title: t('moderator.title'), 'aria-label': t('moderator.title'), onclick: () => openMod() }, emojiImg('🎙️', 20));
   const manageBtn = h('button.btn.ghost.small.icon', { title: t('lobby.manage'), 'aria-label': t('lobby.manage'), onclick: () => openManage() }, emojiImg('👥', 20));
   // closes this lobby: all phones are sent back to the code entry
   const closeBtn = confirmBtn('btn.red.small.icon', '✕', () => api.send({ t: 'closeLobby' }));
@@ -64,7 +66,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       h('div.code-label', t('lobby.code')),
       codeEl,
       warnEl,
-      h('div.row.wrap', newCodeBtn, copyBtn, discordBtn, manageBtn, closeBtn)));
+      h('div.row.wrap', newCodeBtn, copyBtn, discordBtn, modBtn, manageBtn, closeBtn)));
 
   // ------------------------------------------------------------ right: players (or teams)
   const playersGrid = h('div.players-grid');
@@ -268,6 +270,58 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     api.send({ t: 'start', gameId: room.selectedGame, settings: values[room.selectedGame] });
   }
 
+  // ------------------------------------------------------- AI moderator modal
+  let modModal: HTMLElement | null = null;
+  let modBody: HTMLElement | null = null;
+  const styleInput = h('textarea.input.mod-style', { maxlength: '300', rows: '2', placeholder: t('moderator.stylePlaceholder'), spellcheck: 'true' });
+  styleInput.addEventListener('change', () => setMod({ style: styleInput.value }));
+  function setMod(p: Partial<ModeratorPrefs>) {
+    audio.click();
+    api.send({ t: 'moderator', prefs: p });
+  }
+  function openMod() {
+    audio.click();
+    modBody = h('div.modal-body.mod-settings');
+    styleInput.value = room?.moderator?.prefs.style || '';
+    const modal = h('div.modal-bg', { onclick: (e) => { if (e.target === modal) closeMod(); } },
+      h('div.panel.modal',
+        h('div.modal-head', h('h2', emojiImg('🎙️', 28), ' ', t('moderator.title')), h('button.btn.ghost.small', { onclick: closeMod }, t('common.close'))),
+        modBody));
+    modModal = modal;
+    document.body.append(modal);
+    renderMod();
+  }
+  function closeMod() {
+    // a wish typed but not confirmed yet is kept
+    if (modModal && room?.moderator && styleInput.value !== room.moderator.prefs.style) api.send({ t: 'moderator', prefs: { style: styleInput.value } });
+    modModal?.remove();
+    modModal = null;
+    modBody = null;
+  }
+  function renderMod() {
+    const info = room?.moderator;
+    if (!modBody) return;
+    if (!info) return closeMod();
+    const p = info.prefs;
+    const choice = (on: boolean, label: Child, onclick: () => void) => h(`button.btn.small${on ? '.cyan' : '.ghost'}`, { onclick }, label);
+    clear(modBody).append(
+      h('div.muted', t('moderator.intro')),
+      info.limited ? h('div.warn', t('moderator.limited')) : '',
+      h('div.mod-row', h('div.mod-label', t('moderator.title')),
+        h('div.row.wrap', choice(p.on, t('moderator.on'), () => setMod({ on: true })), choice(!p.on, t('moderator.off'), () => setMod({ on: false })))),
+      h('div.mod-row', h('div.mod-label', t('moderator.mood')),
+        h('div.row.wrap', info.moods.map((m) => choice(p.mood === m.id, m.name, () => setMod({ mood: m.id }))))),
+      h('div.mod-row', h('div.mod-label', t('moderator.talk')),
+        h('div.row.wrap', [1, 2, 3].map((n) => choice(p.talk === n, t(`moderator.talkLevels.${n}`), () => setMod({ talk: n }))))),
+      info.voices
+        ? h('div.mod-row', h('div.mod-label', t('moderator.voice')),
+          h('div.row.wrap', info.voices.map((v) => choice(p.voice === v, v, () => setMod({ voice: v })))))
+        : h('div.muted', t('moderator.browserVoice')),
+      h('div.mod-row', h('div.mod-label', t('moderator.style')), styleInput),
+      h('div.row', h('button.btn.yellow', { disabled: !p.on || info.limited, onclick: () => { setMod({ style: styleInput.value }); api.send({ t: 'moderatorTest' }); } }, emojiImg('🎙️', 20), t('moderator.test'))),
+    );
+  }
+
   // ----------------------------------------------------------- players modal
   let manageModal: HTMLElement | null = null;
   let manageBody: HTMLElement | null = null;
@@ -332,6 +386,10 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       discordBtn.classList.toggle('cyan', !!r.discord && !r.discord.hidden);
       discordBtn.title = t(r.discord?.hidden ? 'lobby.discordOff' : 'lobby.discordOn');
       discordBtn.setAttribute('aria-label', discordBtn.title);
+      modBtn.classList.toggle('hidden', !r.moderator);
+      modBtn.classList.toggle('cyan', !!r.moderator?.prefs.on);
+      modBtn.classList.toggle('ghost', !r.moderator?.prefs.on);
+      renderMod();
       renderPlayers();
       renderPicker();
       renderManage();
@@ -354,6 +412,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     },
     destroy() {
       closeManage();
+      closeMod();
     },
   };
 }

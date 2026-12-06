@@ -254,7 +254,7 @@ function fakeGame(pids: string[], settings: Record<string, unknown> = {}) {
     // timers are recorded, never run: the tests drive the game by hand
     timer: () => () => {},
     unlock: (pid: string, id: string) => log.unlocked.push([pid, id]), stat() {}, getStat: () => 0, data: () => ({}), content: () => ({}), save() {},
-    saveDrawing: async () => '', finish: (r: any) => (log.finished = r), dispose() {},
+    saveDrawing: async () => '', moderate() {}, finish: (r: any) => (log.finished = r), dispose() {},
   };
   const g: any = snapshotGame.create(ctx, { duration: 60, cooldown: 2, items: true, pickups: ['speed', 'cloak', 'tiny', 'grenade', 'banana', 'claymore'], respawn: 30, ...settings } as any);
   g.start();

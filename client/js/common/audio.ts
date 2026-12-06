@@ -311,6 +311,8 @@ export const SONGS: Record<string, Song> = {
 // ---------------------------------------------------------------- engine
 
 const MUSIC_VOL = 0.55;
+/** speech of the AI moderator (straight to the speakers, not through the master bus) */
+const VOICE_VOL = 1;
 const SFX_VOL = 0.9;
 
 export interface ToneOptions {
@@ -552,6 +554,45 @@ export class Chip {
       this.musicBus.gain.setValueAtTime(this.musicVol, c.currentTime);
     }, sec * 1000);
     this.wanted = null;
+  }
+
+  /** Turns the music down while somebody talks (the AI moderator) – and back up. */
+  duck(on: boolean) {
+    const c = this.ctx;
+    if (!c || !this.music) return;
+    this.musicBus.gain.cancelScheduledValues(c.currentTime);
+    this.musicBus.gain.setTargetAtTime(on ? this.musicVol * 0.25 : this.musicVol, c.currentTime, 0.15);
+  }
+
+  /** Plays speech (MP3 of the AI moderator) past the chiptune filter; the music ducks. Resolves when done. */
+  async playVoice(mp3: ArrayBuffer): Promise<void> {
+    const c = this.ctx;
+    if (!c || c.state !== 'running') {
+      // audio not unlocked yet: try a plain <audio> (may be blocked by autoplay rules)
+      const el = new Audio(URL.createObjectURL(new Blob([mp3], { type: 'audio/mpeg' })));
+      await new Promise<void>((res) => {
+        el.onended = () => res();
+        el.onerror = () => res();
+        el.play().catch(() => res());
+      });
+      URL.revokeObjectURL(el.src);
+      return;
+    }
+    const buf = await c.decodeAudioData(mp3);
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const g = c.createGain();
+    g.gain.value = VOICE_VOL;
+    src.connect(g).connect(c.destination);
+    this.duck(true);
+    try {
+      await new Promise<void>((res) => {
+        src.onended = () => res();
+        src.start();
+      });
+    } finally {
+      this.duck(false);
+    }
   }
 
   setIntensity(x: number) {

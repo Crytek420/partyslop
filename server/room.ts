@@ -9,13 +9,14 @@ import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
 import { ARCADE_GAMES } from './arcade.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { LobbyBots } from './lobbybots.ts';
+import { RoomModerator, normalizePrefs, DEFAULT_PREFS } from './moderator/index.ts';
 
 const MOTION_STATES: MotionState[] = ['ok', 'none', 'ask', 'denied', 'insecure', 'unknown'];
 import { ContentTrack } from './tracking.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
 import type { LobbySnapshot } from './discord/card.ts';
-import type { Deps, GameCtx, GameDef, GameInstance, PlayerSocket, Profile, Socket } from './types.ts';
+import type { Deps, GameCtx, GameDef, GameInstance, ModEvent, PlayerSocket, Profile, Socket } from './types.ts';
 import type {
   AchievementInfo, GameInfo, HostRoomMsg, HostToServer, HostView, Phase, PlayerRoomMsg, PlayerToServer,
   MotionState, PlayerView, ProfileDetails, PublicProfile, RankEntry, RankingInput, RoomPlayer, SchemaField, ServerToHost, ServerToPlayer,
@@ -101,6 +102,9 @@ export class Room {
   guests = new Set<string>();
   /** pid → motion sensors of the phone (reported by the phone, see client/js/common/motion.ts) */
   motion = new Map<string, MotionState>();
+  /** the AI moderator of this lobby (created on first use; never in demo rooms) */
+  modInst: RoomModerator | null = null;
+  modSeq = 0;
 
   /**
    * @param deps shared services (store, games, i18n, …); `manager` is the RoomManager (null for demo rooms)
@@ -111,6 +115,39 @@ export class Room {
     this.code = code;
     this.manager = manager;
     this.selectedGame = [...deps.games.keys()][0];
+  }
+
+  // ------------------------------------------------------------------ AI moderator
+
+  /** The moderator of this lobby – null without API key or in demo rooms. */
+  get mod(): RoomModerator | null {
+    const svc = this.d.moderator;
+    if (!svc?.enabled || !this.manager) return null;
+    if (!this.modInst) {
+      const room = this;
+      this.modInst = new RoomModerator(svc, {
+        prefs: () => room.modPrefs(),
+        gameId: () => room.gameId,
+        gameName: () => (room.gameId ? room.d.i18n.t(`${room.gameId}.name`) : room.d.i18n.t('moderator.lobby')),
+        send: (msg) => room.toHosts({ t: 'mod', id: ++room.modSeq, ...msg }),
+        alive: () => room.manager?.rooms.get(room.code) === room,
+      });
+    }
+    return this.modInst;
+  }
+
+  /** The moderator settings of the VIP hosting this lobby. */
+  modPrefs() {
+    return normalizePrefs(this.d.store.profile(this.owner)?.moderator, DEFAULT_PREFS);
+  }
+
+  /** Offers a moment to the moderator (if there is one). */
+  moderate(ev: ModEvent, opts?: { force?: boolean }) {
+    this.mod?.offer(ev, opts);
+  }
+
+  nameOf(pid: string): string {
+    return this.d.store.profile(pid)?.name || '?';
   }
 
   // ------------------------------------------------------------------ teams
@@ -311,6 +348,7 @@ export class Room {
       emotes: this.d.media.emotes,
       discord: this.discordInfo(),
       newProfiles: this.newProfiles,
+      moderator: this.mod ? this.d.moderator!.info(this.modPrefs(), (id) => this.d.i18n.t(`moderator.moods.${id}`)) : undefined,
     };
   }
 
@@ -545,6 +583,24 @@ export class Room {
         this.newProfiles = !!msg.on;
         this.broadcastRoom();
         break;
+      case 'moderator': {
+        const vip = store.profile(this.owner);
+        if (!this.mod || !vip || vip.guest) return;
+        vip.moderator = normalizePrefs(msg.prefs, this.modPrefs());
+        store.save();
+        this.broadcastRoom();
+        break;
+      }
+      case 'moderatorTest': {
+        const players = this.playerList().filter((p) => p.online).map((p) => p.name);
+        this.moderate({
+          kind: 'test',
+          what: 'Der Gastgeber probiert dich gerade aus. Stell dich in deinem Stil kurz vor und begrüße die Runde.',
+          facts: { spieler: players },
+          weight: 1,
+        }, { force: true });
+        break;
+      }
       case 'setTeam': {
         if (this.phase === 'game' || !store.profile(msg.pid)) return;
         const team = Number(msg.team);
@@ -765,6 +821,11 @@ export class Room {
         return store.profile(pid)?.stats.games[gameId]?.[key] || 0;
       },
       saveDrawing: (ops, meta) => saveDrawing(room.d.config.drawingsDir, ops, meta),
+      moderate(ev) {
+        if (ctx.disposed) return;
+        // nothing of a game that has ended is said any more
+        room.moderate({ ...ev, stale: () => ctx.disposed || !!ev.stale?.() });
+      },
       /** Persistent per-game storage (e.g. recently asked questions) */
       data: () => store.gameData(gameId),
       /** Content tracking of the VIP hosting this lobby (one tracker per namespace and game) */
@@ -834,6 +895,13 @@ export class Room {
     this.broadcastRoom();
     this.sendHostView();
     game.start();
+    this.moderate({
+      kind: 'gameStart',
+      what: `Das Spiel „${this.d.i18n.t(`${gameId}.name`)}“ beginnt. Begrüße die Spieler kurz und heize ein.`,
+      facts: { spieler: [...this.participants].map((pid) => this.nameOf(pid)) },
+      weight: 0.8,
+      stale: () => ctx.disposed,
+    });
     // everybody who is not playing watches (audience view or the spectator screen)
     for (const pid of this.audienceMembers()) this.sendPlayerView(pid);
   }
@@ -979,6 +1047,14 @@ export class Room {
     this.broadcastRoom();
     this.sendHostView();
     for (const pid of this.socks.keys()) this.sendPlayerView(pid);
+    const result = this.result;
+    this.moderate({
+      kind: 'podium',
+      what: allTied ? 'Das Spiel ist vorbei – alle haben gleich viele Punkte, es gibt keinen Sieger.' : 'Das Spiel ist vorbei, die Siegerehrung läuft. Gratuliere dem Sieger und stichel gegen den Letzten.',
+      facts: { rangliste: sorted.map((r) => ({ platz: r.rank, name: this.nameOf(r.id), punkte: r.label || r.score })) },
+      weight: 1,
+      stale: () => this.result !== result,
+    });
   }
 
   earnedList(pid: string): AchievementInfo[] {

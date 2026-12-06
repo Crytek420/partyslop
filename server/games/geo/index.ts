@@ -189,6 +189,22 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     ctx.host(view);
     const by = new Map(results.map((r) => [r.pid, r]));
     ctx.allPlayers((pid) => ({ screen: 'reveal', key: `r${this.round}`, name: place.name, info: place.info, map: this.map, target, mine: by.get(pid) || null }));
+    const round = this.round;
+    const name = (pid: string) => ctx.profile(pid)?.name || '?';
+    ctx.moderate({
+      kind: 'reveal',
+      what: results.length
+        ? 'Der gesuchte Ort wird auf der Karte aufgedeckt. Kommentiere, wer nah dran war und wer sich komplett verlaufen hat (Entfernungen in km).'
+        : 'Der gesuchte Ort wird aufgedeckt – aber niemand hat einen Pin gesetzt.',
+      facts: {
+        ort: place.name,
+        info: place.info || undefined,
+        tipps: results.map((r) => ({ name: name(r.pid), km: Math.round(r.km), punkte: r.points })),
+        keinTipp: view.missing.map(name),
+      },
+      weight: 0.9,
+      stale: () => this.round !== round,
+    });
     this.after(REVEAL_MS + results.length * 400, () => this.scoresView(Object.fromEntries(results.map((r) => [r.pid, r.points]))));
   }
 

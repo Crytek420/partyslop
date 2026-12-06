@@ -16,6 +16,7 @@ import { Shop } from './shop.ts';
 import { DemoManager } from './demo.ts';
 import { tlsOptions } from './https.ts';
 import type { Deps } from './types.ts';
+import { ModeratorService } from './moderator/index.ts';
 
 /** Fails early with a helpful message instead of a stack trace when a folder isn't writable. */
 function checkWritable(dir: string, what: string) {
@@ -44,6 +45,7 @@ const auth = new Auth(store, config);
 const achievements = buildRegistry(games, i18n.t);
 const deps: Deps = { config, store, media, i18n, auth, games, achievements };
 deps.shop = new Shop(deps);
+deps.moderator = new ModeratorService(config.moderator, store);
 // db version 2: gold – items somebody already wears count as bought
 if (store.data.version < 2) {
   deps.shop.grandfather(store.profiles());
