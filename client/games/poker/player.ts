@@ -65,10 +65,17 @@ function guess(root: HTMLElement, data: V<'guess'>, api: Api) {
   const wrap = h('div.pkp');
   root.append(wrap);
   let timer: ReturnType<typeof timerBar> | null = null;
+  let timerEnds: number | null = null;
+  // created once per screen: every guess re-sends the view to all players, and a fresh pad
+  // would wipe what the others are still typing
+  let pad: ReturnType<typeof numberPad> | null = null;
   function draw(d: V<'guess'>) {
-    timer?.stop();
     clear(wrap);
-    timer = timerBar(d.endsAt, api);
+    if (!timer || timerEnds !== d.endsAt) {
+      timer?.stop();
+      timer = timerBar(d.endsAt, api);
+      timerEnds = d.endsAt;
+    }
     wrap.append(stats(d, api), timer.el, h('div.pkp-q', d.question));
     if (d.guess != null) {
       wrap.append(h('div.p-center',
@@ -76,7 +83,7 @@ function guess(root: HTMLElement, data: V<'guess'>, api: Api) {
         h('div.pkp-hand', h('div.l', t('poker.player.yourGuess')), h('div.v', `${fmtAnswer(d.guess, d.year)}${d.unit ? ` ${d.unit}` : ''}`))));
       return;
     }
-    const pad = numberPad({
+    pad ??= numberPad({
       unit: d.unit,
       grouping: !d.year,
       sendLabel: t('quiz.player.send'),

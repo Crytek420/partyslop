@@ -50,6 +50,8 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
   el.append(box);
   let entry: TextEntry | null = null;
   const draw = (x: PlayerWrite) => {
+    // still writing: keep the field (text, focus, open keyboard) through view updates
+    if (!x.lie && entry) return;
     clear(box);
     if (x.lie) {
       entry = null;
