@@ -1,0 +1,22 @@
+# Reimschlacht: ein Battle pro Zeile
+# Thema | Frage [Beispiel, Beispiel] :: Zeile, die mit ___ endet | Frage [Beispiele] :: Zeile ___
+@titel: Alltag & Arbeit
+@beschreibung: Battles über Büro, Familie und den ganz normalen Wahnsinn
+@icon: 💼
+@reihenfolge: 2
+Battle im Großraumbüro | Etwas im Büro [Drucker, Tacker, Ordner] :: Ich bin hier der Boss, du bist nur ein ___ | Etwas, das man in Meetings sagt [Synergie, Deadline, Feedback] :: Dein ganzes Leben ist ein einziges ___
+Battle beim Elternabend | Ein Schulfach [Mathe, Sport, Kunst] :: Ich hab 'ne Eins, du hast 'ne Sechs in ___ | Etwas im Ranzen [Pausenbrot, Federmappe, Heft] :: Du bist so platt wie ein altes ___
+Battle in der WG-Küche | Etwas, das in der WG-Spüle steht [Topf, Teller, Pfanne] :: Ich bin hier sauber, du bist ein dreckiger ___ | Etwas, das im WG-Kühlschrank vergammelt [Joghurt, Milch, Wurst] :: Dein Flow ist abgelaufen wie die ___
+Battle beim Vorstellungsgespräch | Eine Schwäche im Lebenslauf [Faulheit, Lücke, Zuspätkommen] :: Ich hab keine Schwächen, nur ein bisschen ___ | Ein Beruf [Bäcker, Pilot, Clown] :: Du wirst in diesem Leben nicht mal ___
+Battle beim Familienessen | Ein Familienmitglied [Oma, Onkel, Cousine] :: Selbst am Tisch lobt mich die ganze ___ | Ein Essen bei Oma [Braten, Klöße, Rotkohl] :: Du bist so zäh wie Omas ___
+Battle im Homeoffice | Etwas am Schreibtisch zuhause [Laptop, Kaffee, Katze] :: Ich arbeite hart, du chillst mit deiner ___ | Etwas, das in Videocalls schiefgeht [Mikro, Kamera, Internet] :: Und keiner hört dich, kaputt ist dein ___
+Battle auf der Hochzeit | Etwas auf einer Hochzeit [Torte, Brautstrauß, Ring] :: Ich fang heut alles, sogar den ___ | Ein Hochzeitsgast [Trauzeuge, Ex, Pfarrer] :: Doch du tanzt allein wie der peinliche ___
+Battle beim Umzug | Etwas, das man beim Umzug schleppt [Sofa, Kühlschrank, Karton] :: Ich trag dich weg wie einen leichten ___ | Ein Möbelstück [Schrank, Regal, Stuhl] :: Du bist so steif wie ein Ikea-___
+Battle an der Bushaltestelle | Etwas an der Haltestelle [Fahrplan, Bank, Kaugummi] :: Ich bin pünktlich, du klebst da wie ein ___ | Ein Verkehrsmittel [Bus, Roller, Tram] :: Und du fährst schwarz im letzten ___
+Battle beim Friseur | Eine Frisur [Glatze, Vokuhila, Dutt] :: Ich hab den Style, du hast nur eine ___ | Etwas beim Friseur [Schere, Föhn, Gel] :: Dein Flow ist so heiß wie ein kalter ___
+Battle beim Arzttermin | Etwas im Wartezimmer [Zeitschrift, Aquarium, Pflanze] :: Ich bin sofort dran, du wartest wie die ___ | Ein Wehwehchen [Rücken, Knie, Bauchweh] :: Und du jammerst schon wieder wegen deinem ___
+Battle im Elektromarkt | Ein Elektrogerät [Toaster, Fön, Mixer] :: Ich bin High-End, du bist ein billiger ___ | Etwas, das kaputtgeht [Akku, Kabel, Display] :: Dir fehlt doch längst der Saft wie einem ___
+Battle beim Grillabend | Etwas auf dem Grill [Würstchen, Steak, Maiskolben] :: Ich bin der Grillmeister, du bist nur ein ___ | Eine Beilage [Nudelsalat, Ketchup, Baguette] :: Du bist so lasch wie Tante Ernas ___
+Battle beim Putztag | Ein Putzmittel oder -gerät [Besen, Lappen, Staubsauger] :: Ich mach dich sauber, ich bin der ___ | Etwas, das man unter dem Sofa findet [Krümel, Socke, Fernbedienung] :: Und du bist so verloren wie eine ___
+Battle im Stau | Etwas im Auto [Navi, Duftbaum, Radio] :: Ich bin auf der Überholspur, du hörst nur ___ | Ein Ort an der Autobahn [Raststätte, Baustelle, Ausfahrt] :: Dein Leben ist eine einzige ___
+Battle im Sportverein | Eine Sportart [Fußball, Tennis, Kegeln] :: Ich bin ein Profi, du kannst nicht mal ___ | Etwas in der Umkleide [Trikot, Schienbeinschoner, Socken] :: Du stinkst wie die Kabine voller ___

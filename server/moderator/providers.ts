@@ -150,7 +150,31 @@ export function createLlm(cfg: ModConfig): Llm | null {
   return null;
 }
 
+/**
+ * A silent MP3 (MPEG-1 Layer III, 128 kbit/s, 44.1 kHz) of about `ms` – frames with a valid header
+ * and an empty body. For tests.
+ */
+export function silentMp3(ms: number): Buffer {
+  const FRAME = 417;
+  const frames = Math.max(1, Math.round(ms / (1152 / 44.1)));
+  const buf = Buffer.alloc(FRAME * frames);
+  for (let i = 0; i < frames; i++) buf.set([0xff, 0xfb, 0x90, 0x00], i * FRAME);
+  return buf;
+}
+
+/** Tests: "speaks" 400 ms of silence per line and records what it was asked. */
+export class MockTts implements Tts {
+  requests: { text: string; voice: string }[] = [];
+
+  async speak(text: string, voice: string): Promise<Buffer> {
+    this.requests.push({ text, voice });
+    await new Promise((r) => setTimeout(r, 20));
+    return silentMp3(400 * text.split('\n').length);
+  }
+}
+
 export function createTts(cfg: ModConfig): Tts | null {
+  if (cfg.enabled && cfg.provider === 'mock' && cfg.mockTts) return new MockTts();
   if (!cfg.enabled || cfg.tts !== 'openai' || !cfg.ttsKey) return null;
   return new OpenAiTts(cfg);
 }

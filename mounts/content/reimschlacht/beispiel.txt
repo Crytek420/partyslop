@@ -1,0 +1,6 @@
+# Eigene Battles für Reimschlacht: ein Battle pro Zeile
+# Thema | Frage [Beispiel, Beispiel] :: Zeile, die mit ___ endet | Frage [Beispiele] :: Zeile ___
+# Das Wort für ___ gibt der Gegner vor, die nächste Zeile (die Punchline) schreibt der Rapper selbst.
+@titel: Meine Battles
+@icon: 🎤
+# Battle in der Stammkneipe | Ein Getränk [Bier, Korn, Apfelschorle] :: Ich bin hier Stammgast, du verträgst kein ___ | Ein Kneipenspiel [Dart, Kicker, Skat] :: Und du verlierst sogar beim ___

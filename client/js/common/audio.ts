@@ -278,6 +278,69 @@ const tiptoe = band({
   bass: 'walk', drums: 'soft', arp: 'stab', lead: 'square', melodyFrom: 4,
 });
 
+// ------------------------------------------------- boom bap (Reimschlacht)
+// Hip-hop beats at a fixed tempo (the game times its lines to whole bars): a dusty kick/snare
+// pattern with swung hats, a bass that follows the kick and a looped two-bar "sample".
+interface BeatOptions {
+  bpm: number;
+  chords: Chord[];
+  /** a looped figure per bar (16 steps, 0 = rest) */
+  sample: number[][];
+  /** kick steps in a bar */
+  kicks?: number[];
+  swing?: number;
+}
+
+function boomBap({ bpm, chords, sample, kicks = [0, 7, 10], swing = 0.22 }: BeatOptions): Song {
+  return {
+    bpm: () => bpm,
+    step(a, s, t, i, d) {
+      const bar = Math.floor(s / 16);
+      const st = s % 16;
+      const ch = chords[bar % chords.length];
+      const bus = a.musicBus;
+      const tt = t + (st % 2 ? d * swing : 0);
+      if (kicks.includes(st)) {
+        a.kick(t, 0.6);
+        a.tone({ freq: midi(ch.root - 12), t, dur: d * (st === 0 ? 3.5 : 1.8), wave: 'triangle', vol: 0.36, bus });
+      }
+      // snare on 2 and 4: noise burst plus a short body
+      if (st === 4 || st === 12) {
+        a.noise({ t, dur: 0.14, vol: 0.17, hp: 1400, bus });
+        a.tone({ freq: 190, slide: 140, t, dur: 0.06, vol: 0.12, wave: 'triangle', bus });
+      }
+      if (st % 2 === 0 || st === 15) a.noise({ t: tt, dur: 0.02, vol: st % 4 === 2 ? 0.06 : 0.035, hp: 8000, bus });
+      if (st === 0) for (const n of ch.notes) a.tone({ freq: midi(n), t, dur: d * 6, wave: a.pulse12, vol: 0.02, bus });
+      const n = sample[bar % sample.length][st];
+      if (n) a.tone({ freq: midi(n), t: tt, dur: d * 1.6, wave: a.pulse25, vol: 0.05, bus });
+    },
+  };
+}
+
+const beatDusty = boomBap({
+  bpm: 90,
+  chords: [C(45, 57, 60, 64), C(41, 57, 60, 65), C(43, 55, 59, 62), C(40, 55, 59, 64)], // Am F G Em
+  sample: [
+    [76, 0, 0, 72, 0, 0, 69, 0, 0, 0, 72, 0, 0, 0, 0, 0],
+    [77, 0, 0, 72, 0, 0, 69, 0, 0, 0, 0, 0, 65, 0, 0, 0],
+    [74, 0, 0, 71, 0, 0, 67, 0, 0, 0, 71, 0, 0, 0, 0, 0],
+    [71, 0, 0, 67, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  ],
+});
+
+const beatStreet = boomBap({
+  bpm: 90,
+  chords: [C(38, 57, 62, 65), C(46, 58, 62, 65), C(36, 55, 60, 64), C(45, 57, 61, 64)], // Dm Bb C A
+  sample: [
+    [0, 0, 74, 0, 77, 0, 0, 0, 81, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 74, 0, 77, 0, 0, 0, 82, 0, 81, 0, 0, 0, 0, 0],
+    [0, 0, 72, 0, 76, 0, 0, 0, 79, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 73, 0, 76, 0, 0, 0, 81, 0, 0, 0, 76, 0, 0, 0],
+  ],
+  kicks: [0, 3, 8, 10],
+  swing: 0.28,
+});
+
 /**
  * Playlists: playMusic(name) shuffles through the tracks and switches every `bars` bars.
  * menu = lobby rotation, thinking = calm background while players answer.
@@ -306,6 +369,8 @@ export const SONGS: Record<string, Song> = {
   victory: lobbyLike(138, LOBBY_MELODY.slice(4).concat(LOBBY_MELODY.slice(0, 4)), 2),
   tension,
   think: thinking,
+  beatDusty,
+  beatStreet,
 };
 
 // ---------------------------------------------------------------- engine
@@ -557,15 +622,15 @@ export class Chip {
   }
 
   /** Turns the music down while somebody talks (the AI moderator) – and back up. */
-  duck(on: boolean) {
+  duck(on: boolean, level = 0.25) {
     const c = this.ctx;
     if (!c || !this.music) return;
     this.musicBus.gain.cancelScheduledValues(c.currentTime);
-    this.musicBus.gain.setTargetAtTime(on ? this.musicVol * 0.25 : this.musicVol, c.currentTime, 0.15);
+    this.musicBus.gain.setTargetAtTime(on ? this.musicVol * level : this.musicVol, c.currentTime, 0.15);
   }
 
   /** Plays speech (MP3 of the AI moderator) past the chiptune filter; the music ducks. Resolves when done. */
-  async playVoice(mp3: ArrayBuffer): Promise<void> {
+  async playVoice(mp3: ArrayBuffer, duck = 0.25): Promise<void> {
     const c = this.ctx;
     if (!c || c.state !== 'running') {
       // audio not unlocked yet: try a plain <audio> (may be blocked by autoplay rules)
@@ -584,7 +649,7 @@ export class Chip {
     const g = c.createGain();
     g.gain.value = VOICE_VOL;
     src.connect(g).connect(c.destination);
-    this.duck(true);
+    this.duck(true, duck);
     try {
       await new Promise<void>((res) => {
         src.onended = () => res();

@@ -975,6 +975,22 @@ export class Room {
         // nothing of a game that has ended is said any more
         room.moderate({ ...ev, stale: () => ctx.disposed || !!ev.stale?.() });
       },
+      canSpeak: () => !!room.d.moderator?.tts && !!room.manager,
+      async speak(text, { voice, instructions, kind }) {
+        const svc = room.d.moderator;
+        if (!svc?.tts || !room.manager || ctx.disposed) return null;
+        const vip = store.profile(room.owner);
+        const rec = { lobby: room.code, vip: vip?.id ?? null, vipName: vip?.name ?? null, game: gameId, kind, image: false, inTokens: 0, outTokens: 0 };
+        const t0 = Date.now();
+        try {
+          const mp3 = await svc.tts.speak(text, voice, instructions);
+          svc.usage.record({ ...rec, outcome: 'said', text, ms: Date.now() - t0, ttsChars: text.length });
+          return mp3;
+        } catch (e) {
+          svc.usage.record({ ...rec, outcome: 'error', error: String((e as Error)?.message || e).slice(0, 300), ms: Date.now() - t0, ttsChars: 0 });
+          return null;
+        }
+      },
       /** Persistent per-game storage (e.g. recently asked questions) */
       data: () => store.gameData(gameId),
       /** Content tracking of the VIP hosting this lobby (one tracker per namespace and game) */

@@ -32,6 +32,7 @@ export const DEMO_SETTINGS: Record<string, Settings> = {
   durak: { cheating: true, actionTime: 10 },
   quip: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
   salad: { rounds: 1, writeTime: 30, buildTime: 45, voteTime: 10, finalRound: false },
+  rap: { rounds: 1, wordTime: 20, writeTime: 45, voteTime: 10, voice: false },
   muehle: { flying: true, moveTime: 10 },
   memory: { pairs: 8, turnTime: 15 },
   bowling: { frames: 2, throwTime: 20 },

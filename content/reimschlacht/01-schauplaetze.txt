@@ -1,0 +1,23 @@
+# Reimschlacht: ein Battle pro Zeile
+# Thema | Frage [Beispiel, Beispiel] :: Zeile, die mit ___ endet | Frage [Beispiele] :: Zeile ___
+# Das Wort (___) gibt der Gegner vor – darauf muss man reimen.
+@titel: Schauplätze
+@beschreibung: Battles an Orten, an denen man niemals battlen sollte
+@icon: 🏙️
+@reihenfolge: 1
+Battle im Baumarkt | Etwas, das man im Baumarkt kauft [Hammer, Zange, Dübel] :: Ich bin hier der Chef, ich hab den größten ___ | Ein Werkzeug, das niemand braucht [Wasserwaage, Spachtel, Feile] :: Und du stehst da rum wie eine kaputte ___
+Battle im Supermarkt | Ein Lebensmittel [Gurke, Käse, Brot] :: Ich bin frisch, du bist alt wie vergammelter ___ | Etwas an der Kasse [Kaugummi, Pfand, Bon] :: An meiner Kasse zahlst du mit Respekt und ___
+Battle im Freibad | Etwas im Schwimmbad [Bademeister, Rutsche, Pommes] :: Ich spring vom Zehner und du hast Angst vor der ___ | Etwas, das im Wasser schwimmt [Pflaster, Haar, Ente] :: Dein Flow ist so trüb wie das Becken voll ___
+Battle beim Zahnarzt | Etwas beim Zahnarzt [Bohrer, Spritze, Zahnseide] :: Ich glänz wie ein Zahn nach der ___ | Etwas, das wehtut [Karies, Rechnung, Wurzel] :: Du bist für alle hier nur eine einzige ___
+Battle auf dem Campingplatz | Etwas beim Camping [Zelt, Grill, Mücke] :: Ich rocke den Platz und du zitterst im ___ | Ein Tier im Wald [Wildschwein, Zecke, Fuchs] :: Dein Style riecht so schlimm wie ein nasser ___
+Battle in der Bibliothek | Ein Buch oder ein Teil davon [Lexikon, Klappentext, Roman] :: Ich bin ein Bestseller, du bist nur ein ___ | Etwas, das man in der Bibliothek nicht darf [Essen, Telefonieren, Lachen] :: Hier drin ist streng verboten: dein ___
+Battle im Fitnessstudio | Ein Gerät im Gym [Hantel, Laufband, Bank] :: Ich pump meine Reime wie Eisen an der ___ | Ein Körperteil [Wade, Bizeps, Po] :: Doch du trainierst seit Jahren nur deinen ___
+Battle am Flughafen | Etwas am Flughafen [Koffer, Pass, Gate] :: Ich flieg First Class, du suchst noch deinen ___ | Ein Urlaubsziel [Mallorca, Usedom, Ostsee] :: Mit dem Flow kommst du höchstens bis nach ___
+Battle auf dem Bauernhof | Ein Tier auf dem Hof [Kuh, Schwein, Huhn] :: Ich bin der King hier, du bist nur ein ___ | Etwas, das auf dem Feld wächst [Kartoffel, Weizen, Rübe] :: Dein Hirn ist so klein wie eine ___
+Battle im Kino | Etwas im Kino [Popcorn, Nachos, Leinwand] :: Ich bin der Blockbuster, du bist kaltes ___ | Ein Filmgenre [Horror, Western, Liebesfilm] :: Dein Leben ist ein schlecht gemachter ___
+Battle auf dem Weihnachtsmarkt | Etwas auf dem Weihnachtsmarkt [Glühwein, Bratwurst, Lebkuchen] :: Ich heiz dir ein wie heißer ___ | Etwas am Weihnachtsbaum [Kugel, Lametta, Stern] :: Du hängst nur rum wie billiges ___
+Battle im Krankenhaus | Etwas im Krankenhaus [Spritze, Pflaster, Bett] :: Nach meinem Battle brauchst du ein ___ | Eine Krankheit [Schnupfen, Fieber, Husten] :: Deine Reime sind ansteckend wie ___
+Battle in der Waschstraße | Etwas in der Waschanlage [Bürste, Schaum, Wachs] :: Ich polier dich weg mit Druck und ___ | Ein Automodell oder eine Automarke [Golf, Trabi, Panda] :: Du fährst nur im Kreis mit deinem rostigen ___
+Battle im Zoo | Ein Zootier [Giraffe, Pinguin, Elefant] :: Ich bin hier das Highlight, du bist nur ein ___ | Etwas, das Zootiere fressen [Bananen, Heu, Fisch] :: Und füttern tut dich keiner, nicht mal mit ___
+Battle auf dem Flohmarkt | Etwas vom Flohmarkt [Vase, Schallplatte, Puppe] :: Ich bin echt Gold, du bist eine billige ___ | Ein Geldbetrag [Euro, Cent, Fuffi] :: Für deine Reime gibt keiner einen ___
+Battle in der Sauna | Etwas in der Sauna [Handtuch, Aufguss, Schweiß] :: Ich bring die Hitze, du bringst nur dein ___ | Ein Duft [Eukalyptus, Minze, Zitrone] :: Und du riechst nicht nach Wellness, du riechst nach ___

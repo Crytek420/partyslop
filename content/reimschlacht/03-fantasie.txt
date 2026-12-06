@@ -1,0 +1,22 @@
+# Reimschlacht: ein Battle pro Zeile
+# Thema | Frage [Beispiel, Beispiel] :: Zeile, die mit ___ endet | Frage [Beispiele] :: Zeile ___
+@titel: Fantasie & Absurdes
+@beschreibung: Piraten, Aliens, Vampire – und ihr mittendrin
+@icon: 🐉
+@reihenfolge: 3
+Battle auf dem Piratenschiff | Etwas auf einem Piratenschiff [Kanone, Papagei, Schatz] :: Ich bin der Kapitän, du bist nur ein ___ | Ein Meerestier [Hai, Krake, Qualle] :: Du bist so glitschig wie eine ___
+Battle im Weltall | Etwas im Weltall [Komet, Rakete, Mond] :: Mein Flow ist schneller als jede ___ | Ein Planet [Mars, Venus, Pluto] :: Und dein Gehirn ist so weit weg wie ___
+Battle im Märchenwald | Eine Märchenfigur [Hexe, Zwerg, Wolf] :: Ich bin der Prinz, du bist nur ein ___ | Etwas im Märchen [Apfel, Spiegel, Kutsche] :: Dein Gesicht zerspringt jeden ___
+Battle in der Ritterburg | Etwas in einer Burg [Turm, Rüstung, Kerker] :: Ich bin der König, du hockst im ___ | Eine Waffe aus dem Mittelalter [Schwert, Lanze, Keule] :: Du kämpfst noch mit 'ner rostigen ___
+Battle im Vampirschloss | Etwas, das Vampire hassen [Knoblauch, Sonne, Kreuz] :: Ich beiß dich weg, du riechst nach ___ | Ein Gruseltier [Fledermaus, Spinne, Ratte] :: Du bist so unheimlich wie eine ___
+Battle auf dem Mars | Etwas, das Aliens mitbringen [Laserpistole, Ufo, Strahl] :: Ich komm in Frieden mit meinem ___ | Etwas von der Erde, das Aliens nicht verstehen [Steuererklärung, Bürokratie, Schlager] :: Doch selbst Aliens hassen deine ___
+Battle in der Zauberschule | Etwas, das man zum Zaubern braucht [Zauberstab, Hut, Trank] :: Ich hex dich weg mit einem einzigen ___ | Ein Zauberwort [Abrakadabra, Simsalabim, Hokuspokus] :: Und dein Gelaber ist nur faules ___
+Battle in der Wüste | Etwas in der Wüste [Kamel, Kaktus, Sand] :: Ich bin die Oase, du bist nur ein ___ | Etwas, das man in der Wüste vermisst [Wasser, Schatten, Eis] :: Dein Flow ist so trocken, gib ihm ___
+Battle im Dinopark | Ein Dinosaurier [T-Rex, Raptor, Stegosaurus] :: Ich bin der Boss, so groß wie ein ___ | Etwas Ausgestorbenes [Mammut, Walkman, Faxgerät] :: Und du bist so alt wie ein ___
+Battle im Geisterhaus | Ein Gespenstergeräusch [Huhu, Kettenrasseln, Knarzen] :: Ich mach dir Angst mit einem lauten ___ | Etwas auf dem Dachboden [Truhe, Spinnennetz, Puppe] :: Du staubst nur rum wie eine alte ___
+Battle unter Wasser | Etwas unter Wasser [Muschel, Koralle, Wrack] :: Ich bin die Perle, du bist nur eine ___ | Ein Fisch [Hering, Lachs, Karpfen] :: Du riechst schon wieder nach totem ___
+Battle bei den Superhelden | Eine Superkraft [Fliegen, Röntgenblick, Unsichtbarkeit] :: Ich hab sie alle, auch noch ___ | Etwas an einem Superheldenkostüm [Umhang, Maske, Strumpfhose] :: Und du trägst nur eine verbeulte ___
+Battle in der Roboterfabrik | Ein Roboter-Teil [Schraube, Platine, Antenne] :: Ich bin der Terminator, dir fehlt 'ne ___ | Etwas, das Roboter abstürzen lässt [Update, Virus, Wasser] :: Dein Kopf hängt wie bei jedem ___
+Battle am Nordpol | Etwas am Nordpol [Eisbär, Iglu, Schlitten] :: Ich bin eiskalt, du bist ein zahmer ___ | Etwas Warmes [Kakao, Decke, Ofen] :: Du schmilzt doch schon bei einem ___
+Battle im Süßigkeitenland | Eine Süßigkeit [Lolli, Gummibär, Praline] :: Ich bin der Zucker, du bist ein saurer ___ | Etwas, das klebt [Kaugummi, Honig, Karamell] :: Du hängst an mir wie ___
+Battle beim Pharao | Etwas aus dem alten Ägypten [Pyramide, Mumie, Kamel] :: Ich bin der Pharao, du bist nur eine ___ | Etwas, das man ins Grab mitnimmt [Gold, Krone, Handy] :: Und du stirbst arm ohne dein ___

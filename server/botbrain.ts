@@ -20,6 +20,7 @@ import type { GeoPlayerView } from '../shared/games/geo.ts';
 import type { DurakPlayerView } from '../shared/games/durak.ts';
 import type { QuipAudienceView, QuipPlayerView } from '../shared/games/quip.ts';
 import type { SaladAudienceView, SaladPlayerView } from '../shared/games/salad.ts';
+import type { RapAudienceView, RapPlayerView } from '../shared/games/rap.ts';
 import type { KaraokePlayerView } from '../shared/games/karaoke.ts';
 import { MILLS_AT, type MuehlePlayerView } from '../shared/games/muehle.ts';
 import type { MemoryPlayerView } from '../shared/games/memory.ts';
@@ -31,6 +32,8 @@ const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Me
 const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1873', 'Ein Hamster namens Kurt', 'Sauerkraut', 'Grönland', 'Mit Zahnseide'];
 const PUNCHLINES = ['Ein nasser Socken', 'Mein Steuerberater', 'Zu viel Senf', 'Ein Hamster mit Krawatte', 'Omas Geheimrezept', 'Ein singender Kühlschrank', 'Dreißig Gartenzwerge', 'Linkshändige Pinguine'];
 const SENTENCES = ['Ich esse gerne Pizza mit Ananas und Senf.', 'Mein Hamster heißt Kurt und hasst Montage!', 'Ich habe einmal im Zoo einen Pinguin umarmt.', 'Am liebsten tanze ich nachts heimlich im Keller.', 'Meine Oma fährt schneller Auto als ich, ehrlich!', 'Ich sammle Gartenzwerge, weil sie nie widersprechen.', 'Im Urlaub habe ich mich dreimal im Hotel verlaufen.', 'Mein Kühlschrank singt manchmal leise Schlager.'];
+const RAP_WORDS = ['Orange', 'Pinguin', 'Kartoffel', 'Mensch', 'Socke', 'Fenster', 'Hamster', 'Milch'];
+const RAP_BARS = ['Ich bin der Boss, das weiß hier jeder', 'Du rappst so schlecht, ich hör dich nicht mal', 'Mein Flow ist heiß, dein Flow ist kalt', 'Ich komm aus dem Block hinter der Bäckerei', 'Nimm das Mikro, aber gib es mir zurück', 'Bei mir reimt sich alles – fast immer', 'Mama sagt, ich bin der Beste', 'Das war ein Diss, du hast es nur nicht gemerkt'];
 const WORDS = ['Haus', 'Katze', 'Auto', 'Baum', 'Pizza', 'Sonne', 'Hund', 'Rakete', 'Giraffe', 'Banane'];
 
 const pick = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
@@ -241,6 +244,28 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
     }
   }
 
+  // Reimschlacht: words from the examples (or something hard to rhyme), canned bars, a few 🔥/🍅
+  const reacted = new Set<string>();
+  function rap(d: RapPlayerView | RapAudienceView, audience: boolean) {
+    if (d.screen === 'words' && !audience && 'current' in d && d.current) {
+      const { i, examples } = d.current;
+      once(`rw${d.round}-${i}`, () => send({ a: 'word', i, text: Math.random() < 0.6 ? pick(examples) : pick(RAP_WORDS) }), 1500, 6000);
+    }
+    if (d.screen === 'write' && !audience && 'current' in d && d.current) {
+      const i = d.current.i;
+      once(`rb${d.round}-${i}`, () => send({ a: 'bar', i, text: pick(RAP_BARS) }), 3000, 10000);
+    }
+    if (d.screen === 'battle' && d.canReact && d.active && !reacted.has(`${d.key}-${d.active}`)) {
+      reacted.add(`${d.key}-${d.active}`);
+      const kind = Math.random() < 0.75 ? 'fire' : 'boo';
+      for (let n = Math.floor(Math.random() * 5); n > 0; n--) later(() => send({ a: 'react', kind }), 800, 9000);
+    }
+    if (d.screen === 'vote' && d.canVote && d.vote == null) {
+      const opts = d.options.filter((o) => !o.censored && o.id !== d.mine && o.bars.some((b) => b.punch));
+      if (opts.length) once(d.key, () => send({ a: 'vote', id: pick(opts).id }), 1500, 6000);
+    }
+  }
+
   // Karaoke: sings with a "microphone" – mostly the right notes (sometimes an octave up), with
   // wobbles and missed bits depending on the bot's talent; rates with 3–5 stars
   const talent = 0.45 + Math.random() * 0.5;
@@ -399,7 +424,7 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
   }
 
   // the view data is typed by the game it belongs to
-  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, salad, karaoke, muehle, memory, bowling, snapshot };
+  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, salad, rap, karaoke, muehle, memory, bowling, snapshot };
   const EVENTS: Record<string, (e: any) => void> = { snapshot: snapshotEvent };
 
   return {

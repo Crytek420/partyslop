@@ -22,6 +22,7 @@ The UI is German, translations can be added (see [Translations](#translations)).
 | ⚪ | **Mühle**: the classic board game (Nine Men's Morris) for two – place, move, close mills, take stones; optional flying with three stones. With more players, random pairs play **in parallel** (up to 4 boards, all shown on the TV; with an odd number one player sits out). Ends when every board is decided. | 2–8 |
 | 🎤 | **Pointen Duell**: complete funny sentences. Every prompt goes to two players, their answers face off on the TV and everybody else votes for the funnier one (all votes = POINTE! bonus). The final round: everybody answers the same prompt. | 3–12 |
 | 🥗 | **Wortsalat**: everybody answers icebreakers (at least five words), the sentences are cut into word tiles and dealt to the other phones. With those tiles (and the words of the question) players answer real questions; two answers face off and everybody else votes. Words of three different players in one answer earn the MIX bonus, and whoever supplied the words of a winning answer gets a share. | 3–10 |
+| 📻 | **Reimschlacht**: rap battles. Every round the players are paired up on a topic ("Battle im Baumarkt"; three in one battle with an odd number). First you give your opponent two words – they end up at the end of the setup lines of their verse, so they have to rhyme on them (pick mean ones). Then you write the punchlines of your own verse; the phone shows live whether a line rhymes. The TV performs the battles over a chiptune boom-bap beat, word by word, with the avatars on a stage – and **raps them out loud** if the server has an OpenAI key (see [AI moderator](#ai-moderator)). Everybody else throws 🔥 and 🍅 and votes: points per vote, for the win, for every punchline that rhymes, all votes = MIC DROP. | 3–10 |
 | 🕵️ | **Wer bin ich?**: a mystery figure (pop culture, music, film, politics, fiction, sports legends) is described hint by hint while a question-mark avatar waits on the TV. Everybody has one guess per hint; the round always runs to the end, ending with the name popping in letter by letter. Earlier = more points, the quickest players get a bonus. At the end the figure's face is revealed on the avatar. | 1–24 |
 | 🃏 | **Pärchenjagd**: pairs on the TV. Tap two cards on your phone; a pair scores and you go again, a miss turns them back. **Jeder gegen jeden** (the next player is at turn after a miss) or **two teams** (everybody in the team at turn may flip any card – agree out loud who taps). Number of pairs (4–30) and time per card are configurable. | 1–16 |
 | 🎳 | **Bowling**: the phone is the ball (Wii Sports style, without an IR camera – gyroscope and accelerometer only). Hold the red circle, swing back, swing forward and let go when the arm points straight down; twist the wrist for a hook, ◀ ▶ on the phone set the start position. The TV (PixiJS, neon pixel alley) shows your avatar from behind with a live red aiming line while you swing, the run-up and throw, then follows the rolling (and spinning) ball into the pins (simple physics: hook, gutters, flying pins), with 10 pixel celebrations (strike, double, turkey, hambone, spare, split converted, split, gutter, miss, so close), reactions of the avatar and a scoreboard TV at the ceiling. 1–10 frames, standard 10-pin scoring. Phones without motion sensors (or without [HTTPS](#karaoke--microphone--https)) are marked in the lobby and play by swiping. **Trainingsmodus** (setting): every throw gets a target, the phones save their raw sensor data per throw and the players tell how it went – download on the admin page, to tune the throw detection. | 1–8 |
@@ -223,7 +224,7 @@ countdown goes on where it stopped. Real-time games (Karaoke, Bowling, Snapshot)
 | `/drawings` | Kritzeln pictures saved by VIPs (*Bild speichern* at the end of a turn): `2026-11-29_16-05_Giraffe_von-Anna.png`, 768×576 pixel art. Mount a NAS share here; must be writable (the container fixes the owner on start like `/data`). Env `DRAWINGS_DIR`. |
 | `/songs` | Your own song lists (`*.txt`). |
 | `/figures` | Your own figures for „Wer bin ich?“ (`*.txt`, pictures next to them). |
-| `/content` | Your own content for the newer games: `luegenbaron/`, `preisfieber/`, `kritzeln/`, `wortverbot/`, `kartenraten/`, `pointenduell/`, `wortsalat/`, `eisbrecher/` (`*.txt` each), and own shop items in `shop/` (see below). |
+| `/content` | Your own content for the newer games: `luegenbaron/`, `preisfieber/`, `kritzeln/`, `wortverbot/`, `kartenraten/`, `pointenduell/`, `wortsalat/`, `eisbrecher/`, `reimschlacht/` (`*.txt` each), and own shop items in `shop/` (see below). |
 | `/config` | `youtube-cookies.txt` (optional). |
 
 ### Unraid
@@ -353,6 +354,7 @@ rescanned whenever the lobby shows the game. Examples: [`mounts/content/`](mount
 | `pointenduell/` | one sentence per line, `___` marks the gap |
 | `wortsalat/` | one question per line (Wortsalat) |
 | `eisbrecher/` | one icebreaker per line – players answer it with a whole sentence (Wortsalat) |
+| `reimschlacht/` | `Thema \| Frage [Beispiel, Beispiel] :: Zeile, die mit ___ endet \| Frage [Beispiele] :: Zeile ___` – the opponent's word fills `___` (end of the line), the examples stand in when nobody answers |
 | `kartenraten/` | `Ort \| Breite \| Länge \| Info \| Wikipedia-Artikel für den Foto-Modus` plus a `@karte: de \| europe \| world` header |
 
 ## Karaoke
@@ -475,7 +477,8 @@ everybody Schatzi"); the settings are stored per VIP. *Probe-Spruch* tries it ou
 - **Voice:** needs an OpenAI key (`OPENAI_API_KEY`, also next to a Claude key: Claude writes, OpenAI
   speaks). Without it the comments are subtitles only. `MODERATOR_TTS=browser` tries the TV
   browser's own speech synthesis instead – many browsers have none (Linux Firefox/Chromium without
-  speech-dispatcher, smart TVs). The music ducks while it talks.
+  speech-dispatcher, smart TVs). The music ducks while it talks. The same voice raps the verses in
+  **Reimschlacht** (one speech call per verse, counted on the usage panel as `rap`).
 - **Cost:** every comment is one model call (+ one speech call); Kritzeln calls also send a small
   picture. A party evening is typically 30–80 comments. `MODERATOR_MAX_PER_HOUR` /
   `MODERATOR_MAX_PER_DAY` cap it (all lobbies together); when the limit is reached, it pauses.

@@ -94,6 +94,8 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
     keys: { anthropic: anthropicKey || (provider === 'anthropic' ? generic : ''), openai: openaiKey || (provider === 'openai' ? generic : '') },
     /** tests: what the mock provider answers */
     mockReply: e.MODERATOR_MOCK_REPLY || '',
+    /** tests: the mock provider also speaks (silent MP3, MODERATOR_MOCK_TTS=1) */
+    mockTts: e.MODERATOR_MOCK_TTS === '1',
   };
 }
 
@@ -145,6 +147,8 @@ export const config = {
   /** Wortsalat questions and icebreakers (*.txt). */
   saladDir: path.join(contentDir, 'wortsalat'),
   icebreakerDir: path.join(contentDir, 'eisbrecher'),
+  /** Reimschlacht battles (*.txt). */
+  rapDir: path.join(contentDir, 'reimschlacht'),
   /** Karaoke: UltraStar songs (folders with song.txt + audio) */
   karaokeDir: path.join(contentDir, 'karaoke'),
   /** Custom song lists (*.txt). */

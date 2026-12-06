@@ -1,0 +1,82 @@
+{
+  "name": "Reimschlacht",
+  "tagline": "Rap-Battles mit Wörtern, die dir dein Gegner eingebrockt hat.",
+  "settings": {
+    "rounds": "Runden",
+    "wordTime": "Zeit für die Reimwörter",
+    "writeTime": "Zeit für die Punchlines",
+    "voteTime": "Zeit zum Abstimmen",
+    "voice": "Der Fernseher rappt (KI-Stimme)",
+    "voiceInfo": "Stimme",
+    "noVoice": "Ohne OpenAI-Key auf dem Server werden die Strophen nur angezeigt, nicht gerappt.",
+    "sets": "Battle-Sammlungen"
+  },
+  "intro": {
+    "rule1": "Ihr tretet paarweise zu einem Thema gegeneinander an.",
+    "rule2": "Zuerst gibst du deinem Gegenüber zwei Wörter, auf die es reimen muss. Gemein sein erlaubt!",
+    "rule3": "Dann schreibst du die Punchlines deiner Strophe: jede soll sich auf die Zeile davor reimen.",
+    "rule4": "Die Strophen laufen auf dem Fernseher über den Beat – werft Feuer oder Tomaten!",
+    "rule5": "Alle anderen stimmen ab. Punkte für jede Stimme, jeden Reim und den Sieg – alle Stimmen = MIC DROP!",
+    "info": "{rounds} Runden · Das Publikum stimmt mit ab",
+    "infoVoice": "{rounds} Runden · Mit Rap-Stimme · Das Publikum stimmt mit ab"
+  },
+  "words": "Alle suchen fiese Reimwörter…",
+  "writing": "Alle schreiben ihre Punchlines…",
+  "prep": "Mikrofon-Check…",
+  "battle": "Battle {n}/{total}",
+  "vs": "VS",
+  "votes": "{n}/{total} haben abgestimmt",
+  "audienceVotes": "{n} aus dem Publikum",
+  "micdrop": "MIC DROP!",
+  "rhyme": "REIM!",
+  "rhymes": "{n}× Reim",
+  "draw": "Unentschieden!",
+  "forfeit": "Der Gegner hat nur gestottert – Sieg kampflos!",
+  "stutter": "Äh… ähm… äh…",
+  "censored": "(zensiert)",
+  "censor": "Zensieren",
+  "wordBy": "Wort von {name}",
+  "player": {
+    "wordOf": "Wort {n} von {total}",
+    "against": "Für {name}",
+    "wordHint": "Dein Wort landet am Ende dieser Zeile – {name} muss darauf reimen:",
+    "examples": "z. B. {list}",
+    "wordPlaceholder": "Ein Wort…",
+    "barOf": "Punchline {n} von {total}",
+    "barHint": "Schreib die nächste Zeile – sie soll sich auf „{word}“ reimen:",
+    "barPlaceholder": "Deine Punchline…",
+    "rhymesYes": "✔ Reimt sich!",
+    "rhymesNo": "Reimt sich noch nicht…",
+    "send": "Abschicken",
+    "allDone": "Alles abgeschickt! Warte auf die anderen…",
+    "prep": "Die Mikros werden gecheckt…",
+    "yourTurn": "Du bist dran! Schau auf den Fernseher 🎤",
+    "upNext": "Gleich geht's los – Thema: {topic}",
+    "onStage": "Auf der Bühne: {name}",
+    "yourBattle": "Deine Strophe steht zur Wahl – Daumen drücken!",
+    "pick": "Wer hat das Battle gewonnen?",
+    "voted": "Stimme abgegeben!",
+    "mine": "du",
+    "points": "+{n} Punkte",
+    "audienceWait": "Die Rapper schreiben gerade…"
+  },
+  "stats": {
+    "played": "Reimschlacht gespielt",
+    "won": "Reimschlacht gewonnen",
+    "battlesWon": "Battles gewonnen",
+    "sweeps": "MIC DROPs",
+    "rhymes": "Punchlines mit Reim",
+    "fire": "Feuer bekommen",
+    "bars": "Punchlines geschrieben"
+  },
+  "ach": {
+    "micdrop": { "name": "Mic Drop", "desc": "Alle Stimmen eines Battles bekommen (mind. 2)." },
+    "reimmaschine": { "name": "Reimmaschine", "desc": "In einem Battle reimt sich jede deiner Punchlines." },
+    "hitze": { "name": "Zu heiß", "desc": "15 Mal Feuer für eine einzige Strophe bekommen." },
+    "champion": { "name": "Mic-Champion", "desc": "Reimschlacht gegen mindestens 2 Gegner allein gewonnen." },
+    "stotterer": { "name": "Äh… ähm…", "desc": "Eine ganze Strophe lang nur gestottert." }
+  },
+  "errors": {
+    "noTopics": "Zu wenige Battles für so viele Spieler und Runden. Wähle mehr Battle-Sammlungen."
+  }
+}

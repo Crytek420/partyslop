@@ -22,7 +22,7 @@ import type { RoomPlayer } from '/shared/protocol.js';
  */
 
 /** Games with client/games/<id>/fixtures.ts. */
-export const PREVIEW_GAMES = ['poker'];
+export const PREVIEW_GAMES = ['poker', 'rap'];
 
 declare global {
   interface Window {
