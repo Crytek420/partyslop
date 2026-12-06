@@ -7,6 +7,7 @@ import { createRemote } from './remote.js';
 import { createReporter } from './report.js';
 import { createArcade } from './arcade/index.js';
 import { motionState, onMotionChange, probeMotion, requestMotion } from '../common/motion.js';
+import { keepScreenOn } from '../common/wakelock.js';
 import { emotionFaces, wardrobe } from './wardrobe.js';
 import { BUILDS, type Build } from '/shared/items.js';
 import { unknownPlayer, type ApiCall, type GameScreen, type PlayerApi, type PlayerModule } from '../common/api.js';
@@ -14,6 +15,8 @@ import type { Connection } from '../common/ws.js';
 import type { AchievementInfo, Emote, PlayerRoomMsg, PlayerToServer, PlayerView, ProfileDetails, PublicProfile, ServerToPlayer } from '/shared/protocol.js';
 
 await loadI18n();
+// the phone is the controller: its screen should not go dark during a game
+keepScreenOn();
 
 const app = document.getElementById('app')!;
 const state = {

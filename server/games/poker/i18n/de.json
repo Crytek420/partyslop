@@ -24,7 +24,7 @@
   "nextBlinds": "Blinds steigen in {n} Händen",
   "nextBlindsOne": "Blinds steigen nächste Hand",
   "pot": "Pott",
-  "hint": "Hinweis {n}",
+  "hint": "Tipp {n}",
   "answer": "Antwort",
   "hidden": "???",
   "guessPhase": "Alle schätzen geheim…",
@@ -47,6 +47,9 @@
     "auto": "(Zeit abgelaufen)"
   },
   "tags": {
+    "dealer": "Dealer",
+    "sb": "Small Blind",
+    "bb": "Big Blind",
     "fold": "RAUS",
     "allin": "ALL-IN",
     "out": "PLEITE"

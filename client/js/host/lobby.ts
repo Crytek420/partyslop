@@ -60,7 +60,6 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     h('div.panel.join-panel',
       h('h2', t('lobby.join')),
       h('div.qr', qrImg),
-      h('div.muted', t('lobby.joinHint')),
       urlEl,
       h('div.code-label', t('lobby.code')),
       codeEl,
@@ -73,14 +72,30 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const teamTools = h('div.team-tools.hidden');
   // bots (server/lobbybots.ts) fill up the lobby to try out games
   const addBotBtn = h('button.btn.ghost.small.add-bot', { title: t('lobby.addBotHint'), onclick: () => { audio.click(); api.send({ t: 'addBot' }); } }, emojiImg('🤖', 18), '+');
-  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), h('span.row', playersCount, addBotBtn)), teamTools, playersGrid);
+  // kick mode: while it is on, a click on a player removes them (bots) or signs them out (people)
+  let kickMode = false;
+  const kickBtn = h('button.btn.ghost.small.kick-mode', {
+    title: t('lobby.kickModeHint'), 'aria-label': t('lobby.kickModeHint'), 'aria-pressed': 'false',
+    onclick: () => { audio.click(); setKickMode(!kickMode); },
+  }, emojiImg('🦶', 18));
+  function setKickMode(on: boolean) {
+    kickMode = on;
+    kickBtn.classList.toggle('red', on);
+    kickBtn.classList.toggle('ghost', !on);
+    kickBtn.setAttribute('aria-pressed', String(on));
+    playersPanel.classList.toggle('kicking', on);
+  }
+  function kickPlayer(p: RoomPlayer) {
+    audio.click();
+    api.send(p.bot ? { t: 'removeBot', id: p.id } : { t: 'kick', id: p.id });
+  }
+  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), h('span.row', playersCount, addBotBtn, kickBtn)), teamTools, playersGrid);
 
   // ----------------------------------------------------- middle, step 1: pick a game
   const picker = h('div.game-picker');
   const nextHint = h('div.muted');
   const nextBtn = h('button.btn.big.yellow', { onclick: () => setStep('setup') }, t('lobby.next'), emojiImg('▶️', 28));
   const pickPanel = h('div.panel.game-panel.pick-panel',
-    h('h3', t('lobby.chooseGame')),
     picker,
     h('div.start-row', nextHint, nextBtn));
 
@@ -118,13 +133,13 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     if (p.watching) a.append(h('div.watch-badge', { title: t('lobby.watching') }, emojiImg('👀', 20)));
     // the selected game needs motion sensors this phone doesn't have (or hasn't allowed yet)
     if (lacksMotion(p)) a.append(h('div.motion-badge', { title: t('lobby.noMotion') }, emojiImg(p.motion === 'ask' ? '📱' : '📵', 20)));
-    if (p.bot) {
-      a.classList.add('bot');
-      a.append(h('button.bot-remove', {
-        title: t('lobby.removeBot'),
-        onclick: (e: Event) => { e.stopPropagation(); audio.click(); api.send({ t: 'removeBot', id: p.id }); },
-      }, '✕'));
-    }
+    if (p.bot) a.classList.add('bot');
+    // kick mode: a click kicks (in capture, so it wins over the team click)
+    a.addEventListener('click', (e) => {
+      if (!kickMode) return;
+      e.stopImmediatePropagation();
+      kickPlayer(p);
+    }, { capture: true });
     return a;
   }
 

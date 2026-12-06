@@ -77,19 +77,23 @@ h1, h2, h3, h4 { font-family: var(--title); font-weight: normal; margin: 0 0 .6e
 .grow { flex: 1; }
 .wrap { flex-wrap: wrap; }
 
-/* stepped pixel border */
+/* stepped pixel border, "16 bit": a finer outline and a two-step bevel (light top left, shade
+   bottom right) instead of one chunky 8-bit frame */
 .panel, .btn, .input, .chip, .toast, .card {
   --bc: var(--line);
+  --bw: max(2px, calc(var(--px) * .75));
   box-shadow:
-    0 calc(var(--px) * -1) 0 0 var(--bc),
-    0 var(--px) 0 0 var(--bc),
-    calc(var(--px) * -1) 0 0 0 var(--bc),
-    var(--px) 0 0 0 var(--bc),
-    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 rgba(0, 0, 0, .28),
-    inset var(--px) var(--px) 0 0 rgba(255, 255, 255, .12);
+    0 calc(var(--bw) * -1) 0 0 var(--bc),
+    0 var(--bw) 0 0 var(--bc),
+    calc(var(--bw) * -1) 0 0 0 var(--bc),
+    var(--bw) 0 0 0 var(--bc),
+    inset calc(var(--bw) * -1) calc(var(--bw) * -1) 0 0 rgba(0, 0, 0, .3),
+    inset var(--bw) var(--bw) 0 0 rgba(255, 255, 255, .18),
+    inset calc(var(--bw) * -2) calc(var(--bw) * -2) 0 0 rgba(0, 0, 0, .1),
+    inset calc(var(--bw) * 2) calc(var(--bw) * 2) 0 0 rgba(255, 255, 255, .05);
   margin: var(--px);
 }
-.panel { background: var(--panel); padding: calc(var(--px) * 5); }
+.panel { background: var(--panel); background-image: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(0, 0, 0, .1)); padding: calc(var(--px) * 5); }
 .panel.dark { background: var(--line); }
 .card { background: var(--panel2); padding: calc(var(--px) * 3); }
 

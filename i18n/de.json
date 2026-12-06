@@ -41,7 +41,6 @@
   },
   "lobby": {
     "join": "Mitspielen!",
-    "joinHint": "QR-Code scannen oder Adresse öffnen",
     "code": "Raum-Code",
     "players": "Spieler",
     "noPlayers": "Noch niemand da… zückt eure Handys!",
@@ -75,7 +74,7 @@
     "vip": "VIP – steuert per Handy",
     "watching": "schaut nur zu",
     "addBotHint": "Bot hinzufügen – zum Ausprobieren der Spiele",
-    "removeBot": "Bot entfernen",
+    "kickModeHint": "Rauswerfen: an – ein Klick auf einen Spieler wirft ihn aus der Lobby (Bots verschwinden, Handys werden abgemeldet)",
     "audience": "Zuschauer",
     "playerRange": "{min}–{max} Spieler",
     "close": "Lobby schließen",

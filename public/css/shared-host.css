@@ -1,7 +1,7 @@
 /* ================================================ TV: teams, VIP, audience + shared game widgets */
 
 /* lobby: compact game grid (icon + name), the selected game's tagline below */
-.game-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5vh .5vw; margin-bottom: .6vh; }
+.game-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4vh .8vw; margin-bottom: .6vh; }
 .game-card { flex-direction: column; justify-content: center; gap: .4vh; min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; padding: calc(var(--px) * 1.5) calc(var(--px) * 1); text-align: center; }
 /* .ginfo spans the card (a centred flex column would size it to its longest word and spill over the border);
    long names/taglines wrap and hyphenate, a lone over-long word breaks rather than leaving the tile */
@@ -30,9 +30,11 @@
 .avatar .watch-badge { position: absolute; top: -.6vh; left: -.4vw; }
 .avatar .motion-badge { position: absolute; top: -.6vh; right: -.4vw; animation: blink 1.2s steps(2) infinite; }
 .avatar.watching { opacity: .55; }
-/* lobby bots: ✕ removes one */
-.avatar .bot-remove { position: absolute; top: -.6vh; left: -.4vw; width: 1.6em; height: 1.6em; padding: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--panel); color: var(--muted); font: inherit; font-size: .8rem; line-height: 1; cursor: pointer; }
-.avatar .bot-remove:hover, .avatar .bot-remove:focus-visible { color: var(--text); border-color: currentColor; }
+/* lobby kick mode (🦶): every player can be clicked away */
+.players-panel.kicking .avatar { cursor: pointer; }
+.players-panel.kicking .avatar .avatar-body { animation: kick-wobble .5s steps(2) infinite; }
+.players-panel.kicking .avatar:hover .avatar-body { filter: drop-shadow(0 0 0 var(--red)) brightness(.8) sepia(1) hue-rotate(-50deg) saturate(4); }
+@keyframes kick-wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 .players-panel h3 .row { gap: .6em; align-items: center; }
 
 /* admin: VIP */

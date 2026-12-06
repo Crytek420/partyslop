@@ -149,8 +149,8 @@ export async function cutoutEditor(file: Blob): Promise<Blob | null> {
       ctx.clearRect(0, 0, 64, 64);
       ctx.fillStyle = '#3e2d72';
       ctx.fillRect(0, 0, 64, 64);
-      // pixelated preview: draw at 20px, then scale up
-      const small = renderOut(20);
+      // pixelated preview: draw at 40px (the head is 40 art pixels), then scale up
+      const small = renderOut(40);
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(small, 0, 0, 64, 64);
     }

@@ -391,9 +391,10 @@ Maps are drawn from [Natural Earth](https://www.naturalearthdata.com/) country b
 ## Own shop items
 
 Put PNG images (transparent background) into `/content/shop/hut/`, `frisur/`, `brille/`, `kleidung/`,
-`umhang/` or `schuhe/`. They are scaled down to pixel size on start (hats max. 24×10, glasses 18×6,
-outfits 18×15 (drawn over the torso), capes 26×24, boots 9×6 avatar pixels – one image pixel is one avatar pixel, so draw them that small for crisp
-results) and appear in every profile's shop. The file name is the item name. Boots are drawn for
+`umhang/` or `schuhe/`. They are scaled down to pixel size on start (hats max. 48×20, hair 56×44,
+glasses 36×12, outfits 36×30 (drawn over the torso), capes 52×48, boots 18×12 art pixels – one image
+pixel is one art pixel of the 16-bit avatar (head 40×40, torso 24×28), so draw them that small for
+crisp results) and appear in every profile's shop. The file name is the item name. Boots are drawn for
 the left foot (toe pointing left) and mirrored for the right one. Built-in items are pixel art in
 [`shared/items.ts`](shared/items.ts).
 

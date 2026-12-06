@@ -77,13 +77,16 @@ export function outline(ctx: CanvasRenderingContext2D, w: number, h: number) {
 }
 
 // ----------------------------------------------------------------- avatar
+// Layout is measured in "logical" pixels (AVATAR_W × AVATAR_H, `scale` = CSS px per logical
+// pixel). The art itself is drawn on a twice as fine grid ("16 bit"): one art pixel is half a
+// logical pixel. Poses, item anchors and item art (shared/items.ts) all use art pixels.
 
 const W = 28;
 const H = 44;
 const PAD = 1;
 /** Room above the head for hats */
 const TOP = 7;
-/** Internal resolution: every logical avatar pixel is K×K canvas pixels (faces & outlines use the finer grid). */
+/** Internal resolution: every logical avatar pixel is K×K canvas pixels (= 2×2 art pixels). */
 const K = 2;
 /** Extra room left/right for wide builds and arms */
 const SIDE = 2;
@@ -93,128 +96,172 @@ export const AVATAR_W = W + OX * 2;
 export const AVATAR_H = H + PAD * 2 + TOP;
 /** y of the head's top edge (logical pixels) in the avatar canvas, for things placed on the head */
 export const HEAD_Y = PAD + TOP;
+/** the body grid in art pixels */
+const FW = W * 2;
+const FOX = OX * 2;
+const FOY = (PAD + TOP) * 2;
 
-const mirror = (x: number, w: number) => W - x - w;
+const mirror = (x: number, w: number) => FW - x - w;
 const both = (r: Rect, x: number, y: number, w: number, hh: number, c: string) => {
   r(x, y, w, hh, c);
   r(mirror(x, w), y, w, hh, c);
 };
+type Box = [number, number, number, number];
+const bothBox = (x: number, y: number, w: number, hh: number): Box[] => [[x, y, w, hh], [mirror(x, w), y, w, hh]];
 
 /**
- * Poses (= emotions) for the pixel body. Head is 20x20, torso 12x14, legs 4 wide.
- * Each pose defines head/torso offsets, how arms & legs are drawn and where the feet are
- * (left edge x, bottom y – for boots).
+ * Poses (= emotions) for the body, in art pixels. Head is 40×40, torso 24×28, legs 8 wide, arms 6.
+ * Each pose defines head/torso offsets, how arms & legs are drawn, the hands (x, y, w, h) and where
+ * the feet are (left edge x, bottom y – for shoes and boots).
  */
 interface PoseDef {
-  /** head and torso offsets (logical pixels) */
   head: [number, number];
   torso: [number, number];
   arms(r: Rect, c: string): void;
   legs(r: Rect, c: string): void;
-  /** left edge x, bottom y of each foot (for boots) */
+  hands: Box[];
+  /** hands drawn over the head (a hand on the chin) */
+  handsOver?: Box[];
   feet: [number, number][];
 }
 
 const POSES: Record<Pose, PoseDef> = {
   idle: {
-    head: [4, 0],
-    torso: [8, 20],
-    arms: (r, c) => both(r, 4, 21, 3, 11, c),
-    legs: (r, c) => both(r, 9, 34, 4, 10, c),
-    feet: [[9, 44], [15, 44]],
+    head: [8, 0],
+    torso: [16, 40],
+    arms: (r, c) => both(r, 8, 42, 6, 20, c),
+    hands: bothBox(8, 60, 6, 6),
+    legs: (r, c) => both(r, 18, 68, 8, 20, c),
+    feet: [[18, 88], [30, 88]],
   },
   happy: {
-    head: [4, 0],
-    torso: [8, 20],
+    head: [8, 0],
+    torso: [16, 40],
     arms: (r, c) => {
-      both(r, 4, 20, 3, 3, c);
-      both(r, 2, 16, 3, 5, c);
-      both(r, 0, 10, 3, 7, c);
+      both(r, 9, 40, 6, 6, c);
+      both(r, 5, 31, 6, 11, c);
+      both(r, 1, 21, 6, 12, c);
     },
+    hands: bothBox(1, 15, 6, 7),
     legs: (r, c) => {
-      both(r, 8, 34, 4, 7, c);
-      both(r, 6, 40, 5, 3, c);
+      both(r, 17, 68, 8, 13, c);
+      both(r, 13, 79, 9, 7, c);
     },
-    feet: [[6, 43], [17, 43]],
+    feet: [[13, 86], [34, 86]],
   },
   proud: {
-    head: [4, 0],
-    torso: [8, 20],
+    head: [8, 0],
+    torso: [16, 40],
+    // fists on the hips
     arms: (r, c) => {
-      both(r, 4, 21, 3, 3, c);
-      both(r, 2, 23, 3, 5, c);
-      both(r, 3, 28, 3, 2, c);
-      both(r, 5, 29, 3, 2, c);
+      both(r, 8, 42, 6, 6, c);
+      both(r, 4, 46, 6, 10, c);
+      both(r, 6, 55, 6, 4, c);
     },
-    legs: (r, c) => both(r, 8, 34, 4, 10, c),
-    feet: [[8, 44], [16, 44]],
+    hands: bothBox(11, 54, 6, 6),
+    legs: (r, c) => both(r, 16, 68, 8, 20, c),
+    feet: [[16, 88], [32, 88]],
   },
   laughing: {
-    head: [4, 1],
-    torso: [8, 21],
+    head: [8, 2],
+    torso: [16, 42],
     // holding the belly
     arms: (r, c) => {
-      both(r, 4, 22, 3, 6, c);
-      both(r, 6, 27, 4, 3, c);
+      both(r, 8, 44, 6, 12, c);
+      both(r, 11, 53, 7, 6, c);
     },
-    legs: (r, c) => both(r, 9, 35, 4, 9, c),
-    feet: [[9, 44], [15, 44]],
+    hands: bothBox(17, 52, 6, 6),
+    legs: (r, c) => both(r, 18, 70, 8, 18, c),
+    feet: [[18, 88], [30, 88]],
   },
   thinking: {
-    head: [4, 0],
-    torso: [8, 20],
+    head: [8, 0],
+    torso: [16, 40],
     // one hand on the chin, the other one hangs down
     arms: (r, c) => {
-      r(4, 21, 3, 6, c);
-      r(6, 18, 3, 4, c);
-      r(mirror(4, 3), 21, 3, 11, c);
+      r(8, 42, 6, 12, c);
+      r(11, 40, 6, 6, c);
+      r(mirror(8, 6), 42, 6, 20, c);
     },
-    legs: (r, c) => both(r, 9, 34, 4, 10, c),
-    feet: [[9, 44], [15, 44]],
+    hands: [[mirror(8, 6), 60, 6, 6]],
+    handsOver: [[14, 35, 7, 6]],
+    legs: (r, c) => both(r, 18, 68, 8, 20, c),
+    feet: [[18, 88], [30, 88]],
   },
   surprised: {
-    head: [4, 0],
-    torso: [8, 20],
+    head: [8, 0],
+    torso: [16, 40],
     arms: (r, c) => {
-      both(r, 3, 20, 4, 3, c);
-      both(r, 1, 14, 3, 7, c);
+      both(r, 7, 40, 8, 6, c);
+      both(r, 3, 28, 6, 14, c);
     },
-    legs: (r, c) => both(r, 10, 34, 4, 10, c),
-    feet: [[10, 44], [14, 44]],
+    hands: bothBox(3, 22, 6, 7),
+    legs: (r, c) => both(r, 20, 68, 8, 20, c),
+    feet: [[20, 88], [28, 88]],
   },
   angry: {
-    head: [4, 1],
-    torso: [8, 21],
+    head: [8, 2],
+    torso: [16, 42],
     // fists out, wide stance
     arms: (r, c) => {
-      both(r, 3, 22, 4, 5, c);
-      both(r, 1, 26, 4, 4, c);
+      both(r, 7, 44, 7, 10, c);
+      both(r, 3, 52, 7, 6, c);
     },
+    hands: bothBox(2, 56, 8, 7),
     legs: (r, c) => {
-      both(r, 8, 35, 4, 5, c);
-      both(r, 6, 39, 4, 5, c);
+      both(r, 16, 70, 8, 10, c);
+      both(r, 12, 78, 8, 10, c);
     },
-    feet: [[6, 44], [18, 44]],
+    feet: [[12, 88], [36, 88]],
   },
   disappointed: {
-    head: [5, 2],
-    torso: [8, 21],
-    arms: (r, c) => both(r, 4, 23, 3, 11, c),
-    legs: (r, c) => both(r, 9, 35, 4, 9, c),
-    feet: [[9, 44], [15, 44]],
+    head: [10, 4],
+    torso: [16, 42],
+    arms: (r, c) => both(r, 8, 46, 6, 20, c),
+    hands: bothBox(8, 64, 6, 5),
+    legs: (r, c) => both(r, 18, 70, 8, 18, c),
+    feet: [[18, 88], [30, 88]],
   },
   sad: {
-    head: [4, 4],
-    torso: [8, 23],
-    arms: (r, c) => both(r, 4, 25, 3, 10, c),
-    legs: (r, c) => both(r, 9, 36, 3, 8, c),
-    feet: [[9, 44], [16, 44]],
+    head: [8, 8],
+    torso: [16, 46],
+    arms: (r, c) => both(r, 8, 50, 6, 18, c),
+    hands: bothBox(8, 66, 6, 5),
+    legs: (r, c) => both(r, 18, 72, 8, 16, c),
+    feet: [[18, 88], [30, 88]],
   },
 };
 export const POSE_NAMES = Object.keys(POSES) as Pose[];
 /** Emotions a player can upload an own selfie for (idle = the normal profile picture). */
 export { FACE_EMOTIONS };
 const FACE_OF_POSE: Partial<Record<Pose, FaceEmotion>> = { disappointed: 'sad' };
+
+/**
+ * Light from the top left: pixels at the top edge of a shape get lighter, at the bottom edge
+ * darker (two bands of `s` canvas pixels = one art pixel each). Only edges next to transparency.
+ */
+export function bevel(ctx: CanvasRenderingContext2D, w: number, h: number, s = 1, hi = 0.3, lo = 0.28) {
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  const src = new Uint8ClampedArray(d);
+  const a = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : src[(y * w + x) * 4 + 3]);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (src[i + 3] < 128) continue;
+      let f = 0;
+      if (a(x, y - s) < 128) f += hi;
+      else if (a(x, y - 2 * s) < 128) f += hi / 2.5;
+      if (a(x, y + s) < 128) f -= lo;
+      else if (a(x, y + 2 * s) < 128) f -= lo / 2.5;
+      if (a(x - s, y) < 128) f += hi / 2.5;
+      if (a(x + s, y) < 128) f -= lo / 2;
+      if (!f) continue;
+      for (let c = 0; c < 3; c++) d[i + c] = f > 0 ? src[i + c] + (255 - src[i + c]) * f : src[i + c] * (1 + f);
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
 
 // 8x11 question mark for the mystery head (logical pixels)
 const QMARK = [
@@ -232,38 +279,45 @@ const QMARK = [
 ];
 
 /**
- * Pixel faces per emotion, drawn on a 40×40 grid (twice the head's logical resolution).
- * f(x, y, w, h, color) fills fine pixels.
+ * Pixel faces per emotion, drawn on the head's 40×40 art grid.
+ * f(x, y, w, h, color) fills art pixels.
  */
 type FaceArt = (f: Rect, ink: string, cheek: string, mouth: string, white: string) => void;
+/** an eye with a glint */
+const eye = (f: Rect, x: number, y: number, w: number, hh: number, ink: string, white: string) => {
+  f(x, y, w, hh, ink);
+  f(x + 1, y + 1, 2, 2, white);
+};
 const FACES: Record<Pose, FaceArt> = {
-  idle(f, ink, cheek) {
-    f(12, 16, 4, 6, ink); f(24, 16, 4, 6, ink);
-    f(6, 24, 4, 2, cheek); f(30, 24, 4, 2, cheek);
+  idle(f, ink, cheek, mouth, white) {
+    eye(f, 12, 15, 5, 7, ink, white); eye(f, 23, 15, 5, 7, ink, white);
+    f(17, 27, 6, 2, ink); f(16, 26, 1, 1, ink); f(23, 26, 1, 1, ink);
+    f(6, 24, 5, 2, cheek); f(29, 24, 5, 2, cheek);
   },
   happy(f, ink, cheek) {
     // ^ ^ eyes and a smile
-    for (const x of [11, 23]) { f(x, 18, 2, 2, ink); f(x + 2, 16, 2, 2, ink); f(x + 4, 18, 2, 2, ink); }
-    f(14, 26, 2, 2, ink); f(16, 28, 8, 2, ink); f(24, 26, 2, 2, ink);
-    f(6, 24, 4, 2, cheek); f(30, 24, 4, 2, cheek);
+    for (const x of [11, 23]) { f(x, 19, 2, 2, ink); f(x + 1, 17, 2, 2, ink); f(x + 3, 16, 1, 1, ink); f(x + 3, 15, 2, 1, ink); f(x + 4, 16, 2, 2, ink); f(x + 5, 18, 2, 2, ink); }
+    f(14, 26, 2, 2, ink); f(15, 28, 10, 2, ink); f(24, 26, 2, 2, ink); f(16, 30, 8, 1, ink);
+    f(6, 23, 5, 3, cheek); f(29, 23, 5, 3, cheek);
   },
   laughing(f, ink, cheek, mouth) {
     // > < eyes, wide open mouth
     f(11, 15, 2, 2, ink); f(13, 17, 2, 2, ink); f(11, 19, 2, 2, ink);
     f(27, 15, 2, 2, ink); f(25, 17, 2, 2, ink); f(27, 19, 2, 2, ink);
-    f(14, 24, 12, 8, ink); f(16, 28, 8, 4, mouth);
-    f(6, 22, 4, 2, cheek); f(30, 22, 4, 2, cheek);
+    f(14, 24, 12, 9, ink); f(15, 25, 10, 2, '#ffffff'); f(16, 29, 8, 4, mouth);
+    f(6, 22, 5, 3, cheek); f(29, 22, 5, 3, cheek);
   },
   proud(f, ink, cheek) {
     // half closed eyes, smirk
-    f(11, 18, 6, 2, ink); f(23, 18, 6, 2, ink);
-    f(11, 16, 6, 1, ink); f(23, 16, 6, 1, ink);
+    f(11, 18, 6, 3, ink); f(23, 18, 6, 3, ink);
+    f(10, 16, 8, 1, ink); f(22, 16, 8, 1, ink);
     f(18, 28, 8, 2, ink); f(26, 26, 2, 2, ink);
-    f(6, 24, 4, 2, cheek); f(30, 24, 4, 2, cheek);
+    f(6, 24, 5, 2, cheek); f(29, 24, 5, 2, cheek);
   },
-  thinking(f, ink) {
+  thinking(f, ink, cheek, mouth, white) {
     // eyes looking up, one brow raised, small mouth to the side
     f(13, 13, 4, 5, ink); f(25, 13, 4, 5, ink);
+    f(14, 13, 2, 1, white); f(26, 13, 2, 1, white);
     f(22, 9, 7, 2, ink); f(11, 11, 6, 2, ink);
     f(21, 28, 6, 2, ink);
   },
@@ -272,11 +326,12 @@ const FACES: Record<Pose, FaceArt> = {
     f(12, 14, 2, 2, white); f(24, 14, 2, 2, white);
     f(17, 25, 6, 7, ink); f(18, 26, 4, 5, mouth);
   },
-  angry(f, ink, cheek) {
+  angry(f, ink, cheek, mouth, white) {
     // slanted brows, frown, red cheeks
     f(10, 11, 3, 2, ink); f(13, 13, 3, 2, ink);
     f(27, 11, 3, 2, ink); f(24, 13, 3, 2, ink);
-    f(12, 17, 4, 4, ink); f(24, 17, 4, 4, ink);
+    f(12, 16, 4, 5, ink); f(24, 16, 4, 5, ink);
+    f(13, 17, 1, 1, white); f(25, 17, 1, 1, white);
     f(16, 28, 8, 2, ink); f(14, 30, 2, 2, ink); f(24, 30, 2, 2, ink);
     f(5, 23, 5, 3, '#ff4057'); f(30, 23, 5, 3, '#ff4057');
   },
@@ -285,16 +340,20 @@ const FACES: Record<Pose, FaceArt> = {
     f(11, 16, 6, 1, ink); f(23, 16, 6, 1, ink);
     f(16, 28, 8, 2, ink);
   },
-  sad(f, ink) {
+  sad(f, ink, cheek, mouth, white) {
     f(10, 13, 3, 2, ink); f(13, 11, 3, 2, ink);
     f(27, 13, 3, 2, ink); f(24, 11, 3, 2, ink);
-    f(12, 17, 4, 5, ink); f(24, 17, 4, 5, ink);
+    eye(f, 12, 16, 4, 6, ink, white); eye(f, 24, 16, 4, 6, ink, white);
     f(16, 28, 8, 2, ink); f(14, 30, 2, 2, ink); f(24, 30, 2, 2, ink);
   },
 };
 
+/** Per row from the top: how many art pixels the head's corners are rounded off. */
+const HEAD_ROUND = [6, 4, 3, 2, 1, 1];
+
 /**
- * Draws a 20x20 rounded head onto a new canvas (k = canvas pixels per logical pixel).
+ * Draws the 40×40 (art pixels) rounded head onto a new canvas (k = canvas pixels per logical
+ * pixel, i.e. k/2 per art pixel).
  * head: 'face' (selfie or pixel face for the emotion) | 'mystery' (question mark).
  * k > 2 pixelates a photo on a 10*k grid (used for the "Wer bin ich?" faces).
  */
@@ -305,27 +364,25 @@ function drawHead(color: string, faceImg: Img | null, k = K, head: HeadKind = 'f
   c.width = 20 * k;
   c.height = 20 * k;
   const ctx = c.getContext('2d')!;
-  const px = (x: number, y: number, w: number, hh: number) => ctx.fillRect(x * k, y * k, w * k, hh * k);
+  const s = k / 2;
+  const f: Rect = (x, y, w, hh, col) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(Math.round(x * s), Math.round(y * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(hh * s)));
+  };
   // a custom face image is shown as-is (its own shape/transparency), without the square head
   const custom = facing === 'front' && !!faceImg && head !== 'mystery';
+  const skin = shade(color, 0.55);
   if (facing === 'back') {
     // the back of the head: no face, no selfie – a little shade at the neck and the ears
-    ctx.fillStyle = shade(color, 0.55);
-    px(0, 0, 20, 20);
-    ctx.fillStyle = shade(color, 0.4);
-    px(2, 17, 16, 3);
-    px(0, 8, 1, 4);
-    px(19, 8, 1, 4);
+    f(0, 0, 40, 40, skin);
+    f(4, 33, 32, 7, shade(color, 0.42));
+    f(0, 16, 2, 9, shade(color, 0.4));
+    f(38, 16, 2, 9, shade(color, 0.4));
   } else {
-    if (!custom) {
-      ctx.fillStyle = shade(color, 0.55);
-      px(0, 0, 20, 20);
-    }
+    if (!custom) f(0, 0, 40, 40, skin);
     if (head === 'mystery') {
-      ctx.fillStyle = shade(color, -0.2);
-      px(0, 0, 20, 20);
-      ctx.fillStyle = '#ffd23f';
-      QMARK.forEach((row, y) => [...row].forEach((ch, x) => ch === 'X' && px(6 + x, 4 + y, 1, 1)));
+      f(0, 0, 40, 40, shade(color, -0.2));
+      QMARK.forEach((row, y) => [...row].forEach((ch, x) => ch === 'X' && f(12 + x * 2, 8 + y * 2, 2, 2, '#ffd23f')));
     } else if (faceImg && k > 2) {
       // high-res head (mystery figure reveal): pixelate the photo to 10*k px, then scale up 2x
       const t = document.createElement('canvas');
@@ -342,31 +399,34 @@ function drawHead(color: string, faceImg: Img | null, k = K, head: HeadKind = 'f
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(faceImg, 0, 0, 20 * k, 20 * k);
     } else {
-      // pixel face on the fine 40×40 grid
-      const s = k / 2;
-      const f: Rect = (x, y, w, hh, col) => {
-        ctx.fillStyle = col;
-        ctx.fillRect(Math.round(x * s), Math.round(y * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(hh * s)));
-      };
+      // ears, a little nose shadow, then the face
+      f(0, 18, 1, 6, shade(color, 0.35));
+      f(39, 18, 1, 6, shade(color, 0.35));
       (FACES[emotion] || FACES.idle)(f, shade(color, -0.75), shade(color, 0.2), '#ff7aa8', '#ffffff');
     }
   }
   if (custom) return c;
   // rounded corners
-  for (const [x, y] of [[0, 0], [1, 0], [0, 1], [19, 0], [18, 0], [19, 1], [0, 19], [1, 19], [0, 18], [19, 19], [18, 19], [19, 18]]) ctx.clearRect(x * k, y * k, k, k);
+  HEAD_ROUND.forEach((n, y) => {
+    for (const yy of [y, 39 - y]) {
+      ctx.clearRect(0, Math.round(yy * s), Math.round(n * s), Math.max(1, Math.round(s)));
+      ctx.clearRect(Math.round((40 - n) * s), Math.round(yy * s), Math.round(n * s), Math.max(1, Math.round(s)));
+    }
+  });
+  if (!faceImg || head === 'mystery') bevel(ctx, c.width, c.height, Math.max(1, Math.round(s)), 0.32, 0.2);
   return c;
 }
 
 // -------------------------------------------------------------- accessories
 
 /**
- * Body builds: `side` widens/narrows the torso on each side (arms move along), `leg` the legs.
- * normal = torso 12 wide, slim = 8, fat = 18.
+ * Body builds (art pixels): `side` widens/narrows the torso on each side (arms move along), `leg`
+ * the legs. normal = torso 24 wide, slim = 16, fat = 36.
  */
-const BUILD: Record<Build, { side: number; leg: number }> = { slim: { side: -2, leg: -1 }, normal: { side: 0, leg: 0 }, fat: { side: 3, leg: 1 } };
+const BUILD: Record<Build, { side: number; leg: number }> = { slim: { side: -4, leg: -2 }, normal: { side: 0, leg: 0 }, fat: { side: 6, leg: 2 } };
 
 const artCache = new Map<string, HTMLCanvasElement>();
-/** Renders item pixel art (1 canvas pixel per logical pixel), with the player color for 'C'/'D'. */
+/** Renders item art (1 canvas pixel per art pixel), with the player color for 'C'/'D'/'E'. */
 function artCanvas(item: Item, color: string, width: number | null = null, facing: Facing = 'front'): HTMLCanvasElement | null {
   const key = `${item.id}|${color}|${width}|${facing}`;
   if (artCache.has(key)) return artCache.get(key)!;
@@ -376,17 +436,19 @@ function artCanvas(item: Item, color: string, width: number | null = null, facin
   // outfits are generated for the torso width of the body build
   const rows = (width && art.torso ? art.torso(width) : art.rows) || [];
   const c = document.createElement('canvas');
-  c.width = Math.max(...rows.map((r) => r.length));
-  c.height = rows.length;
+  c.width = Math.max(1, ...rows.map((r) => r.length));
+  c.height = Math.max(1, rows.length);
   const ctx = c.getContext('2d')!;
-  const resolve = (v: string | undefined) => (v === 'C' ? color : v === 'D' ? shade(color, -0.35) : v);
+  const resolve = (v: string | undefined) => (v === 'C' ? color : v === 'D' ? shade(color, -0.35) : v === 'E' ? shade(color, 0.3) : v);
   rows.forEach((row, y) => [...row].forEach((ch, x) => {
     if (ch === '.') return;
-    const col = ch === 'C' || ch === 'D' ? resolve(ch) : resolve(art.colors[ch]);
+    const col = ch === 'C' || ch === 'D' || ch === 'E' ? resolve(ch) : resolve(art.colors[ch]);
     if (!col) return;
     ctx.fillStyle = col;
     ctx.fillRect(x, y, 1, 1);
   }));
+  // outfits are shaded together with the body
+  if (!art.flat && !art.torso) bevel(ctx, c.width, c.height, 1, 0.22, 0.25);
   artCache.set(key, c);
   return c;
 }
@@ -439,89 +501,117 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
   const ctx = canvas.getContext('2d')!;
   ctx.imageSmoothingEnabled = false;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // the body is painted on its own layer and shaded as a whole
+  const layer = document.createElement('canvas');
+  layer.width = canvas.width;
+  layer.height = canvas.height;
+  const bctx = layer.getContext('2d')!;
+  bctx.imageSmoothingEnabled = false;
+  const s = k / 2;
   const P = POSES[pose] || POSES.idle;
-  const OY = PAD + TOP;
-  const r: Rect = (x, y, w, hh, c) => {
-    ctx.fillStyle = c;
-    ctx.fillRect((x + OX) * k, (y + OY) * k, w * k, hh * k);
+  const rectOn = (c2: CanvasRenderingContext2D): Rect => (x, y, w, hh, c) => {
+    c2.fillStyle = c;
+    c2.fillRect((x + FOX) * s, (y + FOY) * s, w * s, hh * s);
   };
+  const r = rectOn(bctx);
   const B = BUILD[build] || BUILD.normal;
-  const leftSide = (x: number, w: number) => x + w / 2 < W / 2;
+  const leftSide = (x: number, w: number) => x + w / 2 < FW / 2;
   // arms move out (fat) or in (slim) with the torso, legs get wider or thinner
   const back = facing === 'back';
   // from behind left and right swap (only the arms differ between the sides, e.g. "thinking")
-  const rArm: Rect = (x, y, w, hh, c) => {
+  const armOn = (rr: Rect): Rect => (x, y, w, hh, c) => {
     const mx = back ? mirror(x, w) : x;
-    r(mx + (leftSide(mx, w) ? -B.side : B.side), y, w, hh, c);
+    rr(mx + (leftSide(mx, w) ? -B.side : B.side), y, w, hh, c);
   };
+  const rArm = armOn(r);
   const rLeg: Rect = (x, y, w, hh, c) => (leftSide(x, w) ? r(x - B.leg, y, w + B.leg, hh, c) : r(x, y, w + B.leg, hh, c));
-  const put = (img: Img, x: number, y: number, flip = false) => {
+  const put = (c2: CanvasRenderingContext2D, img: Img, x: number, y: number, flip = false) => {
     const w = img.width;
     const hh = img.height;
     if (!flip) {
-      ctx.drawImage(img, (x + OX) * k, (y + OY) * k, w * k, hh * k);
+      c2.drawImage(img, (x + FOX) * s, (y + FOY) * s, w * s, hh * s);
       return;
     }
-    ctx.save();
-    ctx.translate((x + OX + w) * k, (y + OY) * k);
-    ctx.scale(-1, 1);
-    ctx.drawImage(img, 0, 0, w * k, hh * k);
-    ctx.restore();
+    c2.save();
+    c2.translate((x + FOX + w) * s, (y + FOY) * s);
+    c2.scale(-1, 1);
+    c2.drawImage(img, 0, 0, w * s, hh * s);
+    c2.restore();
   };
   const [hx, hy] = P.head;
   const [tx0, ty] = P.torso;
-  const tw = 12 + 2 * B.side;
+  const tw = 24 + 2 * B.side;
   const tx = tx0 - B.side;
   const outfit = gear.outfit?.item;
   const cape = () => {
     if (!gear.cape?.img) return;
     const { img, item } = gear.cape;
-    put(img, tx + Math.floor((tw - img.width) / 2), ty + (item.y ?? -1));
+    put(ctx, img, tx + Math.floor((tw - img.width) / 2), ty + (item.y ?? -2));
   };
   // the cape hangs behind the body – seen from behind it covers it
   if (!back) cape();
   const dark = shade(color, -0.35);
   P.legs(rLeg, outfit?.legs || dark);
-  if (gear.boots?.img) {
-    const { img, item } = gear.boots;
-    const dx = item.dx ?? -Math.floor((img.width - 4) / 2);
-    const [[lx, ly], [rx]] = P.feet;
-    put(img, lx - B.leg + dx, ly - img.height);
-    put(img, rx + 4 + B.leg - img.width - dx, ly - img.height, true);
+  // plain shoes (boots are drawn over the shaded body)
+  if (!gear.boots?.img) {
+    const shoe = shade(color, -0.62);
+    const [[lx, ly], [rx, ry]] = P.feet;
+    r(lx - B.leg - 1, ly - 4, 9 + B.leg, 4, shoe);
+    r(rx, ry - 4, 9 + B.leg, 4, shoe);
   }
-  r(tx, ty, tw, 14, color);
+  // the torso with rounded shoulders
+  r(tx + 2, ty, tw - 4, 1, color);
+  r(tx + 1, ty + 1, tw - 2, 1, color);
+  r(tx, ty + 2, tw, 26, color);
   const torsoArt = outfit && (back ? outfit.back : outfit.art)?.torso;
   if (outfit) {
     if (torsoArt) {
       // built-in outfit: generated for this torso width (+ wrap columns when it replaces the arms)
       const wrap = outfit.wrap || 0;
       const img = artCanvas(outfit as Item, color, tw + 2 * wrap, facing);
-      if (img) put(img, tx - wrap, ty);
-    } else if (gear.outfit?.img) put(gear.outfit.img, tx + Math.floor((tw - gear.outfit.img.width) / 2), ty);
+      if (img) put(bctx, img, tx - wrap, ty);
+    } else if (gear.outfit?.img) put(bctx, gear.outfit.img, tx + Math.floor((tw - gear.outfit.img.width) / 2), ty);
   } else if (back) {
     // the spine
-    r(tx + Math.floor(tw / 2), ty + 3, 1, 9, shade(color, -0.1));
+    r(tx + Math.floor(tw / 2), ty + 6, 1, 18, shade(color, -0.12));
   } else {
-    // little belly highlight
-    r(tx + 2, ty + 2, 2, 8, shade(color, 0.25));
+    // shadow under the chin, a belly highlight and a belt line
+    r(tx + 5, ty, tw - 10, 2, shade(color, -0.25));
+    r(tx + 3, ty + 4, 5, 2, shade(color, 0.28));
+    r(tx + 3, ty + 6, 2, 9, shade(color, 0.2));
+    r(tx + 1, ty + 22, tw - 2, 2, shade(color, -0.18));
   }
-  if (!outfit?.noArms) P.arms(rArm, outfit?.arms || shade(color, -0.12));
+  const hand = outfit?.arms ? shade(color, 0.45) : shade(color, 0.3);
+  if (!outfit?.noArms) {
+    P.arms(rArm, outfit?.arms || shade(color, -0.12));
+    for (const [x, y, w, hh] of P.hands) rArm(x, y, w, hh, hand);
+  }
+  bevel(bctx, layer.width, layer.height, Math.max(1, Math.round(s)));
+  ctx.drawImage(layer, 0, 0);
+  if (gear.boots?.img) {
+    const { img, item } = gear.boots;
+    const dx = item.dx ?? -Math.floor((img.width - 8) / 2);
+    const [[lx, ly], [rx]] = P.feet;
+    put(ctx, img, lx - B.leg + dx, ly - img.height);
+    put(ctx, img, rx + 8 + B.leg - img.width - dx, ly - img.height, true);
+  }
   if (back) cape();
-  ctx.drawImage(drawHead(color, back ? null : faceImg, k, head, pose, facing), (hx + OX) * k, (hy + OY) * k);
+  ctx.drawImage(drawHead(color, back ? null : faceImg, k, head, pose, facing), (hx + FOX) * s, (hy + FOY) * s);
+  if (P.handsOver && !outfit?.noArms && !back) for (const [x, y, w, hh] of P.handsOver) armOn(rectOn(ctx))(x, y, w, hh, hand);
   // hair: over the head, under glasses and hats (not on the mystery head)
   if (gear.hair?.img && head !== 'mystery') {
     const { img, item } = gear.hair;
-    put(img, hx + Math.floor((20 - img.width) / 2), hy - img.height + (item.sink ?? 6));
+    put(ctx, img, hx + Math.floor((40 - img.width) / 2), hy - img.height + (item.sink ?? 12));
   }
   if (gear.glasses?.img && head !== 'mystery') {
     const { img, item } = gear.glasses;
-    put(img, hx + Math.floor((20 - img.width) / 2), hy + (item.y ?? 7));
+    put(ctx, img, hx + Math.floor((40 - img.width) / 2), hy + (item.y ?? 14));
   }
   if (gear.hat?.img) {
     const { img, item } = gear.hat;
-    put(img, hx + Math.floor((20 - img.width) / 2), hy - img.height + (item.sink ?? 2));
+    put(ctx, img, hx + Math.floor((40 - img.width) / 2), hy - img.height + (item.sink ?? 4));
   }
-  // a 1-canvas-pixel outline (finer than the logical pixels), thicker for big hd heads
+  // a 1-art-pixel outline
   for (let i = 0; i < Math.max(1, k / 2); i++) outline(ctx, canvas.width, canvas.height);
 }
 
@@ -573,7 +663,7 @@ export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale
   if (pose === 'sad') {
     const P = POSES.sad;
     for (const [dx, delay] of [[5, 0], [14, 0.5]]) {
-      el.append(h('div.tear', { style: { left: `${(P.head[0] + OX + dx) * scale}px`, top: `${(P.head[1] + PAD + TOP + 12) * scale}px`, animationDelay: `${delay}s` } }));
+      el.append(h('div.tear', { style: { left: `${(P.head[0] / 2 + OX + dx) * scale}px`, top: `${(P.head[1] / 2 + PAD + TOP + 12) * scale}px`, animationDelay: `${delay}s` } }));
     }
   }
   if (name) {
@@ -755,35 +845,112 @@ export function emoteImg(emote: Emote | null | undefined, size = 32, cls = ''): 
 
 // ------------------------------------------------------------------ chips
 
-const CHIP_COLORS: [string, string][] = [
-  ['#e8323c', '#ffd0d0'], ['#2f6fe0', '#cfe0ff'], ['#2aa84a', '#d4f5dc'], ['#26222e', '#e8e8e8'], ['#9b3fd6', '#f0d8ff'],
+/** Chip values in units, with their colors (main, stripe). */
+const CHIP_DENOMS: { v: number; main: string; stripe: string }[] = [
+  { v: 1, main: '#e8e4f0', stripe: '#3a7ae0' },
+  { v: 5, main: '#e0303a', stripe: '#ffffff' },
+  { v: 25, main: '#2aa84a', stripe: '#ffffff' },
+  { v: 100, main: '#2a2634', stripe: '#ffd23f' },
+  { v: 500, main: '#8a3fd0', stripe: '#ffe0ff' },
+  { v: 2500, main: '#f0b820', stripe: '#7a3a10' },
+  { v: 10000, main: '#ff7a2a', stripe: '#ffffff' },
+  { v: 50000, main: '#2f6fe0', stripe: '#ffd23f' },
 ];
+/** chip size in art pixels: top ellipse radii (seen from 45° above) and edge thickness */
+const CHIP_RX = 8;
+const CHIP_RY = 4.6;
+const CHIP_TH = 3;
+const MAX_PER_STACK = 8;
+/** more piles are not drawn (the amount is printed next to them anyway) */
+const MAX_PILES = 12;
 
-/** A pixel stack of poker chips; the stack grows with the amount (log scale). */
+/**
+ * How many chips of each value show an amount (in units) – exactly. From the smallest value up,
+ * every value gets up to a pile or two of chips before the rest goes to the next bigger one:
+ * more money means more, and more colorful, piles.
+ */
+function chipCounts(units: number): number[] {
+  const counts = CHIP_DENOMS.map(() => 0);
+  const per = Math.max(3, Math.min(MAX_PER_STACK * 2, Math.round(2 * Math.sqrt(units))));
+  let rest = units;
+  for (let i = 0; i < CHIP_DENOMS.length - 1 && rest > 0; i++) {
+    const d = CHIP_DENOMS[i].v;
+    const r = CHIP_DENOMS[i + 1].v / d;
+    // what the bigger chips can't show, plus whole groups of r while the pile allows it
+    let c = (rest / d) % r;
+    while (c + r <= per && (c + r) * d <= rest) c += r;
+    counts[i] = c;
+    rest -= c * d;
+  }
+  counts[CHIP_DENOMS.length - 1] = rest / CHIP_DENOMS[CHIP_DENOMS.length - 1].v;
+  return counts;
+}
+
+/** Paints one chip with the centre of its top at (cx, cy). */
+function paintChip(ctx: CanvasRenderingContext2D, cx: number, cy: number, main: string, stripe: string) {
+  const px = (x: number, y: number, c: string) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); };
+  const side = shade(main, -0.3);
+  const sideStripe = shade(stripe, -0.2);
+  const inner = shade(main, 0.18);
+  for (let y = Math.floor(cy - CHIP_RY - 1); y <= cy + CHIP_RY + CHIP_TH + 1; y++) {
+    for (let x = Math.floor(cx - CHIP_RX - 1); x <= cx + CHIP_RX + 1; x++) {
+      const nx = (x + 0.5 - cx) / CHIP_RX;
+      const ny = (y + 0.5 - cy) / CHIP_RY;
+      const d = Math.sqrt(nx * nx + ny * ny);
+      if (d <= 1) {
+        const a = Math.atan2(ny, nx);
+        if (d > 0.88 && ny < -0.2) px(x, y, shade(main, 0.35));
+        else if (d > 0.62) px(x, y, Math.floor(((a + Math.PI) / Math.PI) * 4) % 2 ? main : stripe);
+        else if (d > 0.5) px(x, y, side);
+        else px(x, y, inner);
+        continue;
+      }
+      // the edge below the top: inside the ellipse moved down by 1…CHIP_TH
+      let dy = 0;
+      for (let k = 1; k <= CHIP_TH; k++) if (nx * nx + ((y + 0.5 - cy - k) / CHIP_RY) ** 2 <= 1) { dy = k; break; }
+      if (!dy || y + 0.5 < cy) continue;
+      const a = Math.acos(Math.max(-1, Math.min(1, nx)));
+      const isBottom = nx * nx + ((y + 1.5 - cy - CHIP_TH) / CHIP_RY) ** 2 > 1;
+      px(x, y, isBottom ? shade(main, -0.55) : (a % (Math.PI / 3)) < Math.PI / 10 ? sideStripe : side);
+    }
+  }
+}
+
+/**
+ * Poker chips seen from 45° above: an amount is broken down into chips of several values, stacked
+ * in several piles (more money, more piles). `unit` = value of the smallest chip; `scale` = CSS px
+ * per logical pixel (one art pixel is half of that).
+ */
 export function chipStack(amount: number, scale = 3, unit = 50): HTMLCanvasElement {
-  const n = amount <= 0 ? 0 : Math.max(1, Math.min(9, Math.round(Math.log2(amount / unit + 1) * 1.6)));
+  const units = amount <= 0 ? 0 : Math.max(1, Math.round(amount / Math.max(1, unit)));
+  const counts = chipCounts(units);
+  const piles: number[][] = [];
+  for (let i = CHIP_DENOMS.length - 1; i >= 0; i--) {
+    for (let n = counts[i]; n > 0 && piles.length < MAX_PILES; n -= MAX_PER_STACK) piles.push(Array(Math.min(MAX_PER_STACK, n)).fill(i));
+  }
+  // piles in rows of up to 4, the back rows a bit higher and shifted (drawn first)
+  const perRow = piles.length <= 4 ? Math.max(1, piles.length) : piles.length <= 6 ? 3 : piles.length <= 10 ? Math.ceil(piles.length / 2) : 6;
+  const rows = Math.ceil(piles.length / perRow) || 1;
+  const stepX = CHIP_RX * 2 + 2;
+  const rowDy = 11;
+  const w = perRow * stepX + (rows > 1 ? stepX / 2 : 0) + 4;
+  const tallest = Math.max(1, ...piles.map((p) => p.length));
+  const hh = Math.ceil(CHIP_RY * 2 + CHIP_TH + (tallest - 1) * CHIP_TH + (rows - 1) * rowDy + 4);
   const c = document.createElement('canvas');
   c.className = 'px chips';
-  const w = 12;
-  const hh = 4 + n * 2;
   c.width = w;
   c.height = hh;
   const ctx = c.getContext('2d')!;
-  for (let i = 0; i < n; i++) {
-    const [main, stripe] = CHIP_COLORS[i % CHIP_COLORS.length];
-    const y = hh - 4 - i * 2;
-    ctx.fillStyle = main;
-    ctx.fillRect(2, y, 8, 3);
-    ctx.fillRect(1, y + 1, 10, 1);
-    ctx.fillStyle = stripe;
-    ctx.fillRect(3, y + 1, 1, 1);
-    ctx.fillRect(6, y + 1, 1, 1);
-    ctx.fillRect(9, y + 1, 1, 1);
-    ctx.fillStyle = 'rgba(0,0,0,.35)';
-    ctx.fillRect(2, y + 2, 8, 1);
+  for (let row = rows - 1; row >= 0; row--) {
+    const inRow = piles.slice(row * perRow, row * perRow + perRow);
+    inRow.forEach((pile, col) => {
+      const cx = 2 + CHIP_RX + col * stepX + (row % 2 ? stepX / 2 : 0) + (perRow - inRow.length) * stepX / 2;
+      const base = hh - 2 - CHIP_TH - CHIP_RY - (rows - 1 - row) * rowDy;
+      pile.forEach((d, k) => paintChip(ctx, cx, base - k * CHIP_TH, CHIP_DENOMS[d].main, CHIP_DENOMS[d].stripe));
+    });
   }
   outline(ctx, w, hh);
-  c.style.width = `${w * scale}px`;
-  c.style.height = `${hh * scale}px`;
+  c.style.width = `${(w * scale) / 2}px`;
+  c.style.height = `${(hh * scale) / 2}px`;
   return c;
 }

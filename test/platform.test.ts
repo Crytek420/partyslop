@@ -240,25 +240,25 @@ test('built-in items are valid pixel art', () => {
     ids.add(it.id);
     // achievement rewards are never for sale, everything else costs the same
     assert.equal(it.price, it.unlock ? 0 : ITEM_PRICE, it.id);
-    // outfits are generated for every torso width (slim 8, normal 12, fat 18 + wrap columns)
-    const variants = it.art!.torso ? [8, 12, 18].map((w) => it.art!.torso!(w + 2 * (it.wrap || 0))) : [it.art!.rows];
+    // outfits are generated for every torso width (slim 16, normal 24, fat 36 + wrap columns)
+    const variants = it.art!.torso ? [16, 24, 36].map((w) => it.art!.torso!(w + 2 * (it.wrap || 0))) : [it.art!.rows];
     for (const rows of variants) {
-      if (it.art!.torso) assert.equal(rows!.length, 14, `${it.id}: 14 rows`);
+      if (it.art!.torso) assert.equal(rows!.length, 28, `${it.id}: 28 rows`);
       for (const row of rows!) {
-        for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D') assert.ok(it.art!.colors[ch], `${it.id}: color for "${ch}"`);
+        for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D' && ch !== 'E') assert.ok(it.art!.colors[ch], `${it.id}: color for "${ch}"`);
       }
     }
-    // hats must fit into the 8 rows above the head
-    if (it.slot === 'hat') assert.ok(it.art!.rows!.length - it.sink! <= 8, `${it.id} too tall`);
+    // hats must fit into the 16 art rows above the head
+    if (it.slot === 'hat') assert.ok(it.art!.rows!.length - it.sink! <= 16, `${it.id} too tall`);
     // every item has a back side (null: can't be seen from behind – only glasses)
     assert.ok(it.back !== undefined, `${it.id}: back side missing`);
     if (it.back === null) assert.equal(it.slot, 'glasses', `${it.id}: only glasses may be invisible from behind`);
     else {
-      const backs = it.back.torso ? [8, 12, 18].map((w) => it.back!.torso!(w + 2 * (it.wrap || 0))) : [it.back.rows];
+      const backs = it.back.torso ? [16, 24, 36].map((w) => it.back!.torso!(w + 2 * (it.wrap || 0))) : [it.back.rows];
       for (const rows of backs) {
         assert.ok(rows && rows.length, `${it.id}: back rows`);
-        if (it.back.torso) assert.equal(rows!.length, 14, `${it.id}: back 14 rows`);
-        for (const row of rows!) for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D') assert.ok(it.back.colors[ch], `${it.id}: back color for "${ch}"`);
+        if (it.back.torso) assert.equal(rows!.length, 28, `${it.id}: back 28 rows`);
+        for (const row of rows!) for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D' && ch !== 'E') assert.ok(it.back.colors[ch], `${it.id}: back color for "${ch}"`);
       }
       // hair and hats keep their anchor: same height, so the back sits where the front does
       if ((it.slot === 'hair' || it.slot === 'hat') && it.art!.rows) assert.equal(it.back.rows!.length, it.art!.rows.length, `${it.id}: back as tall as front`);
@@ -302,7 +302,7 @@ test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_0
   assert.deepEqual(shop.items.filter((it) => it.custom).map((it) => it.id).sort(), ['c-glasses-lupe', 'c-hat-goldene-krone'], 'broken image skipped, the back side is no item');
   const img = await fetch(`${srv.P}${custom.url}`);
   const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
-  assert.ok(meta.width <= 24 && meta.height <= 10, `pixel size ${meta.width}x${meta.height}`);
+  assert.ok(meta.width <= 48 && meta.height <= 20, `pixel size ${meta.width}x${meta.height}`);
   // back sides: the own picture for the crown, nothing (1×1 transparent) for the glasses
   const back = await fetch(`${srv.P}/media/items/c-hat-goldene-krone--back.png`);
   assert.equal(back.status, 200);

@@ -67,6 +67,7 @@ interface SeatEl {
   pid: string;
   el: HTMLElement;
   chips: HTMLElement;
+  /** the seat's chips on the felt in front of it */
   stack: HTMLElement;
   tags: HTMLElement;
   guess: HTMLElement;
@@ -89,8 +90,8 @@ function table(root: HTMLElement, first: TableData, api: Api) {
   const qText = h('div.pk-q-text');
   const qSet = h('div.chip.set');
   const qUnit = h('div.pk-q-unit');
-  const felt = h('div.pk-felt');
-  const tableEl = h('div.pk-table', felt);
+  const felt = h('div.pk-felt', h('div.pk-felt-line'));
+  const tableEl = h('div.pk-table', h('div.pk-rail'), felt);
   const status = h('div.pk-status');
   const statusBar = h('div.pk-status-fill');
   root.append(
@@ -101,9 +102,11 @@ function table(root: HTMLElement, first: TableData, api: Api) {
 
   // --- community "cards": hint 1, hint 2, answer
   const cards = [0, 1, 2].map((i) => {
-    const title = h('div.pk-card-title', i < 2 ? t('poker.hint', { n: i + 1 }) : t('poker.answer'));
+    const label = i < 2 ? t('poker.hint', { n: i + 1 }) : t('poker.answer');
+    const title = h('div.pk-card-title', label);
     const body = h('div.pk-card-body');
-    const el = h('div.pk-card.down', h('div.pk-card-back'), h('div.pk-card-front', title, body));
+    // the backs say what is coming: "Tipp 1", "Tipp 2", "Antwort"
+    const el = h('div.pk-card.down', h('div.pk-card-back', h('span', label)), h('div.pk-card-front', title, body));
     return { el, body, up: false };
   });
   const potNum = h('div.pk-pot-num');
@@ -130,7 +133,7 @@ function table(root: HTMLElement, first: TableData, api: Api) {
     const by = b.top + b.height / 2 - box.top;
     const done: Promise<void>[] = [];
     for (let i = 0; i < n; i++) {
-      const chip = chipStack(1, 3, 1);
+      const chip = chipStack(1, 4, 1);
       chip.classList.add('pk-fly');
       chip.style.left = `${ax + (Math.random() - 0.5) * 24}px`;
       chip.style.top = `${ay + (Math.random() - 0.5) * 16}px`;
@@ -151,16 +154,19 @@ function table(root: HTMLElement, first: TableData, api: Api) {
     return Promise.all(done);
   }
 
+  /** value of the smallest chip on the table: a tenth of the first small blind */
+  const chipUnit = Math.max(1, Math.round((first.sb || first.bb / 2) / 10));
+
   function setPot(n: number) {
     potShown = n;
     potNum.textContent = fmt(n);
-    clear(potChips).append(chipStack(n, 4, data.bb));
+    clear(potChips).append(n > 0 ? chipStack(n, 4, chipUnit) : '');
   }
 
   function setStack(seat: SeatEl, chips: number, out: boolean) {
     seat.shown = chips;
     seat.chips.textContent = out ? t('poker.tags.out') : `${fmt(chips)}`;
-    clear(seat.stack).append(out ? '' : chipStack(chips, 3, data.bb * 2));
+    clear(seat.stack).append(out ? '' : chipStack(chips, 4, chipUnit));
   }
 
   // --- seats
@@ -170,15 +176,20 @@ function table(root: HTMLElement, first: TableData, api: Api) {
     const face = faceEl(p, 64);
     const name = h('div.pk-name', p.name);
     const chips = h('div.pk-chips');
-    const stack = h('div.pk-stack');
     const tags = h('div.pk-tags');
     const guess = h('div.pk-guess.hidden');
     const timer = h('div.pk-timer', h('div'));
     const bubble = h('div.pk-bubble.hidden');
-    const el = h('div.pk-seat', { style: { left: `${50 + pos.x * 46}%`, top: `${50 + pos.y * 41}%` } },
-      h('div.pk-face', face, tags), name, h('div.pk-money', stack, chips), guess, timer, bubble);
-    const betEl = h('div.pk-bet', { style: { left: `${50 + pos.x * 29}%`, top: `${50 + pos.y * 24}%` } });
-    tableEl.append(betEl, el);
+    const el = h('div.pk-seat', { style: { left: `${50 + pos.x * 47}%`, top: `${50 + pos.y * 44}%` } },
+      h('div.pk-face', face, tags), name, chips, guess, timer, bubble);
+    // the chips lie on the felt: the stack in front of the seat, bets further in
+    // (seats at the top and bottom: the bet goes next to the stack, the cards need the room)
+    const vertical = Math.abs(pos.y) > 0.6;
+    const stack = h('div.pk-stack', { style: { left: `${50 + pos.x * 36}%`, top: `${50 + pos.y * (vertical ? 27 : 33)}%` } });
+    const betEl = h('div.pk-bet', { style: vertical
+      ? { left: `${50 + pos.x * 36 + (pos.x < -0.05 ? -13 : 13)}%`, top: `${50 + pos.y * 25}%` }
+      : { left: `${50 + pos.x * 24}%`, top: `${50 + pos.y * 18}%` } });
+    tableEl.append(stack, betEl, el);
     return { pid: s.pid, el, chips, stack, tags, guess, timer, bubble, betEl, face, lastBet: 0, shown: null };
   });
 
@@ -246,7 +257,7 @@ function table(root: HTMLElement, first: TableData, api: Api) {
       const seat = seats[i];
       if (newHand) seat.lastBet = 0;
       if (s.bet > seat.lastBet) {
-        flyChips(seat.el, seat.betEl, s.bet - seat.lastBet);
+        flyChips(seat.stack, seat.betEl, s.bet - seat.lastBet);
         audio.chips(2);
       } else if (s.bet < seat.lastBet && collecting) flyChips(seat.betEl, potEl, seat.lastBet, { delay: 150 });
       seat.lastBet = s.bet;
@@ -257,7 +268,7 @@ function table(root: HTMLElement, first: TableData, api: Api) {
       // the pot empties into the winners' stacks, their counters tick up when the chips arrive
       const flights = winners0.map(([pid, n], k) => {
         const seat = seats.find((x) => x.pid === pid);
-        return seat ? flyChips(potEl, seat.el, n, { delay: 500 + k * 250, dur: 800 }).then(() => {
+        return seat ? flyChips(potEl, seat.stack, n, { delay: 500 + k * 250, dur: 800 }).then(() => {
           const sd = d.seats.find((x) => x.pid === pid);
           if (sd) setStack(seat, sd.chips, sd.out);
           seat.el.classList.add('pk-cashin');
@@ -277,9 +288,9 @@ function table(root: HTMLElement, first: TableData, api: Api) {
       // a winner's stack updates when the flying chips arrive
       if (!holdWinners.has(s.pid) || newHand) setStack(seat, s.chips, s.out);
       clear(seat.tags);
-      if (s.dealer) seat.tags.append(h('span.pk-tag.d', 'D'));
-      if (s.sb && !s.out) seat.tags.append(h('span.pk-tag.sb', 'SB'));
-      if (s.bb && !s.out) seat.tags.append(h('span.pk-tag.bb', 'BB'));
+      if (s.dealer) seat.tags.append(h('span.pk-tag.d', t('poker.tags.dealer')));
+      if (s.sb && !s.out) seat.tags.append(h('span.pk-tag.sb', t('poker.tags.sb')));
+      if (s.bb && !s.out) seat.tags.append(h('span.pk-tag.bb', t('poker.tags.bb')));
       if (s.allIn && !s.folded && !s.bet && !s.out) seat.tags.append(h('span.pk-tag.allin', t('poker.tags.allin')));
       if (d.phase === 'guess' && s.inHand) seat.tags.append(h(`span.pk-tag.${s.guessed ? 'ok' : 'wait'}`, s.guessed ? '✔' : '…'));
       seat.el.classList.toggle('folded', s.folded || !s.inHand);
@@ -290,7 +301,7 @@ function table(root: HTMLElement, first: TableData, api: Api) {
       // bet in front of the seat
       clear(seat.betEl);
       if (newHand) seat.betEl.style.opacity = '';
-      if (s.bet > 0) seat.betEl.append(chipStack(s.bet, 3, d.bb), h('span', fmt(s.bet)));
+      if (s.bet > 0) seat.betEl.append(chipStack(s.bet, 4, chipUnit), h('span', fmt(s.bet)));
       if (s.allIn && !s.folded && s.bet > 0) seat.betEl.append(h('span.pk-allin-tag', t('poker.tags.allin')));
       // guess card at showdown
       if (s.guess != null) {
