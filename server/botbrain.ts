@@ -24,6 +24,7 @@ import { MILLS_AT, type MuehlePlayerView } from '../shared/games/muehle.ts';
 import type { MemoryPlayerView } from '../shared/games/memory.ts';
 import type { BowlingPlayerView } from '../shared/games/bowling.ts';
 import { randomThrow } from './games/bowling/sim.ts';
+import { FOV_H, FOV_V, type SnapPlayerEvent, type SnapPlayerView } from '../shared/games/snapshot.ts';
 
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
 const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1873', 'Ein Hamster namens Kurt', 'Sauerkraut', 'Grönland', 'Mit Zahnseide'];
@@ -298,12 +299,66 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
     }, 1200, 3500);
   }
 
+  /**
+   * Schnappschuss: wander through the forest (a new direction now and then), and when somebody
+   * shows up in the viewfinder, turn and tilt towards them and press the shutter.
+   */
+  const snap = { running: false, dir: Math.random() * 360, pitch: 0, readyAt: 0, done: false, vf: [] as [string, number, number, number, number][], vfAt: 0, turnAt: 0 };
+  function snapshot(d: SnapPlayerView) {
+    if (d.screen !== 'play') return;
+    snap.readyAt = d.readyAt;
+    snap.done = d.done;
+    if (snap.running || d.done) return;
+    snap.running = true;
+    const aim = 0.55 + Math.random() * 0.35;
+    every(() => {
+      if (snap.done) {
+        send({ a: 'pad', x: 0, y: 0, p: 0, b: 0 });
+        snap.running = false;
+        return false;
+      }
+      const now = Date.now();
+      // the closest player in the viewfinder (fresh data only)
+      const seen = now - snap.vfAt < 600 ? [...snap.vf].sort((a, b) => a[3] - b[3])[0] : undefined;
+      let push = 1;
+      if (seen) {
+        const [, hx, vy] = seen;
+        snap.dir += hx * (FOV_H / 2) * 0.6;
+        snap.pitch = Math.max(-40, Math.min(40, snap.pitch + vy * (FOV_V / 2) * 0.7));
+        // close to the middle: stop walking and take the photo
+        if (Math.abs(hx) < 0.35) push = 0.25;
+        if (Math.abs(hx) < aim && Math.abs(vy) < aim && now >= snap.readyAt && Math.random() < 0.6) {
+          snap.readyAt = now + 1500;
+          send({ a: 'shoot' });
+        }
+      } else {
+        if (now > snap.turnAt) {
+          snap.turnAt = now + 1500 + Math.random() * 3000;
+          snap.dir += (Math.random() - 0.5) * 160;
+        }
+        snap.pitch *= 0.9;
+      }
+      const r = (snap.dir * Math.PI) / 180;
+      send({ a: 'pad', x: Math.round(Math.cos(r) * push * 100) / 100, y: Math.round(Math.sin(r) * push * 100) / 100, p: Math.round(snap.pitch), b: 0 });
+      return true;
+    }, 250);
+  }
+  function snapshotEvent(e: SnapPlayerEvent) {
+    if (e.e === 'vf') {
+      snap.vf = e.v;
+      snap.vfAt = Date.now();
+    }
+  }
+
   // the view data is typed by the game it belongs to
-  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke, muehle, memory, bowling };
+  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke, muehle, memory, bowling, snapshot };
+  const EVENTS: Record<string, (e: any) => void> = { snapshot: snapshotEvent };
 
   return {
     onMessage(m) {
-      if (stopped || m.t !== 'view' || m.view.screen !== 'game') return;
+      if (stopped) return;
+      if (m.t === 'gameEvent') return EVENTS[m.game]?.(m.data);
+      if (m.t !== 'view' || m.view.screen !== 'game') return;
       (GAMES[m.view.game] || estimate)(m.view.data, !!m.view.audience);
     },
     stop() {

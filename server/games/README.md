@@ -174,3 +174,21 @@ at 480×270 and scales up pixelated (`image-rendering: pixelated`), which keeps 
 motion sensors. Every phone probes them after connecting (`client/js/common/motion.ts`) and reports
 `{ t: 'caps', motion }`; `RoomPlayer.motion` carries it to the TV, which marks players whose phone
 can't play while that game is selected. The game itself should still offer a fallback.
+
+### Phone as a game pad (`/js/common/controller/`)
+
+For action games the phone can be a game pad (Schnappschuss Spektakel uses it). The building blocks
+are native custom elements (shadow DOM, Pointer Events) that work on their own:
+
+| | |
+|-|-|
+| `<pp-joystick>` | thumb stick: appears where the thumb lands (`mode="fixed"`: stays in the middle), value x/y in −1 … 1 with a dead zone, `stick` events |
+| `<pp-button>` | action button around a native `<button>`: `press` on pointer down (no click delay), `cooldown(ms)` shows a ring that fills up again, `denied` while it runs |
+| `<pp-tilt>` | tilt of the phone from gravity (DeviceMotion), relative to how it was held at the start (`calibrate()`, double tap); iOS gets a permission button, phones without sensors a native vertical `<input type="range">`; `setMarks()` shows targets on the gauge |
+
+`new Controller({ send, stick, tilt, buttons })` collects them into one `PadState`
+(`shared/controller.ts`: `{ x, y, p, b }`) and sends it as `{ a: 'pad', … }`: at most every 50 ms
+when something changed, at once when a button changes, once a second as a heartbeat. Desktops play
+with the keyboard (WASD/arrows, Q/E, Space). On the server `cleanPad(msg)` checks it.
+`padSession(el)` keeps the screen on (Wake Lock) and, on the first touch, asks for full screen in
+landscape (Fullscreen + Screen Orientation API) – all optional.

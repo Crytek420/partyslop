@@ -1,0 +1,73 @@
+{
+  "name": "Schnappschuss Spektakel",
+  "tagline": "Ab in den Schwarzwald – knips alle anderen, bevor sie dich knipsen!",
+  "settings": {
+    "duration": "Spieldauer",
+    "cooldown": "Blitz lädt",
+    "viewfinder": "Sucher auf dem Handy",
+    "how": "Handy quer halten: links der Joystick zum Laufen (leicht drücken = nur drehen), rechts der Auslöser. Das Handy nach vorne oder hinten kippen richtet die Kamera nach oben oder unten – wer am Hang über dir steht, braucht eine nach oben gekippte Kamera."
+  },
+  "noHttps": "Bewegungssensoren gibt es auf vielen Handys nur über HTTPS. Ohne HTTPS neigen diese Spieler die Kamera mit einem Schieberegler.",
+  "intro": {
+    "rule1": "Ihr lauft alle gleichzeitig durch den Schwarzwald rund um das alte Herrenhaus.",
+    "rule2": "Halte dein Handy quer: Links läufst du mit dem Joystick, die Kamera schaut in Laufrichtung. Leicht drücken dreht nur.",
+    "rule3": "Kipp das Handy nach vorne oder hinten, um die Kamera nach oben oder unten zu richten – das Gelände ist hügelig!",
+    "rule4": "Rechts ist der Auslöser: Wer im Bild ist und nicht hinter Bäumen, Hecken oder Häusern steht, ist geknipst.",
+    "rule5": "1 Punkt pro Spieler im Bild, +1 von vorne, +2 für das erste Foto von jemandem. Danach lädt der Blitz {cooldown} Sekunden.",
+    "time": "{n} Sekunden"
+  },
+  "label": "{n} Punkte",
+  "board": {
+    "left": "Noch {t}",
+    "over": "Zeit um!",
+    "album": "Album",
+    "nobody": "Niemand im Bild!",
+    "fresh": "NEU",
+    "front": "von vorne",
+    "flash": "📸 {name}"
+  },
+  "player": {
+    "score": "{n} Punkte",
+    "rank": "Platz {n}",
+    "ready": "Blitz bereit!",
+    "charging": "Blitz lädt …",
+    "nobody": "Daneben – niemand im Bild",
+    "got": "+{n} Punkte!",
+    "snapped": "{name} hat dich geknipst!",
+    "snappedFront": "{name} hat dich von vorne erwischt!",
+    "done": "Zeit um – schau auf den Fernseher!",
+    "rotate": "Dreh dein Handy quer – dann hast du beide Daumen frei.",
+    "shutter": "Auslöser",
+    "stick": "Laufen und drehen",
+    "tilt": "Kamera neigen",
+    "allow": "Neigen freigeben",
+    "calibrate": "⟲ gerade",
+    "album": "Album",
+    "nothing": "Niemand vor der Linse",
+    "keys": "Tastatur: WASD laufen, Q/E neigen, Leertaste knipsen"
+  },
+  "stats": {
+    "played": "Schnappschuss gespielt",
+    "won": "Schnappschuss gewonnen",
+    "photos": "Fotos geschossen",
+    "snaps": "Spieler geknipst"
+  },
+  "ach": {
+    "paparazzi": {
+      "name": "Paparazzo",
+      "desc": "Jeden anderen Spieler mindestens einmal fotografiert."
+    },
+    "group_shot": {
+      "name": "Gruppenfoto",
+      "desc": "Drei oder mehr Spieler auf einem Foto."
+    },
+    "tilt_master": {
+      "name": "Kippkünstler",
+      "desc": "Jemanden von vorne erwischt, mit der Kamera um mindestens 15° nach oben oder unten geneigt."
+    },
+    "invisible": {
+      "name": "Unsichtbar",
+      "desc": "Ein ganzes Spiel lang nicht fotografiert worden (mit mindestens drei Spielern)."
+    }
+  }
+}
