@@ -5,46 +5,98 @@
     "duration": "Spieldauer",
     "cooldown": "Blitz lädt",
     "viewfinder": "Sucher auf dem Handy",
-    "how": "Handy quer halten: links der Joystick zum Laufen (leicht drücken = nur drehen), rechts der Auslöser. Das Handy nach vorne oder hinten kippen richtet die Kamera nach oben oder unten – wer am Hang über dir steht, braucht eine nach oben gekippte Kamera."
+    "items": "Extras auf der Karte",
+    "pickups": "Welche Extras",
+    "respawn": "Extras kommen wieder nach",
+    "how": "Handy quer halten: links der Joystick zum Laufen (leicht drücken = nur drehen), rechts der Auslöser – gedrückt halten zoomt, loslassen knipst. Das Handy kippen richtet die Kamera nach oben oder unten. Der kleine Knopf benutzt dein Extra (Granate: gedrückt halten = weiter werfen)."
+  },
+  "pickup": {
+    "speed": "Turbo",
+    "cloak": "Tarnumhang",
+    "tiny": "Mini-Pilz",
+    "grenade": "Granate",
+    "banana": "Bananenschale",
+    "claymore": "Falle"
+  },
+  "pickupDesc": {
+    "speed": "10 Sekunden viel schneller – ideal zum Abhauen.",
+    "cloak": "10 Sekunden unsichtbar für Kameras – oder bis du selbst knipst.",
+    "tiny": "30 Sekunden winzig: schwer zu treffen, aber langsamer.",
+    "grenade": "Werfen wie bei Worms: prallt ab, explodiert – Getroffene starten neu.",
+    "banana": "Hinter dich legen: Wer drauftritt, liegt auf dem Rücken.",
+    "claymore": "Auslegen: Wer reinläuft, sitzt 5 Sekunden fest und kann nicht knipsen."
+  },
+  "status": {
+    "speed": "Turbo!",
+    "cloak": "Unsichtbar",
+    "tiny": "Mini",
+    "slip": "Ausgerutscht!",
+    "trap": "In der Falle!"
   },
   "noHttps": "Bewegungssensoren gibt es auf vielen Handys nur über HTTPS. Ohne HTTPS neigen diese Spieler die Kamera mit einem Schieberegler.",
   "intro": {
-    "rule1": "Ihr lauft alle gleichzeitig durch den Schwarzwald rund um das alte Herrenhaus.",
+    "rule1": "Ihr lauft alle gleichzeitig mit riesigen Kameras durch den Schwarzwald rund um das alte Herrenhaus.",
     "rule2": "Halte dein Handy quer: Links läufst du mit dem Joystick, die Kamera schaut in Laufrichtung. Leicht drücken dreht nur.",
     "rule3": "Kipp das Handy nach vorne oder hinten, um die Kamera nach oben oder unten zu richten – das Gelände ist hügelig!",
-    "rule4": "Rechts ist der Auslöser: Wer im Bild ist und nicht hinter Bäumen, Hecken oder Häusern steht, ist geknipst.",
-    "rule5": "1 Punkt pro Spieler im Bild, +1 von vorne, +2 für das erste Foto von jemandem. Danach lädt der Blitz {cooldown} Sekunden.",
+    "rule4": "Auslöser gedrückt halten zoomt, loslassen knipst. Je näher und je mittiger, desto mehr Punkte – jeder Spieler zählt nur beim ersten Foto. Danach lädt der Blitz {cooldown} Sekunden.",
+    "rule5": "Sammle Extras: Turbo, Tarnumhang, Mini-Pilz, Granaten, Bananen und Fallen. Du hältst ein Extra und hast einen Effekt zur Zeit.",
+    "rule6": "Am Ende zeigen wir alle Fotos mit Bewertung – erst dann gibt es Punkte!",
     "time": "{n} Sekunden"
   },
   "label": "{n} Punkte",
   "board": {
     "left": "Noch {t}",
     "over": "Zeit um!",
-    "album": "Album",
     "nobody": "Niemand im Bild!",
-    "fresh": "NEU",
-    "front": "von vorne",
-    "flash": "📸 {name}"
+    "discarded": "verworfen",
+    "kept": "{n} Fotos",
+    "secret": "Punkte gibt's am Ende …"
+  },
+  "show": {
+    "title": "Die Fotos",
+    "by": "Foto von {name}",
+    "of": "{n} / {total}",
+    "dist": "Nähe",
+    "aim": "Mitte",
+    "base": "Foto",
+    "already": "schon im Album",
+    "paused": "{name} hat angehalten",
+    "final": "Endstand",
+    "zoom": "{z}× Zoom"
   },
   "player": {
     "score": "{n} Punkte",
-    "rank": "Platz {n}",
+    "kept": "{n} Fotos",
     "ready": "Blitz bereit!",
     "charging": "Blitz lädt …",
+    "zooming": "Zoom …",
     "nobody": "Daneben – niemand im Bild",
-    "got": "+{n} Punkte!",
+    "discarded": "Verworfen – {names} hast du schon",
+    "got": "Behalten! 📸 {names}",
     "snapped": "{name} hat dich geknipst!",
     "snappedFront": "{name} hat dich von vorne erwischt!",
+    "hit": "Bumm! {name} hat dich weggesprengt.",
+    "hitSelf": "Bumm! Deine eigene Granate …",
+    "tripBanana": "Ausgerutscht! Kurz liegen bleiben …",
+    "tripClaymore": "In der Falle! 5 Sekunden kein Foto.",
     "done": "Zeit um – schau auf den Fernseher!",
     "rotate": "Dreh dein Handy quer – dann hast du beide Daumen frei.",
     "shutter": "Auslöser",
+    "item": "Extra benutzen",
+    "noItem": "kein Extra",
     "stick": "Laufen und drehen",
     "tilt": "Kamera neigen",
     "allow": "Neigen freigeben",
     "calibrate": "⟲ gerade",
     "album": "Album",
     "nothing": "Niemand vor der Linse",
-    "keys": "Tastatur: WASD laufen, Q/E neigen, Leertaste knipsen"
+    "keys": "Tastatur: WASD laufen, Q/E neigen, Leertaste halten = zoomen + knipsen, F = Extra",
+    "showOf": "Foto von {name}",
+    "stop": "⏸ Stopp",
+    "go": "▶ Weiter",
+    "total": "Du hast {n} Punkte",
+    "final": "Endstand – schau auf den Fernseher!",
+    "rating": "+{n} Punkte"
   },
   "stats": {
     "played": "Schnappschuss gespielt",
@@ -61,9 +113,13 @@
       "name": "Gruppenfoto",
       "desc": "Drei oder mehr Spieler auf einem Foto."
     },
-    "tilt_master": {
-      "name": "Kippkünstler",
-      "desc": "Jemanden von vorne erwischt, mit der Kamera um mindestens 15° nach oben oder unten geneigt."
+    "sniper": {
+      "name": "Teleobjektiv",
+      "desc": "Mit mindestens 2,5-fachem Zoom jemanden genau in die Mitte getroffen."
+    },
+    "bombardier": {
+      "name": "Feuerwerker",
+      "desc": "Mit einer Granate zwei andere Spieler auf einmal weggesprengt."
     },
     "invisible": {
       "name": "Unsichtbar",

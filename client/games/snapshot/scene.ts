@@ -9,7 +9,8 @@
  * interpolates between the last two.
  */
 import { Application, Container, Graphics, Sprite, Text, Texture, TextureSource } from '/vendor/pixi.mjs';
-import { buildMap, heightAt, MAP_W, MAP_H, POND, FOV_H, RANGE, TICK_MS, type Circle, type Rect, type SnapMap, type TickRow, type PhotoInfo } from '/shared/games/snapshot.js';
+import { buildMap, heightAt, itemOf, lens, statusOf, BOOSTS, GRENADE_BLAST, MAP_W, MAP_H, PICKUP_SPOTS, POND, TICK_MS, type Circle, type GrenadeRow, type Hazard, type Pickup, type PickupKind, type Rect, type SnapMap, type TickRow, type PhotoInfo } from '/shared/games/snapshot.js';
+import { iconCanvas } from './icons.js';
 
 /** pixels per metre on the stage, and of the ground texture (scaled up ×2: chunky pixels) */
 const PX = 8;
@@ -34,7 +35,7 @@ const css = (n: number, a = 1) => `rgba(${rgb(n).join(',')},${a})`;
 // ------------------------------------------------------------------ the ground
 
 /** The ground as one texture: height colours, hill shading, contour lines, paths, water, gardens. */
-function groundTexture(map: SnapMap): Texture {
+export function groundCanvas(map: SnapMap): HTMLCanvasElement {
   const w = MAP_W * Q;
   const hgt = MAP_H * Q;
   const c = document.createElement('canvas');
@@ -158,26 +159,26 @@ function groundTexture(map: SnapMap): Texture {
     g.fillStyle = 'rgba(70, 52, 30, 0.25)';
     g.fillRect(cc.x - 1.2, cc.y - 0.2, 2.4, 0.8);
   }
-  return Texture.from(c);
+  return c;
 }
 
 // ------------------------------------------------------------------ things that stand
 
-function canvasTex(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): Texture {
+function canvasOf(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
   draw(c.getContext('2d')!);
-  return Texture.from(c);
+  return c;
 }
 
 /** A Black Forest fir (3 looks): stacked tiers of needles, a bit of light on the left. */
-function firTexture(v: number): Texture {
+export function firCanvas(v: number): HTMLCanvasElement {
   const w = 22, h = 40;
   const dark = [0x0c2717, 0x10301c, 0x0e2a20][v];
   const mid = [0x15402a, 0x1a4a28, 0x174535][v];
   const lite = [0x2a6a3c, 0x2f7536, 0x2a6a50][v];
-  return canvasTex(w, h, (c) => {
+  return canvasOf(w, h, (c) => {
     c.fillStyle = '#4a2f1c';
     c.fillRect(10, 33, 3, 6);
     const tiers = 5;
@@ -347,22 +348,29 @@ interface Shown {
   texFront: Texture;
   texBack: Texture;
   shadow: Graphics;
+  /** the comically oversized camera */
+  cam: Graphics;
+  /** status effects around the player (speed lines, net, stars) */
+  aura: Graphics;
   tag: Container;
+  badge: Sprite;
   cone: Graphics;
   walk: number;
   /** shake after being photographed */
   hit: number;
+  item: number;
 }
 
-interface FlashFx {
+interface Fx {
   t: number;
-  x: number;
-  y: number;
-  yaw: number;
-  color: number;
-  caught: string[];
-  pts: number;
-  label: Text | null;
+  /** returns false when done */
+  draw(g: Graphics, t: number): boolean;
+}
+
+interface Ball {
+  id: number;
+  prev: [number, number, number];
+  cur: [number, number, number];
 }
 
 export class SnapStage {
@@ -370,22 +378,34 @@ export class SnapStage {
   ready: Promise<void>;
   destroyed = false;
   map: SnapMap;
+  ground: HTMLCanvasElement;
+  firs: HTMLCanvasElement[];
   world = new Container();
   objects = new Container();
   cones = new Container();
   tags = new Container();
   fxG = new Graphics();
+  ballG = new Graphics();
   screenFlash = new Graphics();
   shown: Shown[] = [];
   prev: TickRow[] = [];
   cur: TickRow[] = [];
   curAt = 0;
-  flashes: FlashFx[] = [];
+  balls = new Map<number, Ball>();
+  fx: Fx[] = [];
+  labels: { t: number; text: Text; x: number; y: number }[] = [];
   screenFlashT = 1;
+  shake = 0;
   texTick = 0;
+  icons = new Map<PickupKind, Texture>();
+  pickupSprites = new Map<number, Container>();
+  hazardSprites = new Map<number, Sprite>();
+  clock = 0;
 
   constructor(parent: HTMLElement, seed: number, runners: Runner[], tick: TickRow[]) {
     this.map = buildMap(seed);
+    this.ground = groundCanvas(this.map);
+    this.firs = [0, 1, 2].map(firCanvas);
     this.prev = tick;
     this.cur = tick;
     this.curAt = performance.now();
@@ -400,14 +420,23 @@ export class SnapStage {
     });
   }
 
+  icon(kind: PickupKind): Texture {
+    let t = this.icons.get(kind);
+    if (!t) {
+      t = Texture.from(iconCanvas(kind));
+      this.icons.set(kind, t);
+    }
+    return t;
+  }
+
   build(runners: Runner[]) {
-    const ground = new Sprite(groundTexture(this.map));
+    const ground = new Sprite(Texture.from(this.ground));
     ground.scale.set(PX / Q);
     this.objects.sortableChildren = true;
-    this.world.addChild(ground, this.cones, this.objects, this.fxG, this.tags);
+    this.world.addChild(ground, this.cones, this.objects, this.ballG, this.fxG, this.tags);
     this.app.stage.addChild(this.world, this.screenFlash);
 
-    const firs = [0, 1, 2].map(firTexture);
+    const firs = this.firs.map((c) => Texture.from(c));
     for (const c of this.map.circles) {
       if (c.kind === 'tree') {
         const s = new Sprite(firs[c.v]);
@@ -434,6 +463,7 @@ export class SnapStage {
       g.zIndex = b.y1 * PX;
       this.objects.addChild(g);
     }
+
     for (const r of runners) {
       const texFront = Texture.from(r.front);
       const texBack = Texture.from(r.back);
@@ -441,9 +471,11 @@ export class SnapStage {
       sprite.anchor.set(0.5, 1);
       sprite.scale.set(AVATAR_PX / r.front.height);
       const shadow = new Graphics().ellipse(0, 0, 7, 3).fill({ color: 0x000000, alpha: 0.35 });
+      const aura = new Graphics();
+      const cam = new Graphics();
       const body = new Container();
-      body.addChild(shadow, sprite);
-      this.objects.addChild(body);
+      body.addChild(shadow, aura, sprite);
+      this.objects.addChild(body, cam);
       const cone = new Graphics();
       this.cones.addChild(cone);
       const tag = new Container();
@@ -452,30 +484,175 @@ export class SnapStage {
       const bg = new Graphics().roundRect(-label.width / 2 - 4, -label.height - 1, label.width + 8, label.height + 1, 3).fill({ color: r.color, alpha: 0.85 });
       // a pointer below the tag, so a player hidden in the forest can still be found
       bg.poly([-3, 0, 3, 0, 0, 4]).fill({ color: r.color, alpha: 0.85 });
-      tag.addChild(bg, label);
+      // the held item next to the name
+      const badge = new Sprite();
+      badge.anchor.set(0, 1);
+      badge.position.set(label.width / 2 + 5, 0);
+      tag.addChild(bg, label, badge);
       this.tags.addChild(tag);
-      this.shown.push({ r, body, sprite, texFront, texBack, shadow, tag, cone, walk: 0, hit: 0 });
+      this.shown.push({ r, body, sprite, texFront, texBack, shadow, cam, aura, tag, badge, cone, walk: 0, hit: 0, item: 0 });
     }
   }
 
   /** New positions from the server. */
-  push(rows: TickRow[]) {
+  push(rows: TickRow[], balls: GrenadeRow[] = []) {
     this.prev = this.cur;
     this.cur = rows;
     this.curAt = performance.now();
+    const seen = new Set<number>();
+    for (const [id, x, y, z] of balls) {
+      seen.add(id);
+      const b = this.balls.get(id);
+      if (b) {
+        b.prev = b.cur;
+        b.cur = [x, y, z];
+      } else this.balls.set(id, { id, prev: [x, y, z], cur: [x, y, z] });
+    }
+    for (const id of [...this.balls.keys()]) if (!seen.has(id)) this.balls.delete(id);
+  }
+
+  /** The pickups lying on the map (bobbing icons on a glowing spot). */
+  setPickups(list: Pickup[]) {
+    const want = new Map(list.map((p) => [p.spot, p.kind]));
+    for (const [spot, c] of this.pickupSprites) {
+      if (want.get(spot) === (c as Container & { kind?: string }).kind) continue;
+      c.destroy({ children: true });
+      this.pickupSprites.delete(spot);
+    }
+    for (const [spot, kind] of want) {
+      if (this.pickupSprites.has(spot)) continue;
+      const [x, y] = PICKUP_SPOTS[spot];
+      const c = new Container() as Container & { kind?: string };
+      c.kind = kind;
+      const glow = new Graphics().ellipse(0, 0, 9, 4).fill({ color: BOOSTS.includes(kind as never) ? 0xffe14d : 0xff6b3d, alpha: 0.45 });
+      const s = new Sprite(this.icon(kind));
+      s.anchor.set(0.5, 1);
+      s.scale.set(1.6);
+      s.label = 'icon';
+      c.addChild(glow, s);
+      c.position.set(x * PX, y * PX);
+      c.zIndex = y * PX;
+      this.objects.addChild(c);
+      this.pickupSprites.set(spot, c);
+    }
+  }
+
+  /** Bananas and claymores on the ground (see-through until armed). */
+  setHazards(list: Hazard[]) {
+    const ids = new Set(list.map((h) => h.id));
+    for (const [id, s] of this.hazardSprites) {
+      if (ids.has(id)) continue;
+      s.destroy();
+      this.hazardSprites.delete(id);
+    }
+    for (const h of list) {
+      let s = this.hazardSprites.get(h.id);
+      if (!s) {
+        s = new Sprite(this.icon(h.kind));
+        s.anchor.set(0.5, 0.8);
+        s.position.set(h.x * PX, h.y * PX);
+        s.zIndex = h.y * PX - 2;
+        this.objects.addChild(s);
+        this.hazardSprites.set(h.id, s);
+      }
+      s.alpha = h.armed ? 1 : 0.5;
+    }
   }
 
   /** The flash of a photo: a white cone over the whole range, the room flashes, the caught jump. */
   flash(p: PhotoInfo, color: number) {
-    this.flashes.push({ t: 0, x: p.x, y: p.y, yaw: p.yaw, color, caught: p.caught.map((c) => c.pid), pts: p.pts, label: null });
+    const { fovH, range } = lens(p.zoom);
+    this.fx.push({
+      t: 0,
+      draw: (g, t) => {
+        const a = Math.max(0, 1 - t / 0.45);
+        const rad = (p.yaw * Math.PI) / 180;
+        const half = ((fovH / 2) * Math.PI) / 180;
+        const sx = p.x * PX, sy = p.y * PX - 14;
+        if (a > 0) {
+          g.moveTo(sx, sy).arc(sx, sy, range * PX, rad - half, rad + half).closePath().fill({ color: 0xffffff, alpha: 0.5 * a });
+          g.circle(sx, sy, 6 + t * 70).fill({ color: 0xffffff, alpha: a });
+        }
+        for (const c of p.caught) {
+          const s = this.shown.find((x) => x.r.pid === c.pid);
+          if (s) g.circle(s.body.x, s.body.y - 14, 8 + t * 30).stroke({ width: 2, color: color, alpha: Math.max(0, 1 - t / 0.9) });
+        }
+        return t < 0.9;
+      },
+    });
     this.screenFlashT = 0;
     for (const c of p.caught) {
       const s = this.shown.find((x) => x.r.pid === c.pid);
       if (s) s.hit = 1;
     }
+    this.label(p.caught.length ? (p.kept ? '📸' : '↺') : '✗', p.x, p.y, p.kept ? 0xffe14d : 0xff5a7a);
+  }
+
+  /** A floating label above a spot. */
+  label(s: string, x: number, y: number, color: number) {
+    const text = new Text({ text: s, style: { fontFamily: 'PressStart, monospace', fontSize: 12, fill: color, stroke: { color: 0x000000, width: 3 } }, resolution: 2 });
+    text.anchor.set(0.5, 1);
+    this.tags.addChild(text);
+    this.labels.push({ t: 0, text, x: x * PX, y: y * PX - 40 });
+  }
+
+  /** A grenade goes off: fireball, smoke, the world shakes; the hit players pop up at their spawns. */
+  boom(x: number, y: number, respawn: [string, number, number][]) {
+    const sx = x * PX, sy = y * PX;
+    const puffs = Array.from({ length: 10 }, (_, i) => ({ a: (i / 10) * Math.PI * 2 + Math.random(), v: 20 + Math.random() * 30, r: 4 + Math.random() * 5 }));
+    this.fx.push({
+      t: 0,
+      draw: (g, t) => {
+        const R = GRENADE_BLAST * PX;
+        if (t < 0.35) {
+          g.circle(sx, sy - 4, R * (0.4 + t * 2)).fill({ color: 0xffe14d, alpha: 0.8 * (1 - t / 0.35) });
+          g.circle(sx, sy - 4, R * (0.2 + t * 1.5)).fill({ color: 0xff6b1c, alpha: 0.9 * (1 - t / 0.35) });
+        }
+        for (const p of puffs) {
+          const d = p.v * Math.min(t, 1.2);
+          g.circle(sx + Math.cos(p.a) * d, sy - 6 + Math.sin(p.a) * d * 0.5 - t * 14, p.r * (1 + t)).fill({ color: 0x55554f, alpha: Math.max(0, 0.6 - t * 0.4) });
+        }
+        return t < 1.5;
+      },
+    });
+    this.shake = 0.5;
+    this.label('BUMM!', x, y, 0xff6b1c);
+    for (const [, rx, ry] of respawn) this.sparkle(rx, ry);
+  }
+
+  sparkle(x: number, y: number) {
+    const sx = x * PX, sy = y * PX - 12;
+    this.fx.push({
+      t: 0,
+      draw: (g, t) => {
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + t * 3;
+          const d = 6 + t * 26;
+          g.rect(sx + Math.cos(a) * d - 1, sy + Math.sin(a) * d - 1, 3, 3).fill({ color: 0xffffff, alpha: Math.max(0, 1 - t) });
+        }
+        return t < 1;
+      },
+    });
+  }
+
+  /** Somebody stepped on a banana / into a claymore. */
+  trip(kind: 'banana' | 'claymore', x: number, y: number) {
+    if (kind === 'claymore') {
+      const sx = x * PX, sy = y * PX;
+      this.fx.push({
+        t: 0,
+        draw: (g, t) => {
+          g.circle(sx, sy - 6, 6 + t * 40).stroke({ width: 3, color: 0xff3b3b, alpha: Math.max(0, 1 - t / 0.6) });
+          return t < 0.6;
+        },
+      });
+      this.shake = Math.max(this.shake, 0.2);
+    }
+    this.label(kind === 'banana' ? 'RUTSCH!' : 'FALLE!', x, y, kind === 'banana' ? 0xffe14d : 0xff3b3b);
   }
 
   frame(dt: number) {
+    this.clock += dt;
     // avatars are painted asynchronously (selfies, gear): refresh their textures now and then
     this.texTick += dt;
     if (this.texTick > 1) {
@@ -490,8 +667,10 @@ export class SnapStage {
       const a = this.prev[i] || this.cur[i];
       const b = this.cur[i];
       if (!a || !b) return;
-      const x = a[0] + (b[0] - a[0]) * k;
-      const y = a[1] + (b[1] - a[1]) * k;
+      // a jump (respawn) is not interpolated
+      const far = Math.hypot(b[0] - a[0], b[1] - a[1]) > 3;
+      const x = far ? b[0] : a[0] + (b[0] - a[0]) * k;
+      const y = far ? b[1] : a[1] + (b[1] - a[1]) * k;
       let dyaw = b[2] - a[2];
       if (dyaw > 180) dyaw -= 360;
       if (dyaw < -180) dyaw += 360;
@@ -499,10 +678,14 @@ export class SnapStage {
       const pitch = b[3];
       const moving = b[4] === 1;
       const ready = b[5] === 1;
+      const zoom = b[6] / 10;
+      const status = statusOf(b[7]);
+      const item = itemOf(b[8]);
+      const tiny = status === 'tiny' ? 0.55 : 1;
       const sx = x * PX, sy = y * PX;
-      s.walk = moving ? s.walk + dt * 12 : 0;
+      s.walk = moving ? s.walk + dt * (status === 'speed' ? 20 : 12) : 0;
       s.hit = Math.max(0, s.hit - dt * 1.5);
-      const bob = moving ? Math.abs(Math.sin(s.walk)) * 2 : 0;
+      const bob = moving ? Math.abs(Math.sin(s.walk)) * 2 * tiny : 0;
       const shake = s.hit > 0 ? Math.sin(s.hit * 40) * 2 * s.hit : 0;
       s.body.position.set(Math.round(sx + shake), Math.round(sy));
       s.body.zIndex = sy;
@@ -511,17 +694,78 @@ export class SnapStage {
       const rad = (yaw * Math.PI) / 180;
       const back = Math.sin(rad) < -0.35;
       s.sprite.texture = back ? s.texBack : s.texFront;
-      const sc = AVATAR_PX / s.r.front.height;
+      const sc = (AVATAR_PX / s.r.front.height) * tiny;
+      const lying = status === 'slip';
       s.sprite.scale.set(Math.cos(rad) < -0.2 && !back ? -sc : sc, sc);
-      // the name tag stays inside the map (players at the edge)
-      const tagHalf = s.tag.width / 2 + 2;
-      s.tag.position.set(Math.round(Math.max(tagHalf, Math.min(W - tagHalf, sx))), Math.round(Math.max(s.tag.height + 2, sy - AVATAR_PX - 4 - bob)));
+      s.sprite.rotation = lying ? -Math.PI / 2 : 0;
+      if (lying) s.sprite.position.set(-AVATAR_PX * 0.4 * tiny, -3);
+      else s.sprite.x = 0;
+      // the cloak: barely there (the room still sees a shimmer)
+      const alpha = status === 'cloak' ? 0.18 + Math.abs(Math.sin(this.clock * 5)) * 0.12 : 1;
+      s.body.alpha = alpha;
 
-      // the camera cone: brighter while the flash is charged; the pitch as an arrow at the tip
+      // the huge camera: in front of the chest, the lens grows with the zoom
+      const cam = s.cam;
+      cam.clear();
+      cam.alpha = alpha;
+      if (!lying) {
+        const cx = sx + Math.cos(rad) * 6 * tiny;
+        const cy = sy - (AVATAR_PX * 0.45 + bob) * tiny + Math.sin(rad) * 2;
+        const w = 15 * tiny, h = 10 * tiny;
+        cam.rect(cx - w / 2, cy - h / 2, w, h).fill(0x2b2b30);
+        cam.rect(cx - w / 2, cy - h / 2, w, 2 * tiny).fill(0x55555c);
+        cam.rect(cx - w / 2 + 2 * tiny, cy - h / 2 - 3 * tiny, 5 * tiny, 3 * tiny).fill(ready ? 0xffffff : 0x77777f);
+        const len = (4 + (zoom - 1) * 5) * tiny;
+        const lx = cx + Math.cos(rad) * (w / 2 + len / 2), ly = cy + Math.sin(rad) * (h / 2 + len / 2) * 0.6;
+        cam.moveTo(cx + Math.cos(rad) * w * 0.3, cy + Math.sin(rad) * h * 0.3).lineTo(lx, ly).stroke({ width: 7 * tiny, color: 0x18181c });
+        cam.circle(lx, ly, 3.5 * tiny).fill(0x3a78c0);
+        cam.rect(lx - 1, ly - 2, 1, 1).fill(0xffffff);
+        cam.zIndex = back ? sy - 0.5 : sy + 0.5;
+      }
+
+      // status effects
+      const au = s.aura;
+      au.clear();
+      if (status === 'speed') {
+        for (let j = 0; j < 3; j++) {
+          const l = 8 + ((this.clock * 60 + j * 7) % 10);
+          const oy = -6 - j * 7;
+          au.rect(-Math.cos(rad) * (8 + l) - l / 2, oy, l, 2).fill({ color: 0xffe14d, alpha: 0.8 });
+        }
+        au.ellipse(0, 0, 10, 4).stroke({ width: 1, color: 0xffe14d, alpha: 0.9 });
+      } else if (status === 'tiny') {
+        au.ellipse(0, 0, 6, 2.5).stroke({ width: 1, color: 0xff5a7a, alpha: 0.8 });
+      } else if (status === 'slip') {
+        for (let j = 0; j < 3; j++) {
+          const a = this.clock * 4 + (j * Math.PI * 2) / 3;
+          au.rect(Math.cos(a) * 10 - 1, -14 + Math.sin(a) * 4 - 1, 3, 3).fill(0xffe14d);
+        }
+      } else if (status === 'trap') {
+        const on = Math.sin(this.clock * 10) > 0;
+        au.ellipse(0, 0, 12, 5).stroke({ width: 2, color: 0xff3b3b, alpha: on ? 1 : 0.4 });
+        for (let j = -2; j <= 2; j++) {
+          au.moveTo(-10 + j * 4, -AVATAR_PX).lineTo(10 + j * 4, 0).stroke({ width: 1, color: 0xc0c0c0, alpha: 0.8 });
+          au.moveTo(10 + j * 4, -AVATAR_PX).lineTo(-10 + j * 4, 0).stroke({ width: 1, color: 0xc0c0c0, alpha: 0.8 });
+        }
+      }
+
+      // the name tag stays inside the map (players at the edge); the held item next to it
+      const itemNo = b[8];
+      if (itemNo !== s.item) {
+        s.item = itemNo;
+        s.badge.texture = item ? this.icon(item) : Texture.EMPTY;
+      }
+      const tagHalf = s.tag.width / 2 + 2;
+      s.tag.position.set(Math.round(Math.max(tagHalf, Math.min(W - tagHalf, sx))), Math.round(Math.max(s.tag.height + 2, sy - AVATAR_PX * tiny - 4 - bob)));
+      s.tag.alpha = status === 'cloak' ? 0.5 : 1;
+
+      // the camera cone: brighter while the flash is charged; narrower with zoom; the pitch as an arrow at the tip
       const g = s.cone;
       g.clear();
-      const half = ((FOV_H / 2) * Math.PI) / 180;
-      const R = CONE * PX;
+      if (status === 'cloak') return;
+      const { fovH } = lens(zoom);
+      const half = ((fovH / 2) * Math.PI) / 180;
+      const R = CONE * PX * Math.min(2, zoom);
       const cy = sy - 10;
       g.moveTo(sx, cy).arc(sx, cy, R, rad - half, rad + half).closePath().fill({ color: s.r.color, alpha: ready ? 0.22 : 0.07 });
       if (ready) g.moveTo(sx, cy).arc(sx, cy, R, rad - half, rad + half).closePath().stroke({ width: 1, color: s.r.color, alpha: 0.7 });
@@ -535,40 +779,44 @@ export class SnapStage {
       }
     });
 
-    // flashes
+    // pickups bob
+    for (const c of this.pickupSprites.values()) {
+      const icon = c.getChildByLabel('icon');
+      if (icon) icon.y = -2 - Math.abs(Math.sin(this.clock * 3 + c.x)) * 4;
+    }
+
+    // grenades: a shadow on the ground, the ball above it
+    const bg = this.ballG;
+    bg.clear();
+    for (const b of this.balls.values()) {
+      const x = (b.prev[0] + (b.cur[0] - b.prev[0]) * k) * PX;
+      const y = (b.prev[1] + (b.cur[1] - b.prev[1]) * k) * PX;
+      const z = (b.prev[2] + (b.cur[2] - b.prev[2]) * k) * ZS;
+      bg.ellipse(x, y, 3, 1.5).fill({ color: 0x000000, alpha: 0.4 });
+      bg.circle(x, y - z - 3, 3).fill(0x2f4a22);
+      bg.rect(x - 1, y - z - 7, 2, 2).fill(0x9aa0a6);
+      if (Math.sin(this.clock * 20) > 0) bg.rect(x + 1, y - z - 8, 1, 1).fill(0xff3b3b);
+    }
+
+    // effects and labels
     const fx = this.fxG;
     fx.clear();
-    this.flashes = this.flashes.filter((f) => {
+    this.fx = this.fx.filter((f) => {
       f.t += dt;
-      const a = Math.max(0, 1 - f.t / 0.45);
-      const rad = (f.yaw * Math.PI) / 180;
-      const half = ((FOV_H / 2) * Math.PI) / 180;
-      const sx = f.x * PX, sy = f.y * PX - 10;
-      if (a > 0) {
-        fx.moveTo(sx, sy).arc(sx, sy, RANGE * PX, rad - half, rad + half).closePath().fill({ color: 0xffffff, alpha: 0.55 * a });
-        fx.circle(sx, sy, 6 + f.t * 60).fill({ color: 0xffffff, alpha: a });
-      }
-      // rings around everybody on the photo
-      for (const pid of f.caught) {
-        const s = this.shown.find((x) => x.r.pid === pid);
-        if (!s) continue;
-        const r = 8 + f.t * 30;
-        fx.circle(s.body.x, s.body.y - 14, r).stroke({ width: 2, color: 0xffe14d, alpha: Math.max(0, 1 - f.t / 0.9) });
-      }
-      // the points float up above the photographer
-      if (!f.label) {
-        f.label = new Text({ text: f.pts ? `+${f.pts}` : '✗', style: { fontFamily: 'PressStart, monospace', fontSize: 12, fill: f.pts ? 0xffe14d : 0xff5a7a, stroke: { color: 0x000000, width: 3 } }, resolution: 2 });
-        f.label.anchor.set(0.5, 1);
-        this.tags.addChild(f.label);
-      }
-      f.label.position.set(sx, sy - 30 - f.t * 24);
-      f.label.alpha = Math.max(0, 1 - f.t / 1.6);
-      if (f.t > 1.6) {
-        f.label.destroy();
+      return f.draw(fx, f.t);
+    });
+    this.labels = this.labels.filter((l) => {
+      l.t += dt;
+      l.text.position.set(l.x, l.y - l.t * 24);
+      l.text.alpha = Math.max(0, 1 - l.t / 1.6);
+      if (l.t > 1.6) {
+        l.text.destroy();
         return false;
       }
       return true;
     });
+    this.shake = Math.max(0, this.shake - dt);
+    this.world.position.set(this.shake > 0 ? Math.round((Math.random() - 0.5) * 8 * this.shake) : 0, this.shake > 0 ? Math.round((Math.random() - 0.5) * 8 * this.shake) : 0);
     this.screenFlashT += dt;
     const sf = this.screenFlash;
     sf.clear();

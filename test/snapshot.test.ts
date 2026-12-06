@@ -3,7 +3,9 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanPad, packPad, padChanged, leanOf, tiltPitch, wrapDeg, TILT_MAX } from '../shared/controller.ts';
-import { buildMap, collide, heightAt, lineOfSight, photo, sight, step, wrap180, BODY, EYE, FOV_V, MANSION, MAP_H, MAP_W, PLAYER_R, POINTS, SHACKS, type Mover } from '../shared/games/snapshot.ts';
+import { buildMap, collide, aimLevel, distLevel, lens, PICKUP_SPOTS, STATUS_MS, GRENADE_FUSE, heightAt, lineOfSight, photo, sight, step, wrap180, BODY, EYE, FOV_V, MANSION, MAP_H, MAP_W, PLAYER_R, POINTS, SHACKS, type Mover } from '../shared/games/snapshot.ts';
+import snapshotGame from '../server/games/snapshot/index.ts';
+import { fly, launch } from '../server/games/snapshot/grenade.ts';
 import { createBotBrain, type BotMsg } from '../server/botbrain.ts';
 import { startServer, setupTable, sleep, type Msg, type TestServer } from './helpers.ts';
 
@@ -139,27 +141,52 @@ test('snapshot: walking, turning on the spot, walls stop you', () => {
   assert.equal(wrap180(370), 10);
 });
 
-test('snapshot: photos – in the frame, from the front, blocked by the mansion, the album bonus', () => {
+test('snapshot: photos – in the frame, blocked by the mansion, levels for distance and aim, the album', () => {
   const m = buildMap(5);
   const me = mover(52, 31, 0);
   const other = { ...mover(68, 31, 180), pid: 'B' };
-  const caught = photo(m, me, [other], new Set());
+  const { caught, kept } = photo(m, me, [other], new Set());
   assert.equal(caught.length, 1);
-  assert.equal(caught[0].front, true);
-  assert.equal(caught[0].fresh, true);
-  assert.equal(caught[0].pts, POINTS.hit + POINTS.front + POINTS.fresh);
-  // already in the album, seen from behind
-  const away = { ...other, yaw: 0 };
-  assert.deepEqual(photo(m, me, [away], new Set(['B'])).map((c) => c.pts), [POINTS.hit]);
+  assert.ok(kept);
+  const c = caught[0];
+  assert.equal(c.front, true);
+  assert.equal(c.counted, true);
+  assert.ok(c.dist >= 1 && c.dist <= 5 && c.aim >= 1 && c.aim <= 5);
+  assert.equal(c.pts, POINTS.base + POINTS.level * (c.dist + c.aim));
+  // already in the album: on the photo, but it does not count and the photo is discarded
+  const again = photo(m, me, [other], new Set(['B']));
+  assert.equal(again.caught.length, 1);
+  assert.equal(again.caught[0].counted, false);
+  assert.equal(again.caught[0].pts, 0);
+  assert.equal(again.kept, false);
+  // … unless somebody new is on it as well
+  const third = { ...mover(66, 31.5, 180), pid: 'C' };
+  const group = photo(m, me, [other, third], new Set(['B']));
+  assert.ok(group.kept);
+  assert.deepEqual(group.caught.map((x) => [x.pid, x.counted]).sort(), [['B', false], ['C', true]]);
   // the camera points elsewhere / the target is outside the frame
-  assert.equal(photo(m, { ...me, yaw: 90 }, [other], new Set()).length, 0);
-  assert.equal(photo(m, { ...me, pitch: 30 }, [other], new Set()).length, 0, 'camera tilted to the sky');
+  assert.equal(photo(m, { ...me, yaw: 90 }, [other], new Set()).caught.length, 0);
+  assert.equal(photo(m, { ...me, pitch: 30 }, [other], new Set()).caught.length, 0, 'camera tilted to the sky');
   // the mansion is in between
   const north = mover(60, 31, 90);
   const south = { ...mover(60, 49, 270), pid: 'C' };
-  assert.equal(photo(m, north, [south], new Set()).length, 0);
-  // too far
-  assert.equal(sight(m, mover(2, 2, 0), { ...mover(2 + 30, 2, 0), pid: 'D' }), null);
+  assert.equal(photo(m, north, [south], new Set()).caught.length, 0);
+  // too far without zoom – the zoom reaches further
+  const far = { ...mover(2 + 30, 2, 0), pid: 'D' };
+  assert.equal(sight(m, mover(2, 2, 0), far), null);
+  assert.ok(lens(3).range > 30 && lens(3).fovH < lens(1).fovH);
+});
+
+test('snapshot: rating levels – closer and more central is better, zoom brings closer, tiny looks further', () => {
+  assert.equal(distLevel(4), 5);
+  assert.equal(distLevel(16), 2);
+  assert.equal(distLevel(30), 1);
+  assert.equal(distLevel(16, 3), 4, 'zoomed in');
+  assert.ok(distLevel(8, 1, 0.5) < distLevel(8), 'a tiny player is harder');
+  assert.equal(aimLevel(0, 0), 5);
+  assert.equal(aimLevel(0.4, 0), 3);
+  assert.equal(aimLevel(0.9, 0.5), 1);
+  for (let d = 1; d < 40; d++) assert.ok(distLevel(d) >= distLevel(d + 1));
 });
 
 test('snapshot: on the slopes the camera must be tilted to get the shot', () => {
@@ -183,8 +210,8 @@ test('snapshot: on the slopes the camera must be tilted to get the shot', () => 
   }
   assert.ok(found, 'the forest has steep views');
   const { a, b, vert } = found;
-  assert.equal(photo(m, a, [b], new Set()).length, 0, `level camera misses (target at ${vert.toFixed(1)}°)`);
-  assert.equal(photo(m, { ...a, pitch: vert }, [b], new Set()).length, 1, 'tilted camera gets the shot');
+  assert.equal(photo(m, a, [b], new Set()).caught.length, 0, `level camera misses (target at ${vert.toFixed(1)}°)`);
+  assert.equal(photo(m, { ...a, pitch: vert }, [b], new Set()).caught.length, 1, 'tilted camera gets the shot');
   // the viewfinder tells which way to tilt
   const s = sight(m, a, b)!;
   assert.equal(Math.sign(s.vy), Math.sign(vert));
@@ -194,20 +221,251 @@ test('snapshot bots: they walk, and shoot when somebody is in the middle of the 
   const sent: BotMsg[] = [];
   const brain = createBotBrain({ send: (m) => sent.push(m), speed: 0.1 });
   const view = (data: Msg) => ({ t: 'view', view: { screen: 'game', game: 'snapshot', data } }) as Msg;
-  brain.onMessage(view({ screen: 'play', key: 'play', endsAt: Date.now() + 60_000, score: 0, readyAt: 0, cooldown: 5, album: [], others: ['X'], viewfinder: true, done: false, rank: 1 }));
+  brain.onMessage(view({ screen: 'play', key: 'play', endsAt: Date.now() + 60_000, kept: 0, readyAt: 0, cooldown: 5, album: [], others: ['X'], viewfinder: true, item: 'banana', status: null, statusUntil: 0, done: false }));
   await sleep(120);
   assert.ok(sent.some((m) => m.a === 'pad'), 'walks');
   for (let i = 0; i < 20 && !sent.some((m) => m.a === 'shoot'); i++) {
-    brain.onMessage({ t: 'gameEvent', game: 'snapshot', data: { e: 'vf', v: [['X', 0.05, 0.1, 8, 1]], pitch: 0 } } as Msg);
+    brain.onMessage({ t: 'gameEvent', game: 'snapshot', data: { e: 'vf', v: [['X', 0.05, 0.1, 8, 1]], pitch: 0, zoom: 1 } } as Msg);
     await sleep(30);
   }
   assert.ok(sent.some((m) => m.a === 'shoot'), 'takes the photo');
-  brain.onMessage(view({ screen: 'play', key: 'done', endsAt: Date.now(), score: 3, readyAt: 0, cooldown: 5, album: ['X'], others: ['X'], viewfinder: true, done: true, rank: 1 }));
+  brain.onMessage(view({ screen: 'play', key: 'done', endsAt: Date.now(), kept: 1, readyAt: 0, cooldown: 5, album: ['X'], others: ['X'], viewfinder: true, item: null, status: null, statusUntil: 0, done: true }));
   await sleep(60);
   const n = sent.length;
   await sleep(80);
   assert.equal(sent.length, n, 'stops after the round');
   brain.stop();
+});
+
+// ------------------------------------------------------------------ the game rules (fake context, no network)
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+function fakeGame(pids: string[], settings: Record<string, unknown> = {}) {
+  const log = { host: [] as any[], players: new Map<string, any>(), hostEvents: [] as any[], playerEvents: [] as [string, any][], unlocked: [] as [string, string][], finished: null as any };
+  const ctx: any = {
+    gameId: 'snapshot', t: (k: string) => k, config: {}, disposed: false,
+    participants: () => pids, isOnline: () => true, onlineParticipants: () => pids, profile: () => null,
+    host: (d: any) => log.host.push(d), player: (pid: string, d: any) => log.players.set(pid, d),
+    allPlayers: (fn: (pid: string) => any) => pids.forEach((p) => log.players.set(p, fn(p))),
+    hostEvent: (d: any) => log.hostEvents.push(d), playerEvent: (pid: string, d: any) => log.playerEvents.push([pid, d]), broadcastEvent() {},
+    audienceMembers: () => [], isAudience: () => false, audience() {}, teams: () => [], teamOf: () => null,
+    // timers are recorded, never run: the tests drive the game by hand
+    timer: () => () => {},
+    unlock: (pid: string, id: string) => log.unlocked.push([pid, id]), stat() {}, getStat: () => 0, data: () => ({}), content: () => ({}), save() {},
+    saveDrawing: async () => '', finish: (r: any) => (log.finished = r), dispose() {},
+  };
+  const g: any = snapshotGame.create(ctx, { duration: 60, cooldown: 2, viewfinder: true, items: true, pickups: ['speed', 'cloak', 'tiny', 'grenade', 'banana', 'claymore'], respawn: 30, ...settings } as any);
+  g.start();
+  g.skip(); // intro → play
+  const r = (pid: string) => g.runners.get(pid);
+  const place = (pid: string, x: number, y: number, yaw = 0) => Object.assign(r(pid), { x, y, yaw, pitch: 0, zoom: 1 });
+  return { g, log, r, place };
+}
+
+test('snapshot rules: boosts and items – one item in the hand, one status at a time, pickups come back', () => {
+  const { g, r, place } = fakeGame(['A', 'B', 'C']);
+  assert.equal(g.phase, 'play');
+  g.spots.forEach((s: any) => (s.kind = null));
+  const at = (i: number) => PICKUP_SPOTS[i];
+  g.spots[0].kind = 'speed';
+  g.spots[1].kind = 'cloak';
+  g.spots[2].kind = 'banana';
+  g.spots[3].kind = 'grenade';
+  for (const pid of ['B', 'C']) place(pid, 5 + pid.charCodeAt(0), 75);
+
+  place('A', ...at(0));
+  g.tick(0.05);
+  assert.equal(r('A').status, 'speed');
+  assert.equal(g.spots[0].kind, null);
+  assert.ok(g.spots[0].respawnAt > Date.now() + 25_000, 'back after the respawn time');
+  // a second boost stays on the map while a status is active
+  place('A', ...at(1));
+  g.tick(0.05);
+  assert.equal(r('A').status, 'speed');
+  assert.equal(g.spots[1].kind, 'cloak');
+  // one item in the hand
+  place('A', ...at(2));
+  g.tick(0.05);
+  assert.equal(r('A').item, 'banana');
+  place('A', ...at(3));
+  g.tick(0.05);
+  assert.equal(r('A').item, 'banana');
+  assert.equal(g.spots[3].kind, 'grenade');
+  // the status runs out; the pickup comes back
+  r('A').statusUntil = Date.now() - 1;
+  g.spots[0].respawnAt = 0;
+  place('A', 30, 70);
+  g.tick(0.05);
+  assert.equal(r('A').status, null);
+  assert.notEqual(g.spots[0].kind, null);
+  // the cloak: invisible for cameras, gone with the own photo
+  r('C').status = 'cloak';
+  r('C').statusUntil = Date.now() + STATUS_MS.cloak;
+  assert.ok(!g.visibleTo(r('A')).some((t: any) => t.pid === 'C'));
+  g.shoot('C');
+  assert.equal(r('C').status, null, 'taking a photo gives the cloak away');
+  // the mushroom makes small
+  r('B').status = 'tiny';
+  assert.equal(g.visibleTo(r('A')).find((t: any) => t.pid === 'B').scale, 0.5);
+  // pickups can be switched off
+  const off = fakeGame(['A', 'B'], { items: false });
+  assert.ok(off.g.spots.every((s: any) => s.kind === null));
+  const some = fakeGame(['A', 'B'], { pickups: ['tiny'] });
+  assert.ok(some.g.spots.every((s: any) => s.kind === 'tiny'));
+});
+
+test('snapshot rules: bananas make you slip, claymores trap you – no photo while stunned', () => {
+  const { g, r, place, log } = fakeGame(['A', 'B']);
+  g.spots.forEach((s: any) => (s.kind = null));
+  place('A', 20, 70, 0);
+  place('B', 100, 10);
+  r('A').item = 'banana';
+  g.onPlayer('A', { a: 'use' });
+  assert.equal(r('A').item, null);
+  assert.equal(g.hazards.length, 1);
+  const ban = g.hazards[0];
+  assert.ok(ban.x < 20, 'dropped behind');
+  assert.equal(ban.armed, false);
+  g.hazardAt.set(ban.id, 0);
+  g.tick(0.05);
+  assert.equal(ban.armed, true);
+  place('B', ban.x, ban.y);
+  g.tick(0.05);
+  assert.equal(r('B').status, 'slip');
+  assert.equal(g.hazards.length, 0);
+  assert.ok(log.hostEvents.some((e) => e.e === 'trip' && e.pid === 'B' && e.kind === 'banana'));
+  const n = g.photos.length;
+  g.onPlayer('B', { a: 'shoot' });
+  assert.equal(g.photos.length, n, 'no photo while lying on the back');
+  // a claymore: not for its owner, not for somebody with a status – then 5 s trapped
+  r('A').item = 'claymore';
+  g.onPlayer('A', { a: 'use' });
+  const cl = g.hazards[0];
+  g.hazardAt.set(cl.id, 0);
+  g.tick(0.05);
+  assert.equal(r('A').status, null, 'the owner is safe');
+  place('B', cl.x, cl.y);
+  g.tick(0.05);
+  assert.equal(r('B').status, 'slip', 'still slipping – one status at a time');
+  assert.equal(g.hazards.length, 1);
+  r('B').status = null;
+  g.tick(0.05);
+  assert.equal(r('B').status, 'trap');
+  assert.ok(r('B').statusUntil - Date.now() > STATUS_MS.trap - 200);
+  const x = r('B').x;
+  r('B').pad = { x: 1, y: 0, p: 0, b: 0 };
+  g.tick(0.05);
+  assert.equal(r('B').x, x, 'trapped players do not move');
+  r('B').readyAt = 0;
+  g.onPlayer('B', { a: 'shoot' });
+  assert.equal(g.photos.length, n, 'no photo in the trap');
+});
+
+test('snapshot rules: grenades fly, bounce off walls, roofs and the ground, and blow players back to a spawn', () => {
+  const m = buildMap(5);
+  const house = m.rects.filter((b) => b.kind === 'mansion').sort((a, b) => (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0))[0];
+  const cy = (house.y0 + house.y1) / 2;
+  const cx = (house.x0 + house.x1) / 2;
+  // thrown flat against the south wall: bounces back
+  const wall: any = { id: 1, owner: 'A', x: cx, y: house.y1 + 2, z: heightAt(cx, house.y1 + 2, 5) + 1, vx: 0, vy: -10, vz: 0, at: 0, bounces: 0 };
+  for (let i = 0; i < 6; i++) fly(m, wall, 0.05);
+  assert.ok(wall.vy > 0, `bounced off the wall (vy ${wall.vy})`);
+  assert.ok(wall.y > house.y1, 'stayed outside');
+  // dropped on the roof: lands on top of it
+  const roof: any = { id: 2, owner: 'A', x: cx, y: cy, z: heightAt(cx, cy, 5) + house.h + 4, vx: 0, vy: 0, vz: 0, at: 0, bounces: 0 };
+  for (let i = 0; i < 60; i++) fly(m, roof, 0.05);
+  assert.ok(roof.z >= heightAt(cx, cy, 5) + house.h - 0.01, 'rests on the roof');
+  assert.ok(roof.bounces > 0);
+  // on the ground: bounces, loses energy and comes to rest
+  const [sx, sy] = m.spawns[0];
+  const ball: any = { id: 3, owner: 'A', x: sx, y: sy, z: heightAt(sx, sy, 5) + 5, vx: 0, vy: 0, vz: 0, at: 0, bounces: 0 };
+  let up = false;
+  for (let i = 0; i < 80; i++) {
+    fly(m, ball, 0.05);
+    if (ball.vz > 0.5) up = true;
+  }
+  assert.ok(up, 'bounced up');
+  assert.ok(Math.abs(ball.z - heightAt(ball.x, ball.y, 5)) < 0.5, 'lies on the ground');
+  // a harder throw is faster; tilting up throws higher
+  const soft = launch(m, 4, 'A', sx, sy, 0, 0, 0, 0);
+  const hard = launch(m, 5, 'A', sx, sy, 0, 0, 1, 0);
+  const lob = launch(m, 6, 'A', sx, sy, 0, 30, 1, 0);
+  assert.ok(Math.hypot(hard.vx, hard.vy, hard.vz) > Math.hypot(soft.vx, soft.vy, soft.vz));
+  assert.ok(lob.vz > hard.vz);
+  assert.equal(hard.at, GRENADE_FUSE);
+
+  // in the game: the blast sends everybody near back to a spawn
+  const { g, r, place, log } = fakeGame(['A', 'B', 'C']);
+  place('A', 20, 70, 0);
+  place('B', 40, 52);
+  place('C', 41, 52.5);
+  r('B').status = 'tiny';
+  r('A').item = 'grenade';
+  g.onPlayer('A', { a: 'use', power: 0.5 });
+  assert.equal(g.grenades.length, 1);
+  assert.equal(r('A').item, null);
+  const gr = g.grenades[0];
+  Object.assign(gr, { x: 40.5, y: 52.2, z: heightAt(40.5, 52.2, g.seed) + 0.2, vx: 0, vy: 0, vz: 0, at: Date.now() - 1 });
+  g.grenadesStep(0.01, Date.now());
+  assert.equal(g.grenades.length, 0);
+  const boom = log.hostEvents.find((e) => e.e === 'boom');
+  assert.deepEqual([...boom.hits].sort(), ['B', 'C']);
+  for (const pid of ['B', 'C']) assert.ok(g.map.spawns.some(([x, y]: number[]) => x === r(pid).x && y === r(pid).y), `${pid} respawned at a spawn`);
+  assert.equal(r('B').status, null, 'the blast also ends the status');
+  assert.ok(log.playerEvents.some(([pid, e]) => pid === 'B' && e.e === 'hit' && e.by === 'A'));
+  assert.ok(log.unlocked.some(([pid, id]) => pid === 'A' && id === 'bombardier'));
+  assert.equal(r('A').x, 20, 'the thrower was far away');
+});
+
+test('snapshot rules: secret points, discarded repeats, and the slideshow with stop', () => {
+  const { g, r, place, log } = fakeGame(['A', 'B', 'C']);
+  place('A', 52, 31, 0);
+  place('B', 68, 31, 180);
+  place('C', 5, 75);
+  g.shoot('A');
+  const first = g.photos[0];
+  assert.ok(first.kept);
+  assert.ok(first.pts > 0);
+  assert.equal(g.scores.get('A'), first.pts);
+  const ev = log.hostEvents.find((e) => e.e === 'photo');
+  assert.equal(ev.pts, 0, 'the TV does not learn the points yet');
+  assert.ok(ev.caught.every((c: any) => c.pts === 0));
+  assert.deepEqual(ev.scene.map((s: any) => s[0]).sort(), ['B', 'C']);
+  // the same player again: discarded, no points
+  r('A').readyAt = 0;
+  g.shoot('A');
+  assert.equal(g.photos[1].kept, false);
+  assert.equal(g.scores.get('A'), first.pts);
+  // a miss
+  r('C').readyAt = 0;
+  g.shoot('C');
+  assert.equal(g.photos[2].kept, false);
+
+  // the end: only kept photos, the points count up, "stop" holds the picture
+  g.timeUp();
+  assert.equal(g.show.length, 1);
+  g.skip();
+  let tv = log.host.at(-1);
+  assert.equal(tv.screen, 'show');
+  assert.equal(tv.stage, 'rate');
+  assert.equal(tv.totals.A, 0);
+  g.onPlayer('B', { a: 'stop' });
+  tv = log.host.at(-1);
+  assert.equal(tv.paused, 'B');
+  assert.equal(g.pending, null, 'the show waits');
+  assert.equal(log.players.get('C').paused, 'B');
+  g.onPlayer('C', { a: 'stop' });
+  tv = log.host.at(-1);
+  assert.equal(tv.paused, null);
+  assert.equal(tv.stage, 'hold');
+  assert.equal(tv.totals.A, first.pts);
+  assert.equal(log.players.get('A').pts, first.pts);
+  g.skip();
+  tv = log.host.at(-1);
+  assert.equal(tv.final, true);
+  g.skip();
+  assert.equal(log.finished.find((x: any) => x.id === 'A').score, first.pts);
+  assert.equal(log.finished.find((x: any) => x.id === 'B').score, 0);
 });
 
 // ------------------------------------------------------------------ over the network
@@ -223,7 +481,7 @@ describe('snapshot over the network', () => {
 
   test('snapshot: ticks, pads move players, the shutter flashes with a cooldown', { timeout: 30_000 }, async () => {
     const { host, phones } = await setupTable(srv, ['Fee', 'Gus']);
-    host.send({ t: 'start', gameId: 'snapshot', settings: { duration: 45, cooldown: 2, viewfinder: true } });
+    host.send({ t: 'start', gameId: 'snapshot', settings: { duration: 45, cooldown: 2, viewfinder: true, items: true, pickups: ['banana'], respawn: 30 } });
     const intro = await host.game('intro');
     assert.equal(intro.cooldown, 2);
     await phones[0].ws.game('intro');
@@ -254,8 +512,11 @@ describe('snapshot over the network', () => {
     assert.equal(ph.pid, me.pid);
     assert.equal(ph.pitch, 12);
     assert.ok(Array.isArray(ph.caught));
-    const shot = await me.ws.event((e) => e.e === 'shot', 3000, 'shot result');
-    assert.equal(shot.pts, ph.pts);
+    assert.equal(ph.pts, 0, 'the points stay secret until the end');
+    assert.equal(typeof ph.kept, 'boolean');
+    assert.ok(Array.isArray(ph.scene));
+    await me.ws.event((e) => e.e === 'shot', 3000, 'shot result');
+    assert.ok(field.pickups.length > 0 && field.pickups.every((p: { kind: string }) => p.kind === 'banana'), 'only the chosen pickups');
     const charging = await me.ws.game('play', (d) => d.readyAt > Date.now());
     assert.ok(charging.readyAt - Date.now() <= 2000);
     // pressing again while charging does nothing

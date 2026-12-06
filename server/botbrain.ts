@@ -303,11 +303,15 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
    * Schnappschuss: wander through the forest (a new direction now and then), and when somebody
    * shows up in the viewfinder, turn and tilt towards them and press the shutter.
    */
-  const snap = { running: false, dir: Math.random() * 360, pitch: 0, readyAt: 0, done: false, vf: [] as [string, number, number, number, number][], vfAt: 0, turnAt: 0 };
+  const snap = { running: false, dir: Math.random() * 360, pitch: 0, readyAt: 0, done: false, item: null as string | null, vf: [] as [string, number, number, number, number][], vfAt: 0, turnAt: 0 };
   function snapshot(d: SnapPlayerView) {
-    if (d.screen !== 'play') return;
+    if (d.screen !== 'play') {
+      snap.done = true;
+      return;
+    }
     snap.readyAt = d.readyAt;
     snap.done = d.done;
+    snap.item = d.item;
     if (snap.running || d.done) return;
     snap.running = true;
     const aim = 0.55 + Math.random() * 0.35;
@@ -337,6 +341,11 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
           snap.dir += (Math.random() - 0.5) * 160;
         }
         snap.pitch *= 0.9;
+      }
+      // now and then: use the item (a grenade towards whoever is in view, otherwise anywhere)
+      if (snap.item && Math.random() < (seen ? 0.08 : 0.015)) {
+        send({ a: 'use', power: Math.round(Math.random() * 100) / 100 });
+        snap.item = null;
       }
       const r = (snap.dir * Math.PI) / 180;
       send({ a: 'pad', x: Math.round(Math.cos(r) * push * 100) / 100, y: Math.round(Math.sin(r) * push * 100) / 100, p: Math.round(snap.pitch), b: 0 });
