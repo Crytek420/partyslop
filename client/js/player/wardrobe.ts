@@ -16,7 +16,7 @@ interface SectionOptions {
 
 /**
  * Profile editor sections (only for existing profiles – the endpoints need one):
- *  - emotionFaces: an optional selfie per emotion (happy, laughing, …); without one the avatar
+ *  - emotionFaces: an optional selfie or uploaded picture per emotion (happy, laughing, …); without one the avatar
  *    uses the normal selfie, and without any selfie a pixel face for the emotion
  *  - wardrobe: the accessory shop (hats, glasses, capes, boots) and titles. Changes apply at once.
  * `call(method, url, body, raw)` is the player app's fetch helper; onProfile(profile) gets the
@@ -24,7 +24,9 @@ interface SectionOptions {
  */
 export function emotionFaces({ call, me, onProfile }: SectionOptions): HTMLElement {
   const grid = h('div.emo-grid');
-  const fileInput = h('input', { type: 'file', accept: 'image/*', capture: 'user', class: 'hidden' });
+  // two inputs: `capture` opens the front camera straight away, without it the phone offers its photos
+  const cameraInput = h('input', { type: 'file', accept: 'image/*', capture: 'user', class: 'hidden' });
+  const fileInput = h('input', { type: 'file', accept: 'image/*', class: 'hidden' });
   let target: string | null = null;
   let profile = me();
 
@@ -38,13 +40,15 @@ export function emotionFaces({ call, me, onProfile }: SectionOptions): HTMLEleme
     onProfile(profile);
     draw();
   };
-  fileInput.addEventListener('change', async () => {
-    const f = fileInput.files?.[0];
-    fileInput.value = '';
-    if (!f || !target) return;
-    const blob = await cutoutEditor(f);
-    if (blob) upload(blob);
-  });
+  for (const input of [cameraInput, fileInput]) {
+    input.addEventListener('change', async () => {
+      const f = input.files?.[0];
+      input.value = '';
+      if (!f || !target) return;
+      const blob = await cutoutEditor(f);
+      if (blob) upload(blob);
+    });
+  }
 
   function draw() {
     clear(grid);
@@ -54,7 +58,8 @@ export function emotionFaces({ call, me, onProfile }: SectionOptions): HTMLEleme
         avatarEl(profile, { pose: emo, scale: 2 }),
         h('div.emo-name', t(`emotions.${emo}`)),
         h('div.row.emo-btns',
-          h('button.btn.small', { onclick: () => { target = emo; fileInput.click(); }, title: t('player.selfie') }, emojiImg('📷', 16)),
+          h('button.btn.small', { onclick: () => { target = emo; cameraInput.click(); }, title: t('player.selfie'), 'aria-label': t('player.selfie') }, emojiImg('📷', 16)),
+          h('button.btn.small', { onclick: () => { target = emo; fileInput.click(); }, title: t('player.uploadPicture'), 'aria-label': t('player.uploadPicture') }, emojiImg('📁', 16)),
           own ? h('button.btn.small.ghost', {
             title: t('player.noPicture'),
             onclick: async () => {
@@ -69,7 +74,7 @@ export function emotionFaces({ call, me, onProfile }: SectionOptions): HTMLEleme
     }
   }
   draw();
-  return h('div.col', h('div.muted.small-hint', t('player.emotionsHint')), grid, fileInput);
+  return h('div.col', h('div.muted.small-hint', t('player.emotionsHint')), grid, cameraInput, fileInput);
 }
 
 const SLOT_ICON: Record<Slot, string> = { hat: '🎩', hair: '💇', glasses: '🕶️', outfit: '👕', pants: '👖', arms: '💪', cape: '🦸', boots: '👢' };
