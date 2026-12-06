@@ -4,6 +4,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import type { OverlayOptions } from 'sharp';
 import type { SnapPlayer } from './card.ts';
 
 /**
@@ -138,7 +139,7 @@ export function rosterSize(n: number): { width: number; height: number; cols: nu
 /** The roster PNG. `avatars: false` (DISCORD_AVATARS=0): no selfies, only color tiles. */
 export async function renderRoster(players: SnapPlayer[], { avatars = true } = {}): Promise<Buffer> {
   const { width, height, cols } = rosterSize(players.length);
-  const layers: sharp.OverlayOptions[] = [];
+  const layers: OverlayOptions[] = [];
   for (const [i, p] of players.entries()) {
     const x = PAD + (i % cols) * (TILE + GAP);
     const y = PAD + Math.floor(i / cols) * (TILE + NAME_H + GAP);
