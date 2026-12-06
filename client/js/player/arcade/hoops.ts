@@ -9,13 +9,19 @@ const G = 1100;
 const BALL_X = W / 2;
 const BALL_Y = 288;
 /** physics radius of the ball (it is drawn bigger while it is close) */
-const R = 7;
+const R = 9;
 const RIM_Y = 112;
 /** half the width of the rim (to the middle of the rim edges) */
-const RIM_HALF = 16;
+const RIM_HALF = 21;
 const EDGE_R = 2;
 /** how far the basket swings from the middle */
 const SWING = 52;
+/** launch speed whose arc peaks a bit above the rim – every throw is pulled towards it */
+const IDEAL_VY = 705;
+/** how much of the difference to the ideal launch speed is kept (lower = more forgiving power) */
+const POWER_KEEP = 0.45;
+/** how hard the rim edges push the ball back (1 = dead, 2 = fully elastic) */
+const RIM_BOUNCE = 1.35;
 
 type Ball = { x: number; y: number; vx: number; vy: number; t: number; flying: boolean; scored: boolean; rimHits: number };
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; color: string };
@@ -49,7 +55,9 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
     const vy = (end.y - start.y) / dt;
     samples = [];
     if (vy > -150) return;
-    ball.vy = -clamp(-vy * 0.75, 380, 900);
+    // pull the power towards the ideal arc, so over- and underthrows are forgiven (a weak flick still falls short)
+    const power = clamp(-vy * 0.75, 380, 900);
+    ball.vy = -(IDEAL_VY + (power - IDEAL_VY) * POWER_KEEP);
     ball.vx = clamp(vx * 0.45, -230, 230);
     ball.flying = true;
     thrown = true;
@@ -94,8 +102,8 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
     ball.y = RIM_Y + ny * (R + EDGE_R);
     const vn = ball.vx * nx + ball.vy * ny;
     if (vn < 0) {
-      ball.vx -= 1.55 * vn * nx;
-      ball.vy -= 1.55 * vn * ny;
+      ball.vx -= RIM_BOUNCE * vn * nx;
+      ball.vy -= RIM_BOUNCE * vn * ny;
       ball.rimHits++;
     }
   }
@@ -157,11 +165,11 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
       ctx.fillStyle = '#3e2d72';
       ctx.fillRect(hx - 2, 0, 4, 66);
       ctx.fillStyle = '#f4f0ff';
-      ctx.fillRect(hx - 30, 64, 60, 46);
+      ctx.fillRect(hx - 36, 64, 72, 46);
       ctx.fillStyle = '#ff4057';
-      ctx.fillRect(hx - 12, 86, 24, 2);
-      ctx.fillRect(hx - 12, 86, 2, 20);
-      ctx.fillRect(hx + 10, 86, 2, 20);
+      ctx.fillRect(hx - 15, 84, 30, 2);
+      ctx.fillRect(hx - 15, 84, 2, 22);
+      ctx.fillRect(hx + 13, 84, 2, 22);
       // back part of the rim
       ctx.fillStyle = '#b8401f';
       ctx.fillRect(hx - RIM_HALF, RIM_Y - 3, RIM_HALF * 2, 2);
@@ -216,7 +224,7 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
 
   function drawBall(ctx: CanvasRenderingContext2D) {
     // the ball gets smaller while it flies away from the player
-    const r = R + 4 * (1 - clamp(ball.t / 0.45, 0, 1));
+    const r = R + 5 * (1 - clamp(ball.t / 0.45, 0, 1));
     const { x, y } = ball;
     if (!ball.flying) {
       ctx.fillStyle = 'rgba(13, 8, 32, .45)';
