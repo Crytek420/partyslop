@@ -316,7 +316,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       info.voices
         ? h('div.mod-row', h('div.mod-label', t('moderator.voice')),
           h('div.row.wrap', info.voices.map((v) => choice(p.voice === v, v, () => setMod({ voice: v })))))
-        : h('div.muted', t('moderator.browserVoice')),
+        : h('div.muted', t(info.speech === 'browser' ? 'moderator.browserVoice' : 'moderator.noVoice')),
       h('div.mod-row', h('div.mod-label', t('moderator.style')), styleInput),
       h('div.row', h('button.btn.yellow', { disabled: !p.on || info.limited, onclick: () => { setMod({ style: styleInput.value }); api.send({ t: 'moderatorTest' }); } }, emojiImg('🎙️', 20), t('moderator.test'))),
     );

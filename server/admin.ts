@@ -5,7 +5,8 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { sendJson, readJson, clientIp, hostAllowed, cleanName, PALETTE, type HttpError } from './util.ts';
 import { PIN_RE } from './auth.ts';
 import type { Deps } from './types.ts';
-import type { AdminOverview } from '../shared/protocol.ts';
+import type { AdminModerator, AdminOverview } from '../shared/protocol.ts';
+import { ModeratorService } from './moderator/index.ts';
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
@@ -40,6 +41,12 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
   const rooms = deps.rooms!;
   const startedAt = Date.now();
 
+  /** The AI moderator panel (also without key: then it explains how to switch it on). */
+  function moderatorAdmin(): AdminModerator {
+    const svc = deps.moderator ?? new ModeratorService(config.moderator, store, { llm: null, tts: null });
+    return svc.admin({ game: (id) => i18n.t(`${id}.name`), vip: (id) => store.profile(id)?.name || '?' });
+  }
+
   async function api(req: IncomingMessage, res: ServerResponse, p: string) {
     const m = req.method;
     if (p === '/api/admin/overview' && m === 'GET') {
@@ -49,6 +56,7 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
         profiles: rooms.adminProfiles(),
         lobbies: rooms.adminLobbies(),
         discord: deps.discord?.status() ?? null,
+        moderator: moderatorAdmin(),
       };
       return sendJson(res, 200, overview);
     }
@@ -102,6 +110,11 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
     }
 
     // stop posting lobbies in a Discord channel (like /leave there)
+    // AI moderator: one tiny real call (counts as a comment)
+    if (p === '/api/admin/moderator/check' && m === 'POST') {
+      if (!deps.moderator?.enabled) return sendJson(res, 404, { error: 'moderator_off' });
+      return sendJson(res, 200, await deps.moderator.check());
+    }
     if (p === '/api/admin/discord/unsubscribe' && m === 'POST') {
       const body = await readJson(req);
       if (!deps.discord) return sendJson(res, 404, { error: 'discord_off' });

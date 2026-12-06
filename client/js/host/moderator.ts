@@ -18,7 +18,8 @@ const MAX_QUEUE = 2;
 
 /**
  * The AI moderator on the TV (server/moderator/): a speech bubble with the subtitle while it
- * talks – with the MP3 from the server, or the browser's own voice if there is none.
+ * talks – with the MP3 from the server (OpenAI), the browser's own voice (MODERATOR_TTS=browser)
+ * or as subtitle only.
  */
 export function createModerator(opts: { enabled: () => boolean }) {
   const text = h('div.mod-text');
@@ -60,7 +61,9 @@ export function createModerator(opts: { enabled: () => boolean }) {
       if (msg.audio) {
         const bin = Uint8Array.from(atob(msg.audio), (c) => c.charCodeAt(0));
         await audio.playVoice(bin.buffer);
-      } else await speakBrowser(msg);
+      } else if (msg.browser) await speakBrowser(msg);
+      // subtitle only: long enough to read it
+      else await new Promise((r) => setTimeout(r, 2500 + msg.text.length * 55));
     } catch (e) {
       console.warn('[moderator]', e);
       await new Promise((r) => setTimeout(r, 1500 + msg.text.length * 50));

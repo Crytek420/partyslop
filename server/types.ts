@@ -19,6 +19,7 @@ import type { ContentTrack } from './tracking.ts';
 import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
 import type { AdminDiscord, GameNeed, GamePart, HostMsg, ModeratorPrefs, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
 import type { ModeratorService } from './moderator/index.ts';
+import type { StoredUsage } from './moderator/usage.ts';
 
 export type { GamePart, GameTypes, HostMsg } from '../shared/protocol.ts';
 
@@ -86,8 +87,8 @@ export interface DbData {
   contentTracking?: Record<string, VipContentTracking>;
   /** Discord bot (server/discord/): subscribed channels and the posted lobby cards */
   discord?: DiscordState;
-  /** AI moderator: comments used in the current hour / day (MODERATOR_MAX_PER_HOUR/_DAY) */
-  moderatorUsage?: { hour: number; hourCount: number; day: string; dayCount: number };
+  /** AI moderator: the limit (MODERATOR_MAX_PER_HOUR/_DAY) and usage counters (server/moderator/usage.ts) */
+  moderatorUsage?: StoredUsage;
 }
 
 /** A Discord channel the bot posts lobbies to (/join there). */

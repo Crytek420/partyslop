@@ -131,6 +131,11 @@ export class Room {
         gameName: () => (room.gameId ? room.d.i18n.t(`${room.gameId}.name`) : room.d.i18n.t('moderator.lobby')),
         send: (msg) => room.toHosts({ t: 'mod', id: ++room.modSeq, ...msg }),
         alive: () => room.manager?.rooms.get(room.code) === room,
+        lobby: () => room.code,
+        vip: () => {
+          const p = room.d.store.profile(room.owner);
+          return p ? { id: p.id, name: p.name } : null;
+        },
       });
     }
     return this.modInst;

@@ -187,11 +187,13 @@ Players of a running game are never taken out (locking the phone while waiting i
 | `DISCORD_TOKEN` | – | Bot token from the Discord Developer Portal (required with `DISCORD=1`). |
 | `DISCORD_CLIENT_ID` | from the token | Application id for the invite link (only needed if it can't be read from the token). |
 | `DISCORD_AVATARS` | `1` | `0` = the roster picture in Discord shows color tiles with initials instead of the players' selfies. |
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | – | Switches on the [AI moderator](#ai-moderator) (Claude or OpenAI). With both, Claude talks and OpenAI provides the voice. |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | – | Switches on the [AI moderator](#ai-moderator) (Claude or OpenAI). **The voice needs an OpenAI key** – with a Claude key only there are subtitles. With both, Claude writes and OpenAI speaks. |
 | `MODERATOR_API_KEY` + `MODERATOR_PROVIDER` | – | Alternative to the two keys above: one key, provider `anthropic` or `openai` (keys starting with `sk-ant-` are detected). |
 | `MODERATOR_MODEL` | `claude-opus-5-5` / `gpt-4.1-mini` | Chat model of the moderator (must understand images for Kritzeln). |
 | `MODERATOR_EFFORT` | `low` | Claude only: thinking effort (`low` / `medium` / `high`) – low keeps comments quick. |
-| `MODERATOR_TTS` | `auto` | Voice: `openai` (needs an OpenAI key), `browser` (the TV's own speech synthesis), `off` (subtitles only). `auto` = OpenAI if there is an OpenAI key. |
+| `MODERATOR_TTS` | `auto` | Voice: `openai` (needs an OpenAI key), `browser` (the TV browser's own speech synthesis – missing in many browsers, e.g. on Linux), `off` (subtitles only). `auto` = OpenAI if there is an OpenAI key, otherwise subtitles only. |
+| `MODERATOR_PRICE_IN` / `MODERATOR_PRICE_OUT` | price table | Cost estimate on the admin page: USD per million input / output tokens (needed for models the table doesn't know). |
+| `MODERATOR_TTS_PRICE` | `15` | … and USD per million characters of speech. |
 | `MODERATOR_TTS_MODEL` | `gpt-4o-mini-tts` | OpenAI speech model. |
 | `MODERATOR_MAX_PER_HOUR` | `120` | At most this many comments per hour – all lobbies together, `0` = no limit. |
 | `MODERATOR_MAX_PER_DAY` | `600` | At most this many comments per day (stored in `db.json`, survives restarts), `0` = no limit. |
@@ -458,12 +460,18 @@ everybody Schatzi"); the settings are stored per VIP. *Probe-Spruch* tries it ou
   the finished picture when the word is revealed. **Schätzomat**, **Preisfieber** and
   **Kartenraten** get comments on the reveal and the standings; every game gets a welcome and a
   comment at the podium.
-- **Voice:** OpenAI TTS when there is an OpenAI key, otherwise the TV browser's own speech synthesis
-  (quality depends on the browser – Chrome/Edge have decent German voices). The music ducks while
-  it talks, the text is shown as a subtitle.
+- **Voice:** needs an OpenAI key (`OPENAI_API_KEY`, also next to a Claude key: Claude writes, OpenAI
+  speaks). Without it the comments are subtitles only. `MODERATOR_TTS=browser` tries the TV
+  browser's own speech synthesis instead – many browsers have none (Linux Firefox/Chromium without
+  speech-dispatcher, smart TVs). The music ducks while it talks.
 - **Cost:** every comment is one model call (+ one speech call); Kritzeln calls also send a small
   picture. A party evening is typically 30–80 comments. `MODERATOR_MAX_PER_HOUR` /
   `MODERATOR_MAX_PER_DAY` cap it (all lobbies together); when the limit is reached, it pauses.
+- **Admin page** (🎙️ KI-Moderator): which API keys are set and what they are used for, *Verbindung
+  testen* (one tiny real call), the limit, usage today / 30 days / in total (comments, API calls,
+  tokens, speech characters, errors, dropped spoilers, estimated cost), the last 14 days, per game
+  and per VIP, and the last comments with latency, tokens and cost. Costs are estimates from a
+  price table (`MODERATOR_PRICE_*`); the real bill is at the provider.
 - The key never leaves the server; phones get nothing from the moderator. Demo games stay silent.
 - **Privacy:** what the moderator comments on goes to the AI provider – player names, guesses and
   answers, Kritzeln drawings. Switch it off per VIP (🎙️ → *Aus*) or leave the key unset.

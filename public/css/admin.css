@@ -45,3 +45,31 @@ body.admin #app { max-width: 1100px; margin: 0 auto; padding: 16px; display: fle
 /* Bowling training data */
 .admin-training { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .9em; }
 .admin-training th, .admin-training td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--panel2, #3b2a6b); }
+
+/* AI moderator panel */
+.admin-moderator { display: flex; flex-direction: column; gap: 8px; }
+.admin-moderator h3 { font-family: var(--title); font-size: .6rem; color: var(--yellow); margin: 10px 0 0; }
+.admin-mod-status { align-items: center; gap: 12px; }
+.admin-mod-check { font-size: .95em; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: .9em; }
+.admin-table th, .admin-table td { text-align: left; padding: 3px 8px; border-bottom: 1px solid var(--panel2, #3b2a6b); vertical-align: top; }
+.admin-table th { color: var(--muted); font-weight: normal; }
+.admin-table code { color: var(--cyan); }
+.admin-mod-usage td:not(:first-child), .admin-mod-usage th:not(:first-child) { text-align: right; }
+.admin-mod-limit { align-items: center; gap: 12px; }
+.admin-mod-label { min-width: 9em; }
+.admin-bar.full > div { background: var(--red); }
+.admin-mod-prices { font-size: .85em; }
+.admin-mod-days { display: flex; gap: 6px; align-items: flex-end; overflow-x: auto; }
+.admin-mod-day { display: flex; flex-direction: column; align-items: center; min-width: 38px; flex: 1; font-size: .75em; }
+.admin-mod-col { height: 70px; width: 14px; background: var(--panel2); display: flex; align-items: flex-end; }
+.admin-mod-col > div { width: 100%; background: var(--cyan); }
+.admin-mod-dlabel { color: var(--muted); }
+.admin-mod-dcost { color: var(--muted); font-size: .85em; min-height: 1.2em; white-space: nowrap; }
+.admin-mod-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 700px) { .admin-mod-split { grid-template-columns: 1fr; } }
+.admin-mod-recent td:nth-child(4) { min-width: 18em; }
+.admin-mod-outcome { font-size: .8em; padding: 0 4px; background: var(--panel2); }
+.admin-mod-outcome.said { color: var(--green); }
+.admin-mod-outcome.spoiler, .admin-mod-outcome.error { color: var(--red); }
+.admin-mod-outcome.stale, .admin-mod-outcome.empty { color: var(--muted); }

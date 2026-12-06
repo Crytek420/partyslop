@@ -121,6 +121,72 @@ export interface AdminDiscord {
   channels: { id: string; guildName: string; channelName: string; addedBy: string; addedAt: number }[];
 }
 
+/** What the AI moderator used (one day, a period or in total). */
+export interface ModUsageCounters {
+  /** comment attempts (each counts against the limit) */
+  comments: number;
+  /** … of which were shown / spoken */
+  said: number;
+  /** model calls that returned something */
+  calls: number;
+  inTokens: number;
+  /** incl. thinking tokens (Claude) */
+  outTokens: number;
+  /** calls with a picture (Kritzeln) */
+  images: number;
+  ttsCalls: number;
+  ttsChars: number;
+  errors: number;
+  /** dropped because they named the solution */
+  spoilers: number;
+  /** estimate (price table / MODERATOR_PRICE_*) */
+  costUsd: number;
+}
+
+/** One comment attempt (admin page: the last ones). */
+export interface ModUsageEntry {
+  at: number;
+  lobby: string;
+  /** VIP name */
+  vip: string | null;
+  game: string | null;
+  kind: string;
+  outcome: 'said' | 'spoiler' | 'stale' | 'empty' | 'error';
+  text?: string;
+  error?: string;
+  ms: number;
+  inTokens: number;
+  outTokens: number;
+  image: boolean;
+  audio: boolean;
+  costUsd: number;
+}
+
+/** The AI moderator on the admin page: APIs, limits and usage. */
+export interface AdminModerator {
+  enabled: boolean;
+  /** MODERATOR=0 although there is a key */
+  switchedOff: boolean;
+  apis: { id: 'anthropic' | 'openai'; name: string; configured: boolean; keyHint: string | null; usedFor: ('text' | 'voice')[] }[];
+  provider: string | null;
+  model: string | null;
+  effort: string | null;
+  speech: 'openai' | 'browser' | 'off';
+  ttsModel: string | null;
+  /** USD per million input / output tokens and per million speech characters (null: unknown model) */
+  prices: { in: number; out: number; tts: number } | null;
+  limit: { perHour: number; perDay: number; hour: number; day: number; reached: boolean };
+  today: ModUsageCounters;
+  last30: ModUsageCounters;
+  total: (ModUsageCounters & { since: number }) | null;
+  /** the last 14 days, oldest first */
+  days: ({ day: string } & ModUsageCounters)[];
+  games: ({ game: string; name: string } & ModUsageCounters)[];
+  vips: ({ name: string } & ModUsageCounters)[];
+  recent: ModUsageEntry[];
+  lastError: { at: number; message: string } | null;
+}
+
 /** GET /api/admin/overview (admin port). */
 export interface AdminOverview {
   version: string;
@@ -128,6 +194,7 @@ export interface AdminOverview {
   profiles: AdminProfile[];
   lobbies: AdminLobby[];
   discord: AdminDiscord | null;
+  moderator: AdminModerator;
 }
 
 export interface StatLine {
@@ -403,8 +470,10 @@ export interface ModeratorPrefs {
 export interface ModeratorInfo {
   prefs: ModeratorPrefs;
   moods: { id: string; name: string }[];
-  /** voices to choose from – null: the TV speaks with the browser's own voice */
+  /** voices to choose from (server speech only) */
   voices: string[] | null;
+  /** how it is heard: server speech (OpenAI), the TV browser's own voice, or subtitles only */
+  speech: 'openai' | 'browser' | 'off';
   /** the comment limit of the server is used up (for now) */
   limited: boolean;
 }
@@ -414,8 +483,10 @@ export interface ModeratorSay {
   t: 'mod';
   id: number;
   text: string;
-  /** base64 MP3; missing → the TV uses the browser voice (speechSynthesis) */
+  /** base64 MP3 (server speech) */
   audio?: string;
+  /** no MP3: the TV reads it with the browser's own voice (MODERATOR_TTS=browser) – otherwise subtitle only */
+  browser?: boolean;
   mood: string;
 }
 

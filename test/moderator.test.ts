@@ -9,7 +9,7 @@ import { normalizePrefs, DEFAULT_PREFS, systemPrompt, userPrompt } from '../serv
 import { ModeratorService, RoomModerator, drawingPng } from '../server/moderator/index.ts';
 import { moderatorConfig } from '../server/config.ts';
 import { Store } from '../server/store.ts';
-import { startServer, setupTable, schemaOf, sleep, type TestServer } from './helpers.ts';
+import { startServer, setupTable, schemaOf, sleep, adminReq, type TestServer } from './helpers.ts';
 import type { CommentRequest, Llm } from '../server/moderator/providers.ts';
 import type { ModEvent } from '../server/types.ts';
 
@@ -54,7 +54,8 @@ test('prefs are normalized', () => {
 test('ENV: provider, speech and limits', () => {
   assert.equal(moderatorConfig({}).enabled, false, 'no key, no moderator');
   const a = moderatorConfig({ ANTHROPIC_API_KEY: 'sk-ant-x' });
-  assert.deepEqual([a.enabled, a.provider, a.model, a.tts], [true, 'anthropic', 'claude-opus-5-5', 'browser']);
+  assert.deepEqual([a.enabled, a.provider, a.model, a.tts], [true, 'anthropic', 'claude-opus-5-5', 'off'], 'Claude only: subtitles, no voice');
+  assert.equal(moderatorConfig({ ANTHROPIC_API_KEY: 'sk-ant-x', MODERATOR_TTS: 'browser' }).tts, 'browser', 'browser voice is opt-in');
   const o = moderatorConfig({ OPENAI_API_KEY: 'sk-x' });
   assert.deepEqual([o.provider, o.tts, o.ttsKey], ['openai', 'openai', 'sk-x']);
   const both = moderatorConfig({ ANTHROPIC_API_KEY: 'sk-ant-x', OPENAI_API_KEY: 'sk-o' });
@@ -92,7 +93,7 @@ class FakeLlm implements Llm {
   async comment(req: CommentRequest) {
     this.requests.push(req);
     await sleep(this.delay);
-    return this.replies.shift() ?? 'Noch ein Spruch.';
+    return { text: this.replies.shift() ?? 'Noch ein Spruch.', inTokens: 1000, outTokens: 100 };
   }
 }
 
@@ -106,6 +107,8 @@ function setup(replies: string[], env: Record<string, string> = {}, prefs = DEFA
     gameName: () => 'Kritzeln',
     send: (m) => said.push(m.text),
     alive: () => true,
+    lobby: () => 'ABCDE',
+    vip: () => ({ id: 'vip1', name: 'Tom' }),
   });
   return { llm, svc, mod, said };
 }
@@ -154,6 +157,44 @@ test('moderator: chance, pause between comments, important moments wait', async 
   assert.match(llm.requests[2].user, /- Zwei\./, 'knows what it said before');
 });
 
+test('usage: counters, cost estimate, last comments, admin overview', async () => {
+  const { mod, svc } = setup(['Eins.', 'Eine Giraffe!'], { MODERATOR_PRICE_IN: '4', MODERATOR_PRICE_OUT: '20', MODERATOR_MAX_PER_DAY: '10' });
+  mod.offer(ev({ kind: 'drawing', image: async () => Buffer.alloc(1) }));
+  await sleep(40);
+  mod.speakingUntil = 0;
+  mod.offer(ev({ kind: 'turnEnd', secrets: ['Giraffe'] }));
+  await sleep(40);
+  const a = svc.admin({ game: () => 'Kritzeln', vip: (id) => (id === 'vip1' ? 'Tom' : '?') });
+  assert.equal(a.enabled, true);
+  assert.deepEqual([a.today.comments, a.today.said, a.today.spoilers, a.today.calls, a.today.images], [2, 1, 1, 2, 1]);
+  assert.deepEqual([a.today.inTokens, a.today.outTokens], [2000, 200]);
+  assert.ok(Math.abs(a.today.costUsd - (2000 * 4 + 200 * 20) / 1e6) < 1e-9, 'cost from the price overrides');
+  assert.deepEqual(a.prices, { in: 4, out: 20, tts: 15 });
+  assert.deepEqual([a.recent[0].outcome, a.recent[1].outcome, a.recent[1].text], ['spoiler', 'said', 'Eins.']);
+  assert.deepEqual([a.recent[1].vip, a.recent[1].lobby, a.recent[1].game, a.recent[1].image], ['Tom', 'ABCDE', 'draw', true]);
+  assert.deepEqual([a.games[0].game, a.games[0].name, a.games[0].comments], ['draw', 'Kritzeln', 2]);
+  assert.deepEqual([a.vips[0].name, a.vips[0].said], ['Tom', 1]);
+  assert.deepEqual([a.limit.day, a.limit.perDay, a.limit.reached], [2, 10, false]);
+  assert.equal(a.days.length, 14);
+  assert.equal(a.days[13].comments, 2, 'today is the last day');
+  assert.equal(a.last30.comments, 2);
+  assert.equal(a.total?.comments, 2);
+  assert.equal(a.speech, 'off');
+  assert.deepEqual(a.apis.map((x) => [x.id, x.configured]), [['anthropic', false], ['openai', false]]);
+});
+
+test('usage: price table and API overview from the keys', () => {
+  const both = new ModeratorService(moderatorConfig({ ANTHROPIC_API_KEY: 'sk-ant-abcd1234', OPENAI_API_KEY: 'sk-proj-wxyz9876' }), new Store(null), { llm: null, tts: null });
+  const a = both.admin({ game: (x) => x, vip: (x) => x });
+  assert.deepEqual(a.apis.map((x) => [x.id, x.configured, x.keyHint]), [['anthropic', true, '…1234'], ['openai', true, '…9876']]);
+  assert.equal(a.enabled, false, 'llm: null');
+  const svc = new ModeratorService(moderatorConfig({ ANTHROPIC_API_KEY: 'k', MODERATOR_MODEL: 'claude-haiku-5-5' }), new Store(null), { llm: null, tts: null });
+  assert.deepEqual(svc.usage.prices(), { in: 0.1, out: 0.5, tts: 15 });
+  assert.equal(new ModeratorService(moderatorConfig({ OPENAI_API_KEY: 'k', MODERATOR_MODEL: 'something-new' }), new Store(null), { llm: null, tts: null }).usage.prices(), null, 'unknown model: no estimate');
+  const off = new ModeratorService(moderatorConfig({ ANTHROPIC_API_KEY: 'k', MODERATOR: '0' }), new Store(null)).admin({ game: (x) => x, vip: (x) => x });
+  assert.deepEqual([off.enabled, off.switchedOff], [false, true]);
+});
+
 test('drawing as PNG for the model', async () => {
   const png = await drawingPng([{ t: 'l', c: 1, s: 2, g: 1, p: [10, 10, 50, 50] }] as never);
   const meta = await sharp(png).metadata();
@@ -181,7 +222,8 @@ test('e2e: settings in the lobby, test comment, Kritzeln turn end', { timeout: 6
   host.send({ t: 'moderator', prefs: {} });
   const room = await host.wait((m) => m.t === 'room' && m.moderator);
   assert.equal(room.moderator.prefs.mood, 'zynisch');
-  assert.equal(room.moderator.voices, null, 'mock: no server voice → browser voice');
+  assert.equal(room.moderator.voices, null, 'no OpenAI key: no voices');
+  assert.equal(room.moderator.speech, 'off', 'no OpenAI key: subtitles only');
   assert.ok(room.moderator.moods.some((m) => m.id === 'sport' && m.name === 'Sportreporter'));
   host.send({ t: 'moderator', prefs: { mood: 'sport', talk: 3, style: 'Nennt alle Champion' } });
   const upd = await host.wait((m) => m.t === 'room' && m.moderator?.prefs.mood === 'sport');
@@ -191,6 +233,7 @@ test('e2e: settings in the lobby, test comment, Kritzeln turn end', { timeout: 6
   assert.match(say.text, /^Mock \d+: test$/);
   assert.equal(say.mood, 'sport');
   assert.equal(say.audio, undefined);
+  assert.ok(!say.browser, 'the browser voice is opt-in');
   // phones never get comments
   assert.ok(!phones[0].ws.msgs.some((m) => m.t === 'mod'));
 
@@ -211,6 +254,16 @@ test('e2e: settings in the lobby, test comment, Kritzeln turn end', { timeout: 6
   await host.game('end');
   const end = await host.wait((m) => m.t === 'mod' && m.text.endsWith('turnEnd'), 8000, 'turn end comment');
   assert.ok(end.text);
+  // the admin page sees it
+  const o = (await adminReq(srv, 'GET', '/api/admin/overview')).json;
+  assert.equal(o.moderator.enabled, true);
+  assert.ok(o.moderator.today.said >= 2);
+  assert.ok(o.moderator.recent.some((r) => r.kind === 'turnEnd' && r.game === 'draw' && r.image && r.outcome === 'said'));
+  assert.ok(o.moderator.games.some((g) => g.game === 'draw' && g.name === 'Kritzeln'));
+  const check = await adminReq(srv, 'POST', '/api/admin/moderator/check');
+  assert.equal(check.status, 200);
+  assert.equal(check.json.ok, true);
+  assert.match(check.json.text, /^Mock \d+/);
   host.send({ t: 'abort' });
   for (const ph of phones) ph.ws.close();
   host.close();

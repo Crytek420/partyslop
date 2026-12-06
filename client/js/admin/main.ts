@@ -2,6 +2,7 @@ import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t } from '../common/i18n.js';
 import { faceEl, emojiImg } from '../common/pixel.js';
 import { confirmBtn } from '../common/ui.js';
+import { renderModerator } from './moderator.js';
 import type { AdminContent, AdminDiscord, AdminLobby, AdminOverview, AdminProfile } from '/shared/protocol.js';
 
 /**
@@ -29,6 +30,7 @@ const statusEl = h('div.err');
 const lobbiesEl = h('div.admin-lobbies');
 const profilesEl = h('div.admin-profiles');
 const discordEl = h('div.admin-discord');
+const moderatorEl = h('div.admin-moderator');
 const trainingEl = h('div.admin-training-box');
 
 // ------------------------------------------------------------- new VIP
@@ -57,6 +59,7 @@ app.append(
   statusEl,
   h('section.panel', h('h2', emojiImg('📺', 22), ` ${t('admin.lobbies')}`), lobbiesEl),
   h('section.panel', h('h2', emojiImg('📣', 22), ` ${t('discord.admin.title')}`), discordEl),
+  h('section.panel', h('h2', emojiImg('🎙️', 22), ` ${t('moderator.title')}`), moderatorEl),
   h('section.panel', h('h2', emojiImg('🎳', 22), ` ${t('admin.training.title')}`), trainingEl),
   h('section.panel',
     h('h2', emojiImg('👥', 22), ` ${t('admin.profiles')}`),
@@ -249,6 +252,7 @@ async function refresh() {
     clear(versionEl).append(h('span', `${t('admin.version')} `, h('b', o.version)), h('span.muted', ` · ${t('admin.uptime', { since: since(o.startedAt) })}`));
     renderLobbies(o.lobbies);
     renderDiscord(o.discord);
+    renderModerator(moderatorEl, o.moderator, call);
     if (!editing) renderProfiles(o.profiles);
   } catch {
     statusEl.textContent = t('admin.offlineServer');

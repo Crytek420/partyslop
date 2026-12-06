@@ -60,12 +60,17 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
   const enabled = !off && !!provider && (provider === 'mock' || !!apiKey);
   // speech: OpenAI TTS needs an OpenAI key (the moderator's own or OPENAI_API_KEY next to a Claude key)
   const ttsKey = provider === 'openai' ? apiKey : openaiKey;
+  // auto: OpenAI speech if there is an OpenAI key – otherwise subtitles only (the browser voice is
+  // missing on many TVs, e.g. Linux browsers without speech-dispatcher: opt in with MODERATOR_TTS=browser)
   const ttsWanted = String(e.MODERATOR_TTS || 'auto').trim().toLowerCase();
   const tts: 'openai' | 'browser' | 'off' = ttsWanted === 'off' || ttsWanted === '0' ? 'off'
     : ttsWanted === 'browser' ? 'browser'
-      : ttsKey ? 'openai' : 'browser';
+      : ttsKey ? 'openai' : 'off';
+  const price = (v: string | undefined) => (v !== undefined && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : undefined);
   return {
     enabled,
+    /** MODERATOR=0 */
+    off,
     provider: enabled ? provider : null,
     apiKey,
     /** chat model; defaults per provider */
@@ -80,6 +85,13 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
     maxPerDay: int(e.MODERATOR_MAX_PER_DAY, 600),
     /** give up on a comment after this many ms (the moment would be gone) */
     timeoutMs: int(e.MODERATOR_TIMEOUT_MS, 15_000),
+    /** cost estimate on the admin page: USD per million input / output tokens (default: price table) */
+    priceIn: price(e.MODERATOR_PRICE_IN),
+    priceOut: price(e.MODERATOR_PRICE_OUT),
+    /** … and USD per million characters of speech */
+    ttsPrice: price(e.MODERATOR_TTS_PRICE),
+    /** which keys there are (admin page: "APIs") */
+    keys: { anthropic: anthropicKey || (provider === 'anthropic' ? generic : ''), openai: openaiKey || (provider === 'openai' ? generic : '') },
     /** tests: what the mock provider answers */
     mockReply: e.MODERATOR_MOCK_REPLY || '',
   };
