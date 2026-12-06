@@ -465,6 +465,8 @@ export interface ModeratorPrefs {
   style: string;
   /** voice of the server-side speech (ModeratorInfo.voices); ignored for the browser voice */
   voice: string;
+  /** show the comment as a text bubble on the TV (off: voice only) */
+  subtitles: boolean;
 }
 
 export interface ModeratorInfo {

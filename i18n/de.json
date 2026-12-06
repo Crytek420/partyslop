@@ -531,6 +531,8 @@
     "stylePlaceholder": "z. B. „Nennt alle Schatzi“ oder „Spricht wie ein Pirat“",
     "voice": "Stimme",
     "browserVoice": "Gesprochen wird mit der Stimme des Browsers – manche Fernseher-Browser (z. B. unter Linux) haben keine.",
+    "subtitles": "Textblase",
+    "subtitlesHint": "Ohne Textblase wird nur gesprochen – hat der Browser des Fernsehers keine Stimme, hört man dann nichts.",
     "test": "Probe-Spruch",
     "saved": "Gespeichert",
     "limited": "Das Kommentar-Limit des Servers ist erreicht – der Moderator macht Pause.",

@@ -194,7 +194,7 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     ctx.moderate({
       kind: 'reveal',
       what: results.length
-        ? 'Der gesuchte Ort wird auf der Karte aufgedeckt. Kommentiere, wer nah dran war und wer sich komplett verlaufen hat (Entfernungen in km).'
+        ? 'Der gesuchte Ort wird auf der Karte aufgedeckt. Greif das Auffälligste heraus – den besten Treffer oder den schlimmsten Ausreißer (Entfernungen in km).'
         : 'Der gesuchte Ort wird aufgedeckt – aber niemand hat einen Pin gesetzt.',
       facts: {
         ort: place.name,

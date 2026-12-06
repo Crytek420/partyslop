@@ -317,6 +317,12 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
         ? h('div.mod-row', h('div.mod-label', t('moderator.voice')),
           h('div.row.wrap', info.voices.map((v) => choice(p.voice === v, v, () => setMod({ voice: v })))))
         : h('div.muted', t(info.speech === 'browser' ? 'moderator.browserVoice' : 'moderator.noVoice')),
+      // without any voice the bubble is all there is – no switch then
+      info.speech !== 'off'
+        ? h('div.mod-row', h('div.mod-label', t('moderator.subtitles')),
+          h('div.row.wrap', choice(p.subtitles, t('moderator.on'), () => setMod({ subtitles: true })), choice(!p.subtitles, t('moderator.off'), () => setMod({ subtitles: false }))))
+        : '',
+      info.speech === 'browser' && !p.subtitles ? h('div.warn', t('moderator.subtitlesHint')) : '',
       h('div.mod-row', h('div.mod-label', t('moderator.style')), styleInput),
       h('div.row', h('button.btn.yellow', { disabled: !p.on || info.limited, onclick: () => { setMod({ style: styleInput.value }); api.send({ t: 'moderatorTest' }); } }, emojiImg('🎙️', 20), t('moderator.test'))),
     );

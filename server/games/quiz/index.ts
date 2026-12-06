@@ -287,7 +287,7 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     ctx.moderate({
       kind: 'reveal',
       what: anyAnswer
-        ? 'Die richtige Antwort wird aufgedeckt. Kommentiere, wer gut lag und wer völlig daneben.'
+        ? 'Die richtige Antwort wird aufgedeckt. Greif das Auffälligste heraus – den besten Tipp oder den peinlichsten Ausreißer.'
         : 'Die richtige Antwort wird aufgedeckt – aber niemand hat geantwortet.',
       facts: {
         frage: q.q,
@@ -324,7 +324,7 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
       const name = (pid: string) => this.ctx.profile(pid)?.name || '?';
       this.ctx.moderate({
         kind: 'standings',
-        what: `Zwischenstand nach Runde ${round} von ${this.rounds}.`,
+        what: `Zwischenstand nach Runde ${round} von ${this.rounds}. Nur kurz: eine Auffälligkeit (Führung, Aufholjagd, Schlusslicht).`,
         facts: { stand: standings.map((r) => ({ platz: r.rank, name: name(r.pid), punkte: r.score, dieseRunde: r.delta })) },
         weight: 0.35,
         stale: () => this.round !== round || this.phase !== 'scores',

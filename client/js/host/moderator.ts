@@ -19,9 +19,9 @@ const MAX_QUEUE = 2;
 /**
  * The AI moderator on the TV (server/moderator/): a speech bubble with the subtitle while it
  * talks – with the MP3 from the server (OpenAI), the browser's own voice (MODERATOR_TTS=browser)
- * or as subtitle only.
+ * or as subtitle only. The VIP can turn the bubble off as long as there is something to hear.
  */
-export function createModerator(opts: { enabled: () => boolean }) {
+export function createModerator(opts: { enabled: () => boolean; subtitles: () => boolean }) {
   const text = h('div.mod-text');
   const el = h('div.mod-bubble.panel.hidden', h('div.mod-mic', emojiImg('🎙️', 40)), text);
   document.body.append(el);
@@ -53,10 +53,13 @@ export function createModerator(opts: { enabled: () => boolean }) {
     const next = queue.shift();
     if (!next) return;
     if (Date.now() - next.at > MAX_AGE_MS || !opts.enabled()) return playNext();
-    playing = true;
     const { msg } = next;
+    const heard = !!msg.audio || (!!msg.browser && !!window.speechSynthesis);
+    // the bubble can be switched off – unless it is the only way to get the comment
+    const show = opts.subtitles() || !heard;
+    playing = true;
     text.textContent = msg.text;
-    el.classList.remove('hidden', 'out');
+    if (show) el.classList.remove('hidden', 'out');
     try {
       if (msg.audio) {
         const bin = Uint8Array.from(atob(msg.audio), (c) => c.charCodeAt(0));
@@ -68,10 +71,12 @@ export function createModerator(opts: { enabled: () => boolean }) {
       console.warn('[moderator]', e);
       await new Promise((r) => setTimeout(r, 1500 + msg.text.length * 50));
     }
-    // the subtitle stays a moment after the voice
-    await new Promise((r) => setTimeout(r, 900));
-    el.classList.add('out');
-    await new Promise((r) => setTimeout(r, 350));
+    if (show) {
+      // the subtitle stays a moment after the voice
+      await new Promise((r) => setTimeout(r, 900));
+      el.classList.add('out');
+      await new Promise((r) => setTimeout(r, 350));
+    }
     if (!queue.length) el.classList.add('hidden');
     playing = false;
     playNext();

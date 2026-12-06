@@ -241,7 +241,10 @@ function onRemote(cmd: string) {
 // ------------------------------------------------------------- messages
 
 // the AI moderator (only talks when the server has an API key and the VIP switched it on)
-const moderator = createModerator({ enabled: () => !!state.room?.moderator?.prefs.on });
+const moderator = createModerator({
+  enabled: () => !!state.room?.moderator?.prefs.on,
+  subtitles: () => state.room?.moderator?.prefs.subtitles !== false,
+});
 
 function onMessage(m: ServerToHost) {
   switch (m.t) {

@@ -47,7 +47,9 @@ test('prefs are normalized', () => {
   assert.equal(p.talk, 3);
   assert.equal(p.style.length, 300);
   assert.equal(p.voice, 'nova');
-  const bad = normalizePrefs({ mood: 'evil', talk: 9, voice: 'x', on: 'yes' as unknown as boolean }, p);
+  assert.equal(p.subtitles, true, 'text bubble is on by default (older stored prefs)');
+  assert.equal(normalizePrefs({ subtitles: false }).subtitles, false);
+  const bad = normalizePrefs({ mood: 'evil', talk: 9, voice: 'x', on: 'yes' as unknown as boolean, subtitles: 'no' as unknown as boolean }, p);
   assert.deepEqual(bad, p, 'invalid values keep the previous ones');
 });
 
