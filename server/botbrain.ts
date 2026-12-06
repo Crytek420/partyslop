@@ -19,6 +19,7 @@ import type { TabooPlayerView } from '../shared/games/taboo.ts';
 import type { GeoPlayerView } from '../shared/games/geo.ts';
 import type { DurakPlayerView } from '../shared/games/durak.ts';
 import type { QuipAudienceView, QuipPlayerView } from '../shared/games/quip.ts';
+import type { SaladAudienceView, SaladPlayerView } from '../shared/games/salad.ts';
 import type { KaraokePlayerView } from '../shared/games/karaoke.ts';
 import { MILLS_AT, type MuehlePlayerView } from '../shared/games/muehle.ts';
 import type { MemoryPlayerView } from '../shared/games/memory.ts';
@@ -29,6 +30,7 @@ import { FOV_H, FOV_V, type SnapPlayerEvent, type SnapPlayerView } from '../shar
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
 const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1873', 'Ein Hamster namens Kurt', 'Sauerkraut', 'Grönland', 'Mit Zahnseide'];
 const PUNCHLINES = ['Ein nasser Socken', 'Mein Steuerberater', 'Zu viel Senf', 'Ein Hamster mit Krawatte', 'Omas Geheimrezept', 'Ein singender Kühlschrank', 'Dreißig Gartenzwerge', 'Linkshändige Pinguine'];
+const SENTENCES = ['Ich esse gerne Pizza mit Ananas und Senf.', 'Mein Hamster heißt Kurt und hasst Montage!', 'Ich habe einmal im Zoo einen Pinguin umarmt.', 'Am liebsten tanze ich nachts heimlich im Keller.', 'Meine Oma fährt schneller Auto als ich, ehrlich!', 'Ich sammle Gartenzwerge, weil sie nie widersprechen.', 'Im Urlaub habe ich mich dreimal im Hotel verlaufen.', 'Mein Kühlschrank singt manchmal leise Schlager.'];
 const WORDS = ['Haus', 'Katze', 'Auto', 'Baum', 'Pizza', 'Sonne', 'Hund', 'Rakete', 'Giraffe', 'Banane'];
 
 const pick = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
@@ -218,6 +220,27 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
     }
   }
 
+  // Wortsalat: canned sentences; answers of 3–8 random tiles, preferably from different authors
+  function salad(d: SaladPlayerView | SaladAudienceView, audience: boolean) {
+    if (d.screen === 'write' && !audience && 'current' in d && d.current) {
+      const i = d.current.i;
+      once(`sw${d.round}-${i}`, () => send({ a: 'write', i, text: pick(SENTENCES) }), 2000, 8000);
+    }
+    if (d.screen === 'build' && !audience && 'current' in d && d.current) {
+      const { i, qTiles } = d.current;
+      const n = 3 + Math.floor(Math.random() * 6);
+      const byAuthor = [...new Set(d.hand.map((t) => t.by))];
+      const tiles = [...byAuthor.map((b) => pick(d.hand.filter((t) => t.by === b))), ...[...d.hand].sort(() => Math.random() - 0.5)];
+      const ids = [...new Set(tiles.map((t) => t.id))].slice(0, n);
+      if (Math.random() < 0.4 && qTiles.length) ids.unshift(pick(qTiles).id);
+      once(`sb${d.round}-${i}`, () => send({ a: 'answer', i, tiles: ids }), 3000, 10000);
+    }
+    if (d.screen === 'vote' && d.canVote && d.vote == null) {
+      const opts = d.options.filter((o, i) => o.text && !o.censored && i !== d.mine);
+      if (opts.length) once(d.key, () => send({ a: 'vote', id: pick(opts).id }), 1500, 6000);
+    }
+  }
+
   // Karaoke: sings with a "microphone" – mostly the right notes (sometimes an octave up), with
   // wobbles and missed bits depending on the bot's talent; rates with 3–5 stars
   const talent = 0.45 + Math.random() * 0.5;
@@ -360,7 +383,7 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
   }
 
   // the view data is typed by the game it belongs to
-  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, karaoke, muehle, memory, bowling, snapshot };
+  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, salad, karaoke, muehle, memory, bowling, snapshot };
   const EVENTS: Record<string, (e: any) => void> = { snapshot: snapshotEvent };
 
   return {

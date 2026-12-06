@@ -13,6 +13,7 @@ import { loadBluffSets } from '../server/games/bluff/index.ts';
 import { loadWordSets } from '../server/games/draw/index.ts';
 import { loadTabooSets } from '../server/games/taboo/index.ts';
 import { loadPromptSets } from '../server/games/quip/index.ts';
+import { loadQuestionSets, loadIcebreakerSets } from '../server/games/salad/index.ts';
 import { loadPlaceSets } from '../server/games/geo/index.ts';
 import { loadFigureSets } from '../server/games/whoami/figures.ts';
 import { loadTextSets } from '../server/content.ts';
@@ -37,6 +38,8 @@ const checks: Check[] = [
   { game: 'Kritzeln', sets: loadWordSets(null), field: 'words', label: (w) => w.word },
   { game: 'Wortverbot', sets: loadTabooSets(null), field: 'cards', label: (c) => c.term },
   { game: 'Pointen-Duell', sets: loadPromptSets(null), field: 'prompts', label: (p) => p.prompt },
+  { game: 'Wortsalat (Fragen)', sets: loadQuestionSets(null), field: 'questions', label: (q) => q.text },
+  { game: 'Wortsalat (Eisbrecher)', sets: loadIcebreakerSets(null), field: 'icebreakers', label: (q) => q.text },
   { game: 'Kartenraten', sets: loadPlaceSets(null), field: 'places', label: (p) => p.name },
   { game: 'Wer bin ich?', sets: loadFigureSets(path.join(ROOT, 'figures'), null), field: 'figures', label: (f) => f.name },
   { game: 'Songquiz', sets: loadTextSets(BUILTIN_SONGS_DIR, null, parseSongFile, { field: 'songs', tag: 'songs' }), field: 'songs', label: (s) => `${s.artist} – ${s.title}` },

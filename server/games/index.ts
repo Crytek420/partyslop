@@ -16,7 +16,8 @@ import muehle from './muehle/index.ts';
 import memory from './memory/index.ts';
 import bowling from './bowling/index.ts';
 import snapshot from './snapshot/index.ts';
+import salad from './salad/index.ts';
 import type { GameDef } from '../types.ts';
 
-const all: GameDef[] = [quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip, karaoke, muehle, memory, bowling, snapshot];
+const all: GameDef[] = [quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip, karaoke, muehle, memory, bowling, snapshot, salad];
 export const games = new Map(all.map((g) => [g.id, g]));

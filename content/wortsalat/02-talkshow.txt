@@ -1,0 +1,25 @@
+# Wortsalat: eine Frage pro Zeile
+@titel: Talkshow & Promis
+@beschreibung: Rotes Sofa, große Fragen
+@icon: 🛋️
+@reihenfolge: 2
+Wie haben Sie Ihre große Liebe kennengelernt?
+Was ist das Geheimnis Ihres Erfolgs?
+Was würden Sie heute anders machen?
+Worüber dürfen wir heute auf keinen Fall sprechen?
+Was war der schönste Moment Ihrer Karriere?
+Wie entspannen Sie nach einem langen Drehtag?
+Was sagen Sie zu den Gerüchten?
+Wovon handelt Ihr neues Buch?
+Was ist Ihr Lieblingsrezept?
+Wen würden Sie gern einmal zum Abendessen einladen?
+Was macht Sie wirklich glücklich?
+Welchen Rat geben Sie jungen Menschen?
+Was war Ihr peinlichster Auftritt?
+Was ist Ihr Neujahrsvorsatz?
+Was steht in Ihrem Vertrag, das niemand wissen darf?
+Wie wurden Sie entdeckt?
+Was vermissen Sie aus der Zeit vor dem Ruhm?
+Was ist Ihre Botschaft an die Fans?
+Was haben Sie zuletzt gegoogelt?
+Welche Frage wollten Sie schon immer mal gestellt bekommen?

@@ -1,0 +1,25 @@
+# Wortsalat: eine Frage pro Zeile
+@titel: Alltag & Beziehung
+@beschreibung: Fragen von Mama, Date und Vermieter
+@icon: 🏠
+@reihenfolge: 4
+Warum bist du schon wieder zu spät?
+Was willst du später mal werden?
+Was sollen wir heute Abend essen?
+Warum ist der Kühlschrank leer?
+Was machst du am Wochenende?
+Was suchst du in einer Beziehung?
+Warum hast du nicht zurückgeschrieben?
+Wer hat den letzten Keks gegessen?
+Wie war dein Tag?
+Was wünschst du dir zum Geburtstag?
+Warum liegt da eine Ente in der Badewanne?
+Was ist das für ein Geruch?
+Kannst du mir beim Umzug helfen?
+Was steht in deiner Dating-Profil-Beschreibung?
+Warum ist die Miete noch nicht überwiesen?
+Was hast du in den Ferien gelernt?
+Was sagst du beim ersten Date?
+Warum sollen wir uns ausgerechnet einen Hund anschaffen?
+Was ist dein Rezept für ein glückliches Leben?
+Was flüsterst du deinen Pflanzen zu?

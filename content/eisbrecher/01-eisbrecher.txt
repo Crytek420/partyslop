@@ -1,0 +1,75 @@
+# Wortsalat: Eisbrecher – eine Frage pro Zeile. Die Antworten werden in Wort-Schnipsel zerlegt.
+@titel: Eisbrecher
+@beschreibung: Kleine Fragen für große Sätze
+@icon: 🧊
+@reihenfolge: 1
+Was hast du heute zum Frühstück gegessen – und warum?
+Beschreibe dein Lieblingsgericht, als würdest du es verkaufen.
+Was war das Seltsamste, das du je in einer Schublade gefunden hast?
+Erzähl von deinem letzten Traum, an den du dich erinnerst.
+Was würdest du mit einer Million Euro als Erstes kaufen?
+Wie sieht dein perfekter Sonntag aus?
+Was machst du, wenn du nachts nicht schlafen kannst?
+Beschreibe deinen ersten Job in einem Satz.
+Welches Tier wärst du gerne und warum?
+Was ist dein größtes Talent, das niemand kennt?
+Was hast du als Kind über Erwachsene geglaubt?
+Erzähl von deinem peinlichsten Moment beim Sport.
+Was liegt gerade auf deinem Nachttisch?
+Wie würdest du deine Wohnung einem Außerirdischen beschreiben?
+Was ist dein Lieblingsgeräusch?
+Was war dein schlechtester Haarschnitt?
+Welche Superkraft hättest du gern für genau einen Tag?
+Was regt dich im Supermarkt am meisten auf?
+Beschreibe deinen Lieblingsfilm, ohne den Titel zu nennen.
+Was würdest du deinem zehnjährigen Ich sagen?
+Wie bereitest du dich auf eine Party vor?
+Was ist die beste Ausrede, die du je benutzt hast?
+Was war dein erstes Haustier und was wurde aus ihm?
+Was würdest du tun, wenn du einen Tag unsichtbar wärst?
+Wovor hattest du als Kind am meisten Angst?
+Was steht ganz oben auf deiner Einkaufsliste?
+Erzähl vom schönsten Urlaub deines Lebens.
+Wie klingt dein Wecker und wie reagierst du darauf?
+Welche Regel würdest du sofort einführen, wenn du Bürgermeister wärst?
+Was ist dein liebstes Kleidungsstück und warum?
+Was isst du, wenn niemand zuschaut?
+Wie würdest du einen Pinguin zum Lachen bringen?
+Was war das letzte, worüber du richtig laut gelacht hast?
+Beschreibe deinen Nachbarn in einem Satz.
+Was machst du als Erstes, wenn du nach Hause kommst?
+Welches Lied singst du heimlich unter der Dusche?
+Was würdest du in einen Koffer für eine einsame Insel packen?
+Was ist die merkwürdigste Angewohnheit in deiner Familie?
+Wie sieht dein Schreibtisch gerade aus?
+Was hättest du gerne früher gewusst?
+Welches Gemüse verdient mehr Respekt?
+Was war dein liebstes Spielzeug als Kind?
+Wie überlebst du einen Montag?
+Was würdest du deiner Katze sagen, wenn sie dich verstehen könnte?
+Was ist das Mutigste, das du je getan hast?
+Was gibt es in deinem Kühlschrank, das dort nicht hingehört?
+Wie würdest du dein Leben als Kinofilm bewerben?
+Was kochst du, wenn Besuch kommt?
+Welchen Rat hat dir deine Oma gegeben?
+Was ist das Beste an Regenwetter?
+Was würdest du erfinden, wenn du Erfinder wärst?
+Wie sieht dein Plan für eine Zombie-Apokalypse aus?
+Was hast du zuletzt online bestellt und warum?
+Wie verbringst du am liebsten einen Abend allein?
+Was ist dein liebster Ort in deiner Stadt?
+Was war dein schlimmstes Geschenk?
+Was würdest du als Erstes tun, wenn du König wärst?
+Wovon hast du zu viel zu Hause?
+Was war dein Berufswunsch als Kind?
+Wie würdest du einem Roboter Liebe erklären?
+Was ist das Seltsamste, das du je gegessen hast?
+Welche Sportart würdest du abschaffen?
+Wie sieht dein ideales Frühstück im Bett aus?
+Was sagst du, wenn das Telefon klingelt und du keine Lust hast?
+Was ist dein bester Tipp gegen Langeweile?
+Was würdest du in deine Zeitkapsel legen?
+Wie war dein erster Schultag?
+Was ist das Geheimnis einer guten Freundschaft?
+Was nervt dich an Hochzeiten?
+Was hast du dir als Letztes fest vorgenommen?

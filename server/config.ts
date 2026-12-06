@@ -84,6 +84,9 @@ export const config = {
   wordsDir: path.join(contentDir, 'kritzeln'),
   tabooDir: path.join(contentDir, 'wortverbot'),
   quipDir: path.join(contentDir, 'pointenduell'),
+  /** Wortsalat questions and icebreakers (*.txt). */
+  saladDir: path.join(contentDir, 'wortsalat'),
+  icebreakerDir: path.join(contentDir, 'eisbrecher'),
   /** Karaoke: UltraStar songs (folders with song.txt + audio) */
   karaokeDir: path.join(contentDir, 'karaoke'),
   /** Custom song lists (*.txt). */

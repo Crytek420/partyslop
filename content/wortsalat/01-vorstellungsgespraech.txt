@@ -1,0 +1,30 @@
+# Wortsalat: eine Frage pro Zeile – beantwortet wird mit den Wort-Schnipseln der anderen
+@titel: Vorstellungsgespräch
+@beschreibung: Der Personalchef stellt die harten Fragen
+@icon: 💼
+@reihenfolge: 1
+Warum sollten wir ausgerechnet Sie einstellen?
+Was ist Ihre größte Schwäche?
+Wo sehen Sie sich in fünf Jahren?
+Warum haben Sie Ihren letzten Job verlassen?
+Wie gehen Sie mit Stress um?
+Was erwarten Sie von Ihrem neuen Chef?
+Beschreiben Sie sich in drei Worten.
+Was war Ihr größter Erfolg bisher?
+Wie stellen Sie sich einen perfekten Arbeitstag vor?
+Wie gehen Sie mit Kritik um?
+Was machen Sie in der Mittagspause?
+Welche Gehaltsvorstellung haben Sie?
+Warum ist in Ihrem Lebenslauf eine Lücke von drei Jahren?
+Wie würden Ihre Kollegen Sie beschreiben?
+Was tun Sie, wenn der Drucker streikt?
+Wie lösen Sie einen Streit im Team?
+Was ist Ihre größte Stärke?
+Haben Sie noch Fragen an uns?
+Wie motivieren Sie sich morgens?
+Was würden Sie in Ihrer ersten Woche ändern?
+Was machen Sie, wenn Sie eine Deadline verpassen?
+Wie verhalten Sie sich auf der Weihnachtsfeier?
+Welches Tier passt am besten zu Ihrem Arbeitsstil?
+Wie erklären Sie unser Produkt einem Kind?
+Warum tragen Sie zum Vorstellungsgespräch Hausschuhe?

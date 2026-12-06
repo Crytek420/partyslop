@@ -1,0 +1,25 @@
+# Wortsalat: eine Frage pro Zeile
+@titel: Verhör & Pressekonferenz
+@beschreibung: Erklär dich – jetzt sofort!
+@icon: 🎙️
+@reihenfolge: 3
+Wo waren Sie gestern Abend um 22 Uhr?
+Warum waren Ihre Fingerabdrücke auf dem Kuchen?
+Wie erklären Sie die Spuren im Schnee?
+Was haben Sie dem Hund erzählt?
+Wer hat zuletzt die Kaffeemaschine benutzt?
+Warum steht Ihr Auto im Vorgarten des Bürgermeisters?
+Was sagen Sie zu den Vorwürfen?
+Wie erklären Sie die Niederlage am Wochenende?
+Was ist Ihr Plan für die Zukunft der Stadt?
+Warum sollte man Sie wählen?
+Wann kommt endlich der neue Bahnhof?
+Was befindet sich wirklich in dem Koffer?
+Warum haben Sie den Pokal verkauft?
+Was ist mit dem Geld aus der Klassenkasse passiert?
+Wer hat die Torte zuerst angeschnitten?
+Was haben Sie zu Ihrer Verteidigung zu sagen?
+Warum trugen Sie bei der Flucht ein Hühnerkostüm?
+Wie geht es jetzt weiter?
+Woher kommt das Loch in der Wand?
+Haben Sie ein Alibi?

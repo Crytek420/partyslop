@@ -1,0 +1,76 @@
+{
+  "name": "Wortsalat",
+  "tagline": "Eure Sätze, kleingeschnippelt – antworte mit den Worten der anderen!",
+  "settings": {
+    "rounds": "Runden",
+    "writeTime": "Zeit für die Eisbrecher",
+    "buildTime": "Zeit zum Zusammenbauen",
+    "voteTime": "Zeit zum Abstimmen",
+    "finalRound": "Finalrunde",
+    "sets": "Fragensammlungen"
+  },
+  "intro": {
+    "rule1": "Beantworte zwei Eisbrecher mit ganzen Sätzen (mindestens {n} Wörter).",
+    "rule2": "Eure Sätze werden in Wort-Schnipsel zerlegt und an die anderen verteilt.",
+    "rule3": "Bau aus den Schnipseln (und den Wörtern der Frage) Antworten auf echte Fragen.",
+    "rule4": "Zwei Antworten treten gegeneinander an – alle anderen stimmen ab.",
+    "rule5": "Wörter von {n} verschiedenen Mitspielern in einer Antwort = MIX-Bonus!",
+    "rule6": "Im Finale beantworten alle dieselbe Frage – jede Stimme zählt dreifach.",
+    "info": "{rounds} Runden + Finale · Das Publikum stimmt mit ab",
+    "infoNoFinal": "{rounds} Runden · Das Publikum stimmt mit ab"
+  },
+  "writing": "Alle schreiben ihre Eisbrecher…",
+  "building": "Die Sätze sind zerschnippelt – jetzt wird neu zusammengebaut!",
+  "tiles": "{n} Wort-Schnipsel verteilt",
+  "final": "FINALE",
+  "duel": "Duell {n}/{total}",
+  "votes": "{n}/{total} haben abgestimmt",
+  "audienceVotes": "{n} aus dem Publikum",
+  "sweep": "VOLLTREFFER!",
+  "mix": "MIX",
+  "suppliers": "Wort-Lieferanten",
+  "question": "Frage",
+  "forfeit": "Keine Antwort – Sieg kampflos!",
+  "noAnswer": "(keine Antwort)",
+  "censored": "(zensiert)",
+  "censor": "Zensieren",
+  "player": {
+    "iceOf": "Eisbrecher {n} von {total}",
+    "placeholder": "Dein Satz (mind. {n} Wörter)…",
+    "send": "Abschicken",
+    "short": "Mindestens {n} Wörter, bitte!",
+    "allDone": "Alles abgeschickt! Warte auf die anderen…",
+    "questionOf": "Frage {n} von {total}",
+    "empty": "Tippe Schnipsel an, um deine Antwort zu bauen.",
+    "yourWords": "Deine Schnipsel",
+    "questionWords": "Wörter aus der Frage",
+    "undo": "Zurück",
+    "clear": "Leeren",
+    "mixHint": "Wörter von {have}/{need} Spielern",
+    "mixOk": "MIX-Bonus!",
+    "yourDuel": "Deine Antwort tritt an – Daumen drücken!",
+    "pick": "Welche Antwort ist besser?",
+    "pickFinal": "Welche Antwort ist die beste?",
+    "mine": "deine",
+    "voted": "Stimme abgegeben!",
+    "audienceWait": "Die Spieler basteln gerade…"
+  },
+  "stats": {
+    "played": "Wortsalat gespielt",
+    "won": "Wortsalat gewonnen",
+    "duelsWon": "Duelle gewonnen",
+    "mixes": "MIX-Antworten",
+    "supplied": "Wörter für Siegerantworten geliefert",
+    "sweeps": "Volltreffer (alle Stimmen)",
+    "answers": "Antworten gebaut"
+  },
+  "ach": {
+    "volltreffer": { "name": "Volltreffer", "desc": "Alle Stimmen eines Duells bekommen (mind. 2)." },
+    "salatbar": { "name": "Salatbar", "desc": "Eine Antwort aus Wörtern von mindestens 4 Mitspielern gebaut." },
+    "ghostwriter": { "name": "Ghostwriter", "desc": "Deine Wörter steckten in einem Spiel in drei Siegerantworten." },
+    "chefkoch": { "name": "Chefkoch", "desc": "Wortsalat gegen mindestens 2 Gegner allein gewonnen." }
+  },
+  "errors": {
+    "noQuestions": "Zu wenige Fragen für so viele Spieler. Wähle mehr Fragensammlungen."
+  }
+}

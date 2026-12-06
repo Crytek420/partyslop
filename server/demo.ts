@@ -31,6 +31,7 @@ export const DEMO_SETTINGS: Record<string, Settings> = {
   taboo: { rounds: 1, turnTime: 30, skipPenalty: false },
   durak: { cheating: true, actionTime: 10 },
   quip: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
+  salad: { rounds: 1, writeTime: 30, buildTime: 45, voteTime: 10, finalRound: false },
   muehle: { flying: true, moveTime: 10 },
   memory: { pairs: 8, turnTime: 15 },
   bowling: { frames: 2, throwTime: 20 },

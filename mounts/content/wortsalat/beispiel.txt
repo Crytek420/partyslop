@@ -1,0 +1,4 @@
+# Eigene Wortsalat-Fragen: eine Frage pro Zeile
+@titel: Insider
+@icon: 🤫
+Was war der wahre Grund für unseren letzten Spieleabend?
