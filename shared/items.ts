@@ -30,7 +30,9 @@
  * behind (most glasses). Custom items: an optional `<name>.back.png` next to the item, otherwise
  * the server mirrors the front (glasses: hidden).
  */
-export const SLOTS = ['hat', 'hair', 'glasses', 'outfit', 'cape', 'boots'] as const;
+import { mirrorRows, grid, toRows, at, put, rect, hline, vline, ellipse, disk, line, poly, map, noise, bez, tube, symmetric, rim, P, hair, faceWindow, strands, shine, type Grid, type Pt } from './pixelkit.ts';
+import { FUN_ITEMS } from './items-fun.ts';
+export const SLOTS = ['hat', 'hair', 'glasses', 'outfit', 'pants', 'arms', 'cape', 'boots'] as const;
 export type Slot = (typeof SLOTS)[number];
 /** Body builds a profile can choose. */
 export const BUILDS = ['slim', 'normal', 'fat'] as const;
@@ -59,6 +61,51 @@ export interface PixelArt {
   colors: Record<string, string>;
   /** no automatic edge shading (highlight on top, shadow below) */
   flat?: boolean;
+  /**
+   * Animated items: further frames (rows like `rows`, frame 0 is `rows` itself). The avatar
+   * flips through them every `frameMs` of the item.
+   */
+  frames?: string[][];
+}
+
+/**
+ * Trousers (slot `pants`): the legs in `legs`; `shorts` = only the top n rows of the legs are
+ * covered (the rest is bare skin); `stripe`: a stripe down the outside of each leg. The item's
+ * art (`torso(w)`, optional) is drawn over the bottom of the torso from torso row `y` on – the
+ * waistband, and whatever sits in front (it may reach below the torso, between the legs).
+ */
+export interface PantsSpec {
+  legs: string;
+  shorts?: number;
+  stripe?: string;
+  /** colour of the bare legs below shorts (default: the skin of the hands) */
+  skin?: string;
+  /** tiled over the trousers (plaid, galaxy print …) */
+  pattern?: PixelArt;
+}
+
+/**
+ * Arm skins (slot `arms`). `sleeve` / `hand` recolor arms and hands, `puff` makes the arms wider
+ * (negative: thinner) on each side, `pattern` is tiled over arms and hands (tattoos …).
+ * The item's art (if any) is placed by `place`:
+ *   wrist   at the wrist of the hands (`sides`: 'both' or 'one' – one hand only, like a watch)
+ *   hand    centred on the hands, replacing them (gloves)
+ *   upper   on the upper arms (water wings, balloon muscles)
+ *   gadget  held in one hand: that arm is fixed (it holds the thing in every pose), only the other
+ *           arm acts out the poses. `grip` = the art pixel that sits in the middle of the hand;
+ *           `over`: the art is drawn over the hand (else the hand holds it from the front).
+ */
+export interface ArmSpec {
+  place?: 'wrist' | 'hand' | 'upper' | 'gadget';
+  sides?: 'both' | 'one';
+  sleeve?: string;
+  hand?: string;
+  puff?: number;
+  pattern?: PixelArt;
+  grip?: [number, number];
+  over?: boolean;
+  /** gadgets: held in front of the belly (low, default) or raised (high – "cheers!") */
+  hold?: 'low' | 'high';
 }
 
 /** Where an item sits on the avatar (see the anchors above). */
@@ -70,6 +117,10 @@ export interface ItemAnchors {
   legs?: string;
   noArms?: boolean;
   wrap?: number;
+  pants?: PantsSpec;
+  arm?: ArmSpec;
+  /** animated items: ms per frame (see PixelArt.frames) */
+  frameMs?: number;
 }
 
 /** A rule that has to be met before an item can be used. */
@@ -91,111 +142,24 @@ export interface Item extends ItemAnchors {
   builtin?: boolean;
   price: number;
   unlock: UnlockRule | null;
+  /** animated – shown with a "rare" border in the shop, costs RARE_PRICE */
+  rare?: boolean;
 }
 
 /** Folder names of custom items (in CONTENT_DIR/shop/) */
-export const SLOT_FOLDERS: Record<Slot, string> = { hat: 'hut', hair: 'frisur', glasses: 'brille', outfit: 'kleidung', cape: 'umhang', boots: 'schuhe' };
+export const SLOT_FOLDERS: Record<Slot, string> = { hat: 'hut', hair: 'frisur', glasses: 'brille', outfit: 'kleidung', pants: 'hose', arms: 'arme', cape: 'umhang', boots: 'schuhe' };
 /** Max size (art pixels) of custom item images per slot */
-export const SLOT_MAX: Record<Slot, [number, number]> = { hat: [48, 20], hair: [56, 44], glasses: [36, 12], outfit: [36, 30], cape: [52, 48], boots: [18, 12] };
-export const SLOT_DEFAULTS: Record<Slot, ItemAnchors> = { hat: { sink: 4 }, hair: { sink: 12 }, glasses: { y: 14 }, outfit: {}, cape: { y: -2 }, boots: { dx: null } };
+export const SLOT_MAX: Record<Slot, [number, number]> = { hat: [48, 20], hair: [56, 44], glasses: [36, 12], outfit: [36, 30], pants: [36, 16], arms: [12, 10], cape: [52, 48], boots: [18, 12] };
+export const SLOT_DEFAULTS: Record<Slot, ItemAnchors> = { hat: { sink: 4 }, hair: { sink: 12 }, glasses: { y: 14 }, outfit: {}, pants: { y: 20 }, arms: { arm: { place: 'wrist' } }, cape: { y: -2 }, boots: { dx: null } };
 
 /** Which way an avatar looks: at the viewer, or away from it (seen from behind). */
 export const FACINGS = ['front', 'back'] as const;
 export type Facing = (typeof FACINGS)[number];
 
-/** Pixel rows mirrored left ↔ right (a front view seen from behind). */
-export const mirrorRows = (rows: string[]): string[] => rows.map((r) => [...r].reverse().join(''));
+export { mirrorRows };
 
-// ================================================================ drawing toolkit
-// Items are painted on character grids ('.' = transparent); every character is one art pixel.
+// ================================================================ drawing toolkit: shared/pixelkit.ts
 
-type Grid = string[][];
-type Pt = [number, number];
-const grid = (w: number, h: number, ch = '.'): Grid => Array.from({ length: h }, () => Array<string>(w).fill(ch));
-const toRows = (g: Grid) => g.map((r) => r.join(''));
-const at = (g: Grid, x: number, y: number) => g[y]?.[x] ?? '.';
-const put = (g: Grid, x: number, y: number, ch: string) => {
-  x = Math.round(x);
-  y = Math.round(y);
-  if (g[y] && x >= 0 && x < g[y].length) g[y][x] = ch;
-};
-const rect = (g: Grid, x: number, y: number, w: number, h: number, ch: string) => {
-  for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) put(g, xx, yy, ch);
-};
-const hline = (g: Grid, x0: number, x1: number, y: number, ch: string) => { for (let x = x0; x <= x1; x++) put(g, x, y, ch); };
-const vline = (g: Grid, x: number, y0: number, y1: number, ch: string) => { for (let y = y0; y <= y1; y++) put(g, x, y, ch); };
-/** Fills an ellipse (pixel centres inside). `only`: paint only over these characters. */
-const ellipse = (g: Grid, cx: number, cy: number, rx: number, ry: number, ch: string, only?: string) => {
-  for (let y = Math.floor(cy - ry - 1); y <= cy + ry + 1; y++) {
-    for (let x = Math.floor(cx - rx - 1); x <= cx + rx + 1; x++) {
-      if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 > 1) continue;
-      if (only && !only.includes(at(g, x, y))) continue;
-      put(g, x, y, ch);
-    }
-  }
-};
-const disk = (g: Grid, cx: number, cy: number, r: number, ch: string, only?: string) => ellipse(g, cx, cy, r, r, ch, only);
-/** A line, `thick` pixels wide. */
-const line = (g: Grid, x0: number, y0: number, x1: number, y1: number, ch: string, thick = 1) => {
-  const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
-  for (let i = 0; i <= n; i++) {
-    const x = x0 + ((x1 - x0) * i) / n;
-    const y = y0 + ((y1 - y0) * i) / n;
-    if (thick <= 1) put(g, Math.floor(x), Math.floor(y), ch);
-    else rect(g, Math.floor(x - thick / 2 + 0.5), Math.floor(y - thick / 2 + 0.5), thick, thick, ch);
-  }
-};
-/** Fills a polygon (even-odd, pixel centres). */
-const poly = (g: Grid, pts: Pt[], ch: string, only?: string) => {
-  const ys = pts.map((p) => p[1]);
-  for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
-    const cy = y + 0.5;
-    const xs: number[] = [];
-    pts.forEach(([ax, ay], i) => {
-      const [bx, by] = pts[(i + 1) % pts.length];
-      if ((ay <= cy && by > cy) || (by <= cy && ay > cy)) xs.push(ax + ((cy - ay) / (by - ay)) * (bx - ax));
-    });
-    xs.sort((a, b) => a - b);
-    for (let i = 0; i + 1 < xs.length; i += 2) {
-      for (let x = Math.ceil(xs[i] - 0.5); x + 0.5 <= xs[i + 1]; x++) if (!only || only.includes(at(g, x, y))) put(g, x, y, ch);
-    }
-  }
-};
-/** Changes every pixel f returns a character for. */
-const map = (g: Grid, f: (ch: string, x: number, y: number) => string | null | undefined | false) => {
-  const src = g.map((r) => [...r]);
-  src.forEach((row, y) => row.forEach((ch, x) => {
-    const to = f(ch, x, y);
-    if (to) g[y][x] = to;
-  }));
-};
-/** Deterministic noise 0…1 for textures. */
-const noise = (x: number, y: number, seed = 0) => {
-  let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 982451653)) | 0;
-  n = Math.imul(n ^ (n >>> 13), 1274126177);
-  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
-};
-/** Point on a quadratic Bézier curve. */
-const bez = (a: Pt, b: Pt, c: Pt, t: number): Pt => [
-  (1 - t) ** 2 * a[0] + 2 * (1 - t) * t * b[0] + t * t * c[0],
-  (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * b[1] + t * t * c[1],
-];
-/** A tapering horn / strand along a Bézier curve: disks from radius r0 to r1. */
-const tube = (g: Grid, a: Pt, b: Pt, c: Pt, r0: number, r1: number, ch: string, steps = 40) => {
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps;
-    const [x, y] = bez(a, b, c, t);
-    disk(g, x, y, r0 + (r1 - r0) * t, ch);
-  }
-};
-/** Copies the left half onto the right half (mirrored). */
-const symmetric = (g: Grid) => {
-  const w = g[0].length;
-  for (const row of g) for (let x = 0; x < w / 2; x++) row[w - 1 - x] = row[x];
-};
-/** Pixels of `ch` whose neighbour (dx, dy) is not one of `fam` become `to`. */
-const rim = (g: Grid, ch: string, fam: string, dx: number, dy: number, to: string) => map(g, (c, x, y) => c === ch && !fam.includes(at(g, x + dx, y + dy)) && to);
-const P = (rows: string[], colors: Record<string, string>, more: Partial<PixelArt> = {}): PixelArt => ({ rows, colors, ...more });
 
 // ================================================================ hats
 // Hats are centred above the 40 × 40 head; `sink` rows overlap it (at most 16 rows stick out).
@@ -279,7 +243,8 @@ const wizardHat = (back: boolean) => {
   hline(g, 2, 31, 18, 'U');
   return toRows(g);
 };
-const propellerCap = (back: boolean) => {
+/** f = animation frame 0…3: the propeller turns (full, foreshortened, edge-on, turned round). */
+const propellerCap = (back: boolean, f = 0) => {
   const g = grid(30, 20);
   ellipse(g, 15, 17, 14, 12, 'r');
   rect(g, 0, 18, 30, 2, '.');
@@ -288,8 +253,10 @@ const propellerCap = (back: boolean) => {
   rect(g, 1, 16, 28, 3, 'g');
   hline(g, 1, 28, 16, 'G');
   rect(g, 14, 2, 2, 4, 'k');
-  ellipse(g, 8, 2, 7, 1.6, 'r');
-  ellipse(g, 22, 2, 7, 1.6, 'b');
+  const [l, r] = f === 3 ? ['b', 'r'] : ['r', 'b'];
+  const len = [7, 4, 1.4, 6][f];
+  ellipse(g, 15 - len - 0.5, 2, len, f === 2 ? 1.2 : 1.6, l);
+  ellipse(g, 15 + len + 0.5, 2, len, f === 2 ? 1.2 : 1.6, r);
   disk(g, 15, 2, 1.6, 'y');
   return toRows(g);
 };
@@ -622,38 +589,6 @@ const GOLD_BACK = ['....yyyyyyy.', '....yyyyyyy.', '....yywyyyy.', '....yyyyyyy.
 // top row on. The face (brows from head row 9, eyes 13–22, mouth to 32) stays free – only
 // fringes and the sides cover the head. Every style has its own back side.
 
-interface Head { x: number; y: number }
-/**
- * Hair item art: the painter runs twice – front (`back` false, the face stays free) and back (the
- * hair covers the back of the head; mirrored afterwards, so both are painted as seen from the
- * front). `h` is the head's top-left corner in the grid.
- */
-const hair = (w: number, above: number, rows: number, paint: (g: Grid, back: boolean, h: Head) => void) => {
-  const h: Head = { x: (w - 40) / 2, y: above };
-  const front = grid(w, above + rows);
-  paint(front, false, h);
-  const back = grid(w, above + rows);
-  paint(back, true, h);
-  return { rows: toRows(front), back: mirrorRows(toRows(back)), sink: rows };
-};
-/** Clears the face from head row `top` down, `inset` pixels in from the sides, rounded on top. */
-const faceWindow = (g: Grid, h: Head, top: number, inset: number, bottom = 99) => {
-  for (let y = h.y + top; y < Math.min(g.length, h.y + bottom); y++) {
-    const r = y - h.y - top;
-    const extra = r === 0 ? 4 : r === 1 ? 2 : r === 2 ? 1 : 0;
-    hline(g, h.x + inset + extra, h.x + 39 - inset - extra, y, '.');
-  }
-};
-/** Wavy dark strand lines in the hair (every `period` columns). */
-const strands = (g: Grid, base: string, dark: string, period: number, wave = 5, from = 0) => map(g, (c, x, y) => c === base && y >= from && ((x + Math.round(Math.sin(y / wave) * 1.6)) % period + period) % period === 0 && dark);
-/** A light shine arc: between two ellipses round (cx, cy), upper half only. */
-const shine = (g: Grid, base: string, light: string, cx: number, cy: number, rx: number, ry: number, thick = 2, x0 = -99, x1 = 999) => map(g, (c, x, y) => {
-  if (c !== base || y > cy || x < x0 || x > x1) return null;
-  const d = ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2;
-  const d2 = ((x + 0.5 - cx) / (rx - thick)) ** 2 + ((y + 0.5 - cy) / (ry - thick)) ** 2;
-  return d <= 1 && d2 > 1 && light;
-});
-
 const AFRO = hair(60, 14, 30, (g, back, h) => {
   ellipse(g, 30, 22, 27, 21, 'a');
   for (let i = 0; i < 18; i++) {
@@ -907,6 +842,8 @@ const MULLET = hair(48, 4, 50, (g, back, h) => {
 const HAIR = (base: string, light: string, dark: string, more: Record<string, string> = {}) => ({ a: base, l: light, d: dark, ...more });
 const hairItem = (id: string, name: string, art: ReturnType<typeof hair>, colors: Record<string, string>) => ({ id, slot: 'hair' as const, name, sink: art.sink, art: P(art.rows, colors), back: P(art.back, colors) });
 
+const PROP_COLORS = { k: '#c3c3c3', r: '#ff4057', y: '#ffd23f', b: '#4a8cff', d: '#2a1f40', g: '#6fdc4a', G: '#b8ff9a' };
+
 /** Built-in items; price and unlock are filled in below. */
 const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unlock'>>)[] = [
   // ------------------------------------------------------------------ hats
@@ -916,7 +853,7 @@ const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unl
   { id: 'hat-viking', slot: 'hat', name: 'Wikingerhelm', sink: 8, art: P(vikingHelm(), { s: '#a8a8b8', S: '#e0e0ec', k: '#70708a', g: '#d8a03a', G: '#fff0a0', w: '#f4ecd8', W: '#c8b898' }), back: P(vikingHelm(), { s: '#a8a8b8', S: '#e0e0ec', k: '#70708a', g: '#d8a03a', G: '#fff0a0', w: '#f4ecd8', W: '#c8b898' }) },
   { id: 'hat-wizard', slot: 'hat', name: 'Zauberhut', sink: 6, art: P(wizardHat(false), { u: '#4a3aa8', U: '#6a5ad0', v: '#2e2270', y: '#ffd23f', Y: '#fff2a0' }), back: P(mirrorRows(wizardHat(true)), { u: '#4a3aa8', U: '#6a5ad0', v: '#2e2270', y: '#ffd23f', Y: '#fff2a0' }) },
   // the reward for the first game
-  { id: 'hat-propeller', slot: 'hat', name: 'Propellermütze', sink: 6, unlock: { achievement: 'core:first_game' }, art: P(propellerCap(false), { k: '#c3c3c3', r: '#ff4057', y: '#ffd23f', b: '#4a8cff', d: '#2a1f40', g: '#6fdc4a', G: '#b8ff9a' }), back: P(propellerCap(true), { k: '#c3c3c3', r: '#ff4057', y: '#ffd23f', b: '#4a8cff', d: '#2a1f40', g: '#6fdc4a', G: '#b8ff9a' }) },
+  { id: 'hat-propeller', slot: 'hat', name: 'Propellermütze', sink: 6, unlock: { achievement: 'core:first_game' }, frameMs: 90, art: P(propellerCap(false), PROP_COLORS, { frames: [1, 2, 3].map((f) => propellerCap(false, f)) }), back: P(propellerCap(true), PROP_COLORS, { frames: [1, 2, 3].map((f) => propellerCap(true, f)) }) },
   { id: 'hat-chef', slot: 'hat', name: 'Kochmütze', sink: 6, art: P(chefHat(false), { w: '#ffffff', s: '#c8c8d8', S: '#e0e0ec' }), back: P(chefHat(true), { w: '#ffffff', s: '#c8c8d8', S: '#e0e0ec' }) },
   // pot helm of the knight – covers the whole face
   { id: 'hat-knight', slot: 'hat', name: 'Topfhelm', sink: 42, art: P(knightHelm(false), { s: '#a8a8b8', L: '#e4e4ee', m: '#7a7a8c', k: '#151320' }), back: P(knightHelm(true), { s: '#a8a8b8', L: '#e4e4ee', m: '#7a7a8c' }) },
@@ -987,16 +924,26 @@ const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unl
   { id: 'boots-rain', slot: 'boots', name: 'Gummistiefel', dx: -2, art: P(RAIN_BOOT, { y: '#ffd23f', l: '#fff2a0', k: '#3a3a3a' }), back: P(RAIN_BACK, { y: '#ffd23f', l: '#fff2a0', k: '#3a3a3a' }) },
   { id: 'boots-clown', slot: 'boots', name: 'Clownsschuhe', dx: -9, art: P(CLOWN_SHOE, { r: '#e8323c', w: '#ffb0b8', k: '#22202e' }), back: P(CLOWN_BACK, { r: '#e8323c', k: '#22202e' }) },
   { id: 'boots-gold', slot: 'boots', name: 'Goldene Treter', dx: -4, art: P(GOLD_SHOE, { y: '#ffd23f', w: '#fff6b0', d: '#c8861a', D: '#8a5a10' }), back: P(GOLD_BACK, { y: '#ffd23f', w: '#fff6b0', d: '#c8861a', D: '#8a5a10' }) },
+  // the big collection of silly stuff (shared/items-fun.ts)
+  ...FUN_ITEMS,
 ];
 
-/** What a buyable item costs (all items the same for now). One win ≈ one item (see server/gold.ts). */
+/** What a buyable item costs. One win ≈ one item (see server/gold.ts). */
 export const ITEM_PRICE = 30;
+/** Animated ("rare") items cost more. */
+export const RARE_PRICE = 100;
+
+/** Animated items (more than one frame) are rare. */
+export const isAnimated = (it: Pick<Item, 'art' | 'frameMs'>) => !!it.frameMs && !!it.art?.frames?.length;
 
 /** Every item: bought with gold (price), or – with `unlock` – a reward for an achievement (never for sale). */
-export const BUILTIN_ITEMS: Item[] = ITEMS.map((it) => ({ ...it, price: it.unlock ? 0 : it.price ?? ITEM_PRICE, unlock: it.unlock ?? null }));
+export const BUILTIN_ITEMS: Item[] = ITEMS.map((it) => {
+  const rare = isAnimated(it);
+  return { ...it, rare, price: it.unlock ? 0 : it.price ?? (rare ? RARE_PRICE : ITEM_PRICE), unlock: it.unlock ?? null };
+});
 export const BUILTIN_BY_ID = new Map(BUILTIN_ITEMS.map((it) => [it.id, it]));
 
 /** Custom item ids look like "c-<slot>-<name>" and are served as /media/items/<id>.png */
 export const customItemId = (slot: Slot, name: string) => `c-${slot}-${name}`;
-export const isCustomItem = (id: unknown): id is string => typeof id === 'string' && /^c-(hat|hair|glasses|outfit|cape|boots)-[\w-]+$/.test(id);
+export const isCustomItem = (id: unknown): id is string => typeof id === 'string' && /^c-(hat|hair|glasses|outfit|pants|arms|cape|boots)-[\w-]+$/.test(id);
 export const slotOfCustom = (id: string) => id.split('-')[1] as Slot;

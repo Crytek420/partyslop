@@ -16,7 +16,9 @@
     "rootDir": "..",
     "outDir": "../dist/web",
     "sourceMap": true,
-    "inlineSources": true
+    "inlineSources": true,
+    // shared/*.ts import each other with .ts extensions (Node runs them directly)
+    "rewriteRelativeImportExtensions": true
   },
   "include": [".", "../shared", "../types"]
 }

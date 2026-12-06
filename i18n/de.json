@@ -364,10 +364,12 @@
     "slots": {
       "hat": "Hüte",
       "hair": "Frisuren",
-      "glasses": "Brillen",
+      "glasses": "Gesicht",
       "cape": "Umhänge",
       "boots": "Schuhe",
-      "outfit": "Outfits"
+      "outfit": "Outfits",
+      "pants": "Hosen",
+      "arms": "Arme"
     },
     "none": "Nichts",
     "titles": "Titel (freigeschaltete Erfolge)",
@@ -380,6 +382,8 @@
     "legend": "🪙 mit Gold kaufen (gibt es für jedes Spiel ab 2 Spielern) · 🏆 Belohnung für einen Erfolg",
     "owned": "gekauft",
     "reward": "Erfolg",
+    "rare": "Selten",
+    "rareHint": "Animiert!",
     "rewardHint": "Belohnung für einen Erfolg – kann man nicht kaufen",
     "secret": "Geheim",
     "secretHint": "Wird durch einen Erfolg freigeschaltet",

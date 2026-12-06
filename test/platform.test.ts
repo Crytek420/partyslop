@@ -7,7 +7,7 @@ import { hashPin, verifyPin } from '../server/auth.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS, ITEM_PRICE } from '../shared/items.ts';
+import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS, ITEM_PRICE, RARE_PRICE, isAnimated } from '../shared/items.ts';
 import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from '../server/emotes.ts';
 
 let srv;
@@ -238,16 +238,28 @@ test('built-in items are valid pixel art', () => {
     assert.ok(SLOTS.includes(it.slot), it.id);
     assert.ok(!ids.has(it.id), `duplicate ${it.id}`);
     ids.add(it.id);
-    // achievement rewards are never for sale, everything else costs the same
-    assert.equal(it.price, it.unlock ? 0 : ITEM_PRICE, it.id);
+    // achievement rewards are never for sale, animated ("rare") items cost more, the rest the same
+    assert.equal(it.price, it.unlock ? 0 : it.rare ? RARE_PRICE : ITEM_PRICE, it.id);
+    assert.equal(!!it.rare, isAnimated(it), `${it.id}: rare = animated`);
+    if (it.frameMs) assert.ok(it.art?.frames?.length, `${it.id}: frameMs without frames`);
+    // arm skins may come without art: then they recolor or pattern the arms
+    if (!it.art) {
+      assert.equal(it.slot, 'arms', `${it.id}: art missing`);
+      assert.ok(it.arm?.sleeve || it.arm?.pattern, `${it.id}: an arm skin without art needs a sleeve or pattern`);
+      continue;
+    }
+    if (it.slot === 'pants') assert.ok(it.pants?.legs, `${it.id}: trousers need a leg color`);
+    if (it.arm?.place === 'gadget') assert.ok(it.arm.grip, `${it.id}: where is it held?`);
     // outfits are generated for every torso width (slim 16, normal 24, fat 36 + wrap columns)
-    const variants = it.art!.torso ? [16, 24, 36].map((w) => it.art!.torso!(w + 2 * (it.wrap || 0))) : [it.art!.rows];
+    const variants = it.art.torso ? [16, 24, 36].map((w) => it.art!.torso!(w + 2 * (it.wrap || 0))) : [it.art.rows, ...(it.art.frames || [])];
     for (const rows of variants) {
-      if (it.art!.torso) assert.equal(rows!.length, 28, `${it.id}: 28 rows`);
+      if (it.art.torso && it.slot === 'outfit') assert.equal(rows!.length, 28, `${it.id}: 28 rows`);
       for (const row of rows!) {
-        for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D' && ch !== 'E') assert.ok(it.art!.colors[ch], `${it.id}: color for "${ch}"`);
+        for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D' && ch !== 'E') assert.ok(it.art.colors[ch], `${it.id}: color for "${ch}"`);
       }
     }
+    // all frames of an animation have the same size
+    for (const f of it.art.frames || []) assert.deepEqual([f.length, f[0].length], [it.art.rows!.length, it.art.rows![0].length], `${it.id}: frame size`);
     // hats must fit into the 16 art rows above the head
     if (it.slot === 'hat') assert.ok(it.art!.rows!.length - it.sink! <= 16, `${it.id} too tall`);
     // every item has a back side (null: can't be seen from behind – only glasses)
@@ -255,9 +267,9 @@ test('built-in items are valid pixel art', () => {
     if (it.back === null) assert.equal(it.slot, 'glasses', `${it.id}: only glasses may be invisible from behind`);
     else {
       const backs = it.back.torso ? [16, 24, 36].map((w) => it.back!.torso!(w + 2 * (it.wrap || 0))) : [it.back.rows];
-      for (const rows of backs) {
+      for (const rows of [...backs, ...(it.back.frames || [])]) {
         assert.ok(rows && rows.length, `${it.id}: back rows`);
-        if (it.back.torso) assert.equal(rows!.length, 28, `${it.id}: back 28 rows`);
+        if (it.back.torso && it.slot === 'outfit') assert.equal(rows!.length, 28, `${it.id}: back 28 rows`);
         for (const row of rows!) for (const ch of row) if (ch !== '.' && ch !== 'C' && ch !== 'D' && ch !== 'E') assert.ok(it.back.colors[ch], `${it.id}: back color for "${ch}"`);
       }
       // hair and hats keep their anchor: same height, so the back sits where the front does
@@ -294,7 +306,9 @@ test('emotion selfies, accessory shop, custom items and titles', { timeout: 30_0
   assert.equal(prop.kind, 'achievement');
   assert.equal(prop.hidden, true);
   assert.equal(prop.name, '', 'name is a secret');
-  assert.ok(shop.items.filter((it) => it.kind !== 'achievement').every((it) => it.kind === 'gold' && it.price === ITEM_PRICE && !it.owned));
+  assert.ok(shop.items.filter((it) => it.kind !== 'achievement').every((it) => it.kind === 'gold' && it.price === (it.rare ? RARE_PRICE : ITEM_PRICE) && !it.owned));
+  assert.ok(shop.items.some((it) => it.rare && it.price === RARE_PRICE), 'animated items are rare');
+  assert.equal(shop.items.find((it) => it.id === 'arms-cat').arm, undefined, 'drawing details stay on the client');
   assert.equal((await req('POST', `${srv.P}/api/shop/buy`, { cookie: ph.cookie, body: { id: 'hat-propeller' } })).json.error, 'not_for_sale');
   assert.equal((await req('POST', `${srv.P}/api/profile/equip`, { cookie: ph.cookie, body: { slot: 'hat', id: 'hat-propeller' } })).status, 403);
   const custom = shop.items.find((it) => it.custom && it.slot === 'hat');

@@ -1,5 +1,5 @@
 import { h } from './dom.js';
-import { SLOTS, SLOT_DEFAULTS, BUILTIN_BY_ID, isCustomItem, slotOfCustom, FACE_EMOTIONS, type Build, type FaceEmotion, type Facing, type Item, type ItemAnchors, type Pose, type Slot } from '/shared/items.js';
+import { SLOTS, SLOT_DEFAULTS, BUILTIN_BY_ID, isCustomItem, isAnimated, slotOfCustom, FACE_EMOTIONS, type ArmSpec, type Build, type FaceEmotion, type Facing, type Item, type ItemAnchors, type Pose, type Slot } from '/shared/items.js';
 import type { Emote, Title } from '/shared/protocol.js';
 
 /** What it takes to draw a player: any part of a public profile (missing parts get defaults). */
@@ -107,6 +107,11 @@ const both = (r: Rect, x: number, y: number, w: number, hh: number, c: string) =
   r(mirror(x, w), y, w, hh, c);
 };
 type Box = [number, number, number, number];
+/** gadget arms: the arm on the right (as seen in pose coordinates) holds the thing in every pose */
+const HOLD: Record<'low' | 'high', { segs: Box[]; hand: Box }> = {
+  low: { segs: [[42, 42, 6, 8], [37, 48, 11, 6]], hand: [32, 48, 6, 6] },
+  high: { segs: [[42, 42, 6, 6], [44, 30, 6, 14]], hand: [44, 23, 6, 7] },
+};
 const bothBox = (x: number, y: number, w: number, hh: number): Box[] => [[x, y, w, hh], [mirror(x, w), y, w, hh]];
 
 /**
@@ -427,14 +432,14 @@ const BUILD: Record<Build, { side: number; leg: number }> = { slim: { side: -4, 
 
 const artCache = new Map<string, HTMLCanvasElement>();
 /** Renders item art (1 canvas pixel per art pixel), with the player color for 'C'/'D'/'E'. */
-function artCanvas(item: Item, color: string, width: number | null = null, facing: Facing = 'front'): HTMLCanvasElement | null {
-  const key = `${item.id}|${color}|${width}|${facing}`;
+function artCanvas(item: Pick<Item, 'id' | 'art' | 'back'>, color: string, width: number | null = null, facing: Facing = 'front', frame = 0): HTMLCanvasElement | null {
+  const key = `${item.id}|${color}|${width}|${facing}|${frame}`;
   if (artCache.has(key)) return artCache.get(key)!;
   // seen from behind: the item's back art (null: not visible from behind)
   const art = facing === 'back' ? item.back : item.art;
   if (!art) return null;
-  // outfits are generated for the torso width of the body build
-  const rows = (width && art.torso ? art.torso(width) : art.rows) || [];
+  // outfits are generated for the torso width of the body build; animated items have frames
+  const rows = (width && art.torso ? art.torso(width) : frame && art.frames?.[frame - 1] ? art.frames[frame - 1] : art.rows) || [];
   const c = document.createElement('canvas');
   c.width = Math.max(1, ...rows.map((r) => r.length));
   c.height = Math.max(1, rows.length);
@@ -453,8 +458,25 @@ function artCanvas(item: Item, color: string, width: number | null = null, facin
   return c;
 }
 
-/** An equipped item and its picture (null for outfits: drawn in paintAvatar). */
-type GearPiece = { item: ItemAnchors & Partial<Item>; img: Img | null };
+/** An equipped item and its picture (null for outfits: drawn in paintAvatar); animated: all frames. */
+type GearPiece = { item: ItemAnchors & Partial<Item>; img: Img | null; frames?: Img[] };
+/** The picture of a piece right now (animated items flip through their frames). */
+const frameOf = (g: GearPiece | undefined, now = Date.now()): Img | null => {
+  if (!g?.frames?.length) return g?.img ?? null;
+  return g.frames[Math.floor(now / (g.item.frameMs || 200)) % g.frames.length];
+};
+/** A tiled pattern (art pixels scaled to s canvas pixels each). */
+function patternOf(ctx: CanvasRenderingContext2D, art: NonNullable<ArmSpec['pattern']>, s: number, color: string): CanvasPattern | null {
+  const src = artCanvas({ id: `pattern|${JSON.stringify(art.rows)}`, art }, color);
+  if (!src) return null;
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(src.width * s));
+  c.height = Math.max(1, Math.round(src.height * s));
+  const cx = c.getContext('2d')!;
+  cx.imageSmoothingEnabled = false;
+  cx.drawImage(src, 0, 0, c.width, c.height);
+  return ctx.createPattern(c, 'repeat');
+}
 type Gear = Partial<Record<Slot, GearPiece>>;
 
 /**
@@ -468,10 +490,15 @@ async function gearOf(player: Look | null | undefined, facing: Facing = 'front')
     if (!id) continue;
     const item = BUILTIN_BY_ID.get(id);
     if (item) {
-      if (facing === 'back' && !item.back) continue;
-      // outfits are rendered in paintAvatar (their width depends on the body build)
-      const torso = (facing === 'back' ? item.back : item.art)?.torso;
-      out[slot] = { item, img: torso ? null : artCanvas(item, player?.color || '#ff4f9a', null, facing) };
+      // (arm skins without art – colors and patterns only – are seen from behind as well)
+      if (facing === 'back' && !item.back && item.art) continue;
+      // outfits and pants are rendered in paintAvatar (their width depends on the body build)
+      const art = facing === 'back' ? item.back : item.art;
+      const color = player?.color || '#ff4f9a';
+      const img = art?.torso ? null : artCanvas(item, color, null, facing);
+      const frames = !art?.torso && isAnimated(item) && art?.frames ? [img, ...art.frames.map((_, i) => artCanvas(item, color, null, facing, i + 1))].filter((x): x is HTMLCanvasElement => !!x) : undefined;
+      // arm skins without art (only colors / patterns) still count
+      if (img || art?.torso || slot === 'arms') out[slot] = { item, img, frames };
     } else if (isCustomItem(id) && slotOfCustom(id) === slot) {
       // the server prepares a back side for every custom item (own picture or mirrored)
       const img = await loadImg(`/media/items/${id}${facing === 'back' ? '--back' : ''}.png`);
@@ -484,6 +511,11 @@ const hasGear = (player: Look | null | undefined) => {
   const equip = player?.equip;
   return !!equip && SLOTS.some((s) => equip[s]);
 };
+/** Does the player wear something animated? */
+const animatedGear = (player: Look | null | undefined) => SLOTS.some((s) => {
+  const it = player?.equip?.[s] ? BUILTIN_BY_ID.get(player.equip[s]!) : null;
+  return !!it && isAnimated(it);
+});
 
 interface PaintOptions {
   color?: string;
@@ -518,12 +550,7 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
   const leftSide = (x: number, w: number) => x + w / 2 < FW / 2;
   // arms move out (fat) or in (slim) with the torso, legs get wider or thinner
   const back = facing === 'back';
-  // from behind left and right swap (only the arms differ between the sides, e.g. "thinking")
-  const armOn = (rr: Rect): Rect => (x, y, w, hh, c) => {
-    const mx = back ? mirror(x, w) : x;
-    rr(mx + (leftSide(mx, w) ? -B.side : B.side), y, w, hh, c);
-  };
-  const rArm = armOn(r);
+  // (from behind left and right swap – only the arms differ between the sides, see placeX below)
   const rLeg: Rect = (x, y, w, hh, c) => (leftSide(x, w) ? r(x - B.leg, y, w + B.leg, hh, c) : r(x, y, w + B.leg, hh, c));
   const put = (c2: CanvasRenderingContext2D, img: Img, x: number, y: number, flip = false) => {
     const w = img.width;
@@ -544,14 +571,60 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
   const tx = tx0 - B.side;
   const outfit = gear.outfit?.item;
   const cape = () => {
-    if (!gear.cape?.img) return;
-    const { img, item } = gear.cape;
+    const img = frameOf(gear.cape);
+    if (!img || !gear.cape) return;
+    const { item } = gear.cape;
     put(ctx, img, tx + Math.floor((tw - img.width) / 2), ty + (item.y ?? -2));
   };
   // the cape hangs behind the body – seen from behind it covers it
   if (!back) cape();
   const dark = shade(color, -0.35);
-  P.legs(rLeg, outfit?.legs || dark);
+  const hand = outfit?.arms ? shade(color, 0.45) : shade(color, 0.3);
+  const now = Date.now();
+  /** a fresh layer the size of the avatar (limbs are painted on their own, for patterns) */
+  const newLayer = () => {
+    const c = document.createElement('canvas');
+    c.width = canvas.width;
+    c.height = canvas.height;
+    const x = c.getContext('2d')!;
+    x.imageSmoothingEnabled = false;
+    return x;
+  };
+  const tilePattern = (lctx: CanvasRenderingContext2D, art: NonNullable<ArmSpec['pattern']>) => {
+    const pat = patternOf(lctx, art, s, color);
+    if (!pat) return;
+    lctx.save();
+    lctx.globalCompositeOperation = 'source-atop';
+    lctx.fillStyle = pat;
+    lctx.fillRect(0, 0, canvas.width, canvas.height);
+    lctx.restore();
+  };
+  // --- legs (trousers: color, shorts, stripes, pattern)
+  const pants = gear.pants?.item;
+  const pspec = pants?.pants;
+  if (pspec) {
+    const lctx = newLayer();
+    const rl = rectOn(lctx);
+    const leg: Rect = (x, y, w, hh, c) => (leftSide(x, w) ? rl(x - B.leg, y, w + B.leg, hh, c) : rl(x, y, w + B.leg, hh, c));
+    P.legs(leg, pspec.legs);
+    if (pspec.pattern) tilePattern(lctx, pspec.pattern);
+    const cut = pspec.shorts ? ty + 28 + pspec.shorts : 999;
+    if (pspec.stripe) {
+      P.legs((x, y, w, hh) => {
+        const y1 = Math.min(y + hh, cut);
+        if (y1 <= y) return;
+        const outer = leftSide(x, w) ? x - B.leg : x + w + B.leg - 3;
+        rl(outer, y, 1, y1 - y, pspec.stripe!);
+        rl(outer + 2, y, 1, y1 - y, pspec.stripe!);
+      }, '');
+    }
+    // bare legs below shorts
+    if (pspec.shorts) P.legs((x, y, w, hh) => {
+      const y0 = Math.max(y, cut);
+      if (y0 < y + hh) leg(x, y0, w, y + hh - y0, pspec.skin || hand);
+    }, '');
+    bctx.drawImage(lctx.canvas, 0, 0);
+  } else P.legs(rLeg, outfit?.legs || dark);
   // plain shoes (boots are drawn over the shaded body)
   if (!gear.boots?.img) {
     const shoe = shade(color, -0.62);
@@ -581,36 +654,105 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
     r(tx + 3, ty + 6, 2, 9, shade(color, 0.2));
     r(tx + 1, ty + 22, tw - 2, 2, shade(color, -0.18));
   }
-  const hand = outfit?.arms ? shade(color, 0.45) : shade(color, 0.3);
+  // trousers: waistband & co. over the bottom of the torso (over the shirt, like suspenders)
+  if (pants) {
+    const py = ty + (pants.y ?? 20);
+    if ((back ? pants.back : pants.art)?.torso) {
+      const img = artCanvas(pants as Item, color, tw, facing);
+      if (img) put(bctx, img, tx, py);
+    } else if (gear.pants?.img) put(bctx, gear.pants.img, tx + Math.floor((tw - gear.pants.img.width) / 2), py);
+  }
+  // --- arms: the pose's arms, or (gadget) one arm holds something and only the other one acts
+  const spec: ArmSpec = gear.arms?.item.arm || {};
+  const hold = spec.place === 'gadget' ? HOLD[spec.hold || 'low'] : null;
+  const dy = ty - 40;
+  const keep = (x: number, w: number) => !hold || leftSide(x, w);
+  /** pose coordinates → avatar coordinates (build, mirrored from behind) */
+  const placeX = (x: number, w: number) => {
+    const mx = back ? mirror(x, w) : x;
+    return mx + (leftSide(mx, w) ? -B.side : B.side);
+  };
+  const place = ([x, y, w, hh]: Box): Box => [placeX(x, w), y, w, hh];
+  type Limb = { b: Box; left: boolean };
+  const segs: Limb[] = [];
+  const hands: (Limb & { over: boolean; gadget?: boolean })[] = [];
   if (!outfit?.noArms) {
-    P.arms(rArm, outfit?.arms || shade(color, -0.12));
-    for (const [x, y, w, hh] of P.hands) rArm(x, y, w, hh, hand);
+    P.arms((x, y, w, hh) => { if (keep(x, w)) segs.push({ b: place([x, y, w, hh]), left: leftSide(x, w) }); }, '');
+    for (const b of P.hands) if (keep(b[0], b[2])) hands.push({ b: place(b), left: leftSide(b[0], b[2]), over: false });
+    if (!back) for (const b of P.handsOver || []) if (keep(b[0], b[2])) hands.push({ b: place(b), left: leftSide(b[0], b[2]), over: true });
+    if (hold) {
+      for (const [x, y, w, hh] of hold.segs) segs.push({ b: place([x, y + dy, w, hh]), left: false });
+      const [x, y, w, hh] = hold.hand;
+      hands.push({ b: place([x, y + dy, w, hh]), left: false, over: false, gadget: true });
+    }
+  }
+  const sleeve = spec.sleeve || outfit?.arms || shade(color, -0.12);
+  const handColor = spec.hand || hand;
+  const armImg = frameOf(gear.arms, now);
+  const glove = spec.place === 'hand' && !!armImg;
+  if (segs.length) {
+    const actx = newLayer();
+    const ra = rectOn(actx);
+    for (const { b: [x, y, w, hh] } of segs) {
+      const p = Math.max(spec.puff || 0, (2 - w) / 2);
+      ra(x - p, y, w + 2 * p, hh, sleeve);
+    }
+    for (const { b: [x, y, w, hh], over } of hands) if (!over && !glove) ra(x, y, w, hh, handColor);
+    if (spec.pattern) tilePattern(actx, spec.pattern);
+    bctx.drawImage(actx.canvas, 0, 0);
   }
   bevel(bctx, layer.width, layer.height, Math.max(1, Math.round(s)));
   ctx.drawImage(layer, 0, 0);
-  if (gear.boots?.img) {
-    const { img, item } = gear.boots;
-    const dx = item.dx ?? -Math.floor((img.width - 8) / 2);
+  const boots = frameOf(gear.boots, now);
+  if (boots && gear.boots) {
+    const { item } = gear.boots;
+    const dx = item.dx ?? -Math.floor((boots.width - 8) / 2);
     const [[lx, ly], [rx]] = P.feet;
-    put(ctx, img, lx - B.leg + dx, ly - img.height);
-    put(ctx, img, rx + 8 + B.leg - img.width - dx, ly - img.height, true);
+    put(ctx, boots, lx - B.leg + dx, ly - boots.height);
+    put(ctx, boots, rx + 8 + B.leg - boots.width - dx, ly - boots.height, true);
   }
   if (back) cape();
   ctx.drawImage(drawHead(color, back ? null : faceImg, k, head, pose, facing), (hx + FOX) * s, (hy + FOY) * s);
-  if (P.handsOver && !outfit?.noArms && !back) for (const [x, y, w, hh] of P.handsOver) armOn(rectOn(ctx))(x, y, w, hh, hand);
+  const rc = rectOn(ctx);
+  for (const { b: [x, y, w, hh], over } of hands) if (over && !glove) rc(x, y, w, hh, handColor);
   // hair: over the head, under glasses and hats (not on the mystery head)
-  if (gear.hair?.img && head !== 'mystery') {
-    const { img, item } = gear.hair;
-    put(ctx, img, hx + Math.floor((40 - img.width) / 2), hy - img.height + (item.sink ?? 12));
+  const hairImg = frameOf(gear.hair, now);
+  if (hairImg && gear.hair && head !== 'mystery') put(ctx, hairImg, hx + Math.floor((40 - hairImg.width) / 2), hy - hairImg.height + (gear.hair.item.sink ?? 12));
+  // arm skins: watches, gloves, water wings, the thing in the hand
+  if (armImg && segs.length) {
+    const centerX = (b: Box) => b[0] + b[2] / 2;
+    const at = (x: number, y: number, flip = false) => put(ctx, armImg, Math.round(x), Math.round(y), flip);
+    if (spec.place === 'gadget') {
+      const hb = hands.find((x) => x.gadget);
+      if (hb) {
+        const [gx, gy] = spec.grip || [Math.floor(armImg.width / 2), Math.floor(armImg.height / 2)];
+        const [x, y, w, hh] = hb.b;
+        // seen from behind the gadget is mirrored, like the arm
+        const ax = back ? armImg.width - 1 - gx : gx;
+        at(x + w / 2 - ax - 0.5, y + hh / 2 - gy - 0.5, back);
+        if (!spec.over) rc(x, y, w, hh, handColor);
+      }
+    } else if (spec.place === 'upper') {
+      for (const left of [true, false]) {
+        const seg = segs.find((x) => x.left === left);
+        if (seg) at(centerX(seg.b) - armImg.width / 2, seg.b[1] + 1);
+      }
+    } else {
+      const list = spec.sides === 'one' ? hands.filter((x) => x.left).slice(0, 1) : hands;
+      for (const { b } of list) {
+        if (spec.place === 'hand') at(centerX(b) - armImg.width / 2, b[1] + b[3] / 2 - armImg.height / 2);
+        else {
+          // wrist: above the hand – or below it when the arm is raised
+          const raised = b[1] < ty;
+          at(centerX(b) - armImg.width / 2, raised ? b[1] + b[3] - 1 : b[1] - armImg.height + 2);
+        }
+      }
+    }
   }
-  if (gear.glasses?.img && head !== 'mystery') {
-    const { img, item } = gear.glasses;
-    put(ctx, img, hx + Math.floor((40 - img.width) / 2), hy + (item.y ?? 14));
-  }
-  if (gear.hat?.img) {
-    const { img, item } = gear.hat;
-    put(ctx, img, hx + Math.floor((40 - img.width) / 2), hy - img.height + (item.sink ?? 4));
-  }
+  const glasses = frameOf(gear.glasses, now);
+  if (glasses && gear.glasses && head !== 'mystery') put(ctx, glasses, hx + Math.floor((40 - glasses.width) / 2), hy + (gear.glasses.item.y ?? 14));
+  const hat = frameOf(gear.hat, now);
+  if (hat && gear.hat) put(ctx, hat, hx + Math.floor((40 - hat.width) / 2), hy - hat.height + (gear.hat.item.sink ?? 4));
   // a 1-art-pixel outline
   for (let i = 0; i < Math.max(1, k / 2); i++) outline(ctx, canvas.width, canvas.height);
 }
@@ -619,6 +761,42 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
 export function faceFor(player: Look | null | undefined, pose: Pose = 'idle'): string | null {
   const emo = FACE_OF_POSE[pose] || pose;
   return (emo !== 'idle' && emo !== 'disappointed' ? player?.faces?.[emo] : null) || player?.avatar || null;
+}
+
+// ------------------------------------------------------------ animated items
+
+/** Avatars wearing animated items: repainted by one shared ticker while they are on screen. */
+const animated = new Map<HTMLCanvasElement, { gear: Gear; paint: () => void; key: string; misses: number }>();
+let ticker = 0;
+/** Which frame every animated piece shows right now. */
+const frameKey = (g: Gear, now: number) => SLOTS.map((s) => {
+  const p = g[s];
+  return p?.frames?.length ? Math.floor(now / (p.item.frameMs || 200)) % p.frames.length : '';
+}).join();
+function tick() {
+  if (document.hidden) return;
+  const now = Date.now();
+  for (const [c, a] of animated) {
+    // avatars that left the page are forgotten after a while (they might just be moving)
+    if (!c.isConnected) {
+      if (++a.misses > 100) animated.delete(c);
+      continue;
+    }
+    a.misses = 0;
+    const key = frameKey(a.gear, now);
+    if (key !== a.key) {
+      a.key = key;
+      a.paint();
+    }
+  }
+  if (!animated.size) {
+    clearInterval(ticker);
+    ticker = 0;
+  }
+}
+function animate(canvas: HTMLCanvasElement, gear: Gear, paint: () => void) {
+  animated.set(canvas, { gear, paint, key: frameKey(gear, Date.now()), misses: 0 });
+  if (!ticker) ticker = window.setInterval(tick, 40);
 }
 
 export interface AvatarOptions {
@@ -654,9 +832,13 @@ export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale
     paintAvatar(canvas, opts, null);
     if (src || (gear && hasGear(player))) {
       Promise.all([loadImg(src), gear ? gearOf(player, facing) : ({} as Gear)]).then(([img, g]) => {
-        if (current === p) paintAvatar(canvas, opts, img, g);
+        if (current !== p) return;
+        paintAvatar(canvas, opts, img, g);
+        // animated items: repaint whenever one of them shows its next frame
+        if (gear && animatedGear(player)) animate(canvas, g, () => current === p && paintAvatar(canvas, opts, img, g));
+        else animated.delete(canvas);
       });
-    }
+    } else animated.delete(canvas);
   };
   draw(pose);
   const el: LiveEl = h(`div.avatar.pose-${pose}${cls ? `.${cls}` : ''}`, { style: { '--s': `${scale}px` } }, h('div.avatar-body', canvas));

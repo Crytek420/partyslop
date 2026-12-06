@@ -2,15 +2,15 @@ import { BUILTIN_ITEMS, SLOTS, isSlot, type Item, type Slot } from '../shared/it
 import type { ItemLock, ShopListing, Title } from '../shared/protocol.ts';
 import type { Deps, Profile } from './types.ts';
 
-/** An item as the shop lists it (built-in pixel art stays on the client). */
-export type ShopItem = Omit<Item, 'art'>;
+/** An item as the shop lists it (built-in pixel art and drawing details stay on the client). */
+export type ShopItem = Omit<Item, 'art' | 'arm' | 'pants'>;
 
 /** How an item is obtained. */
 export type ItemKind = 'achievement' | 'gold' | 'free';
 export const kindOf = (it: Pick<Item, 'unlock' | 'price'>): ItemKind => (it.unlock?.achievement ? 'achievement' : it.price > 0 ? 'gold' : 'free');
 
 /**
- * The accessory shop: hats, glasses, outfits, capes, boots (built-in pixel art + custom images from
+ * The accessory shop: hats, hair, glasses, outfits, pants, arm skins, capes, boots (built-in pixel art + custom images from
  * <content>/shop/) and titles (unlocked achievements).
  *
  *   - gold items (item.price > 0): bought once with profile.gold (server/gold.ts), then owned
@@ -30,7 +30,7 @@ export class Shop {
 
   /** All items: built-in ones first, then custom ones. */
   items(): ShopItem[] {
-    return [...BUILTIN_ITEMS.map(({ art, ...rest }) => ({ ...rest, builtin: true })), ...(this.media.items || [])];
+    return [...BUILTIN_ITEMS.map(({ art, arm, pants, ...rest }) => ({ ...rest, builtin: true })), ...(this.media.items || [])];
   }
 
   item(id: string): ShopItem | null {

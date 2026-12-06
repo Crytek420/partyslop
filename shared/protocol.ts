@@ -498,7 +498,7 @@ export interface ItemLock {
 export interface ShopListing {
   slots: readonly Slot[];
   gold: number;
-  items: (Omit<Item, 'art'> & {
+  items: (Omit<Item, 'art' | 'arm' | 'pants'> & {
     lock: ItemLock | null;
     /** how it is obtained: an achievement reward, bought with gold, or free */
     kind: 'achievement' | 'gold' | 'free';
