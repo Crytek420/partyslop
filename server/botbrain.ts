@@ -25,7 +25,7 @@ import { MILLS_AT, type MuehlePlayerView } from '../shared/games/muehle.ts';
 import type { MemoryPlayerView } from '../shared/games/memory.ts';
 import type { BowlingPlayerView } from '../shared/games/bowling.ts';
 import { randomThrow } from './games/bowling/sim.ts';
-import { FOV_H, FOV_V, type SnapPlayerEvent, type SnapPlayerView } from '../shared/games/snapshot.ts';
+import { buildMap, statusOf, viewRows, FOV_H, FOV_V, TINY_SCALE, type SnapMap, type SnapPlayerEvent, type SnapPlayerView } from '../shared/games/snapshot.ts';
 
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
 const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1873', 'Ein Hamster namens Kurt', 'Sauerkraut', 'Grönland', 'Mit Zahnseide'];
@@ -326,12 +326,19 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
    * Schnappschuss: wander through the forest (a new direction now and then), and when somebody
    * shows up in the viewfinder, turn and tilt towards them and press the shutter.
    */
-  const snap = { running: false, dir: Math.random() * 360, pitch: 0, readyAt: 0, done: false, item: null as string | null, vf: [] as [string, number, number, number, number][], vfAt: 0, turnAt: 0 };
+  const snap = {
+    running: false, dir: Math.random() * 360, pitch: 0, readyAt: 0, done: false, item: null as string | null,
+    vf: [] as [string, number, number, number, number][], vfAt: 0, turnAt: 0, tickN: 0,
+    me: '', order: [] as string[], map: null as SnapMap | null,
+  };
   function snapshot(d: SnapPlayerView) {
     if (d.screen !== 'play') {
       snap.done = true;
       return;
     }
+    if (!snap.map || snap.map.seed !== d.seed) snap.map = buildMap(d.seed);
+    snap.me = d.me;
+    snap.order = d.order;
     snap.readyAt = d.readyAt;
     snap.done = d.done;
     snap.item = d.item;
@@ -375,11 +382,20 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
       return true;
     }, 250);
   }
+  /** The bots have no screen: they work out their viewfinder from the positions (every 2nd tick). */
   function snapshotEvent(e: SnapPlayerEvent) {
-    if (e.e === 'vf') {
-      snap.vf = e.v;
-      snap.vfAt = Date.now();
-    }
+    if (e.e !== 'tick' || !snap.map || snap.tickN++ % 2) return;
+    const i = snap.order.indexOf(snap.me);
+    const row = e.s[i];
+    if (!row) return;
+    const me = { x: row[0], y: row[1], yaw: row[2], pitch: row[3], moving: false, zoom: row[6] / 10 };
+    const others = snap.order.flatMap((pid, j) => {
+      const r = e.s[j];
+      if (j === i || !r || statusOf(r[7]) === 'cloak') return [];
+      return [{ pid, x: r[0], y: r[1], yaw: r[2], pitch: r[3], moving: false, scale: statusOf(r[7]) === 'tiny' ? TINY_SCALE : 1 }];
+    });
+    snap.vf = viewRows(snap.map, me, others);
+    snap.vfAt = Date.now();
   }
 
   // the view data is typed by the game it belongs to

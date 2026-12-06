@@ -221,15 +221,17 @@ test('snapshot bots: they walk, and shoot when somebody is in the middle of the 
   const sent: BotMsg[] = [];
   const brain = createBotBrain({ send: (m) => sent.push(m), speed: 0.1 });
   const view = (data: Msg) => ({ t: 'view', view: { screen: 'game', game: 'snapshot', data } }) as Msg;
-  brain.onMessage(view({ screen: 'play', key: 'play', endsAt: Date.now() + 60_000, kept: 0, readyAt: 0, cooldown: 5, album: [], others: ['X'], viewfinder: true, item: 'banana', status: null, statusUntil: 0, done: false }));
+  const base = { me: 'B0', seed: 5, order: ['B0', 'X'], kept: 0, score: 0, readyAt: 0, cooldown: 5, album: [], others: ['X'], item: 'banana', status: null, statusUntil: 0, pickups: [], hazards: [] };
+  brain.onMessage(view({ screen: 'play', key: 'play', endsAt: Date.now() + 60_000, ...base, done: false }));
   await sleep(120);
   assert.ok(sent.some((m) => m.a === 'pad'), 'walks');
   for (let i = 0; i < 20 && !sent.some((m) => m.a === 'shoot'); i++) {
-    brain.onMessage({ t: 'gameEvent', game: 'snapshot', data: { e: 'vf', v: [['X', 0.05, 0.1, 8, 1]], pitch: 0, zoom: 1 } } as Msg);
+    // X stands right in front of the bot (the bot works out its viewfinder from the positions)
+    brain.onMessage({ t: 'gameEvent', game: 'snapshot', data: { e: 'tick', s: [[52, 31, 0, 0, 0, 1, 10, 0, 0, 0], [60, 31, 180, 0, 0, 1, 10, 0, 0, 0]], g: [] } } as Msg);
     await sleep(30);
   }
   assert.ok(sent.some((m) => m.a === 'shoot'), 'takes the photo');
-  brain.onMessage(view({ screen: 'play', key: 'done', endsAt: Date.now(), kept: 1, readyAt: 0, cooldown: 5, album: ['X'], others: ['X'], viewfinder: true, item: null, status: null, statusUntil: 0, done: true }));
+  brain.onMessage(view({ screen: 'play', key: 'done', endsAt: Date.now(), ...base, kept: 1, album: ['X'], item: null, done: true }));
   await sleep(60);
   const n = sent.length;
   await sleep(80);
@@ -254,7 +256,7 @@ function fakeGame(pids: string[], settings: Record<string, unknown> = {}) {
     unlock: (pid: string, id: string) => log.unlocked.push([pid, id]), stat() {}, getStat: () => 0, data: () => ({}), content: () => ({}), save() {},
     saveDrawing: async () => '', finish: (r: any) => (log.finished = r), dispose() {},
   };
-  const g: any = snapshotGame.create(ctx, { duration: 60, cooldown: 2, viewfinder: true, items: true, pickups: ['speed', 'cloak', 'tiny', 'grenade', 'banana', 'claymore'], respawn: 30, ...settings } as any);
+  const g: any = snapshotGame.create(ctx, { duration: 60, cooldown: 2, items: true, pickups: ['speed', 'cloak', 'tiny', 'grenade', 'banana', 'claymore'], respawn: 30, ...settings } as any);
   g.start();
   g.skip(); // intro → play
   const r = (pid: string) => g.runners.get(pid);
@@ -417,7 +419,7 @@ test('snapshot rules: grenades fly, bounce off walls, roofs and the ground, and 
   assert.equal(r('A').x, 20, 'the thrower was far away');
 });
 
-test('snapshot rules: secret points, discarded repeats, and the slideshow with stop', () => {
+test('snapshot rules: live points, the flash dazzles, discarded repeats, and the slideshow with stop', () => {
   const { g, r, place, log } = fakeGame(['A', 'B', 'C']);
   place('A', 52, 31, 0);
   place('B', 68, 31, 180);
@@ -428,8 +430,23 @@ test('snapshot rules: secret points, discarded repeats, and the slideshow with s
   assert.ok(first.pts > 0);
   assert.equal(g.scores.get('A'), first.pts);
   const ev = log.hostEvents.find((e) => e.e === 'photo');
-  assert.equal(ev.pts, 0, 'the TV does not learn the points yet');
-  assert.ok(ev.caught.every((c: any) => c.pts === 0));
+  assert.equal(ev.pts, first.pts, 'the TV shows the points right away');
+  assert.equal(log.host.at(-1).scores.A, first.pts);
+  // B was photographed: dazzled for 3 s – no walking, no photo
+  assert.ok(r('B').dazzledUntil > Date.now() + 2500);
+  r('B').readyAt = 0;
+  const nPhotos = g.photos.length;
+  g.shoot('B');
+  assert.equal(g.photos.length, nPhotos, 'no photo while dazzled');
+  const bx = r('B').x;
+  r('B').pad = { x: -1, y: 0, p: 0, b: 0 };
+  g.tick(0.05);
+  assert.equal(r('B').x, bx, 'no walking while dazzled');
+  assert.equal(g.rows()[g.order.indexOf('B')][9], 1, 'the tick says so');
+  r('B').dazzledUntil = Date.now() - 1;
+  r('B').pad = { x: 0, y: 0, p: 0, b: 0 };
+  g.tick(0.05);
+  assert.equal(r('B').dazzledUntil, 0);
   assert.deepEqual(ev.scene.map((s: any) => s[0]).sort(), ['B', 'C']);
   // the same player again: discarded, no points
   r('A').readyAt = 0;
@@ -481,7 +498,7 @@ describe('snapshot over the network', () => {
 
   test('snapshot: ticks, pads move players, the shutter flashes with a cooldown', { timeout: 30_000 }, async () => {
     const { host, phones } = await setupTable(srv, ['Fee', 'Gus']);
-    host.send({ t: 'start', gameId: 'snapshot', settings: { duration: 45, cooldown: 2, viewfinder: true, items: true, pickups: ['banana'], respawn: 30 } });
+    host.send({ t: 'start', gameId: 'snapshot', settings: { duration: 45, cooldown: 2, items: true, pickups: ['banana'], respawn: 30 } });
     const intro = await host.game('intro');
     assert.equal(intro.cooldown, 2);
     await phones[0].ws.game('intro');
@@ -492,8 +509,12 @@ describe('snapshot over the network', () => {
     assert.equal(field.done, false);
     const me = phones[0];
     const i = field.order.indexOf(me.pid);
-    const start = field.tick[i];
     const play = await me.ws.game('play');
+    assert.equal(play.me, me.pid);
+    assert.equal(play.seed, field.seed);
+    const first = await me.ws.event((e) => e.e === 'tick', 3000, 'ticks on the phone');
+    const start = first.s[i];
+    assert.equal(start.length, 10);
     assert.deepEqual(play.others, [phones[1].pid]);
     assert.equal(play.readyAt, 0);
 
@@ -502,9 +523,9 @@ describe('snapshot over the network', () => {
     me.ws.send({ t: 'game', a: 'nonsense' });
     const dx = Math.sign(MAP_W / 2 - start[0]) || 1;
     me.ws.send({ t: 'game', a: 'pad', x: dx, y: 0, p: 12, b: 0 });
-    const moved = await host.event((e) => e.e === 'tick' && e.s[i][3] === 12 && Math.abs(e.s[i][0] - start[0]) > 1, 4000, 'moved');
+    const moved = await me.ws.event((e) => e.e === 'tick' && e.s[i][3] === 12 && Math.abs(e.s[i][0] - start[0]) > 1, 4000, 'moved');
     assert.equal(moved.s[i][4], 1, 'walking');
-    await me.ws.event((e) => e.e === 'vf' && e.pitch === 12, 3000, 'viewfinder');
+    assert.ok(!host.msgs.some((m) => m.t === 'gameEvent' && m.data.e === 'tick'), 'the TV gets no positions');
 
     // the shutter: a photo event on the TV, the result on the phone, the flash charges
     me.ws.send({ t: 'game', a: 'shoot' });
@@ -512,7 +533,7 @@ describe('snapshot over the network', () => {
     assert.equal(ph.pid, me.pid);
     assert.equal(ph.pitch, 12);
     assert.ok(Array.isArray(ph.caught));
-    assert.equal(ph.pts, 0, 'the points stay secret until the end');
+    assert.equal(typeof ph.pts, 'number');
     assert.equal(typeof ph.kept, 'boolean');
     assert.ok(Array.isArray(ph.scene));
     await me.ws.event((e) => e.e === 'shot', 3000, 'shot result');
@@ -531,7 +552,7 @@ describe('snapshot over the network', () => {
     // "Weiter" does not end the round
     host.send({ t: 'next' });
     await sleep(300);
-    const still = await host.event((e) => e.e === 'tick', 2000, 'still ticking');
+    const still = await me.ws.event((e) => e.e === 'tick', 2000, 'still ticking');
     assert.ok(still);
     host.send({ t: 'abort' });
     host.close();

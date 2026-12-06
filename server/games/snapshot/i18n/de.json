@@ -4,7 +4,6 @@
   "settings": {
     "duration": "Spieldauer",
     "cooldown": "Blitz lädt",
-    "viewfinder": "Sucher auf dem Handy",
     "items": "Extras auf der Karte",
     "pickups": "Welche Extras",
     "respawn": "Extras kommen wieder nach",
@@ -38,9 +37,9 @@
     "rule1": "Ihr lauft alle gleichzeitig mit riesigen Kameras durch den Schwarzwald rund um das alte Herrenhaus.",
     "rule2": "Halte dein Handy quer: Links läufst du mit dem Joystick, die Kamera schaut in Laufrichtung. Leicht drücken dreht nur.",
     "rule3": "Kipp das Handy nach vorne oder hinten, um die Kamera nach oben oder unten zu richten – das Gelände ist hügelig!",
-    "rule4": "Auslöser gedrückt halten zoomt, loslassen knipst. Je näher und je mittiger, desto mehr Punkte – jeder Spieler zählt nur beim ersten Foto. Danach lädt der Blitz {cooldown} Sekunden.",
+    "rule4": "Auslöser gedrückt halten: Du schaust durch die Kamera und zoomst – loslassen knipst. Je näher und je mittiger, desto mehr Punkte – jeder Spieler zählt nur beim ersten Foto. Wer geknipst wird, ist 3 Sekunden geblendet. Der Blitz lädt {cooldown} Sekunden.",
     "rule5": "Sammle Extras: Turbo, Tarnumhang, Mini-Pilz, Granaten, Bananen und Fallen. Du hältst ein Extra und hast einen Effekt zur Zeit.",
-    "rule6": "Am Ende zeigen wir alle Fotos mit Bewertung – erst dann gibt es Punkte!",
+    "rule6": "Am Ende zeigen wir alle Fotos noch einmal mit Bewertung.",
     "time": "{n} Sekunden"
   },
   "label": "{n} Punkte",
@@ -50,7 +49,7 @@
     "nobody": "Niemand im Bild!",
     "discarded": "verworfen",
     "kept": "{n} Fotos",
-    "secret": "Punkte gibt's am Ende …"
+    "latest": "Die neuesten Fotos"
   },
   "show": {
     "title": "Die Fotos",
@@ -79,6 +78,7 @@
     "hitSelf": "Bumm! Deine eigene Granate …",
     "tripBanana": "Ausgerutscht! Kurz liegen bleiben …",
     "tripClaymore": "In der Falle! 5 Sekunden kein Foto.",
+    "dazzled": "Geblendet!",
     "done": "Zeit um – schau auf den Fernseher!",
     "rotate": "Dreh dein Handy quer – dann hast du beide Daumen frei.",
     "shutter": "Auslöser",

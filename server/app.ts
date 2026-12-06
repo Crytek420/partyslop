@@ -20,6 +20,8 @@ const STATIC_ROOTS = [path.join(WEB, 'client'), WEB, PUBLIC];
 const VENDOR: Record<string, string> = {
   'pixi.mjs': path.join(ROOT, 'node_modules/pixi.js/dist/pixi.min.mjs'),
 };
+/** PixiJS 3D (Schnappschuss): its browser builds import `pixi.js`, mapped to /vendor/pixi.mjs by the import map of the pages. */
+const PIXI3D = path.join(ROOT, 'node_modules/@pixi/3d/dist');
 const FONT_DIRS = [
   path.join(ROOT, 'node_modules/@fontsource/press-start-2p/files'),
   path.join(ROOT, 'node_modules/@fontsource/vt323/files'),
@@ -64,6 +66,11 @@ function serveStatic(res: ServerResponse, pathname: string): boolean {
     rel = decodeURIComponent(pathname);
   } catch {
     return false;
+  }
+  if (rel.startsWith('/vendor/pixi3d/')) {
+    // PixiJS 3D: the core loads its WebGL/WebGPU backend from the same folder
+    const name = rel.slice('/vendor/pixi3d/'.length);
+    return /^pixijs-3d(-[a-z]+)?\.min\.mjs$/.test(name) && serveFile(res, path.join(PIXI3D, name), 'public, max-age=604800');
   }
   if (rel.startsWith('/vendor/')) {
     const file = VENDOR[rel.slice('/vendor/'.length)];

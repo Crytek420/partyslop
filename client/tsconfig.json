@@ -11,7 +11,8 @@
       "/js/*": ["./js/*"],
       "/games/*": ["./games/*"],
       "/shared/*": ["../shared/*"],
-      "/vendor/pixi.mjs": ["../node_modules/pixi.js"]
+      "/vendor/pixi.mjs": ["../node_modules/pixi.js"],
+      "/vendor/pixi3d/pixijs-3d.min.mjs": ["../node_modules/@pixi/3d"]
     },
     "rootDir": "..",
     "outDir": "../dist/web",

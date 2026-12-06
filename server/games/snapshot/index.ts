@@ -2,9 +2,9 @@ import { RoundGame } from '../base.ts';
 import { shuffle } from '../../util.ts';
 import { cleanPad, NEUTRAL_PAD, type PadState } from '../../../shared/controller.ts';
 import {
-  buildMap, heightAt, photo, sight, step, isBoost, itemCode, statusCode,
-  ARM_MS, BANANA_R, CLAYMORE_R, GRENADE_BLAST, MAP_H, MAP_W, MAX_ZOOM, PICKUP_R, PICKUP_SPOTS, PICKUPS, SPEED_BOOST, STATUS_MS, STUNNED, TICK_MS, TINY_SCALE, TINY_SPEED, ZOOM_MS,
-  type Hazard, type Item, type Mover, type PhotoInfo, type Pickup, type PickupKind, type SnapMap, type SnapMsg, type SnapSettings, type SnapTypes, type Status, type Target, type TickRow, type ViewRow,
+  buildMap, heightAt, photo, step, isBoost, itemCode, statusCode,
+  ARM_MS, DAZZLE_MS, BANANA_R, CLAYMORE_R, GRENADE_BLAST, MAP_H, MAP_W, MAX_ZOOM, PICKUP_R, PICKUP_SPOTS, PICKUPS, SPEED_BOOST, STATUS_MS, STUNNED, TICK_MS, TINY_SCALE, TINY_SPEED, ZOOM_MS,
+  type Hazard, type Item, type Mover, type PhotoInfo, type Pickup, type PickupKind, type SnapMap, type SnapMsg, type SnapSettings, type SnapTypes, type Status, type Target, type TickRow,
 } from '../../../shared/games/snapshot.ts';
 import { fly, launch, type Grenade } from './grenade.ts';
 import type { GameDef } from '../../types.ts';
@@ -17,8 +17,6 @@ const DONE_MS = 3_500;
 const RATE_MS = 2_000;
 const HOLD_MS = 3_000;
 const FINAL_MS = 6_000;
-/** the viewfinder of the phones is updated every n-th tick */
-const VF_EVERY = 2;
 /** the TV keeps the last photos */
 const PHOTOS_KEPT = 6;
 const MAX_HAZARDS = 16;
@@ -35,6 +33,8 @@ interface Runner extends Mover {
   seen: number;
   status: Status | null;
   statusUntil: number;
+  /** photographed: no moving, no photos until then */
+  dazzledUntil: number;
   item: Item | null;
 }
 
@@ -86,7 +86,7 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
       const yaw = (Math.atan2(MAP_H / 2 - y, MAP_W / 2 - x) * 180) / Math.PI;
       this.runners.set(pid, {
         pid, x: x + off, y, yaw, pitch: 0, moving: false, zoom: 1, pad: { ...NEUTRAL_PAD }, readyAt: 0,
-        album: new Set(), shots: 0, kept: 0, seen: 0, status: null, statusUntil: 0, item: null,
+        album: new Set(), shots: 0, kept: 0, seen: 0, status: null, statusUntil: 0, dazzledUntil: 0, item: null,
       });
       this.scores.set(pid, 0);
       this.totals.set(pid, 0);
@@ -125,8 +125,9 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
 
   // ------------------------------------------------------------------ the simulation
 
-  stunned(r: Runner): boolean {
-    return !!r.status && STUNNED.includes(r.status);
+  /** slipped, trapped or dazzled by a flash */
+  stunned(r: Runner, now = Date.now()): boolean {
+    return now < r.dazzledUntil || (!!r.status && STUNNED.includes(r.status));
   }
 
   /** One status at a time: false when the player already has one. */
@@ -143,6 +144,10 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
     for (const r of this.runners.values()) {
       if (r.status && now >= r.statusUntil) {
         r.status = null;
+        changed = true;
+      }
+      if (r.dazzledUntil && now >= r.dazzledUntil) {
+        r.dazzledUntil = 0;
         changed = true;
       }
       // a player whose phone dropped stands still; stunned players can only look up and down
@@ -165,10 +170,8 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
     }
     changed = this.grenadesStep(dt, now) || changed;
     this.tickN++;
-    this.ctx.hostEvent({ e: 'tick', s: this.rows(), g: this.grenades.map((g) => [g.id, r2(g.x), r2(g.y), r2(g.z - heightAt(g.x, g.y, this.seed))]) });
-    if (this.s.viewfinder && this.tickN % VF_EVERY === 0) {
-      for (const r of this.runners.values()) this.ctx.playerEvent(r.pid, { e: 'vf', v: this.viewOf(r), pitch: r.pitch, zoom: Math.round(r.zoom * 10) / 10 });
-    }
+    // the phones draw everybody; the TV only shows the map
+    this.ctx.broadcastEvent({ e: 'tick', s: this.rows(), g: this.grenades.map((g) => [g.id, r2(g.x), r2(g.y), r2(g.z - heightAt(g.x, g.y, this.seed))]) });
     if (changed) this.broadcast();
   }
 
@@ -254,6 +257,7 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
     }
     if (hits.filter((p) => p !== g.owner).length >= 2) this.ctx.unlock(g.owner, 'bombardier');
     this.ctx.hostEvent({ e: 'boom', x: r2(g.x), y: r2(g.y), hits, respawn });
+    this.ctx.broadcastEvent({ e: 'boom', x: r2(g.x), y: r2(g.y) });
   }
 
   /** A random spawn, preferring one nobody stands at. */
@@ -267,7 +271,7 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
     const now = Date.now();
     return this.order.map((pid) => {
       const r = this.runners.get(pid)!;
-      return [r2(r.x), r2(r.y), Math.round(r.yaw), Math.round(r.pitch), r.moving ? 1 : 0, now >= r.readyAt && !this.stunned(r) ? 1 : 0, Math.round(r.zoom * 10), statusCode(r.status), itemCode(r.item)];
+      return [r2(r.x), r2(r.y), Math.round(r.yaw), Math.round(r.pitch), r.moving ? 1 : 0, now >= r.readyAt && !this.stunned(r, now) ? 1 : 0, Math.round(r.zoom * 10), statusCode(r.status), itemCode(r.item), now < r.dazzledUntil ? 1 : 0];
     });
   }
 
@@ -278,17 +282,6 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
   /** The others as they can be seen (the cloaked ones can't). */
   visibleTo(r: Runner): Target[] {
     return [...this.runners.values()].filter((t) => t !== r && t.status !== 'cloak').map((t) => this.targetOf(t));
-  }
-
-  /** The viewfinder of a phone: everybody in front of the camera with a clear line. */
-  viewOf(r: Runner): ViewRow[] {
-    const out: ViewRow[] = [];
-    for (const t of this.visibleTo(r)) {
-      const s = sight(this.map, r, t, 1.6);
-      if (!s || !s.clear || Math.abs(s.vy) > 3) continue;
-      out.push([t.pid, Math.round(s.hx * 100) / 100, Math.round(s.vy * 100) / 100, Math.round(s.dist), s.front ? 1 : 0]);
-    }
-    return out;
   }
 
   // ------------------------------------------------------------------ actions
@@ -308,6 +301,12 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
     ctx.stat(pid, 'photos');
     for (const c of caught) {
       ctx.playerEvent(c.pid, { e: 'snapped', by: pid, front: c.front });
+      // the flash dazzles: 3 s without moving or shooting (not again while still dazzled)
+      const t = this.runners.get(c.pid)!;
+      if (now >= t.dazzledUntil) {
+        t.dazzledUntil = now + DAZZLE_MS;
+        t.zoom = 1;
+      }
       if (!c.counted) continue;
       r.album.add(c.pid);
       this.runners.get(c.pid)!.seen++;
@@ -327,10 +326,9 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
     };
     r.zoom = 1;
     this.photos.push(info);
-    // the TV and the phone don't learn the points yet
-    const secret = hide(info);
-    ctx.hostEvent({ e: 'photo', ...secret });
-    ctx.playerEvent(pid, { e: 'shot', caught: secret.caught, kept });
+    ctx.hostEvent({ e: 'photo', ...info });
+    ctx.broadcastEvent({ e: 'flash', pid });
+    ctx.playerEvent(pid, { e: 'shot', caught, kept });
     this.broadcast();
   }
 
@@ -447,14 +445,16 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
     const album = Object.fromEntries(this.order.map((pid) => [pid, [...this.runners.get(pid)!.album]]));
     const kept = Object.fromEntries(this.order.map((pid) => [pid, this.runners.get(pid)!.kept]));
     const done = this.phase === 'done';
+    const scores = Object.fromEntries(this.order.map((pid) => [pid, this.scores.get(pid) || 0]));
     const pickups: Pickup[] = this.spots.flatMap((s, i) => (s.kind ? [{ spot: i, kind: s.kind }] : []));
-    this.ctx.host({ screen: 'field', key: 'field', seed: this.seed, endsAt: this.endsAt, order: this.order, kept, album, photos: this.photos.slice(-PHOTOS_KEPT).map(hide), pickups, hazards: this.hazards, tick: this.rows(), done });
+    this.ctx.host({ screen: 'field', key: 'field', seed: this.seed, endsAt: this.endsAt, order: this.order, kept, scores, album, photos: this.photos.slice(-PHOTOS_KEPT), pickups, done });
     this.ctx.allPlayers((pid) => {
       const r = this.runners.get(pid)!;
       return {
-        screen: 'play', key: done ? 'done' : 'play', endsAt: this.endsAt, kept: r.kept, readyAt: r.readyAt, cooldown: this.s.cooldown,
-        album: album[pid] || [], others: this.order.filter((p) => p !== pid), viewfinder: this.s.viewfinder,
-        item: r.item, status: r.status, statusUntil: r.statusUntil, done,
+        screen: 'play', key: done ? 'done' : 'play', me: pid, seed: this.seed, order: this.order,
+        endsAt: this.endsAt, kept: r.kept, score: scores[pid] || 0, readyAt: r.readyAt, cooldown: this.s.cooldown,
+        album: album[pid] || [], others: this.order.filter((p) => p !== pid),
+        item: r.item, status: r.status, statusUntil: r.statusUntil, pickups, hazards: this.hazards, done,
       };
     });
   }
@@ -504,11 +504,6 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
   }
 }
 
-/** A photo without its points (while the round runs). */
-function hide(p: PhotoInfo): PhotoInfo {
-  return { ...p, pts: 0, caught: p.caught.map((c) => ({ ...c, pts: 0, dist: 0, aim: 0 })) };
-}
-
 const snapshot: GameDef<SnapSettings, SnapTypes> = {
   id: 'snapshot',
   icon: '📸',
@@ -531,7 +526,6 @@ const snapshot: GameDef<SnapSettings, SnapTypes> = {
     const fields: SchemaField[] = [
       { key: 'duration', type: 'number', min: 45, max: 300, step: 15, default: 120, unit: 's' },
       { key: 'cooldown', type: 'number', min: 2, max: 10, step: 1, default: 5, unit: 's' },
-      { key: 'viewfinder', type: 'bool', default: true },
       { key: 'items', type: 'bool', default: true },
       {
         key: 'pickups', type: 'multi', default: [...PICKUPS],

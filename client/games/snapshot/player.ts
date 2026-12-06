@@ -3,7 +3,8 @@ import { useCss, screenRouter, playerIntro } from '/js/common/ui.js';
 import { probeMotion } from '/js/common/motion.js';
 import { Controller, joystick, padButton, padSession, tilt as tiltEl, type PpTilt } from '/js/common/controller/index.js';
 import { iconCanvas } from './icons.js';
-import { FOV_V, GRENADE_MAX_CHARGE_MS, STUNNED, type Item, type SnapPlayerEvent, type SnapPlayerView, type SnapTypes, type ViewRow } from '/shared/games/snapshot.js';
+import { buildMap, DAZZLE_MS, GRENADE_MAX_CHARGE_MS, STUNNED, type Item, type SnapPlayerEvent, type SnapPlayerView, type SnapTypes } from '/shared/games/snapshot.js';
+import { PhoneStage, frameSize, type PhoneRunner } from './phone3d.js';
 import type { PlayerApi } from '/js/common/api.js';
 
 type Api = PlayerApi<SnapTypes>;
@@ -12,7 +13,7 @@ type V<S extends View['screen']> = Extract<View, { screen: S }>;
 
 useCss('/games/snapshot/snapshot.css');
 
-/** Phone of Schnappschuss Spektakel: a game pad (joystick, tilt, shutter, item) with a little viewfinder. */
+/** Phone of Schnappschuss Spektakel: the forest in 3D behind the own avatar (first person through the camera while the shutter is held) with the game pad on top. */
 export function mount(root: HTMLElement, api: Api) {
   probeMotion();
   return screenRouter<View, Api, SnapPlayerEvent>(root, api, { intro, play, show }, { cls: 'snap-p' });
@@ -41,65 +42,55 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   const { t, vibrate, faceEl } = api;
   if (d.done) return doneScreen(root, d, api);
 
-  const stick = joystick({ label: t('snapshot.player.stick') }, t('snapshot.player.stick'));
-  const shutter = padButton({ label: t('snapshot.player.shutter') }, api.emojiImg('📸', 48));
+  const stick = joystick({ label: t('snapshot.player.stick') });
+  const shutter = padButton({ label: t('snapshot.player.shutter'), class: 'sn-shutter' }, api.emojiImg('📸', 44));
   const itemBtn = padButton({ label: t('snapshot.player.item'), class: 'sn-item' });
   const tilt = tiltOf(api);
-  const kept = h('span.chip.sn-score');
-  const clock = h('span.chip');
+  const score = h('span.chip.sn-score');
+  const kept = h('span.chip');
+  const clock = h('span.chip.sn-clock');
   const chip = h('span.chip.sn-chip.hidden');
-  const status = h('div.sn-status');
-  const targets = h('div.sn-targets');
-  const pitchText = h('div.sn-pitch');
-  const zoomText = h('div.sn-zoom');
-  const power = h('div.sn-power.hidden', h('div.sn-power-bar'));
-  const stunned = h('div.sn-stunned.hidden');
-  const vf = h(`div.sn-vf${d.viewfinder ? '' : '.blind'}`,
-    h('div.sn-corner.tl'), h('div.sn-corner.tr'), h('div.sn-corner.bl'), h('div.sn-corner.br'),
-    h('div.sn-cross'), targets, pitchText, zoomText, stunned,
-    d.viewfinder ? h('div.sn-nothing', t('snapshot.player.nothing')) : null);
   const album = h('div.sn-palbum');
+  const power = h('div.sn-power.hidden', h('div.sn-power-bar'));
+  const view = h('div.sn-3d');
+  // first person: the photo frame (16:9), dark outside
+  const zoomText = h('span.sn-zoom');
+  const pitchText = h('span.sn-pitch');
+  const frame = h('div.sn-frame',
+    h('div.sn-corner.tl'), h('div.sn-corner.tr'), h('div.sn-corner.bl'), h('div.sn-corner.br'),
+    h('div.sn-cross'), h('div.sn-rec', '● REC'), h('div.sn-frame-info', pitchText, zoomText));
+  const fp = h('div.sn-fp.hidden', frame);
+  const dazzle = h('div.sn-dazzle.hidden');
+  const stunned = h('div.sn-stunned.hidden');
   const toast = h('div.sn-toast');
   const flash = h('div.sn-pflash');
   const pad = h('div.sn-pad',
+    view, fp, dazzle, stunned,
+    h('div.sn-hud', h('div.sn-hud-l', score, kept), h('div.sn-hud-c', clock), h('div.sn-hud-r', chip, album)),
     h('div.sn-left', stick),
-    h('div.sn-mid', h('div.sn-hud', kept, chip, clock), h('div.sn-rotate', t('snapshot.player.rotate')), vf, status, album),
     h('div.sn-right', tilt, h('div.sn-btns', itemBtn, power, shutter)),
+    h('div.sn-rotate', t('snapshot.player.rotate')),
     flash, toast,
     matchMedia('(pointer: fine)').matches ? h('div.sn-keys', t('snapshot.player.keys')) : null);
   root.append(pad);
   const release = padSession(pad);
 
   let cur = d;
-  /** the shutter was pressed with a charged flash: zooming until it is let go */
+  /** the shutter is held: first person, zooming while the flash is charged */
   let aiming = false;
   let chargeAt = 0;
   let powerRaf = 0;
+  const stunnedNow = () => cur.status != null && STUNNED.includes(cur.status);
 
-  const setStatus = () => {
-    const ready = shutter.ready;
-    status.textContent = t(aiming ? 'snapshot.player.zooming' : ready ? 'snapshot.player.ready' : 'snapshot.player.charging');
-    status.classList.toggle('go', ready);
-  };
-  const cool = (readyAt: number) => {
-    const left = readyAt - api.serverNow();
-    if (left > 50) shutter.cooldown(left);
-    setStatus();
-  };
-  shutter.addEventListener('ready', () => {
-    setStatus();
-    vibrate(15);
-  });
-  shutter.addEventListener('press', () => {
-    if (STUNNED.includes(cur.status!)) return;
-    aiming = true;
-    vibrate(10);
-    setStatus();
-  });
   // registered before the controller: the photo goes out before the pad says "let go"
   shutter.addEventListener('hold', (e) => {
-    if ((e as CustomEvent<boolean>).detail || !aiming) return;
+    if ((e as CustomEvent<boolean>).detail) {
+      aiming = true;
+      return;
+    }
+    if (!aiming) return;
     aiming = false;
+    if (!shutter.ready || stunnedNow() || dazzledUntil > performance.now()) return;
     api.send({ a: 'shoot' });
     vibrate(35);
     flash.classList.remove('on');
@@ -107,8 +98,9 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     flash.classList.add('on');
     // optimistic; the server's readyAt follows with the view
     shutter.cooldown(cur.cooldown * 1000);
-    setStatus();
   });
+  shutter.addEventListener('press', () => vibrate(10));
+  shutter.addEventListener('ready', () => vibrate(15));
   shutter.addEventListener('denied', () => vibrate([10, 30, 10]));
 
   // the item: hold to charge a grenade throw, let go to use it
@@ -142,115 +134,121 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   });
   ctl.start();
 
+  // the forest
+  const runners: PhoneRunner[] = d.order.map((pid) => {
+    const p = api.player(pid);
+    const canvas = (facing: 'front' | 'back') => api.avatarEl(p, { scale: 1, react: false, facing }).querySelector('canvas')!;
+    return { pid, name: p.name, color: parseInt((p.color || '#ff4f9a').slice(1, 7), 16), front: canvas('front'), back: canvas('back') };
+  });
+  const stage = new PhoneStage(view, { map: buildMap(d.seed), me: d.me, order: d.order, runners, pad: () => ctl.state, aiming: () => aiming });
+
   let shownItem: Item | null | undefined;
   const drawInfo = (x: V<'play'>) => {
+    score.textContent = t('snapshot.player.score', { n: x.score });
     kept.textContent = t('snapshot.player.kept', { n: x.kept });
-    clear(album).append(h('span.muted', `${t('snapshot.player.album')} `), ...x.others.map((pid) => h(`span.sn-pface${x.album.includes(pid) ? '.got' : ''}`, faceEl(api.player(pid), 22))));
+    clear(album).append(...x.others.map((pid) => h(`span.sn-pface${x.album.includes(pid) ? '.got' : ''}`, faceEl(api.player(pid), 18))));
     if (x.item !== shownItem) {
       shownItem = x.item;
       clear(itemBtn).append(itemIcon(x.item));
       itemBtn.toggleAttribute('disabled', !x.item);
       itemBtn.title = x.item ? t(`snapshot.pickup.${x.item}`) : t('snapshot.player.noItem');
     }
-    const stun = !!x.status && STUNNED.includes(x.status);
-    stunned.classList.toggle('hidden', !stun);
+    const stun = stunnedNow();
     stunned.className = `sn-stunned${stun ? ` ${x.status}` : ' hidden'}`;
     stunned.textContent = stun ? t(`snapshot.status.${x.status}`) : '';
-    if (stun) aiming = false;
     pad.dataset.status = x.status || '';
+    stage.setPickups(x.pickups);
+    stage.setHazards(x.hazards);
+    const left = x.readyAt - api.serverNow();
+    if (left > 50) shutter.cooldown(left);
   };
   drawInfo(d);
-  cool(d.readyAt);
-  const clockLoop = setInterval(() => {
+
+  let dazzledUntil = 0;
+  const loop = setInterval(() => {
     const now = api.serverNow();
     const left = Math.max(0, Math.ceil((cur.endsAt - now) / 1000));
     clock.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
     const sLeft = Math.ceil((cur.statusUntil - now) / 1000);
     chip.classList.toggle('hidden', !cur.status || sLeft <= 0);
     if (cur.status && sLeft > 0) chip.textContent = `${t(`snapshot.status.${cur.status}`)} ${sLeft}s`;
-  }, 250);
+    const dz = dazzledUntil - performance.now();
+    dazzle.classList.toggle('hidden', dz <= 0);
+    if (dz > 0) dazzle.textContent = `${t('snapshot.player.dazzled')} ${Math.ceil(dz / 1000)}`;
+  }, 200);
+
+  // the overlay of the first person view follows the stage every frame
+  let raf = 0;
+  const overlay = () => {
+    raf = requestAnimationFrame(overlay);
+    const on = stage.first;
+    fp.classList.toggle('hidden', !on);
+    pad.classList.toggle('aiming', on);
+    if (!on) return;
+    const { fw, fh } = frameSize(pad.clientWidth, pad.clientHeight);
+    frame.style.width = `${fw}px`;
+    frame.style.height = `${fh}px`;
+    const z = stage.me.zoom;
+    zoomText.textContent = z > 1.05 ? `🔍 ${z.toFixed(1)}×` : '';
+    const p = stage.me.pitch;
+    pitchText.textContent = `${p > 0 ? '▲' : p < 0 ? '▼' : '•'} ${Math.abs(Math.round(p))}°`;
+    frame.classList.toggle('cooling', !shutter.ready);
+  };
+  overlay();
 
   let toastTimer: ReturnType<typeof setTimeout> | null = null;
   const say = (text: string, cls = '') => {
     toast.textContent = text;
     toast.className = `sn-toast show ${cls}`;
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
   };
-
-  // the viewfinder: faces where the players are in front of the camera
-  const faces = new Map<string, HTMLElement>();
-  const drawView = (rows: ViewRow[], pitch: number, zoom: number) => {
-    pitchText.textContent = `${pitch > 0 ? '▲' : pitch < 0 ? '▼' : '•'} ${Math.abs(Math.round(pitch))}°`;
-    zoomText.textContent = zoom > 1.05 ? `🔍 ${zoom.toFixed(1)}×` : '';
-    vf.style.setProperty('--zoom', String(zoom));
-    vf.classList.toggle('zoomed', zoom > 1.05);
-    if (!cur.viewfinder) return;
-    const seen = new Set<string>();
-    for (const [pid, hx, vy, dist, front] of rows) {
-      seen.add(pid);
-      let el = faces.get(pid);
-      if (!el) {
-        el = h('div.sn-target', faceEl(api.player(pid), 40), h('span.sn-arrow'));
-        faces.set(pid, el);
-        targets.append(el);
-      }
-      const inside = Math.abs(hx) <= 1 && Math.abs(vy) <= 1;
-      el.classList.toggle('in', inside);
-      el.classList.toggle('front', !!front);
-      el.classList.toggle('old', cur.album.includes(pid));
-      const arrow = el.querySelector('.sn-arrow')!;
-      arrow.textContent = inside ? '' : Math.abs(vy) > Math.abs(hx) ? (vy > 0 ? '▲' : '▼') : hx > 0 ? '▶' : '◀';
-      el.style.left = `${50 + Math.max(-1.08, Math.min(1.08, hx)) * 46}%`;
-      el.style.top = `${50 - Math.max(-1.08, Math.min(1.08, vy)) * 46}%`;
-      // nearer (or zoomed in) = bigger
-      el.style.setProperty('--k', String(Math.max(0.55, Math.min(1.4, (8 * zoom) / Math.max(4, dist)))));
-    }
-    for (const [pid, el] of faces) {
-      if (seen.has(pid)) continue;
-      el.remove();
-      faces.delete(pid);
-    }
-    vf.classList.toggle('empty', !rows.length);
-    // where to tilt: the players' heights on the tilt gauge
-    tilt.setMarks(rows.map(([pid, , vy]) => ({ value: pitch + vy * (FOV_V / 2 / zoom), color: api.player(pid).color || '#fff' })));
-  };
-  drawView([], 0, 1);
-
   const names = (pids: string[]) => pids.map((p) => api.player(p).name).join(', ');
 
   return {
     update(x: V<'play'>) {
       cur = x;
       drawInfo(x);
-      cool(x.readyAt);
     },
     onEvent(e: SnapPlayerEvent) {
-      if (e.e === 'vf') drawView(e.v, e.pitch, e.zoom);
+      if (e.e === 'tick') stage.push(e.s, e.g);
+      else if (e.e === 'flash') stage.flash(e.pid);
+      else if (e.e === 'boom') stage.boom(e.x, e.y);
       else if (e.e === 'shot') {
         if (!e.caught.length) say(t('snapshot.player.nobody'), 'miss');
         else if (!e.kept) say(t('snapshot.player.discarded', { names: names(e.caught.map((c) => c.pid)) }), 'miss');
         else {
-          say(t('snapshot.player.got', { names: names(e.caught.filter((c) => c.counted).map((c) => c.pid)) }), 'hit');
+          const pts = e.caught.reduce((a, c) => a + c.pts, 0);
+          say(`${t('snapshot.player.got', { names: names(e.caught.filter((c) => c.counted).map((c) => c.pid)) })} +${pts}`, 'hit');
           vibrate([40, 40, 80]);
         }
       } else if (e.e === 'snapped') {
         say(t(e.front ? 'snapshot.player.snappedFront' : 'snapshot.player.snapped', { name: api.player(e.by).name }), 'snapped');
         vibrate([80, 40, 80]);
+        if (dazzledUntil < performance.now()) {
+          dazzledUntil = performance.now() + DAZZLE_MS;
+          dazzle.classList.remove('hidden', 'pop');
+          void dazzle.offsetWidth;
+          dazzle.classList.add('pop');
+        }
+        aiming = false;
       } else if (e.e === 'hit') {
         say(e.by === api.me()?.id ? t('snapshot.player.hitSelf') : t('snapshot.player.hit', { name: api.player(e.by).name }), 'snapped');
         vibrate([200, 60, 200]);
       } else if (e.e === 'trip') {
         say(t(e.kind === 'banana' ? 'snapshot.player.tripBanana' : 'snapshot.player.tripClaymore'), 'snapped');
         vibrate([120, 40, 120]);
+        aiming = false;
       }
     },
     destroy() {
       ctl.stop();
       release();
-      clearInterval(clockLoop);
+      clearInterval(loop);
+      cancelAnimationFrame(raf);
       cancelAnimationFrame(powerRaf);
       if (toastTimer) clearTimeout(toastTimer);
+      stage.destroy();
     },
   };
 }

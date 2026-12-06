@@ -54,6 +54,8 @@ export const TINY_SPEED = 0.6;
 export const TINY_SCALE = 0.5;
 /** no walking, no photos */
 export const STUNNED: readonly Status[] = ['slip', 'trap'];
+/** being photographed dazzles: 3 s without moving or shooting (on top of a status, not one) */
+export const DAZZLE_MS = 3000;
 export const PICKUP_R = 1.1;
 export const BANANA_R = 0.8;
 export const CLAYMORE_R = 1.8;
@@ -584,8 +586,6 @@ export interface SnapSettings {
   duration: number;
   /** seconds the flash needs to charge after a photo */
   cooldown: number;
-  /** the phone shows a viewfinder with the players in front of the camera */
-  viewfinder: boolean;
   /** pickups on the map at all, which ones, and how fast a taken one comes back (s) */
   items: boolean;
   pickups: PickupKind[];
@@ -594,9 +594,9 @@ export interface SnapSettings {
 
 /**
  * A player on the field (tick), in `order`: [x, y, yaw, pitch, moving 0/1, flash ready 0/1,
- * zoom ×10, status code, item code].
+ * zoom ×10, status code, item code, dazzled 0/1].
  */
-export type TickRow = [number, number, number, number, number, number, number, number, number];
+export type TickRow = [number, number, number, number, number, number, number, number, number, number];
 
 /** A grenade in flight: [id, x, y, height above the ground]. */
 export type GrenadeRow = [number, number, number, number];
@@ -643,16 +643,15 @@ export type SnapHostView =
       seed: number;
       endsAt: number;
       order: string[];
-      /** pid → kept photos so far (the points stay secret until the end) */
+      /** pid → kept photos so far */
       kept: Record<string, number>;
+      /** pid → points so far */
+      scores: Record<string, number>;
       /** pid → the players they have photographed at least once */
       album: Record<string, string[]>;
       /** the last photos (newest last) */
       photos: PhotoInfo[];
       pickups: Pickup[];
-      hazards: Hazard[];
-      /** where everybody is (also sent with every tick) */
-      tick: TickRow[];
       done: boolean;
     }
   | {
@@ -677,17 +676,23 @@ export type SnapPlayerView =
   | {
       screen: 'play';
       key: string;
+      /** the own pid, the map and the order of the tick rows */
+      me: string;
+      seed: number;
+      order: string[];
       endsAt: number;
       kept: number;
+      score: number;
       /** server time when the flash is charged again (0: ready) */
       readyAt: number;
       cooldown: number;
       album: string[];
       others: string[];
-      viewfinder: boolean;
       item: Item | null;
       status: Status | null;
       statusUntil: number;
+      pickups: Pickup[];
+      hazards: Hazard[];
       done: boolean;
     }
   | { screen: 'show'; key: string; owner: string; idx: number; count: number; caught: Caught[]; pts: number; paused: string | null; final: boolean; total: number };
@@ -701,18 +706,32 @@ export type SnapMsg =
   | { a: 'stop' };
 
 export type SnapHostEvent =
-  | { e: 'tick'; s: TickRow[]; g: GrenadeRow[] }
   | ({ e: 'photo' } & PhotoInfo)
   | { e: 'pickup'; pid: string; kind: PickupKind; spot: number }
   | { e: 'boom'; x: number; y: number; hits: string[]; respawn: [string, number, number][] }
   | { e: 'trip'; pid: string; kind: 'banana' | 'claymore'; x: number; y: number }
   | { e: 'throw'; pid: string };
 
-/** Viewfinder row: [pid, hx, vy, metres, front 0/1] (only players with a clear line). */
+/** Viewfinder row (bots): [pid, hx, vy, metres, front 0/1] (only players with a clear line). */
 export type ViewRow = [string, number, number, number, number];
 
+/** Who the camera of `m` could get (near the frame, nothing in between) – the bots aim with it. */
+export function viewRows(map: SnapMap, m: Mover, others: Target[]): ViewRow[] {
+  const out: ViewRow[] = [];
+  for (const t of others) {
+    const s = sight(map, m, t, 1.6);
+    if (!s || !s.clear || Math.abs(s.vy) > 3) continue;
+    out.push([t.pid, Math.round(s.hx * 100) / 100, Math.round(s.vy * 100) / 100, Math.round(s.dist), s.front ? 1 : 0]);
+  }
+  return out;
+}
+
 export type SnapPlayerEvent =
-  | { e: 'vf'; v: ViewRow[]; pitch: number; zoom: number }
+  /** where everybody is, 20 times per second */
+  | { e: 'tick'; s: TickRow[]; g: GrenadeRow[] }
+  /** somebody's flash went off / a grenade exploded (every phone shows it in the forest) */
+  | { e: 'flash'; pid: string }
+  | { e: 'boom'; x: number; y: number }
   | { e: 'shot'; caught: Caught[]; kept: boolean }
   | { e: 'snapped'; by: string; front: boolean }
   | { e: 'hit'; by: string }

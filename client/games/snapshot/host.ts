@@ -1,7 +1,7 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, hostIntro, timerBar } from '/js/common/ui.js';
-import { SnapStage, colorOf, groundCanvas, firCanvas, type Runner } from './scene.js';
-import { renderPhoto, type PhotoKit } from './photo.js';
+import { SnapStage, colorOf, type Runner } from './scene.js';
+import { PhotoCam } from './photo3d.js';
 import { iconCanvas } from './icons.js';
 import { buildMap, PICKUP_SPOTS, POINTS, type Caught, type PhotoInfo, type SnapHostEvent, type SnapHostView, type SnapTypes } from '/shared/games/snapshot.js';
 import type { HostApi } from '/js/common/api.js';
@@ -15,7 +15,10 @@ useCss('/games/snapshot/snapshot.css');
 /** how long the points of a photo count up in the slideshow (the server waits 2 s) */
 const RATE_ANIM = 1800;
 
-/** TV of Schnappschuss Spektakel: the forest (PixiJS) and a side bar; at the end the slideshow of the photos. */
+/**
+ * TV of Schnappschuss Spektakel: the map of the forest (no players – they are on the phones) with
+ * what happens, and a side bar with time, points and the latest photos; at the end the slideshow.
+ */
 export function mount(root: HTMLElement, api: Api) {
   return screenRouter<View, Api, SnapHostEvent>(root, api, { intro, field, show }, { cls: 'snapshot', reactions: false });
 }
@@ -45,15 +48,9 @@ function runnersOf(api: Api, order: string[]): Runner[] {
   });
 }
 
-function kitOf(seed: number, runners: Runner[], stage?: SnapStage): PhotoKit {
-  const map = stage?.map ?? buildMap(seed);
-  const byPid = new Map(runners.map((r) => [r.pid, r]));
-  return {
-    map,
-    ground: stage?.ground ?? groundCanvas(map),
-    firs: stage?.firs ?? [0, 1, 2].map(firCanvas),
-    avatar: (pid) => byPid.get(pid) ?? null,
-  };
+/** The offscreen 3D camera that renders the photos. */
+function photoCam(seed: number, runners: Runner[], stage?: SnapStage): PhotoCam {
+  return new PhotoCam({ map: stage?.map ?? buildMap(seed), ground: stage?.ground, avatars: runners });
 }
 
 // ------------------------------------------------------------------ the round
@@ -72,17 +69,17 @@ function field(root: HTMLElement, d: V<'field'>, api: Api) {
   });
   const over = h('div.sn-over.hidden', h('div.sn-over-title', t('snapshot.board.over')));
   stageBox.append(over);
-  root.append(h('div.sn-wrap', stageBox, h('div.sn-side', h('div.sn-time', clock, bar.el), board, h('div.sn-feed-title', '📸 ', h('span.muted', t('snapshot.board.secret'))), feed)));
+  root.append(h('div.sn-wrap', stageBox, h('div.sn-side', h('div.sn-time', clock, bar.el), board, h('div.sn-feed-title', '📸 ', h('span.muted', t('snapshot.board.latest'))), feed)));
 
   const runners = runnersOf(api, d.order);
-  const stage = new SnapStage(stageBox, d.seed, runners, d.tick);
-  const kit = kitOf(d.seed, runners, stage);
+  const stage = new SnapStage(stageBox, d.seed);
+  const cam = photoCam(d.seed, runners, stage);
   let cur = d;
   const shownPhotos = new Set(d.photos.map((p) => p.id));
 
   const drawBoard = (x: V<'field'>) => {
     const others = x.order.length - 1;
-    const rows = [...x.order].sort((a, b) => (x.album[b]?.length || 0) - (x.album[a]?.length || 0));
+    const rows = [...x.order].sort((a, b) => (x.scores[b] || 0) - (x.scores[a] || 0) || (x.kept[b] || 0) - (x.kept[a] || 0));
     clear(board).append(...rows.map((pid) => {
       const p = api.player(pid);
       const got = x.album[pid] || [];
@@ -90,13 +87,14 @@ function field(root: HTMLElement, d: V<'field'>, api: Api) {
         faceEl(p, 28),
         h('div.sn-name', h('div', p.name), h('div.sn-album', x.order.filter((o) => o !== pid).map((o) => h(`span.sn-dot${got.includes(o) ? '.on' : ''}`, { style: { background: got.includes(o) ? api.player(o).color : '' }, title: api.player(o).name })),
           others ? h('span.muted', ` ${got.length}/${others}`) : null)),
-        h('div.sn-pts', String(x.kept[pid] || 0), api.emojiImg('🖼️', 18)));
+        h('div.sn-kept', String(x.kept[pid] || 0), api.emojiImg('🖼️', 16)),
+        h('div.sn-pts', String(x.scores[pid] || 0)));
     }));
   };
 
   const addPhoto = (p: PhotoInfo, animate: boolean) => {
     const by = api.player(p.pid);
-    const pic = renderPhoto(kit, p);
+    const pic = cam.render(p);
     pic.className = 'sn-pic';
     const card = h(`div.sn-photo${animate ? '.slide-up' : ''}${p.kept ? '' : '.discarded'}`,
       h('div.sn-polaroid', pic,
@@ -113,10 +111,7 @@ function field(root: HTMLElement, d: V<'field'>, api: Api) {
     drawBoard(x);
     bar.set(x.done ? null : x.endsAt);
     over.classList.toggle('hidden', !x.done);
-    stage.ready.then(() => {
-      stage.setPickups(x.pickups);
-      stage.setHazards(x.hazards);
-    });
+    stage.ready.then(() => stage.setPickups(x.pickups));
     if (x.done) audio.fadeOutMusic();
   };
   draw(d);
@@ -130,11 +125,10 @@ function field(root: HTMLElement, d: V<'field'>, api: Api) {
   return {
     update: draw,
     onEvent(e: SnapHostEvent) {
-      if (e.e === 'tick') stage.push(e.s, e.g);
-      else if (e.e === 'photo') {
+      if (e.e === 'photo') {
         if (shownPhotos.has(e.id)) return;
         shownPhotos.add(e.id);
-        stage.ready.then(() => stage.flash(e, colorOf(api.player(e.pid).color || '#ffffff')));
+        stage.ready.then(() => stage.snapped(e, colorOf(api.player(e.pid).color || '#ffffff')));
         addPhoto(e, true);
         audio.click();
         audio.pop();
@@ -160,6 +154,7 @@ function field(root: HTMLElement, d: V<'field'>, api: Api) {
       clearInterval(clockLoop);
       bar.stop();
       stage.destroy();
+      cam.destroy();
     },
   };
 }
@@ -173,8 +168,7 @@ function stars(n: number, shown: number): HTMLElement {
 function show(root: HTMLElement, d: V<'show'>, api: Api) {
   const { t, audio, faceEl } = api;
   audio.playMusic('tension');
-  const runners = runnersOf(api, d.order);
-  const kit = kitOf(d.seed, runners);
+  const cam = photoCam(d.seed, runnersOf(api, d.order));
   const pic = document.createElement('canvas');
   pic.className = 'sn-big-pic';
   const head = h('div.sn-show-head');
@@ -254,7 +248,7 @@ function show(root: HTMLElement, d: V<'show'>, api: Api) {
     const by = api.player(p.pid);
     if (x.idx !== shownIdx) {
       shownIdx = x.idx;
-      renderPhoto(kit, p, pic);
+      cam.render(p, pic);
       pic.classList.remove('flash');
       void pic.offsetWidth;
       pic.classList.add('flash');
@@ -277,6 +271,7 @@ function show(root: HTMLElement, d: V<'show'>, api: Api) {
     update: draw,
     destroy() {
       cancelAnimationFrame(anim);
+      cam.destroy();
     },
   };
 }
