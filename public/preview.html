@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PARTYPACK – Preview</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/pixel.css">
+  <link rel="stylesheet" href="/css/host.css">
+  <link rel="stylesheet" href="/css/shared-host.css">
+  <style>
+    /* index page only – the game screens look exactly like on the TV */
+    .preview-index { overflow-y: auto; }
+    .preview-index h2 { color: var(--yellow); margin: 1vh 0 0; }
+    .preview-index ul { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: .5vh; }
+    .preview-index a { color: var(--cyan); }
+    .preview-index .counts a { margin-left: .6em; font-size: .85em; }
+  </style>
+</head>
+<body class="host scanlines preview">
+  <div id="app"></div>
+  <script type="module" src="/js/preview/main.js"></script>
+</body>
+</html>

@@ -38,6 +38,7 @@ test('guest profiles: only in their lobby, never saved, gone when the lobby clos
   // the guest switches away: it can be taken back in this lobby only
   await req('POST', `${srv.P}/api/profile/release`, { cookie });
   await ws.closed;
+  await host.wait((m) => m.t === 'room' && !m.players.some((p: Msg) => p.id === gid && p.online));
   const free = await req('GET', `${srv.P}/api/profiles/free`, { cookie: other });
   assert.ok(free.json.profiles.some((p: Msg) => p.id === gid && p.guest));
   const host2 = await openHost(srv);

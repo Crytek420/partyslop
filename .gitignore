@@ -10,3 +10,4 @@ mounts/config/*
 dist/
 mounts/drawings/
 .claude
+shots/

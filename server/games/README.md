@@ -8,6 +8,7 @@ server/games/<id>/index.ts        game logic (authoritative, runs on the server)
 server/games/<id>/i18n/de.json    texts: name, tagline, settings.*, ach.*, stats.*, …
 client/games/<id>/host.ts         renders the TV screen
 client/games/<id>/player.ts       renders the phone controller
+client/games/<id>/fixtures.ts     sample TV screens for the preview (optional, recommended)
 public/games/<id>/<id>.css        styles (optional)
 ```
 
@@ -155,6 +156,22 @@ higher-res head (for real faces) or a question-mark head (see `client/games/whoa
 
 Styling: the shared pixel CSS (`.panel`, `.btn`, `.chip`, `.card`, pixel fonts) is always loaded.
 Game CSS lives in `public/games/<id>/` and is loaded with `useCss(…)`.
+
+### TV preview & screenshots (`fixtures.ts`)
+
+Working on a TV layout doesn't need a running game: `client/games/<id>/fixtures.ts` exports
+`fixtures: Fixtures<XTypes>` – named host views built for any number of fake players (typed
+against the contract, so they break the build instead of silently going stale) – and the game id
+goes into `PREVIEW_GAMES` in `client/js/preview/main.ts`. Then:
+
+- `/preview.html` lists every fixture; `/preview.html?game=<id>&fixture=<name>&players=8`
+  renders one, exactly as on the TV (reload after a change – `npm run dev` recompiles).
+- `scripts/shoot.sh <id> --players 3,8 --size 16:9,4:3` screenshots every fixture into
+  `shots/<id>/` and fails on page errors (see `scripts/shoot.ts --help`).
+
+A fixture may return several views, applied in order – for screens that animate from the
+previous state (see `showdown` in `client/games/poker/fixtures.ts`), plus `events` to fire.
+Cover the states that stress the layout: min/max players, long texts, everybody out/all-in.
 
 ### Using a rendering engine (e.g. PixiJS)
 

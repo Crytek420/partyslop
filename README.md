@@ -468,6 +468,18 @@ npm test             # build + unit tests + end-to-end tests (real server, simul
 node scripts/bots.ts <CODE> 5
 ```
 
+**TV layouts without playing:** `/preview.html` renders a game's TV screens from sample data
+(`client/games/<id>/fixtures.ts`) for any number of fake players – no lobby, bots or timers.
+`scripts/shoot.sh poker --players 3,8 --size 16:9,4:3` takes screenshots of all of them into
+`shots/` (Docker only: Playwright image, `node_modules` cached in a volume per lockfile, ~20 s
+for 32 shots) and fails on page errors. Details in
+[`server/games/README.md`](server/games/README.md#tv-preview--screenshots-fixturests).
+
+**Which checks for which change:** the full `npm test` takes ~5 min (e2e, one after another).
+While iterating, run what the change can break – `npm run typecheck`, the game's own tests
+(`node --test test/poker.test.ts`), and for TV layouts `scripts/shoot.sh <id>` – and the full
+suite once before pushing.
+
 Server code uses only TypeScript syntax that can simply be erased (no `enum`, `namespace` or
 constructor parameter properties – `erasableSyntaxOnly` enforces it). Server and test imports
 end in `.ts`; browser imports use the URLs they are served at (`/js/common/dom.js`,
@@ -520,7 +532,8 @@ client/            browser code (compiled to dist/web, served as /js/… and /ga
   js/host/         host screen: lobby, podium, stats
   js/player/       start page (HOST / JOIN, host login), phone app: auth, profiles, selfie editor, emote bar
   js/admin/        admin page: lobbies, Discord bot, profiles, version
-  games/<id>/      host.ts + player.ts of each game
+  js/preview/      TV preview (/preview.html): game screens from fixtures, fake players
+  games/<id>/      host.ts + player.ts of each game (+ fixtures.ts: sample TV screens)
 public/            static files: HTML, CSS (incl. games/<id>/*.css), images
 types/             declarations for the untyped bits of packages (qrcode)
 questions/         built-in question sets
@@ -529,7 +542,7 @@ figures/           built-in „Wer bin ich?“ figures
 content/           built-in content of the newer games (one folder per game)
 i18n/              core translations
 test/              node:test unit + e2e tests
-scripts/           bots.ts (simulated players), dev.ts (npm run dev)
+scripts/           bots.ts (simulated players), dev.ts (npm run dev), shoot.ts/.sh (TV screenshots)
 ```
 
 ### Adding a game
