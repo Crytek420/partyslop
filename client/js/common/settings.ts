@@ -64,6 +64,7 @@ export function settingsForm<E extends HTMLElement>(el: E, gid: string, schema: 
           h('div.box'),
           o.icon ? emojiImg(o.icon, 28) : null,
           h('div.set-title', o.label, h('small', o.desc || '')),
+          o.nsfw ? h('span.chip.nsfw', { title: t('lobby.nsfwSet') }, '18+') : null,
           o.custom ? h('span.chip.custom', t('lobby.custom')) : null,
           o.errors ? h('span.chip.error', { title: t('lobby.fileErrors', { n: o.errors }) }, '!') : null,
           o.badge ? h('span.chip', { title: o.badgeTitle || '' }, o.badge) : o.count != null ? h('span.chip', String(o.count)) : null));

@@ -190,7 +190,7 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     const i = Number(msg.i);
     const d = this.duels[i];
     if (!d || !d.authors.includes(pid) || this.answers[i][pid] !== undefined) return;
-    const text = playerText(msg.text, MAX_ANSWER);
+    const text = playerText(msg.text, MAX_ANSWER, this.ctx.sfw);
     if (!text) return;
     this.answers[i][pid] = text;
     this.ctx.stat(pid, 'answers');

@@ -167,6 +167,8 @@ export interface ModeratorHost {
   /** for the usage log: lobby code and the VIP (id + name) */
   lobby(): string;
   vip(): { id: string; name: string } | null;
+  /** SFW lobby: no swearing, nothing suggestive (default: SFW) */
+  sfw?(): boolean;
 }
 
 /** One lobby's moderator: decides when to speak and does it. */
@@ -250,7 +252,7 @@ export class RoomModerator {
     try {
       const image = ev.image ? await ev.image() : undefined;
       const r = await svc.llm!.comment({
-        system: systemPrompt(prefs, this.host.gameName(), this.host.gameId(), { delivery: !!svc.tts }),
+        system: systemPrompt(prefs, this.host.gameName(), this.host.gameId(), { delivery: !!svc.tts, sfw: this.host.sfw?.() ?? true }),
         user: userPrompt(ev, this.history),
         image,
       });

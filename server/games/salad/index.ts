@@ -230,7 +230,7 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     this.questions = pickFresh<Line>(sets, needQ, ctx.content(), { field: 'questions' });
     if (this.questions.length < needQ) throw gameError('salad.errors.noQuestions');
     const needIce = n * this.totalRounds;
-    this.icebreakers = pickFresh<Line>(loadIcebreakerSets(ctx.config.icebreakerDir), needIce, ctx.content('salad-ice'), { field: 'icebreakers' });
+    this.icebreakers = pickFresh<Line>(loadIcebreakerSets(ctx.config.icebreakerDir).filter((x) => !(ctx.sfw && x.nsfw)), needIce, ctx.content('salad-ice'), { field: 'icebreakers' });
     // few icebreakers: reuse them (other players, other answers)
     if (!this.icebreakers.length) throw gameError('salad.errors.noQuestions');
     while (this.icebreakers.length < needIce) this.icebreakers.push(...this.icebreakers.slice(0, needIce - this.icebreakers.length));
@@ -297,7 +297,7 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     const i = Number(msg.i);
     const d = this.ice[i];
     if (!d || !d.authors.includes(pid) || this.sentences[i][pid] !== undefined) return;
-    const text = playerText(msg.text, MAX_SENTENCE);
+    const text = playerText(msg.text, MAX_SENTENCE, this.ctx.sfw);
     if (wordCount(text) < MIN_WORDS) {
       this.ctx.playerEvent(pid, { e: 'short', minWords: MIN_WORDS });
       return;

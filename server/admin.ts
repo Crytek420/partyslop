@@ -94,6 +94,13 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
       return sendJson(res, 200, { ok: true });
     }
 
+    // limit a VIP's lobbies to SFW (no 18+ switch in their lobby)
+    if (p === '/api/admin/sfw' && m === 'POST') {
+      const body = await readJson(req);
+      if (!rooms.setSfwOnly(String(body.id || ''), !!body.on)) return sendJson(res, 404, { error: 'not_found' });
+      return sendJson(res, 200, { ok: true });
+    }
+
     const prof = p.match(/^\/api\/admin\/profiles\/([\w-]+)$/);
     if (prof && m === 'DELETE') {
       if (!rooms.deleteProfile(prof[1])) return sendJson(res, 404, { error: 'not_found' });

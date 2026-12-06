@@ -5,6 +5,7 @@
 #   @titel:        Name der Kategorie (sonst Dateiname)
 #   @beschreibung: kurzer Text
 #   @icon:         ein Emoji
+#   @nsfw:         ja = ab 18 (wird in jugendfreien SFW-Lobbys ausgeblendet; gilt für alle Inhalte)
 #
 # Jede weitere Zeile ist eine Frage:
 #   Frage | Antwort | Einheit (optional) | Info / Fun-Fact (optional) | Hinweis 1 | Hinweis 2

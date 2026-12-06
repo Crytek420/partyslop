@@ -147,6 +147,8 @@ export interface Item extends ItemAnchors {
    * priced by TIER_PRICE. Animated items are at least rare.
    */
   tier?: Tier;
+  /** adult item (18+): hidden in SFW lobbies and taken off when its wearer joins one */
+  nsfw?: boolean;
 }
 
 /** Folder names of custom items (in CONTENT_DIR/shop/) */

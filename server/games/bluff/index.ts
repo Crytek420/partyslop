@@ -191,7 +191,7 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
 
   onLie(pid: string, msg: Extract<BluffMsg, { a: 'lie' }>) {
     if (this.lies.has(pid)) return;
-    const text = playerText(msg.text, MAX_LIE);
+    const text = playerText(msg.text, MAX_LIE, this.ctx.sfw);
     if (!text) return;
     if (isTruth(text, this.q)) {
       // you can't lie with the truth – but you know it, which deserves a badge

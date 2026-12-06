@@ -70,6 +70,8 @@ export interface AdminProfile extends PublicProfile {
   hosting: string[];
   /** content tracking of the lobbies this VIP hosted (null: nothing tracked yet) */
   content: AdminContent | null;
+  /** VIPs: their lobbies are always SFW (no 18+ switch) */
+  sfwOnly: boolean;
 }
 
 /** Content tracking of one VIP on the admin page. */
@@ -321,6 +323,8 @@ export interface SettingOption {
   errors?: number;
   badge?: string;
   badgeTitle?: string;
+  /** adult content: not offered in SFW lobbies (shown with an 18+ mark otherwise) */
+  nsfw?: boolean;
 }
 
 export type SchemaField =
@@ -450,6 +454,10 @@ export interface HostRoomMsg {
   discord?: { hidden: boolean };
   /** phones may create new profiles in this lobby (otherwise only existing profiles and guests) */
   newProfiles: boolean;
+  /** SFW lobby: no 18+ content (sets, shop items), masked swear words, a tame moderator */
+  sfw: boolean;
+  /** the admin limited the VIP to SFW: no 18+ switch */
+  sfwLocked: boolean;
   /** the AI moderator (only when the server has an API key, see server/moderator/) */
   moderator?: ModeratorInfo;
   /** the running game is paused by the host / can be paused at all */
@@ -510,7 +518,7 @@ export interface PlayerRoomMsg {
   /** the running game is paused by the host */
   paused: boolean;
   /** VIP phones: what the TV lobby shows (remote control) */
-  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean }; newProfiles: boolean; pausable: boolean };
+  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean }; newProfiles: boolean; pausable: boolean; sfw: boolean; sfwLocked: boolean };
 }
 
 export interface GameEventMsg<D = unknown> {
@@ -592,6 +600,8 @@ export type HostToServer =
   | { t: 'discord'; hidden: boolean }
   /** allow or forbid creating new profiles in this lobby (guests are always possible) */
   | { t: 'newProfiles'; on: boolean }
+  /** SFW lobby on/off (ignored when the VIP is limited to SFW) */
+  | { t: 'sfw'; on: boolean }
   /** AI moderator: change the settings of the VIP (stored) / say something to try it out */
   | { t: 'moderator'; prefs: Partial<ModeratorPrefs> }
   | { t: 'moderatorTest' }

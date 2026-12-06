@@ -4,7 +4,7 @@ import { loadFigureSets, pickFigures, matchesFigure, nameMask, maskView } from '
 import { FaceCache } from './faces.ts';
 import { shuffle } from '../../util.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, type Picked } from '../../content.ts';
+import { gameError, setOption, type Picked } from '../../content.ts';
 import type { Figure } from './figures.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
@@ -373,15 +373,7 @@ const whoami: GameDef<WhoAmISettings, WhoAmITypes> = {
       {
         key: 'sets',
         type: 'multi',
-        options: sets.map((s) => ({
-          value: s.id,
-          label: s.title,
-          icon: s.icon,
-          desc: s.description,
-          count: s.figures.length,
-          custom: s.custom,
-          errors: s.errors.length,
-        })),
+        options: sets.map((s) => setOption(s, s.figures.length)),
         default: sets.filter((s) => !s.custom).map((s) => s.id),
       },
     ];

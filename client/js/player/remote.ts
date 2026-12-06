@@ -29,6 +29,8 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
   let lastPhase: string | null = null;
   let lastGame: string | null = null;
   let lastPaused = false;
+  /** the lobby's SFW mode the cached settings belong to (18+ sets come and go) */
+  let lastSfw: boolean | null = null;
 
   function close() {
     sheet?.remove();
@@ -94,10 +96,14 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       const newProfiles = h(`button.btn.small${remote.newProfiles ? '.selected' : '.ghost'}`, {
         onclick: () => vip({ t: 'newProfiles', on: !remote.newProfiles }),
       }, emojiImg('🆕', 18), t('lobby.newProfiles'), remote.newProfiles ? ' ✓' : ' ✕');
+      // 18+ content (default) or SFW – not for VIPs the admin limited to SFW
+      const adult = remote.sfwLocked ? null : h(`button.btn.small${remote.sfw ? '.ghost' : '.selected'}`, {
+        onclick: () => vip({ t: 'sfw', on: !remote.sfw }),
+      }, emojiImg('🔞', 18), t('lobby.adult'), remote.sfw ? ' ✕' : ' ✓');
       // append() skips the missing parts (the DOM's own append would print "null")
       append(body, [
         h('div.remote-code', h('span.muted', t('lobby.code')), h('b', remote.code),
-          h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode')), discord, newProfiles),
+          h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode')), discord, newProfiles, adult),
         h('h3', t('lobby.chooseGame')), games, teamMode, teamTools,
         h('h3', t('lobby.settings')), form, startBtn,
         confirmBtn('btn.block.red', t('lobby.close'), () => vip({ t: 'closeLobby' }))]);
@@ -124,6 +130,13 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
     /** room message arrived */
     onRoom() {
       const r = room();
+      if (r?.vip && lastSfw !== null && r.vip.sfw !== lastSfw) {
+        // the 18+ sets come or go: fetch the settings again
+        for (const k of Object.keys(schemas)) delete schemas[k];
+        for (const k of Object.keys(values)) delete values[k];
+        lastGame = null;
+      }
+      if (r?.vip) lastSfw = r.vip.sfw;
       if (!sheet) return;
       if (!r?.vip) return close();
       if (r.phase !== lastPhase || r.selectedGame !== lastGame || r.paused !== lastPaused || r.phase === 'lobby') render();

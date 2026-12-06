@@ -51,6 +51,10 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   }, emojiImg('📣', 20));
   // AI moderator (only when the server has an API key): its settings
   const modBtn = h('button.btn.small.icon.hidden', { title: t('moderator.title'), 'aria-label': t('moderator.title'), onclick: () => openMod() }, emojiImg('🎙️', 20));
+  // 🔞 on (cyan): 18+ content allowed (default) – off (crossed out): SFW lobby. Hidden for VIPs the admin limited to SFW.
+  const sfwBtn = h('button.btn.small.icon.sfw-btn.hidden', {
+    onclick: () => { audio.click(); if (room && !room.sfwLocked) api.send({ t: 'sfw', on: !room.sfw }); },
+  }, emojiImg('🔞', 20));
   const manageBtn = h('button.btn.ghost.small.icon', { title: t('lobby.manage'), 'aria-label': t('lobby.manage'), onclick: () => openManage() }, emojiImg('👥', 20));
   // closes this lobby: all phones are sent back to the code entry
   const closeBtn = confirmBtn('btn.red.small.icon', '✕', () => api.send({ t: 'closeLobby' }));
@@ -66,7 +70,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       h('div.code-label', t('lobby.code')),
       codeEl,
       warnEl,
-      h('div.row.wrap', newCodeBtn, copyBtn, discordBtn, modBtn, manageBtn, closeBtn)));
+      h('div.row.wrap', newCodeBtn, copyBtn, discordBtn, modBtn, sfwBtn, manageBtn, closeBtn)));
 
   // ------------------------------------------------------------ right: players (or teams)
   const playersGrid = h('div.players-grid');
@@ -397,6 +401,13 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       discordBtn.classList.toggle('cyan', !!r.discord && !r.discord.hidden);
       discordBtn.title = t(r.discord?.hidden ? 'lobby.discordOff' : 'lobby.discordOn');
       discordBtn.setAttribute('aria-label', discordBtn.title);
+      sfwBtn.classList.toggle('hidden', r.sfwLocked);
+      sfwBtn.classList.toggle('cyan', !r.sfw);
+      sfwBtn.classList.toggle('ghost', r.sfw);
+      sfwBtn.classList.toggle('off', r.sfw);
+      sfwBtn.title = t(r.sfw ? 'lobby.sfwOn' : 'lobby.sfwOff');
+      sfwBtn.setAttribute('aria-label', sfwBtn.title);
+      sfwBtn.setAttribute('aria-pressed', String(!r.sfw));
       modBtn.classList.toggle('hidden', !r.moderator);
       modBtn.classList.toggle('cyan', !!r.moderator?.prefs.on);
       modBtn.classList.toggle('ghost', !r.moderator?.prefs.on);
@@ -417,7 +428,14 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       schemas[m.gameId] = m.schema;
       if (values[m.gameId]) {
         const v = values[m.gameId];
-        for (const f of m.schema) if (v[f.key] === undefined && f.type !== 'info') v[f.key] = f.default;
+        for (const f of m.schema) {
+          if (v[f.key] === undefined && f.type !== 'info') v[f.key] = f.default;
+          // options can disappear (SFW lobby: no 18+ sets)
+          if (f.type === 'multi' && Array.isArray(v[f.key])) {
+            const kept = (v[f.key] as string[]).filter((x) => f.options.some((o) => o.value === x));
+            v[f.key] = kept.length ? kept : f.default;
+          }
+        }
       } else values[m.gameId] = initialValues(m.schema, m.values);
       if (room?.selectedGame === m.gameId) renderSettings();
     },

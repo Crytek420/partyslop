@@ -1,0 +1,37 @@
+# Wortverbot: Begriff | verbotene Wörter (Komma getrennt, 3–6 Stück)
+# Ab 18: nur in Lobbys ohne SFW-Modus
+@titel: Ab 18: Schlüpfrig
+@beschreibung: Liebe, Laster und alles, was rot werden lässt
+@icon: 🔞
+@reihenfolge: 900
+@nsfw: ja
+Kondom | Verhütung, Gummi, Sex, Schutz, Apotheke
+Vibrator | Spielzeug, Sex, Batterie, Frau, summen
+Striptease | ausziehen, tanzen, Stange, nackt, Musik
+Knutschfleck | Hals, saugen, küssen, Fleck, rot
+Quickie | schnell, Sex, kurz, Zeit, zwischendurch
+One-Night-Stand | Nacht, Fremder, Sex, einmal, Morgen
+Swingerclub | Paare, tauschen, Sex, Club, Partner
+Sexshop | Laden, kaufen, Spielzeug, Beate Uhse, Erotik
+Handschellen | Polizei, fesseln, Metall, Schlüssel, Bett
+Dessous | Unterwäsche, Spitze, sexy, BH, Frau
+Kamasutra | Stellungen, Buch, Indien, Sex, Liebe
+Walk of Shame | Morgen, nach Hause, Kleidung, Nacht, peinlich
+Sexting | Handy, Nachricht, Nacktbild, schicken, Chat
+Filmriss | erinnern, Alkohol, betrunken, vergessen, Nacht
+Saufspiel | trinken, Alkohol, Party, Regeln, Bier
+Bierbong | Trichter, Schlauch, trinken, Bier, schnell
+Flaschendrehen | Flasche, drehen, küssen, Spiel, Kreis
+Wasserbett | Bett, schaukeln, Wasser, Matratze, wackeln
+Nacktbadestrand | FKK, nackt, Strand, baden, Sonne
+Pole Dance | Stange, tanzen, Strip, Sport, drehen
+Sugar Daddy | reich, alt, Geld, jung, Freundin
+Booty Call | Anruf, Nacht, Sex, spät, Handy
+Kuschelrock | Musik, Kuscheln, Balladen, CD, romantisch
+Rotlichtviertel | Reeperbahn, Bordell, Prostitution, rot, Lampe
+Morgenlatte | Morgen, Mann, aufwachen, steif, Penis
+Strapse | Strümpfe, Halter, Dessous, Bein, sexy
+Lapdance | Schoß, tanzen, Stripclub, Stuhl, sexy
+Liebeskugeln | Spielzeug, Kugeln, Frau, Beckenboden, Sex
+Erotikroman | Buch, Shades of Grey, lesen, Sex, Liebe
+Speed-Dating | Minuten, Date, schnell, Single, Tisch

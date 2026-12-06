@@ -151,6 +151,7 @@ export class Media {
   /**
    * Custom shop items: PNG/JPG files in <content>/shop/<hut|brille|umhang|schuhe>/ are scaled
    * down (nearest neighbour, pixel look) to the slot's maximum size and cached in cache/items.
+   * Files in a sub folder "ab18" (or "nsfw") are adult items: hidden in SFW lobbies.
    * Returns [{ id, slot, name, url, price, unlock }].
    */
   async prepareItems() {
@@ -179,7 +180,9 @@ export class Media {
           if (backFile) await scaled(backFile).png().toFile(backPath);
           else if (slot === 'glasses') await sharp({ create: { width: 1, height: 1, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).png().toFile(backPath);
           else await scaled(file).flop().png().toFile(backPath);
-          items.push({ id, slot, name: name.replace(/[_-]+/g, ' '), url: `/media/items/${id}.png`, price: ITEM_PRICE, unlock: null, custom: true });
+          // a sub folder "ab18" / "nsfw" marks adult items (hidden in SFW lobbies)
+          const nsfw = path.relative(dir, path.dirname(file)).split(path.sep).some((d) => /^(ab ?18|nsfw|18\+?)$/i.test(d));
+          items.push({ id, slot, name: name.replace(/[_-]+/g, ' '), url: `/media/items/${id}.png`, price: ITEM_PRICE, unlock: null, custom: true, ...(nsfw ? { nsfw: true } : {}) });
         } catch (e) {
           console.warn(`[media] Shop-Bild übersprungen: ${file} (${(e as Error).message})`);
         }

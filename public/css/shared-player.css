@@ -31,6 +31,7 @@
 .sets-grid .set-title small { display: none; }
 .setting-info { color: var(--muted); font-size: .9em; }
 .chip.custom { background: var(--purple); }
+.chip.nsfw { background: var(--red); }
 .chip.error { background: var(--red); }
 
 /* -------------------------------------------------------------- shared game widgets */

@@ -2,7 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadSets, pickQuestions, type Question, type QuestionFile } from './questions.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, type Picked, type SetSource } from '../../content.ts';
+import { gameError, setOption, type Picked, type SetSource } from '../../content.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
@@ -373,15 +373,7 @@ const quiz: GameDef<QuizSettings, QuizTypes> = {
       {
         key: 'sets',
         type: 'multi',
-        options: sets.map((s) => ({
-          value: s.id,
-          label: s.title,
-          icon: s.icon,
-          desc: s.description,
-          count: s.questions.length,
-          custom: s.custom,
-          errors: s.errors.length,
-        })),
+        options: sets.map((s) => setOption(s, s.questions.length)),
         default: sets.filter((s) => !s.custom).map((s) => s.id),
       },
     ];

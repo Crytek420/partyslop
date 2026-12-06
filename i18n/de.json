@@ -94,7 +94,11 @@
     "newProfiles": "Neue Profile",
     "newProfilesOn": "Handys dürfen neue Profile anlegen.",
     "newProfilesOff": "Neue Profile gesperrt: nur vorhandene Profile und Gäste.",
-    "guest": "Gast"
+    "guest": "Gast",
+    "sfwOff": "Ab 18: alle Inhalte, Outfits und Wörter erlaubt – antippen für jugendfrei (SFW)",
+    "sfwOn": "Jugendfrei (SFW): keine 18+-Kategorien und -Outfits, Schimpfwörter werden zensiert – antippen für ab 18",
+    "adult": "Ab 18",
+    "nsfwSet": "Ab 18 – in jugendfreien Lobbys ausgeblendet"
   },
   "admin": {
     "title": "Admin",
@@ -124,6 +128,9 @@
     "delete": "Löschen",
     "vipMake": "VIP",
     "vipRemove": "VIP entfernen",
+    "sfwOnly": "Nur jugendfrei",
+    "sfwAllowed": "Ab 18 erlaubt",
+    "sfwOnlyHint": "Nur jugendfrei: Die Lobbys dieses VIPs sind immer SFW (keine 18+-Kategorien und -Outfits, Schimpfwörter zensiert) – der 🔞-Schalter fehlt dort. Antippen zum Umschalten.",
     "pin": "PIN",
     "badPin": "Die PIN muss aus 4 bis 8 Ziffern bestehen.",
     "vipHint": "Nur VIPs können auf der Startseite eine Lobby hosten (HOST). Auf dem Handy steuern sie das Spiel als Fernbedienung. VIP-Profile sind durch eine PIN geschützt.",

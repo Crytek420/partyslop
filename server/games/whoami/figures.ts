@@ -1,6 +1,6 @@
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { loadTextSets, pickFresh, type ParseError } from '../../content.ts';
+import { isYes, loadTextSets, pickFresh, type ParseError } from '../../content.ts';
 import type { ContentTrack } from '../../tracking.ts';
 import { norm, similarity } from '../songs/match.ts';
 
@@ -28,6 +28,8 @@ export interface FigureFile {
   description: string;
   icon: string;
   order: number;
+  /** adult set (`@nsfw: ja`): hidden in SFW lobbies */
+  nsfw?: boolean;
   figures: Figure[];
   errors: ParseError[];
 }
@@ -121,6 +123,7 @@ export function parseFigureFile(text: string, fallbackTitle = 'Figuren'): Figure
     description: meta.beschreibung || meta.description || '',
     icon: meta.icon || '❓',
     order: Number(meta.reihenfolge || meta.order) || 100,
+    nsfw: isYes(meta.nsfw ?? meta.ab18),
     figures,
     errors,
   };

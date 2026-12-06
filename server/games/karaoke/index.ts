@@ -1,6 +1,6 @@
 import { shuffle } from '../../util.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, freshFirst } from '../../content.ts';
+import { gameError, freshFirst, setOption } from '../../content.ts';
 import { loadSongSets, audioUrl, type KaraokeSong } from './library.ts';
 import { linesBetween, pickWindow, splitForDuet } from './ultrastar.ts';
 import { TOLERANCE, bestOffset, cleanFrames, duetRounds, rateLine, scoreTrack } from './scoring.ts';
@@ -475,7 +475,7 @@ const karaoke: GameDef<KaraokeSettings, KaraokeTypes> = {
     fields.push({
       key: 'sets',
       type: 'multi',
-      options: sets.map((s) => ({ value: s.id, label: s.title, icon: s.icon, desc: s.description, count: s.songs.length, custom: s.custom, errors: s.errors.length })),
+      options: sets.map((s) => setOption(s, s.songs.length)),
       default: sets.map((s) => s.id),
     });
     return fields;

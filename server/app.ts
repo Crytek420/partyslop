@@ -428,19 +428,21 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
   }
 
   // ------------------------------------------------------------ accessory shop & titles
-  if (p === '/api/shop' && m === 'GET') return sendJson(res, 200, shop.listing(prof));
+  // SFW lobbies hide adult items completely
+  const sfw = { sfw: !!lobby?.sfw };
+  if (p === '/api/shop' && m === 'GET') return sendJson(res, 200, shop.listing(prof, sfw));
 
   if (p === '/api/shop/buy' && m === 'POST') {
     const body = await readJson(req);
     const err = shop.buy(prof, body.id);
     if (err) return sendJson(res, err === 'not_found' ? 404 : 409, { error: err });
     store.save();
-    return sendJson(res, 200, { profile: room.publicProfile(prof), shop: shop.listing(prof) });
+    return sendJson(res, 200, { profile: room.publicProfile(prof), shop: shop.listing(prof, sfw) });
   }
 
   if (p === '/api/profile/equip' && m === 'POST') {
     const body = await readJson(req);
-    const err = shop.equip(prof, String(body.slot || ''), body.id === null || body.id === undefined ? null : String(body.id));
+    const err = shop.equip(prof, String(body.slot || ''), body.id === null || body.id === undefined ? null : String(body.id), sfw);
     if (err) return sendJson(res, err === 'locked' ? 403 : 400, { error: err });
     store.save();
     room.profileChanged(prof.id);

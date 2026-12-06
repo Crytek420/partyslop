@@ -4,7 +4,7 @@ import { loadSets, pickQuestions, type Question } from '../quiz/questions.ts';
 import { RoundGame } from '../base.ts';
 import { PokerTable, type Seat } from './engine.ts';
 import { hintsFor } from './hints.ts';
-import { gameError, type Picked } from '../../content.ts';
+import { gameError, setOption, type Picked } from '../../content.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { RankingInput } from '../../../shared/protocol.ts';
@@ -436,7 +436,7 @@ const poker: GameDef<PokerSettings, PokerTypes> = {
       {
         key: 'sets',
         type: 'multi',
-        options: sets.map((s) => ({ value: s.id, label: s.title, icon: s.icon, desc: s.description, count: s.questions.length, custom: s.custom, errors: s.errors.length })),
+        options: sets.map((s) => setOption(s, s.questions.length)),
         default: sets.filter((s) => !s.custom).map((s) => s.id),
       },
     ];

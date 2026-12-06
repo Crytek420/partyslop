@@ -145,6 +145,7 @@ export class RoomManager {
       lobby: this.roomOf(p.id)?.code ?? null,
       hosting: [...this.rooms.values()].filter((r) => r.owner === p.id).map((r) => r.code),
       content: this.adminContent(p.id),
+      sfwOnly: !!p.sfwOnly,
     }));
   }
 
@@ -214,6 +215,21 @@ export class RoomManager {
     // the ⭐ shows in every lobby list (also offline players), the VIP phone gets its remote
     for (const r of this.rooms.values()) r.broadcastRoom();
     return 'ok';
+  }
+
+  /** The admin limits a VIP to SFW lobbies (or lifts it): their open lobbies follow at once. */
+  setSfwOnly(id: string, on: boolean): boolean {
+    const p = this.deps.store.profile(id);
+    if (!p || p.guest) return false;
+    if (on) p.sfwOnly = true;
+    else delete p.sfwOnly;
+    this.deps.store.save();
+    for (const r of this.rooms.values()) {
+      if (r.owner !== id) continue;
+      r.enforceSfw();
+      r.broadcastRoom();
+    }
+    return true;
   }
 
   // ------------------------------------------------------------ idle detection

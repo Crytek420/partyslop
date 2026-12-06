@@ -57,6 +57,8 @@ export interface Profile {
   guest?: boolean;
   /** VIPs: how the AI moderator of their lobbies behaves (server/moderator/) */
   moderator?: ModeratorPrefs;
+  /** VIPs: the admin limited their lobbies to SFW (no 18+ switch, see Room.sfw) */
+  sfwOnly?: boolean;
 }
 
 export interface Device {
@@ -216,6 +218,11 @@ export interface GameCtx<G = {}> {
   gameId: string;
   t: Translate;
   config: Config;
+  /**
+   * The lobby is SFW (family friendly): no 18+ content, offensive words in player texts are
+   * masked (playerText(…, ctx.sfw)). Read it when needed – the host may switch it in the lobby.
+   */
+  readonly sfw: boolean;
   music?: MusicLibrary;
   disposed: boolean;
   participants(): string[];

@@ -125,7 +125,12 @@ function renderDiscord(d: AdminDiscord | null) {
 /** VIP: a PIN protects the profile; VIPs host lobbies and remote-control the game from their phone. */
 function vipControls(p: AdminProfile) {
   if (p.vip) {
-    return h('div.row.vip-ctl', h('span.chip.vip', emojiImg('⭐', 14), 'VIP'),
+    // SFW only: the VIP's lobbies are always family friendly (no 🔞 switch in their lobby)
+    const sfw = h(`button.btn.small${p.sfwOnly ? '.cyan' : '.ghost'}`, {
+      title: t('admin.sfwOnlyHint'),
+      onclick: () => setSfwOnly(p.id, !p.sfwOnly),
+    }, emojiImg(p.sfwOnly ? '🧸' : '🔞', 14), ` ${t(p.sfwOnly ? 'admin.sfwOnly' : 'admin.sfwAllowed')}`);
+    return h('div.row.vip-ctl', h('span.chip.vip', emojiImg('⭐', 14), 'VIP'), sfw,
       confirmBtn('btn.ghost.small', t('admin.vipRemove'), () => setVip(p.id, null)));
   }
   const pin = h('input.input.pin-input', { inputmode: 'numeric', maxlength: '8', placeholder: t('admin.pin'), autocomplete: 'off' });
@@ -149,6 +154,12 @@ function vipControls(p: AdminProfile) {
 async function setVip(id: string, pin: string | null) {
   const r = await call('POST', '/api/admin/vip', { id, pin });
   if (!r.ok) toast(t(r.error === 'bad_pin' ? 'admin.badPin' : 'admin.error'), { cls: 'err' });
+  refresh();
+}
+
+async function setSfwOnly(id: string, on: boolean) {
+  const r = await call('POST', '/api/admin/sfw', { id, on });
+  if (!r.ok) toast(t('admin.error'), { cls: 'err' });
   refresh();
 }
 

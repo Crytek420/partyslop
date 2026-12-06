@@ -341,7 +341,8 @@ your own party.
 
 ## Content files of the newer games
 
-All are UTF-8 text files with `# comments`, `@titel:`/`@beschreibung:`/`@icon:` headers and one
+All are UTF-8 text files with `# comments`, `@titel:`/`@beschreibung:`/`@icon:` headers (plus
+`@nsfw: ja` for 18+ sets, see [18+ and SFW lobbies](#18-and-sfw-lobbies)) and one
 entry per line, fields separated by `|`. Put them into a sub folder of `/content`; they are
 rescanned whenever the lobby shows the game. Examples: [`mounts/content/`](mounts/content).
 
@@ -490,6 +491,24 @@ everybody Schatzi"); the settings are stored per VIP. *Probe-Spruch* tries it ou
 - The key never leaves the server; phones get nothing from the moderator. Demo games stay silent.
 - **Privacy:** what the moderator comments on goes to the AI provider – player names, guesses and
   answers, Kritzeln drawings. Switch it off per VIP (🎙️ → *Aus*) or leave the key unset.
+
+## 18+ and SFW lobbies
+
+Lobbies are **18+ by default**: every category, every shop item, uncensored player texts and an AI
+moderator that may swear. The 🔞 button in the TV lobby (or *Ab 18* on the VIP remote) switches a
+lobby to **SFW** (crossed-out 🔞):
+
+- categories marked `@nsfw: ja` (built-in *Ab 18* sets of Schätzomat/Quiz Poker, Pointen Duell,
+  Wortverbot, Kritzeln, Wortsalat – and your own files with that header) are hidden in the game
+  settings; in 18+ lobbies they carry a red **18+** chip,
+- 18+ shop items are hidden completely; whoever wears one when they join (or when the lobby
+  switches to SFW) has it taken off,
+- offensive words in player answers are masked with ★ (18+ lobbies don't censor anything),
+- the AI moderator keeps it clean (no swear words, nothing suggestive).
+
+On the admin page, **Ab 18 erlaubt / Nur jugendfrei** next to a VIP limits that VIP's lobbies to
+SFW – they don't get the 🔞 switch. Own shop items become 18+ when they are in a sub folder `ab18/`
+(e.g. `/content/shop/kleidung/ab18/`).
 
 ## VIP remote control
 

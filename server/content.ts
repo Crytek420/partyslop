@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { shuffle } from './util.ts';
 import { ContentTrack } from './tracking.ts';
-import type { SchemaField } from '../shared/protocol.ts';
+import type { SchemaField, SettingOption } from '../shared/protocol.ts';
 
 export type Meta = Record<string, string>;
 export interface ParseError {
@@ -17,6 +17,8 @@ export interface SetMeta {
   description: string;
   icon: string;
   order: number;
+  /** adult content (`@nsfw: ja`): hidden in SFW lobbies (Room.sfw) */
+  nsfw?: boolean;
   meta: Meta;
 }
 
@@ -61,6 +63,9 @@ export function listTxt(dir: string | null | undefined): string[] {
 
 export const contentKey = (s: unknown) => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 12);
 
+/** "ja", "yes", "true", "1" … (metadata flags) */
+export const isYes = (v: unknown) => /^(ja|j|yes|y|true|1|an|on|x)$/i.test(String(v ?? '').trim());
+
 /** Common set header fields from the @metadata. */
 export function setMeta(meta: Meta, fallbackTitle: string): SetMeta {
   return {
@@ -68,6 +73,7 @@ export function setMeta(meta: Meta, fallbackTitle: string): SetMeta {
     description: meta.beschreibung || meta.description || '',
     icon: meta.icon || '❓',
     order: Number(meta.reihenfolge || meta.order) || 100,
+    nsfw: isYes(meta.nsfw ?? meta.ab18),
     meta,
   };
 }
@@ -172,21 +178,27 @@ export function rememberUsed(data: { recent?: string[] }, keys: string[], max = 
   data.recent = [...(data.recent || []).filter((k) => !used.has(k)), ...keys].slice(-max);
 }
 
+/** One set as an option of a "sets" multi-select (adult sets are marked: SFW lobbies drop them, see Room.sfwSchema). */
+export function setOption(s: Parsed & SetSource & { nsfw?: boolean }, count: number): SettingOption {
+  return {
+    value: s.id,
+    label: s.title,
+    icon: s.icon,
+    desc: s.description,
+    count,
+    custom: s.custom,
+    errors: s.errors.length,
+    ...(s.nsfw ? { nsfw: true } : {}),
+  };
+}
+
 /** The usual "sets" multi-select setting. */
-export function setsField(sets: (Parsed & SetSource & Record<string, any>)[], { field = 'items', key = 'sets' } = {}): SchemaField {
+export function setsField(sets: (Parsed & SetSource & Record<string, any>)[], { field = 'items', key = 'sets', all = false } = {}): SchemaField {
   return {
     key,
     type: 'multi',
-    options: sets.map((s) => ({
-      value: s.id,
-      label: s.title,
-      icon: s.icon,
-      desc: s.description,
-      count: s[field].length,
-      custom: s.custom,
-      errors: s.errors.length,
-    })),
-    default: sets.filter((s) => !s.custom).map((s) => s.id),
+    options: sets.map((s) => setOption(s, s[field].length)),
+    default: sets.filter((s) => all || !s.custom).map((s) => s.id),
   };
 }
 

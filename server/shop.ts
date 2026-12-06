@@ -104,37 +104,53 @@ export class Shop {
     return a ? { key, text: a.name, icon: a.icon } : null;
   }
 
-  /** Equipped items that still exist and may be used. */
-  equipOf(profile: Profile): Partial<Record<Slot, string>> {
+  /** Equipped items that still exist and may be used (`sfw`: without adult items). */
+  equipOf(profile: Profile, { sfw = false } = {}): Partial<Record<Slot, string>> {
     const out: Partial<Record<Slot, string>> = {};
     for (const slot of SLOTS) {
       const id = profile.equip?.[slot];
       const it = id && this.item(id);
-      if (it && it.slot === slot && this.canUse(profile, it)) out[slot] = id;
+      if (it && it.slot === slot && this.canUse(profile, it) && !(sfw && it.nsfw)) out[slot] = id;
     }
     return out;
   }
 
-  /** The shop as seen by a profile. */
-  listing(profile: Profile): ShopListing {
+  isNsfw(id: unknown): boolean {
+    return typeof id === 'string' && !!this.item(id)?.nsfw;
+  }
+
+  /** Takes off every adult item (a SFW lobby). Returns whether something changed. */
+  stripNsfw(profile: Profile): boolean {
+    let changed = false;
+    for (const slot of SLOTS) {
+      if (this.isNsfw(profile.equip?.[slot])) {
+        delete profile.equip![slot];
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  /** The shop as seen by a profile (`sfw`: adult items are hidden completely). */
+  listing(profile: Profile, { sfw = false } = {}): ShopListing {
     return {
       slots: SLOTS,
       gold: profile.gold || 0,
-      items: this.items().map((it) => {
+      items: this.items().filter((it) => !(sfw && it.nsfw)).map((it) => {
         const lock = this.lockOf(profile, it);
         const kind = kindOf(it);
         // achievement rewards stay a secret ("?") until they are unlocked
         const hidden = kind === 'achievement' && !!lock;
         return { ...it, name: hidden ? '' : it.name, lock, kind, owned: kind !== 'gold' || this.owns(profile, it), hidden };
       }),
-      equip: this.equipOf(profile),
+      equip: this.equipOf(profile, { sfw }),
       titles: this.titles(profile),
       title: this.titleOf(profile)?.key || null,
     };
   }
 
-  /** Equip (id) or take off (null) an item. Returns an error code or null. */
-  equip(profile: Profile, slot: unknown, id: unknown): string | null {
+  /** Equip (id) or take off (null) an item (`sfw`: no adult items). Returns an error code or null. */
+  equip(profile: Profile, slot: unknown, id: unknown, { sfw = false } = {}): string | null {
     if (!isSlot(slot)) return 'bad_slot';
     profile.equip ??= {};
     if (id === null) {
@@ -142,7 +158,7 @@ export class Shop {
       return null;
     }
     const it = this.item(String(id));
-    if (!it || it.slot !== slot) return 'not_found';
+    if (!it || it.slot !== slot || (sfw && it.nsfw)) return 'not_found';
     if (!this.canUse(profile, it)) return 'locked';
     profile.equip[slot] = it.id;
     return null;

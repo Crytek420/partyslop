@@ -328,7 +328,7 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
 
   onGuess(pid: string, raw: unknown, audience: boolean) {
     if (this.phase !== 'draw' || this.guessed.has(pid) || this.audGuessed.has(pid)) return;
-    const text = playerText(raw, MAX_GUESS);
+    const text = playerText(raw, MAX_GUESS, this.ctx.sfw);
     if (!text) return;
     const w = this.word!;
     const right = [w.word, ...w.alt].some((a) => sameAnswer(text, a, 0.88));

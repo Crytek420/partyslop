@@ -1,6 +1,6 @@
 /**
- * Shared helpers for typed player text: cleaning, a small profanity filter (words are masked,
- * the host can additionally censor answers on the TV) and forgiving comparisons.
+ * Shared helpers for typed player text: cleaning, a small profanity filter (words are masked in
+ * SFW lobbies; the host can additionally censor answers on the TV) and forgiving comparisons.
  */
 
 // Deliberately short lists of clearly offensive words (German + English). Masked, not rejected.
@@ -34,8 +34,11 @@ export function cleanText(s: unknown, max = 80): string {
     .slice(0, max).join('').trim();
 }
 
-/** Cleaned and filtered player text (what games should store and show). */
-export const playerText = (s: unknown, max = 80): string => maskProfanity(cleanText(s, max));
+/**
+ * Cleaned player text (what games should store and show). Offensive words are only masked when
+ * `censor` is set – games pass `ctx.sfw`: SFW lobbies are filtered, 18+ lobbies are not.
+ */
+export const playerText = (s: unknown, max = 80, censor = true): string => (censor ? maskProfanity(cleanText(s, max)) : cleanText(s, max));
 
 /** Normalized form for comparisons: folded, punctuation removed, articles dropped. */
 export function norm(s: unknown): string {

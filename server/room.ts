@@ -31,7 +31,7 @@ type PlayerOut = Unstamped<ServerToPlayer>;
 const IN_DOCKER = fs.existsSync('/.dockerenv');
 
 /** Host commands a VIP may send from their phone. */
-const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'pause', 'resume', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord', 'newProfiles']);
+const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'pause', 'resume', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord', 'newProfiles', 'sfw']);
 /** Remote commands that only the TV can execute (sound toggles). */
 const REMOTE_ONLY = new Set<string>(['music', 'sfx']);
 
@@ -107,6 +107,8 @@ export class Room {
   discordHidden = true;
   /** phones may create new profiles here (the VIP can lock it for big parties: existing profiles and guests only) */
   newProfiles = true;
+  /** the host switched the lobby to SFW (🔞 in the lobby; 18+ is the default) – see `sfw` */
+  sfwChosen = false;
   /** guest profiles of this lobby (Store.transient, removed when the lobby closes) */
   guests = new Set<string>();
   /** pid → motion sensors of the phone (reported by the phone, see client/js/common/motion.ts) */
@@ -146,6 +148,7 @@ export class Room {
         gameId: () => room.gameId,
         gameName: () => (room.gameId ? room.d.i18n.t(`${room.gameId}.name`) : room.d.i18n.t('moderator.lobby')),
         send: (msg) => room.toHosts({ t: 'mod', id: ++room.modSeq, ...msg }),
+        sfw: () => room.sfw,
         alive: () => room.manager?.rooms.get(room.code) === room,
         lobby: () => room.code,
         vip: () => {
@@ -155,6 +158,51 @@ export class Room {
       });
     }
     return this.modInst;
+  }
+
+  // ------------------------------------------------------------------ SFW / 18+
+
+  /** The admin limited the VIP hosting this lobby to SFW: always SFW, no switch. */
+  get sfwLocked(): boolean {
+    return !!this.d.store.profile(this.owner)?.sfwOnly;
+  }
+
+  /**
+   * SFW lobby: adult content sets and shop items are hidden (worn ones are taken off), offensive
+   * words in player texts are masked and the AI moderator keeps it clean.
+   */
+  get sfw(): boolean {
+    return this.sfwChosen || this.sfwLocked;
+  }
+
+  /** SFW: takes the adult items off everybody here (stored – they put them on again themselves). */
+  enforceSfw(): boolean {
+    const shop = this.d.shop;
+    if (!this.sfw || !shop) return false;
+    let changed = false;
+    for (const pid of new Set([...this.socks.keys(), ...this.participants])) {
+      const p = this.d.store.profile(pid);
+      if (p && shop.stripNsfw(p)) changed = true;
+    }
+    if (changed) this.d.store.save();
+    return changed;
+  }
+
+  /** The settings of a game as this lobby offers them: SFW drops the 18+ options (content sets). */
+  sfwSchema(schema: SchemaField[]): SchemaField[] {
+    if (!this.sfw) return schema;
+    return schema.map((f) => {
+      if (f.type === 'multi') {
+        const options = f.options.filter((o) => !o.nsfw);
+        const ok = new Set(options.map((o) => o.value));
+        return { ...f, options, default: f.default.filter((v) => ok.has(v)) };
+      }
+      if (f.type === 'select') {
+        const options = f.options.filter((o) => !o.nsfw);
+        return { ...f, options, default: options.some((o) => o.value === f.default) ? f.default : options[0]?.value ?? f.default };
+      }
+      return f;
+    });
   }
 
   /** The moderator settings of the VIP hosting this lobby. */
@@ -252,7 +300,7 @@ export class Room {
       avatar: p.image ? `/media/avatars/${p.id}.png?v=${p.image}` : null,
       // selfies for emotions (optional, see FACE_EMOTIONS) – the avatar falls back to `avatar`
       faces: Object.fromEntries(Object.entries(p.faces || {}).filter(([, v]) => v).map(([e, v]) => [e, `/media/avatars/${p.id}-${e}.png?v=${v}`])),
-      equip: this.d.shop ? this.d.shop.equipOf(p) : {},
+      equip: this.d.shop ? this.d.shop.equipOf(p, { sfw: this.sfw }) : {},
       title: this.d.shop ? this.d.shop.titleOf(p) : null,
       build: p.build || 'normal',
       vip: !!p.vip,
@@ -370,6 +418,8 @@ export class Room {
       emotes: this.d.media.emotes,
       discord: this.discordInfo(),
       newProfiles: this.newProfiles,
+      sfw: this.sfw,
+      sfwLocked: this.sfwLocked,
       moderator: this.mod ? this.d.moderator!.info(this.modPrefs(), (id) => this.d.i18n.t(`moderator.moods.${id}`)) : undefined,
       paused: this.pausedAt !== null,
       pausable: this.canPause(),
@@ -383,7 +433,7 @@ export class Room {
       paused: this.pausedAt !== null,
     };
     // the VIP remote control needs what the TV lobby shows
-    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause() };
+    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause(), sfw: this.sfw, sfwLocked: this.sfwLocked };
     return msg;
   }
 
@@ -451,6 +501,9 @@ export class Room {
     if (fresh && !back) this.toHosts({ t: 'joined', pid });
     if (fresh) {
       this.grantRetroactive(pid);
+      // SFW lobby: adult items come off when you join
+      const p = this.d.store.profile(pid);
+      if (this.sfw && p && this.d.shop?.stripNsfw(p)) this.d.store.save();
     }
     this.broadcastRoom();
     this.send(ws, { t: 'view', view: this.playerView(pid) });
@@ -630,8 +683,8 @@ export class Room {
       case 'settings': {
         const g = games.get(msg.gameId);
         if (!g) return;
-        const schema = await g.settingsSchema(this.d);
-        this.send(ws, { t: 'settings', gameId: g.id, schema, values: this.lastSettings[g.id] || null });
+        const schema = this.sfwSchema(await g.settingsSchema(this.d));
+        this.send(ws, { t: 'settings', gameId: g.id, schema, values: this.lastSettings[g.id] ? this.normalizeSettings(schema, this.lastSettings[g.id]) : null });
         break;
       }
       case 'select':
@@ -721,6 +774,15 @@ export class Room {
       case 'newProfiles':
         this.newProfiles = !!msg.on;
         this.broadcastRoom();
+        break;
+      case 'sfw':
+        // a VIP the admin limited to SFW has no switch
+        if (this.sfwLocked) return;
+        this.sfwChosen = !!msg.on;
+        this.enforceSfw();
+        this.broadcastRoom();
+        // open settings screens reload (the 18+ sets come and go)
+        this.toHosts({ t: 'settingsChanged', gameId: this.selectedGame });
         break;
       case 'moderator': {
         const vip = store.profile(this.owner);
@@ -902,6 +964,9 @@ export class Room {
       gameId,
       t: i18n.t,
       config: this.d.config,
+      get sfw() {
+        return room.sfw;
+      },
       music: this.d.music,
       disposed: false,
       participants: () => [...room.participants],
@@ -1035,7 +1100,7 @@ export class Room {
       this.send(ws, { t: 'error', key: 'errors.notEnoughPlayers', params: { n: def.minPlayers } });
       return;
     }
-    const schema = await def.settingsSchema(this.d);
+    const schema = this.sfwSchema(await def.settingsSchema(this.d));
     const settings = this.normalizeSettings(schema, raw);
     this.lastSettings[gameId] = settings;
     this.disposeGame();

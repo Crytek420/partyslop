@@ -1,0 +1,32 @@
+# Wortsalat: eine Frage pro Zeile
+# Ab 18: nur in Lobbys ohne SFW-Modus
+@titel: Ab 18: Bettgeflüster
+@beschreibung: Fragen, die man nicht vor den Eltern beantwortet
+@icon: 🔞
+@reihenfolge: 900
+@nsfw: ja
+Was war das Peinlichste bei deinem ersten Mal?
+Was flüsterst du deinem Date ins Ohr?
+Was steht in deinem Tinder-Profil?
+Warum riecht dein Zimmer so komisch?
+Was hast du gestern Nacht noch gemacht?
+Wie erklärst du den Knutschfleck deiner Mutter?
+Was ist dein schmutzigstes Geheimnis?
+Warum liegen Handschellen in deinem Nachttisch?
+Was sagst du, wenn deine Eltern plötzlich ins Zimmer kommen?
+Was schreibst du deinem Ex um drei Uhr nachts?
+Was war der schlechteste Anmachspruch, den du je gehört hast?
+Warum bist du heute Morgen nicht in deinem eigenen Bett aufgewacht?
+Was ist auf dem Video, das niemand sehen darf?
+Was hast du im Swingerclub gelernt?
+Was war das Verrückteste, das du betrunken getan hast?
+Was ist dein Safeword?
+Was wünschst du dir für die Hochzeitsnacht?
+Was hast du beim Junggesellenabschied angestellt?
+Warum hat dich die Polizei nach der Party nach Hause gebracht?
+Was hat dein Date gesagt, als es dich nackt gesehen hat?
+Was ist die beste Ausrede, um nach dem One-Night-Stand zu gehen?
+Was machst du, wenn die Nachbarn sich über die Geräusche beschweren?
+Was steht in deinem geheimen Tagebuch?
+Was war das Teuerste, das du je in einem Sexshop gekauft hast?
+Warum musstest du dich beim Firmenfest entschuldigen?

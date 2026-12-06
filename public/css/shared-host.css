@@ -99,3 +99,10 @@
 
 /* sound hint after skipping PRESS START (browsers need one key press for audio) */
 .sound-hint { position: fixed; left: 50%; bottom: 2vh; transform: translateX(-50%); z-index: 450; animation: blink 1.6s steps(2) infinite; }
+
+/* 🔞 switch in the lobby: crossed out while the lobby is SFW */
+.sfw-btn { position: relative; }
+.sfw-btn.off::after {
+  content: ''; position: absolute; left: 18%; right: 18%; top: 50%;
+  border-top: calc(var(--px) * 1.5) solid var(--red); transform: rotate(-45deg); pointer-events: none;
+}

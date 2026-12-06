@@ -261,7 +261,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     if (!tg || !Number.isInteger(i)) return;
     const bt = this.battles[tg.b];
     if (!bt.topic.slots[i] || bt.words[tg.t][i] !== undefined) return;
-    const text = playerText(msg.text, MAX_WORD);
+    const text = playerText(msg.text, MAX_WORD, this.ctx.sfw);
     if (!/\p{L}/u.test(text)) return;
     bt.words[tg.t][i] = text;
     bt.wordBy[tg.t][i] = pid;
@@ -324,7 +324,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     if (!s || !Number.isInteger(i)) return;
     const bt = this.battles[s.b];
     if (!bt.topic.slots[i] || bt.punches[s.r][i] !== undefined) return;
-    const text = playerText(msg.text, MAX_BAR);
+    const text = playerText(msg.text, MAX_BAR, this.ctx.sfw);
     if (!/\p{L}/u.test(text)) return;
     bt.punches[s.r][i] = text;
     this.ctx.stat(pid, 'bars');

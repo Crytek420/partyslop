@@ -1,0 +1,24 @@
+# Ab 18: nur in Lobbys ohne SFW-Modus (@nsfw: ja blendet die Kategorie in jugendfreien Lobbys aus)
+# Format: Frage | Antwort | Einheit | Info | Hinweis 1 | Hinweis 2
+@titel: Ab 18: Liebe, Lust & Laster
+@beschreibung: Sex, Alkohol und andere Sünden – nur für Erwachsene
+@icon: 🔞
+@reihenfolge: 900
+@nsfw: ja
+
+In welchem Jahr kam die Antibabypille in der Bundesrepublik auf den Markt? | 1961 | | Das Präparat hieß Anovlar und wurde anfangs nur verheirateten Frauen verschrieben. | Im selben Jahr wurde in Berlin die Mauer gebaut. | Anfang der 60er.
+In welchem Jahr wurde Viagra in den USA zugelassen? | 1998 | | Eigentlich wurde der Wirkstoff Sildenafil gegen Bluthochdruck und Angina pectoris getestet. | Ende der 90er – im selben Jahr wurde Google gegründet. | Das Jahr der Fußball-WM in Frankreich.
+In welchem Jahr eröffnete Beate Uhse in Flensburg den ersten Sexshop der Welt? | 1962 | | Er hieß „Fachgeschäft für Ehehygiene“. | Kurz nachdem die Pille auf den Markt kam. | Im Jahr der Kubakrise.
+In welchem Jahr erschien die erste Ausgabe des Playboy? | 1953 | | Auf dem Titel: Marilyn Monroe. Hugh Hefner hatte nicht einmal ein Datum aufgedruckt, weil er nicht wusste, ob es eine zweite Ausgabe geben würde. | Anfang der 50er. | Im Jahr der Krönung von Elisabeth II.
+In welchem Jahr kam der Pornofilm „Deep Throat“ in die Kinos? | 1972 | | Er lief in ganz normalen Kinos und wurde zum Kultphänomen – der Watergate-Informant bekam seinen Spitznamen von ihm. | Anfang der 70er. | Im Jahr der Olympischen Spiele in München.
+In welchem Jahr trat in Deutschland das Prostitutionsgesetz in Kraft, das Sexarbeit nicht mehr als sittenwidrig einstuft? | 2002 | | Seitdem können Sexarbeiterinnen ihren Lohn einklagen und sich sozialversichern. | Im selben Jahr kam das Euro-Bargeld. | Anfang der 2000er.
+Wie viele Minuten dauert Sex (vom Eindringen bis zum Höhepunkt) laut einer internationalen Studie im Durchschnitt? | 5,4 | Minuten | Eine Studie mit 500 Paaren und Stoppuhr (2005) ergab im Median 5,4 Minuten – die Spanne reichte von 33 Sekunden bis 44 Minuten. | Etwas länger als ein typischer Popsong. | Weniger als zehn Minuten.
+Wie viele Kilokalorien verbrannten Männer in einer kanadischen Studie im Schnitt bei einem Schäferstündchen (rund 25 Minuten)? | 101 | kcal | Frauen verbrannten im Schnitt 69 kcal – beim Joggen auf dem Laufband in der gleichen Zeit waren es deutlich mehr. | Etwa so viel wie in einer Banane. | Dreistellig, aber knapp.
+Wie viele Zentimeter misst ein erigierter Penis laut einer großen Metaanalyse von 2015 im Durchschnitt? | 13,1 | cm | Ausgewertet wurden Messungen von über 15.000 Männern – Selbstauskünfte zählten nicht. | Kürzer als ein Kugelschreiber. | Zwischen 10 und 15 cm.
+Wie viele Nervenenden hat die Klitoris laut der lange zitierten Lehrbuchzahl ungefähr? | 8000 | Nervenenden | Eine neuere Zählung (2022) kam sogar auf über 10.000. | Die Zahl ist vierstellig. | Weniger als die über 10.000 der neueren Zählung.
+Wie viele Millionen Liter Bier wurden auf dem Oktoberfest 2023 ungefähr ausgeschenkt? | 7 | Mio. Liter | Rund 7 Millionen Maß bei etwa 7,2 Millionen Besuchern – fast eine Maß pro Kopf. | Etwa eine Maß pro Besucher – und es kamen mehrere Millionen Besucher. | Einstellig in Millionen.
+Wie viele Liter Bier trinkt ein Mensch in Deutschland ungefähr pro Jahr? | 88 | Liter | Der Wert sinkt seit Jahren – 1980 waren es noch rund 145 Liter. | Mehr als ein Liter pro Woche. | Weniger als hundert Liter.
+Wie viel Prozent Alkohol hat Jägermeister? | 35 | % | Der Kräuterlikör aus Wolfenbüttel enthält 56 Kräuter, Blüten, Wurzeln und Früchte. | Weniger als Wodka (meist 40 %). | Mehr als ein Drittel.
+Wie viele Kalorien hat ein Liter Pils ungefähr? | 430 | kcal | Etwa so viel wie eine kleine Mahlzeit – der Alkohol macht den Großteil der Kalorien aus. | Etwas weniger als eine ganze Tafel Schokolade. | Zwischen 300 und 500.
+Ab wie viel Promille gilt man in Deutschland als Autofahrer absolut fahruntüchtig? | 1,1 | Promille | Ab 0,5 Promille ist es eine Ordnungswidrigkeit, ab dem Grenzwert für absolute Fahruntüchtigkeit eine Straftat – auch ohne Ausfallerscheinungen. | Mehr als die 0,5-Promille-Grenze. | Knapp über einem Promille.
+Wie viele Gramm reiner Alkohol stecken in einem halben Liter Bier mit 5 Prozent? | 20 | g | 500 ml × 5 % = 25 ml Alkohol, und ein Milliliter Alkohol wiegt etwa 0,8 Gramm. | Weniger Gramm als Milliliter Alkohol, denn Alkohol ist leichter als Wasser. | Zweistellig.
