@@ -19,7 +19,10 @@
 .pk-q-unit { color: var(--cyan); font-size: 1.3rem; }
 
 /* the table: a wooden rail round green felt with a betting line, seen from above */
-.pk-table { position: relative; flex: 1; min-height: 0; margin: 2.5vh 5vw 4vh; }
+/* below the question: the hints on the left, the table in the middle (host.ts moves it right if they'd overlap) */
+.pk-main { position: relative; flex: 1; min-height: 0; display: flex; }
+.pk-table { position: relative; flex: 1; min-width: 0; margin: 2.5vh 15.5vw 4vh; }
+.pk-hints { position: absolute; left: 0; top: .4vh; width: 14vw; display: flex; flex-direction: column; align-items: flex-start; gap: 1.6vh; z-index: 4; }
 .pk-rail {
   position: absolute;
   inset: 1% 3%;
@@ -85,6 +88,12 @@
 .pk-card-title { font-family: var(--title); font-size: .6rem; color: #b8233a; }
 .pk-card-body { font-size: 1.15rem; line-height: 1.05; overflow: hidden; flex: 1; min-height: 0; overflow-wrap: anywhere; hyphens: auto; }
 .pk-card.answer .pk-card-front { background: var(--yellow); }
+/* hint cards: lying open beside the table, as tall as their text, left-aligned */
+.pk-card.pk-hint { width: 100%; height: auto; perspective: none; }
+.pk-card.pk-hint > div { position: relative; inset: auto; }
+.pk-hint .pk-card-back { min-height: 6vh; align-items: flex-start; padding: 0 .8vw; }
+.pk-hint .pk-card-front { padding: .8vh .7vw 1vh; gap: .6vh; }
+.pk-hint .pk-card-body { flex: none; max-height: 24vh; font-size: 1.2rem; line-height: 1.1; text-align: left; }
 .pk-card.answer .pk-card-body { font-family: var(--title); font-size: 1rem; line-height: 1.4; }
 .pk-pot { display: flex; align-items: flex-end; gap: .8vw; padding: .6vh 1vw; }
 .pk-pot > div:last-child { background: rgba(13, 8, 32, .55); padding: .5vh .7vw; box-shadow: 0 0 0 calc(var(--px) * .5) rgba(255, 236, 170, .25); }

@@ -91,28 +91,34 @@ function table(root: HTMLElement, first: TableData, api: Api) {
   const qSet = h('div.chip.set');
   const qUnit = h('div.pk-q-unit');
   const felt = h('div.pk-felt', h('div.pk-felt-line'));
-  const tableEl = h('div.pk-table', h('div.pk-rail'), felt);
+  const rail = h('div.pk-rail');
+  const tableEl = h('div.pk-table', rail, felt);
+  // the hints lie open on the left, below the question; the table keeps the middle for the pot
+  const hintsEl = h('div.pk-hints');
+  const mainEl = h('div.pk-main', hintsEl, tableEl);
   const status = h('div.pk-status');
   const statusBar = h('div.pk-status-fill');
   root.append(
     h('div.pk-header', handEl, blindsEl, nextBlindsEl),
     h('div.panel.pk-question', h('div.row', qSet, qUnit), qText),
-    tableEl,
+    mainEl,
     h('div.pk-status-row', status, h('div.pk-status-bar', statusBar)));
 
-  // --- community "cards": hint 1, hint 2, answer
+  // --- community "cards": hint 1, hint 2 (left of the table), answer (on the felt)
   const cards = [0, 1, 2].map((i) => {
+    const base = i < 2 ? 'pk-card pk-hint' : 'pk-card';
     const label = i < 2 ? t('poker.hint', { n: i + 1 }) : t('poker.answer');
     const title = h('div.pk-card-title', label);
     const body = h('div.pk-card-body');
     // the backs say what is coming: "Tipp 1", "Tipp 2", "Antwort"
-    const el = h('div.pk-card.down', h('div.pk-card-back', h('span', label)), h('div.pk-card-front', title, body));
-    return { el, body, up: false };
+    const el = h(`div.${base} down`, h('div.pk-card-back', h('span', label)), h('div.pk-card-front', title, body));
+    return { el, body, base, up: false };
   });
+  hintsEl.append(cards[0].el, cards[1].el);
   const potNum = h('div.pk-pot-num');
   const potChips = h('div.pk-pot-chips');
   const potEl = h('div.pk-pot', potChips, h('div', h('div.pk-pot-label', t('poker.pot')), potNum));
-  const centre = h('div.pk-centre', h('div.pk-cards', cards.map((c) => c.el)), potEl);
+  const centre = h('div.pk-centre', h('div.pk-cards', cards[2].el), potEl);
   felt.append(centre);
   const banner = h('div.pk-banner.hidden');
   // flying chips (bets, pot collection, winnings)
@@ -193,6 +199,41 @@ function table(root: HTMLElement, first: TableData, api: Api) {
     return { pid: s.pid, el, chips, stack, tags, guess, timer, bubble, betEl, face, lastBet: 0, shown: null };
   });
 
+  /** Do the hints on the left touch the table (the rail's ellipse or a seat)? */
+  function hintsOverlap() {
+    const gap = innerWidth * 0.008;
+    const r = hintsEl.getBoundingClientRect();
+    const left = r.left - gap, right = r.right + gap, top = r.top - gap, bottom = r.bottom + gap;
+    const e = rail.getBoundingClientRect();
+    const rx = e.width / 2, ry = e.height / 2, cx = e.left + rx, cy = e.top + ry;
+    // closest point of the hint box to the ellipse's centre, in coordinates where the ellipse is the unit circle
+    const nx = (Math.min(Math.max(cx, left), right) - cx) / rx;
+    const ny = (Math.min(Math.max(cy, top), bottom) - cy) / ry;
+    if (rx && ry && nx * nx + ny * ny < 1) return true;
+    return seats.some(({ el }) => {
+      const b = el.getBoundingClientRect();
+      return b.left < right && b.right > left && b.top < bottom && b.bottom > top;
+    });
+  }
+
+  /** The table stays centred (the 16:9 layout leaves room for the hints); only if they would overlap does it move right. */
+  function placeTable() {
+    tableEl.style.marginLeft = tableEl.style.marginRight = '';
+    const w = mainEl.clientWidth;
+    if (!w || !hintsEl.offsetHeight) return;
+    const m = parseFloat(getComputedStyle(tableEl).marginLeft);
+    const step = Math.max(4, w * 0.005);
+    for (let dx = step; dx <= w * 0.35 && hintsOverlap(); dx += step) {
+      // first use up the margin on the right, then the table gets narrower
+      tableEl.style.marginLeft = `${m + dx}px`;
+      tableEl.style.marginRight = `${Math.max(w * 0.01, m - dx)}px`;
+    }
+  }
+  // re-place when the screen changes size or a hint is turned up (the hint column grows)
+  const ro = new ResizeObserver(() => placeTable());
+  ro.observe(mainEl);
+  ro.observe(hintsEl);
+
   let data: TableData = first;
   let raf = 0;
   let lastLogKey: string | null = null;
@@ -231,11 +272,11 @@ function table(root: HTMLElement, first: TableData, api: Api) {
       const up = text != null;
       if (newHand) {
         c.up = false;
-        c.el.className = 'pk-card down';
+        c.el.className = `${c.base} down`;
       }
       if (text != null && !c.up) {
         c.body.textContent = text;
-        c.el.className = `pk-card up flip${i === 2 ? ' answer' : ''}`;
+        c.el.className = `${c.base} up flip${i === 2 ? ' answer' : ''}`;
         // hand-written hints can be a full sentence – shrink the text until it fits the card
         c.body.style.fontSize = '';
         for (let k = 0; k < 8 && c.body.scrollHeight > c.body.clientHeight + 1; k++) {
@@ -429,6 +470,7 @@ function table(root: HTMLElement, first: TableData, api: Api) {
     },
     destroy() {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       for (const tmr of bubbleTimers.values()) clearTimeout(tmr);
       audio.setIntensity(0);
     },
