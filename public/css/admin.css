@@ -19,15 +19,30 @@ body.admin #app { max-width: 1100px; margin: 0 auto; padding: 16px; display: fle
 .admin-players { display: flex; flex-wrap: wrap; gap: 4px 10px; }
 .admin-player.off { color: var(--muted); text-decoration: line-through; }
 
-.profile-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 2px solid var(--panel2); flex-wrap: wrap; }
-.profile-row .pname { flex: 1; min-width: 8em; font-size: 1.2rem; }
+/* one profile: face | name + status | actions, the content panel below name and actions */
+.profile-row {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px;
+  align-items: center; padding: 10px 0; border-bottom: 2px solid var(--panel2);
+}
+.profile-row:last-child { border-bottom: 0; }
+.profile-face { grid-row: 1; grid-column: 1; display: flex; }
+.profile-info { grid-row: 1; grid-column: 2; min-width: 0; }
+.profile-row .pname { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; overflow-wrap: anywhere; }
+.profile-meta { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: .9rem; }
+.profile-actions { grid-row: 1; grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+.profile-actions .btn { white-space: nowrap; }
+.profile-actions > .btn.red { margin-left: 10px; }
 .dot { width: .7em; height: .7em; display: inline-block; background: var(--muted); margin-right: .3em; }
 .dot.on { background: var(--green); }
-.vip-ctl { gap: 6px; }
+.vip-ctl { gap: 6px; flex-wrap: wrap; }
 .pin-input { width: 6em; font-size: 1rem; padding: calc(var(--px) * 2); }
-.chip.vip { background: var(--yellow); color: var(--line); font-family: var(--title); font-size: .55rem; }
+.chip.vip { background: var(--yellow); color: var(--line); font-family: var(--title); font-size: .5rem; padding: 2px 6px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .profile-actions { grid-row: 2; grid-column: 2 / -1; justify-content: flex-start; }
+  .profile-actions > .btn.red { margin-left: 0; }
+}
 
-.admin-content { flex-basis: 100%; margin: 2px 0 4px 52px; }
+.admin-content { grid-column: 2 / -1; margin: 2px 0 0; font-size: .9rem; }
 .admin-content summary { cursor: pointer; }
 .admin-content-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; flex-wrap: wrap; }
 .admin-content-game { min-width: 9em; }
@@ -35,7 +50,6 @@ body.admin #app { max-width: 1100px; margin: 0 auto; padding: 16px; display: fle
 .admin-bar > div { height: 100%; background: var(--yellow); }
 .admin-content-num { min-width: 7em; }
 .admin-content-foot { gap: 12px; margin-top: 4px; }
-@media (max-width: 600px) { .admin-content { margin-left: 0; } }
 
 /* Discord bot panel */
 .admin-discord { display: flex; flex-direction: column; gap: 8px; }

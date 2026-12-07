@@ -130,7 +130,7 @@ function vipControls(p: AdminProfile) {
       title: t('admin.sfwOnlyHint'),
       onclick: () => setSfwOnly(p.id, !p.sfwOnly),
     }, emojiImg(p.sfwOnly ? '🧸' : '🔞', 14), ` ${t(p.sfwOnly ? 'admin.sfwOnly' : 'admin.sfwAllowed')}`);
-    return h('div.row.vip-ctl', h('span.chip.vip', emojiImg('⭐', 14), 'VIP'), sfw,
+    return h('div.row.vip-ctl', sfw,
       confirmBtn('btn.ghost.small', t('admin.vipRemove'), () => setVip(p.id, null)));
   }
   const pin = h('input.input.pin-input', { inputmode: 'numeric', maxlength: '8', placeholder: t('admin.pin'), autocomplete: 'off' });
@@ -203,17 +203,22 @@ function renderProfiles(list: AdminProfile[]) {
   const sorted = [...list].sort((a, b) => Number(!!b.vip) - Number(!!a.vip) || a.name.localeCompare(b.name));
   for (const p of sorted) {
     const where = [p.lobby ? t('admin.inLobby', { code: p.lobby }) : null, p.hosting.length ? t('admin.hosting', { codes: p.hosting.join(', ') }) : null].filter(Boolean).join(' · ');
-    el.append(h('div.profile-row',
-      faceEl(p, 40),
-      h('div.pname', p.name),
-      h('div', h('span', { class: `dot${p.online ? ' on' : ''}` }), p.online ? t('admin.online') : t('admin.offline'), where ? h('span.muted', ` · ${where}`) : ''),
-      h('div.muted', t('admin.games', { n: p.gamesPlayed })),
-      vipControls(p),
-      confirmBtn('btn.red.small', t('admin.delete'), async () => {
-        const r = await call('DELETE', `/api/admin/profiles/${encodeURIComponent(p.id)}`);
-        if (!r.ok) toast(t('admin.error'), { cls: 'err' });
-        refresh();
-      }),
+    // grid: face | name + status line | actions; the content panel sits under name and actions
+    el.append(h(`div.profile-row${p.vip ? '.is-vip' : ''}`,
+      h('div.profile-face', faceEl(p, 40)),
+      h('div.profile-info',
+        h('div.pname', p.name, p.vip ? h('span.chip.vip', emojiImg('⭐', 12), 'VIP') : ''),
+        h('div.profile-meta',
+          h('span', h('span', { class: `dot${p.online ? ' on' : ''}` }), p.online ? t('admin.online') : t('admin.offline')),
+          h('span.muted', t('admin.games', { n: p.gamesPlayed })),
+          where ? h('span.muted', where) : '')),
+      h('div.profile-actions',
+        vipControls(p),
+        confirmBtn('btn.red.small', t('admin.delete'), async () => {
+          const r = await call('DELETE', `/api/admin/profiles/${encodeURIComponent(p.id)}`);
+          if (!r.ok) toast(t('admin.error'), { cls: 'err' });
+          refresh();
+        })),
       p.vip || p.content ? contentPanel(p, p.content) : ''));
   }
 }
