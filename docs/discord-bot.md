@@ -2,7 +2,9 @@
 
 Optional: a bot that posts every open lobby as a live card to your Discord channels – the host,
 the selected or running game, a picture of everyone in the lobby (selfie or color tile + name)
-and a **Lobby beitreten** button with the same link as the QR code. The card updates when players
+and two buttons: **Lobby beitreten** (the same link as the QR code) and **TV-Bild ansehen**, which
+opens the read-only TV view (`/tv/<CODE>`) so remote players can watch the game on their own
+screen – the host doesn't have to share the TV screen on Discord. The card updates when players
 come and go or a game starts, and is deleted when the lobby closes.
 
 ## Setup

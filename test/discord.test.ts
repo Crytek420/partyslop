@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { buildCard, countComponents, escapeMd, joinLink, type LobbySnapshot, type SnapPlayer } from '../server/discord/card.ts';
+import { buildCard, countComponents, escapeMd, joinLink, tvLink, type LobbySnapshot, type SnapPlayer } from '../server/discord/card.ts';
 import { renderRoster, rosterSize, imageName, woffToSfnt, TILE } from '../server/discord/roster.ts';
 import { LobbyPoster, type DiscordTransport, type OutMessage } from '../server/discord/bot.ts';
 import { clientIdFromToken, inviteUrl } from '../server/discord/index.ts';
@@ -48,6 +48,8 @@ test('card: join link button, game line, ≤ 40 components even with 24 players'
   const json = texts(card.components);
   assert.match(json, /"style":5,"label":"discord\.join","emoji":\{"name":"🎮"\},"url":"https:\/\/party\.example\.com\/join\/ABCDE"/);
   assert.match(json, /discord\.join"/);
+  assert.equal(tvLink(s), 'https://party.example.com/tv/ABCDE');
+  assert.match(json, /"style":5,"label":"discord\.watch","emoji":\{"name":"📺"\},"url":"https:\/\/party\.example\.com\/tv\/ABCDE"/);
   assert.match(json, /attachment:\/\/roster\.png/);
   assert.match(json, /discord\.selected game=\*\*Schätzomat\*\*/);
   assert.match(json, /discord\.players n=24/);
@@ -449,6 +451,7 @@ test('PUBLIC_URL without scheme gets https://, invalid links never reach a Disco
   const card = buildCard(snap({ joinBase: 'party.example.com' }), t);
   const json = texts(card.components);
   assert.doesNotMatch(json, /"style":5/);
+  assert.doesNotMatch(json, /discord\.watch/);
   assert.match(json, /discord\.noLink code=ABCDE/);
   assert.match(texts(buildCard(snap(), t).components), /"style":5/);
 });

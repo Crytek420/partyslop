@@ -135,7 +135,7 @@ picker with a ⭐ but can only be taken with their PIN.
 ## AI moderator and Discord bot
 
 - [AI moderator](ai-moderator.md): a voice that comments on the games (Claude or OpenAI).
-- [Discord bot](discord-bot.md): posts open lobbies as live cards with a join button.
+- [Discord bot](discord-bot.md): posts open lobbies as live cards with a join and a watch (TV view) button.
 
 ## Demo mode
 

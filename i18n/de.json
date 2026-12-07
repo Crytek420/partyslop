@@ -498,7 +498,8 @@
     "watchers": "{n} schauen zu",
     "empty": "Noch niemand da – sei der Erste!",
     "join": "Lobby beitreten",
-    "joinRunning": "Zuschauen / mitmachen",
+    "joinRunning": "Mitmachen",
+    "watch": "TV-Bild ansehen",
     "noLink": "Beitreten mit dem Code **{code}** auf der Party-Slop-Seite.",
     "footer": "Code {code} · offen seit {since}",
     "cmd": {
