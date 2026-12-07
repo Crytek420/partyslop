@@ -101,6 +101,10 @@ Browsers only give web pages the **microphone** ([Karaoke](docs/games/karaoke.md
 | `HTTPS_PORT` | `0` (off) | Serves the player app on this port over HTTPS as well; the QR code then points there. |
 | `TLS_CERT` / `TLS_KEY` | – | Own certificate + key (PEM files). Without them a self-signed certificate is created once in `/data/tls`. |
 | `TRUST_PROXY` | `0` | Set to `1` when a reverse proxy sits in front of the player port (uses `X-Forwarded-For/-Proto`, sets `Secure` cookies on HTTPS). |
+| `DISCORD_TOKEN` | - | See also: [Discord bot](docs/discord-bot.md) |
+| `DISCORD` | `0` | See also: [Discord bot](docs/discord-bot.md) |
+| `ANTHROPIC_API_KEY` | - | Used for live text commentary generation. See also: [AI moderator](docs/ai-moderator.md) |
+| `OPENAI_API_KEY` | - | Used for live voiceover of text commentary. See also: [AI moderator](docs/ai-moderator.md) |
 | `PUID` / `PGID` | `1000` / `1000` | User/group the server runs as. On start the container makes the writable mounts (`/data`, `/music`, `/drawings`) belong to them. **Unraid: `99` / `100`** (nobody:users). Don't combine with `--user`. |
 
 All other settings (ports, timeouts, music, demo mode, limits, Discord, AI moderator, …) are
