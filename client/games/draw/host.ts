@@ -82,10 +82,12 @@ function turn(root: HTMLElement, d: V<'turn'>, api: DrawApi) {
   const choosing = h('div.dr-choosing');
   const scoresEl = h('div.dr-scores');
   const feedBox = h('div.dr-feed-box');
-  root.append(
+  // the head is a full-width row: the TV's sound / exit buttons (fixed, top right) sit in it and
+  // don't cover the guesses in the right column
+  root.append(head,
     h('div.dr-layout',
       h('div.panel.dr-side', scoresEl),
-      h('div.dr-center', head, maskBox, h('div.dr-stage-wrap', stage, choosing), bar.el),
+      h('div.dr-center', maskBox, h('div.dr-stage-wrap', stage, choosing), bar.el),
       h('div.panel.dr-side.right', feedBox)));
 
   function draw(x: V<'turn'>) {

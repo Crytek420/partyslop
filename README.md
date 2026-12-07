@@ -191,6 +191,7 @@ countdown goes on where it stopped. Real-time games (Karaoke, Bowling, Snapshot)
 | `RECONNECT_GRACE` | `90` | Seconds a phone that lost its connection keeps its place in the lobby (`0` = removed at once). |
 | `DEMO` | `1` | Demo mode on the join page: watch bots play a 60 s demo of a game without a room code. `0` switches it off. |
 | `DEMO_STARTS` | `8` | Demo starts per minute and IP (at most 4 demos run at the same time, one per IP). |
+| `NEW_PROFILES` | `0` | `1`: new lobbies let phones create new profiles. Off by default: phones pick an existing profile or play as a guest; the VIP can switch it on per lobby (🆕). |
 | `START_GOLD` | `0` | Gold every new profile starts with. |
 | `AUTH_LIMIT` | `10` | Wrong lobby codes per minute and IP before the IP has to wait (also: 40 per hour). |
 | `PROFILE_LIMIT` | `30` | New profiles per hour and IP. |

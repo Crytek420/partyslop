@@ -11,10 +11,10 @@ const MAX_BOTS = 8;
 /**
  * Lobby: join info (QR + code) on the left, the connected players on the right and in between two
  * steps: 1. pick a game ("Next") → 2. its settings and – for team games – the teams ("Start").
- * Plus the players modal (sign out players of this lobby). Profiles are managed on the admin page.
+ * Kick mode signs out single players (or all of them); profiles are managed on the admin page.
  */
 export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
-  const { t, audio, avatarEl, faceEl, emojiImg } = api;
+  const { t, audio, avatarEl, emojiImg } = api;
   el.classList.add('lobby');
 
   const values: Record<string, Settings> = {};
@@ -55,7 +55,10 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const sfwBtn = h('button.btn.small.icon.sfw-btn.hidden', {
     onclick: () => { audio.click(); if (room && !room.sfwLocked) api.send({ t: 'sfw', on: !room.sfw }); },
   }, emojiImg('🔞', 20));
-  const manageBtn = h('button.btn.ghost.small.icon', { title: t('lobby.manage'), 'aria-label': t('lobby.manage'), onclick: () => openManage() }, emojiImg('👥', 20));
+  // 🆕 on (cyan): phones may create new profiles – off (crossed out, default): existing profiles and guests only
+  const newProfilesBtn = h('button.btn.small.icon.sfw-btn', {
+    onclick: () => { audio.click(); if (room) api.send({ t: 'newProfiles', on: !room.newProfiles }); },
+  }, emojiImg('🆕', 20));
   // closes this lobby: all phones are sent back to the code entry
   const closeBtn = confirmBtn('btn.red.small.icon', '✕', () => api.send({ t: 'closeLobby' }));
   closeBtn.title = t('lobby.close');
@@ -70,7 +73,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       h('div.code-label', t('lobby.code')),
       codeEl,
       warnEl,
-      h('div.row.wrap', newCodeBtn, copyBtn, discordBtn, modBtn, sfwBtn, manageBtn, closeBtn)));
+      h('div.row.wrap', newCodeBtn, copyBtn, discordBtn, modBtn, sfwBtn, newProfilesBtn, closeBtn)));
 
   // ------------------------------------------------------------ right: players (or teams)
   const playersGrid = h('div.players-grid');
@@ -90,12 +93,16 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     kickBtn.classList.toggle('ghost', !on);
     kickBtn.setAttribute('aria-pressed', String(on));
     playersPanel.classList.toggle('kicking', on);
+    revokeBtn.classList.toggle('hidden', !on);
   }
+  // (kick mode) signs out every phone of this lobby – profiles stay
+  const revokeBtn = confirmBtn('btn.red.small.hidden', t('lobby.revokeAll'), () => { api.send({ t: 'revokeAll' }); setKickMode(false); });
+  revokeBtn.title = t('lobby.revokeAllHint');
   function kickPlayer(p: RoomPlayer) {
     audio.click();
     api.send(p.bot ? { t: 'removeBot', id: p.id } : { t: 'kick', id: p.id });
   }
-  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), h('span.row', playersCount, addBotBtn, kickBtn)), teamTools, playersGrid);
+  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), h('span.row', playersCount, addBotBtn, revokeBtn, kickBtn)), teamTools, playersGrid);
 
   // ----------------------------------------------------- middle, step 1: pick a game
   const picker = h('div.game-picker');
@@ -337,48 +344,6 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     );
   }
 
-  // ----------------------------------------------------------- players modal
-  let manageModal: HTMLElement | null = null;
-  let manageBody: HTMLElement | null = null;
-  function openManage() {
-    audio.click();
-    const body = h('div.modal-body');
-    const modal = h('div.modal-bg', { onclick: (e) => { if (e.target === modal) closeManage(); } },
-      h('div.panel.modal',
-        h('div.modal-head', h('h2', t('lobby.manageTitle')), h('button.btn.ghost.small', { onclick: closeManage }, t('common.close'))),
-        body,
-        h('div.row', { style: { marginTop: '1.5vh' } },
-          confirmBtn('btn.red.small', t('lobby.revokeAll'), () => api.send({ t: 'revokeAll' })),
-          h('div.muted', { style: { fontSize: '1rem' } }, t('lobby.revokeAllHint')))));
-    manageModal = modal;
-    manageBody = body;
-    document.body.append(modal);
-    renderManage();
-  }
-  function closeManage() {
-    manageModal?.remove();
-    manageModal = null;
-    manageBody = null;
-  }
-  function renderManage() {
-    if (!manageBody || !room) return;
-    const body = clear(manageBody);
-    // big parties: lock new profiles – phones take an existing profile or play as a guest
-    const on = room.newProfiles;
-    body.append(h('div.row.wrap.new-profiles-row',
-      h(`button.btn.small${on ? '.cyan' : '.ghost'}`, { onclick: () => { audio.click(); api.send({ t: 'newProfiles', on: !on }); } },
-        emojiImg('🆕', 18), t('lobby.newProfiles'), on ? ' ✓' : ' ✕'),
-      h('div.muted', { style: { fontSize: '1rem' } }, t(on ? 'lobby.newProfilesOn' : 'lobby.newProfilesOff'))));
-    if (!room.players.length) body.append(h('div.muted', t('lobby.noPlayers')));
-    for (const p of room.players) {
-      body.append(h('div.profile-row',
-        faceEl(p, 44),
-        h('div.pname', p.name, p.vip ? emojiImg('⭐', 16) : '', p.guest ? h('span.chip', t('lobby.guest')) : ''),
-        h('div', h('span', { class: `dot${p.online ? ' on' : ''}` }), t(p.online ? 'lobby.online' : p.reconnecting ? 'lobby.reconnecting' : 'lobby.offline')),
-        confirmBtn('btn.ghost.small', t('lobby.kick'), () => api.send({ t: 'kick', id: p.id }))));
-    }
-  }
-
   return {
     update(r: HostRoomMsg) {
       const first = !room;
@@ -414,7 +379,12 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       renderMod();
       renderPlayers();
       renderPicker();
-      renderManage();
+      newProfilesBtn.classList.toggle('cyan', r.newProfiles);
+      newProfilesBtn.classList.toggle('ghost', !r.newProfiles);
+      newProfilesBtn.classList.toggle('off', !r.newProfiles);
+      newProfilesBtn.title = t(r.newProfiles ? 'lobby.newProfilesOn' : 'lobby.newProfilesOff');
+      newProfilesBtn.setAttribute('aria-label', newProfilesBtn.title);
+      newProfilesBtn.setAttribute('aria-pressed', String(r.newProfiles));
       if (first || prevGame !== r.selectedGame) {
         if (!schemas[r.selectedGame]) api.send({ t: 'settings', gameId: r.selectedGame });
         renderSettings();
@@ -440,7 +410,6 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       if (room?.selectedGame === m.gameId) renderSettings();
     },
     destroy() {
-      closeManage();
       closeMod();
     },
   };

@@ -14,7 +14,9 @@
 /* VIP remote */
 .remote h2 { color: var(--yellow); font-size: 14px; }
 .remote .btn.block { margin-top: 10px; }
-.remote-code { display: flex; align-items: center; gap: 10px; }
+.remote-code { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.remote-switches { display: flex; flex-wrap: wrap; gap: 6px; }
+.remote-switches .btn { flex: 1 1 auto; }
 .remote-code b { font-family: var(--title); font-size: 18px; color: var(--yellow); letter-spacing: .2em; }
 .remote-games { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .remote-game { display: flex; align-items: center; gap: 8px; border: 0; color: inherit; font-size: 1em; text-align: left; cursor: pointer; }
@@ -84,6 +86,10 @@
 .emo-btns .btn { padding: 6px 6px; }
 .shop-tabs { gap: 4px; }
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.glasses-y { display: flex; align-items: center; gap: 10px; }
+.glasses-y-ctl { flex: 1; gap: 4px; }
+.glasses-y-ctl .row { align-items: center; gap: 6px; }
+.glasses-y-ctl input[type=range] { flex: 1; min-width: 0; }
 .shop-item { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; color: inherit; cursor: pointer; padding: 6px 2px; position: relative; }
 .shop-item.on { --bc: var(--yellow); background: var(--panel3); }
 .shop-item.locked { opacity: .5; }

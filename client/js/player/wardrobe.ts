@@ -5,7 +5,7 @@ import { cutoutEditor } from './editor.js';
 import type { ApiCall } from '../common/api.js';
 import type { Look } from '../common/pixel.js';
 import type { PublicProfile, ShopListing } from '/shared/protocol.js';
-import type { Slot } from '/shared/items.js';
+import { GLASSES_Y_MAX, type Slot } from '/shared/items.js';
 
 interface SectionOptions {
   call: ApiCall;
@@ -119,6 +119,29 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
     await equip(id);
   }
 
+  /** glasses tab: a slider moves the glasses up or down on the face (saved per profile) */
+  let glassesTimer: ReturnType<typeof setTimeout> | undefined;
+  function glassesSlider(): HTMLElement | null {
+    if (slot !== 'glasses' || !shop?.equip.glasses) return null;
+    let y = me().glassesY || 0;
+    const preview = h('div.glasses-preview');
+    const paint = () => clear(preview).append(avatarEl({ ...me(), glassesY: y, equip: { ...shop?.equip } }, { pose: 'idle', scale: 3 }));
+    const input = h('input', { type: 'range', min: String(-GLASSES_Y_MAX), max: String(GLASSES_Y_MAX), step: '1', value: String(y), 'aria-label': t('shop.glassesY') }) as HTMLInputElement;
+    input.addEventListener('input', () => {
+      y = Number(input.value);
+      paint();
+      clearTimeout(glassesTimer);
+      glassesTimer = setTimeout(async () => {
+        const r = await call('PATCH', '/api/profile', { glassesY: y });
+        if (r.ok) onProfile(r.profile);
+      }, 350);
+    });
+    paint();
+    return h('div.glasses-y', preview,
+      h('label.col.glasses-y-ctl', h('span.lbl', t('shop.glassesY')),
+        h('div.row', h('span.muted', '▲'), input, h('span.muted', '▼'))));
+  }
+
   async function setTitle(key: string | null) {
     const r = await call('POST', '/api/profile/title', { key });
     if (!r.ok) return;
@@ -172,7 +195,10 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
       h(`button.card.title-item${!s.title ? '.on' : ''}`, { onclick: () => setTitle(null) }, t('shop.noTitle')),
       s.titles.map((x) => h(`button.card.title-item${s.title === x.key ? '.on' : ''}`, { onclick: () => setTitle(x.key) }, emojiImg(x.icon, 18), h('span', x.text))));
     box.append(h('div.shop-gold', emojiImg('🪙', 20), h('b', t('shop.gold', { n: s.gold }))),
-      h('div.muted.small-hint', t('shop.legend')), tabs, grid, h('label.lbl', t('shop.titles')),
+      h('div.muted.small-hint', t('shop.legend')), tabs);
+    const slider = glassesSlider();
+    if (slider) box.append(slider);
+    box.append(grid, h('label.lbl', t('shop.titles')),
       s.titles.length ? titles : h('div.muted', t('shop.noTitles')));
   }
   load();

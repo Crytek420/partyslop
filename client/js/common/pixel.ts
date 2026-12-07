@@ -12,6 +12,8 @@ export interface Look {
   equip?: Partial<Record<Slot, string>>;
   title?: Title | null;
   build?: Build;
+  /** glasses moved up (−) or down (+), art pixels */
+  glassesY?: number;
 }
 
 /** An avatar or face element that repaints itself (see refreshPlayer and reactAvatars). */
@@ -525,9 +527,112 @@ interface PaintOptions {
   build?: Build;
   /** 'back': seen from behind (back of the head, back sides of the items, cape over the body) */
   facing?: Facing;
+  /** the player's glasses offset (Look.glassesY) */
+  glassesY?: number;
 }
 
-function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idle', k = K, head = 'face', build = 'normal', facing = 'front' }: PaintOptions, faceImg: Img | null, gear: Gear = {}) {
+const scaledCache = new WeakMap<Img, Map<number, HTMLCanvasElement>>();
+/** A picture squeezed or stretched to width w by repeating or dropping whole pixel columns (stays crisp). */
+function scaledWidth(img: Img, w: number): HTMLCanvasElement {
+  let byW = scaledCache.get(img);
+  if (!byW) scaledCache.set(img, (byW = new Map()));
+  const hit = byW.get(w);
+  if (hit) return hit;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = img.height;
+  const cx = c.getContext('2d')!;
+  cx.imageSmoothingEnabled = false;
+  for (let x = 0; x < w; x++) cx.drawImage(img, Math.floor(((x + 0.5) * img.width) / w), 0, 1, img.height, x, 0, 1, img.height);
+  byW.set(w, c);
+  return c;
+}
+
+type Limb = { b: Box; left: boolean };
+type HandBox = Limb & { over: boolean; gadget?: boolean };
+type Pt2 = [number, number];
+const centerOf = ([x, y, w, hh]: Box): Pt2 => [x + w / 2, y + hh / 2];
+/** The arm segments of one side, nearest to the hand last. */
+const sideSegs = (segs: Limb[], left: boolean) => segs.filter((x) => x.left === left);
+const nearest = (list: Limb[], [px, py]: Pt2) => list.reduce((a, b) => {
+  const d = (l: Limb) => { const [cx, cy] = centerOf(l.b); return (cx - px) ** 2 + (cy - py) ** 2; };
+  return d(b) < d(a) ? b : a;
+});
+
+/** Longer arms (ArmSpec.stretch): the segment next to each hand grows towards it by n, the hand moves along. */
+function stretchArms(segs: Limb[], hands: HandBox[], n: number) {
+  for (const hb of hands) {
+    // the hand on the chin and the arm holding a gadget stay where they are
+    if (hb.over || hb.gadget) continue;
+    const mine = sideSegs(segs, hb.left);
+    if (!mine.length) continue;
+    const hc = centerOf(hb.b);
+    const seg = nearest(mine, hc).b;
+    const [sx, sy] = centerOf(seg);
+    const [ddx, ddy] = [hc[0] - sx, hc[1] - sy];
+    if (Math.abs(ddy) >= Math.abs(ddx)) {
+      if (ddy >= 0) seg[3] += n; else { seg[1] -= n; seg[3] += n; }
+      hb.b[1] += ddy >= 0 ? n : -n;
+    } else {
+      if (ddx >= 0) seg[2] += n; else { seg[0] -= n; seg[2] += n; }
+      hb.b[0] += ddx >= 0 ? n : -n;
+    }
+  }
+}
+
+/**
+ * The line along one arm, from the shoulder to the hand: every segment is reduced to its long axis,
+ * chained in drawing order (the pose draws from the shoulder outwards).
+ */
+function armPath(segs: Limb[], hand: HandBox | undefined, shoulderRef: Pt2): Pt2[] {
+  const pts: Pt2[] = [];
+  let prev = shoulderRef;
+  const dist = (a: Pt2, b: Pt2) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  for (const { b: [x, y, w, hh] } of segs) {
+    const ends: [Pt2, Pt2] = hh > w ? [[x + w / 2, y], [x + w / 2, y + hh]] : [[x, y + hh / 2], [x + w, y + hh / 2]];
+    const [a, b] = dist(ends[0], prev) <= dist(ends[1], prev) ? ends : [ends[1], ends[0]];
+    pts.push(a, b);
+    prev = b;
+  }
+  if (hand) pts.push(centerOf(hand.b));
+  return pts;
+}
+/** The point at fraction t (0…1) of the length of a polyline. */
+function alongPath(pts: Pt2[], t: number): Pt2 {
+  const lens = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+  let rest = t * lens.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < lens.length; i++) {
+    if (rest <= lens[i] || i === lens.length - 1) {
+      const f = lens[i] ? Math.min(1, rest / lens[i]) : 0;
+      return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f];
+    }
+    rest -= lens[i];
+  }
+  return pts[pts.length - 1];
+}
+/** Muscle arm thickness (radius in art pixels) along the arm: shoulder, biceps, elbow, forearm, wrist. */
+const MUSCLE: Pt2[] = [[0, 6.2], [0.14, 5.2], [0.3, 6], [0.48, 3.4], [0.56, 3.4], [0.74, 4.8], [0.9, 3.4], [1, 3]];
+const muscleAt = (t: number) => {
+  for (let i = 1; i < MUSCLE.length; i++) {
+    const [t1, r1] = MUSCLE[i];
+    const [t0, r0] = MUSCLE[i - 1];
+    if (t <= t1) return r0 + ((r1 - r0) * (t - t0)) / (t1 - t0);
+  }
+  return MUSCLE[MUSCLE.length - 1][1];
+};
+/** A filled disk of art pixels. */
+const diskOn = (r: Rect, cx: number, cy: number, rad: number, c: string) => {
+  for (let y = Math.floor(cy - rad); y <= Math.ceil(cy + rad); y++) {
+    const dy = y + 0.5 - cy;
+    if (Math.abs(dy) > rad) continue;
+    const half = Math.sqrt(rad * rad - dy * dy);
+    const x0 = Math.round(cx - half);
+    const x1 = Math.round(cx + half);
+    if (x1 > x0) r(x0, y, x1 - x0, 1, c);
+  }
+};
+
+function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idle', k = K, head = 'face', build = 'normal', facing = 'front', glassesY = 0 }: PaintOptions, faceImg: Img | null, gear: Gear = {}) {
   canvas.width = AVATAR_W * k;
   canvas.height = AVATAR_H * k;
   const ctx = canvas.getContext('2d')!;
@@ -673,9 +778,8 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
     return mx + (leftSide(mx, w) ? -B.side : B.side);
   };
   const place = ([x, y, w, hh]: Box): Box => [placeX(x, w), y, w, hh];
-  type Limb = { b: Box; left: boolean };
   const segs: Limb[] = [];
-  const hands: (Limb & { over: boolean; gadget?: boolean })[] = [];
+  const hands: HandBox[] = [];
   if (!outfit?.noArms) {
     P.arms((x, y, w, hh) => { if (keep(x, w)) segs.push({ b: place([x, y, w, hh]), left: leftSide(x, w) }); }, '');
     for (const b of P.hands) if (keep(b[0], b[2])) hands.push({ b: place(b), left: leftSide(b[0], b[2]), over: false });
@@ -686,6 +790,9 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
       hands.push({ b: place([x, y + dy, w, hh]), left: false, over: false, gadget: true });
     }
   }
+  if (spec.stretch && segs.length) stretchArms(segs, hands, spec.stretch);
+  /** muscle arms: where the biceps of each side is (tattoos go there) */
+  const biceps: { left: boolean; at: Pt2 }[] = [];
   const sleeve = spec.sleeve || outfit?.arms || shade(color, -0.12);
   const handColor = spec.hand || hand;
   const armImg = frameOf(gear.arms, now);
@@ -697,16 +804,39 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
       const p = Math.max(spec.puff || 0, (2 - w) / 2);
       ra(x - p, y, w + 2 * p, hh, sleeve);
     }
+    if (spec.muscle) {
+      // a tube along each arm, thick at the shoulder, biceps and forearm; a shine on the bulges
+      const sheen = shade(sleeve, 0.32);
+      for (const left of [true, false]) {
+        const mine = sideSegs(segs, left);
+        if (!mine.length) continue;
+        const path = armPath(mine, hands.find((x) => x.left === left), [tx + tw / 2, ty]);
+        for (let t = 0; t <= 1; t += 0.01) {
+          const [px, py] = alongPath(path, t);
+          diskOn(ra, px, py, muscleAt(t) * spec.muscle, sleeve);
+        }
+        for (const [t, k] of [[0.02, 0.4], [0.3, 0.42], [0.74, 0.34]]) {
+          const [px, py] = alongPath(path, t);
+          const rad = muscleAt(t) * spec.muscle;
+          diskOn(ra, px - rad * 0.35, py - rad * 0.4, rad * k, sheen);
+        }
+        biceps.push({ left, at: alongPath(path, 0.3) });
+      }
+    }
     for (const { b: [x, y, w, hh], over } of hands) if (!over && !glove) ra(x, y, w, hh, handColor);
     if (spec.pattern) tilePattern(actx, spec.pattern);
     bctx.drawImage(actx.canvas, 0, 0);
   }
   bevel(bctx, layer.width, layer.height, Math.max(1, Math.round(s)));
   ctx.drawImage(layer, 0, 0);
-  const boots = frameOf(gear.boots, now);
-  if (boots && gear.boots) {
+  const bootsImg = frameOf(gear.boots, now);
+  if (bootsImg && gear.boots) {
     const { item } = gear.boots;
-    const dx = item.dx ?? -Math.floor((boots.width - 8) / 2);
+    // boots are drawn for an 8 wide leg: as wide as the leg of this build (slim 6, fat 10), so
+    // the trousers don't stick out beside them and slim feet don't run into each other
+    const f = (8 + B.leg) / 8;
+    const boots = f === 1 ? bootsImg : scaledWidth(bootsImg, Math.max(1, Math.round(bootsImg.width * f)));
+    const dx = item.dx != null ? Math.round(item.dx * f) : -Math.floor((boots.width - 8 - B.leg) / 2);
     const [[lx, ly], [rx]] = P.feet;
     put(ctx, boots, lx - B.leg + dx, ly - boots.height);
     put(ctx, boots, rx + 8 + B.leg - boots.width - dx, ly - boots.height, true);
@@ -732,6 +862,9 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
         at(x + w / 2 - ax - 0.5, y + hh / 2 - gy - 0.5, back);
         if (!spec.over) rc(x, y, w, hh, handColor);
       }
+    } else if (spec.place === 'upper' && biceps.length) {
+      // muscle arms: the art (a tattoo) on the biceps, mirrored on the right arm
+      for (const { left, at: [bx, by] } of biceps) at(bx - armImg.width / 2, by - armImg.height / 2, !left);
     } else if (spec.place === 'upper') {
       for (const left of [true, false]) {
         const seg = segs.find((x) => x.left === left);
@@ -750,7 +883,7 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
     }
   }
   const glasses = frameOf(gear.glasses, now);
-  if (glasses && gear.glasses && head !== 'mystery') put(ctx, glasses, hx + Math.floor((40 - glasses.width) / 2), hy + (gear.glasses.item.y ?? 14));
+  if (glasses && gear.glasses && head !== 'mystery') put(ctx, glasses, hx + Math.floor((40 - glasses.width) / 2), hy + (gear.glasses.item.y ?? 14) + glassesY);
   const hat = frameOf(gear.hat, now);
   if (hat && gear.hat) put(ctx, hat, hx + Math.floor((40 - hat.width) / 2), hy - hat.height + (gear.hat.item.sink ?? 4));
   // a 1-art-pixel outline
@@ -826,7 +959,7 @@ export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale
   /** (re)paints the avatar in a pose – the pixel body first, then selfie & items when loaded */
   const draw = (p: Pose) => {
     current = p;
-    const opts: PaintOptions = { color: player?.color || '#ff4f9a', pose: p, k, head, build: player?.build, facing };
+    const opts: PaintOptions = { color: player?.color || '#ff4f9a', pose: p, k, head, build: player?.build, facing, glassesY: player?.glassesY || 0 };
     // from behind there is no face to show
     const src = head === 'mystery' || facing === 'back' ? null : faceFor(player, p);
     paintAvatar(canvas, opts, null);
@@ -914,7 +1047,7 @@ export function faceEl(player: Look | null | undefined, size = 40, cls = '', pos
 }
 
 /** Everything that changes how a player looks. */
-export const looksOf = (p: Look | null | undefined) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.build, p?.faces, p?.equip, p?.title]);
+export const looksOf = (p: Look | null | undefined) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.build, p?.faces, p?.equip, p?.title, p?.glassesY]);
 
 /** Repaints every avatar and face of a player that is on screen (after a profile change). */
 export function refreshPlayer(player: Look & { id: string }, root: ParentNode = document) {

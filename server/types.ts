@@ -44,6 +44,8 @@ export interface Profile {
   equip?: Partial<Record<Slot, string>>;
   title?: string;
   build?: Build;
+  /** glasses moved up (−) or down (+) by this many art pixels (GLASSES_Y_MAX) */
+  glassesY?: number;
   /** VIP profiles are protected by a PIN */
   vip?: PinHash;
   gold?: number;

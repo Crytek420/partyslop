@@ -7,7 +7,7 @@ import QRCode from 'qrcode';
 import { sendJson, readJson, readBody, clientIp, cleanName, PALETTE, type HttpError } from './util.ts';
 import { createAdminApp } from './admin.ts';
 import { verifyPin, LOCK_RULES, failDelay } from './auth.ts';
-import { isBuild, isFaceEmotion } from '../shared/items.ts';
+import { isBuild, isFaceEmotion, glassesYOf } from '../shared/items.ts';
 import type { Deps } from './types.ts';
 import { arcadeBest, arcadeGame, recordArcade } from './arcade.ts';
 
@@ -369,6 +369,9 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     if (body.color !== undefined && PALETTE.includes(body.color)) prof.color = body.color;
     // body build: slim, normal or fat
     if (isBuild(body.build)) prof.build = body.build;
+    // glasses higher or lower on the face (wardrobe slider)
+    const gy = glassesYOf(body.glassesY);
+    if (gy !== null) prof.glassesY = gy || undefined;
     store.save();
     room.profileChanged(prof.id);
     return sendJson(res, 200, { profile: room.publicProfile(prof) });

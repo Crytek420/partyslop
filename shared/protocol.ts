@@ -29,6 +29,8 @@ export interface PublicProfile {
   equip: Partial<Record<Slot, string>>;
   title: Title | null;
   build: Build;
+  /** glasses moved up (−) or down (+), art pixels (only when not 0) */
+  glassesY?: number;
   vip: boolean;
   /** guest profile: only exists for the current lobby */
   guest?: boolean;

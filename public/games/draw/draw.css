@@ -4,7 +4,7 @@
 .dr-layout { flex: 1; display: grid; grid-template-columns: 17vw 1fr 22vw; gap: 1.2vw; min-height: 0; }
 .dr-side { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 1.2vh .8vw; }
 .dr-center { display: flex; flex-direction: column; gap: 1.2vh; min-height: 0; align-items: stretch; }
-.dr-head { display: flex; align-items: center; gap: .8vw; padding-right: 18vw; }
+.dr-head { display: flex; align-items: center; justify-content: center; gap: .8vw; padding: 0 18vw; min-height: 4.5vh; flex: none; }
 .dr-head .chip.round { font-family: var(--title); font-size: .7rem; background: var(--pink); }
 .dr-who { font-family: var(--title); font-size: .8rem; color: var(--cyan); }
 .dr-mask-box { min-height: 6vh; display: flex; justify-content: center; }

@@ -20,11 +20,14 @@ async function bot(i: number) {
   const cookie = (auth.headers.get('set-cookie') || '').split(';')[0];
   const me = (await (await fetch(`${base}/api/me`, { headers: { Cookie: cookie } })).json()) as { emotes?: Emote[] };
   const name = `${NAMES[i % NAMES.length]}${i >= NAMES.length ? i : ''}-${Math.floor(Math.random() * 90 + 10)}`;
-  const res = await fetch(`${base}/api/profiles`, {
+  const create = (guest: boolean) => fetch(`${base}/api/profiles`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Cookie: cookie },
-    body: JSON.stringify({ name, color: COLORS[i % COLORS.length] }),
+    body: JSON.stringify({ name, color: COLORS[i % COLORS.length], guest }),
   });
+  // new profiles are off unless the VIP allows them (NEW_PROFILES): play as a guest then
+  let res = await create(false);
+  if (res.status === 403) res = await create(true);
   if (!res.ok) throw new Error(`profile failed: ${res.status}`);
   const emotes = me.emotes || [];
   const ws = new WebSocket(`${base.replace(/^http/, 'ws')}/ws`, { headers: { Cookie: cookie } });

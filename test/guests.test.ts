@@ -10,7 +10,7 @@ after(async () => { await srv?.stop(); });
 test('guest profiles: only in their lobby, never saved, gone when the lobby closes', async () => {
   const host = await openHost(srv);
   const room = await host.wait((m) => m.t === 'room');
-  assert.equal(room.newProfiles, true, 'new profiles are allowed by default');
+  assert.equal(room.newProfiles, true, 'the test servers allow new profiles (NEW_PROFILES=1)');
 
   const cookie = await newDevice(srv, room.code);
   const g = await req('POST', `${srv.P}/api/profiles`, { cookie, body: { name: 'Gasti', color: '#ffd23f', guest: true } });
@@ -98,5 +98,7 @@ test('Discord: a new lobby is not advertised until the VIP opts in', async () =>
   const { Room } = await import('../server/room.ts');
   const deps = { games: new Map([['quiz', {}]]) } as never;
   const room = new Room(deps, 'ABCDE', null);
+  assert.equal(room.newProfiles, false, 'without NEW_PROFILES a lobby only takes existing profiles and guests');
+  assert.equal(new Room({ games: new Map([['quiz', {}]]), config: { newProfiles: true } } as never, 'ABCDF', null).newProfiles, true);
   assert.equal(room.discordHidden, true);
 });

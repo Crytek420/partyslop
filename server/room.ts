@@ -108,8 +108,8 @@ export class Room {
   bots: LobbyBots = new LobbyBots(this);
   /** the lobby is not shown in the Discord channels (server/discord/) unless the VIP opts in */
   discordHidden = true;
-  /** phones may create new profiles here (the VIP can lock it for big parties: existing profiles and guests only) */
-  newProfiles = true;
+  /** phones may create new profiles here (off by default – config NEW_PROFILES – existing profiles and guests only; the VIP can switch it) */
+  newProfiles = false;
   /** the host switched the lobby to SFW (🔞 in the lobby; 18+ is the default) – see `sfw` */
   sfwChosen = false;
   /** guest profiles of this lobby (Store.transient, removed when the lobby closes) */
@@ -136,6 +136,7 @@ export class Room {
     this.code = code;
     this.manager = manager;
     this.selectedGame = [...deps.games.keys()][0];
+    this.newProfiles = !!deps.config?.newProfiles;
   }
 
   // ------------------------------------------------------------------ AI moderator
@@ -355,6 +356,7 @@ export class Room {
       equip: this.d.shop ? this.d.shop.equipOf(p, { sfw: this.sfw }) : {},
       title: this.d.shop ? this.d.shop.titleOf(p) : null,
       build: p.build || 'normal',
+      ...(p.glassesY ? { glassesY: p.glassesY } : {}),
       vip: !!p.vip,
       ...(p.guest ? { guest: true } : {}),
     };

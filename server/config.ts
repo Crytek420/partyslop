@@ -182,6 +182,8 @@ export const config = {
   /** GitHub repository for content reports from the VIP remote (empty = no report button). */
   /** Kritzeln: VIPs can save drawings here as PNG (e.g. a NAS share). */
   drawingsDir: path.resolve(env.DRAWINGS_DIR || 'mounts/drawings'),
+  /** New lobbies let phones create new profiles (default off: existing profiles and guests only – the VIP can switch it on per lobby). */
+  newProfiles: env.NEW_PROFILES === '1' || env.NEW_PROFILES === 'true',
   /** Gold every new profile starts with (default 0 – gold is won in games, see server/gold.ts). */
   startGold: int(env.START_GOLD, 0),
   reportUrl: (env.REPORT_URL ?? 'https://github.com/teasit/partypack').trim().replace(/\/+$/, ''),

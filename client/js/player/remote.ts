@@ -103,7 +103,9 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       // append() skips the missing parts (the DOM's own append would print "null")
       append(body, [
         h('div.remote-code', h('span.muted', t('lobby.code')), h('b', remote.code),
-          h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode')), discord, newProfiles, adult),
+          h('button.btn.small.ghost', { onclick: () => vip({ t: 'newCode' }) }, t('lobby.newCode'))),
+        // the switches get their own (wrapping) row – on a phone they don't fit next to the code
+        append(h('div.remote-switches'), [discord, newProfiles, adult]),
         h('h3', t('lobby.chooseGame')), games, teamMode, teamTools,
         h('h3', t('lobby.settings')), form, startBtn,
         confirmBtn('btn.block.red', t('lobby.close'), () => vip({ t: 'closeLobby' }))]);

@@ -715,7 +715,7 @@ function showIdle() {
     h('button.btn.big.yellow', { onclick: rejoin }, t('player.rejoin'))));
 }
 
-const looks = (p: PublicProfile | null) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.build, p?.vip, p?.faces, p?.equip, p?.title]);
+const looks = (p: PublicProfile | null) => JSON.stringify([p?.name, p?.avatar, p?.color, p?.build, p?.vip, p?.faces, p?.equip, p?.title, p?.glassesY]);
 
 const viewKey = (v: PlayerView | null) => (v ? `${v.screen}/${v.screen === 'game' ? `${v.game}/${(v.data as { screen?: string } | null)?.screen ?? ''}` : ''}` : '');
 

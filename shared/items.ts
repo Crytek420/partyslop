@@ -34,6 +34,10 @@ import { mirrorRows, grid, toRows, at, put, rect, hline, vline, ellipse, disk, l
 import { FUN_ITEMS } from './items-fun.ts';
 export const SLOTS = ['hat', 'hair', 'glasses', 'outfit', 'pants', 'arms', 'cape', 'boots'] as const;
 export type Slot = (typeof SLOTS)[number];
+/** How far a profile moves its glasses up (negative) or down (positive), in art pixels. */
+export const GLASSES_Y_MAX = 8;
+/** A valid glasses offset from untrusted input, or null. */
+export const glassesYOf = (x: unknown): number | null => (Number.isInteger(x) && Math.abs(x as number) <= GLASSES_Y_MAX ? (x as number) : null);
 /** Body builds a profile can choose. */
 export const BUILDS = ['slim', 'normal', 'fat'] as const;
 export type Build = (typeof BUILDS)[number];
@@ -106,6 +110,14 @@ export interface ArmSpec {
   over?: boolean;
   /** gadgets: held in front of the belly (low, default) or raised (high – "cheers!") */
   hold?: 'low' | 'high';
+  /** longer arms: the forearm grows by n art pixels towards the hand, the hand moves along */
+  stretch?: number;
+  /**
+   * Muscle arms: drawn as a tube along the arm (shoulder → hand) with big shoulders, biceps and
+   * forearms, `muscle` times the normal size (1 ≈ shoulders twice as wide as an arm). `upper` art
+   * sits on the biceps then (tattoos).
+   */
+  muscle?: number;
 }
 
 /** Where an item sits on the avatar (see the anchors above). */

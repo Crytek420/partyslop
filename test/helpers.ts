@@ -67,6 +67,8 @@ export async function startServer({ env = {}, prepare = null }: { env?: Record<s
       AUTH_FAIL_DELAY: '0',
       // test clients don't send heartbeats – idle detection is tested separately
       IDLE_TIMEOUT: '0',
+      // most tests create profiles on the fly (production default: off, see test/guests.test.ts)
+      NEW_PROFILES: '1',
       AWAY_TIMEOUT: '0',
       // the moderator's lobby small talk only where a test turns it on
       MODERATOR_LOBBY_SECONDS: '0',
