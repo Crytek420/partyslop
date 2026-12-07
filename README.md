@@ -1,5 +1,8 @@
 # PARTY SLOP 🎮
 
+![GitHub Release](https://img.shields.io/github/v/release/teasit/partyslop)
+![Docker Build Status](https://img.shields.io/github/actions/workflow/status/teasit/partyslop/docker.yml?logo=docker&label=build)
+
 Self-hosted pixel-art party minigames for game nights, inspired by classic couch party games:
 the **host screen** runs in a browser (TV, beamer or screen share), and every player
 uses their **smartphone as the controller**. Everyone joins by scanning a QR code.
