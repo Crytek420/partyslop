@@ -857,32 +857,15 @@ const bulge = (back: boolean): Torso => (w) => {
     return toRows(g);
   }
   vline(g, c - 1, 3, 8, 'K');
-  // the bulge: sticking out sideways across the right thigh (sizes by body build). Everything has
-  // a dark outline and a tinted fill, so it stands out from the white trousers.
-  const T = w >= 32 ? 4 : w >= 24 ? 3 : 2;
-  const L = w >= 32 ? 10 : w >= 24 ? 7 : 4;
-  const G = w >= 32 ? 5 : w >= 24 ? 4 : 3;
-  const x0 = Math.round(c - (w >= 24 ? 3 : 2));
-  const yT = 9;
-  // the balls under the root
-  const by = yT + T + 2.5;
-  const br = w >= 32 ? 2.6 : w >= 24 ? 2.2 : 1.7;
-  for (const bx of [x0 + br - 0.5, x0 + br * 2.6]) disk(g, bx, by, br + 1, 'K');
-  for (const bx of [x0 + br - 0.5, x0 + br * 2.6]) disk(g, bx, by, br, 'm');
-  // the shaft
-  rect(g, x0, yT, L + 1, T + 2, 'K');
-  rect(g, x0 + 1, yT + 1, L, T, 'm');
-  hline(g, x0 + 1, x0 + L - 1, yT + 1, 'l');
-  // the glans: wider than the shaft, rounded at the front, the rim towards the shaft, the tip
-  const xg = x0 + L + 1;
-  rect(g, xg, yT - 1, G + 2, T + 4, 'K');
-  rect(g, xg + 1, yT, G, T + 2, 'q');
-  for (const y of [yT - 1, yT + T + 2]) put(g, xg + G + 1, y, '.');
-  put(g, xg + G, yT, 'K');
-  put(g, xg + G, yT + T + 1, 'K');
-  put(g, xg + 2, yT, 'l');
-  put(g, xg + 3, yT, 'l');
-  put(g, xg + G, yT + Math.floor((T + 2) / 2), 'K');
+  // the bulge: from the crotch down along one leg, almost to the knee
+  const shape = grid(w, 24);
+  tube(shape, [c - 0.5, 6], [c + 1, 14], [c + 4.5, 21], 4.6, 3.4, 'k');
+  shape.forEach((row, y) => row.forEach((ch, x) => { if (ch !== '.') put(g, x, y, ch); }));
+  // light from the top left, a deep shadow on the right, folds round it
+  map(g, (ch, x, y) => ch === 'k' && y > 7 && (at(shape, x - 1, y) === '.' || at(shape, x - 2, y) === '.') && 'l');
+  map(g, (ch, x, y) => ch === 'k' && y > 7 && (at(shape, x + 1, y) === '.' || at(shape, x + 2, y) === '.') && 'K');
+  map(g, (ch, x, y) => ch === 'k' && y > 7 && at(shape, x, y + 1) === '.' && 'K');
+  for (const [x0, y0, x1, y1] of [[c - 4, 9, c - 1, 11], [c - 4, 13, c, 14], [c + 6, 12, c + 4, 15]]) line(g, x0, y0, x1, y1, 'K');
   return toRows(g);
 };
 
@@ -1222,7 +1205,7 @@ const TIE = { s: SKIN, w: '#ffffff', t: '#d8202a', T: '#ffd23f', n: '#c08a5a' };
 const TRACK = { p: '#7a3ab8', P: '#4a1a80', t: '#2fb8a8', k: '#ff5ab0', s: '#d8d8e8', l: '#a870e0' };
 const BELLY = { g: '#8a8a98', G: '#5a5a68', s: SKIN, S: '#d8a070', n: '#b07850', y: '#ffc72c', w: '#ffffff', k: '#5a3a10' };
 const ROBE = { w: '#f4f0ec', W: '#d8d0c8', s: SKIN, h: '#3a2414', b: '#e0d8d0' };
-const BULGE = { k: '#f4f2ee', K: '#5a5870', m: '#e4e2ea', q: '#d2cedc', l: '#ffffff', b: '#5a3a18', y: '#d8c070' };
+const BULGE = { k: '#f4f2ee', K: '#a8a6b8', l: '#ffffff', b: '#5a3a18', y: '#d8c070' };
 const LEDER = { l: '#7a4a22', b: '#5a3412', w: '#ffffff', g: '#3a8a3a', y: '#d8c070' };
 const JOHNS = { a: '#f0e4cc', b: '#d8c8a8', k: '#8a7a60', y: '#c8b898' };
 const SAG = { w: '#ffffff', r: '#ff3a5a', j: '#3a5aa8', J: '#24387a', y: '#c8a040' };
