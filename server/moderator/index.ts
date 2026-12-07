@@ -14,7 +14,7 @@
 import sharp from 'sharp';
 import { DRAW_W, DRAW_H, rasterize, type DrawOp } from '../../shared/draw-core.ts';
 import { createLlm, createTts, type Llm, type Tts } from './providers.ts';
-import { DEFAULT_PREFS, MOODS, TALK, VOICES, gameProfile, normalizePrefs, splitDelivery, systemPrompt, userPrompt, voiceInstructions } from './persona.ts';
+import { DEFAULT_PREFS, MOODS, TALK, VOICES, gameProfile, normalizePrefs, spokenLanguage, splitDelivery, systemPrompt, userPrompt, voiceInstructions } from './persona.ts';
 import { cleanComment, leaksSecret } from './spoiler.ts';
 import { ModeratorUsage, emptyCounters } from './usage.ts';
 import type { Config } from '../config.ts';
@@ -131,11 +131,11 @@ export class ModeratorService {
     if (!this.take()) return { ok: false, ms: 0, error: 'Das Kommentar-Limit ist erreicht.' };
     const rec = { lobby: 'Admin', vip: null, game: null, kind: 'check', image: false };
     try {
-      const r = await this.llm.comment({ system: 'Du testest eine Verbindung. Antworte mit einem kurzen, fröhlichen Satz auf Deutsch.', user: 'Sag Hallo zur Party!' });
+      const r = await this.llm.comment({ system: `Du testest eine Verbindung. Antworte mit einem kurzen, fröhlichen Satz auf ${spokenLanguage()}.`, user: 'Sag Hallo zur Party!' });
       let ttsChars = 0;
       let audio: boolean | undefined;
       if (this.tts && r.text) {
-        await this.tts.speak(r.text.slice(0, 80), DEFAULT_PREFS.voice, 'Sprich Deutsch.');
+        await this.tts.speak(r.text.slice(0, 80), DEFAULT_PREFS.voice, `Sprich ${spokenLanguage()}.`);
         ttsChars = Math.min(80, r.text.length);
         audio = true;
       }

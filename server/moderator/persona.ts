@@ -2,6 +2,7 @@
  * What the AI moderator is like: mood presets, how much it talks per game, and the prompts.
  * Everything the model reads is German (the party is German); code comments stay English.
  */
+import { config } from '../config.ts';
 import type { ModeratorPrefs } from '../../shared/protocol.ts';
 import type { ModEvent } from '../types.ts';
 
@@ -56,6 +57,18 @@ export const MOODS: Mood[] = [
     rate: 1.15, pitch: 1.2,
   },
 ];
+
+/**
+ * The language the moderator speaks (GAME_LANG), named in German like the rest of the prompts:
+ * "Deutsch", "Englisch" … The prompts stay German – the model answers in this language anyway.
+ */
+export function spokenLanguage(lang = config.lang): string {
+  try {
+    return new Intl.DisplayNames(['de'], { type: 'language' }).of(lang) || lang;
+  } catch {
+    return lang;
+  }
+}
 
 export const DEFAULT_PREFS: ModeratorPrefs = { on: true, mood: 'zynisch', talk: 2, style: '', voice: 'marin', subtitles: true };
 export const MAX_STYLE = 300;
@@ -143,10 +156,12 @@ export function systemPrompt(prefs: ModeratorPrefs, gameName: string, gameId: st
   lines.push(
     '',
     'Regeln:',
-    '- Antworte mit genau einem kurzen Kommentar auf Deutsch, in gesprochener Sprache: am besten ein Satz, höchstens zwei, höchstens 20 Wörter. Nur bei der Siegerehrung am Spielende darf es etwas mehr sein (höchstens drei Sätze).',
+    `- Antworte mit genau einem kurzen Kommentar auf ${spokenLanguage()}, in gesprochener Sprache: am besten ein Satz, höchstens zwei, höchstens 20 Wörter. Nur bei der Siegerehrung am Spielende darf es etwas mehr sein (höchstens drei Sätze).`,
     '- Such dir das eine interessanteste Detail heraus (der knappste Treffer, der größte Ausreißer, ein kurioses Bild …) und kommentiere nur das. Du musst nicht jeden Spieler erwähnen und keine Ergebnisse aufzählen – die stehen schon auf dem Fernseher.',
     '- Kein Markdown, keine Emojis, keine Anführungszeichen um den Text, keine Regieanweisungen, keine Erklärungen.',
   );
+  // the game events are described in German – the comment must still be in the party's language
+  if (config.lang !== 'de') lines.push(`- Die Ereignisse werden dir auf Deutsch beschrieben, die Spieler sprechen aber ${spokenLanguage()}: Dein Kommentar ist immer auf ${spokenLanguage()}, nie auf Deutsch.`);
   if (delivery) {
     lines.push(
       `- Danach in einer zweiten Zeile, beginnend mit „${DELIVERY}:“, eine kurze Sprechanweisung nur für diesen Spruch (höchstens 15 Wörter): Gefühl, Tempo, Betonung, Pausen, Lachen oder Seufzen – passend zum Moment und zu deinem Charakter. Zum Beispiel: „${DELIVERY}: fassungslos, langsam, lange Pause vor dem letzten Wort“ oder „${DELIVERY}: explodiert vor Begeisterung, schnell, wird immer lauter“.`,
@@ -188,6 +203,6 @@ export function splitDelivery(raw: string): { text: string; delivery: string } {
 
 /** Speech instructions for OpenAI TTS: the mood's voice + how to say this one line. */
 export function voiceInstructions(prefs: ModeratorPrefs, delivery = ''): string {
-  const base = `Sprich Deutsch. Stimme und Charakter: ${moodOf(prefs.mood).voice}`;
+  const base = `Sprich ${spokenLanguage()}. Stimme und Charakter: ${moodOf(prefs.mood).voice}`;
   return delivery ? `${base}\nSo sagst du genau diesen Satz: ${delivery}` : base;
 }

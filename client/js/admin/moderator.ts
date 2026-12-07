@@ -1,5 +1,5 @@
 import { h, clear, type Child } from '../common/dom.js';
-import { t } from '../common/i18n.js';
+import { t, locale } from '../common/i18n.js';
 import { emojiImg } from '../common/pixel.js';
 import type { AdminModerator, ModUsageCounters } from '/shared/protocol.js';
 
@@ -9,10 +9,10 @@ type Call = (method: string, url: string, body?: unknown) => Promise<{ ok: boole
 let check: { running: boolean; result?: { ok: boolean; text?: string; ms: number; audio?: boolean; error?: string } } = { running: false };
 let lastData: AdminModerator | null = null;
 
-const num = (n: number) => n.toLocaleString('de-DE');
-const usd = (n: number) => (n === 0 ? '0 $' : n < 0.01 ? `${n.toLocaleString('de-DE', { maximumSignificantDigits: 2 })} $` : `${n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} $`);
-const time = (ts: number) => new Date(ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-const dateTime = (ts: number) => new Date(ts).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const num = (n: number) => n.toLocaleString(locale());
+const usd = (n: number) => (n === 0 ? '0 $' : n < 0.01 ? `${n.toLocaleString(locale(), { maximumSignificantDigits: 2 })} $` : `${n.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} $`);
+const time = (ts: number) => new Date(ts).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+const dateTime = (ts: number) => new Date(ts).toLocaleString(locale(), { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
 function bar(value: number, max: number, cls = ''): HTMLElement {
   const pct = max > 0 ? Math.min(100, (value / max) * 100) : 0;
@@ -66,7 +66,7 @@ export function renderModerator(el: HTMLElement, m: AdminModerator, call: Call) 
   const cols: [string, ModUsageCounters | null][] = [
     [t('moderator.admin.today'), m.today],
     [t('moderator.admin.last30'), m.last30],
-    [m.total ? t('moderator.admin.totalSince', { date: new Date(m.total.since).toLocaleDateString('de-DE') }) : t('moderator.admin.total'), m.total],
+    [m.total ? t('moderator.admin.totalSince', { date: new Date(m.total.since).toLocaleDateString(locale()) }) : t('moderator.admin.total'), m.total],
   ];
   const rows: [string, (c: ModUsageCounters) => Child][] = [
     [t('moderator.admin.comments'), (c) => `${num(c.said)} / ${num(c.comments)}`],

@@ -316,6 +316,12 @@ export interface GameDef<S = any, G = any> {
    * BETA_GAMES=1, and marked with a BETA badge in the game selection.
    */
   beta?: boolean;
+  /**
+   * Games that need content (questions, words, …): the folders it comes from, i.e. the built-in
+   * one in the configured language (see builtinDir) and the custom one. Without a single content
+   * file there the game is "not translated yet": greyed out in the lobby and can't be started.
+   */
+  contentDirs?(config: Config): (string | null | undefined)[];
   achievements?: GameAchievement[];
   /** keys of profile.stats.games.<id> shown in the profile */
   stats?: string[];

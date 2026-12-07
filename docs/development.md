@@ -159,10 +159,7 @@ client/            browser code (compiled to dist/web, served as /js/… and /ga
   games/<id>/      host.ts + player.ts of each game (+ fixtures.ts: sample TV screens)
 public/            static files: HTML, CSS (incl. games/<id>/*.css), images
 types/             declarations for the untyped bits of packages (qrcode)
-questions/         built-in question sets
-songs/             built-in song lists
-figures/           built-in „Wer bin ich?“ figures
-content/           built-in content of the newer games (one folder per game)
+content/<lang>/    built-in content per language: questions/, songs/, figures/ and one folder per game
 mounts/            examples of every share (also the local defaults, see above)
 i18n/              core translations
 test/              node:test unit + e2e tests
@@ -179,11 +176,24 @@ for future games are collected in [`IDEAS.md`](../IDEAS.md).
 
 ## Translations
 
-- Core strings: `i18n/<lang>.json`
-- Per game: `server/games/<id>/i18n/<lang>.json`
-- Select with `GAME_LANG=<lang>` (falls back to German for missing files).
+The language is server-wide: `GAME_LANG=<lang>` (default `de`, currently `de` and `en`).
 
-Question sets are content and stay in their own language.
+**UI strings**
+
+- Core strings: `i18n/<lang>.json` (`_locale` drives number formatting and speech, `_language`
+  is the language's own name, `bots` the bot texts, `items` the shop item names)
+- Per game: `server/games/<id>/i18n/<lang>.json`
+- A missing file or key falls back to German, key by key.
+
+**Content** (questions, words, figures, songs, …) lives in `content/<lang>/<kind>/` – e.g.
+`content/en/questions/`, `content/en/wortverbot/`. There is no fallback to German content: a game
+with no content files for the selected language is greyed out in the lobby, shows a "not
+translated yet" note and cannot be started. Custom content from the mounts (`/questions`,
+`/content/<game>`, …) counts for every language. Check new files with
+`GAME_LANG=<lang> npm run check-content`.
+
+Translating a game: copy the German folder, adapt the items to the target culture (don't
+translate 1:1 what only makes sense in Germany), and run the check.
 
 ## CI / Docker image
 

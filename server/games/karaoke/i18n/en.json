@@ -1,0 +1,99 @@
+{
+  "name": "Karaoke",
+  "tagline": "Sing to win – your phone is the mic!",
+  "settings": {
+    "mode": "Mode",
+    "judge": "Scoring",
+    "difficulty": "Difficulty",
+    "length": "Length",
+    "rounds": "Rounds",
+    "vocals": "Lower the original vocals",
+    "mic": "Microphone",
+    "sets": "Songs"
+  },
+  "modes": {
+    "stage": "Open stage",
+    "stageDesc": "Everyone sings solo in turn – the others give stars.",
+    "duet": "Duet",
+    "duetDesc": "Pairs sing together – new pairs every round.",
+    "battle": "Battle",
+    "battleDesc": "Everyone sings the same song at once – only the notes count."
+  },
+  "judge": {
+    "both": "Notes + audience",
+    "pitch": "Notes only (mic)",
+    "audience": "Audience only (no mic)"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard"
+  },
+  "length": {
+    "excerpt": "Excerpt (~75 s)",
+    "full": "Full song"
+  },
+  "noHttps": "Phones only allow the microphone over HTTPS. Set HTTPS_PORT (see README) – otherwise only “Audience only” works.",
+  "errors": {
+    "noSongs": "No karaoke songs selected.",
+    "duet": "A duet needs at least 2 players."
+  },
+  "ach": {
+    "superstar": { "name": "Superstar", "desc": "Over 9,000 points for the notes" },
+    "ovation": { "name": "Standing ovation", "desc": "Got only 5-star ratings (at least 2)" },
+    "harmony": { "name": "Dream team", "desc": "Hit almost everything well together in a duet" }
+  },
+  "stats": {
+    "sung": "Songs sung",
+    "perfectLines": "Perfect lines"
+  },
+  "intro": {
+    "rule1": "Your phone is your microphone – hold it close to your mouth.",
+    "rule2": "Hit the notes! The octave doesn't matter: anyone can sing anything.",
+    "stage": "Everyone sings solo in turn, then all the others give 1–5 stars.",
+    "duet": "Two sing together every time – with new partners every round.",
+    "battle": "Everyone sings the same song at once. Who hits the most notes?",
+    "audience": "No mic today: after every song the audience gives 1–5 stars."
+  },
+  "rating": {
+    "perfect": "Perfect!",
+    "great": "Great!",
+    "good": "Good",
+    "meh": "Off"
+  },
+  "ranks": { "r0": "Grumbler", "r1": "Shower singer", "r2": "Talent", "r3": "Star", "r4": "Superstar" },
+  "turnOf": "Round {round} · Song {turn} of {turns}",
+  "nextUp": "On stage next:",
+  "part": "Voice {n}",
+  "sitOut": "{name} sits out and is head judge (counts double)",
+  "getReady": "Mics on! Starting soon…",
+  "melody": "Melody version",
+  "rateTitle": "Audience, your stars!",
+  "voted": "{n} of {m} have rated",
+  "pitch": "Notes",
+  "stars": "Stars",
+  "points": "+{n}",
+  "player": {
+    "micOn": "Mic on & ready",
+    "noMic": "Sing without a mic",
+    "letsGo": "I'm ready",
+    "micCheck": "Sing a note!",
+    "micDenied": "No access to the microphone. Allow it in your browser settings.",
+    "micInsecure": "The microphone only works over HTTPS – ask the host for the secure link.",
+    "ready": "Ready! Starting soon.",
+    "yourTurn": "Your turn!",
+    "duetWith": "Duet with {name}",
+    "yourPart": "You sing voice {n}",
+    "sitOut": "You sit out this round – your stars count double!",
+    "waitFor": "{names} will sing next",
+    "listen": "Listen closely – you'll rate it in a moment.",
+    "listenPitch": "Listen closely!",
+    "rate": "How was it?",
+    "rated": "Thanks! You gave {n} ★.",
+    "rateWait": "The audience is rating you…",
+    "higher": "higher",
+    "lower": "lower",
+    "noMicHint": "Without a mic: only the stars count.",
+    "yourPoints": "Your points"
+  }
+}

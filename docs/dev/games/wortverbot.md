@@ -40,7 +40,7 @@ reshuffled from the used cards when it runs out.
 
 ## Content
 
-`loadTabooSets` – built-in [`content/wortverbot/`](../../../content/wortverbot/) plus
+`loadTabooSets` – built-in [`content/de/wortverbot/`](../../../content/de/wortverbot/) plus
 `/content/wortverbot/`, `Begriff | 3–6 verbotene Wörter`.
 
 ## AI moderator

@@ -1,12 +1,10 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { Quiz, scorePrice, type QuizSettings, type QuizVariant } from '../quiz/index.ts';
 import { loadSets } from '../quiz/questions.ts';
-import { setsField } from '../../content.ts';
+import { builtinDir, setsField } from '../../content.ts';
 import type { GameDef } from '../../types.ts';
 import type { QuizTypes } from '../../../shared/games/quiz.ts';
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/preisfieber');
+const BUILTIN_DIR = builtinDir('preisfieber');
 
 /**
  * "Preisfieber": guess the price of a product – the closest guess that is not too high wins.
@@ -21,6 +19,7 @@ const VARIANT: QuizVariant = {
 
 const price: GameDef<QuizSettings, QuizTypes> = {
   id: 'price',
+  contentDirs: (config) => [BUILTIN_DIR, config.pricesDir],
   icon: '🏷️',
   minPlayers: 1,
   maxPlayers: 24,

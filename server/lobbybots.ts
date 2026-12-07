@@ -75,7 +75,7 @@ export class LobbyBots {
       send: (raw: string) => ref.brain?.onMessage(JSON.parse(raw)),
       close: () => this.remove(id),
     } as unknown as PlayerSocket;
-    const brain = createBotBrain({ send: (o) => this.room.onPlayerMessage(sock, { t: 'game', ...o }) });
+    const brain = createBotBrain({ texts: this.room.d.i18n.list, send: (o) => this.room.onPlayerMessage(sock, { t: 'game', ...o }) });
     ref.brain = brain;
     this.bots.set(id, { sock, brain });
     this.room.addPlayer(sock, id);

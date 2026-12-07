@@ -62,7 +62,7 @@ Unsere Band | Proberaum-Hit | 2019 | proberaum/hit.mp3
   songs). A YouTube link/id pins the exact video, a file name refers to an audio file in `/music`.
 - **Start** sets where the clip begins; otherwise the *Ausschnitt* setting decides.
 - Built-in lists ship with the image (international and German hits, rock, film songs …, see
-  [`songs/`](../../songs/)). Example: [`mounts/songs/beispiel.txt`](../../mounts/songs/beispiel.txt).
+  [`content/de/songs/`](../../content/de/songs/)). Example: [`mounts/songs/beispiel.txt`](../../mounts/songs/beispiel.txt).
 - Header lines and comments work like in all content files, see
   [Content files](../shares/content.md#common-format).
 

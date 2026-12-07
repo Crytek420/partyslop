@@ -39,7 +39,7 @@ intro → [round: write (writeTime) → duel 1: vote → result → duel 2 … �
 
 ## Content
 
-`loadPromptSets` – built-in [`content/pointenduell/`](../../../content/pointenduell/) plus
+`loadPromptSets` – built-in [`content/de/pointenduell/`](../../../content/de/pointenduell/) plus
 `/content/pointenduell/`; `___` marks the gap, otherwise the line is a question.
 
 ## AI moderator

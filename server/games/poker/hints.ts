@@ -3,13 +3,14 @@
  *   hint 1 – a wide range containing the answer
  *   hint 2 – a narrower range inside it, or the first digit
  */
+import { locale } from '../../i18n.ts';
 import type { Translate } from '../../i18n.ts';
 import type { Question } from '../quiz/questions.ts';
 
 /** What the hints need of a question (text and unit help to find natural limits). */
 type HintQuestion = Pick<Question, 'a'> & Partial<Pick<Question, 'q' | 'unit' | 'hints' | 'year'>>;
 
-const nf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 });
+const nf = { format: (n: number) => new Intl.NumberFormat(locale(), { maximumFractionDigits: 3 }).format(n) };
 type Range = [number, number];
 
 function niceStep(x: number): number {

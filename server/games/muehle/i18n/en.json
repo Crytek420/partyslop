@@ -1,0 +1,83 @@
+{
+  "name": "Nine Men's Morris",
+  "tagline": "Three in a row – and a piece is gone!",
+  "settings": {
+    "flying": "Flying with three pieces",
+    "moveTime": "Time per move",
+    "pairsInfo": "Always in pairs: pairings are drawn, up to {n} matches run at the same time. With an odd number of players, one sits out."
+  },
+  "intro": {
+    "rule1": "Everyone has 9 pieces. Take turns placing them on free points. White starts.",
+    "rule2": "Then you move your pieces along the lines to a free neighboring point.",
+    "rule3": "Three of your own pieces in a row are a mill: you take one of your opponent's pieces (not from a mill, unless there's no other choice).",
+    "rule4": "Whoever has only two pieces left or can't move anymore loses.",
+    "flying": "With only three pieces left you may fly – to any free point.",
+    "pairs": "The pairings",
+    "bench": "{name} sits out this time"
+  },
+  "side": {
+    "0": "White",
+    "1": "Black"
+  },
+  "phase": {
+    "place": "places",
+    "move": "moves",
+    "fly": "flies",
+    "remove": "takes a piece!"
+  },
+  "inHand": "{n} to place",
+  "taken": "{n} lost",
+  "quiet": "{n}/{max} moves without a capture",
+  "result": {
+    "win": "{name} wins!",
+    "draw": "Draw",
+    "reason": {
+      "pieces": "only two pieces left",
+      "blocked": "can't move",
+      "quiet": "{max} moves without a capture",
+      "repeat": "same position three times"
+    }
+  },
+  "running": "{n} of {total} matches still running",
+  "allDone": "All matches are decided!",
+  "benchList": "Sitting out:",
+  "label": {
+    "win": "Win against {name}",
+    "draw": "Draw against {name}",
+    "loss": "Loss against {name}"
+  },
+  "player": {
+    "you": "You play {side} against {name}",
+    "place": "Tap a free point to place a piece.",
+    "move": "Tap one of your pieces, then the target.",
+    "fly": "You fly! Tap a piece, then any free point.",
+    "remove": "Mill! Tap an opponent's piece to take it.",
+    "wait": "It's {name}'s turn…",
+    "won": "You won! 🎉",
+    "lost": "You lost …",
+    "draw": "Draw",
+    "waitOthers": "Wait until the other matches are done.",
+    "bench": "You're sitting out this round – watch the TV!",
+    "errors": {
+      "occupied": "That point is already taken.",
+      "illegal": "That move isn't allowed.",
+      "protected": "That piece is in a mill.",
+      "not_your_turn": "It's not your turn.",
+      "must_remove": "Take a piece first!",
+      "must_place": "Place all pieces first.",
+      "must_move": "All pieces are placed – now you move."
+    }
+  },
+  "stats": {
+    "played": "Morris played",
+    "won": "Morris won",
+    "mills": "Mills closed",
+    "taken": "Pieces captured"
+  },
+  "ach": {
+    "zwickmuehle": { "name": "Double mill", "desc": "Closed a mill three moves in a row." },
+    "flawless": { "name": "Not a scratch", "desc": "Won a match without losing a piece." },
+    "blockade": { "name": "Walled in", "desc": "Won because the opponent couldn't move anymore." },
+    "three_legs": { "name": "On three legs", "desc": "Won with only three pieces left." }
+  }
+}

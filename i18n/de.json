@@ -1,5 +1,6 @@
 {
   "_locale": "de-DE",
+  "_language": "Deutsch",
   "app": {
     "name": "PARTY SLOP",
     "tagline": "Minispiele für Wohnzimmer-Helden"
@@ -43,6 +44,9 @@
   },
   "lobby": {
     "join": "Mitspielen!",
+    "untranslatedTitle": "Noch nicht übersetzt",
+    "untranslatedText": "Für dieses Spiel gibt es noch keine Inhalte auf {language}. Hilf mit und übersetze es – Beiträge sind auf GitHub willkommen:",
+    "untranslatedShort": "Noch nicht auf {language} übersetzt",
     "code": "Raum-Code",
     "players": "Spieler",
     "noPlayers": "Noch niemand da… zückt eure Handys!",
@@ -314,7 +318,8 @@
     "notEnoughPlayers": "Mindestens {n} Spieler nötig!",
     "startFailed": "Spiel konnte nicht gestartet werden: {msg}",
     "generic": "Da ist etwas schiefgelaufen.",
-    "notEnoughForTeams": "Für die Teams sind mindestens {n} Spieler nötig!"
+    "notEnoughForTeams": "Für die Teams sind mindestens {n} Spieler nötig!",
+    "untranslated": "Dieses Spiel gibt es noch nicht auf {language}. Hilf mit und übersetze es auf GitHub: {url}"
   },
   "teams": {
     "names": {

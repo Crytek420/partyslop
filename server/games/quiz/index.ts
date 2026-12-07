@@ -1,8 +1,6 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { loadSets, pickQuestions, type Question, type QuestionFile } from './questions.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, setOption, type Picked, type SetSource } from '../../content.ts';
+import { builtinDir, gameError, setOption, type Picked, type SetSource } from '../../content.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
@@ -39,7 +37,7 @@ export interface QuizVariant {
   score(correct: number, answers: Answer[]): ScoredGuess[];
 }
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../questions');
+const BUILTIN_DIR = builtinDir('questions');
 
 export const POINTS = { closest: 3, second: 1, exactBonus: 2 };
 const INTRO_MS = 14_000;
@@ -354,6 +352,7 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
 
 const quiz: GameDef<QuizSettings, QuizTypes> = {
   id: 'quiz',
+  contentDirs: (config) => [BUILTIN_DIR, config.questionsDir],
   icon: '🔢',
   minPlayers: 1,
   maxPlayers: 24,

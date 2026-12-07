@@ -17,7 +17,7 @@ import { loadQuestionSets, loadIcebreakerSets } from '../server/games/salad/inde
 import { loadTopicSets } from '../server/games/rap/index.ts';
 import { loadPlaceSets } from '../server/games/geo/index.ts';
 import { loadFigureSets } from '../server/games/whoami/figures.ts';
-import { loadTextSets } from '../server/content.ts';
+import { builtinDir, loadTextSets } from '../server/content.ts';
 import { parseSongFile, BUILTIN_SONGS_DIR } from '../server/music.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,8 +33,8 @@ interface Check {
 const norm = (s: string) => s.toLocaleLowerCase('de').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 const checks: Check[] = [
-  { game: 'Schätzomat / Quiz Poker', sets: loadSets(path.join(ROOT, 'questions'), null), field: 'questions', label: (q) => q.q },
-  { game: 'Preisfieber', sets: loadSets(path.join(ROOT, 'content/preisfieber'), null), field: 'questions', label: (q) => q.q },
+  { game: 'Schätzomat / Quiz Poker', sets: loadSets(builtinDir('questions'), null), field: 'questions', label: (q) => q.q },
+  { game: 'Preisfieber', sets: loadSets(builtinDir('preisfieber'), null), field: 'questions', label: (q) => q.q },
   { game: 'Lügenbaron', sets: loadBluffSets(null), field: 'questions', label: (q) => q.q },
   { game: 'Kritzeln', sets: loadWordSets(null), field: 'words', label: (w) => w.word },
   { game: 'Wortverbot', sets: loadTabooSets(null), field: 'cards', label: (c) => c.term },
@@ -43,7 +43,7 @@ const checks: Check[] = [
   { game: 'Wortsalat (Eisbrecher)', sets: loadIcebreakerSets(null), field: 'icebreakers', label: (q) => q.text },
   { game: 'Reimschlacht', sets: loadTopicSets(null), field: 'topics', label: (t) => t.topic },
   { game: 'Kartenraten', sets: loadPlaceSets(null), field: 'places', label: (p) => p.name },
-  { game: 'Wer bin ich?', sets: loadFigureSets(path.join(ROOT, 'figures'), null), field: 'figures', label: (f) => f.name },
+  { game: 'Wer bin ich?', sets: loadFigureSets(builtinDir('figures'), null), field: 'figures', label: (f) => f.name },
   { game: 'Songquiz', sets: loadTextSets(BUILTIN_SONGS_DIR, null, parseSongFile, { field: 'songs', tag: 'songs' }), field: 'songs', label: (s) => `${s.artist} – ${s.title}` },
 ];
 

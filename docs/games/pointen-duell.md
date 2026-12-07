@@ -54,7 +54,7 @@ Der schlechteste Name für ein Haustier: ___
 ```
 
 General rules (headers, comments, folders): [Content files](../shares/content.md). Built-in sets:
-[`content/pointenduell/`](../../content/pointenduell/).
+[`content/de/pointenduell/`](../../content/de/pointenduell/).
 
 ---
 

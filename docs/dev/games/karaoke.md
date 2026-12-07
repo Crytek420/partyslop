@@ -12,7 +12,7 @@ Game id `karaoke` · [Player docs](../../games/karaoke.md) · general module con
 | [`shared/games/karaoke.ts`](../../../shared/games/karaoke.ts) | contract: `KSong` (lines of `KNote`s in song ms + MIDI pitch), `Singer`, `TurnResult`, views `intro`, `ready`, `sing`, `rate`, `result` |
 | [`shared/pitch.ts`](../../../shared/pitch.ts) | pitch helpers shared by phone and server |
 | [`server/games/karaoke/ultrastar.ts`](../../../server/games/karaoke/ultrastar.ts) | UltraStar parser, `pickWindow` (excerpt), `splitForDuet` |
-| [`server/games/karaoke/library.ts`](../../../server/games/karaoke/library.ts) | song lists from `content/karaoke/` + `/content/karaoke/`, audio at `/media/karaoke/<key>` (host port only) |
+| [`server/games/karaoke/library.ts`](../../../server/games/karaoke/library.ts) | song lists from `content/de/karaoke/` + `/content/karaoke/`, audio at `/media/karaoke/<key>` (host port only) |
 | [`server/games/karaoke/scoring.ts`](../../../server/games/karaoke/scoring.ts) | `scoreTrack`, `bestOffset` (latency calibration), `rateLine`, `duetRounds`, `cleanFrames` |
 | [`server/games/karaoke/index.ts`](../../../server/games/karaoke/index.ts) | `Karaoke`: plan, turns, live judging, ratings, results |
 | [`client/js/common/mic.ts`](../../../client/js/common/mic.ts) + `mic-worklet.ts` | the phone as microphone: getUserMedia → AudioWorklet → McLeod pitch detection |

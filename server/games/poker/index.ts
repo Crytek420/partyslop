@@ -1,10 +1,9 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { locale } from '../../i18n.ts';
 import { loadSets, pickQuestions, type Question } from '../quiz/questions.ts';
 import { RoundGame } from '../base.ts';
 import { PokerTable, type Seat } from './engine.ts';
 import { hintsFor } from './hints.ts';
-import { gameError, setOption, type Picked } from '../../content.ts';
+import { builtinDir, gameError, setOption, type Picked } from '../../content.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { RankingInput } from '../../../shared/protocol.ts';
@@ -14,8 +13,8 @@ import type {
 
 const ACTIONS: readonly string[] = ['fold', 'check', 'call', 'raise', 'allin'] satisfies PokerAction[];
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../questions');
-const nf = new Intl.NumberFormat('de-DE');
+const BUILTIN_DIR = builtinDir('questions');
+const nf = { format: (n: number) => new Intl.NumberFormat(locale()).format(n) };
 
 const INTRO_MS = 15_000;
 const OFFLINE_ACTION_MS = 6_000;
@@ -439,6 +438,7 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
 
 const poker: GameDef<PokerSettings, PokerTypes> = {
   id: 'poker',
+  contentDirs: (config) => [BUILTIN_DIR, config.questionsDir],
   icon: '🃏',
   minPlayers: 2,
   maxPlayers: 8,

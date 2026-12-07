@@ -1,0 +1,86 @@
+{
+  "name": "Guesstimator",
+  "tagline": "Who guesses closest to the truth?",
+  "settings": {
+    "rounds": "Rounds",
+    "answerTime": "Answer time",
+    "sets": "Question categories"
+  },
+  "intro": {
+    "title": "How to play",
+    "rule1": "Every question has a number as its answer.",
+    "rule2": "Type your estimate into your phone before time runs out.",
+    "rule3": "Closest: +{closest} points. Second closest: +{second}.",
+    "rule4": "Bullseye (exactly right): +{exact} bonus!",
+    "info": "{rounds} rounds · {time} seconds per question",
+    "ready": "Get ready…"
+  },
+  "round": "Round {n}/{total}",
+  "answerIn": "Answer in {unit}",
+  "answered": "{n}/{total} have answered",
+  "correctIs": "The correct answer is…",
+  "noAnswers": "Nobody answered. Too bad!",
+  "noAnswer": "no answer",
+  "off": "off by {n}",
+  "exact": "BULLSEYE!",
+  "standings": "Standings",
+  "finalStandings": "Final standings",
+  "player": {
+    "getReady": "Get ready!",
+    "watchScreen": "Look at the big screen.",
+    "yourGuess": "Your estimate",
+    "send": "Send",
+    "sent": "Answer sent!",
+    "waitOthers": "Waiting for the others…",
+    "tooLate": "Time's up!",
+    "correct": "Correct would be:",
+    "yourAnswer": "Your answer:",
+    "noAnswer": "You didn't answer.",
+    "placeRound": "Place {n} this round",
+    "rank": "Place {rank} of {total}",
+    "total": "{n} points in total",
+    "wait": "Back in a moment…",
+    "tooHigh": "Too high – no points!"
+  },
+  "stats": {
+    "played": "Guesstimator played",
+    "won": "Guesstimator won",
+    "roundsWon": "Rounds won",
+    "perfect": "Bullseyes",
+    "answers": "Estimates given"
+  },
+  "ach": {
+    "perfect_answer": {
+      "name": "Bullseye",
+      "desc": "Estimated an answer exactly right."
+    },
+    "close_call": {
+      "name": "Hair's breadth",
+      "desc": "Less than 1 % off the correct answer."
+    },
+    "quick_draw": {
+      "name": "Quick draw",
+      "desc": "Answered within 5 seconds and still came closest."
+    },
+    "streak": {
+      "name": "Serial offender",
+      "desc": "Closest three rounds in a row."
+    },
+    "quiz_master": {
+      "name": "Estimation king",
+      "desc": "Won the Guesstimator alone against at least 2 opponents."
+    },
+    "flawless": {
+      "name": "Flawless",
+      "desc": "Closest in every round (at least 5 rounds)."
+    },
+    "way_off": {
+      "name": "Way off",
+      "desc": "Off by more than a factor of 10. Respect!"
+    }
+  },
+  "errors": {
+    "noQuestions": "No questions found. Pick at least one category with questions."
+  },
+  "over": "too high by {n}"
+}

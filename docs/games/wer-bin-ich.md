@@ -65,7 +65,7 @@ lookup off; figures without a local picture then get a plain head.
 Header lines and comments work like in all content files, see
 [Content files](../shares/content.md#common-format). Example:
 [`mounts/figures/beispiel.txt`](../../mounts/figures/beispiel.txt); built-in sets:
-[`figures/`](../../figures/).
+[`content/de/figures/`](../../content/de/figures/).
 
 ---
 

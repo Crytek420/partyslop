@@ -8,7 +8,7 @@ Self-hosted pixel-art party minigames for game nights, inspired by classic couch
 the **host screen** runs in a browser (TV, beamer or screen share), and every player
 uses their **smartphone as the controller**. Everyone joins by scanning a QR code.
 
-The UI is German, translations can be added (see [Translations](docs/development.md#translations)).
+The UI is German or English (`GAME_LANG=en`); the content of most games is German-only so far – games without content in the selected language are greyed out. Translations are welcome (see [Translations](docs/development.md#translations)).
 
 <a href="docs/features.md"><img src="docs/partyslop.svg" alt="PARTY SLOP – phones as game pads, 18 games, pixel avatars, gold and shop, achievements, chiptune, AI moderator, arcade, VIP remote, teams and audience, Discord bot, self-hosted" width="100%"></a>
 

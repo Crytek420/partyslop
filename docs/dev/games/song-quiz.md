@@ -15,7 +15,7 @@ Game id `songs` · [Player docs](../../games/song-quiz.md) · general module con
 
 ## The music library
 
-The song lists (`/songs` + built-in [`songs/`](../../../songs/)) are only metadata. `MusicLibrary`
+The song lists (`/songs` + built-in [`content/de/songs/`](../../../content/de/songs/)) are only metadata. `MusicLibrary`
 turns every song into a playable source (`SongSource`): a downloaded file in `/music`, an own
 audio file, or – in stream mode – a resolved YouTube video id that `song-player.ts` plays with the
 YouTube embed in the host browser. Preloading (`MUSIC_PRELOAD`) runs in the background on start and

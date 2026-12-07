@@ -32,7 +32,7 @@ foo: bar
 });
 
 test('built-in figures are valid', () => {
-  const sets = loadFigureSets(path.join(ROOT, 'figures'), null);
+  const sets = loadFigureSets(path.join(ROOT, 'content/de/figures'), null);
   assert.ok(sets.length >= 6);
   const names = new Set();
   for (const s of sets) {

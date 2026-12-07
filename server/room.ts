@@ -13,6 +13,7 @@ import { RoomModerator, normalizePrefs, DEFAULT_PREFS } from './moderator/index.
 
 const MOTION_STATES: MotionState[] = ['ok', 'none', 'ask', 'denied', 'insecure', 'unknown'];
 import { ContentTrack } from './tracking.ts';
+import { isUntranslated } from './content.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
 import type { LobbySnapshot } from './discord/card.ts';
@@ -137,7 +138,8 @@ export class Room {
     this.d = deps;
     this.code = code;
     this.manager = manager;
-    this.selectedGame = [...deps.games.keys()][0];
+    // the first game that can be played in the configured language
+    this.selectedGame = ([...deps.games.values()].find((g) => !isUntranslated(g, deps.config)) || [...deps.games.values()][0])?.id;
     this.newProfiles = !!deps.config?.newProfiles;
   }
 
@@ -397,7 +399,13 @@ export class Room {
       audience: !!g.audience,
       needs: g.needs || [],
       beta: !!g.beta,
+      untranslated: this.untranslated(g),
     }));
+  }
+
+  /** A content game without any content in the configured language (and no custom content). */
+  untranslated(g: GameDef): boolean {
+    return isUntranslated(g, this.d.config);
   }
 
   joinUrl(ws?: Socket): string {
@@ -466,6 +474,7 @@ export class Room {
       t: 'room',
       code: this.code,
       joinUrl: this.joinUrl(ws),
+      repoUrl: this.d.config?.reportUrl || '',
       phase: this.phase,
       gameId: this.gameId,
       selectedGame: this.selectedGame,
@@ -1174,6 +1183,10 @@ export class Room {
   async startGame(gameId: string, raw: Record<string, unknown>, ws: Socket) {
     const def = this.d.games.get(gameId);
     if (!def) return;
+    if (this.untranslated(def)) {
+      this.send(ws, { t: 'error', key: 'errors.untranslated', params: { language: this.d.i18n.t('_language'), url: this.d.config.reportUrl } });
+      return;
+    }
     const online = [...this.socks.keys()].filter((pid) => !this.watchers.has(pid));
     if (online.length < def.minPlayers) {
       this.send(ws, { t: 'error', key: 'errors.notEnoughPlayers', params: { n: def.minPlayers } });

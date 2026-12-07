@@ -1,0 +1,79 @@
+{
+  "name": "Durak",
+  "tagline": "Whoever still has cards at the end is the fool!",
+  "settings": {
+    "cheating": "Cheating allowed",
+    "actionTime": "Time per move"
+  },
+  "intro": {
+    "rule1": "36 cards (6 to ace), everyone holds 6. Trump is the suit of the bottom card.",
+    "rule2": "The attacker plays a card, the next player defends: a higher card of the same suit or a trump.",
+    "rule3": "Everyone else may throw in cards whose ranks are already on the table. Whoever can't beat them must take everything.",
+    "rule4": "Whoever runs out of cards is out. The last one holding cards is the fool!",
+    "cheat": "Cheating allowed: wrong cards are accepted – call “Cheat!” before the trick is over! Caught: card back + a penalty card. False alarm: a penalty card for you.",
+    "info": "{n} players · Trump:"
+  },
+  "role": {
+    "attacker": "attacks",
+    "defender": "defends"
+  },
+  "deck": "Deck",
+  "discard": "Discard",
+  "trump": "Trump",
+  "taking": "{name} takes!",
+  "passed": "done",
+  "out": "out {n}.",
+  "ev": {
+    "take": "{name} takes the cards",
+    "took": "{name} picked up {n} cards",
+    "beaten": "{name} fended off everything!",
+    "caught": "CAUGHT! {name} cheated – {by} saw it",
+    "false_alarm": "False alarm! {name} gets a penalty card",
+    "got_away": "{name} got away with cheating 🤫",
+    "out": "{name} is out!",
+    "pass": "{name} is done"
+  },
+  "durakIs": "{name} is the fool!",
+  "noDurak": "A draw – no fool!",
+  "label": {
+    "durak": "Fool!",
+    "out": "out {n}."
+  },
+  "player": {
+    "yourTurnAttack": "You attack! Drag a card onto the table.",
+    "throwIn": "Throw in (drag a card onto the table) or press “Done”.",
+    "defend": "Defend: drag a card onto the card on the table.",
+    "taking": "You take the cards.",
+    "wait": "Wait…",
+    "play": "Play",
+    "cheatPlay": "🤫 Cheat",
+    "take": "Take",
+    "pass": "Done",
+    "accuse": "Cheat!",
+    "out": "You're out – place {n}!",
+    "youAreDurak": "You're the fool!",
+    "pickCard": "Pick a card from your hand first.",
+    "errors": {
+      "illegal": "That card doesn't work here.",
+      "table_full": "The table is full.",
+      "not_your_turn": "The attacker has to start.",
+      "no_target": "That card has already been beaten.",
+      "not_in_hand": "You don't have that card anymore.",
+      "must_lead": "A card has to be played first."
+    }
+  },
+  "stats": {
+    "played": "Durak played",
+    "won": "Durak won",
+    "durak": "Times the fool",
+    "cheats": "Successful cheats",
+    "caught": "Cheaters caught"
+  },
+  "ach": {
+    "dummkopf": { "name": "Fool", "desc": "Was the last one with cards in hand." },
+    "first_out": { "name": "Off and away", "desc": "First one out (at least 3 players)." },
+    "wall": { "name": "Bulwark", "desc": "Fended off six cards in one trick." },
+    "eagle": { "name": "Eagle eye", "desc": "Caught a cheater." },
+    "card_shark": { "name": "Card shark", "desc": "Cheated unnoticed three times in one game." }
+  }
+}

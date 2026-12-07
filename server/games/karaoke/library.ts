@@ -5,13 +5,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { contentKey, listTxt, type ParseError } from '../../content.ts';
+import { builtinDir, contentKey, listTxt, type ParseError } from '../../content.ts';
 import { AUDIO_EXT, sendAudio } from '../../music.ts';
 import { decodeText, parseUltraStar, type ParsedSong } from './ultrastar.ts';
 
-export const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/karaoke');
+export const BUILTIN_DIR = builtinDir('karaoke');
 
 export interface KaraokeSong extends ParsedSong {
   key: string;

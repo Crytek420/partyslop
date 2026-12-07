@@ -1,0 +1,145 @@
+{
+  "name": "Bowling",
+  "tagline": "Swing your phone like a ball – strike!",
+  "settings": {
+    "frames": "Frames",
+    "throwTime": "Time per throw",
+    "how": "The phone is the ball: hold it upright in your throwing hand, press and hold the red circle, swing back, swing forward and let go when your arm points straight down. Turning your wrist adds spin.",
+    "training": "Training mode (collect throw data)",
+    "trainingInfo": "Training mode: every throw gets a target (straight, left, right, with spin). The phones store the raw sensor data of each throw on the server, then the player says how the throw felt. Download on the admin page."
+  },
+  "noHttps": "On many phones (iPhone, newer Chrome versions) motion sensors only work over HTTPS. Without HTTPS these players play in swipe mode.",
+  "intro": {
+    "rule1": "Hold your phone upright in your throwing hand, screen facing you.",
+    "rule2": "Press the red circle with your thumb and keep holding it.",
+    "rule3": "Swing back like with a ball – the further, the more power – and swing forward.",
+    "rule4": "Let go when your arm points straight down! Too early or too late costs power and direction.",
+    "rule5": "Turn your wrist left or right as you let go: the ball gets spin and curves that way.",
+    "order": "Order",
+    "frames": "{n} frames",
+    "rule6": "Use ◀ ▶ at the bottom of your phone to stand further left or right. While you swing, the red line on the TV shows where you're aiming."
+  },
+  "board": {
+    "player": "Player",
+    "total": "Total",
+    "up": "{name} is up",
+    "frame": "Frame {n}/{total}",
+    "roll": "Roll {n}",
+    "holding": "winding up …",
+    "auto": "Time's up – thrown automatically",
+    "done": "Game over!",
+    "ready": "ready"
+  },
+  "effect": {
+    "strike": "STRIKE!",
+    "double": "DOUBLE!",
+    "turkey": "TURKEY!",
+    "hambone": "HAMBONE!",
+    "spare": "SPARE!",
+    "splitSpare": "SPLIT CLEARED!",
+    "split": "SPLIT!",
+    "gutter": "GUTTER!",
+    "miss": "MISS!",
+    "nine": "SO CLOSE!"
+  },
+  "timing": {
+    "perfect": "Perfect release!",
+    "good": "Good release",
+    "early": "Released too early",
+    "late": "Released too late",
+    "wayEarly": "Released way too early",
+    "wayLate": "Released way too late"
+  },
+  "pins": "{n} pins",
+  "label": "{n} points",
+  "player": {
+    "wait": "{name} is up – watch the TV!",
+    "next": "You're up next!",
+    "yourTurn": "Your turn!",
+    "frameRoll": "Frame {frame}/{frames} · Roll {roll}",
+    "hold": "Hold the phone upright, screen facing you.\nPress and hold the red circle.",
+    "back": "Swing back …",
+    "swing": "… and forward!",
+    "release": "Let go when your arm is vertical!",
+    "measuring": "Measuring the throw …",
+    "noSwing": "No swing detected – press again and really swing back.",
+    "rolled": "{n} pins!",
+    "speed": "{n} km/h",
+    "spin": "Spin {dir}",
+    "spinLeft": "to the left",
+    "spinRight": "to the right",
+    "auto": "Time was up – the ball was thrown for you.",
+    "score": "Your score: {n}",
+    "done": "Game over – watch the TV!",
+    "sensors": {
+      "ask": "For bowling the game needs your motion sensors.",
+      "allow": "Allow sensors",
+      "denied": "The motion sensors were blocked. You're playing in swipe mode.",
+      "none": "Your device doesn't have suitable motion sensors (acceleration and rotation rate). You're playing in swipe mode.",
+      "insecure": "Motion sensors only work over HTTPS. You're playing in swipe mode."
+    },
+    "swipe": "Swipe mode: swipe up to throw the ball. Faster = more power, a curve at the end adds spin.",
+    "left": "Starting position to the left",
+    "right": "Starting position to the right",
+    "settle": "Hold still …",
+    "ready": "Ready! Now swing back",
+    "practice": "Practice swing – swing back and let go again, or hold still",
+    "cancelled": "Cancelled – not thrown",
+    "notReady": "Hold still first until the circle is green"
+  },
+  "stats": {
+    "played": "Bowling played",
+    "won": "Bowling won",
+    "strikes": "Strikes",
+    "spares": "Spares",
+    "pins": "Pins knocked down"
+  },
+  "ach": {
+    "turkey": {
+      "name": "Turkey",
+      "desc": "Three strikes in a row."
+    },
+    "split_spare": {
+      "name": "Magic hand",
+      "desc": "Cleared a split."
+    },
+    "clean_game": {
+      "name": "Clean game",
+      "desc": "A game of at least 5 frames without an open frame (only strikes and spares)."
+    },
+    "gutter_king": {
+      "name": "Gutter king",
+      "desc": "Threw into the gutter three times in one game."
+    }
+  },
+  "training": {
+    "title": "Training",
+    "target": {
+      "straight": "straight at the head pin",
+      "left": "slightly to the left",
+      "right": "slightly to the right",
+      "hookLeft": "straight, with spin to the left",
+      "hookRight": "straight, with spin to the right"
+    },
+    "goal": "🎯 Target: {target}",
+    "howDir": "Where did your throw go?",
+    "howTiming": "When did you let go?",
+    "dir": {
+      "left": "◀ left",
+      "straight": "straight",
+      "right": "right ▶"
+    },
+    "timing": {
+      "early": "too early",
+      "good": "good",
+      "late": "too late"
+    },
+    "thanks": "Thanks – saved!",
+    "measured": "Measured: {angle}° ({method})",
+    "plane": "Swing plane: {angle}°",
+    "method": {
+      "position": "Positions",
+      "plane": "Swing plane"
+    }
+  }
+}

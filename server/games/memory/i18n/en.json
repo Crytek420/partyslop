@@ -1,0 +1,39 @@
+{
+  "name": "Pair Hunt",
+  "tagline": "Flip cards, find pairs – who remembers the most?",
+  "settings": {
+    "pairs": "Number of pairs",
+    "turnTime": "Time per card"
+  },
+  "intro": {
+    "rule1": "Tap two cards on your phone – they're revealed on the TV.",
+    "rule2": "Same picture: the pair is yours and you go again.",
+    "rule3ffa": "No pair: the cards are flipped back and it's the next player's turn.",
+    "rule3teams": "No pair: it's the other team's turn.",
+    "rule4teams": "In a team anyone may tap any card – agree on who presses!",
+    "info": "{pairs} pairs · {time} seconds per card"
+  },
+  "turn": "It's {name}'s turn",
+  "turnTeam": "It's {team}'s turn",
+  "streak": "{n} pairs in a row!",
+  "miss": "No pair, sorry",
+  "allFound": "All pairs found!",
+  "pairsLabel": "{n} pairs",
+  "player": {
+    "yourTurn": "Your turn!",
+    "teamTurn": "Your team's turn – talk it over!",
+    "wait": "It's {name}'s turn",
+    "waitTeam": "It's {team}'s turn",
+    "pairs": "Your pairs: {n}"
+  },
+  "stats": {
+    "played": "Pair Hunt played",
+    "won": "Pair Hunt won",
+    "pairs": "Pairs found"
+  },
+  "ach": {
+    "streak": { "name": "Memory of an elephant", "desc": "Found three pairs in a row in one turn." },
+    "lucky": { "name": "Lucky duck", "desc": "Found a pair from two cards that had never been revealed before." },
+    "team_win": { "name": "Stronger together", "desc": "Won Pair Hunt with your team." }
+  }
+}

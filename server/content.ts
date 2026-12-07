@@ -3,7 +3,31 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { shuffle } from './util.ts';
 import { ContentTrack } from './tracking.ts';
+import { config } from './config.ts';
 import type { SchemaField, SettingOption } from '../shared/protocol.ts';
+
+/** Root of the built-in content: one folder per language (content/de, content/en, …). */
+export const CONTENT_ROOT = path.resolve(import.meta.dirname, '..', 'content');
+
+/**
+ * Folder of a kind of built-in content (`questions`, `figures`, `songs`, `luegenbaron`, …) in the
+ * configured language (GAME_LANG). It may not exist: the game is then "not translated yet".
+ */
+export const builtinDir = (kind: string, lang = config.lang) => path.join(CONTENT_ROOT, lang, kind);
+
+const contentCache = new Map<string, { at: number; has: boolean }>();
+/**
+ * Whether any of the folders holds a content file (*.txt, sub folders included). Cached for a few
+ * seconds: the lobby asks on every update, custom folders may change while the server runs.
+ */
+export function hasContent(dirs: (string | null | undefined)[]): boolean {
+  const key = dirs.join('\n');
+  const hit = contentCache.get(key);
+  if (hit && Date.now() - hit.at < 10_000) return hit.has;
+  const has = dirs.some((d) => listTxt(d).length > 0);
+  contentCache.set(key, { at: Date.now(), has });
+  return has;
+}
 
 export type Meta = Record<string, string>;
 export interface ParseError {
@@ -129,7 +153,7 @@ export function loadTextSets<S extends Parsed>(
       }
     }
   }
-  return sets.sort((a, b) => (Number(a.custom) - Number(b.custom)) || (a.order - b.order) || a.title.localeCompare(b.title, 'de'));
+  return sets.sort((a, b) => (Number(a.custom) - Number(b.custom)) || (a.order - b.order) || a.title.localeCompare(b.title, config.lang));
 }
 
 /**
@@ -205,4 +229,12 @@ export function setsField(sets: (Parsed & SetSource & Record<string, any>)[], { 
 /** Error with an i18n key (shown to the host when a game cannot start). */
 export function gameError(i18nKey: string, msg = i18nKey): Error & { i18nKey: string } {
   return Object.assign(new Error(msg), { i18nKey });
+}
+
+/**
+ * A content game without any content in the configured language and no custom content: "not
+ * translated yet" (greyed out in the lobby, can't be started). Games without content never are.
+ */
+export function isUntranslated(g: { contentDirs?(cfg: typeof config): (string | null | undefined)[] }, cfg: typeof config | undefined = config): boolean {
+  return !!g.contentDirs && !!cfg && !hasContent(g.contentDirs(cfg));
 }

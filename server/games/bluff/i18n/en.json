@@ -1,0 +1,64 @@
+{
+  "name": "Baron of Lies",
+  "tagline": "Lie so well that everyone believes you!",
+  "settings": {
+    "rounds": "Rounds",
+    "writeTime": "Time to lie",
+    "voteTime": "Voting time",
+    "doubleLast": "Last round counts double",
+    "sets": "Question categories"
+  },
+  "intro": {
+    "rule1": "Every question has a surprising true answer.",
+    "rule2": "Make up a lie that sounds believable and type it into your phone.",
+    "rule3": "Then find the truth among all the answers: +{truth} points.",
+    "rule4": "For everyone who falls for your lie: +{fooled} points.",
+    "info": "{rounds} rounds · The audience votes too"
+  },
+  "writeNow": "Make up a believable lie!",
+  "voteNow": "What's the truth?",
+  "double": "DOUBLE POINTS",
+  "lies": "{n}/{total} lies submitted",
+  "votes": "{n}/{total} have voted",
+  "audienceVotes": "{n} from the audience",
+  "lieOf": "Lie by",
+  "truth": "THE TRUTH",
+  "nobodyFell": "Nobody fell for it",
+  "fellFor": "Fell for it:",
+  "censor": "Censor",
+  "player": {
+    "placeholder": "Your lie…",
+    "send": "Submit lie",
+    "yourLie": "Your lie:",
+    "isTruth": "That's actually the truth! Make up a lie.",
+    "pickTruth": "Which answer is true?",
+    "mine": "your lie",
+    "voted": "Vote cast!",
+    "noLie": "You didn't submit a lie.",
+    "foundTruth": "Truth found!",
+    "fellFor": "Fell for the lie by {names}",
+    "fooled": "You fooled {n}!",
+    "fooledOne": "You fooled 1 person!",
+    "fooledNone": "Nobody fell for yours.",
+    "truthWas": "The truth:",
+    "audienceWrite": "The players are making up lies…",
+    "audienceVote": "Audience: what's true?"
+  },
+  "stats": {
+    "played": "Baron of Lies played",
+    "won": "Baron of Lies won",
+    "fooled": "People fooled",
+    "truths": "Truths found",
+    "lies": "Lies made up"
+  },
+  "ach": {
+    "pinocchio": { "name": "Pinocchio", "desc": "Everyone else (at least 2) fell for your lie." },
+    "detector": { "name": "Lie detector", "desc": "Found the truth in every round (at least 3 rounds)." },
+    "honest": { "name": "Honest soul", "desc": "Accidentally typed the truth as your lie." },
+    "gullible": { "name": "Gullible", "desc": "Fell for a lie three times in one game." },
+    "baron": { "name": "Baron Munchausen", "desc": "Won Baron of Lies alone against at least 2 opponents." }
+  },
+  "errors": {
+    "noQuestions": "No questions found. Pick at least one category."
+  }
+}

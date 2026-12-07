@@ -3,10 +3,21 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseNumber, parseQuestionFile, loadSets, pickQuestions } from '../server/games/quiz/questions.ts';
-import { scoreRound } from '../server/games/quiz/index.ts';
+import quiz, { scoreRound } from '../server/games/quiz/index.ts';
+import { builtinDir, isUntranslated } from '../server/content.ts';
 import { isPrivateIp, hostAllowed, cleanName, parseCookies } from '../server/util.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+test('games without content in the selected language count as untranslated', () => {
+  const de = { questionsDir: null } as any;
+  assert.equal(builtinDir('questions', 'de'), path.join(ROOT, 'content', 'de', 'questions'));
+  assert.equal(isUntranslated(quiz, de), false, 'German has built-in questions');
+  const xx = { contentDirs: (c: any) => [builtinDir('questions', 'xx'), c.questionsDir] };
+  assert.equal(isUntranslated(xx, de), true, 'no content for an unknown language');
+  assert.equal(isUntranslated(xx, { questionsDir: path.join(ROOT, 'mounts', 'questions') } as any), false, 'custom content counts for every language');
+  assert.equal(isUntranslated({}, de), false, 'games without content are always available');
+});
 
 test('parseNumber handles German and plain formats', () => {
   const cases = {
@@ -43,7 +54,7 @@ test('parseQuestionFile reads meta, questions and reports errors', () => {
 });
 
 test('all built-in question files parse without errors', () => {
-  const sets = loadSets(path.join(ROOT, 'questions'), null);
+  const sets = loadSets(path.join(ROOT, 'content/de/questions'), null);
   assert.ok(sets.length >= 6);
   for (const s of sets) {
     assert.deepEqual(s.errors, [], s.file);
@@ -55,7 +66,7 @@ test('all built-in question files parse without errors', () => {
 });
 
 test('custom questions are loaded and marked custom', () => {
-  const sets = loadSets(path.join(ROOT, 'questions'), path.join(ROOT, 'mounts', 'questions'));
+  const sets = loadSets(path.join(ROOT, 'content/de/questions'), path.join(ROOT, 'mounts', 'questions'));
   const custom = sets.filter((s) => s.custom);
   assert.ok(custom.length >= 1);
   assert.ok(custom[0].id.startsWith('custom/'));

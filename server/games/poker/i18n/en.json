@@ -1,0 +1,114 @@
+{
+  "name": "Quiz Poker",
+  "tagline": "Estimate, bluff, go all in.",
+  "settings": {
+    "startChips": "Starting chips",
+    "bigBlind": "Big blind",
+    "blindEvery": "Blinds go up every (hands, 0 = never)",
+    "maxHands": "Max. hands",
+    "guessTime": "Estimation time",
+    "actionTime": "Time per move",
+    "sets": "Question categories"
+  },
+  "intro": {
+    "title": "How to play",
+    "rule1": "Every hand is an estimation question. Type your estimate secretly into your phone – that's your hand.",
+    "rule2": "Then you bet like in poker: check, call, raise or fold.",
+    "rule3": "After every betting round there's a clue – after the second one the answer is revealed.",
+    "rule4": "Whoever is closest wins the pot. So does whoever bluffs everyone else out!",
+    "info": "{chips} starting chips · Blinds {sb}/{bb} · max. {hands} hands"
+  },
+  "hand": "Hand {n}/{total}",
+  "blinds": "Blinds {sb}/{bb}",
+  "blindsUp": "Blinds go up to {sb}/{bb}!",
+  "nextBlinds": "Blinds go up in {n} hands",
+  "nextBlindsOne": "Blinds go up next hand",
+  "pot": "Pot",
+  "hint": "Clue {n}",
+  "answer": "Answer",
+  "hidden": "???",
+  "guessPhase": "Everyone is estimating in secret…",
+  "guessed": "{n}/{total} have estimated",
+  "turn": "It's {name}'s turn",
+  "runout": "Everyone is all-in – reveal!",
+  "showdown": "Showdown!",
+  "wins": "{name} wins {n}",
+  "split": "Split pot!",
+  "noShowdown": "{name} wins without a showdown – the estimate stays secret 😎",
+  "busted": "{name} is broke!",
+  "chipsLabel": "{n} chips",
+  "outLabel": "out in hand {n}",
+  "actions": {
+    "fold": "Folds",
+    "check": "Checks",
+    "call": "Calls",
+    "raise": "Raises to {n}",
+    "allin": "ALL-IN!",
+    "auto": "(time's up)"
+  },
+  "tags": {
+    "dealer": "Dealer",
+    "sb": "Small blind",
+    "bb": "Big blind",
+    "fold": "FOLDED",
+    "allin": "ALL-IN",
+    "out": "BROKE"
+  },
+  "hints": {
+    "range": "The answer is between {lo} and {hi}{unit}.",
+    "firstDigit": "The answer has {n} digits and starts with a {d}."
+  },
+  "player": {
+    "yourGuess": "Your estimate",
+    "guessSent": "Estimate sent!",
+    "noGuess": "No estimate – you're out of this hand.",
+    "chips": "Chips",
+    "pot": "Pot",
+    "toCall": "To call",
+    "bet": "Your bet",
+    "yourTurn": "YOUR TURN!",
+    "waitFor": "It's {name}'s turn…",
+    "waitReveal": "The next clue is coming…",
+    "fold": "Fold",
+    "check": "Check",
+    "call": "Call {n}",
+    "raise": "Raise to {n}",
+    "allin": "All-in ({n})",
+    "min": "Min",
+    "halfPot": "½ pot",
+    "folded": "You folded.",
+    "isAllIn": "You're ALL-IN!",
+    "won": "You win {n} chips!",
+    "lost": "This hand went to someone else.",
+    "answer": "Answer: {n}",
+    "out": "You're broke! Watch the final.",
+    "watch": "The game is already running – you'll be in next time.",
+    "wait": "Waiting for the next hand…",
+    "errors": {
+      "raise_too_small": "Raise too small.",
+      "cannot_check": "You can't check – you have to call or fold.",
+      "not_your_turn": "It's not your turn."
+    }
+  },
+  "stats": {
+    "played": "Quiz Poker played",
+    "won": "Quiz Poker won",
+    "handsPlayed": "Hands played",
+    "handsWon": "Pots won",
+    "bluffs": "Successful bluffs",
+    "biggestPot": "Biggest pot"
+  },
+  "ach": {
+    "bluff": { "name": "Poker face", "desc": "Won a pot without a showdown although someone else had estimated better." },
+    "all_in_win": { "name": "All or nothing", "desc": "Went all-in and won the showdown." },
+    "bullseye": { "name": "Bullseye at the table", "desc": "Estimated exactly right in a showdown." },
+    "big_pot": { "name": "Big fish", "desc": "Won a pot with at least half of all chips." },
+    "poker_champ": { "name": "Chip leader", "desc": "Won Quiz Poker against at least 2 opponents." },
+    "comeback": { "name": "Comeback", "desc": "Won after being down to 20 % of your starting chips." },
+    "folded_winner": { "name": "Counted your chickens", "desc": "Folded although your estimate would have been the best." },
+    "busted": { "name": "Bust", "desc": "First one kicked off the table." }
+  },
+  "errors": {
+    "noQuestions": "No questions found. Pick at least one category."
+  }
+}

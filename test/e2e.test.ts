@@ -16,7 +16,7 @@ let HP: number;
 let tmp: string;
 const logs = () => srv.logs();
 
-const answers = new Map(loadSets(path.join(ROOT, 'questions'), path.join(ROOT, 'mounts/questions'))
+const answers = new Map(loadSets(path.join(ROOT, 'content/de/questions'), path.join(ROOT, 'mounts/questions'))
   .flatMap((s) => s.questions.map((q) => [q.q, q.a])));
 
 const SONGS = [

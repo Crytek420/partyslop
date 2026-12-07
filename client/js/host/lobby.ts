@@ -233,7 +233,9 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     clear(picker);
     for (const g of r.games) {
       const selected = g.id === r.selectedGame;
-      picker.append(h(`div.card.game-card${selected ? '.selected' : ''}`, {
+      // no content in this language yet: greyed out, still selectable (shows why it can't start)
+      picker.append(h(`div.card.game-card${selected ? '.selected' : ''}${g.untranslated ? '.untranslated' : ''}`, {
+        title: g.untranslated ? untranslatedText() : null,
         onclick: () => {
           // a second click on the selected game goes on to its settings
           if (selected) return setStep('setup');
@@ -257,6 +259,11 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     const schema = schemas[gid];
     const keepScroll = settingsEl.scrollTop;
     requestAnimationFrame(() => { settingsEl.scrollTop = keepScroll; });
+    if (room.games.find((g) => g.id === gid)?.untranslated) {
+      clear(settingsEl).append(untranslatedNote());
+      updateStart();
+      return;
+    }
     if (!schema) {
       clear(settingsEl).append(h('div.muted.blink', t('common.loading')));
       return;
@@ -270,13 +277,29 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     const r = room;
     const g = r.games.find((x) => x.id === r.selectedGame);
     const online = room.players.filter((p) => p.online && !p.watching).length;
-    let ok = !!g && online >= g.minPlayers;
+    let ok = !!g && online >= g.minPlayers && !g.untranslated;
     const lacking = room.players.filter((p) => p.online && lacksMotion(p)).map((p) => p.name);
-    startHint.textContent = g && online < g.minPlayers ? t('lobby.needPlayers', { n: g.minPlayers })
-      : lacking.length ? t('lobby.noMotionHint', { names: lacking.join(', ') }) : '';
+    startHint.textContent = g?.untranslated ? t('lobby.untranslatedShort', { language: t('_language') })
+      : g && online < g.minPlayers ? t('lobby.needPlayers', { n: g.minPlayers })
+        : lacking.length ? t('lobby.noMotionHint', { names: lacking.join(', ') }) : '';
     nextHint.textContent = startHint.textContent;
-    if (!settingsValid(schemas[room.selectedGame], values[room.selectedGame])) ok = false;
+    if (!g?.untranslated && !settingsValid(schemas[room.selectedGame], values[room.selectedGame])) ok = false;
     startBtn.disabled = !ok;
+  }
+
+  /** "This game has not been translated to <language> yet …" */
+  function untranslatedText(): string {
+    return t('errors.untranslated', { language: t('_language'), url: room?.repoUrl || '' });
+  }
+
+  /** The settings step of a game without content in this language: why, and where to help. */
+  function untranslatedNote(): HTMLElement {
+    const url = room?.repoUrl || '';
+    return h('div.untranslated-note',
+      emojiImg('🌍', 48),
+      h('h3', t('lobby.untranslatedTitle')),
+      h('p', t('lobby.untranslatedText', { language: t('_language') })),
+      url ? h('p.url', url.replace(/^https?:\/\//, '')) : '');
   }
 
   function start() {
@@ -386,7 +409,10 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       newProfilesBtn.setAttribute('aria-label', newProfilesBtn.title);
       newProfilesBtn.setAttribute('aria-pressed', String(r.newProfiles));
       if (first || prevGame !== r.selectedGame) {
-        if (!schemas[r.selectedGame]) api.send({ t: 'settings', gameId: r.selectedGame });
+        const sel = r.games.find((g) => g.id === r.selectedGame);
+        // picked (here or on the VIP remote) a game that has no content in this language yet
+        if (!first && sel?.untranslated) toast(untranslatedText(), { cls: 'err', icon: emojiImg('🌍', 28), ms: 7000 });
+        if (!schemas[r.selectedGame] && !sel?.untranslated) api.send({ t: 'settings', gameId: r.selectedGame });
         renderSettings();
       } else updateStart();
     },

@@ -1,0 +1,76 @@
+{
+  "name": "Word Salad",
+  "tagline": "Your sentences, chopped up – answer with everyone else's words!",
+  "settings": {
+    "rounds": "Rounds",
+    "writeTime": "Time for the icebreakers",
+    "buildTime": "Time to build",
+    "voteTime": "Voting time",
+    "finalRound": "Final round",
+    "sets": "Question collections"
+  },
+  "intro": {
+    "rule1": "Answer two icebreakers in full sentences (at least {n} words).",
+    "rule2": "Your sentences are chopped into word snippets and handed out to the others.",
+    "rule3": "Build answers to real questions from the snippets (and the words of the question).",
+    "rule4": "Two answers go head to head – everyone else votes.",
+    "rule5": "Words from {n} different players in one answer = MIX bonus!",
+    "rule6": "In the final everyone answers the same question – every vote counts triple.",
+    "info": "{rounds} rounds + final · The audience votes too",
+    "infoNoFinal": "{rounds} rounds · The audience votes too"
+  },
+  "writing": "Everyone is writing their icebreakers…",
+  "building": "The sentences are chopped up – now build something new!",
+  "tiles": "{n} word snippets handed out",
+  "final": "FINAL",
+  "duel": "Duel {n}/{total}",
+  "votes": "{n}/{total} have voted",
+  "audienceVotes": "{n} from the audience",
+  "sweep": "CLEAN SWEEP!",
+  "mix": "MIX",
+  "suppliers": "Word suppliers",
+  "question": "Question",
+  "forfeit": "No answer – win by forfeit!",
+  "noAnswer": "(no answer)",
+  "censored": "(censored)",
+  "censor": "Censor",
+  "player": {
+    "iceOf": "Icebreaker {n} of {total}",
+    "placeholder": "Your sentence (at least {n} words)…",
+    "send": "Send",
+    "short": "At least {n} words, please!",
+    "allDone": "All sent! Waiting for the others…",
+    "questionOf": "Question {n} of {total}",
+    "empty": "Tap snippets to build your answer.",
+    "yourWords": "Your snippets",
+    "questionWords": "Words from the question",
+    "undo": "Undo",
+    "clear": "Clear",
+    "mixHint": "Words from {have}/{need} players",
+    "mixOk": "MIX bonus!",
+    "yourDuel": "Your answer is up – fingers crossed!",
+    "pick": "Which answer is better?",
+    "pickFinal": "Which answer is the best?",
+    "mine": "yours",
+    "voted": "Vote cast!",
+    "audienceWait": "The players are tinkering…"
+  },
+  "stats": {
+    "played": "Word Salad played",
+    "won": "Word Salad won",
+    "duelsWon": "Duels won",
+    "mixes": "MIX answers",
+    "supplied": "Words supplied for winning answers",
+    "sweeps": "Clean sweeps (all votes)",
+    "answers": "Answers built"
+  },
+  "ach": {
+    "volltreffer": { "name": "Clean sweep", "desc": "Got all the votes of a duel (at least 2)." },
+    "salatbar": { "name": "Salad bar", "desc": "Built an answer from words of at least 4 players." },
+    "ghostwriter": { "name": "Ghostwriter", "desc": "Your words were in three winning answers in one game." },
+    "chefkoch": { "name": "Head chef", "desc": "Won Word Salad alone against at least 2 opponents." }
+  },
+  "errors": {
+    "noQuestions": "Too few questions for this many players. Pick more question collections."
+  }
+}

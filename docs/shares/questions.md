@@ -28,5 +28,5 @@ Headers, comments and error marks work like in all content files, see
 [Content files](content.md#common-format).
 
 Example: [`mounts/questions/beispiel.txt`](../../mounts/questions/beispiel.txt); built-in sets:
-[`questions/`](../../questions/). [Preisfieber](../games/preisfieber.md) uses the same line
+[`content/de/questions/`](../../content/de/questions/). [Preisfieber](../games/preisfieber.md) uses the same line
 format in `/content/preisfieber/`.

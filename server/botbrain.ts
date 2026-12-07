@@ -47,7 +47,15 @@ export interface BotBrain {
   stop(): void;
 }
 
-export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => void; speed?: number }): BotBrain {
+/**
+ * `texts(key)`: canned texts in the server's language (i18n lists `bots.<NAME>`, e.g. bots.LIES);
+ * without them (or for German) the bots use the German ones above.
+ */
+export function createBotBrain({ send, speed = 1, texts }: { send: (msg: BotMsg) => void; speed?: number; texts?: (key: string) => string[] }): BotBrain {
+  const list = (name: string, fallback: string[]) => {
+    const l = texts?.(`bots.${name}`) || [];
+    return l.length ? l : fallback;
+  };
   const timers = new Set<NodeJS.Timeout>();
   let stopped = false;
   let lastKey: string | null = null;
@@ -108,12 +116,12 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
   function whoami(d: WhoAmIPlayerView) {
     if (d.screen === 'play' && !d.tried && lastKey !== `${d.key}-${d.step}`) {
       lastKey = `${d.key}-${d.step}`;
-      if (Math.random() < 0.45) later(() => send({ a: 'guess', text: pick(FAMOUS) }), 1500, 9000);
+      if (Math.random() < 0.45) later(() => send({ a: 'guess', text: pick(list('FAMOUS', FAMOUS)) }), 1500, 9000);
     }
   }
 
   function bluff(d: BluffPlayerView | BluffAudienceView, audience: boolean) {
-    if (!audience && d.screen === 'write' && 'lie' in d && !d.lie) once(`w${d.round}`, () => send({ a: 'lie', text: `${pick(LIES)} ${Math.floor(Math.random() * 99)}` }), 2000, 12000);
+    if (!audience && d.screen === 'write' && 'lie' in d && !d.lie) once(`w${d.round}`, () => send({ a: 'lie', text: `${pick(list('LIES', LIES))} ${Math.floor(Math.random() * 99)}` }), 2000, 12000);
     if (d.screen === 'vote' && d.vote == null) {
       const opts = d.options.filter((o) => !('mine' in o && o.mine));
       if (opts.length) once(`v${d.round}`, () => send({ a: 'vote', id: pick(opts).id }), 2000, 10000);
@@ -145,7 +153,7 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
       }, 900);
     }
     if (d.role !== 'drawer' && d.phase === 'draw' && !d.solved && Math.random() < 0.5) {
-      once(`g${d.key}-${d.feed.length}`, () => send({ a: 'guess', text: pick(WORDS) }), 3000, 9000);
+      once(`g${d.key}-${d.feed.length}`, () => send({ a: 'guess', text: pick(list('WORDS', WORDS)) }), 3000, 9000);
     }
   }
 
@@ -215,7 +223,7 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
   function quip(d: QuipPlayerView | QuipAudienceView, audience: boolean) {
     if (d.screen === 'write' && !audience && 'current' in d && d.current) {
       const i = d.current.i;
-      once(`q${d.round}-${i}`, () => send({ a: 'answer', i, text: pick(PUNCHLINES) }), 2000, 8000);
+      once(`q${d.round}-${i}`, () => send({ a: 'answer', i, text: pick(list('PUNCHLINES', PUNCHLINES)) }), 2000, 8000);
     }
     if (d.screen === 'vote' && d.canVote && d.vote == null) {
       const opts = d.options.filter((o, i) => o.text && !o.censored && i !== d.mine);
@@ -227,7 +235,7 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
   function salad(d: SaladPlayerView | SaladAudienceView, audience: boolean) {
     if (d.screen === 'write' && !audience && 'current' in d && d.current) {
       const i = d.current.i;
-      once(`sw${d.round}-${i}`, () => send({ a: 'write', i, text: pick(SENTENCES) }), 2000, 8000);
+      once(`sw${d.round}-${i}`, () => send({ a: 'write', i, text: pick(list('SENTENCES', SENTENCES)) }), 2000, 8000);
     }
     if (d.screen === 'build' && !audience && 'current' in d && d.current) {
       const { i, qTiles } = d.current;
@@ -249,11 +257,11 @@ export function createBotBrain({ send, speed = 1 }: { send: (msg: BotMsg) => voi
   function rap(d: RapPlayerView | RapAudienceView, audience: boolean) {
     if (d.screen === 'words' && !audience && 'current' in d && d.current) {
       const { i, examples } = d.current;
-      once(`rw${d.round}-${i}`, () => send({ a: 'word', i, text: Math.random() < 0.6 ? pick(examples) : pick(RAP_WORDS) }), 1500, 6000);
+      once(`rw${d.round}-${i}`, () => send({ a: 'word', i, text: Math.random() < 0.6 ? pick(examples) : pick(list('RAP_WORDS', RAP_WORDS)) }), 1500, 6000);
     }
     if (d.screen === 'write' && !audience && 'current' in d && d.current) {
       const i = d.current.i;
-      once(`rb${d.round}-${i}`, () => send({ a: 'bar', i, text: pick(RAP_BARS) }), 3000, 10000);
+      once(`rb${d.round}-${i}`, () => send({ a: 'bar', i, text: pick(list('RAP_BARS', RAP_BARS)) }), 3000, 10000);
     }
     if (d.screen === 'battle' && d.canReact && d.active && !reacted.has(`${d.key}-${d.active}`)) {
       reacted.add(`${d.key}-${d.active}`);

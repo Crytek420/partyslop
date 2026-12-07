@@ -20,7 +20,7 @@ listed in the [README](../README.md#environment-variables).
 | `EMOTES` | `😂,❤️,🔥,…` | Comma-separated emoji list for the emote bar, optionally with an emotion (`😎=proud`), see [Emotes](shares/emotes.md). |
 | `HOST_ALLOW` | `private` | Who may open the admin port: `private` (RFC1918, loopback, link-local, CGNAT/Tailscale), `any`, or IPs/CIDRs, comma-separated (may include `private`). |
 | `TRUST_PROXY` | `0` | Set to `1` when a reverse proxy sits in front of the player port (uses `X-Forwarded-For/-Proto`, sets `Secure` cookies on HTTPS). |
-| `GAME_LANG` | `de` | UI language (file in `i18n/`). |
+| `GAME_LANG` | `de` | Language of UI and built-in content (`de`, `en`). Games without content in that language are greyed out. |
 | `MUSIC_MODE` | `auto` | Song Quiz audio source: `download`, `stream` or `auto`, see [Song Quiz](games/song-quiz.md#music-music). |
 | `MUSIC_PRELOAD` | `1` | Download/resolve all songs of all lists in the background. `0` = fetch when a Song Quiz starts. |
 | `YTDLP_COOKIES` | `/config/youtube-cookies.txt` | Optional YouTube cookies, see [Song Quiz](games/song-quiz.md#youtube-cookies-config). |

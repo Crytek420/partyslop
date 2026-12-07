@@ -1,17 +1,16 @@
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { loadFigureSets, pickFigures, matchesFigure, nameMask, maskView } from './figures.ts';
 import { FaceCache } from './faces.ts';
 import { shuffle } from '../../util.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, setOption, type Picked } from '../../content.ts';
+import { builtinDir, gameError, setOption, type Picked } from '../../content.ts';
 import type { Figure } from './figures.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { Guess, Solved, WhoAmIHostView, WhoAmIPhase, WhoAmIPlayerView, WhoAmISettings, WhoAmITypes } from '../../../shared/games/whoami.ts';
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../figures');
+const BUILTIN_DIR = builtinDir('figures');
 const INTRO_MS = 14_000;
 const REVEAL_MS = 9_000;
 const ALL_TRIED_MS = 1_200;
@@ -375,6 +374,7 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
 
 const whoami: GameDef<WhoAmISettings, WhoAmITypes> = {
   id: 'whoami',
+  contentDirs: (config) => [BUILTIN_DIR, config.figuresDir],
   icon: '🕵️',
   minPlayers: 1,
   maxPlayers: 24,

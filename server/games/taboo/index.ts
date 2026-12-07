@@ -1,7 +1,5 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { RoundGame, rankScores } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { RankingInput, Team } from '../../../shared/protocol.ts';
@@ -9,7 +7,7 @@ import type {
   CardResult, TabooCard, TabooHostView, TabooPlayerView, TabooResult, TabooSettings, TabooSummary, TabooTurn, TabooTypes, TeamScore,
 } from '../../../shared/games/taboo.ts';
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/wortverbot');
+const BUILTIN_DIR = builtinDir('wortverbot');
 const INTRO_MS = 14_000;
 const READY_MS = 12_000;
 const SUMMARY_MS = 8_000;
@@ -256,6 +254,7 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
 
 const taboo: GameDef<TabooSettings, TabooTypes> = {
   id: 'taboo',
+  contentDirs: (config) => [BUILTIN_DIR, config.tabooDir],
   icon: '🤐',
   minPlayers: 4,
   maxPlayers: 24,

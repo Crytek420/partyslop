@@ -1,7 +1,5 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import { playerText } from '../../text.ts';
 import { shuffle } from '../../util.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
@@ -15,9 +13,8 @@ export interface Line {
   key: string;
 }
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const QUESTIONS_DIR = path.resolve(HERE, '../../../content/wortsalat');
-const ICEBREAKERS_DIR = path.resolve(HERE, '../../../content/eisbrecher');
+const QUESTIONS_DIR = builtinDir('wortsalat');
+const ICEBREAKERS_DIR = builtinDir('eisbrecher');
 const INTRO_MS = 16_000;
 const RESULT_MS = 8_000;
 const SCORES_MS = 7_000;
@@ -563,6 +560,7 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
 
 const salad: GameDef<SaladSettings, SaladTypes> = {
   id: 'salad',
+  contentDirs: (config) => [QUESTIONS_DIR, config.saladDir],
   icon: '🥗',
   minPlayers: 3,
   maxPlayers: 10,

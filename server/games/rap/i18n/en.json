@@ -1,0 +1,82 @@
+{
+  "name": "Rhyme Battle",
+  "tagline": "Rap battles with words your opponent stuck you with.",
+  "settings": {
+    "rounds": "Rounds",
+    "wordTime": "Time for the rhyme words",
+    "writeTime": "Time for the punchlines",
+    "voteTime": "Voting time",
+    "voice": "The TV raps (AI voice)",
+    "voiceInfo": "Voice",
+    "noVoice": "Without an OpenAI key on the server the verses are only shown, not rapped.",
+    "sets": "Battle collections"
+  },
+  "intro": {
+    "rule1": "You go head to head in pairs on a topic.",
+    "rule2": "First you give your opponent two words they have to rhyme on. Being mean is allowed!",
+    "rule3": "Then you write the punchlines of your verse: each one should rhyme with the line before it.",
+    "rule4": "The verses play on the TV over the beat – throw fire or tomatoes!",
+    "rule5": "Everyone else votes. Points for every vote, every rhyme and the win – all the votes = MIC DROP!",
+    "info": "{rounds} rounds · The audience votes too",
+    "infoVoice": "{rounds} rounds · With a rap voice · The audience votes too"
+  },
+  "words": "Everyone is looking for nasty rhyme words…",
+  "writing": "Everyone is writing their punchlines…",
+  "prep": "Mic check…",
+  "battle": "Battle {n}/{total}",
+  "vs": "VS",
+  "votes": "{n}/{total} have voted",
+  "audienceVotes": "{n} from the audience",
+  "micdrop": "MIC DROP!",
+  "rhyme": "RHYME!",
+  "rhymes": "{n}× rhyme",
+  "draw": "Draw!",
+  "forfeit": "The opponent only stuttered – win by forfeit!",
+  "stutter": "Uh… um… uh…",
+  "censored": "(censored)",
+  "censor": "Censor",
+  "wordBy": "Word by {name}",
+  "player": {
+    "wordOf": "Word {n} of {total}",
+    "against": "For {name}",
+    "wordHint": "Your word ends up at the end of this line – {name} has to rhyme on it:",
+    "examples": "e.g. {list}",
+    "wordPlaceholder": "A word…",
+    "barOf": "Punchline {n} of {total}",
+    "barHint": "Write the next line – it should rhyme with “{word}”:",
+    "barPlaceholder": "Your punchline…",
+    "rhymesYes": "✔ It rhymes!",
+    "rhymesNo": "Doesn't rhyme yet…",
+    "send": "Send",
+    "allDone": "All sent! Waiting for the others…",
+    "prep": "Checking the mics…",
+    "yourTurn": "You're up! Watch the TV 🎤",
+    "upNext": "Starting soon – topic: {topic}",
+    "onStage": "On stage: {name}",
+    "yourBattle": "Your verse is up for the vote – fingers crossed!",
+    "pick": "Who won the battle?",
+    "voted": "Vote cast!",
+    "mine": "you",
+    "points": "+{n} points",
+    "audienceWait": "The rappers are writing…"
+  },
+  "stats": {
+    "played": "Rhyme Battle played",
+    "won": "Rhyme Battle won",
+    "battlesWon": "Battles won",
+    "sweeps": "MIC DROPs",
+    "rhymes": "Punchlines that rhyme",
+    "fire": "Fire received",
+    "bars": "Punchlines written"
+  },
+  "ach": {
+    "micdrop": { "name": "Mic Drop", "desc": "Got all the votes of a battle (at least 2)." },
+    "reimmaschine": { "name": "Rhyme machine", "desc": "Every one of your punchlines rhymes in a battle." },
+    "hitze": { "name": "Too hot", "desc": "Got fire 15 times for a single verse." },
+    "champion": { "name": "Mic champion", "desc": "Won Rhyme Battle alone against at least 2 opponents." },
+    "stotterer": { "name": "Uh… um…", "desc": "Stuttered through an entire verse." }
+  },
+  "errors": {
+    "noTopics": "Too few battles for this many players and rounds. Pick more battle collections."
+  }
+}

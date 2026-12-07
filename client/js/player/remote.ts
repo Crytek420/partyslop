@@ -63,17 +63,20 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
     if (r.phase === 'lobby') {
       const games = h('div.remote-games');
       for (const g of remote.games) {
-        games.append(h(`button.card.remote-game${g.id === r.selectedGame ? '.selected' : ''}`, {
+        // no content in this language yet: greyed out (the TV explains it when picked)
+        games.append(h(`button.card.remote-game${g.id === r.selectedGame ? '.selected' : ''}${g.untranslated ? '.untranslated' : ''}`, {
           onclick: () => vip({ t: 'select', gameId: g.id }),
         }, emojiImg(g.icon, 28), h('span', g.name, betaBadge(g.beta))));
       }
       const gid = r.selectedGame;
+      const untranslated = !!remote.games.find((g) => g.id === gid)?.untranslated;
       const form = h('div.settings');
       const startBtn = h('button.btn.block.yellow', {
         onclick: () => vip({ t: 'start', gameId: gid, settings: values[gid] }),
       }, emojiImg('▶️', 20), t('lobby.start'));
-      const refresh = () => { startBtn.disabled = !settingsValid(schemas[gid], values[gid]); };
-      if (schemas[gid]) settingsForm(form, gid, schemas[gid], values[gid], { onChange: refresh });
+      const refresh = () => { startBtn.disabled = untranslated || !settingsValid(schemas[gid], values[gid]); };
+      if (untranslated) form.append(h('div.untranslated-hint', t('lobby.untranslatedText', { language: t('_language') })));
+      else if (schemas[gid]) settingsForm(form, gid, schemas[gid], values[gid], { onChange: refresh });
       else {
         form.append(h('div.muted.blink', t('common.loading')));
         vip({ t: 'settings', gameId: gid });

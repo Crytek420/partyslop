@@ -22,15 +22,21 @@ export const kindOf = (it: Pick<Item, 'unlock' | 'price'>): ItemKind => (it.unlo
 export class Shop {
   media: Deps['media'];
   achievements: Deps['achievements'];
+  /** names of the built-in items in the server's language (`items.<id>`, the German name otherwise) */
+  itemName: (id: string, name: string) => string;
 
-  constructor({ media, achievements }: Pick<Deps, 'media' | 'achievements'>) {
+  constructor({ media, achievements, i18n }: Pick<Deps, 'media' | 'achievements'> & Partial<Pick<Deps, 'i18n'>>) {
+    this.itemName = (id, name) => {
+      const s = i18n?.t(`items.${id}`);
+      return s && s !== `items.${id}` ? s : name;
+    };
     this.media = media;
     this.achievements = achievements;
   }
 
   /** All items: built-in ones first, then custom ones. */
   items(): ShopItem[] {
-    return [...BUILTIN_ITEMS.map(({ art, arm, pants, ...rest }) => ({ ...rest, builtin: true })), ...(this.media.items || [])];
+    return [...BUILTIN_ITEMS.map(({ art, arm, pants, ...rest }) => ({ ...rest, name: this.itemName(rest.id, rest.name), builtin: true })), ...(this.media.items || [])];
   }
 
   item(id: string): ShopItem | null {

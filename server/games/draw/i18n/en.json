@@ -1,0 +1,56 @@
+{
+  "name": "Doodle",
+  "tagline": "One draws, everyone guesses!",
+  "settings": {
+    "rounds": "Rounds",
+    "drawTime": "Drawing time",
+    "choices": "Words to choose from",
+    "hints": "Letter hints",
+    "sets": "Word lists"
+  },
+  "intro": {
+    "rule1": "Taking turns, one player draws a secret word on their phone – live on the TV.",
+    "rule2": "Everyone else types their guesses into their phone. The faster you're right, the more points!",
+    "rule3": "The artist gets points for everyone who guesses the word.",
+    "rule4": "Over time, letters are revealed. The audience guesses along!",
+    "info": "{rounds} rounds · {time} seconds per picture"
+  },
+  "choosing": "{name} is picking a word…",
+  "drawing": "{name} is drawing",
+  "guessedIt": "got it!",
+  "audienceGuessed": "(audience) got it!",
+  "wordWas": "The word was:",
+  "nobody": "Nobody got it!",
+  "drawerGets": "{name} gets +{n}",
+  "player": {
+    "chooseWord": "Pick a word!",
+    "yourWord": "Draw:",
+    "guessedBy": "{n} got it",
+    "placeholder": "Your guess…",
+    "send": "Guess",
+    "close": "“{text}” is really close!",
+    "save": "Save picture",
+    "saved": "Saved: {file}",
+    "saveFailed": "Saving didn't work (is the pictures folder writable?).",
+    "solved": "Correct! +{n}",
+    "isChoosing": "{name} is picking a word…",
+    "turnEnd": "You got +{n}",
+    "audience": "Audience: guess along (no points)!"
+  },
+  "stats": {
+    "played": "Doodle played",
+    "won": "Doodle won",
+    "guessed": "Pictures guessed",
+    "drawn": "Pictures drawn"
+  },
+  "ach": {
+    "artist": { "name": "Liked By All", "desc": "Everyone (at least 2) guessed your picture." },
+    "eagle_eye": { "name": "Eagle eye", "desc": "Guessed a picture in the first 10 seconds." },
+    "sniper": { "name": "Sniper", "desc": "First to guess correctly three times in one game." },
+    "abstract": { "name": "Abstract art", "desc": "Nobody (of at least 2) guessed your picture." },
+    "picasso": { "name": "Picasso", "desc": "Won Doodle alone against at least 2 opponents." }
+  },
+  "errors": {
+    "noWords": "Too few words. Pick at least one word list."
+  }
+}

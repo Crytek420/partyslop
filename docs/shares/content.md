@@ -18,7 +18,7 @@ built-in ones in the game's settings.
 | `shop/` | all (profiles) | PNG images, see [Own shop items](shop-items.md) |
 
 Examples of every folder: [`mounts/content/`](../../mounts/content/). The built-in sets are in
-[`content/`](../../content/).
+[`content/de/`](../../content/de/).
 
 ## Common format
 

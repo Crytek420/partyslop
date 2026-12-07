@@ -3,9 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { loadTextSets, type ParseError } from './content.ts';
+import { builtinDir, loadTextSets, type ParseError } from './content.ts';
 import type { Config } from './config.ts';
 
 export interface Song {
@@ -57,8 +56,7 @@ interface RunResult {
   err: (Error & { killed?: boolean }) | null;
 }
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const BUILTIN_SONGS_DIR = path.join(ROOT, 'songs');
+export const BUILTIN_SONGS_DIR = builtinDir('songs');
 export const AUDIO_EXT = /\.(mp3|m4a|mp4|aac|ogg|oga|opus|webm|wav|flac)$/i;
 const MIME: Record<string, string> = {
   '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.mp4': 'audio/mp4', '.aac': 'audio/aac', '.ogg': 'audio/ogg', '.oga': 'audio/ogg',

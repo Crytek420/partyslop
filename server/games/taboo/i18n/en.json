@@ -1,0 +1,53 @@
+{
+  "name": "Forbidden Words",
+  "tagline": "Explain it – but not with these words!",
+  "settings": {
+    "rounds": "Rounds per team",
+    "turnTime": "Time per turn",
+    "skipPenalty": "Skipping costs 1 point",
+    "sets": "Card decks"
+  },
+  "intro": {
+    "rule1": "Two or more teams. Taking turns, one player explains a term and their team guesses out loud.",
+    "rule2": "The explainer must not say the forbidden words on the card!",
+    "rule3": "The other teams see the card and hit the buzzer when a forbidden word is said.",
+    "rule4": "Guessed: +1 · Buzzed: −1 · The team with the most points wins.",
+    "info": "{rounds} rounds per team · {time} seconds per turn"
+  },
+  "explains": "{name} explains",
+  "getReady": "Get ready!",
+  "guessed": "{n} guessed",
+  "summary": "Turn over!",
+  "open": "Left open: {term}",
+  "res": { "ok": "✔", "skip": "⏭", "buzz": "🚨" },
+  "player": {
+    "youExplain": "You explain!",
+    "go": "Go!",
+    "goHint": "Press Go when your team is ready.",
+    "teamExplains": "{name} explains – guess out loud!",
+    "otherTeam": "It's {team}'s turn. Watch out for the forbidden words!",
+    "banned": "Forbidden:",
+    "right": "Correct!",
+    "skip": "Skip",
+    "buzz": "BUZZER!",
+    "buzzHint": "Heard a forbidden word? Press!",
+    "waitTurn": "Starting soon…",
+    "yourTeam": "Your team"
+  },
+  "stats": {
+    "played": "Forbidden Words played",
+    "won": "Forbidden Words won",
+    "explained": "Terms explained",
+    "buzzed": "Buzzed"
+  },
+  "ach": {
+    "talker": { "name": "Chatterbox", "desc": "Explained at least 5 terms in one turn." },
+    "clean": { "name": "Squeaky clean", "desc": "At least 4 terms in one turn, without skipping and without a buzzer." },
+    "referee": { "name": "Referee", "desc": "Buzzed three times in one game." },
+    "team_win": { "name": "Team player", "desc": "Won Forbidden Words with your team." }
+  },
+  "errors": {
+    "noCards": "Too few cards. Pick at least one card deck.",
+    "teams": "Forbidden Words needs at least 2 teams."
+  }
+}

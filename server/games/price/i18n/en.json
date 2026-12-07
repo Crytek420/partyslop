@@ -1,0 +1,35 @@
+{
+  "name": "Price Fever",
+  "tagline": "Get the closest – but don't go over!",
+  "settings": {
+    "rounds": "Rounds",
+    "answerTime": "Answer time",
+    "sets": "Categories"
+  },
+  "intro": {
+    "rule1": "Guess the price – type your guess into your phone.",
+    "rule2": "Whoever goes over the real price gets nothing!",
+    "rule3": "Closest without going over: +{closest} points. Second closest: +{second}.",
+    "rule4": "Exact to the cent: +{exact} bonus!",
+    "info": "{rounds} rounds · {time} seconds per price"
+  },
+  "stats": {
+    "played": "Price Fever played",
+    "won": "Price Fever won",
+    "roundsWon": "Rounds won",
+    "perfect": "Exact to the cent",
+    "answers": "Prices guessed"
+  },
+  "ach": {
+    "perfect_answer": { "name": "Price tag scanner", "desc": "Guessed a price exactly." },
+    "close_call": { "name": "Just under", "desc": "Less than 1 % below the real price." },
+    "quick_draw": { "name": "Bargain hunter", "desc": "Guessed within 5 seconds and still won." },
+    "streak": { "name": "Price whiz", "desc": "Won three rounds in a row." },
+    "quiz_master": { "name": "Shopping queen", "desc": "Won Price Fever alone against at least 2 opponents." },
+    "flawless": { "name": "Cashing up", "desc": "Won every round (at least 5 rounds)." },
+    "way_off": { "name": "Out of touch", "desc": "Off by more than a factor of 10." }
+  },
+  "errors": {
+    "noQuestions": "No prices found. Pick at least one category."
+  }
+}

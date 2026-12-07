@@ -1,4 +1,5 @@
 import { Room } from './room.ts';
+import { isUntranslated } from './content.ts';
 import { createBotBrain, type BotBrain } from './botbrain.ts';
 import { Store } from './store.ts';
 import { randomOutfit } from './lobbybots.ts';
@@ -110,7 +111,7 @@ class DemoSession {
       const prof = store.addBot(i, b);
       const ref: Bot['ref'] = {};
       const sock = botSocket(ref);
-      ref.brain = createBotBrain({ speed: BOT_SPEED, send: (o) => this.room.onPlayerMessage(sock, { t: 'game', ...o }) });
+      ref.brain = createBotBrain({ speed: BOT_SPEED, texts: deps.i18n.list, send: (o) => this.room.onPlayerMessage(sock, { t: 'game', ...o }) });
       return { prof, sock, ref };
     });
   }
@@ -189,7 +190,7 @@ export class DemoManager {
   games(): { id: string; icon: string; name: string; tagline: string }[] {
     if (this.deps.config.demo === false) return [];
     const t = this.deps.i18n.t;
-    return [...this.deps.games.values()].filter((g) => DEMO_SETTINGS[g.id]).map((g) => ({
+    return [...this.deps.games.values()].filter((g) => DEMO_SETTINGS[g.id] && !isUntranslated(g, this.deps.config)).map((g) => ({
       id: g.id, icon: g.icon, name: t(`${g.id}.name`), tagline: t(`${g.id}.tagline`),
     }));
   }

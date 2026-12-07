@@ -48,7 +48,7 @@ network lookup. The TV uses `avatarEl(p, { head: 'mystery' })` while guessing an
 
 ## Content
 
-`loadFigureSets` – built-in [`figures/`](../../../figures/) + `/figures`; block format (`= Name`,
+`loadFigureSets` – built-in [`content/de/figures/`](../../../content/de/figures/) + `/figures`; block format (`= Name`,
 `auch:`, `wiki:`, `bild:`, `ausschnitt:`, `- hint`). `pickFigures` prefers figures the VIP hasn't
 played yet.
 

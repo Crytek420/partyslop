@@ -57,7 +57,7 @@ estimation game with different content or scoring needs only a variant, not a ne
 
 ## Content
 
-`loadSets` reads the built-in [`questions/`](../../../questions/) and the `/questions` mount
+`loadSets` reads the built-in [`content/de/questions/`](../../../content/de/questions/) and the `/questions` mount
 (`config.questionsDir`) through the shared [`server/content.ts`](../../../server/content.ts)
 loader. `pickQuestions` uses `ctx.content()` (per-VIP content tracking): unplayed questions first,
 then a new cycle.

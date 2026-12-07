@@ -1,7 +1,5 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked, type SetSource } from '../../content.ts';
+import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked, type SetSource } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { DrawAudienceView, DrawHostView, DrawPlayerView, DrawSettings, DrawTypes, FeedEntry, TurnBase, TurnEnd } from '../../../shared/games/draw.ts';
@@ -20,7 +18,7 @@ import { shuffle } from '../../util.ts';
 import { drawingPng } from '../../moderator/index.ts';
 import { leaksSecret } from '../../moderator/spoiler.ts';
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/kritzeln');
+const BUILTIN_DIR = builtinDir('kritzeln');
 const INTRO_MS = 12_000;
 const CHOOSE_MS = 15_000;
 const TURN_END_MS = 7_000;
@@ -508,6 +506,7 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
 
 const draw: GameDef<DrawSettings, DrawTypes> = {
   id: 'draw',
+  contentDirs: (config) => [BUILTIN_DIR, config.wordsDir],
   icon: '🖍️',
   minPlayers: 2,
   maxPlayers: 16,

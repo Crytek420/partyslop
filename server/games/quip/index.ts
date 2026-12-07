@@ -1,7 +1,5 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { QuipResult, QuipSettings, QuipTypes, VoteOption } from '../../../shared/games/quip.ts';
@@ -30,7 +28,7 @@ type QuipMsg = QuipTypes['playerMsg'];
 import { playerText, norm } from '../../text.ts';
 import { shuffle } from '../../util.ts';
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/pointenduell');
+const BUILTIN_DIR = builtinDir('pointenduell');
 const INTRO_MS = 14_000;
 const RESULT_MS = 7_000;
 const SCORES_MS = 7_000;
@@ -411,6 +409,7 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
 
 const quip: GameDef<QuipSettings, QuipTypes> = {
   id: 'quip',
+  contentDirs: (config) => [BUILTIN_DIR, config.quipDir],
   icon: '🎤',
   minPlayers: 3,
   maxPlayers: 12,

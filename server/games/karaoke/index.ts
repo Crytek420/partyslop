@@ -1,7 +1,8 @@
+import { locale } from '../../i18n.ts';
 import { shuffle } from '../../util.ts';
 import { RoundGame } from '../base.ts';
 import { gameError, freshFirst, setOption } from '../../content.ts';
-import { loadSongSets, audioUrl, type KaraokeSong } from './library.ts';
+import { BUILTIN_DIR, loadSongSets, audioUrl, type KaraokeSong } from './library.ts';
 import { linesBetween, pickWindow, splitForDuet } from './ultrastar.ts';
 import { TOLERANCE, bestOffset, cleanFrames, duetRounds, rateLine, scoreTrack } from './scoring.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
@@ -338,7 +339,7 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     this.stopTick?.();
     this.ctx.content().markUsed(this.played);
     this.ctx.save();
-    this.ctx.finish(this.standings().map((r) => ({ id: r.pid, score: r.score, label: `${r.score.toLocaleString('de-DE')}` })));
+    this.ctx.finish(this.standings().map((r) => ({ id: r.pid, score: r.score, label: r.score.toLocaleString(locale()) })));
   }
 
   // ------------------------------------------------------------------- views
@@ -450,6 +451,7 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
 
 const karaoke: GameDef<KaraokeSettings, KaraokeTypes> = {
   id: 'karaoke',
+  contentDirs: (config) => [BUILTIN_DIR, config.karaokeDir],
   /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
   beta: true,
   icon: '🎤',

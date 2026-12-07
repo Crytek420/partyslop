@@ -1,7 +1,5 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import { playerText } from '../../text.ts';
 import { shuffle } from '../../util.ts';
 import { mp3DurationMs } from './mp3.ts';
@@ -11,7 +9,7 @@ import { BAR_MS, type Bar, type BarTask, type RapSettings, type RapTypes, type R
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/reimschlacht');
+const BUILTIN_DIR = builtinDir('reimschlacht');
 const INTRO_MS = 16_000;
 const RESULT_MS = 8_000;
 const SCORES_MS = 7_000;
@@ -632,6 +630,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
 
 const rap: GameDef<RapSettings, RapTypes> = {
   id: 'rap',
+  contentDirs: (config) => [BUILTIN_DIR, config.rapDir],
   /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
   beta: true,
   icon: '📻',

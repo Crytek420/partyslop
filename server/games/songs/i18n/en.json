@@ -1,0 +1,106 @@
+{
+  "name": "Song Quiz",
+  "tagline": "Listen closely: what year is this song from?",
+  "settings": {
+    "mode": "Game mode",
+    "rounds": "Max. rounds",
+    "target": "Cards to win (timeline)",
+    "clipTime": "Listening time",
+    "startAt": "Excerpt",
+    "library": "Music",
+    "sets": "Song lists"
+  },
+  "modes": {
+    "timeline": "Timeline",
+    "timelineDesc": "Slot every song into your own timeline. Whoever has enough cards first wins.",
+    "year": "Guess the year",
+    "yearDesc": "Type the release year. The closer, the more points."
+  },
+  "startAt": {
+    "auto": "Chorus (auto)",
+    "start": "Beginning",
+    "random": "Random"
+  },
+  "lib": {
+    "status": "yt-dlp {version} · {ready}/{total} songs ready · Mode: {mode}.",
+    "loading": "Loading {n} right now…",
+    "failed": "{n} failed.",
+    "cookies": "With a YouTube account.",
+    "noYtdlp": "yt-dlp not found – only local audio files can be played.",
+    "badge": "playable / total",
+    "modes": { "download": "Download", "stream": "Streaming", "auto": "Download + streaming fallback" }
+  },
+  "intro": {
+    "title": "How to play",
+    "timeline1": "Everyone gets a starting card with a year in their timeline.",
+    "timeline2": "A song plays – slot it into the right place between your cards on your phone.",
+    "timeline3": "Placed correctly? Then you keep the card. Whoever has {target} cards first wins!",
+    "timeline4": "Recognized the title AND the artist? +1 coin. 3 coins buy a card, 1 coin reveals the decade.",
+    "year1": "A song plays – type the year it came out.",
+    "year2": "Exact: 5 points · ±1: 3 · ±3: 2 · ±5: 1 point.",
+    "year3": "Recognized the title or the artist? +1 extra point each!"
+  },
+  "round": "Song {n}/{total}",
+  "listen": "Listen closely…",
+  "answered": "{n}/{total} are done",
+  "clickToPlay": "▶ Click to play",
+  "noSource": "Song can't be played",
+  "cards": "{n} cards",
+  "cardsLabel": "{n} cards",
+  "tokens": "{n} coins",
+  "correct": "Correct!",
+  "wrong": "Wrong",
+  "noAnswer": "no answer",
+  "bought": "bought",
+  "named": "recognized!",
+  "winner": "{name} has {n} cards – winner!",
+  "player": {
+    "listen": "Listen and slot it in!",
+    "yourTimeline": "Your timeline",
+    "placeHere": "Slot it in here",
+    "confirm": "Slot in",
+    "placed": "Placed! Waiting for the others…",
+    "yourYear": "Release year",
+    "send": "Send",
+    "guessSent": "Year sent!",
+    "nameIt": "Know the song?",
+    "title": "Title",
+    "artist": "Artist",
+    "sendName": "Guess",
+    "nameSent": "Saved – the answer is coming!",
+    "buy": "Buy a card ({n} coins)",
+    "decade": "Decade hint ({n} coin)",
+    "decadeHint": "Hint: the {d}s!",
+    "tokens": "Coins",
+    "correct": "Placed correctly!",
+    "wrong": "Wrong, sorry.",
+    "yearWas": "The song is from {y}.",
+    "yourGuess": "Your guess: {y}",
+    "token": "+1 coin for title & artist!",
+    "points": "+{n} points",
+    "start": "Starting card",
+    "before": "earlier",
+    "later": "later",
+    "wait": "Back in a moment…",
+    "target": "Goal: {n} cards"
+  },
+  "stats": {
+    "played": "Song Quiz played",
+    "won": "Song Quiz won",
+    "placed": "Songs placed correctly",
+    "named": "Songs recognized"
+  },
+  "ach": {
+    "name_that_tune": { "name": "Human Shazam", "desc": "Recognized both title and artist of a song." },
+    "perfect_year": { "name": "Time traveler", "desc": "Hit the release year exactly." },
+    "streak5": { "name": "In the groove", "desc": "Placed five songs in a row correctly." },
+    "oldie": { "name": "Oldies expert", "desc": "Placed a song from before 1970 correctly." },
+    "buyer": { "name": "Sold!", "desc": "Bought a card with coins." },
+    "historian": { "name": "Music historian", "desc": "First to complete the timeline." },
+    "song_champ": { "name": "Record king", "desc": "Won Song Quiz against at least 2 opponents." }
+  },
+  "errors": {
+    "notEnough": "Too few playable songs. Pick more lists or check the music settings.",
+    "downloading": "The songs are being downloaded right now – please start again in a moment (see the song lists for progress)."
+  }
+}

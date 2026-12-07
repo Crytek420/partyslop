@@ -200,7 +200,7 @@ test('auto hints respect natural limits (hours per day, percent)', () => {
 });
 
 test('every built-in question has two hand-written hints that do not state the answer', () => {
-  const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../questions');
+  const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../content/de/questions');
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.txt'))) {
     const { questions } = parseQuestionFile(fs.readFileSync(path.join(dir, f), 'utf8'), f);
     assert.ok(questions.length > 0, f);

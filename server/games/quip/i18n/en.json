@@ -1,0 +1,58 @@
+{
+  "name": "Punchline Duel",
+  "tagline": "Finish the sentence – funnier than the others!",
+  "settings": {
+    "rounds": "Rounds",
+    "writeTime": "Writing time",
+    "voteTime": "Voting time",
+    "finalRound": "Final round",
+    "sets": "Prompt collections"
+  },
+  "intro": {
+    "rule1": "Everyone gets two sentences with a gap – fill it as funnily as possible.",
+    "rule2": "Each sentence goes to two players. In the duel everyone else votes for the better punchline.",
+    "rule3": "Every vote earns points, getting all the votes earns a PUNCHLINE! bonus.",
+    "rule4": "In the final everyone answers the same sentence – every vote counts triple.",
+    "info": "{rounds} rounds + final · The audience votes too",
+    "infoNoFinal": "{rounds} rounds · The audience votes too"
+  },
+  "writing": "Everyone is writing their punchlines…",
+  "final": "FINAL",
+  "duel": "Duel {n}/{total}",
+  "votes": "{n}/{total} have voted",
+  "audienceVotes": "{n} from the audience",
+  "pointe": "PUNCHLINE!",
+  "jinx": "Jinx! Same answer – no points.",
+  "forfeit": "No answer – win by forfeit!",
+  "noAnswer": "(no answer)",
+  "censored": "(censored)",
+  "censor": "Censor",
+  "player": {
+    "promptOf": "Sentence {n} of {total}",
+    "placeholder": "Your punchline…",
+    "send": "Send",
+    "allDone": "All sent! Waiting for the others…",
+    "yourDuel": "Your punchline is up – fingers crossed!",
+    "pick": "Which punchline is funnier?",
+    "pickFinal": "Which punchline is the best?",
+    "mine": "yours",
+    "voted": "Vote cast!",
+    "points": "+{n} points",
+    "audienceWait": "The players are writing…"
+  },
+  "stats": {
+    "played": "Punchline Duel played",
+    "won": "Punchline Duel won",
+    "duelsWon": "Duels won",
+    "sweeps": "PUNCHLINES (all votes)",
+    "answers": "Punchlines written"
+  },
+  "ach": {
+    "pointe": { "name": "Punchline!", "desc": "Got all the votes of a duel (at least 2)." },
+    "jinx": { "name": "Jinx", "desc": "Wrote exactly the same answer as your opponent." },
+    "comedian": { "name": "Stand-up legend", "desc": "Won Punchline Duel alone against at least 2 opponents." }
+  },
+  "errors": {
+    "noPrompts": "Too few sentences for this many players. Pick more prompt collections."
+  }
+}

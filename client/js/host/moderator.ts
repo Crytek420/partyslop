@@ -1,6 +1,7 @@
 import { h } from '../common/dom.js';
 import { audio } from '../common/audio.js';
 import { emojiImg } from '../common/pixel.js';
+import { locale } from '../common/i18n.js';
 import type { ModeratorSay } from '/shared/protocol.js';
 
 /** keep in sync with MOODS in server/moderator/persona.ts (browser voice only) */
@@ -32,7 +33,7 @@ export function createModerator(opts: { enabled: () => boolean; subtitles: () =>
     const synth = window.speechSynthesis;
     if (!synth) return new Promise<void>((r) => setTimeout(r, 1500 + msg.text.length * 60));
     const u = new SpeechSynthesisUtterance(msg.text);
-    u.lang = document.documentElement.lang === 'de' ? 'de-DE' : document.documentElement.lang || 'de-DE';
+    u.lang = locale();
     const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
     if (voice) u.voice = voice;
     const v = BROWSER_VOICE[msg.mood] || BROWSER_VOICE.zynisch;

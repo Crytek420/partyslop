@@ -1,8 +1,7 @@
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import { REGIONS, projection, distanceKm, geoPoints, mapInfo, type Projection } from '../../geo.ts';
 import { WikiImageCache } from '../../wikiimg.ts';
 import type { Config } from '../../config.ts';
@@ -26,7 +25,7 @@ type PlaceFile = LineFile<Place> & { region: RegionId; places: Place[] };
 
 const isRegion = (r: string | undefined): r is RegionId => !!r && r in REGIONS;
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/kartenraten');
+const BUILTIN_DIR = builtinDir('kartenraten');
 const INTRO_MS = 14_000;
 const REVEAL_MS = 10_000;
 const SCORES_MS = 6_000;
@@ -252,6 +251,7 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
 
 const geo: GameDef<GeoSettings, GeoTypes> = {
   id: 'geo',
+  contentDirs: (config) => [BUILTIN_DIR, config.placesDir],
   icon: '🗺️',
   minPlayers: 1,
   maxPlayers: 24,

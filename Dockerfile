@@ -62,10 +62,7 @@ COPY server ./server
 COPY shared ./shared
 COPY public ./public
 COPY --from=build /app/dist ./dist
-COPY questions ./questions
 COPY i18n ./i18n
-COPY songs ./songs
-COPY figures ./figures
 COPY content ./content
 
 COPY docker-entrypoint.sh /usr/local/bin/partyslop-entrypoint

@@ -46,8 +46,8 @@ intro → [round: write icebreakers (writeTime) → deal → build (buildTime) �
 ## Content
 
 Two content sets: questions (`loadQuestionSets`, built-in
-[`content/wortsalat/`](../../../content/wortsalat/) + `/content/wortsalat/`) and icebreakers
-(`loadIcebreakerSets`, [`content/eisbrecher/`](../../../content/eisbrecher/) +
+[`content/de/wortsalat/`](../../../content/de/wortsalat/) + `/content/wortsalat/`) and icebreakers
+(`loadIcebreakerSets`, [`content/de/eisbrecher/`](../../../content/de/eisbrecher/) +
 `/content/eisbrecher/`), one line each, at most 140 characters.
 
 ## AI moderator

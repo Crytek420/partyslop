@@ -138,8 +138,12 @@ export const config = {
   publicHttpsPort: int(env.PUBLIC_HTTPS_PORT, 0),
   tlsCert: env.TLS_CERT || '',
   tlsKey: env.TLS_KEY || '',
-  /** UI language (translation file in /i18n). */
-  lang: env.GAME_LANG || 'de',
+  /**
+   * Language of UI and content: translations in /i18n/<lang>.json (+ per game), built-in content
+   * in /content/<lang>/. Games without content in this language are greyed out (custom content
+   * from the mounted folders counts for every language).
+   */
+  lang: (env.GAME_LANG || 'de').trim().toLowerCase(),
   dataDir: path.resolve(env.DATA_DIR || 'data'),
   questionsDir: path.resolve(env.QUESTIONS_DIR || 'mounts/questions'),
   emotesDir: path.resolve(env.EMOTES_DIR || 'mounts/emotes'),

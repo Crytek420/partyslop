@@ -1,0 +1,79 @@
+{
+  "name": "Who Am I?",
+  "tagline": "One clue after another – who guesses the figure first?",
+  "settings": {
+    "figures": "Figures",
+    "hintTime": "Time per clue",
+    "letterTime": "Time per letter",
+    "sets": "Categories"
+  },
+  "intro": {
+    "title": "How to play",
+    "rule1": "You're looking for a famous figure. Every few seconds there's a new clue.",
+    "rule2": "You can guess at any time – but only once per clue! The round runs until the end.",
+    "rule3": "The earlier you get it, the more points – the fastest get a bonus.",
+    "rule4": "At the end the name appears letter by letter. If nobody gets it by then, there's no winner.",
+    "info": "{figures} figure(s) · {time} seconds per clue",
+    "ready": "Get ready…"
+  },
+  "figure": "Figure {n}/{total}",
+  "hint": "Clue {n}",
+  "hintOf": "Clue {n}/{total}",
+  "lastRound": "Last round",
+  "worth": "{n} points",
+  "worth1": "1 point",
+  "whoAmI": "Who am I?",
+  "guesses": "Guesses",
+  "nextHint": "Next clue",
+  "nextLetter": "Next letter",
+  "nameComing": "The name is coming",
+  "tried": "{n}/{total} have guessed",
+  "guessedIt": "{name} got it!",
+  "solvedIt": "got it!",
+  "solvedCount": "{n}/{total} know it",
+  "firstSolver": "{name} was the fastest!",
+  "moreSolvers": "… and {n} more",
+  "nobody": "Nobody got it!",
+  "itWas": "It was…",
+  "afterHint": "after clue {n}",
+  "afterLetters": "in the last round",
+  "standings": "Standings",
+  "player": {
+    "getReady": "Get ready!",
+    "watchScreen": "Look at the big screen.",
+    "placeholder": "Who is it?",
+    "send": "Guess!",
+    "oneTry": "You get one try per clue.",
+    "wrong": "Wrong, sorry!",
+    "waitNext": "Next try with the next clue.",
+    "waitNextLetter": "That was your last try – now you can only watch.",
+    "yourGuesses": "Your guesses",
+    "correct": "CORRECT!",
+    "youWon": "+{n} points",
+    "solved": "Correct!",
+    "solvedWait": "+{n} points. The others are still guessing – shh!",
+    "firstOf": "You were the fastest!",
+    "othersToo": "{n} got it.",
+    "otherWon": "{name} was faster.",
+    "nobody": "Nobody got it.",
+    "score": "{n} points in total",
+    "wait": "Back in a moment…"
+  },
+  "stats": {
+    "played": "Who Am I? played",
+    "won": "Who Am I? won",
+    "guessed": "Figures guessed",
+    "wrong": "Wrong guesses"
+  },
+  "ach": {
+    "mind_reader": { "name": "Mind reader", "desc": "Guessed a figure after the very first clue." },
+    "quick": { "name": "Quick study", "desc": "Guessed right within 3 seconds of a new clue." },
+    "last_second": { "name": "At the last second", "desc": "Guessed right when at most 2 letters were missing." },
+    "detective": { "name": "Master detective", "desc": "Guessed three figures in one game." },
+    "whoami_champ": { "name": "Celebrity expert", "desc": "Won “Who Am I?” against at least 2 opponents." },
+    "wild_guess": { "name": "Shot in the dark", "desc": "Guessed wrong four times on one figure." }
+  },
+  "errors": {
+    "noFigures": "No figures found. Pick at least one category."
+  }
+}

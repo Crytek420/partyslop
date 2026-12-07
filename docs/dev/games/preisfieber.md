@@ -22,7 +22,7 @@ create(ctx, settings) { return new Quiz(ctx, settings, VARIANT); }
 ```
 
 - `ns` switches the i18n namespace, so all texts on TV and phone are Preisfieber's.
-- `loadSets` reads [`content/preisfieber/`](../../../content/preisfieber/) and
+- `loadSets` reads [`content/de/preisfieber/`](../../../content/de/preisfieber/) and
   `/content/preisfieber/` with the quiz's question parser (same line format).
 - `scorePrice` (in `server/games/quiz/index.ts`) drops every guess above the price
   (`over: true`, 0 points) and scores the rest with `scoreRound`, so ties, the second place and the

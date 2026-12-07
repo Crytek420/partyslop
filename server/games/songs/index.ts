@@ -1,6 +1,6 @@
 import { matches } from './match.ts';
 import { RoundGame } from '../base.ts';
-import { gameError, freshFirst } from '../../content.ts';
+import { builtinDir, gameError, freshFirst } from '../../content.ts';
 import type { MusicLibrary, Song } from '../../music.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
@@ -335,6 +335,7 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
 
 const songs: GameDef<SongSettings, SongTypes> = {
   id: 'songs',
+  contentDirs: (config) => [builtinDir('songs'), config.songsDir],
   icon: '🎵',
   minPlayers: 1,
   maxPlayers: 16,

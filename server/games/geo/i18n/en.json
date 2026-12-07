@@ -1,0 +1,51 @@
+{
+  "name": "Map Guess",
+  "tagline": "Where on earth is that?",
+  "settings": {
+    "rounds": "Rounds",
+    "guessTime": "Time per place",
+    "mode": "Mode",
+    "sets": "Maps"
+  },
+  "mode": {
+    "name": "Place name",
+    "photo": "Photo",
+    "photoDesc": "A photo from Wikipedia instead of the name (without a photo the name is shown)"
+  },
+  "intro": {
+    "rule1": "A place is wanted – sometimes a city, sometimes a mountain, sometimes a tiny village.",
+    "rule2": "Drop a pin on the map on your phone. Zoom with two fingers!",
+    "rule3": "The closer, the more points – up to 1,000 per round.",
+    "rule4": "In photo mode you only see a picture of the place. Good luck!",
+    "info": "{rounds} rounds · {time} seconds per place"
+  },
+  "whereIs": "Where is…",
+  "whereWas": "Where was this photo taken?",
+  "done": "{n}/{total} have guessed",
+  "km": "{n} km",
+  "noGuesses": "Nobody guessed.",
+  "player": {
+    "tapMap": "Tap the map to drop your pin.",
+    "confirm": "Here!",
+    "sent": "Pin dropped!",
+    "zoomIn": "+",
+    "zoomOut": "−",
+    "distance": "{n} km off",
+    "noPin": "You didn't drop a pin."
+  },
+  "stats": {
+    "played": "Map Guess played",
+    "won": "Map Guess won",
+    "guesses": "Pins dropped"
+  },
+  "ach": {
+    "bullseye": { "name": "Bullseye", "desc": "A full 1,000 points in one round." },
+    "navi": { "name": "Human GPS", "desc": "Found a place in Germany to within 10 km." },
+    "lost": { "name": "Lost", "desc": "Miles off – probably on the wrong continent." },
+    "cartographer": { "name": "Cartographer", "desc": "At least 500 points in every round (at least 5 rounds)." },
+    "globetrotter": { "name": "Globetrotter", "desc": "Won Map Guess alone against at least 2 opponents." }
+  },
+  "errors": {
+    "noPlaces": "No places found. Pick at least one map."
+  }
+}

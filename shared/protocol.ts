@@ -278,6 +278,8 @@ export interface GameInfo {
   needs: GameNeed[];
   /** beta game: the game selection shows a BETA badge */
   beta: boolean;
+  /** no content in the server's language yet (GAME_LANG): greyed out, can't be started */
+  untranslated: boolean;
 }
 
 export interface TeamRef {
@@ -447,6 +449,8 @@ export interface HostRoomMsg {
   t: 'room';
   code: string;
   joinUrl: string;
+  /** project page (REPORT_URL): where to help, e.g. with translations */
+  repoUrl: string;
   phase: Phase;
   gameId: string | null;
   selectedGame: string;

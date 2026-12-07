@@ -39,7 +39,7 @@ gets the fooled points). `mult` = 2 in the last round with `doubleLast` (only in
 
 ## Content
 
-`loadBluffSets` – built-in [`content/luegenbaron/`](../../../content/luegenbaron/) plus
+`loadBluffSets` – built-in [`content/de/luegenbaron/`](../../../content/de/luegenbaron/) plus
 `/content/luegenbaron/`, line format `Frage | Wahrheit | Alternativen | Info`.
 
 ## AI moderator

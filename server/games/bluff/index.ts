@@ -1,7 +1,5 @@
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { RoundGame } from '../base.ts';
-import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { BluffAudienceView, BluffHostView, BluffPlayerView, BluffSettings, BluffTypes } from '../../../shared/games/bluff.ts';
@@ -28,7 +26,7 @@ type BluffMsg = BluffTypes['playerMsg'];
 import { playerText, sameAnswer, norm } from '../../text.ts';
 import { shuffle } from '../../util.ts';
 
-const BUILTIN_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../content/luegenbaron');
+const BUILTIN_DIR = builtinDir('luegenbaron');
 const INTRO_MS = 14_000;
 const SCORES_MS = 7_000;
 const MAX_LIE = 60;
@@ -402,6 +400,7 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
 
 const bluff: GameDef<BluffSettings, BluffTypes> = {
   id: 'bluff',
+  contentDirs: (config) => [BUILTIN_DIR, config.bluffDir],
   icon: '🤥',
   minPlayers: 2,
   maxPlayers: 12,
