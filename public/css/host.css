@@ -208,3 +208,10 @@ body.focus .emote-fly .emote-sway { opacity: .4; }
 .mod-settings .mod-row { display: flex; flex-direction: column; gap: .6vh; }
 .mod-settings .mod-label { font-family: var(--title); font-size: .6rem; color: var(--yellow); }
 .mod-settings .mod-style { width: 100%; resize: vertical; }
+
+/* ------------------------------------------------- TV view (/tv/CODE, read-only) */
+/* the picture of the TV, nothing to press: buttons keep their place (same layout as the TV) but are invisible */
+.viewer #app { pointer-events: none; }
+.viewer #app .start-screen, .viewer #app .viewer-exit { pointer-events: auto; }
+.viewer #app button { visibility: hidden; }
+.viewer-chip { display: flex; align-items: center; gap: .4vw; font-size: .9rem; }

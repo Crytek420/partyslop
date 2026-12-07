@@ -52,14 +52,14 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
   const draw = (x: PlayerWrite) => {
     api.attention(x.lie ? null : { key: x.key, endsAt: x.endsAt });
     // still writing: keep the field (text, focus, open keyboard) through view updates
-    if (!x.lie && entry) return;
+    if (!x.lie && entry) { entry.setDeadline(x.endsAt); return; }
     clear(box);
     if (x.lie) {
       entry = null;
       box.append(h('div.panel.center', h('div.muted', t('bluff.player.yourLie')), h('div.big', x.lie)), h('div.muted.blink.center', t('common.waitOthers')));
       return;
     }
-    entry = textEntry({ placeholder: t('bluff.player.placeholder'), max: x.max, sendLabel: t('bluff.player.send'), vibrate, onSubmit: (text) => api.send({ a: 'lie', text }) });
+    entry = textEntry({ placeholder: t('bluff.player.placeholder'), max: x.max, sendLabel: t('bluff.player.send'), vibrate, deadline: x.endsAt, onSubmit: (text) => api.send({ a: 'lie', text }) });
     box.append(entry.el);
     entry.focus();
   };

@@ -175,6 +175,8 @@ export type Socket = WebSocket & {
   hostHeader?: string;
   /** host sockets: the VIP profile that hosts */
   hostPid?: string;
+  /** a read-only TV view (/tv/<CODE>): gets everything a host screen gets, may send nothing */
+  viewer?: boolean;
   /** player sockets: the profile */
   pid?: string;
   /** idle detection (see RoomManager.sweep) */

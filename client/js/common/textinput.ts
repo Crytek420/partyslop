@@ -1,10 +1,15 @@
 import { h } from './dom.js';
+import { serverNow } from './ws.js';
 
 /**
  * Text entry for phones: input (or textarea) + send button + character counter.
  * The server cleans and filters the text (server/text.ts); this only keeps it within limits.
  * onSubmit(text) may return false (or a Promise of false) to keep the field editable.
+ * `deadline` (server time, e.g. the phase's endsAt): whatever is typed but not sent yet is sent
+ * shortly before it, so nobody loses an answer by forgetting to press send.
  */
+/** Auto-send this long before the deadline, so the answer still reaches the server in time. */
+const DEADLINE_LEAD = 700;
 export interface TextEntryOptions {
   placeholder?: string;
   max?: number;
@@ -15,6 +20,8 @@ export interface TextEntryOptions {
   vibrate?: (ms: number) => void;
   autocapitalize?: string;
   keepAfterSend?: boolean;
+  /** server time: send the unsent text shortly before it (see DEADLINE_LEAD) */
+  deadline?: number | null;
 }
 
 export interface TextEntry {
@@ -25,9 +32,11 @@ export interface TextEntry {
   set(v: string): void;
   setError(msg: string | null | undefined): void;
   setDisabled(d: boolean): void;
+  /** moves (or with null clears) the auto-send deadline */
+  setDeadline(at: number | null | undefined): void;
 }
 
-export function textEntry({ placeholder = '', max = 60, multiline = false, sendLabel = 'OK', onSubmit, vibrate = () => {}, autocapitalize = 'sentences', keepAfterSend = false }: TextEntryOptions = {}): TextEntry {
+export function textEntry({ placeholder = '', max = 60, multiline = false, sendLabel = 'OK', onSubmit, vibrate = () => {}, autocapitalize = 'sentences', keepAfterSend = false, deadline = null }: TextEntryOptions = {}): TextEntry {
   const input: HTMLInputElement | HTMLTextAreaElement = multiline
     ? h('textarea.input', { placeholder, maxlength: String(max), rows: '2', autocomplete: 'off', spellcheck: 'true', autocapitalize, enterkeyhint: 'send' })
     : h('input.input', { placeholder, maxlength: String(max), autocomplete: 'off', spellcheck: 'false', autocapitalize, enterkeyhint: 'send' });
@@ -56,6 +65,19 @@ export function textEntry({ placeholder = '', max = 60, multiline = false, sendL
   input.addEventListener('input', update);
   if (multiline) input.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter' && !(e as KeyboardEvent).shiftKey) submit(e); });
   update();
+  // the time is up: send what is there (only while the field is on screen – a paused or finished
+  // game unmounts it)
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const setDeadline = (at: number | null | undefined) => {
+    clearTimeout(timer);
+    timer = undefined;
+    if (!at) return;
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (form.isConnected && input.value.trim()) submit();
+    }, Math.max(0, at - serverNow() - DEADLINE_LEAD));
+  };
+  setDeadline(deadline);
   return {
     el: form,
     input,
@@ -64,5 +86,6 @@ export function textEntry({ placeholder = '', max = 60, multiline = false, sendL
     set(v: string) { input.value = v; update(); },
     setError(msg: string | null | undefined) { err.textContent = msg || ''; },
     setDisabled(d: boolean) { input.disabled = d; update(); },
+    setDeadline,
   };
 }

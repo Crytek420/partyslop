@@ -97,6 +97,8 @@ function notFound(res: ServerResponse) {
 /** /join/ABCDE – a phone joins the lobby (the QR code), /host/ABCDE – the host screen of its VIP. */
 const JOIN_PATH = /^\/join\/[A-Za-z]{5}$/;
 const HOST_PATH = /^\/host\/[A-Za-z]{5}$/;
+/** /tv/ABCDE – the read-only TV view for anyone who joined the lobby (watch the game on an own screen). */
+const TV_PATH = /^\/tv\/[A-Za-z]{5}$/;
 /** /ABCDE – the old lobby address (QR codes printed before /join/…). */
 const OLD_LOBBY_PATH = /^\/([A-Za-z]{5})$/;
 
@@ -107,6 +109,11 @@ const OLD_LOBBY_PATH = /^\/([A-Za-z]{5})$/;
 export function createApp(role: 'player' | 'host', deps: Deps) {
   if (role === 'host') return createAdminApp(deps, { serveFile, serveStatic, notFound });
   const { config, media, i18n, auth } = deps;
+  /** the device entered the code of a lobby that is still open */
+  const inOpenLobby = (req: IncomingMessage) => {
+    const room = auth.device(req)?.rec.room;
+    return !!room && !!deps.rooms?.get(room);
+  };
   return async (req: IncomingMessage, res: ServerResponse) => {
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
@@ -114,7 +121,7 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
       const ip = clientIp(req, config.trustProxy);
       if (req.method === 'GET' || req.method === 'HEAD') {
         if (p === '/' || p === '/index.html' || JOIN_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, 'player.html'));
-        if (HOST_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, 'host.html'));
+        if (HOST_PATH.test(p) || TV_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, 'host.html'));
         const old = p.match(OLD_LOBBY_PATH);
         if (old) {
           res.writeHead(302, { Location: `/join/${old[1].toUpperCase()}` });
@@ -123,9 +130,10 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
         }
         if (p === '/i18n.json') return sendJson(res, 200, i18n.bundle());
         if (p === '/healthz') return sendJson(res, 200, { ok: true });
-        // songs, karaoke audio and the QR code only for host screens (a VIP's host login)
+        // songs, karaoke audio and the QR code only for host screens (a VIP's host login) and the
+        // TV views of devices that joined an open lobby (/tv/<CODE>)
         const hostMedia = p.startsWith('/media/songs/') || p.startsWith('/media/karaoke/') || p === '/api/host/qr.svg';
-        if (hostMedia && !auth.hostSession(req)) return sendJson(res, 401, { error: 'host_login' });
+        if (hostMedia && !auth.hostSession(req) && !inOpenLobby(req)) return sendJson(res, 401, { error: 'host_login' });
         if (p.startsWith('/media/songs/')) {
           if (deps.music?.serve(req, res, p)) return;
           return notFound(res);

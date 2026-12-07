@@ -115,6 +115,8 @@ function question(root: HTMLElement, data: V<'question'>, api: Api) {
     const left = Math.max(0, data.endsAt - api.serverNow());
     timerFill.style.width = `${(left / total) * 100}%`;
     timerFill.style.background = left / total < 0.2 ? 'var(--red)' : left / total < 0.5 ? 'var(--yellow)' : 'var(--cyan)';
+    // time is almost up: send the number that is typed in but not sent yet
+    if (left > 0 && left < 700 && !submitted && value() !== null) send();
     if (left > 0) raf = requestAnimationFrame(loop);
     else if (!submitted) {
       clear(wrap).append(h('div.p-center', h('div.qp-big', t('quiz.player.tooLate'))));

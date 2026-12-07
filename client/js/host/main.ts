@@ -32,14 +32,30 @@ const state = {
   connected: false,
   closed: false,
   // every lobby has its own address (/host/ABCDE) – a reload returns to it
-  code: (location.pathname.match(/^\/host\/([A-Za-z]{5})$/)?.[1] || '').toUpperCase() || null,
+  code: (location.pathname.match(/^\/(?:host|tv)\/([A-Za-z]{5})$/)?.[1] || '').toUpperCase() || null,
 };
+/**
+ * /tv/ABCDE: the read-only TV view – players watch the TV picture on their own screen (instead of
+ * a laggy stream). It gets everything the TV gets but can't control anything: no buttons, nothing
+ * is sent (except Kritzeln's canvas re-sync). Only sound on/off stays, that is local.
+ */
+const viewer = location.pathname.startsWith('/tv/');
+if (viewer) document.body.classList.add('viewer');
 
 // without a lobby in the address: open one on the start page (HOST)
-if (!state.code) location.replace('/?host');
+if (!state.code) location.replace(viewer ? '/' : '/?host');
+
+// the TV view needs the lobby code entered on this device (like a phone, without a profile)
+if (viewer && state.code) {
+  const me = await fetch('/api/me').then((r) => r.json()).catch(() => null) as { authed?: boolean; room?: string } | null;
+  if (!me?.authed || me.room !== state.code) {
+    const r = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: state.code }) }).catch(() => null);
+    if (!r?.ok) state.closed = true;
+  }
+}
 
 const ws = connect<ServerToHost, HostToServer>(onMessage, {
-  path: '/ws/host',
+  path: viewer ? '/ws/tv' : '/ws/host',
   query: () => (state.code ? `room=${state.code}` : ''),
   onOpen: () => { state.connected = true; },
   onClose: () => {
@@ -47,6 +63,7 @@ const ws = connect<ServerToHost, HostToServer>(onMessage, {
     state.connected = false;
   },
   onFinal: (code) => {
+    if (viewer) return showClosed();
     // the host login expired (or the VIP status was removed): log in again on the start page
     if (code === 4401) return location.replace('/?host');
     if (code === 4403) return showForeign();
@@ -75,13 +92,17 @@ function showClosed() {
   clear(app).append(h('div.screen.center-screen.closed-screen',
     h('div.logo', t('app.name')),
     h('h2', t('lobby.closed')),
-    h('button.btn.big.yellow', { onclick: () => { location.href = '/?host'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
+    viewer
+      ? h('a.btn.big.yellow.viewer-exit', { href: '/' }, emojiImg('📱', 28), t('viewer.toStart'))
+      : h('button.btn.big.yellow', { onclick: () => { location.href = '/?host'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
 }
+if (state.closed) showClosed();
 
 /** API handed to screens and game modules */
 const api: HostApi = {
-  send: (msg) => ws.send(msg),
-  game: (msg) => ws.send({ t: 'game', ...msg }),
+  // the TV view sends nothing (the server would drop it anyway) – but Kritzeln needs its canvas
+  send: (msg) => { if (!viewer) ws.send(msg); },
+  game: (msg) => { if (!viewer || (msg as { a?: string }).a === 'sync') ws.send({ t: 'game', ...msg }); },
   player: (pid) => state.players.get(pid) || unknownPlayer(pid),
   players: () => [...state.players.values()],
   room: () => state.room,
@@ -117,7 +138,9 @@ const pauseBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: state
 skipBtn.classList.add('hidden');
 abortBtn.classList.add('hidden');
 pauseBtn.classList.add('hidden');
-const topbar = h('div.topbar', pauseBtn, skipBtn, abortBtn, musicBtn, sfxBtn);
+const topbar = viewer
+  ? h('div.topbar', h('span.chip.viewer-chip', emojiImg('📺', 18), t('viewer.badge')), musicBtn, sfxBtn)
+  : h('div.topbar', pauseBtn, skipBtn, abortBtn, musicBtn, sfxBtn);
 document.body.append(topbar);
 
 // ------------------------------------------------------------- screens
@@ -303,7 +326,8 @@ function onMessage(m: ServerToHost) {
       current.inst?.onEvent?.(m.data);
       break;
     case 'remote':
-      onRemote(m.cmd);
+      // the VIP's remote controls the TV's sound – a TV view keeps its own settings
+      if (!viewer) onRemote(m.cmd);
       break;
     case 'mod':
       moderator.say(m);

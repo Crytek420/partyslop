@@ -53,7 +53,7 @@ function words(root: HTMLElement, d: V<'words'>, api: Api) {
   return taskScreen(root, d, api, (x) => t('rap.player.wordOf', { n: x.answered + 1, total: x.count }), (el, x) => {
     const w = x.current!;
     const target = api.player(w.target);
-    const entry = textEntry({ placeholder: t('rap.player.wordPlaceholder'), max: x.max, sendLabel: t('rap.player.send'), vibrate, onSubmit: (text) => api.send({ a: 'word', i: w.i, text }) });
+    const entry = textEntry({ placeholder: t('rap.player.wordPlaceholder'), max: x.max, sendLabel: t('rap.player.send'), vibrate, deadline: x.endsAt, onSubmit: (text) => api.send({ a: 'word', i: w.i, text }) });
     el.append(
       h('div.rpp-for', api.faceEl(target, 28), h('span', t('rap.player.against', { name: target.name })), h('span.chip', x.topic)),
       h('div.rpp-question', w.question),
@@ -72,7 +72,7 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
     const by = b.wordBy ? api.player(b.wordBy) : null;
     const setup = `${b.pre}${b.word}`;
     const hint = h('div.rpp-rhyme');
-    const entry = textEntry({ placeholder: t('rap.player.barPlaceholder'), max: x.max, multiline: true, sendLabel: t('rap.player.send'), vibrate, onSubmit: (text) => api.send({ a: 'bar', i: b.i, text }) });
+    const entry = textEntry({ placeholder: t('rap.player.barPlaceholder'), max: x.max, multiline: true, sendLabel: t('rap.player.send'), vibrate, deadline: x.endsAt, onSubmit: (text) => api.send({ a: 'bar', i: b.i, text }) });
     const check = () => {
       const v = entry.value().trim();
       const ok = !!v && rhymes(setup, v);

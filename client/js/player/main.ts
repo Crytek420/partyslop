@@ -369,6 +369,9 @@ async function showProfilePicker() {
     h('button.btn.block.cyan', { onclick: () => showProfileEditor('guest') }, emojiImg('👤', 18), t('player.playAsGuest')),
     h('div.muted.small-hint', t('player.guestHint')),
     list);
+  // or just watch: the TV picture on this device (read-only, /tv/<CODE>)
+  if (state.code) col.append(h('a.btn.block.ghost', { href: `/tv/${state.code}` }, emojiImg('📺', 18), t('viewer.open')),
+    h('div.muted.small-hint', t('viewer.hint')));
   screen(col);
 }
 
@@ -872,7 +875,9 @@ async function renderView() {
       motionHint(),
       h('div.chip', t('player.playersOnline', { n: online })),
       h(`button.btn.small${watching ? '.yellow' : '.ghost'}`, { onclick: () => state.ws?.send({ t: 'watch', on: !watching }) },
-        emojiImg('👀', 18), t(watching ? 'player.playAgain' : 'player.watchOnly'))));
+        emojiImg('👀', 18), t(watching ? 'player.playAgain' : 'player.watchOnly')),
+      // the TV picture on a second device (PC, tablet) – the phone stays the controller
+      state.code ? h('div.muted.small-hint.tv-link', emojiImg('📺', 16), ' ', t('viewer.link', { url: `${location.host}/tv/${state.code}` })) : null));
   } else if (v.screen === 'spectate') {
     leaveView();
     current = { key: 'spectate', inst: {} };

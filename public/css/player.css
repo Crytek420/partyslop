@@ -194,3 +194,4 @@ h3 { font-size: 12px; color: var(--cyan); margin-top: 18px; }
 .landing-btn { justify-content: center; align-items: center; gap: 12px; min-height: 76px; }
 .landing-hint { font-size: 1.1em; line-height: 1.2; padding: 0 8px; }
 .profile-item .host-current { margin-left: auto; background: var(--green); color: var(--line); font-size: .8em; }
+.col > a.btn { text-decoration: none; }

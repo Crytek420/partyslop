@@ -164,7 +164,7 @@ export class Room {
       return;
     }
     // an abandoned lobby (TV left on overnight) must not use up the comment limit
-    if (this.phase !== 'lobby' || !this.hosts.size || this.lobbyTalks >= LOBBY_TALK_MAX || !this.mod?.active) return;
+    if (this.phase !== 'lobby' || !this.tvCount() || this.lobbyTalks >= LOBBY_TALK_MAX || !this.mod?.active) return;
     const online = this.playerList().filter((p) => p.online);
     if (!online.length) return;
     const fresh = online.filter((p) => !this.lobbySeen.has(p.id)).map((p) => p.name);
@@ -415,7 +415,7 @@ export class Room {
   /** The address for links outside of the TV (Discord): PUBLIC_URL or what the TV was opened with; null without TV. */
   externalJoinBase(): string | null {
     if (this.d.config.publicUrl) return this.d.config.publicUrl;
-    const tv = [...this.hosts][0];
+    const tv = [...this.hosts].find((ws) => !ws.viewer);
     return tv ? this.joinUrl(tv) : null;
   }
 
@@ -519,11 +519,21 @@ export class Room {
 
   // ------------------------------------------------------------ connections
 
+  /** The VIP's TV screens (host sockets without the read-only TV views of players, see Socket.viewer). */
+  tvCount(): number {
+    let n = 0;
+    for (const ws of this.hosts) if (!ws.viewer) n++;
+    return n;
+  }
+
+  /** A host screen – or a read-only TV view (`ws.viewer`, /tv/<CODE>): it gets the same messages. */
   addHost(ws: Socket) {
     this.hosts.add(ws);
-    this.startLobbyTalk();
-    // the first TV gives the lobby its address (without PUBLIC_URL)
-    if (this.hosts.size === 1) this.notifyLobby();
+    if (!ws.viewer) {
+      this.startLobbyTalk();
+      // the first TV gives the lobby its address (without PUBLIC_URL)
+      if (this.tvCount() === 1) this.notifyLobby();
+    }
     this.send(ws, this.roomMsgForHost(ws));
     this.send(ws, { t: 'view', view: this.phase === 'lobby' ? null : this.hostView });
   }

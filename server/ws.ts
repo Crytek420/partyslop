@@ -15,8 +15,10 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
     const demo = url.pathname === '/ws/demo';
     // the host screen of a lobby (/host/<CODE>) – needs a VIP host login, see Auth.hostSession
     const hosting = url.pathname === '/ws/host';
+    // the read-only TV view (/tv/<CODE>): any device that entered the lobby code
+    const viewing = url.pathname === '/ws/tv';
     // the admin port has no websockets (the admin page polls its overview)
-    if (role !== 'player' || (url.pathname !== '/ws' && !demo && !hosting)) return socket.destroy();
+    if (role !== 'player' || (url.pathname !== '/ws' && !demo && !hosting && !viewing)) return socket.destroy();
     // Block cross-site websocket hijacking
     const origin = req.headers.origin;
     if (origin && !config.trustProxy) {
@@ -62,6 +64,24 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
         ws.hostPid = session.rec.profileId;
         room.addHost(ws);
         ws.on('message', handle((msg: HostToServer) => room.onHostMessage(ws, msg)));
+        ws.on('close', () => room.removeHost(ws));
+        return;
+      }
+
+      if (viewing) {
+        const dev = auth.device(req);
+        if (!dev) return ws.close(4002, 'unauthorized');
+        const room = rooms.get(String(url.searchParams.get('room') || '').toUpperCase());
+        if (!room) return ws.close(4004, 'closed');
+        if (dev.rec.room !== room.code) return ws.close(4002, 'unauthorized');
+        ws.hostHeader = req.headers.host;
+        ws.viewer = true;
+        room.addHost(ws);
+        // read-only: only Kritzeln's canvas re-sync (needed to draw the picture so far) gets through
+        ws.on('message', handle((msg: HostToServer) => {
+          if (msg.t === 'game' && (msg as { a?: unknown }).a === 'sync') return room.onHostMessage(ws, msg);
+          return undefined;
+        }));
         ws.on('close', () => room.removeHost(ws));
         return;
       }

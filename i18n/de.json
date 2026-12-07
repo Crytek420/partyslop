@@ -616,5 +616,12 @@
         "error": "Fehler"
       }
     }
+  },
+  "viewer": {
+    "badge": "TV-Ansicht",
+    "toStart": "Zur Startseite",
+    "open": "Nur zuschauen (TV-Bild)",
+    "hint": "Zeigt das TV-Bild auf diesem Gerät – zum Mitschauen ohne Discord-Stream. Mitspielen geht weiter mit dem Handy.",
+    "link": "TV-Bild auf einem anderen Gerät (PC, Tablet): {url}"
   }
 }

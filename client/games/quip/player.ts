@@ -49,7 +49,7 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
       return;
     }
     const i = x.current.i;
-    const entry = textEntry({ placeholder: t('quip.player.placeholder'), max: x.max, multiline: true, sendLabel: t('quip.player.send'), vibrate, onSubmit: (text) => api.send({ a: 'answer', i, text }) });
+    const entry = textEntry({ placeholder: t('quip.player.placeholder'), max: x.max, multiline: true, sendLabel: t('quip.player.send'), vibrate, deadline: x.endsAt, onSubmit: (text) => api.send({ a: 'answer', i, text }) });
     body.append(promptEl(x.current.prompt, null, 'qpp-prompt'), entry.el);
     entry.focus();
   };

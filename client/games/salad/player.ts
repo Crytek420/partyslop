@@ -56,7 +56,7 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
     }
     const i = x.current.i;
     entry = textEntry({
-      placeholder: t('salad.player.placeholder', { n: min }), max: x.max, multiline: true, sendLabel: t('salad.player.send'), vibrate,
+      placeholder: t('salad.player.placeholder', { n: min }), max: x.max, multiline: true, sendLabel: t('salad.player.send'), vibrate, deadline: x.endsAt,
       onSubmit: (text) => {
         if (words(text) < min) {
           entry?.setError(t('salad.player.short', { n: min }));

@@ -174,7 +174,7 @@ export class RoomManager {
         gameId: r.gameId,
         selectedGame: r.selectedGame,
         players: [...ids].map((id) => ({ id, name: store.profile(id)?.name ?? '?', online: r.isOnline(id), playing: r.participants.has(id) })),
-        hosts: r.hosts.size,
+        hosts: r.tvCount(),
         createdAt: r.createdAt,
         lastActive: r.lastActive,
         discord: this.deps.discord?.channelsOf(r.code),
@@ -248,7 +248,7 @@ export class RoomManager {
         }
       }
       // forgotten lobbies (no TV, no phone) are closed after a while
-      if (room.hosts.size || room.socks.size > room.bots.size) room.lastActive = now;
+      if (room.tvCount() || room.socks.size > room.bots.size) room.lastActive = now;
       else if (now - room.lastActive > ABANDONED_MS) this.close(room, 'abandoned');
     }
   }
