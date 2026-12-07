@@ -79,7 +79,8 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
     effort: (['low', 'medium', 'high'] as const).find((x) => x === e.MODERATOR_EFFORT) ?? 'low',
     tts,
     ttsKey,
-    ttsModel: (e.MODERATOR_TTS_MODEL || '').trim() || 'gpt-4o-mini-tts',
+    /** gpt-realtime-* over the Realtime API; tts-1 / gpt-4o-mini-tts over /v1/audio/speech (shut down 2027-01-06) */
+    ttsModel: (e.MODERATOR_TTS_MODEL || '').trim() || 'gpt-realtime-2.1-mini',
     /** at most this many comments per hour / per day – all lobbies together (0 = no limit) */
     maxPerHour: int(e.MODERATOR_MAX_PER_HOUR, 120),
     maxPerDay: int(e.MODERATOR_MAX_PER_DAY, 600),

@@ -52,12 +52,12 @@ test('acting note: split from the comment, only asked for with server speech', (
 
 test('prefs are normalized', () => {
   assert.deepEqual(normalizePrefs(null), DEFAULT_PREFS);
-  const p = normalizePrefs({ on: false, mood: 'sport', talk: 3, style: ` x${'y'.repeat(400)}`, voice: 'nova' });
+  const p = normalizePrefs({ on: false, mood: 'sport', talk: 3, style: ` x${'y'.repeat(400)}`, voice: 'cedar' });
   assert.equal(p.on, false);
   assert.equal(p.mood, 'sport');
   assert.equal(p.talk, 3);
   assert.equal(p.style.length, 300);
-  assert.equal(p.voice, 'nova');
+  assert.equal(p.voice, 'cedar');
   assert.equal(p.subtitles, true, 'text bubble is on by default (older stored prefs)');
   assert.equal(normalizePrefs({ subtitles: false }).subtitles, false);
   const bad = normalizePrefs({ mood: 'evil', talk: 9, voice: 'x', on: 'yes' as unknown as boolean, subtitles: 'no' as unknown as boolean }, p);
@@ -206,7 +206,7 @@ test('usage: counters, cost estimate, last comments, admin overview', async () =
   assert.deepEqual([a.today.comments, a.today.said, a.today.spoilers, a.today.calls, a.today.images], [2, 1, 1, 2, 1]);
   assert.deepEqual([a.today.inTokens, a.today.outTokens], [2000, 200]);
   assert.ok(Math.abs(a.today.costUsd - (2000 * 4 + 200 * 20) / 1e6) < 1e-9, 'cost from the price overrides');
-  assert.deepEqual(a.prices, { in: 4, out: 20, tts: 15 });
+  assert.deepEqual(a.prices, { in: 4, out: 20, tts: 25 });
   assert.deepEqual([a.recent[0].outcome, a.recent[1].outcome, a.recent[1].text], ['spoiler', 'said', 'Eins.']);
   assert.deepEqual([a.recent[1].vip, a.recent[1].lobby, a.recent[1].game, a.recent[1].image], ['Tom', 'ABCDE', 'draw', true]);
   assert.deepEqual([a.games[0].game, a.games[0].name, a.games[0].comments], ['draw', 'Kritzeln', 2]);
@@ -226,7 +226,7 @@ test('usage: price table and API overview from the keys', () => {
   assert.deepEqual(a.apis.map((x) => [x.id, x.configured, x.keyHint]), [['anthropic', true, '…1234'], ['openai', true, '…9876']]);
   assert.equal(a.enabled, false, 'llm: null');
   const svc = new ModeratorService(moderatorConfig({ ANTHROPIC_API_KEY: 'k', MODERATOR_MODEL: 'claude-haiku-5-5' }), new Store(null), { llm: null, tts: null });
-  assert.deepEqual(svc.usage.prices(), { in: 0.1, out: 0.5, tts: 15 });
+  assert.deepEqual(svc.usage.prices(), { in: 0.1, out: 0.5, tts: 25 });
   assert.equal(new ModeratorService(moderatorConfig({ OPENAI_API_KEY: 'k', MODERATOR_MODEL: 'something-new' }), new Store(null), { llm: null, tts: null }).usage.prices(), null, 'unknown model: no estimate');
   const off = new ModeratorService(moderatorConfig({ ANTHROPIC_API_KEY: 'k', MODERATOR: '0' }), new Store(null)).admin({ game: (x) => x, vip: (x) => x });
   assert.deepEqual([off.enabled, off.switchedOff], [false, true]);

@@ -22,8 +22,12 @@ const PRICES: [RegExp, number, number][] = [
   [/^gpt-4o-mini/, 0.15, 0.6],
   [/^gpt-4o/, 2.5, 10],
 ];
-/** OpenAI gpt-4o-mini-tts: about 0.015 USD per minute of speech ≈ 15 USD per million characters */
-const TTS_PRICE = 15;
+/**
+ * USD per million characters of speech (estimate: ~1000 characters per minute). gpt-4o-mini-tts:
+ * 12 USD per 1M audio tokens ≈ 0.015 USD/min ≈ 15; gpt-realtime-2.1-mini: 20 USD per 1M audio
+ * tokens ≈ 25 (+ a few text tokens for the instructions).
+ */
+const ttsPriceOf = (model: string) => (/^(tts-|gpt-4o-mini-tts)/.test(model) ? 15 : 25);
 const KEEP_DAYS = 60;
 const RECENT = 25;
 
@@ -105,12 +109,12 @@ export class ModeratorUsage {
 
   /** USD per million input / output tokens of the chat model (null: unknown model). */
   prices(): { in: number; out: number; tts: number } | null {
-    const { priceIn, priceOut, ttsPrice, model } = this.cfg;
+    const { priceIn, priceOut, ttsPrice, model, ttsModel } = this.cfg;
     const known = PRICES.find(([re]) => re.test(model));
     const pin = priceIn ?? known?.[1];
     const pout = priceOut ?? known?.[2];
     if (pin === undefined || pout === undefined) return null;
-    return { in: pin, out: pout, tts: ttsPrice ?? TTS_PRICE };
+    return { in: pin, out: pout, tts: ttsPrice ?? ttsPriceOf(ttsModel) };
   }
 
   cost(inTokens: number, outTokens: number, ttsChars: number): number {

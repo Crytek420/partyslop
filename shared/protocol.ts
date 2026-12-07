@@ -493,12 +493,12 @@ export interface ModeratorInfo {
   limited: boolean;
 }
 
-/** A comment of the AI moderator for the TV: subtitle + (optional) speech as MP3. */
+/** A comment of the AI moderator for the TV: subtitle + (optional) speech as MP3 or WAV. */
 export interface ModeratorSay {
   t: 'mod';
   id: number;
   text: string;
-  /** base64 MP3 (server speech) */
+  /** base64 audio (server speech): WAV from the Realtime API, MP3 from the old speech API */
   audio?: string;
   /** no MP3: the TV reads it with the browser's own voice (MODERATOR_TTS=browser) – otherwise subtitle only */
   browser?: boolean;

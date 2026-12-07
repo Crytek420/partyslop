@@ -57,13 +57,13 @@ export const MOODS: Mood[] = [
   },
 ];
 
-export const DEFAULT_PREFS: ModeratorPrefs = { on: true, mood: 'zynisch', talk: 2, style: '', voice: 'ash', subtitles: true };
+export const DEFAULT_PREFS: ModeratorPrefs = { on: true, mood: 'zynisch', talk: 2, style: '', voice: 'marin', subtitles: true };
 export const MAX_STYLE = 300;
 /** label of the acting-note line in the model's answer */
 const DELIVERY = 'Vortrag';
 
-/** OpenAI TTS voices. */
-export const VOICES = ['ash', 'onyx', 'echo', 'fable', 'alloy', 'ballad', 'coral', 'nova', 'sage', 'shimmer', 'verse'];
+/** Voices of the Realtime API (marin and cedar sound best); fable, nova and onyx are gone – stored prefs fall back to marin. */
+export const VOICES = ['marin', 'cedar', 'ash', 'ballad', 'coral', 'sage', 'verse', 'echo', 'alloy', 'shimmer'];
 
 export const moodOf = (id: string): Mood => MOODS.find((m) => m.id === id) || MOODS[0];
 

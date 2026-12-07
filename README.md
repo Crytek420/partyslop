@@ -207,7 +207,7 @@ countdown goes on where it stopped. Real-time games (Karaoke, Bowling, Snapshot)
 | `MODERATOR_TTS` | `auto` | Voice: `openai` (needs an OpenAI key), `browser` (the TV browser's own speech synthesis – missing in many browsers, e.g. on Linux), `off` (subtitles only). `auto` = OpenAI if there is an OpenAI key, otherwise subtitles only. |
 | `MODERATOR_PRICE_IN` / `MODERATOR_PRICE_OUT` | price table | Cost estimate on the admin page: USD per million input / output tokens (needed for models the table doesn't know). |
 | `MODERATOR_TTS_PRICE` | `15` | … and USD per million characters of speech. |
-| `MODERATOR_TTS_MODEL` | `gpt-4o-mini-tts` | OpenAI speech model. |
+| `MODERATOR_TTS_MODEL` | `gpt-realtime-2.1-mini` | OpenAI speech model. `gpt-realtime-*` speaks over the Realtime API; `gpt-4o-mini-tts` / `tts-1` use the old speech API (shut down by OpenAI on 2027-01-06). |
 | `MODERATOR_MAX_PER_HOUR` | `120` | At most this many comments per hour – all lobbies together, `0` = no limit. |
 | `MODERATOR_MAX_PER_DAY` | `600` | At most this many comments per day (stored in `db.json`, survives restarts), `0` = no limit. |
 | `MODERATOR` | `1` | `0` switches the moderator off although a key is set. |

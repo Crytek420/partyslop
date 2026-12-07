@@ -5,6 +5,7 @@
  */
 import Anthropic from '@anthropic-ai/sdk';
 import type { Config } from '../config.ts';
+import { RealtimeTts } from './realtime.ts';
 
 export interface CommentRequest {
   system: string;
@@ -25,7 +26,7 @@ export interface Llm {
 }
 
 export interface Tts {
-  /** MP3 */
+  /** WAV (Realtime API) or MP3 (old speech API) */
   speak(text: string, voice: string, instructions: string): Promise<Buffer>;
 }
 
@@ -103,6 +104,7 @@ export class OpenAiLlm implements Llm {
   }
 }
 
+/** The old speech API (tts-1, gpt-4o-mini-tts) – shuts down 2027-01-06, kept for comparison until then. */
 export class OpenAiTts implements Tts {
   cfg: ModConfig;
 
@@ -173,8 +175,12 @@ export class MockTts implements Tts {
   }
 }
 
+/** Models of /v1/audio/speech – everything else goes over the Realtime API. */
+export const isSpeechApiModel = (model: string) => /^(tts-|gpt-4o-mini-tts)/.test(model);
+
 export function createTts(cfg: ModConfig): Tts | null {
   if (cfg.enabled && cfg.provider === 'mock' && cfg.mockTts) return new MockTts();
   if (!cfg.enabled || cfg.tts !== 'openai' || !cfg.ttsKey) return null;
-  return new OpenAiTts(cfg);
+  if (isSpeechApiModel(cfg.ttsModel)) return new OpenAiTts(cfg);
+  return new RealtimeTts({ key: cfg.ttsKey, model: cfg.ttsModel, timeoutMs: cfg.timeoutMs });
 }

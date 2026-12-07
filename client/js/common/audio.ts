@@ -629,12 +629,12 @@ export class Chip {
     this.musicBus.gain.setTargetAtTime(on ? this.musicVol * level : this.musicVol, c.currentTime, 0.15);
   }
 
-  /** Plays speech (MP3 of the AI moderator) past the chiptune filter; the music ducks. Resolves when done. */
+  /** Plays speech (MP3 or WAV of the AI moderator) past the chiptune filter; the music ducks. Resolves when done. */
   async playVoice(mp3: ArrayBuffer, duck = 0.25): Promise<void> {
     const c = this.ctx;
     if (!c || c.state !== 'running') {
       // audio not unlocked yet: try a plain <audio> (may be blocked by autoplay rules)
-      const el = new Audio(URL.createObjectURL(new Blob([mp3], { type: 'audio/mpeg' })));
+      const el = new Audio(URL.createObjectURL(new Blob([mp3], { type: new TextDecoder().decode(mp3.slice(0, 4)) === 'RIFF' ? 'audio/wav' : 'audio/mpeg' })));
       await new Promise<void>((res) => {
         el.onended = () => res();
         el.onerror = () => res();

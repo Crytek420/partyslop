@@ -5,6 +5,7 @@ import { loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKe
 import { playerText } from '../../text.ts';
 import { shuffle } from '../../util.ts';
 import { mp3DurationMs } from './mp3.ts';
+import { wavDurationMs } from '../../moderator/realtime.ts';
 import { rhymes } from '../../../shared/rhyme.ts';
 import { BAR_MS, type Bar, type BarTask, type RapSettings, type RapTypes, type ResultView, type VerseTiming, type VoteOption, type WordTask } from '../../../shared/games/rap.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
@@ -25,7 +26,8 @@ const MAX_REACTS = 15;
 /** what a rapper says without a punchline */
 export const STUTTER = 'Äh… ähm… äh…';
 export const POINTS = { vote: 100, win: 100, sweep: 200, rhyme: 50 };
-const VOICES = ['onyx', 'nova', 'echo', 'shimmer', 'ash', 'coral', 'verse', 'sage'];
+/** Realtime API voices – a different one per rapper */
+const VOICES = ['cedar', 'marin', 'ash', 'coral', 'verse', 'sage', 'echo', 'shimmer'];
 const RAP_STYLE = 'Du bist ein deutscher Battle-Rapper auf einer Bühne. Rappe den Text auf Deutsch – rhythmisch, druckvoll, '
   + 'mit viel Selbstbewusstsein und Angeberei, im Takt von etwa 90 BPM. Jede Zeile ist ein Takt: betone das letzte Wort '
   + 'jeder Zeile (den Reim) deutlich und mach danach eine kurze Pause. Zeilen, die nur aus „Äh… ähm“ bestehen, stotterst du verlegen.';
@@ -378,7 +380,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     let t = Date.now() + 300 + INTRO_BARS * BAR_MS;
     bt.timing = bt.rappers.map((_, r) => {
       const lines = bt.bars[r].length * 2;
-      const ms = bt.audio[r] ? mp3DurationMs(bt.audio[r]!) : 0;
+      const ms = bt.audio[r] ? wavDurationMs(bt.audio[r]!) || mp3DurationMs(bt.audio[r]!) : 0;
       const lineMs = ms ? Math.max(900, ms / lines) : BAR_MS;
       const at = t + BAR_MS;
       t = at + lineMs * lines + GAP_MS;
