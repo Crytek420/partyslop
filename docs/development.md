@@ -192,8 +192,46 @@ Question sets are content and stay in their own language.
 on every push/PR and publishes a multi-arch image (amd64 + arm64, so it runs on a Raspberry Pi/NAS)
 to GHCR:
 
-- `ghcr.io/teasit/partyslop:main` on each commit to `main`
-- `:sha-<commit>` for every build, `:<version>` for `v*` tags
+| Trigger | Tags | Channel |
+|---------|------|---------|
+| every commit to `main` | `:beta`, `:sha-<commit>` | `RELEASE_CHANNEL=beta`: beta games included |
+| a release (release-please) | `:latest`, `:<version>` (e.g. `0.1.0`), `:<major>.<minor>` | `RELEASE_CHANNEL=stable`: beta games hidden |
+
+`:latest` only ever moves with a release.
+
+## Beta games
+
+A game with `beta: true` in its `GameDef` (`server/games/<id>/index.ts`) is only offered in the
+beta channel (`:beta` image, dev checkouts) or with `BETA_GAMES=1`, and gets a **BETA** badge in
+the game selection (TV lobby and VIP remote). Its texts and achievements stay registered in every
+channel (`allGames` in [`server/games/index.ts`](../server/games/index.ts)), so earned titles and
+items don't disappear; only the picker, demo mode and everything else that uses `deps.games`
+leave it out. When a game is ready, remove the flag – it ships with the next release.
+
+## Commits & releases
+
+Commits on `main` follow [Conventional Commits](https://www.conventionalcommits.org/), with the
+game or area as scope:
+
+```
+feat(bowling): training mode with target per throw
+fix(lobby): keep the game tiles' gap on 4:3
+docs: split the README
+chore(deps): bump sharp
+```
+
+- `feat` → minor version, `fix` / `perf` → patch, `feat!:` or a `BREAKING CHANGE:` footer →
+  breaking (minor while below 1.0). Only `feat`, `fix`, `perf` and `revert` show up in the
+  changelog; `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `style` don't trigger a release.
+- PRs are squash-merged, so the **PR title** is what counts: the *PR title* workflow checks it.
+  Commits pushed straight to `main` need the format too – nothing enforces it there.
+
+[release-please](https://github.com/googleapis/release-please) (config:
+[`release-please-config.json`](../release-please-config.json), current version:
+[`.release-please-manifest.json`](../.release-please-manifest.json)) keeps a release PR open that
+collects every `feat`/`fix` since the last release, with the next version, `CHANGELOG.md` and the
+`package.json` version. Merging it tags `vX.Y.Z`, publishes the GitHub release and builds
+`:latest`. To force a version, add a `Release-As: 1.0.0` footer to a commit.
 
 ## Social preview
 

@@ -311,6 +311,11 @@ export interface GameDef<S = any, G = any> {
   needs?: GameNeed[];
   /** false: the host can't pause it (real-time games: music, physics, live movement) */
   pausable?: boolean;
+  /**
+   * Still being tested: only offered in the beta channel (`:beta` image, dev checkouts) or with
+   * BETA_GAMES=1, and marked with a BETA badge in the game selection.
+   */
+  beta?: boolean;
   achievements?: GameAchievement[];
   /** keys of profile.stats.games.<id> shown in the profile */
   stats?: string[];

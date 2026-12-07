@@ -77,6 +77,11 @@ export function screenRouter<D extends View, A, E = unknown>(
   };
 }
 
+/** BETA badge next to a game name in the game selection (GameInfo.beta); nothing for other games. */
+export function betaBadge(beta: boolean | undefined): HTMLElement | null {
+  return beta ? h('span.badge-beta', { title: t('common.betaHint') }, t('common.beta')) : null;
+}
+
 /** A button that asks "Sicher?" before doing something destructive. */
 export function confirmBtn(cls: string, label: string, fn: () => void): HTMLButtonElement {
   const b = h(`button.${cls}`, {

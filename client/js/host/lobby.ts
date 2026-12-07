@@ -1,6 +1,6 @@
 import { h, clear, toast, type Child } from '../common/dom.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
-import { confirmBtn } from '../common/ui.js';
+import { confirmBtn, betaBadge } from '../common/ui.js';
 import type { HostApi } from '../common/api.js';
 import type { HostScreen } from './main.js';
 import type { HostRoomMsg, ModeratorPrefs, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
@@ -241,13 +241,13 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
           api.send({ t: 'select', gameId: g.id });
         },
       }, emojiImg(g.icon, 40), h('div.ginfo',
-        h('div.gname', g.name),
+        h('div.gname', g.name, betaBadge(g.beta)),
         h('div.gtag', g.tagline),
         h('div.grange', t('lobby.playerRange', { min: g.minPlayers, max: g.maxPlayers })))));
     }
     const sel = r.games.find((g) => g.id === r.selectedGame);
     clear(setupTitle).append(sel ? h('div.row', emojiImg(sel.icon, 40), h('div',
-      h('h3', sel.name),
+      h('h3', sel.name, betaBadge(sel.beta)),
       h('div.muted', `${sel.tagline} · ${t('lobby.playerRange', { min: sel.minPlayers, max: sel.maxPlayers })}`))) : '');
   }
 

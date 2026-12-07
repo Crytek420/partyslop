@@ -282,6 +282,19 @@ h1, h2, h3, h4 { font-family: var(--title); font-weight: normal; margin: 0 0 .6e
   padding: 2px 4px;
 }
 
+/* beta games in the game selection (GameInfo.beta) */
+.badge-beta {
+  display: inline-block;
+  font-family: var(--title);
+  font-size: .45rem;
+  line-height: 1;
+  background: var(--orange);
+  color: #1a1033;
+  padding: 2px 4px;
+  margin-left: .4em;
+  vertical-align: middle;
+}
+
 .ach {
   display: flex;
   align-items: center;

@@ -12,6 +12,8 @@
     "next": "Weiter",
     "close": "Schließen",
     "loading": "Lade…",
+    "beta": "BETA",
+    "betaHint": "Noch in Arbeit – kann Fehler haben",
     "yes": "Ja",
     "no": "Nein",
     "sure": "Sicher?",

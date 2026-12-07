@@ -7,7 +7,7 @@ import { Media } from './media.ts';
 import { I18n } from './i18n.ts';
 import { Auth } from './auth.ts';
 import { RoomManager } from './rooms.ts';
-import { games } from './games/index.ts';
+import { allGames, enabledGames } from './games/index.ts';
 import { buildRegistry } from './achievements.ts';
 import { createApp } from './app.ts';
 import { attachWs } from './ws.ts';
@@ -40,9 +40,11 @@ checkWritable(config.musicDir, 'Musikordner');
 const store = new Store(config.dataDir);
 const media = new Media(config, store);
 await media.prepare();
-const i18n = new I18n(config.lang, games);
+const i18n = new I18n(config.lang, allGames);
 const auth = new Auth(store, config);
-const achievements = buildRegistry(games, i18n.t);
+const achievements = buildRegistry(allGames, i18n.t);
+// beta games only in the beta channel (or with BETA_GAMES=1), see config.channel
+const games = enabledGames(config.betaGames);
 const deps: Deps = { config, store, media, i18n, auth, games, achievements };
 deps.shop = new Shop(deps);
 deps.moderator = new ModeratorService(config.moderator, store);
@@ -84,6 +86,7 @@ if (config.httpsPort) {
   servers.push(server);
 }
 console.log(`[partyslop] Lobby öffnen: http://<server>:${config.playerPort}/ → HOST (VIP-Login) · Admin: http://<server>:${config.hostPort}/ (Version ${config.version})`);
+console.log(`[partyslop] Kanal ${config.channel}, Beta-Spiele ${config.betaGames ? 'an' : 'aus'} (BETA_GAMES)`);
 
 function shutdown() {
   console.log('[partyslop] Beende…');

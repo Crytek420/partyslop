@@ -194,6 +194,13 @@ motion sensors. Every phone probes them after connecting (`client/js/common/moti
 `{ t: 'caps', motion }`; `RoomPlayer.motion` carries it to the TV, which marks players whose phone
 can't play while that game is selected. The game itself should still offer a fallback.
 
+### Beta
+
+`beta: true` in the definition keeps a new game out of release images (`:latest`): it is only
+offered in the beta channel (`:beta`, dev checkouts) or with `BETA_GAMES=1`, with a **BETA** badge
+in the game selection. Remove the flag once the game is ready. See
+[docs/development.md](../../docs/development.md#beta-games).
+
 ### Pause
 
 The host can pause any game unless its definition says `pausable: false` (real-time games:

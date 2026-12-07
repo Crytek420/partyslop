@@ -276,6 +276,8 @@ export interface GameInfo {
   teams: TeamRule | null;
   audience: boolean;
   needs: GameNeed[];
+  /** beta game: the game selection shows a BETA badge */
+  beta: boolean;
 }
 
 export interface TeamRef {

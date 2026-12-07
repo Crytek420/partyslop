@@ -396,6 +396,7 @@ export class Room {
       teams: g.teams || null,
       audience: !!g.audience,
       needs: g.needs || [],
+      beta: !!g.beta,
     }));
   }
 

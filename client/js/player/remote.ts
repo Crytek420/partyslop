@@ -2,7 +2,7 @@ import { h, clear, append } from '../common/dom.js';
 import { t } from '../common/i18n.js';
 import { emojiImg } from '../common/pixel.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
-import { confirmBtn } from '../common/ui.js';
+import { confirmBtn, betaBadge } from '../common/ui.js';
 import type { HostToServer, PlayerRoomMsg, PlayerToServer, SchemaField, Settings, SettingsMsg } from '/shared/protocol.js';
 
 /** What the remote can send to the TV: host commands plus the sound toggles. */
@@ -65,7 +65,7 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       for (const g of remote.games) {
         games.append(h(`button.card.remote-game${g.id === r.selectedGame ? '.selected' : ''}`, {
           onclick: () => vip({ t: 'select', gameId: g.id }),
-        }, emojiImg(g.icon, 28), h('span', g.name)));
+        }, emojiImg(g.icon, 28), h('span', g.name, betaBadge(g.beta))));
       }
       const gid = r.selectedGame;
       const form = h('div.settings');

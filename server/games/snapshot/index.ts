@@ -506,6 +506,8 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
 
 const snapshot: GameDef<SnapSettings, SnapTypes> = {
   id: 'snapshot',
+  /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
+  beta: true,
   icon: '📸',
   // real-time movement: no pause
   pausable: false,

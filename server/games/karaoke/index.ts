@@ -450,6 +450,8 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
 
 const karaoke: GameDef<KaraokeSettings, KaraokeTypes> = {
   id: 'karaoke',
+  /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
+  beta: true,
   icon: '🎤',
   // the song plays on the TV in sync with the phones: no pause
   pausable: false,

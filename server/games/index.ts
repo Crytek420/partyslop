@@ -21,4 +21,11 @@ import rap from './rap/index.ts';
 import type { GameDef } from '../types.ts';
 
 const all: GameDef[] = [quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip, karaoke, muehle, memory, bowling, snapshot, salad, rap];
-export const games = new Map(all.map((g) => [g.id, g]));
+
+/** Every game, beta ones included: texts and achievements (earned titles stay visible). */
+export const allGames = new Map(all.map((g) => [g.id, g]));
+
+/** The games players can pick: without the `beta` ones unless beta games are on (config.betaGames). */
+export function enabledGames(betaGames: boolean): Map<string, GameDef> {
+  return new Map(all.filter((g) => betaGames || !g.beta).map((g) => [g.id, g]));
+}

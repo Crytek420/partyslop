@@ -23,16 +23,17 @@ All features in detail: [docs/features.md](docs/features.md).
 | 🤐 | Wortverbot | [wortverbot.md](docs/games/wortverbot.md) |
 | 🗺️ | Kartenraten | [kartenraten.md](docs/games/kartenraten.md) |
 | 🤡 | Dummkopf | [dummkopf.md](docs/games/dummkopf.md) |
-| ⚪ | Mühle | [muehle.md](docs/games/muehle.md) |
+| ⚪ | Mühle `BETA` | [muehle.md](docs/games/muehle.md) |
 | 🎤 | Pointen Duell | [pointen-duell.md](docs/games/pointen-duell.md) |
 | 🥗 | Wortsalat | [wortsalat.md](docs/games/wortsalat.md) |
-| 📻 | Reimschlacht | [reimschlacht.md](docs/games/reimschlacht.md) |
+| 📻 | Reimschlacht `BETA` | [reimschlacht.md](docs/games/reimschlacht.md) |
 | 🕵️ | Wer bin ich? | [wer-bin-ich.md](docs/games/wer-bin-ich.md) |
-| 🃏 | Pärchenjagd | [paerchenjagd.md](docs/games/paerchenjagd.md) |
-| 🎳 | Bowling | [bowling.md](docs/games/bowling.md) |
-| 📸 | Schnappschuss Spektakel | [schnappschuss-spektakel.md](docs/games/schnappschuss-spektakel.md) |
-| 🎙️ | Karaoke | [karaoke.md](docs/games/karaoke.md) |
+| 🃏 | Pärchenjagd `BETA` | [paerchenjagd.md](docs/games/paerchenjagd.md) |
+| 🎳 | Bowling `BETA` | [bowling.md](docs/games/bowling.md) |
+| 📸 | Schnappschuss Spektakel `BETA` | [schnappschuss-spektakel.md](docs/games/schnappschuss-spektakel.md) |
+| 🎙️ | Karaoke `BETA` | [karaoke.md](docs/games/karaoke.md) |
 
+Games marked `BETA` are still being tested: they are only in the `:beta` image (or with `BETA_GAMES=1`).
 All games share the pixel avatars, podium, stats and achievements. Every game page links to a
 developer doc on how the game is built.
 
@@ -51,8 +52,12 @@ docker run -d --name partyslop \
   -v ./figures:/figures:ro \
   -v ./content:/content:ro \
   -v ./config:/config:ro \
-  ghcr.io/teasit/partyslop:main
+  ghcr.io/teasit/partyslop:latest
 ```
+
+**Image tags:** `:latest` is the current release (recommended), `:0.1.0` / `:0.1` pin a release.
+`:beta` follows every commit to `main` and also contains the games still in testing (marked
+**BETA** in the game selection) – expect bugs there.
 
 First run: open the admin page `http://<server-lan-ip>:8081` and create a **VIP** (name + 4–8
 digit PIN). Then open `http://<server>:8080` on the TV/laptop, choose **HOSTEN**, tap your VIP
@@ -154,7 +159,9 @@ picker (`capture="user"`), so they work on plain HTTP in the LAN as well.
 | `PUBLIC_HTTPS_PORT` | `HTTPS_PORT` | HTTPS port as seen from the LAN when Docker maps it differently. |
 | `TLS_CERT` / `TLS_KEY` | – | Own certificate + key (PEM files). Without them a self-signed certificate is created once in `/data/tls`. |
 | `PLAYER_PORT` / `HOST_PORT` | `8080` / `8081` | Ports inside the container (app / admin page). |
-| `APP_VERSION` / `GIT_SHA` | set by CI | Shown on the admin page: the release (`v*` tags), otherwise the commit of the image. |
+| `APP_VERSION` / `GIT_SHA` | set by CI | Shown on the admin page: the release (e.g. `0.1.0`), otherwise channel and commit of the image (`beta-abc1234`). |
+| `RELEASE_CHANNEL` | set by CI | `stable` in `:latest`/release images, `beta` in `:beta`. Decides whether beta games are offered. |
+| `BETA_GAMES` | `1` in `:beta`, `0` in `:latest` | `1` also offers the games still in testing (marked **BETA** in the game selection) on a release image; `0` hides them on `:beta`. |
 | `EMOTES` | `😂,❤️,🔥,…` | Comma-separated emoji list for the emote bar, optionally with an emotion (`😎=proud`), see [Emotes](docs/shares/emotes.md). |
 | `HOST_ALLOW` | `private` | Who may open the admin port: `private` (RFC1918, loopback, link-local, CGNAT/Tailscale), `any`, or IPs/CIDRs, comma-separated (may include `private`). |
 | `TRUST_PROXY` | `0` | Set to `1` when a reverse proxy sits in front of the player port (uses `X-Forwarded-For/-Proto`, sets `Secure` cookies on HTTPS). |
@@ -207,7 +214,7 @@ Images (avatars, emotes, shop items) are read on start. Examples of every share:
 
 ### Unraid
 
-Add the container with repository `ghcr.io/teasit/partyslop:main`, paths `/data`, `/music` (and
+Add the container with repository `ghcr.io/teasit/partyslop:latest`, paths `/data`, `/music` (and
 optionally `/questions`, `/avatars`, `/emotes`, `/drawings`, `/songs`, `/figures`, `/content`,
 `/config`) under `/mnt/user/appdata/partyslop/…`, and the variables `PUID=99`, `PGID=100`. With a
 custom `br0` network and its own IP, open `http://<ip>:8081` for the admin page (create a VIP

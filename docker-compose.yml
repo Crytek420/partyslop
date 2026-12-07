@@ -5,7 +5,7 @@
 # Erster Start: auf der Admin-Seite einen VIP anlegen, dann auf :8080 → Hosten.
 services:
   partyslop:
-    image: ghcr.io/teasit/partyslop:main
+    image: ghcr.io/teasit/partyslop:latest
     container_name: partyslop
     restart: unless-stopped
     ports:

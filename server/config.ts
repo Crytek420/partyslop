@@ -5,12 +5,19 @@ const env = process.env;
 const list = (v: string | undefined, d: string) => String(v ?? d).split(',').map((s) => s.trim()).filter(Boolean);
 const int = (v: string | undefined, d: number) => (Number.isFinite(parseInt(v ?? '', 10)) ? parseInt(v ?? '', 10) : d);
 /**
- * The running version: the release (APP_VERSION, set by CI for v* tags), otherwise the commit the
- * Docker image was built from (GIT_SHA), otherwise the package.json version of a dev checkout.
+ * Release channel, baked into the Docker image by CI: "stable" for releases (`:latest`, `:0.1.0`),
+ * "beta" for every commit to main (`:beta`). Anything else (dev checkouts) counts as beta.
+ */
+const channel: 'stable' | 'beta' = env.RELEASE_CHANNEL === 'stable' ? 'stable' : 'beta';
+
+/**
+ * The running version: the release (APP_VERSION, set by CI for releases), otherwise the commit the
+ * Docker image was built from (GIT_SHA, "beta-abc1234"), otherwise the package.json version of a
+ * dev checkout.
  */
 function appVersion(): string {
   if (env.APP_VERSION) return env.APP_VERSION;
-  if (env.GIT_SHA) return env.GIT_SHA.slice(0, 7);
+  if (env.GIT_SHA) return `${channel}-${env.GIT_SHA.slice(0, 7)}`;
   try {
     const pkg = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', 'package.json'), 'utf8'));
     return `${pkg.version}-dev`;
@@ -110,6 +117,10 @@ export const config = {
   playerPort: int(env.PLAYER_PORT, 8080),
   /** release version or git commit (shown on the admin page) */
   version: appVersion(),
+  /** release channel of this build: "stable" (releases) or "beta" (main commits, dev) */
+  channel,
+  /** offer games flagged `beta`: BETA_GAMES=1/0 overrides, otherwise only in the beta channel */
+  betaGames: env.BETA_GAMES !== undefined && env.BETA_GAMES !== '' ? env.BETA_GAMES === '1' : channel === 'beta',
   /** full commit the image was built from (empty outside of CI builds) */
   gitSha: env.GIT_SHA || '',
   /** Port for the admin page. Keep this LAN-only. */

@@ -382,6 +382,8 @@ export function cleanThrow(raw: unknown): SwingThrow | null {
 
 const bowling: GameDef<BowlingSettings, BowlingTypes> = {
   id: 'bowling',
+  /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
+  beta: true,
   icon: '🎳',
   // throws are physics on the TV: no pause
   pausable: false,
