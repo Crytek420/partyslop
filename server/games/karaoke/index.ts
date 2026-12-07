@@ -142,6 +142,14 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     this.readyEndsAt = Date.now() + ms;
     this.pushViews();
     this.after(ms, () => this.sing());
+    const turnNo = this.turnNo;
+    this.ctx.moderate({
+      kind: 'turn',
+      what: `Gleich wird gesungen: „${song.title}“ von ${song.artist}. Kündige kurz an, wer ans Mikro muss.`,
+      facts: { saenger: turn.singers.map((x) => this.pname(x.pid)), modus: this.s.mode },
+      weight: 0.5,
+      stale: () => this.turnNo !== turnNo || this.phase !== 'ready',
+    });
   }
 
   onReady(pid: string, mic: boolean) {
@@ -312,6 +320,17 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     if (this.votes.size >= 2 && [...this.votes.values()].every((n) => n === 5)) for (const r of this.results) this.ctx.unlock(r.pid, 'ovation');
     this.pushViews();
     this.after(RESULT_MS, () => this.nextTurn());
+    const turnNo = this.turnNo;
+    this.ctx.moderate({
+      kind: 'result',
+      what: 'Die Wertung des Auftritts steht. Kommentiere kurz, wie gut (oder schief) gesungen wurde.',
+      facts: {
+        song: this.ksong ? `${this.ksong.artist} – ${this.ksong.title}` : undefined,
+        saenger: this.results.map((r) => ({ name: this.pname(r.pid), treffsicherheitProzent: r.pitch == null ? undefined : Math.round(r.pitch / 100), sterne: r.stars ?? undefined, punkte: r.points })),
+      },
+      weight: 0.9,
+      stale: () => this.turnNo !== turnNo || this.phase !== 'result',
+    });
   }
 
   finish() {

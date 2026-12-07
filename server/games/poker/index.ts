@@ -198,6 +198,19 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
     this.result = { showdown: true, pots, won: Object.fromEntries(won) };
     this.pushViews();
     this.after(SHOWDOWN_MS, () => this.endHand());
+    const hand = table.handNo;
+    ctx.moderate({
+      kind: 'showdown',
+      what: 'Showdown: Die richtige Antwort wird aufgedeckt und der Pot verteilt. Kommentiere das Highlight kurz (z. B. ein mutiges All-in oder ein Tipp weit daneben).',
+      facts: {
+        frage: q.q,
+        antwort: q.a,
+        tipps: contenders.map((s) => ({ name: this.pname(s.pid), tipp: s.guess, allIn: s.allIn || undefined })),
+        gewinner: [...won].map(([pid, chips]) => ({ name: this.pname(pid), chips })),
+      },
+      weight: 0.85,
+      stale: () => table.handNo !== hand,
+    });
   }
 
   noShowdown() {
@@ -223,6 +236,15 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
     this.result = { showdown: false, pots, won: { [winner.pid]: amount } };
     this.pushViews();
     this.after(NO_SHOWDOWN_MS, () => this.endHand());
+    const hand = table.handNo;
+    ctx.moderate({
+      kind: 'win',
+      what: `Alle anderen haben aufgegeben – ${this.pname(winner.pid)} kassiert ${amount} Chips ohne Showdown. Die richtige Antwort bleibt geheim, also kein Wort dazu.`,
+      facts: { frage: q.q },
+      hidden: [String(q.a)],
+      weight: 0.55,
+      stale: () => table.handNo !== hand,
+    });
   }
 
   endHand() {
@@ -232,6 +254,14 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       this.ctx.unlock(busted[0].pid, 'busted');
     }
     for (const s of busted) this.ctx.hostEvent({ e: 'busted', pid: s.pid });
+    if (busted.length) {
+      this.ctx.moderate({
+        kind: 'busted',
+        what: `${busted.map((s) => this.pname(s.pid)).join(' und ')} ${busted.length > 1 ? 'sind' : 'ist'} pleite und raus aus dem Spiel.`,
+        facts: { nochDabei: this.table.alive().map((s) => ({ name: this.pname(s.pid), chips: s.chips })) },
+        weight: 0.75,
+      });
+    }
     this.nextHand();
   }
 

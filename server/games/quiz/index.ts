@@ -143,7 +143,9 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     // the model never gets the answer here – it can only comment on the question
     this.ctx.moderate({
       kind: 'question',
-      what: `Frage ${round} von ${this.rounds}: Alle schätzen jetzt. Kommentiere die Frage kurz (ohne eine Zahl zu schätzen oder zu verraten).`,
+      what: this.v.ns === 'price'
+        ? `Produkt ${round} von ${this.rounds}: Alle schätzen jetzt den Preis. Kommentiere das Produkt kurz (ohne einen Preis zu schätzen oder zu verraten).`
+        : `Frage ${round} von ${this.rounds}: Alle schätzen jetzt. Kommentiere die Frage kurz (ohne eine Zahl zu schätzen oder zu verraten).`,
       facts: { frage: this.q.q, einheit: this.q.unit || (this.q.year ? 'Jahr' : '') },
       hidden: [String(this.q.a)],
       weight: 0.25,
@@ -286,14 +288,16 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     const name = (pid: string) => ctx.profile(pid)?.name || '?';
     ctx.moderate({
       kind: 'reveal',
-      what: anyAnswer
-        ? 'Die richtige Antwort wird aufgedeckt. Greif das Auffälligste heraus – den besten Tipp oder den peinlichsten Ausreißer.'
-        : 'Die richtige Antwort wird aufgedeckt – aber niemand hat geantwortet.',
+      what: !anyAnswer
+        ? 'Die richtige Antwort wird aufgedeckt – aber niemand hat geantwortet.'
+        : this.v.ns === 'price'
+          ? 'Der echte Preis wird aufgedeckt. Wer drüber lag, geht leer aus. Greif das Auffälligste heraus – den besten Tipp, wer sich knapp überboten hat oder den wildesten Ausreißer.'
+          : 'Die richtige Antwort wird aufgedeckt. Greif das Auffälligste heraus – den besten Tipp oder den peinlichsten Ausreißer.',
       facts: {
         frage: q.q,
         richtig: `${q.a}${q.unit ? ` ${q.unit}` : ''}`,
         info: q.info || undefined,
-        tipps: guesses.map((g) => ({ name: name(g.pid), tipp: g.value, abweichung: g.diff, platz: g.place, punkte: g.points, exakt: g.exact || undefined })),
+        tipps: guesses.map((g) => ({ name: name(g.pid), tipp: g.value, abweichung: g.diff, platz: g.place, punkte: g.points, exakt: g.exact || undefined, zuHoch: g.over || undefined })),
         keineAntwort: missing.map(name),
       },
       weight: 0.9,

@@ -63,6 +63,25 @@ export class RoundGame<G = {}, S = Settings> implements GameInstance<G> {
     return rankScores([...this.scores].map(([pid, score]) => ({ pid, score })));
   }
 
+  /** A player's name for the AI moderator. */
+  pname(pid: string | null | undefined): string {
+    return (pid && this.ctx.profile(pid)?.name) || '?';
+  }
+
+  /** The AI moderator may say something about the standings between rounds (rarely – they are on the TV). */
+  modStandings(round: number, rounds: number, deltas?: Record<string, number>) {
+    const st = this.standings();
+    if (st.length < 2 || round >= rounds) return;
+    const phase = this.phase;
+    this.ctx.moderate({
+      kind: 'standings',
+      what: `Zwischenstand nach Runde ${round} von ${rounds}. Nur kurz: eine Auffälligkeit (Führung, Aufholjagd, Schlusslicht).`,
+      facts: { stand: st.map((r) => ({ platz: r.rank, name: this.pname(r.pid), punkte: r.score, dieseRunde: deltas?.[r.pid] })) },
+      weight: 0.3,
+      stale: () => this.phase !== phase,
+    });
+  }
+
   onHost(msg: HostMsg<G>) {
     if ((msg as { a?: unknown }).a === 'next') this.skip();
   }

@@ -32,6 +32,7 @@ services:
       # ANTHROPIC_API_KEY: "sk-ant-…"   # oder OPENAI_API_KEY (mit OpenAI-Key: echte Stimme)
       # MODERATOR_MAX_PER_HOUR: "120"   # Limit: Kommentare pro Stunde (alle Lobbys)
       # MODERATOR_MAX_PER_DAY: "600"    # … und pro Tag
+      # MODERATOR_LOBBY_SECONDS: "60"  # Sprüche in der Lobby alle n Sekunden (0 = aus)
       TZ: Europe/Berlin
     volumes:
       - ./data:/data                         # Profile, Statistiken, Avatare

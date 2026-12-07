@@ -238,6 +238,18 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
     if (this.step > this.hintCount && this.hidden.size <= 2) ctx.unlock(pid, 'last_second');
     if (total === 3) ctx.unlock(pid, 'detective');
     ctx.hostEvent({ e: 'solved', pid, order });
+    if (order === 0) {
+      const n = this.n;
+      ctx.moderate({
+        kind: 'solved',
+        what: this.step <= this.hintCount
+          ? `${this.pname(pid)} hat die gesuchte Person als Erste(r) erkannt – schon bei Hinweis ${this.step} von ${this.hintCount}. Die anderen raten noch.`
+          : `${this.pname(pid)} hat die gesuchte Person als Erste(r) erkannt – erst in der Buchstabenrunde. Die anderen raten noch.`,
+        secrets: [this.fig.name],
+        weight: 0.6,
+        stale: () => this.n !== n || this.phase === 'reveal',
+      });
+    }
   }
 
   /**
@@ -311,6 +323,18 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
       };
     });
     this.after(REVEAL_MS + Math.min(4, solvers.length) * 600 + (view.standings ? 2_000 : 0), () => this.nextFigure());
+    const n = this.n;
+    ctx.moderate({
+      kind: 'reveal',
+      what: solvers.length ? 'Die gesuchte Person wird aufgedeckt. Kommentiere kurz die Person oder wer sie (früh oder spät) erkannt hat.' : 'Die gesuchte Person wird aufgedeckt – niemand hat sie erkannt.',
+      facts: {
+        person: fig.name,
+        hinweise: this.hintCount,
+        erkannt: solvers.map((x) => ({ name: this.pname(x.pid), beiHinweis: x.step <= this.hintCount ? x.step : 'Buchstabenrunde' })),
+      },
+      weight: 0.85,
+      stale: () => this.n !== n,
+    });
   }
 
 

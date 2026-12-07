@@ -157,6 +157,9 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
     }
     const [a, b] = this.open;
     if (this.syms[a] === this.syms[b]) return this.match(pid, a, b, fresh && this.firstFresh);
+    // a miss although the partner of the first card had been turned over before: forgotten
+    const forgot = this.cards.some((c, j) => c === 'down' && j !== a && j !== b && this.syms[j] === this.syms[a] && this.seen.has(j));
+    if (forgot) this.ctx.moderate({ kind: 'forgot', what: `${this.pname(pid)} hat danebengegriffen, obwohl die passende Karte vorhin schon offen lag.`, weight: 0.35, stale: () => this.phase !== 'play' });
     // a miss: show both cards for a moment, then the next one is at turn
     this.locked = true;
     this.endsAt = 0;
@@ -186,6 +189,9 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
       else ctx.unlock(pid, 'streak');
     }
     ctx.hostEvent({ e: 'match', by: pid });
+    const stale = () => this.phase !== 'play';
+    if (this.streak >= 3) ctx.moderate({ kind: 'streak', what: `${this.pname(pid)} hat schon ${this.streak} Paare am Stück gefunden.`, weight: 0.6, stale });
+    else if (lucky) ctx.moderate({ kind: 'lucky', what: `${this.pname(pid)} findet ein Paar mit zwei Karten, die noch nie offen lagen – pures Glück.`, weight: 0.5, stale });
     if (this.cards.every((c) => c === 'gone')) return this.gameOver();
     // found a pair → same player / team goes again
     this.armTimer();

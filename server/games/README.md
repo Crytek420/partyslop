@@ -111,6 +111,7 @@ erased – no `enum`, `namespace` or constructor parameter properties.
 | `ctx.data()` / `ctx.save()` | Persistent per-game storage, shared by all lobbies |
 | `ctx.content(ns?)` | Content tracking of the hosting VIP: pass it to `pickFresh` (unused content first) and call `.markUsed(keys)` at the end – a new cycle starts once everything was used (admin page shows progress) |
 | `ctx.moderate({ kind, what, facts?, secrets?, hidden?, weight, image?, stale? })` | Offer a moment to the AI moderator (no-op without API key): `what` in plain German, player **names** in `facts`, the still-secret solution in `secrets` (never said – also filtered from the answer), `weight` 0…1 (1 = always, queued if it is talking), `image` a lazy PNG, `stale` → stay silent once the moment has passed. See `server/moderator/` |
+| `this.pname(pid)` / `this.modStandings(round, rounds, deltas?)` | `RoundGame` helpers: a player's name for `facts`, and a low-weight comment on the standings between rounds. Don't comment while players need to listen or talk (song playing, explaining) – comment before or after. |
 | `ctx.finish([{ id, score, rank?, label? }])` | End the game → podium, stats, core achievements. Optional `rank` (e.g. elimination order) and `label` ("1.200 Chips") |
 | `ctx.music` | Song library (Song Quiz) |
 | `ctx.t(key, params)` | Server-side translation |

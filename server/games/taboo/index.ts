@@ -96,6 +96,15 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     this.endsAt = Date.now() + READY_MS;
     this.broadcast();
     this.after(READY_MS, () => this.go());
+    // only before the turn: while explaining, a talking TV would be in the way
+    const turn = this.turnNo;
+    this.ctx.moderate({
+      kind: 'turn',
+      what: `${this.pname(this.explainer)} erklärt jetzt für Team ${team.name}. Ganz kurz anfeuern oder sticheln.`,
+      facts: { team: team.name, erklaerer: this.pname(this.explainer), stand: this.teamInfo() },
+      weight: 0.4,
+      stale: () => this.turnNo !== turn || this.phase !== 'ready',
+    });
   }
 
   go() {
@@ -194,6 +203,15 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     ctx.allPlayers(() => view);
     ctx.hostEvent({ e: 'end' });
     this.after(SUMMARY_MS, () => this.nextTurn());
+    const turn = this.turnNo;
+    const terms = (r: TabooResult) => this.results.filter((x) => x.res === r).map((x) => x.term);
+    ctx.moderate({
+      kind: 'summary',
+      what: `Die Runde von ${this.pname(this.explainer)} (Team ${this.team.name}) ist vorbei. Kommentiere das Highlight kurz.`,
+      facts: { erraten: terms('ok'), verbotenesWortGesagt: terms('buzz'), uebersprungen: terms('skip'), stand: this.teamInfo() },
+      weight: 0.85,
+      stale: () => this.turnNo !== turn || this.phase !== 'summary',
+    });
   }
 
   finish() {

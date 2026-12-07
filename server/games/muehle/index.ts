@@ -98,6 +98,8 @@ class Muehle extends RoundGame<MuehleTypes, MuehleSettings> {
       evs.push({ e: kind, board: b.id, pid });
       if (r.mill) {
         evs.push({ e: 'mill', board: b.id, pid });
+        const opp = b.pids[1 - side];
+        ctx.moderate({ kind: 'mill', what: `${this.pname(pid)} schließt eine Mühle gegen ${this.pname(opp)} und darf einen Stein wegnehmen.`, weight: 0.3, stale: () => !!b.g.over });
         ctx.stat(pid, 'mills');
         if (kind === 'move' && ++b.streak[side] === 3) ctx.unlock(pid, 'zwickmuehle');
       } else if (kind === 'move') b.streak[side] = 0;
@@ -124,6 +126,15 @@ class Muehle extends RoundGame<MuehleTypes, MuehleSettings> {
     const res = b.g.result!;
     const winner = res.winner === null ? null : b.pids[res.winner];
     this.emit(b, { e: 'over', board: b.id, winner, reason: res.reason });
+    const [p0, p1] = b.pids;
+    ctx.moderate({
+      kind: 'over',
+      what: winner
+        ? `${this.pname(winner)} gewinnt die Partie gegen ${this.pname(winner === p0 ? p1 : p0)}.`
+        : `Die Partie zwischen ${this.pname(p0)} und ${this.pname(p1)} endet unentschieden.`,
+      facts: { grund: res.reason },
+      weight: 0.8,
+    });
     if (res.winner === null) return;
     const w = res.winner;
     if (b.g.onBoard(w) + b.g.hand[w] === 9) ctx.unlock(winner!, 'flawless');

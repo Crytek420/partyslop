@@ -137,6 +137,15 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
     this.endsAt = Date.now() + this.s.writeTime * 1000;
     this.broadcast();
     this.after(this.s.writeTime * 1000 + 300, () => this.vote());
+    const round = this.round;
+    this.ctx.moderate({
+      kind: 'question',
+      what: 'Neue Frage: Alle erfinden jetzt eine glaubwürdige falsche Antwort. Kommentiere kurz die Frage – ohne die echte Antwort zu raten oder anzudeuten.',
+      facts: { frage: this.q.q },
+      hidden: [this.q.a],
+      weight: 0.3,
+      stale: () => this.round !== round || this.phase !== 'write',
+    });
   }
 
   base() {
@@ -320,7 +329,16 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
     });
     ctx.audience({ screen: 'reveal', key: `reveal${this.round}`, truth: this.q.a, info: this.q.info });
     this.after(4_000 + reveal.length * 3_600, () => this.showScores(deltas));
+    // commented on the scores screen – during the reveal it would give the truth away early
+    this.modReveal = {
+      frage: this.q.q,
+      wahrheit: this.q.a,
+      luegen: reveal.filter((o) => !o.truth).map((o) => ({ von: o.authors.map((p) => this.pname(p)), text: o.text, reingefallen: o.voters.map((p) => this.pname(p)) })),
+      wahrheitErkannt: reveal.find((o) => o.truth)?.voters.map((p) => this.pname(p)) || [],
+    };
   }
+
+  modReveal: Record<string, unknown> | null = null;
 
   votersOf(id: number): string[] {
     return [...this.votes].filter(([, v]) => v === id).map(([pid]) => pid);
@@ -335,6 +353,17 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
     this.ctx.allPlayers((pid) => ({ screen: 'scores', key: `scores${this.round}`, ...(by.get(pid) || {}), players: standings.length }));
     this.ctx.audience({ screen: 'wait', key: `scores${this.round}` });
     this.after(SCORES_MS, () => this.write());
+    if (this.modReveal) {
+      const round = this.round;
+      this.ctx.moderate({
+        kind: 'reveal',
+        what: 'Die Auflösung ist durch. Greif das Highlight heraus – die Lüge, auf die die meisten reingefallen sind, wer die Wahrheit erkannt hat oder wer auf alles hereinfällt.',
+        facts: this.modReveal,
+        weight: 0.85,
+        stale: () => this.round !== round || this.phase !== 'scores',
+      });
+      this.modReveal = null;
+    }
   }
 
   finish() {

@@ -89,6 +89,7 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
 
   track(ev: DurakEvent) {
     const { ctx } = this;
+    this.modEvent(ev);
     if (ev.e === 'defend') {
       const st = this.stats.get(ev.pid)!;
       st.beatenInBout++;
@@ -108,6 +109,16 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
     } else if (ev.e === 'out' && this.g.out.length === 1 && this.seats.length >= 3 && ev.pids.length === 1) {
       ctx.unlock(ev.pids[0], 'first_out');
     }
+  }
+
+  /** The AI moderator: cheats, big pickups, players who are out. */
+  modEvent(ev: DurakEvent) {
+    const stale = () => this.phase !== 'play';
+    const say = (kind: string, what: string, weight: number) => this.ctx.moderate({ kind, what, weight, stale });
+    if (ev.e === 'caught') say('caught', `${this.pname(ev.by)} hat ${this.pname(ev.pid)} beim Schummeln erwischt – Strafkarten!`, 0.8);
+    else if (ev.e === 'got_away') say('cheat', `${ev.cheats.map((c) => this.pname(c.pid)).join(' und ')} hat geschummelt und ist damit durchgekommen.`, 0.5);
+    else if (ev.e === 'took' && ev.n >= 4) say('took', `${this.pname(ev.pid)} konnte nicht abwehren und muss ${ev.n} Karten aufnehmen.`, 0.45);
+    else if (ev.e === 'out') say('out', `${ev.pids.map((p) => this.pname(p)).join(' und ')} ${ev.pids.length > 1 ? 'haben' : 'hat'} keine Karten mehr und ${ev.pids.length > 1 ? 'sind' : 'ist'} raus – in Sicherheit.`, 0.5);
   }
 
   // ------------------------------------------------------------------ views
@@ -203,6 +214,14 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
     const ranking = g.ranking();
     const n = this.seats.length;
     const view: DurakTypes['host'] & { screen: 'end' } = { screen: 'end', key: 'end', durak: g.durak, ranking, hand: g.durak ? g.sorted(g.durak) : [] };
+    if (g.durak) {
+      ctx.moderate({
+        kind: 'durak',
+        what: `${this.pname(g.durak)} hat als Letzte(r) noch Karten auf der Hand und ist der Dummkopf!`,
+        facts: { karten: g.sorted(g.durak).length },
+        weight: 0.9,
+      });
+    }
     ctx.host(view);
     ctx.allPlayers(() => view);
     this.after(END_MS, () => ctx.finish(ranking.map((r) => ({

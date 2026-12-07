@@ -226,6 +226,25 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
     }
     this.pushViews();
     this.after(REVEAL_MS + (this.winners().length ? 2000 : 0), () => this.nextRound());
+    // only at the reveal – while the clip plays everybody listens
+    const round = this.round;
+    const timeline = this.s.mode === 'timeline';
+    ctx.moderate({
+      kind: 'reveal',
+      what: 'Der Song wird aufgelöst. Greif das Highlight heraus – wer ihn erkannt hat, wer beim Jahr weit daneben lag, oder ein kurzer Spruch zum Song.',
+      facts: {
+        song: `${song.artist} – ${song.title}`,
+        jahr: song.year,
+        tipps: [...this.players].filter(([, st]) => st.result).map(([pid, st]) => {
+          const r = st.result!;
+          return timeline
+            ? { name: this.pname(pid), richtigEinsortiert: r.correct, titelUndInterpret: !!(r.named?.title && r.named?.artist) || undefined }
+            : { name: this.pname(pid), jahr: r.guess, abweichung: r.diff, titel: !!r.named?.title || undefined, interpret: !!r.named?.artist || undefined };
+        }),
+      },
+      weight: 0.8,
+      stale: () => this.round !== round,
+    });
   }
 
   finish() {

@@ -502,6 +502,18 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     ctx.allPlayers((pid) => ({ ...view, mine: res.points[pid] ?? null }));
     ctx.audience(view);
     this.after(RESULT_MS + (this.isFinal ? 3_000 : 0), () => this.nextDuel());
+    const duel = this.duelNo;
+    ctx.moderate({
+      kind: 'result',
+      what: `${res.sweep ? `${this.pname(res.sweep)} hat alle Stimmen abgeräumt! ` : ''}Zwei aus Wort-Schnipseln gebaute Antworten auf dieselbe Frage, das Ergebnis steht. Kommentiere das Highlight kurz.`,
+      facts: {
+        frage: d.question.text,
+        finale: this.isFinal || undefined,
+        antworten: view.options.map((o) => ({ name: this.pname(o.pid), text: o.text, stimmen: o.voters.length })),
+      },
+      weight: res.sweep ? 0.9 : 0.6,
+      stale: () => this.duelNo !== duel,
+    });
   }
 
   showScores() {
@@ -513,6 +525,7 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     this.ctx.allPlayers((pid) => ({ screen: 'scores', key: `s${this.round}`, ...(by.get(pid) || {}), players: standings.length }));
     this.ctx.audience({ screen: 'wait', key: `s${this.round}` });
     this.after(SCORES_MS, () => this.nextRound());
+    this.modStandings(this.round, this.totalRounds);
   }
 
   finish() {

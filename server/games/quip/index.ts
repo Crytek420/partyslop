@@ -226,6 +226,15 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     if (this.isFinal && answered < 2) return this.result();
     this.broadcastVote();
     this.after(this.s.voteTime * 1000 + 300, () => this.result());
+    const duel = this.duelNo;
+    this.ctx.moderate({
+      kind: 'duel',
+      what: 'Zwei Pointen zur selben Vorlage, alle stimmen gerade ab. Kommentiere kurz eine der Pointen – ohne zu sagen oder zu raten, wer sie geschrieben hat.',
+      facts: { vorlage: d.prompt.prompt, pointen: this.options.map((o) => o.text).filter(Boolean) },
+      hidden: d.authors.map((p) => this.pname(p)),
+      weight: 0.35,
+      stale: () => this.duelNo !== duel || this.phase !== 'vote',
+    });
   }
 
   voters(): string[] {
@@ -341,6 +350,18 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     ctx.allPlayers((pid) => ({ ...view, mine: res.points[pid] ?? null }));
     ctx.audience(view);
     this.after(RESULT_MS + (this.isFinal ? 3_000 : 0), () => this.nextDuel());
+    const duel = this.duelNo;
+    ctx.moderate({
+      kind: 'result',
+      what: `${res.jinx ? 'Beide haben genau dasselbe geschrieben (Jinx)! ' : res.sweep ? `${this.pname(res.sweep)} hat alle Stimmen abgeräumt! ` : ''}Das Ergebnis des Duells steht. Kommentiere das Highlight kurz.`,
+      facts: {
+        vorlage: d.prompt.prompt,
+        finale: this.isFinal || undefined,
+        pointen: view.options.map((o) => ({ name: this.pname(o.pid), text: o.text, stimmen: o.voters.length })),
+      },
+      weight: res.sweep || res.jinx ? 0.9 : 0.6,
+      stale: () => this.duelNo !== duel,
+    });
   }
 
   showScores() {
@@ -352,6 +373,7 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     this.ctx.allPlayers((pid) => ({ screen: 'scores', key: `s${this.round}`, ...(by.get(pid) || {}), players: standings.length }));
     this.ctx.audience({ screen: 'wait', key: `s${this.round}` });
     this.after(SCORES_MS, () => this.nextRound());
+    this.modStandings(this.round, this.totalRounds);
   }
 
   finish() {
