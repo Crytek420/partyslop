@@ -75,6 +75,8 @@ export class Room {
   owner: string | null = null;
   createdAt = Date.now();
   lastActive = Date.now();
+  /** last heartbeat of any host screen (or its connect) – see RoomManager.sweep / HOST_TIMEOUT */
+  hostSeen = Date.now();
   hosts = new Set<Socket>();
   /** profileId → its sockets (a phone may be connected twice for a moment) */
   socks = new Map<string, Set<PlayerSocket>>();
@@ -530,6 +532,7 @@ export class Room {
   addHost(ws: Socket) {
     this.hosts.add(ws);
     if (!ws.viewer) {
+      this.hostAlive(ws);
       this.startLobbyTalk();
       // the first TV gives the lobby its address (without PUBLIC_URL)
       if (this.tvCount() === 1) this.notifyLobby();
@@ -540,6 +543,13 @@ export class Room {
 
   removeHost(ws: Socket) {
     this.hosts.delete(ws);
+  }
+
+  /** A host screen sent something (heartbeat or command): it is still there. Read-only TV views don't count. */
+  hostAlive(ws: Socket) {
+    if (ws.viewer) return;
+    ws.lastHb = Date.now();
+    this.hostSeen = ws.lastHb;
   }
 
   addPlayer(socket: Socket, pid: string): PlayerSocket {
@@ -745,6 +755,9 @@ export class Room {
   async onHostMessage(ws: Socket, msg: HostToServer) {
     const { store, games, auth } = this.d;
     switch (msg.t) {
+      // heartbeat: counted in ws.ts (Room.hostAlive) – VIP phones can't send it (not in VIP_COMMANDS)
+      case 'hb':
+        break;
       case 'settings': {
         const g = games.get(msg.gameId);
         if (!g) return;

@@ -19,6 +19,9 @@ const SWEEP_MS = 2_000;
  * or that was in the background for AWAY_TIMEOUT is disconnected; it rejoins as soon as it is
  * back. Players of a running game are left alone (games have their own timeouts). A phone that
  * lost its connection stays in the lobby list for RECONNECT_GRACE (Room.reconnecting).
+ *
+ * Host screens send heartbeats too: a lobby without one from any TV for HOST_TIMEOUT is closed
+ * (phones alone don't keep it open – no AI moderator tokens for lobbies nobody watches).
  */
 export class RoomManager {
   deps: Deps;
@@ -235,8 +238,20 @@ export class RoomManager {
   // ------------------------------------------------------------ idle detection
 
   sweep(now = Date.now()) {
-    const { idleTimeout, awayTimeout } = this.deps.config;
+    const { idleTimeout, awayTimeout, hostTimeout } = this.deps.config;
     for (const room of [...this.rooms.values()]) {
+      // no heartbeat from a TV for HOST_TIMEOUT: the lobby is dead – close it before it spends more
+      // AI tokens. A TV that is still there (e.g. a laptop that slept) opens it again with the same code.
+      if (hostTimeout) {
+        const limit = hostTimeout * 1000;
+        if (now - room.hostSeen > limit) {
+          this.close(room, 'host_gone');
+          continue;
+        }
+        // (read-only TV views /tv/<CODE> don't beat and don't keep a lobby open)
+        // a silent second TV next to a live one: drop it (it reconnects if it is still there)
+        for (const ws of [...room.hosts]) if (!ws.viewer && now - (ws.lastHb ?? now) > limit) ws.terminate();
+      }
       for (const [pid, set] of room.socks) {
         // players of a running game may lock their phone while waiting – leave them alone
         if (room.phase === 'game' && room.participants.has(pid)) continue;

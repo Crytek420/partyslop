@@ -145,7 +145,11 @@ the same lobby, even after a server restart) and the QR code leads phones to
 code. After that, a long-lived HttpOnly cookie identifies the device (one lobby at a time). Code
 attempts are rate-limited. "Neuer Code" gives the lobby a new code (paired phones stay),
 **"Lobby schließen"** ends it: all phones go back to the code entry. Lobbies nobody is connected
-to are closed after 30 minutes; the admin page can end any lobby. In the *Spieler* dialog the host
+to are closed after 30 minutes; the admin page can end any lobby. A lobby whose TV stopped
+answering is closed sooner: the host screen sends a heartbeat every 5 seconds, and without one for
+`HOST_TIMEOUT` seconds the lobby ends (phones go back to the code entry) – a forgotten lobby must not
+keep the AI moderator running. Phones alone don't keep a lobby open. A TV that comes back (e.g. a
+laptop that slept) opens the lobby again with the same code. In the *Spieler* dialog the host
 can sign out single players or all devices of the lobby.
 
 **Idle detection:** phones send a heartbeat every 10 seconds. Outside of a running game (lobby,
@@ -187,6 +191,7 @@ countdown goes on where it stopped. Real-time games (Karaoke, Bowling, Snapshot)
 | `PUID` / `PGID` | `1000` / `1000` | User/group the server runs as. On start the container makes `/data` and `/music` belong to them. **Unraid: `99` / `100`** (nobody:users). Don't combine with `--user`. |
 | `FACE_LOOKUP` | `1` | Fetch pictures from Wikipedia (once, cached in `/data/cache`): faces for „Wer bin ich?“ and photos for the Kartenraten photo mode. `0` = no internet lookups; figures without a local picture get a plain head, places are shown by name. |
 | `IDLE_TIMEOUT` | `30` | Seconds without a heartbeat after which a phone leaves the lobby (`0` = never). |
+| `HOST_TIMEOUT` | `30` | Seconds without a heartbeat from the host screen (TV) after which the lobby is closed (`0` = never; then only lobbies nobody is connected to close, after 30 minutes). Keep it at 10 or more – the TV beats every 5 seconds. |
 | `AWAY_TIMEOUT` | `120` | Seconds in the background (app not visible) after which a phone leaves the lobby (`0` = never). |
 | `RECONNECT_GRACE` | `90` | Seconds a phone that lost its connection keeps its place in the lobby (`0` = removed at once). |
 | `DEMO` | `1` | Demo mode on the join page: watch bots play a 60 s demo of a game without a room code. `0` switches it off. |

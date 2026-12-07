@@ -179,7 +179,7 @@ export type Socket = WebSocket & {
   viewer?: boolean;
   /** player sockets: the profile */
   pid?: string;
-  /** idle detection (see RoomManager.sweep) */
+  /** idle detection (see RoomManager.sweep): last heartbeat of a phone or host screen */
   lastHb?: number;
   hiddenSince?: number | null;
   /** closed on purpose by the server (kicked, released, other lobby …): no reconnect grace */

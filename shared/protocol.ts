@@ -608,6 +608,8 @@ export type HostToServer =
   | { t: 'moderator'; prefs: Partial<ModeratorPrefs> }
   | { t: 'moderatorTest' }
   | { t: 'setTeam'; pid: string; team: number }
+  /** heartbeat of the host screen (every 5 s): without one for HOST_TIMEOUT the lobby is closed */
+  | { t: 'hb' }
   | GameMsg;
 
 export type PlayerToServer =

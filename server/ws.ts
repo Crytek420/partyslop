@@ -63,7 +63,10 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
         ws.hostHeader = req.headers.host;
         ws.hostPid = session.rec.profileId;
         room.addHost(ws);
-        ws.on('message', handle((msg: HostToServer) => room.onHostMessage(ws, msg)));
+        ws.on('message', handle((msg: HostToServer) => {
+          room.hostAlive(ws);
+          return room.onHostMessage(ws, msg);
+        }));
         ws.on('close', () => room.removeHost(ws));
         return;
       }

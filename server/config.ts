@@ -173,6 +173,11 @@ export const config = {
   idleTimeout: int(env.IDLE_TIMEOUT, 30),
   /** Seconds in the background (app hidden) after which a phone leaves the lobby (0 = never). */
   awayTimeout: int(env.AWAY_TIMEOUT, 120),
+  /**
+   * Seconds without a heartbeat from any host screen (TV) after which a lobby is closed (0 = never):
+   * a forgotten lobby must not keep the AI moderator (and its API costs) running.
+   */
+  hostTimeout: int(env.HOST_TIMEOUT, 30),
   /** Seconds a phone that lost its connection keeps its place in the lobby list (0 = removed at once). */
   reconnectGrace: int(env.RECONNECT_GRACE, 90),
   /** Demo mode on the join page (bots play a short demo of a game). DEMO=0 switches it off. */
@@ -205,3 +210,8 @@ export const config = {
 };
 
 export type Config = typeof config;
+
+// the TV beats every 5 s (client/js/host/main.ts): shorter timeouts close lobbies that are in use
+if (config.hostTimeout > 0 && config.hostTimeout < 10) {
+  console.warn(`[partypack] HOST_TIMEOUT=${config.hostTimeout} ist kürzer als 10 s – der TV sendet nur alle 5 s ein Lebenszeichen, Lobbys können mitten im Spiel schließen.`);
+}

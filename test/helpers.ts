@@ -70,6 +70,7 @@ export async function startServer({ env = {}, prepare = null }: { env?: Record<s
       // most tests create profiles on the fly (production default: off, see test/guests.test.ts)
       NEW_PROFILES: '1',
       AWAY_TIMEOUT: '0',
+      HOST_TIMEOUT: '0',
       // the moderator's lobby small talk only where a test turns it on
       MODERATOR_LOBBY_SECONDS: '0',
       ...env,

@@ -98,6 +98,23 @@ function showClosed() {
 }
 if (state.closed) showClosed();
 
+// ------------------------------------------------------------- heartbeat
+// The server closes a lobby that hears nothing from its TV for HOST_TIMEOUT (no AI moderator
+// tokens for forgotten lobbies). The beat comes from a worker: Chrome throttles the page's own
+// timers to once a minute when the tab is in the background, a worker's timers keep running.
+const HEARTBEAT_MS = 5_000;
+function heartbeat() {
+  if (!viewer && state.connected && !state.closed) ws.send({ t: 'hb' });
+}
+try {
+  const src = `setInterval(() => postMessage(0), ${HEARTBEAT_MS});`;
+  const worker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
+  worker.onmessage = heartbeat;
+} catch {
+  setInterval(heartbeat, HEARTBEAT_MS);
+}
+document.addEventListener('visibilitychange', heartbeat);
+
 /** API handed to screens and game modules */
 const api: HostApi = {
   // the TV view sends nothing (the server would drop it anyway) – but Kritzeln needs its canvas

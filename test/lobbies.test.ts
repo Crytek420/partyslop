@@ -256,3 +256,45 @@ test('admin port only answers allowed addresses', async () => {
     await locked.stop();
   }
 });
+
+test('a lobby without host heartbeats is closed (HOST_TIMEOUT), one with them stays', { timeout: 30_000 }, async () => {
+  const s = await startServer({ env: { HOST_TIMEOUT: '1' } });
+  try {
+    // a TV that beats keeps its lobby
+    const live = await hostWs(s);
+    const { code: liveCode } = await live.wait((m) => m.t === 'room');
+    const beat = setInterval(() => live.send({ t: 'hb' }), 300);
+    // a TV that connects and then goes silent (frozen tab, laptop asleep) – a phone alone doesn't keep it open
+    const silent = await hostWs(s);
+    const { code: deadCode } = await silent.wait((m) => m.t === 'room');
+    const { cookie } = await player(s, deadCode, 'Waiting');
+    const phone = phoneWs(s, cookie, deadCode);
+    await phone.wait((m) => m.t === 'room');
+    // … and neither does a read-only TV view (/tv/<CODE>), even if it sends heartbeats
+    const viewer = new Client(`ws://127.0.0.1:${s.PP}/ws/tv?room=${deadCode}`, cookie);
+    await viewer.wait((m) => m.t === 'room');
+    const viewerBeat = setInterval(() => viewer.send({ t: 'hb' }), 300);
+    try {
+      // the sweep runs every 2 s: within ~3 s the silent lobby is gone, everybody is sent home
+      assert.equal(await silent.closed, 4004);
+      assert.equal(await phone.closed, 4004);
+      assert.equal(await viewer.closed, 4004);
+      assert.equal((await req('POST', `${s.P}/api/auth`, { body: { code: deadCode } })).status, 403);
+      // the beating one is still open after the same time
+      await new Promise((r) => setTimeout(r, 2500));
+      assert.equal(live.ws.readyState, 1);
+      const { lobbies } = (await adminReq(s, 'GET', '/api/admin/overview')).json;
+      assert.deepEqual(lobbies.map((l) => l.code), [liveCode]);
+    } finally {
+      clearInterval(beat);
+      clearInterval(viewerBeat);
+    }
+    // a host that was still there opens its lobby again with the same code (like after a restart)
+    const back = await hostWs(s, deadCode);
+    assert.equal((await back.wait((m) => m.t === 'room')).code, deadCode);
+    back.close();
+    live.close();
+  } finally {
+    await s.stop();
+  }
+});
