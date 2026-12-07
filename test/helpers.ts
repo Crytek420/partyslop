@@ -68,6 +68,8 @@ export async function startServer({ env = {}, prepare = null }: { env?: Record<s
       // test clients don't send heartbeats – idle detection is tested separately
       IDLE_TIMEOUT: '0',
       AWAY_TIMEOUT: '0',
+      // the moderator's lobby small talk only where a test turns it on
+      MODERATOR_LOBBY_SECONDS: '0',
       ...env,
     },
     stdio: ['ignore', 'pipe', 'pipe'],

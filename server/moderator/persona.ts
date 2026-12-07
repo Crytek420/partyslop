@@ -108,7 +108,9 @@ const GAMES: Record<string, GameProfile> = {
   memory: { talk: 0.25, about: 'Pärchenjagd: Karten umdrehen und Paare finden – wer sich am meisten merkt, gewinnt.' },
 };
 
-export const gameProfile = (id: string | null): GameProfile => (id && GAMES[id]) || { talk: 0.3, about: 'Ein Partyspiel.' };
+const LOBBY: GameProfile = { talk: 1, about: 'Gerade läuft kein Spiel: Alle sind in der Lobby, neue Gäste kommen mit dem Handy dazu, der Gastgeber sucht ein Spiel aus und startet es.' };
+
+export const gameProfile = (id: string | null): GameProfile => (id ? GAMES[id] || { talk: 0.3, about: 'Ein Partyspiel.' } : LOBBY);
 
 /** talk 1/2/3 → factor on the chance to speak and the pause between comments */
 export const TALK = {

@@ -317,3 +317,20 @@ test('e2e: switched off → silent', { timeout: 30_000 }, async () => {
   for (const ph of phones) ph.ws.close();
   host.close();
 });
+
+test('e2e: lobby small talk every MODERATOR_LOBBY_SECONDS, not while a game runs or when switched off', { timeout: 60_000 }, async () => {
+  const lobbySrv = await startServer({ env: { MODERATOR_PROVIDER: 'mock', MODERATOR_MOCK_REPLY: 'Mock {n}: {kind}', MODERATOR_LOBBY_SECONDS: '1' } });
+  try {
+    const { host } = await setupTable(lobbySrv, ['Ada', 'Bob']);
+    const say = await host.wait((m) => m.t === 'mod' && /lobby$/.test(m.text), 6000, 'lobby remark');
+    assert.match(say.text, /^Mock \d+: lobby$/);
+    host.send({ t: 'moderator', prefs: { on: false } });
+    await host.wait((m) => m.t === 'room' && m.moderator?.prefs.on === false);
+    await sleep(300);
+    const n = host.msgs.filter((m) => m.t === 'mod').length;
+    await sleep(2500);
+    assert.equal(host.msgs.filter((m) => m.t === 'mod').length, n, 'switched off: silent');
+  } finally {
+    await lobbySrv.stop();
+  }
+});

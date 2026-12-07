@@ -63,6 +63,9 @@ function lanAddress(): string | null {
  * routes messages between them. Games are plugged in via the game module interface
  * (see server/games/README.md).
  */
+/** at most this many lobby remarks in a row (reset when a game ends) */
+const LOBBY_TALK_MAX = 20;
+
 export class Room {
   d: Deps;
   /** the lobby code, also the URL (/<code>) */
@@ -136,6 +139,55 @@ export class Room {
   }
 
   // ------------------------------------------------------------------ AI moderator
+
+  /** lobby small talk (MODERATOR_LOBBY_SECONDS): the timer, since when nobody plays, remarks so far, who was there last time */
+  lobbyTalkTimer: NodeJS.Timeout | null = null;
+  lobbySince = Date.now();
+  lobbyTalks = 0;
+  lobbySeen = new Set<string>();
+
+  /** Starts the lobby small talk (once per room; it checks the phase itself). */
+  startLobbyTalk() {
+    const svc = this.d.moderator;
+    const sec = svc?.cfg.lobbySeconds || 0;
+    if (this.lobbyTalkTimer || !sec || !svc?.enabled || !this.manager) return;
+    this.lobbyTalkTimer = setInterval(() => this.lobbyTalk(), sec * 1000);
+    this.lobbyTalkTimer.unref?.();
+  }
+
+  /** In the lobby: a remark about the players there or how long everybody has been waiting. */
+  lobbyTalk() {
+    if (this.manager?.rooms.get(this.code) !== this) {
+      clearInterval(this.lobbyTalkTimer!);
+      this.lobbyTalkTimer = null;
+      return;
+    }
+    // an abandoned lobby (TV left on overnight) must not use up the comment limit
+    if (this.phase !== 'lobby' || !this.hosts.size || this.lobbyTalks >= LOBBY_TALK_MAX || !this.mod?.active) return;
+    const online = this.playerList().filter((p) => p.online);
+    if (!online.length) return;
+    const fresh = online.filter((p) => !this.lobbySeen.has(p.id)).map((p) => p.name);
+    const first = this.lobbyTalks === 0;
+    const minutes = Math.round((Date.now() - this.lobbySince) / 60_000);
+    const said = this.mod.offer({
+      kind: 'lobby',
+      what: first && this.result === null
+        ? 'Die Party fängt gerade an, noch läuft kein Spiel. Sag kurz etwas über die Leute in der Lobby.'
+        : `Noch läuft kein Spiel – ihr wartet seit ${minutes} Minute(n) in der Lobby. Mach einen kurzen Spruch: über einen der Spieler, über neue Gäste oder darüber, wie lange du schon auf den Start wartest. Nicht immer dasselbe Thema.`,
+      facts: {
+        spieler: online.map((p) => p.name),
+        neuDazu: fresh.length && !first ? fresh : undefined,
+        wartezeitMinuten: minutes,
+        ausgewaehltesSpiel: this.d.i18n.t(`${this.selectedGame}.name`),
+        letztesSpiel: this.result ? this.d.i18n.t(`${this.result.gameId}.name`) : undefined,
+      },
+      weight: 1,
+      stale: () => this.phase !== 'lobby',
+    }, { force: true });
+    if (!said) return;
+    this.lobbyTalks++;
+    this.lobbySeen = new Set(online.map((p) => p.id));
+  }
 
   /** The moderator of this lobby – null without API key or in demo rooms. */
   get mod(): RoomModerator | null {
@@ -467,6 +519,7 @@ export class Room {
 
   addHost(ws: Socket) {
     this.hosts.add(ws);
+    this.startLobbyTalk();
     // the first TV gives the lobby its address (without PUBLIC_URL)
     if (this.hosts.size === 1) this.notifyLobby();
     this.send(ws, this.roomMsgForHost(ws));
@@ -1167,6 +1220,8 @@ export class Room {
   toLobby() {
     this.disposeGame();
     this.phase = 'lobby';
+    this.lobbySince = Date.now();
+    this.lobbyTalks = 0;
     this.gameId = null;
     this.participants = new Set();
     this.bots.prune();

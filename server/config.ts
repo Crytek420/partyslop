@@ -84,6 +84,8 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
     /** at most this many comments per hour / per day – all lobbies together (0 = no limit) */
     maxPerHour: int(e.MODERATOR_MAX_PER_HOUR, 120),
     maxPerDay: int(e.MODERATOR_MAX_PER_DAY, 600),
+    /** in the lobby (no game running) a remark every this many seconds – about the players or the wait (0 = off) */
+    lobbySeconds: int(e.MODERATOR_LOBBY_SECONDS, 60),
     /** give up on a comment after this many ms (the moment would be gone) */
     timeoutMs: int(e.MODERATOR_TIMEOUT_MS, 15_000),
     /** cost estimate on the admin page: USD per million input / output tokens (default: price table) */
