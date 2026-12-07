@@ -1,0 +1,208 @@
+# Development
+
+Everything is TypeScript (strict). Node ≥ 24 runs the server's `.ts` files directly (type
+stripping – no compile step for the server); the browser code is compiled with plain `tsc` (no
+bundler) to ES modules in `dist/web`. The only additions for TypeScript are three dev
+dependencies: `typescript`, `@types/node`, `@types/ws`.
+
+## Running without Docker
+
+### Prerequisites
+
+| | |
+|-|-|
+| **Node.js ≥ 24** (with npm) | required – the server relies on Node's TypeScript type stripping |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | optional, for [Song Quiz](games/song-quiz.md) downloads (on the `PATH`, or `YTDLP_PATH=/path/to/yt-dlp`); without it use `MUSIC_MODE=stream` |
+| Chrome / Chromium | optional, for debugging the browser code from VS Code |
+
+### Start
+
+```bash
+git clone https://github.com/teasit/partypack.git
+cd partypack
+npm install
+npm run dev
+```
+
+`npm run dev` ([`scripts/dev.ts`](../scripts/dev.ts)) compiles the browser code on every change
+(`tsc --watch` → `dist/web`) and runs the server with `node --watch` (restarts on changes).
+`npm run dev -- --inspect` adds the Node debugger on port 9229.
+
+Then:
+
+1. Open the admin page <http://localhost:8081> and create a VIP (name + PIN).
+2. Open `http://<your-lan-ip>:8080` → **HOSTEN** → your VIP → the TV screen of a new lobby. The QR
+   code uses the address the TV page was opened with, so open it via the LAN IP (not `localhost`)
+   when real phones should join, or set `PUBLIC_URL`.
+3. Join with phones on the same Wi-Fi, or with simulated players:
+   `node scripts/bots.ts <CODE> 5` (code = the TV's address `/host/ABCDE`).
+
+For a production-like run without the watchers: `npm run build && npm start`.
+
+### Folders
+
+Outside Docker the server uses folders in the repository instead of the container mounts – the
+[`mounts/`](../mounts/) examples work out of the box:
+
+| Container mount | Local default | Variable |
+|-----------------|---------------|----------|
+| `/data` | `data/` | `DATA_DIR` |
+| `/questions` | `mounts/questions/` | `QUESTIONS_DIR` |
+| `/avatars` | `mounts/avatars/` | `AVATARS_DIR` |
+| `/emotes` | `mounts/emotes/` | `EMOTES_DIR` |
+| `/music` | `mounts/music/` | `MUSIC_DIR` |
+| `/drawings` | `mounts/drawings/` | `DRAWINGS_DIR` |
+| `/songs` | `mounts/songs/` | `SONGS_DIR` |
+| `/figures` | `mounts/figures/` | `FIGURES_DIR` |
+| `/content` | `mounts/content/` | `CONTENT_DIR` |
+| `/config/youtube-cookies.txt` | `mounts/config/youtube-cookies.txt` | `YTDLP_COOKIES` |
+
+Paths are relative to the working directory (start the server from the repository root).
+`data/`, `dist/`, `mounts/music/` and `mounts/drawings/` are gitignored.
+
+### Configuration
+
+There is no `.env` file: set [environment variables](../README.md#environment-variables) in the
+shell, e.g.
+
+```bash
+HTTPS_PORT=8443 GAME_LANG=de ANTHROPIC_API_KEY=sk-ant-… npm run dev
+```
+
+`HTTPS_PORT` is needed to test the microphone ([Karaoke](games/karaoke.md)) and motion sensors
+([Bowling](games/bowling.md), [Schnappschuss Spektakel](games/schnappschuss-spektakel.md)) on real
+phones – the self-signed certificate is created in `data/tls`.
+
+### Without Node on the host
+
+- **Dev container:** open the folder in VS Code and run **Dev Containers: Reopen in Container**
+  ([`.devcontainer/`](../.devcontainer/), Node 24, runs `npm ci`).
+- **Plain Docker:**
+  `docker run --rm -it -v "$PWD":/app -w /app -p 8080:8080 -p 8081:8081 node:24-slim sh -c "npm install && npm run dev"`
+
+## VS Code & debugging
+
+With the dev container or a local Node 24 ([`.vscode/launch.json`](../.vscode/launch.json)):
+
+- **F5 → "Server"**: the server with breakpoints in `server/` and `shared/` (restarts on changes,
+  the browser code is compiled in the background).
+- **"TV (Chrome)" / "Phone (Chrome)"**: Chrome with breakpoints in `client/` (source maps).
+- **"Server + TV"**: both at once. **"Bots"**: simulated players. **"Tests: all"** /
+  **"Tests: current file"**.
+
+Editor features come from VS Code's own TypeScript (the TypeScript 7 package that builds the
+project ships no language server for the editor).
+
+## Build, type check, tests
+
+```bash
+npm run build        # type-check everything, compile the browser code
+npm run typecheck    # type-check only
+npm test             # build + unit tests + end-to-end tests (real server, simulated phones)
+node --test test/poker.test.ts   # one test file
+```
+
+**Which checks for which change:** the full `npm test` takes ~5 min (e2e, one after another).
+While iterating, run what the change can break – `npm run typecheck`, the game's own tests, and for
+TV layouts `scripts/shoot.sh <id>` – and the full suite once before pushing.
+
+Server code uses only TypeScript syntax that can simply be erased (no `enum`, `namespace` or
+constructor parameter properties – `erasableSyntaxOnly` enforces it). Server and test imports end
+in `.ts`; browser imports use the URLs they are served at (`/js/common/dom.js`,
+`/shared/items.js`), which `client/tsconfig.json` maps to the sources.
+
+### TV layouts without playing
+
+`/preview.html` renders a game's TV screens from sample data (`client/games/<id>/fixtures.ts`) for
+any number of fake players – no lobby, bots or timers. `scripts/shoot.sh poker --players 3,8
+--size 16:9,4:3` takes screenshots of all of them into `shots/` (needs Docker: Playwright image,
+`node_modules` cached in a volume per lockfile, ~20 s for 32 shots) and fails on page errors.
+Details in [Writing a game](../server/games/README.md#tv-preview--screenshots-fixturests).
+
+### Content
+
+`node scripts/check-content.ts` checks the built-in content of all games (parse errors, number of
+entries per game and set, duplicates); `-v` lists every set, `-s` also warns about similar
+questions. The formats are described in [Content files](shares/content.md).
+
+## Project layout
+
+```
+server/            Node.js server (no framework): HTTP, WebSockets (ws), JSON store
+  types.ts         stored data, services (deps) and the game module contract (GameDef, GameCtx)
+  room.ts          room / game orchestration, teams, audience, VIP, achievements, results
+  rooms.ts         all lobbies (owned by the VIP that opened them), idle detection, admin actions
+  arcade.ts        arcade minigames: best scores and hidden achievements (games run in client/js/player/arcade/)
+  admin.ts         the admin page's HTTP API (admin port, LAN only)
+  content.ts       loader for the *.txt content files (shared by all games)
+  text.ts          cleaning, profanity filter and forgiving matching of typed answers
+  cards.ts         decks, hands and cheat tracking for card games
+  geo.ts           pixel maps (Natural Earth) and distances for Kartenraten
+  wikiimg.ts       cached Wikipedia pictures (faces, photos)
+  botbrain.ts      bot players for every game (scripts/bots.ts and the demo mode)
+  discord/         optional Discord bot, see docs/discord-bot.md
+  moderator/       optional AI moderator, see docs/ai-moderator.md
+  games/base.ts    base class for round based games (timers, scores)
+  games/<id>/      server side of each game (+ i18n/<lang>.json)
+shared/            code and types for server and browser
+  protocol.ts      every websocket message, view and profile (types only)
+  games/<id>.ts    the views, events and messages of each game (+ small rule helpers the phone shares)
+  items.ts         shop items and avatar constants
+  draw-core.ts     drawing operations (Kritzeln)
+client/            browser code (compiled to dist/web, served as /js/… and /games/…)
+  js/common/       pixel renderer (avatars, crown, emoji), chiptune engine, websocket, i18n,
+                   ui.ts (screens, timers, intros, standings), api.ts (what game screens get),
+                   drawing pad, cards (hands, piles, touch drag & drop), text input, settings form
+  js/host/         host screen: lobby, podium, stats
+  js/player/       start page (HOST / JOIN, host login), phone app: auth, profiles, selfie editor, emote bar
+  js/admin/        admin page: lobbies, Discord bot, profiles, version
+  js/preview/      TV preview (/preview.html): game screens from fixtures, fake players
+  games/<id>/      host.ts + player.ts of each game (+ fixtures.ts: sample TV screens)
+public/            static files: HTML, CSS (incl. games/<id>/*.css), images
+types/             declarations for the untyped bits of packages (qrcode)
+questions/         built-in question sets
+songs/             built-in song lists
+figures/           built-in „Wer bin ich?“ figures
+content/           built-in content of the newer games (one folder per game)
+mounts/            examples of every share (also the local defaults, see above)
+i18n/              core translations
+test/              node:test unit + e2e tests
+scripts/           bots.ts (simulated players), dev.ts (npm run dev), shoot.ts/.sh (TV screenshots),
+                   check-content.ts (content checks), avatars.ts (contact sheet of avatars wearing items)
+docs/              this documentation
+```
+
+## Adding a game
+
+See [Writing a game](../server/games/README.md) for the module contract, and the design docs of
+the existing games (linked from each [game page](../README.md#games)) for worked examples. Ideas
+for future games are collected in [`IDEAS.md`](../IDEAS.md).
+
+## Translations
+
+- Core strings: `i18n/<lang>.json`
+- Per game: `server/games/<id>/i18n/<lang>.json`
+- Select with `GAME_LANG=<lang>` (falls back to German for missing files).
+
+Question sets are content and stay in their own language.
+
+## CI / Docker image
+
+[`.github/workflows/docker.yml`](../.github/workflows/docker.yml) runs the type check and the tests
+on every push/PR and publishes a multi-arch image (amd64 + arm64, so it runs on a Raspberry Pi/NAS)
+to GHCR:
+
+- `ghcr.io/teasit/partypack:main` on each commit to `main`
+- `:sha-<commit>` for every build, `:<version>` for `v*` tags
+
+## Social preview
+
+[`docs/partypack.svg`](partypack.svg) is the feature overview in the README and the repository's
+social preview (1280×640). Edit it by hand – every feature tile is one `<g class="tile">` with a
+comment, the fonts are embedded at the end of the file. GitHub's social preview only accepts
+PNG/JPG, so after a change render [`docs/partypack.png`](partypack.png) and upload it under
+*Settings → General → Social preview*:
+
+```bash
+chromium --headless --hide-scrollbars --window-size=1280,640 --screenshot=docs/partypack.png "file://$PWD/docs/partypack.svg"
+```
