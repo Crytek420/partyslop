@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/teasit/partyslop/compare/v0.2.0...v0.3.0) (2026-12-07)
+
+
+### Features
+
+* **discord:** add watch button linking to the read-only TV view ([fab363e](https://github.com/teasit/partyslop/commit/fab363e460c8f527fd92b9791af641ebe6066457))
+* **i18n:** English UI and per-language content infrastructure ([d22f0c5](https://github.com/teasit/partyslop/commit/d22f0c500b3a5c02dee57e1847ebf110ffa2de6f))
+
 ## [0.2.0](https://github.com/teasit/partyslop/compare/v0.1.0...v0.2.0) (2026-12-07)
 
 
