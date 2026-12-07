@@ -54,7 +54,6 @@ before(async () => {
       // a tiny song library with local WAV files (no YouTube needed in tests)
       for (const s of SONGS) fs.writeFileSync(path.join(tmp, 'music', s.file), wav(0.5));
       fs.writeFileSync(path.join(tmp, 'songs', 'test.txt'), `@titel: Testliste\n${SONGS.map((s) => `${s.artist} | ${s.title} | ${s.year} | ${s.file}`).join('\n')}\n`);
-      fs.writeFileSync(path.join(tmp, 'avatars', 'Katze.jpg'), await sharp({ create: { width: 400, height: 400, channels: 3, background: '#ff8800' } }).jpeg().toBuffer());
       fs.writeFileSync(path.join(tmp, 'emotes', 'party parrot.png'), await png('#00ff00'));
       fs.writeFileSync(path.join(tmp, 'emotes', 'broken.png'), 'not an image');
     },
@@ -131,7 +130,7 @@ test('full game flow', { timeout: 60_000 }, async () => {
   const p2 = (await req('POST', `${P}/api/profiles`, { cookie: c2, body: { name: 'Ben' } })).json.profile;
   const p3 = (await req('POST', `${P}/api/profiles`, { cookie: c3, body: { name: 'Cleo' } })).json.profile;
 
-  // avatar upload + gallery
+  // avatar upload
   const up = await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: await png('#ff0000') });
   assert.equal(up.status, 200);
   assert.match(up.json.profile.avatar, /\/media\/avatars\/.+\.png\?v=\d+$/);
@@ -150,12 +149,6 @@ test('full game flow', { timeout: 60_000 }, async () => {
   assert.ok(!seen.has(up3.json.profile.avatar), 're-upload after removal gets a new URL');
   const px = await sharp(Buffer.from(await (await fetch(`${P}${up3.json.profile.avatar}`)).arrayBuffer())).raw().toBuffer({ resolveWithObject: true });
   assert.deepEqual([...px.data.subarray(64 * 128 * px.info.channels + 64 * px.info.channels, 64 * 128 * px.info.channels + 64 * px.info.channels + 3)], [0, 0, 255], 'serves the new picture');
-  const gal = (await req('GET', `${P}/api/gallery`, { cookie: c2 })).json.gallery;
-  assert.equal(gal.length, 1);
-  assert.equal(gal[0].name, 'Katze');
-  const g2 = await req('POST', `${P}/api/profile/gallery`, { cookie: c2, body: { id: gal[0].id } });
-  assert.match(g2.json.profile.avatar, /v=\d+$/);
-  assert.equal((await req('POST', `${P}/api/profile/gallery`, { cookie: c2, body: { id: '../../etc/passwd' } })).status, 404);
   const ren = await req('PATCH', `${P}/api/profile`, { cookie: c3, body: { name: 'Cleo<script>' } });
   assert.equal(ren.json.profile.name, 'Cleoscript');
 

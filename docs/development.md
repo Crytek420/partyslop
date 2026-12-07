@@ -48,7 +48,6 @@ Outside Docker the server uses folders in the repository instead of the containe
 |-----------------|---------------|----------|
 | `/data` | `data/` | `DATA_DIR` |
 | `/questions` | `mounts/questions/` | `QUESTIONS_DIR` |
-| `/avatars` | `mounts/avatars/` | `AVATARS_DIR` |
 | `/emotes` | `mounts/emotes/` | `EMOTES_DIR` |
 | `/music` | `mounts/music/` | `MUSIC_DIR` |
 | `/drawings` | `mounts/drawings/` | `DRAWINGS_DIR` |

@@ -422,7 +422,7 @@ function updateGameBar(news = false) {
   }
 }
 
-type DraftImage = { kind: 'keep' } | { kind: 'blob'; blob: Blob } | { kind: 'gallery'; id: string } | { kind: 'none' };
+type DraftImage = { kind: 'keep' } | { kind: 'blob'; blob: Blob } | { kind: 'none' };
 
 /** create: a saved profile, guest: a profile only for this lobby, edit: the current profile. */
 function showProfileEditor(mode: 'create' | 'guest' | 'edit') {
@@ -495,28 +495,6 @@ function showProfileEditor(mode: 'create' | 'guest' | 'edit') {
     draft.previewUrl = URL.createObjectURL(blob);
     drawPreview();
   });
-  const galleryBox = h('div.gallery.hidden');
-  const openGallery = async () => {
-    if (!galleryBox.classList.contains('hidden')) {
-      galleryBox.classList.add('hidden');
-      return;
-    }
-    galleryBox.classList.remove('hidden');
-    clear(galleryBox).append(h('div.muted.blink', t('common.loading')));
-    const g = await call('GET', '/api/gallery');
-    clear(galleryBox);
-    if (!g.gallery?.length) galleryBox.append(h('div.muted', t('player.galleryEmpty')));
-    for (const item of (g.gallery || []) as { id: string; name: string; url: string }[]) {
-      galleryBox.append(h('button.gallery-item', {
-        onclick: () => {
-          draft.image = { kind: 'gallery', id: item.id };
-          draft.previewUrl = item.url;
-          galleryBox.classList.add('hidden');
-          drawPreview();
-        },
-      }, h('img.px', { src: item.url, alt: item.name, loading: 'lazy' })));
-    }
-  };
 
   const err = h('div.err');
   const saveBtn = h('button.btn.block.green', { onclick: save }, t(mode === 'edit' ? 'common.save' : mode === 'guest' ? 'player.playAsGuest' : 'player.createProfile'));
@@ -541,7 +519,6 @@ function showProfileEditor(mode: 'create' | 'guest' | 'edit') {
       state.me = r.profile;
       let ir = null;
       if (draft.image.kind === 'blob') ir = await call('POST', '/api/profile/image', draft.image.blob, true);
-      else if (draft.image.kind === 'gallery') ir = await call('POST', '/api/profile/gallery', { id: draft.image.id });
       else if (draft.image.kind === 'none' && mode === 'edit') ir = await call('DELETE', '/api/profile/image');
       if (ir) {
         if (ir.ok) state.me = ir.profile;
@@ -570,10 +547,8 @@ function showProfileEditor(mode: 'create' | 'guest' | 'edit') {
     h('label.lbl', t('player.picture')),
     h('div.row.wrap.pic-buttons',
       h('button.btn.small', { onclick: () => fileInput.click() }, emojiImg('📷', 20), t('player.selfie')),
-      h('button.btn.small.cyan', { onclick: openGallery }, emojiImg('🖼️', 20), t('player.gallery')),
       h('button.btn.small.ghost', { onclick: () => { draft.image = { kind: 'none' }; draft.previewUrl = null; drawPreview(); } }, t('player.noPicture'))),
     fileInput,
-    galleryBox,
     err,
     saveBtn,
     ...extras,

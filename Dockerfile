@@ -33,7 +33,6 @@ ENV NODE_ENV=production \
     HOST_PORT=8081 \
     DATA_DIR=/data \
     QUESTIONS_DIR=/questions \
-    AVATARS_DIR=/avatars \
     EMOTES_DIR=/emotes \
     MUSIC_DIR=/music \
     DRAWINGS_DIR=/drawings \
@@ -70,7 +69,7 @@ COPY figures ./figures
 COPY content ./content
 
 COPY docker-entrypoint.sh /usr/local/bin/partyslop-entrypoint
-RUN mkdir -p /data /questions /avatars /emotes /figures /content /music /songs /config /drawings && chown -R node:node /data /music /drawings
+RUN mkdir -p /data /questions /emotes /figures /content /music /songs /config /drawings && chown -R node:node /data /music /drawings
 
 # Starts as root only to fix the owner of /data, /music and /drawings (bind mounts created by the host,
 # e.g. Unraid appdata), then runs as PUID:PGID (default 1000 = "node"; Unraid: 99/100).

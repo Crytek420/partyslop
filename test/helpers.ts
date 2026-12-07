@@ -37,7 +37,7 @@ export async function startServer({ env = {}, prepare = null }: { env?: Record<s
   const PP = 20000 + Math.floor(Math.random() * 20000);
   const HP = PP + 1;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-e2e-'));
-  for (const d of ['data', 'avatars', 'emotes', 'music', 'songs', 'figures', 'content']) fs.mkdirSync(path.join(tmp, d));
+  for (const d of ['data', 'emotes', 'music', 'songs', 'figures', 'content']) fs.mkdirSync(path.join(tmp, d));
   if (prepare) await prepare(tmp);
   let logs = '';
   const proc = spawn(process.execPath, ['server/index.ts'], {
@@ -48,7 +48,6 @@ export async function startServer({ env = {}, prepare = null }: { env?: Record<s
       HOST_PORT: String(HP),
       DATA_DIR: path.join(tmp, 'data'),
       QUESTIONS_DIR: path.join(ROOT, 'mounts/questions'),
-      AVATARS_DIR: path.join(tmp, 'avatars'),
       EMOTES_DIR: path.join(tmp, 'emotes'),
       EMOTES: '😂,🔥',
       MUSIC_DIR: path.join(tmp, 'music'),

@@ -1,41 +1,28 @@
-name: CI & Docker
+name: Docker
 
 # Image tags (ghcr.io/<owner>/<repo>):
 #   every commit to main  → :beta, :sha-abc1234   (RELEASE_CHANNEL=beta: beta games included;
-#                           built in parallel with the tests, so it may be pushed with failing tests)
+#                           independent of tests.yml, so it is pushed even with failing tests)
 #   every release         → :latest, :0.1.0, :0.1 (RELEASE_CHANNEL=stable: beta games hidden;
 #                           only built when the tests pass)
 # Releases are made by release-please: it keeps a release PR open that collects the
 # feat/fix commits; merging that PR tags vX.Y.Z, creates the GitHub release and builds :latest.
-# Everything runs in this one workflow because a release created with GITHUB_TOKEN does not
-# trigger other workflows.
+# Release-please and the release build live in this workflow because a release created with
+# GITHUB_TOKEN does not trigger other workflows; the tests are reused from tests.yml.
 
 on:
   push:
     branches: [main]
-  pull_request:
 
 permissions:
   contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm test
-
   release-please:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -52,9 +39,8 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-  # Runs in parallel with `test`: :beta is published even if tests fail.
+  # :beta is published even if tests fail.
   docker-beta:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -88,6 +74,11 @@ jobs:
             GIT_SHA=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  test:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    uses: ./.github/workflows/tests.yml
 
   docker-release:
     needs: [test, release-please]

@@ -1,7 +1,8 @@
 # PARTY SLOP 🎮
 
 ![GitHub Release](https://img.shields.io/github/v/release/teasit/partyslop)
-![Docker Build Status](https://img.shields.io/github/actions/workflow/status/teasit/partyslop/docker.yml?logo=docker&label=build)
+![Docker Build Status](https://img.shields.io/github/actions/workflow/status/teasit/partyslop/docker.yml?logo=docker&label=beta%20build&branch=main)
+![Tests](https://img.shields.io/github/actions/workflow/status/teasit/partyslop/tests.yml?logo=nodedotjs&label=tests&branch=main)
 
 Self-hosted pixel-art party minigames for game nights, inspired by classic couch party games:
 the **host screen** runs in a browser (TV, beamer or screen share), and every player
@@ -48,7 +49,6 @@ docker run -d --name partyslop \
   -p 192.168.1.10:8081:8081 \
   -v ./data:/data \
   -v ./questions:/questions:ro \
-  -v /mnt/nas/avatars:/avatars:ro \
   -v ./emotes:/emotes:ro \
   -v ./music:/music \
   -v ./songs:/songs:ro \
@@ -119,7 +119,6 @@ optional. The format of each share is described in its own document:
 |------|---------|--------|
 | `/data` | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image and map cache, TLS certificate, Bowling training data. **Back this up.** Writable; the container fixes its owner on start (`PUID`/`PGID`). | managed by partyslop |
 | `/questions` | Your own estimation questions (Schätzomat, Quiz Poker). | [Question files](docs/shares/questions.md) |
-| `/avatars` | Picture gallery for profile images (e.g. a NAS folder). | [Avatar gallery](docs/shares/avatars.md) |
 | `/emotes` | Custom emote images, optionally with an emotion. | [Emotes](docs/shares/emotes.md) |
 | `/music` | Downloaded songs + `library.json`, and your own audio files (Song Quiz). Writable. | [Song Quiz → Music](docs/games/song-quiz.md#music-music) |
 | `/drawings` | Kritzeln pictures saved by VIPs. Writable (e.g. a NAS share). | [Kritzeln → Saved pictures](docs/games/kritzeln.md#saved-pictures-drawings) |
@@ -129,7 +128,7 @@ optional. The format of each share is described in its own document:
 | `/config` | `youtube-cookies.txt` (optional). | [Song Quiz → YouTube cookies](docs/games/song-quiz.md#youtube-cookies-config) |
 
 Text content is rescanned whenever the lobby is opened (or shows the game) – no restart needed.
-Images (avatars, emotes, shop items) are read on start. Examples of every share:
+Images (emotes, shop items) are read on start. Examples of every share:
 [`mounts/`](mounts/).
 
 

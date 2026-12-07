@@ -45,5 +45,5 @@ listed in the [README](../README.md#environment-variables).
 ## Mount folders
 
 The folders of the [mounts](../README.md#mounts) can be moved with `DATA_DIR`, `QUESTIONS_DIR`,
-`AVATARS_DIR`, `EMOTES_DIR`, `MUSIC_DIR`, `DRAWINGS_DIR`, `SONGS_DIR`, `FIGURES_DIR` and
+`EMOTES_DIR`, `MUSIC_DIR`, `DRAWINGS_DIR`, `SONGS_DIR`, `FIGURES_DIR` and
 `CONTENT_DIR`.

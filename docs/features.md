@@ -9,9 +9,8 @@ the current game needs: a keypad, a drawing pad, cards, a joystick, a microphone
 
 ## Profiles and pixel avatars
 
-- **Profiles** with name, color and face: a selfie cut out with a **circle or lasso editor**, or a
-  picture from a **[gallery folder](shares/avatars.md)** (e.g. mounted from a NAS). Profiles survive
-  lost cookies: players simply pick their (offline) profile again.
+- **Profiles** with name, color and face: a selfie cut out with a **circle or lasso editor**. Profiles
+  survive lost cookies: players simply pick their (offline) profile again.
 - **Pixel avatars** in poses (idle, happy, laughing, proud, thinking, surprised, angry,
   disappointed, sad) with arm/body motion and a matching pixel face, a crown animation for the
   winner. Optionally an **own selfie per emotion**; without it the normal selfie is used, and

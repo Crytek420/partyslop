@@ -37,7 +37,7 @@ with avatar faces piling up.
 | Game | Mechanics | Effort |
 |------|-----------|--------|
 | **Stadt-Land-Fluss** | Random letter, categories typed on the phone; players vote on dubious answers; duplicate answers give fewer points | 🟡 |
-| **Wer ist das?** | A photo from the `/avatars` NAS gallery (or profile pictures) is revealed from 4×4 pixels upward; whoever guesses first wins | 🟢 |
+| **Wer ist das?** | A photo from the profile pictures is revealed from 4×4 pixels upward; whoever guesses first wins | 🟢 |
 | **Zeitstrahl** | Sort 4–5 events/inventions chronologically by drag & drop on the phone; partial points | 🟡 |
 | **Emoji-Kino** | Guess the movie/song/proverb from an emoji sequence (pixel emojis!); multiple choice or free text | 🟢 |
 | **Punchline** | Prompt with a gap, everyone writes the funniest answer, head-to-head voting | 🟡 |

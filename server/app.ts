@@ -287,7 +287,6 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     return !!other && other.id !== self;
   };
 
-  if (p === '/api/gallery' && m === 'GET') return sendJson(res, 200, { gallery: media.gallery });
 
   if (p === '/api/profiles/free' && m === 'GET') {
     // VIP profiles are listed too (with their ⭐) – taking one needs the PIN
@@ -388,7 +387,7 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
   // ?face=<emotion> sets the selfie for one emotion (happy, laughing, …), without it the normal face
   const rawFace = query.get('face') || null;
   const face = isFaceEmotion(rawFace) ? rawFace : null;
-  if (p.startsWith('/api/profile/image') || p === '/api/profile/gallery') {
+  if (p.startsWith('/api/profile/image')) {
     if (rawFace && !face) return sendJson(res, 400, { error: 'bad_face' });
   }
 
@@ -405,13 +404,6 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
 
   if (p === '/api/profile/image' && m === 'DELETE') {
     media.removeAvatar(prof, face);
-    room.profileChanged(prof.id);
-    return sendJson(res, 200, { profile: room.publicProfile(prof) });
-  }
-
-  if (p === '/api/profile/gallery' && m === 'POST') {
-    const body = await readJson(req);
-    if (!media.useGallery(prof, String(body.id || ''), face)) return sendJson(res, 404, { error: 'not_found' });
     room.profileChanged(prof.id);
     return sendJson(res, 200, { profile: room.publicProfile(prof) });
   }

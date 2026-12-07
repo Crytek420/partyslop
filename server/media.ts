@@ -9,12 +9,6 @@ import type { Store } from './store.ts';
 import type { Profile } from './types.ts';
 import type { Emote } from '../shared/protocol.ts';
 
-export interface GalleryImage {
-  id: string;
-  name: string;
-  url: string;
-}
-
 const IMG_EXT = /\.(png|jpe?g|webp|gif|avif|tiff?)$/i;
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
 const SAFE_ID = /^[\w-]{1,80}$/;
@@ -36,15 +30,14 @@ function slug(s: string): string {
 }
 
 /**
- * Handles all images: avatar uploads, the preselected avatar gallery and custom emote images.
- * Gallery and emote images are downscaled once on startup into <dataDir>/cache.
+ * Handles all images: avatar uploads and custom emote images.
+ * Emote images are downscaled once on startup into <dataDir>/cache.
  */
 export class Media {
   config: Config;
   store: Store;
   avatarDir: string;
   cacheDir: string;
-  gallery: GalleryImage[] = [];
   emotes: Emote[] = [];
   /** custom shop items (see prepareItems) */
   items: Item[] = [];
@@ -60,15 +53,13 @@ export class Media {
   async prepare() {
     const t0 = Date.now();
     await this.prepareItems();
-    const gallery = await this.processDir(this.config.galleryDir, path.join(this.cacheDir, 'gallery'), 128, 'cover');
-    this.gallery = gallery.map((g) => ({ id: g.id, name: g.name, url: `/media/gallery/${g.id}.png` }));
     const imgEmotes = await this.processDir(this.config.emotesDir, path.join(this.cacheDir, 'emotes'), 32, 'contain');
     this.emotes = [
       // an emotion makes the sender's avatar act it out on the TV (see server/emotes.ts)
       ...this.config.emotes.map((spec, i): Emote => ({ id: `e${i}`, type: 'emoji', ...parseEmojiEmote(spec) })),
       ...imgEmotes.map((x): Emote => ({ id: `img-${x.id}`, type: 'img', name: imageEmoteName(x.rel), emotion: imageEmoteEmotion(x.rel), url: `/media/emotes/${x.id}.png` })),
     ];
-    console.log(`[media] ${this.gallery.length} Galerie-Bilder, ${imgEmotes.length} Bild-Emotes vorbereitet (${Date.now() - t0} ms)`);
+    console.log(`[media] ${imgEmotes.length} Bild-Emotes vorbereitet (${Date.now() - t0} ms)`);
   }
 
   async processDir(src: string, dest: string, size: number, fit: 'cover' | 'contain'): Promise<{ id: string; name: string; rel: string }[]> {
@@ -121,15 +112,6 @@ export class Media {
       .png()
       .toFile(this.avatarPath(profile.id, emotion || null));
     this.bump(profile, emotion || null);
-  }
-
-  useGallery(profile: Profile, galleryId: string, emotion: FaceEmotion | null = null): boolean {
-    if (!SAFE_ID.test(galleryId)) return false;
-    const src = path.join(this.cacheDir, 'gallery', `${galleryId}.png`);
-    if (!fs.existsSync(src)) return false;
-    fs.copyFileSync(src, this.avatarPath(profile.id, emotion || null));
-    this.bump(profile, emotion || null);
-    return true;
   }
 
   /** Removes one picture (emotion) or – with all = true – every picture of the profile. */
@@ -193,9 +175,9 @@ export class Media {
     return items;
   }
 
-  /** Serves /media/{avatars|gallery|emotes|faces}/<id>.png (faces: "Wer bin ich?") */
+  /** Serves /media/{avatars|emotes|faces}/<id>.png (faces: "Wer bin ich?") */
   serve(res: ServerResponse, pathname: string): boolean {
-    const m = pathname.match(/^\/media\/(avatars|gallery|emotes|faces|maps|photos|items)\/([\w-]+)\.png$/);
+    const m = pathname.match(/^\/media\/(avatars|emotes|faces|maps|photos|items)\/([\w-]+)\.png$/);
     if (!m || !SAFE_ID.test(m[2])) return false;
     const file = m[1] === 'avatars'
       ? this.avatarPath(m[2])

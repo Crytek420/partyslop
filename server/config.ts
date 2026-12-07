@@ -142,7 +142,6 @@ export const config = {
   lang: env.GAME_LANG || 'de',
   dataDir: path.resolve(env.DATA_DIR || 'data'),
   questionsDir: path.resolve(env.QUESTIONS_DIR || 'mounts/questions'),
-  galleryDir: path.resolve(env.AVATARS_DIR || 'mounts/avatars'),
   emotesDir: path.resolve(env.EMOTES_DIR || 'mounts/emotes'),
   /** Downloaded songs + library.json (Song Quiz). Local audio files can be placed here too. */
   musicDir: path.resolve(env.MUSIC_DIR || 'mounts/music'),

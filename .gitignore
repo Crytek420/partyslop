@@ -1,6 +1,5 @@
 node_modules/
 data/
-mounts/avatars/*
 mounts/emotes/*
 !mounts/**/.gitkeep
 .DS_Store
