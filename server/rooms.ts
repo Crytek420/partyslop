@@ -55,7 +55,7 @@ export class RoomManager {
     const room = new Room(this.deps, c, this);
     room.owner = owner;
     this.rooms.set(c, room);
-    console.log(`[partypack] Lobby ${c} geöffnet (${this.rooms.size} offen)`);
+    console.log(`[partyslop] Lobby ${c} geöffnet (${this.rooms.size} offen)`);
     this.events.emit('lobby', { type: 'open', code: c });
     return room;
   }
@@ -98,7 +98,7 @@ export class RoomManager {
     this.deps.auth.forgetRoom(room.code);
     for (const pid of [...room.socks.keys()]) room.disconnectProfile(pid, 4004, reason);
     for (const ws of [...room.hosts]) ws.close(4004, reason);
-    console.log(`[partypack] Lobby ${room.code} geschlossen (${this.rooms.size} offen)`);
+    console.log(`[partyslop] Lobby ${room.code} geschlossen (${this.rooms.size} offen)`);
   }
 
   // ------------------------------------------------------------ profiles

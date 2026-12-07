@@ -12,7 +12,7 @@ Needs the phones' **microphone** – browsers only allow it on secure pages, see
 
 ## How to play
 
-The TV shows scrolling notes (SingStar style) and the lyrics with a syllable wipe; the phone
+The TV shows scrolling notes (classic karaoke-game style) and the lyrics with a syllable wipe; the phone
 listens to its singer.
 
 | Mode | |
@@ -40,7 +40,7 @@ phone – nothing but the note goes over the network). The server compares it wi
 - the delay of the TV speaker (Bluetooth!) and the phone mic is measured automatically while
   singing
 
-Lyrics are not checked (like SingStar).
+Lyrics are not checked (as in most karaoke games).
 
 **Originalgesang leiser:** the TV lowers the lead vocals live with Web Audio (the middle of the
 stereo image in the voice band; bass and highs stay). Works best with studio mixes with centred
@@ -60,7 +60,7 @@ vocals.
 
 ## Songs (`/content/karaoke/`)
 
-Songs are [UltraStar](https://usdx.eu/format) files – the open format of the SingStar clones,
+Songs are [UltraStar](https://usdx.eu/format) files – the open format of UltraStar Deluxe and other free karaoke games,
 thousands of them exist for almost every song. One folder per song with the `.txt` and the audio
 file (`#MP3:` / `#AUDIO:`, mp3/ogg/m4a/…). Every top level folder is a song list in the settings;
 loose songs go to "Meine Songs":

@@ -18,8 +18,8 @@ dependencies: `typescript`, `@types/node`, `@types/ws`.
 ### Start
 
 ```bash
-git clone https://github.com/teasit/partypack.git
-cd partypack
+git clone https://github.com/teasit/partyslop.git
+cd partyslop
 npm install
 npm run dev
 ```
@@ -192,17 +192,17 @@ Question sets are content and stay in their own language.
 on every push/PR and publishes a multi-arch image (amd64 + arm64, so it runs on a Raspberry Pi/NAS)
 to GHCR:
 
-- `ghcr.io/teasit/partypack:main` on each commit to `main`
+- `ghcr.io/teasit/partyslop:main` on each commit to `main`
 - `:sha-<commit>` for every build, `:<version>` for `v*` tags
 
 ## Social preview
 
-[`docs/partypack.svg`](partypack.svg) is the feature overview in the README and the repository's
+[`docs/partyslop.svg`](partyslop.svg) is the feature overview in the README and the repository's
 social preview (1280×640). Edit it by hand – every feature tile is one `<g class="tile">` with a
 comment, the fonts are embedded at the end of the file. GitHub's social preview only accepts
-PNG/JPG, so after a change render [`docs/partypack.png`](partypack.png) and upload it under
+PNG/JPG, so after a change render [`docs/partyslop.png`](partyslop.png) and upload it under
 *Settings → General → Social preview*:
 
 ```bash
-chromium --headless --hide-scrollbars --window-size=1280,640 --screenshot=docs/partypack.png "file://$PWD/docs/partypack.svg"
+chromium --headless --hide-scrollbars --window-size=1280,640 --screenshot=docs/partyslop.png "file://$PWD/docs/partyslop.svg"
 ```

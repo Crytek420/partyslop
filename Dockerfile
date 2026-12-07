@@ -66,13 +66,13 @@ COPY songs ./songs
 COPY figures ./figures
 COPY content ./content
 
-COPY docker-entrypoint.sh /usr/local/bin/partypack-entrypoint
+COPY docker-entrypoint.sh /usr/local/bin/partyslop-entrypoint
 RUN mkdir -p /data /questions /avatars /emotes /figures /content /music /songs /config /drawings && chown -R node:node /data /music /drawings
 
 # Starts as root only to fix the owner of /data, /music and /drawings (bind mounts created by the host,
 # e.g. Unraid appdata), then runs as PUID:PGID (default 1000 = "node"; Unraid: 99/100).
 ENV PUID=1000 PGID=1000
-ENTRYPOINT ["partypack-entrypoint"]
+ENTRYPOINT ["partyslop-entrypoint"]
 
 VOLUME ["/data", "/music", "/drawings"]
 EXPOSE 8080 8081 8443

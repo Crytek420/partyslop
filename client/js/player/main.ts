@@ -317,7 +317,7 @@ function openDemo(g: DemoGame) {
     stage.style.top = `${(window.innerHeight - 900 * s) / 2}px`;
   };
   const onMsg = (e: MessageEvent) => {
-    if (e.origin === location.origin && e.data?.partypackDemo === 'end') after.classList.remove('hidden');
+    if (e.origin === location.origin && e.data?.partyslopDemo === 'end') after.classList.remove('hidden');
   };
   function close() {
     window.removeEventListener('resize', fit);

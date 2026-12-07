@@ -11,7 +11,7 @@ Needs the phones' **motion sensors** – browsers only deliver them on secure pa
 
 ## How to play
 
-The phone is the ball (Wii Sports style, without an IR camera – gyroscope and accelerometer only).
+The phone is the ball (motion-controller bowling, without an IR camera – gyroscope and accelerometer only).
 
 1. Hold the phone upright in your throwing hand and press and hold the **red circle**. Hold still
    until it turns green.

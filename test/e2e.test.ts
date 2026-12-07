@@ -89,7 +89,7 @@ test('static files & i18n are served', async () => {
   assert.equal((await req('GET', `${P}/%2e%2e/package.json`)).status, 404);
   const i18n = (await req('GET', `${P}/i18n.json`)).json;
   assert.equal(i18n.quiz.name, 'Schätzomat');
-  assert.equal(i18n.app.name, 'PARTYPACK');
+  assert.equal(i18n.app.name, 'PARTY SLOP');
   // the QR code needs a host login
   assert.equal((await req('GET', `${P}/api/host/qr.svg?url=x`)).status, 401);
   const { cookie } = await hostCookie(srv);

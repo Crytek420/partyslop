@@ -68,7 +68,7 @@ let fontFile: string | null | undefined;
 function font(): string | null {
   if (fontFile !== undefined) return fontFile;
   try {
-    const file = path.join(os.tmpdir(), `partypack-vt323-${process.pid}.ttf`);
+    const file = path.join(os.tmpdir(), `partyslop-vt323-${process.pid}.ttf`);
     fs.writeFileSync(file, woffToSfnt(fs.readFileSync(WOFF)));
     fontFile = file;
   } catch (e) {

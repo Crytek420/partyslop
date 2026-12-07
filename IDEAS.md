@@ -1,4 +1,4 @@
-# Game ideas for PARTYPACK
+# Game ideas for PARTY SLOP
 
 Collected ideas for future games, all built on the same setup: the TV shows the scene, phones are
 the controllers. Effort: 🟢 small (reuses existing parts) · 🟡 medium · 🔴 large.

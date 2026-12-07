@@ -1,7 +1,8 @@
 {
-  "name": "partypack",
+  "name": "partyslop",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "description": "Selbst gehostete Party-Minispiele: Host-Bildschirm im Browser, Smartphones als Controller.",
   "type": "module",
   "main": "server/index.ts",

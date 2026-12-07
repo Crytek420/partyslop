@@ -1,7 +1,7 @@
 {
   "_locale": "de-DE",
   "app": {
-    "name": "PARTYPACK",
+    "name": "PARTY SLOP",
     "tagline": "Minispiele für Wohnzimmer-Helden"
   },
   "common": {
@@ -494,11 +494,11 @@
     "empty": "Noch niemand da – sei der Erste!",
     "join": "Lobby beitreten",
     "joinRunning": "Zuschauen / mitmachen",
-    "noLink": "Beitreten mit dem Code **{code}** auf der Partypack-Seite.",
+    "noLink": "Beitreten mit dem Code **{code}** auf der Party-Slop-Seite.",
     "footer": "Code {code} · offen seit {since}",
     "cmd": {
-      "join": "Partypack postet offene Lobbys in diesem Kanal",
-      "leave": "Partypack hört auf, in diesem Kanal Lobbys zu posten",
+      "join": "Party Slop postet offene Lobbys in diesem Kanal",
+      "leave": "Party Slop hört auf, in diesem Kanal Lobbys zu posten",
       "guildOnly": "Das geht nur in einem Server-Kanal.",
       "missing": "Mir fehlen in diesem Kanal Rechte: {perms}",
       "joined": "🎮 Alles klar – ich poste hier ab jetzt offene Lobbys (gerade offen: {n}).",

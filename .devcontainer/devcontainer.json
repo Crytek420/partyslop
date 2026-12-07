@@ -1,7 +1,7 @@
 {
   // Development container: Node 24 – nothing else to install on the host.
   // VS Code: "Dev Containers: Reopen in Container", then F5 (see .vscode/launch.json).
-  "name": "Partypack",
+  "name": "Party Slop",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
   "postCreateCommand": "npm ci",
   "forwardPorts": [8080, 8081],

@@ -14,7 +14,7 @@ the distances and the place.
 
 ## Scoring
 
-Up to **1000 points** per round, halving with every *n* km of distance (GeoGuessr-like):
+Up to **1000 points** per round, halving with every *n* km of distance:
 
 | Map | Points halve every | 1000 points within |
 |-----|--------------------|--------------------|

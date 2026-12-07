@@ -28,12 +28,12 @@ export function publicUrl(v: string | undefined): string {
   if (!url) return '';
   if (!/^https?:\/\//i.test(url)) {
     url = `https://${url.replace(/^\/+/, '')}`;
-    console.warn(`[partypack] PUBLIC_URL ohne http:// oder https:// – verwende ${url}`);
+    console.warn(`[partyslop] PUBLIC_URL ohne http:// oder https:// – verwende ${url}`);
   }
   try {
     new URL(url);
   } catch {
-    console.warn(`[partypack] PUBLIC_URL ist keine gültige Adresse und wird ignoriert: ${v}`);
+    console.warn(`[partyslop] PUBLIC_URL ist keine gültige Adresse und wird ignoriert: ${v}`);
     return '';
   }
   return url;
@@ -191,7 +191,7 @@ export const config = {
   newProfiles: env.NEW_PROFILES === '1' || env.NEW_PROFILES === 'true',
   /** Gold every new profile starts with (default 0 – gold is won in games, see server/gold.ts). */
   startGold: int(env.START_GOLD, 0),
-  reportUrl: (env.REPORT_URL ?? 'https://github.com/teasit/partypack').trim().replace(/\/+$/, ''),
+  reportUrl: (env.REPORT_URL ?? 'https://github.com/teasit/partyslop').trim().replace(/\/+$/, ''),
   /** Who may access the admin port: "private" (LAN ranges), "any", or comma separated IPs/CIDRs (may include "private"). */
   hostAllow: list(env.HOST_ALLOW, 'private'),
   /** Trust X-Forwarded-For / X-Forwarded-Proto from a reverse proxy in front of the player port. */
@@ -213,5 +213,5 @@ export type Config = typeof config;
 
 // the TV beats every 5 s (client/js/host/main.ts): shorter timeouts close lobbies that are in use
 if (config.hostTimeout > 0 && config.hostTimeout < 10) {
-  console.warn(`[partypack] HOST_TIMEOUT=${config.hostTimeout} ist kürzer als 10 s – der TV sendet nur alle 5 s ein Lebenszeichen, Lobbys können mitten im Spiel schließen.`);
+  console.warn(`[partyslop] HOST_TIMEOUT=${config.hostTimeout} ist kürzer als 10 s – der TV sendet nur alle 5 s ein Lebenszeichen, Lobbys können mitten im Spiel schließen.`);
 }

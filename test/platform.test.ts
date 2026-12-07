@@ -110,7 +110,7 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   vera.ws.send({ t: 'vip', cmd: { t: 'report', kind: 'content' } });
   const rep = await vera.ws.wait((m) => m.t === 'report' && m.kind === 'content', 3000, 'report link');
   const url = new URL(rep.url);
-  assert.equal(`${url.origin}${url.pathname}`, 'https://github.com/teasit/partypack/issues/new');
+  assert.equal(`${url.origin}${url.pathname}`, 'https://github.com/teasit/partyslop/issues/new');
   assert.match(url.searchParams.get('title') || '', /^\[Inhalt\] Schätzomat: /);
   const body = url.searchParams.get('body') || '';
   assert.ok(body.includes('**Antwort:**') && body.includes('### Was ist falsch?'));

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Starts Partypack as an unprivileged user.
+# Starts Party Slop as an unprivileged user.
 #
 # Started as root (the default): makes the writable folders (/data, /music, /drawings, yt-dlp) belong to
 # PUID:PGID – so bind mounts created by the host (e.g. Unraid appdata, owned by nobody:users)
@@ -15,7 +15,7 @@ if [ "$(id -u)" = "0" ]; then
     mkdir -p "$dir"
     # only touch what has the wrong owner (the music folder can be big)
     if ! find "$dir" \( ! -user "$PUID" -o ! -group "$PGID" \) -exec chown "$PUID:$PGID" {} + 2>/dev/null; then
-      echo "[partypack] Warnung: Konnte die Rechte von $dir nicht anpassen (z. B. NFS mit root_squash)." >&2
+      echo "[partyslop] Warnung: Konnte die Rechte von $dir nicht anpassen (z. B. NFS mit root_squash)." >&2
     fi
   done
   exec setpriv --reuid="$PUID" --regid="$PGID" --clear-groups --inh-caps=-all env HOME=/home/node "$@"

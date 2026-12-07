@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
   <!--
-    PARTYPACK – feature overview, also used as the repository's social preview (1280×640).
+    PARTY SLOP – feature overview, also used as the repository's social preview (1280×640).
     Edit by hand: every feature tile is one <g class="tile"> below (icon, title, subtitle;
     the accent-* class picks the colour). Tiles sit on a 4-column grid: x = 59 + col × 296,
     y = 300 + row × 108. The colours are the app's (public/css/pixel.css), the fonts are
     embedded at the end of the file (Press Start 2P, VT323 – both SIL OFL).
-    PNG for GitHub's social preview: docs/partypack.png (see docs/development.md#social-preview).
+    PNG for GitHub's social preview: docs/partyslop.png (see docs/development.md#social-preview).
   -->
   <defs>
     <style>
@@ -51,8 +51,8 @@
 
   <!-- title: centred, with the pixel offset shadow of the app's headings -->
   <g text-anchor="middle">
-    <text class="title-shadow" x="648" y="190">PARTYPACK</text>
-    <text class="title" x="640" y="182">PARTYPACK</text>
+    <text class="title-shadow" x="648" y="190">PARTY SLOP</text>
+    <text class="title" x="640" y="182">PARTY SLOP</text>
     <text class="tagline" x="640" y="250">Self-hosted pixel-art party games · <tspan class="hl">the TV is the board, phones are the controllers</tspan></text>
   </g>
 

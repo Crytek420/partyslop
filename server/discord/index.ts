@@ -9,7 +9,7 @@ import type { Deps, DiscordService, DiscordState } from '../types.ts';
 
 /**
  * The Discord bot (DISCORD=1 + DISCORD_TOKEN): posts every open lobby as a live card to the
- * channels it was added to with /join (/leave stops it). Runs in the partypack process; a bad token
+ * channels it was added to with /join (/leave stops it). Runs in the partyslop process; a bad token
  * or a lost connection never affects the game server. The card logic lives in bot.ts/card.ts.
  */
 

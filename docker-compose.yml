@@ -4,9 +4,9 @@
 #   8081 = Admin-Seite: Profile, VIPs, offene Lobbys, Version (NUR im LAN freigeben!)
 # Erster Start: auf der Admin-Seite einen VIP anlegen, dann auf :8080 → Hosten.
 services:
-  partypack:
-    image: ghcr.io/teasit/partypack:main
-    container_name: partypack
+  partyslop:
+    image: ghcr.io/teasit/partyslop:main
+    container_name: partyslop
     restart: unless-stopped
     ports:
       - "8080:8080"
@@ -37,10 +37,10 @@ services:
     volumes:
       - ./data:/data                         # Profile, Statistiken, Avatare
       - ./questions:/questions:ro            # eigene Fragen (*.txt)
-      - /mnt/nas/partypack/avatars:/avatars:ro  # Bilder-Galerie für Profilbilder
+      - /mnt/nas/partyslop/avatars:/avatars:ro  # Bilder-Galerie für Profilbilder
       - ./emotes:/emotes:ro                  # eigene Emote-Bilder
       - ./music:/music                       # heruntergeladene Songs (Song Quiz)
-      - /mnt/nas/partypack/kritzeln:/drawings  # gespeicherte Kritzeln-Bilder (VIPs: „Bild speichern“)
+      - /mnt/nas/partyslop/kritzeln:/drawings  # gespeicherte Kritzeln-Bilder (VIPs: „Bild speichern“)
       # Karaoke-Songs (UltraStar): ./content/karaoke/<Liste>/<Song>/song.txt + mp3
       - ./songs:/songs:ro                    # eigene Songlisten (*.txt)
       - ./figures:/figures:ro                # eigene Figuren für "Wer bin ich?" (*.txt + Bilder)

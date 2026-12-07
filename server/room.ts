@@ -908,7 +908,7 @@ export class Room {
   /**
    * Problem report (🚩 on VIP phones): a link to a prefilled GitHub issue. Display and function
    * reports get the context (screen, game, device); content reports what the game shows right now
-   * – only if it is shipped with partypack (own sets are fixed in their own files).
+   * – only if it is shipped with partyslop (own sets are fixed in their own files).
    */
   sendReport(ws: PlayerSocket, cmd: { kind?: unknown; client?: { screen?: unknown; ua?: unknown; size?: unknown } }) {
     const kind = isReportKind(cmd.kind) ? cmd.kind : 'bug';

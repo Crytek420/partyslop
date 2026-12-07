@@ -53,7 +53,7 @@ export function selfSignedCert(names: string[], ips: string[], days = 3650): { k
   const serial = crypto.randomBytes(16);
   serial[0] &= 0x7f;
   serial[0] |= 0x01;
-  const name = seq(set(seq(oid('2.5.4.3'), utf8('partypack'))), set(seq(oid('2.5.4.10'), utf8('partypack (selbst signiert)'))));
+  const name = seq(set(seq(oid('2.5.4.3'), utf8('partyslop'))), set(seq(oid('2.5.4.10'), utf8('partyslop (selbst signiert)'))));
   const from = new Date(Date.now() - 86_400_000);
   const to = new Date(Date.now() + days * 86_400_000);
   const san = seq(
@@ -99,6 +99,6 @@ export function tlsOptions(config: Pick<Config, 'dataDir' | 'tlsCert' | 'tlsKey'
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(keyFile, made.key, { mode: 0o600 });
   fs.writeFileSync(certFile, made.cert);
-  console.log(`[partypack] Selbst signiertes HTTPS-Zertifikat erstellt (${certFile})`);
+  console.log(`[partyslop] Selbst signiertes HTTPS-Zertifikat erstellt (${certFile})`);
   return made;
 }

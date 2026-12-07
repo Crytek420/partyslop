@@ -27,8 +27,8 @@ function checkWritable(dir: string, what: string) {
     const uid = process.getuid?.();
     const gid = process.getgid?.();
     const err = e as NodeJS.ErrnoException;
-    console.error(`[partypack] ${what} (${dir}) ist nicht beschreibbar: ${err.code || err.message}`);
-    console.error(`[partypack] Der Server läuft als uid ${uid}, gid ${gid}. Lösungen:`);
+    console.error(`[partyslop] ${what} (${dir}) ist nicht beschreibbar: ${err.code || err.message}`);
+    console.error(`[partyslop] Der Server läuft als uid ${uid}, gid ${gid}. Lösungen:`);
     console.error('  - Container ohne --user starten: er passt die Rechte dann selbst an (PUID/PGID, Unraid: PUID=99 PGID=100)');
     console.error(`  - oder auf dem Host: chown -R ${uid}:${gid} <Ordner>`);
     process.exit(1);
@@ -73,20 +73,20 @@ for (const [role, port] of [['player', config.playerPort], ['host', config.hostP
   const server = http.createServer(createApp(role, deps));
   // websockets (phones, host screens, demo) only on the player port – the admin page polls
   if (role === 'player') attachWs(server, role, deps);
-  server.listen(port, () => console.log(`[partypack] ${role === 'host' ? 'Admin (nur LAN)' : 'Spieler & Host'} auf Port ${port}`));
+  server.listen(port, () => console.log(`[partyslop] ${role === 'host' ? 'Admin (nur LAN)' : 'Spieler & Host'} auf Port ${port}`));
   servers.push(server);
 }
 if (config.httpsPort) {
   // the player app once more over HTTPS (microphone for Karaoke)
   const server = https.createServer(tlsOptions(config), createApp('player', deps));
   attachWs(server, 'player', deps);
-  server.listen(config.httpsPort, () => console.log(`[partypack] Spieler (HTTPS) auf Port ${config.httpsPort}`));
+  server.listen(config.httpsPort, () => console.log(`[partyslop] Spieler (HTTPS) auf Port ${config.httpsPort}`));
   servers.push(server);
 }
-console.log(`[partypack] Lobby öffnen: http://<server>:${config.playerPort}/ → HOST (VIP-Login) · Admin: http://<server>:${config.hostPort}/ (Version ${config.version})`);
+console.log(`[partyslop] Lobby öffnen: http://<server>:${config.playerPort}/ → HOST (VIP-Login) · Admin: http://<server>:${config.hostPort}/ (Version ${config.version})`);
 
 function shutdown() {
-  console.log('[partypack] Beende…');
+  console.log('[partyslop] Beende…');
   try { deps.discord?.stop(); } catch (e) { console.error(e); }
   try { store.flush(); } catch (e) { console.error(e); }
   for (const s of servers) s.close();

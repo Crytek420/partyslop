@@ -1,6 +1,6 @@
 # Features
 
-<img src="partypack.svg" alt="PARTYPACK feature overview" width="100%">
+<img src="partyslop.svg" alt="PARTY SLOP feature overview" width="100%">
 
 ## Phones as controllers
 
@@ -130,7 +130,7 @@ picker with a ⭐ but can only be taken with their PIN.
    *Darstellung* (something looks wrong), *Fehler im Ablauf* (something does not work) or *Inhalt*
    (question, figure, prompt …) – and a prefilled GitHub issue opens with the context (screen, game,
    device) or the content on screen; you only describe the problem. Content reports only work for
-   content shipped with partypack; for own sets the phone says to fix the own file. `REPORT_URL`
+   content shipped with partyslop; for own sets the phone says to fix the own file. `REPORT_URL`
    sets the repository (empty = no button).
 
 ## AI moderator and Discord bot

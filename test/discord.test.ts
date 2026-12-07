@@ -438,8 +438,8 @@ test('server: bot off → no Discord status; switched on without token → error
 
 test('PUBLIC_URL without scheme gets https://, invalid links never reach a Discord button', async () => {
   const { publicUrl } = await import('../server/config.ts');
-  assert.equal(publicUrl('partypack.home.example.org'), 'https://partypack.home.example.org');
-  assert.equal(publicUrl('partypack.example.org/'), 'https://partypack.example.org');
+  assert.equal(publicUrl('partyslop.home.example.org'), 'https://partyslop.home.example.org');
+  assert.equal(publicUrl('partyslop.example.org/'), 'https://partyslop.example.org');
   assert.equal(publicUrl('http://192.168.1.10:8080/'), 'http://192.168.1.10:8080');
   assert.equal(publicUrl(' https://party.example.com '), 'https://party.example.com');
   assert.equal(publicUrl(''), '');

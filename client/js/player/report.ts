@@ -6,7 +6,7 @@ import type { ReportKind, ReportRequest, ReportResult } from '/shared/protocol.j
 /**
  * 🚩 "Problem melden" for VIP phones (always in the header): pick a category, the server answers
  * with a link to a prefilled GitHub issue. Content reports only work for content shipped with
- * partypack – for an own set the sheet says to fix the file instead.
+ * partyslop – for an own set the sheet says to fix the file instead.
  */
 export interface Reporter {
   open(): void;

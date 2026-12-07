@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const RETRY_MS = 24 * 3600 * 1000;
-const UA = 'Partypack/1.0 (self-hosted party game)';
+const UA = 'PartySlop/1.0 (self-hosted party game)';
 
 /** Something with a picture: a figure, a place … */
 export interface ImageItem {

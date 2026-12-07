@@ -274,7 +274,7 @@ export class MusicLibrary {
     const cookies = this.cookiesFile();
     if (cookies) {
       // yt-dlp writes the cookie jar back – use a private copy so the mount can be read-only
-      const copy = path.join(os.tmpdir(), 'partypack-yt-cookies.txt');
+      const copy = path.join(os.tmpdir(), 'partyslop-yt-cookies.txt');
       try {
         fs.copyFileSync(cookies, copy);
         args.push('--cookies', copy);

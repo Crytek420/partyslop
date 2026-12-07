@@ -5,7 +5,7 @@
  *   ui       "Darstellung"       something looks wrong (layout, text cut off …)
  *   bug      "Fehler im Ablauf"  something doesn't work as it should
  *   content  "Inhalt"            a question/figure/prompt is wrong – only for content shipped with
- *                                partypack; own (mounted) sets are fixed by their owner
+ *                                partyslop; own (mounted) sets are fixed by their owner
  *
  * The context (screen, game, device …) is filled in automatically.
  */

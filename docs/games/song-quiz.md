@@ -103,7 +103,7 @@ the server: the YouTube player runs in the host's browser, so whoever is logged 
 with Premium → no ads) is used.
 
 Please respect YouTube's terms of service and copyright: downloads are meant for private use at
-your own party.
+your own party (see [License & legal](../../README.md#license--legal)).
 
 ---
 

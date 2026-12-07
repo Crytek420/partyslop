@@ -88,7 +88,7 @@ function ended(reason: string) {
   const texts: Record<string, string> = { busy: t('demo.busy'), too_many: t('demo.tooMany'), failed: t('demo.failed'), unknown: t('demo.failed') };
   const text = texts[reason] || t('demo.over');
   clear(app).append(h('div.screen.center-screen', h('div.logo.demo-end-logo', t('app.name')), h('h2', text), h('div.muted', t('demo.joinHint'))));
-  window.parent?.postMessage({ partypackDemo: 'end', reason }, location.origin);
+  window.parent?.postMessage({ partyslopDemo: 'end', reason }, location.origin);
 }
 
 // ------------------------------------------------------------------ socket
