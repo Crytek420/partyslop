@@ -62,7 +62,7 @@ Paths are relative to the working directory (start the server from the repositor
 
 ### Configuration
 
-There is no `.env` file: set [environment variables](../README.md#environment-variables) in the
+There is no `.env` file: set [environment variables](configuration.md) in the
 shell, e.g.
 
 ```bash

@@ -1,8 +1,10 @@
 name: CI & Docker
 
 # Image tags (ghcr.io/<owner>/<repo>):
-#   every commit to main  → :beta, :sha-abc1234   (RELEASE_CHANNEL=beta: beta games included)
-#   every release         → :latest, :0.1.0, :0.1 (RELEASE_CHANNEL=stable: beta games hidden)
+#   every commit to main  → :beta, :sha-abc1234   (RELEASE_CHANNEL=beta: beta games included;
+#                           built in parallel with the tests, so it may be pushed with failing tests)
+#   every release         → :latest, :0.1.0, :0.1 (RELEASE_CHANNEL=stable: beta games hidden;
+#                           only built when the tests pass)
 # Releases are made by release-please: it keeps a release PR open that collects the
 # feat/fix commits; merging that PR tags vX.Y.Z, creates the GitHub release and builds :latest.
 # Everything runs in this one workflow because a release created with GITHUB_TOKEN does not
@@ -50,8 +52,8 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
+  # Runs in parallel with `test`: :beta is published even if tests fail.
   docker-beta:
-    needs: test
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
