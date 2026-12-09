@@ -848,6 +848,8 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
   // hair: over the head, under glasses and hats (not on the mystery head)
   const hairImg = frameOf(gear.hair, now);
   if (hairImg && gear.hair && head !== 'mystery') put(ctx, hairImg, hx + Math.floor((40 - hairImg.width) / 2), hy - hairImg.height + (gear.hair.item.sink ?? 12));
+  const glasses = frameOf(gear.glasses, now);
+  if (glasses && gear.glasses && head !== 'mystery') put(ctx, glasses, hx + Math.floor((40 - glasses.width) / 2), hy + (gear.glasses.item.y ?? 14) + glassesY);
   // arm skins: watches, gloves, water wings, the thing in the hand
   if (armImg && segs.length) {
     const centerX = (b: Box) => b[0] + b[2] / 2;
@@ -882,8 +884,6 @@ function paintAvatar(canvas: HTMLCanvasElement, { color = '#ff4f9a', pose = 'idl
       }
     }
   }
-  const glasses = frameOf(gear.glasses, now);
-  if (glasses && gear.glasses && head !== 'mystery') put(ctx, glasses, hx + Math.floor((40 - glasses.width) / 2), hy + (gear.glasses.item.y ?? 14) + glassesY);
   const hat = frameOf(gear.hat, now);
   if (hat && gear.hat) put(ctx, hat, hx + Math.floor((40 - hat.width) / 2), hy - hat.height + (gear.hat.item.sink ?? 4));
   // a 1-art-pixel outline
