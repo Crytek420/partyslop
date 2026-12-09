@@ -449,7 +449,7 @@
     "chickens": {
       "name": "Chicken Scare",
       "tagline": "Shoot the chickens out of the night sky – 60 seconds, six shots.",
-      "help": "Tap the chickens. The smaller, the more points! Tap at the bottom to reload.",
+      "help": "Tap the chickens. The smaller, the more points! Red button at the bottom = reload.",
       "start": "Tap to start",
       "reload": "Reload!",
       "reloadShort": "LOAD",

@@ -449,7 +449,7 @@
     "chickens": {
       "name": "Hühnerschreck",
       "tagline": "Hol die Hühner vom Nachthimmel – 60 Sekunden, sechs Schuss.",
-      "help": "Tippe auf die Hühner. Je kleiner, desto mehr Punkte! Unten tippen = nachladen.",
+      "help": "Tippe auf die Hühner. Je kleiner, desto mehr Punkte! Roter Knopf unten = nachladen.",
       "start": "Tippen zum Start",
       "reload": "Nachladen!",
       "reloadShort": "LADEN",

@@ -55,8 +55,9 @@ or while the others take their time.
   the score.
 - *Hüpfer*: jump from platform to platform, hold left/right to steer.
 - *Hühnerschreck*: a 60-second shooting gallery – tap the chickens flying across a night sky (the
-  smaller and farther, the more points, a rare golden one is worth 50) with six shells; tap the
-  strip at the bottom to reload.
+  smaller and farther, the more points; one shot downs every chicken under the crosshair, and
+  every 8–15 seconds a golden one races across the screen for 5 points) with six shells; tap the
+  red reload button at the bottom to reload.
 
 They run on the phone only; the best score per game is kept in the profile, each has a hidden
 achievement. When the party needs the player again (a new game screen), the arcade shows a
