@@ -5,6 +5,7 @@ name: Docker
 #                           independent of tests.yml, so it is pushed even with failing tests)
 #   every release         → :latest, :0.1.0, :0.1 (RELEASE_CHANNEL=stable: beta games hidden;
 #                           only built when the tests pass)
+#   every pull request    → :<branch>, see pr-image.yml
 # Releases are made by release-please: it keeps a release PR open that collects the
 # feat/fix commits; merging that PR tags vX.Y.Z, creates the GitHub release and builds :latest.
 # Release-please and the release build live in this workflow because a release created with

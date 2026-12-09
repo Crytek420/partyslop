@@ -59,6 +59,9 @@ docker run -d --name partyslop \
 **Image tags:** `:latest` is the current release (recommended), `:0.1.0` / `:0.1` pin a release.
 `:beta` follows every commit to `main` and also contains the games still in testing (marked
 **BETA** in the game selection) – expect bugs there.
+Every pull request also gets an image named after its branch (`feat/chromecast-host` →
+`:feat-chromecast-host`), updated with every push and deleted when the PR is closed – for
+testing a change before it is merged.
 
 First run: open the admin page `http://<server-lan-ip>:8081` and create a **VIP** (name + 4–8
 digit PIN). Then open `http://<server>:8080` on the TV/laptop, choose **HOSTEN**, tap your VIP
