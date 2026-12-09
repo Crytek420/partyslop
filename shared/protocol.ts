@@ -207,6 +207,8 @@ export interface StatLine {
   label: string;
   value: number;
   game?: string;
+  /** id of the game, for its icon (absent for the arcade) */
+  gameId?: string;
   icon?: string;
 }
 

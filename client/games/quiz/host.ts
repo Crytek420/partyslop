@@ -68,13 +68,13 @@ function animateNumber(el: HTMLElement, to: number, fmt: (n: number) => string, 
 // -------------------------------------------------------------------- intro
 
 function intro(root: HTMLElement, data: V<'intro'>, api: Api) {
-  const { t, audio, emojiImg } = api;
+  const { t, audio, gameIcon } = api;
   audio.playMusic('thinking');
   const p = data.points;
   const ns = data.ns || 'quiz';
   const bar = h('div.intro-bar-fill');
   root.append(h('div.intro.center-screen',
-    h('div.q-logo', emojiImg(data.icon || '🔢', 72), h('h1', t(`${ns}.name`))),
+    h('div.q-logo', gameIcon(ns, 72, data.icon), h('h1', t(`${ns}.name`))),
     h('div.muted.tagline', t(`${ns}.tagline`)),
     h('div.panel.rules',
       h('h2', t('quiz.intro.title')),

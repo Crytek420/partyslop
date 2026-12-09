@@ -22,7 +22,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t, faceEl } = api;
   const rules = [1, 2, 3, 4].map((n) => t(`muehle.intro.rule${n}`));
   if (d.flying) rules.push(t('muehle.intro.flying'));
-  const r = hostIntro(root, api, { game: 'muehle', icon: '⚪', endsAt: d.endsAt, rules, info: null });
+  const r = hostIntro(root, api, { game: 'muehle', endsAt: d.endsAt, rules, info: null });
   const vs = (pid: string, side: Side) => h(`div.mh-vs-p.${side ? 'black' : 'white'}`, faceEl(api.player(pid), 36), h('span', api.player(pid).name));
   root.querySelector('.g-intro .rules')?.after(h('div.mh-pairs',
     d.pairs.map(([w, b]) => h('div.panel.mh-pair.slide-up', vs(w, 0), h('span.mh-vs', 'vs'), vs(b, 1))),

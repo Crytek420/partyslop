@@ -24,7 +24,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   const rules = [1, 2, 3].map((n) => t(`geo.intro.rule${n}`));
   if (d.mode === 'photo') rules.push(t('geo.intro.rule4'));
-  return hostIntro(root, api, { game: 'geo', icon: '🗺️', endsAt: d.endsAt, rules, info: t('geo.intro.info', { rounds: d.rounds, time: d.time }) });
+  return hostIntro(root, api, { game: 'geo', endsAt: d.endsAt, rules, info: t('geo.intro.info', { rounds: d.rounds, time: d.time }) });
 }
 
 function header(api: Api, d: { round: number; rounds: number }) {

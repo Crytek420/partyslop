@@ -1,6 +1,6 @@
 import { h, clear, append } from '../common/dom.js';
 import { t } from '../common/i18n.js';
-import { emojiImg } from '../common/pixel.js';
+import { emojiImg, gameIcon } from '../common/pixel.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
 import { confirmBtn, betaBadge } from '../common/ui.js';
 import type { HostToServer, PlayerRoomMsg, PlayerToServer, SchemaField, Settings, SettingsMsg } from '/shared/protocol.js';
@@ -66,7 +66,7 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
         // no content in this language yet: greyed out (the TV explains it when picked)
         games.append(h(`button.card.remote-game${g.id === r.selectedGame ? '.selected' : ''}${g.untranslated ? '.untranslated' : ''}`, {
           onclick: () => vip({ t: 'select', gameId: g.id }),
-        }, emojiImg(g.icon, 28), h('span', g.name, betaBadge(g.beta))));
+        }, gameIcon(g.id, 28, g.icon), h('span', g.name, betaBadge(g.beta))));
       }
       const gid = r.selectedGame;
       const untranslated = !!remote.games.find((g) => g.id === gid)?.untranslated;

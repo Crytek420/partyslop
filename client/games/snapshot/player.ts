@@ -25,7 +25,7 @@ function tiltOf(api: Api): PpTilt {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  playerIntro(root, api, { icon: '📸', rules: [2, 3, 4, 5].map((n) => t(`snapshot.intro.rule${n}`, { cooldown: d.cooldown })) });
+  playerIntro(root, api, { game: 'snapshot', rules: [2, 3, 4, 5].map((n) => t(`snapshot.intro.rule${n}`, { cooldown: d.cooldown })) });
   // try the tilt before the round starts (and allow the sensors on iPhones – that needs a tap)
   root.querySelector('.g-pintro')?.append(h('div.panel.sn-try', h('div.muted', t('snapshot.player.tilt')), tiltOf(api)));
   return {};

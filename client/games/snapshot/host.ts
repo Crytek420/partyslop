@@ -26,7 +26,7 @@ export function mount(root: HTMLElement, api: Api) {
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   return hostIntro(root, api, {
-    game: 'snapshot', icon: '📸', endsAt: d.endsAt, music: 'tension',
+    game: 'snapshot', endsAt: d.endsAt, music: 'tension',
     rules: [1, 2, 3, 4, ...(d.pickups.length ? [5] : []), 6].map((n) => t(`snapshot.intro.rule${n}`, { cooldown: d.cooldown })),
     info: h('div.sn-intro-info',
       h('div', t('snapshot.intro.time', { n: d.duration })),

@@ -22,7 +22,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { icon: '🗺️', rules: [1, 2, 3].map((n) => t(`geo.intro.rule${n}`)) });
+  return playerIntro(root, api, { game: 'geo', rules: [1, 2, 3].map((n) => t(`geo.intro.rule${n}`)) });
 }
 
 function guess(root: HTMLElement, d: V<'guess'>, api: Api) {

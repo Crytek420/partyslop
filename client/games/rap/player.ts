@@ -22,7 +22,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { icon: '📻', rules: [1, 2, 3, 4].map((n) => t(`rap.intro.rule${n}`)) });
+  return playerIntro(root, api, { game: 'rap', rules: [1, 2, 3, 4].map((n) => t(`rap.intro.rule${n}`)) });
 }
 
 /** Header row, timer and a body that is rebuilt when the task changes. */

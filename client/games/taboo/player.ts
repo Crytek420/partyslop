@@ -26,7 +26,7 @@ function myTeamChip(api: Api, d: { teams: TeamScore[]; myTeam: number | null }) 
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  const r = playerIntro(root, api, { icon: '🤐', rules: [1, 2, 3].map((n) => t(`taboo.intro.rule${n}`)) });
+  const r = playerIntro(root, api, { game: 'taboo', rules: [1, 2, 3].map((n) => t(`taboo.intro.rule${n}`)) });
   root.querySelector('.p-center')?.prepend(myTeamChip(api, d) || '');
   return r;
 }

@@ -1,7 +1,7 @@
 import { h, clear } from './dom.js';
 import { t, points } from './i18n.js';
 import { serverNow } from './ws.js';
-import { emojiImg, faceEl } from './pixel.js';
+import { emojiImg, faceEl, gameIcon } from './pixel.js';
 import type { Child } from './dom.js';
 import type { BaseApi, GameScreen, HostApi } from './api.js';
 import type { Standing } from '/shared/games/common.js';
@@ -156,11 +156,11 @@ export function timerBar({ cls = 'tbar', onSecond = null, onEnd = null, label = 
 }
 
 /** TV intro: logo, tagline, rules sliding in, info chip and a progress bar until `endsAt`. */
-export function hostIntro(root: HTMLElement, api: HostApi<any>, { game, icon, logo = null, rules, info, endsAt, music = 'thinking' }: { game: string; icon: string; logo?: Child; rules: Child[]; info?: Child; endsAt: number; music?: string }) {
+export function hostIntro(root: HTMLElement, api: HostApi<any>, { game, logo = null, rules, info, endsAt, music = 'thinking' }: { game: string; logo?: Child; rules: Child[]; info?: Child; endsAt: number; music?: string }) {
   api.audio.playMusic(music);
   const bar = h('div.intro-bar-fill');
   root.append(h('div.intro.center-screen.g-intro',
-    h('div.g-logo', logo || emojiImg(icon, 72), h('h1', t(`${game}.name`))),
+    h('div.g-logo', logo || gameIcon(game, 72), h('h1', t(`${game}.name`))),
     h('div.muted.tagline', t(`${game}.tagline`)),
     h('div.panel.rules',
       h('h2', t('common.howTo')),
@@ -178,10 +178,10 @@ export function hostIntro(root: HTMLElement, api: HostApi<any>, { game, icon, lo
   return { destroy: () => cancelAnimationFrame(raf) };
 }
 
-/** Phone intro: icon, "get ready" and the rules. */
-export function playerIntro(root: HTMLElement, api: unknown, { icon, rules, title = t('common.getReady') }: { icon: string | Node; rules: Child[]; title?: string }) {
+/** Phone intro: the game's icon, "get ready" and the rules. */
+export function playerIntro(root: HTMLElement, api: unknown, { game, rules, title = t('common.getReady') }: { game: string; rules: Child[]; title?: string }) {
   root.append(h('div.p-center.g-pintro',
-    typeof icon === 'string' ? emojiImg(icon, 80) : icon,
+    gameIcon(game, 80),
     h('div.qp-big', title),
     h('div.panel', h('ol.qp-rules', rules.map((r) => h('li', r)))),
     h('div.muted', t('common.watchScreen'))));

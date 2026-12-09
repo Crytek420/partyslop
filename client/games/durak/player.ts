@@ -26,7 +26,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   const rules = [2, 3, 4].map((n) => t(`durak.intro.rule${n}`));
   if (d.cheating) rules.push(t('durak.intro.cheat'));
-  const r = playerIntro(root, api, { icon: '🤡', rules });
+  const r = playerIntro(root, api, { game: 'durak', rules });
   root.querySelector('.p-center')?.append(handEl(d.hand, { w: '46px' }));
   return r;
 }

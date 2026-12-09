@@ -23,7 +23,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const rules = [1, 2, 3].map((n) => t(`muehle.intro.rule${n}`));
   if (d.flying) rules.push(t('muehle.intro.flying'));
   const opp = api.player(d.opponent);
-  playerIntro(root, api, { icon: '⚪', rules, title: t('muehle.player.you', { side: t(`muehle.side.${d.side}`), name: opp.name }) });
+  playerIntro(root, api, { game: 'muehle', rules, title: t('muehle.player.you', { side: t(`muehle.side.${d.side}`), name: opp.name }) });
   root.querySelector('.p-center')?.prepend(h('div.mhp-vs', h(`div.mh-mini.big.${d.side ? 'black' : 'white'}`), h('span.mh-vs', 'vs'), faceEl(opp, 48)));
   return {};
 }

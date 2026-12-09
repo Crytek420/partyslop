@@ -27,7 +27,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { icon: '🤥', rules: [t('bluff.intro.rule2'), t('bluff.intro.rule3', { truth: d.points.truth }), t('bluff.intro.rule4', { fooled: d.points.fooled })] });
+  return playerIntro(root, api, { game: 'bluff', rules: [t('bluff.intro.rule2'), t('bluff.intro.rule3', { truth: d.points.truth }), t('bluff.intro.rule4', { fooled: d.points.fooled })] });
 }
 
 const wait = (root: HTMLElement, d: View, api: Api) => playerMessage(root, api.t('common.wait'));

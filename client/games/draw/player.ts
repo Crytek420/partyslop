@@ -29,7 +29,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { icon: '🖍️', rules: [1, 2, 3].map((n) => t(`draw.intro.rule${n}`)) });
+  return playerIntro(root, api, { game: 'draw', rules: [1, 2, 3].map((n) => t(`draw.intro.rule${n}`)) });
 }
 
 function miniMask(mask: (string | null)[]) {

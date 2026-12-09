@@ -36,7 +36,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: KApi) {
   const rules = d.judge === 'audience'
     ? [t('karaoke.intro.rule1'), t(`karaoke.intro.${d.mode}`), t('karaoke.intro.audience')]
     : [t('karaoke.intro.rule1'), t('karaoke.intro.rule2'), t(`karaoke.intro.${d.mode}`)];
-  return hostIntro(root, api, { game: 'karaoke', icon: '🎤', endsAt: d.endsAt, rules, info: t(`karaoke.modes.${d.mode}`) });
+  return hostIntro(root, api, { game: 'karaoke', endsAt: d.endsAt, rules, info: t(`karaoke.modes.${d.mode}`) });
 }
 
 function songHead(api: KApi, d: V<'ready' | 'sing' | 'rate' | 'result'>) {

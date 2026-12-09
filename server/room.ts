@@ -1413,7 +1413,7 @@ export class Room {
       const s = p.stats.games[g.id];
       if (!s) continue;
       for (const key of ['played', 'won', ...(g.stats || [])]) {
-        lines.push({ game: t(`${g.id}.name`), icon: g.icon, label: t(`${g.id}.stats.${key}`), value: s[key] || 0 });
+        lines.push({ game: t(`${g.id}.name`), gameId: g.id, icon: g.icon, label: t(`${g.id}.stats.${key}`), value: s[key] || 0 });
       }
     }
     // best scores of the arcade minigames

@@ -38,7 +38,7 @@ function verseEl(api: BaseApi, bars: Bar[]) {
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   const rules = [1, 2, 3, 4, 5].map((n) => t(`rap.intro.rule${n}`));
-  return hostIntro(root, api, { game: 'rap', icon: '📻', endsAt: d.endsAt, rules, music: 'beatDusty', info: t(d.voice ? 'rap.intro.infoVoice' : 'rap.intro.info', { rounds: d.rounds }) });
+  return hostIntro(root, api, { game: 'rap', endsAt: d.endsAt, rules, music: 'beatDusty', info: t(d.voice ? 'rap.intro.infoVoice' : 'rap.intro.info', { rounds: d.rounds }) });
 }
 
 function header(api: Api, d: { round: number; rounds: number }, extra: Child = null) {

@@ -29,7 +29,6 @@ function rules(api: Api, mode: V<'intro'>['mode']) {
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const r = hostIntro(root, api, {
     game: 'memory',
-    icon: '🃏',
     endsAt: d.endsAt,
     rules: rules(api, d.mode),
     info: api.t('memory.intro.info', { pairs: d.pairs, time: d.turnTime }),

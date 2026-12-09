@@ -20,7 +20,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, _d: V<'intro'>, api: Api) {
   const { t } = api;
-  playerIntro(root, api, { icon: '🎳', rules: [1, 2, 3, 4, 5, 6].map((n) => t(`bowling.intro.rule${n}`)) });
+  playerIntro(root, api, { game: 'bowling', rules: [1, 2, 3, 4, 5, 6].map((n) => t(`bowling.intro.rule${n}`)) });
   const hint = sensorHint(api);
   if (hint) root.querySelector('.p-center')?.append(hint);
   return {};

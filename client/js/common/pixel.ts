@@ -1151,6 +1151,14 @@ export function emojiImg(emoji: string, size = 32, cls = ''): HTMLImageElement {
   return h(`img.px.emoji${cls ? `.${cls}` : ''}`, { src: pixelEmoji(emoji), alt: emoji, width: size, height: size, draggable: 'false' });
 }
 
+/** A game's pixel-art icon: public/img/games/<id>.svg (made by scripts/game-icons.ts).
+ *  `fallback`: an emoji to show instead if there is no icon file for this game. */
+export function gameIcon(id: string, size = 32, fallback = '🎮'): HTMLImageElement {
+  const img = h('img.px.emoji.game-icon', { src: `/img/games/${encodeURIComponent(id)}.svg`, alt: '', width: size, height: size, draggable: 'false' }) as HTMLImageElement;
+  img.onerror = () => { img.onerror = null; img.src = pixelEmoji(fallback); };
+  return img;
+}
+
 /** Emote: {type:'emoji', value} or {type:'img', url} */
 export function emoteImg(emote: Emote | null | undefined, size = 32, cls = ''): HTMLElement {
   if (!emote) return h('span');

@@ -2,7 +2,7 @@ import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
 import { audio } from '../common/audio.js';
-import { avatarEl, faceEl, emojiImg, emoteImg, crownEl, chipStack, reactAvatars, refreshChangedPlayers, type Pose } from '../common/pixel.js';
+import { avatarEl, faceEl, emojiImg, gameIcon, emoteImg, crownEl, chipStack, reactAvatars, refreshChangedPlayers, type Pose } from '../common/pixel.js';
 import { mountLobby } from './lobby.js';
 import { createModerator } from './moderator.js';
 import { mountPodium, mountStats } from './results.js';
@@ -132,6 +132,7 @@ const api: HostApi = {
   avatarEl,
   faceEl,
   emojiImg,
+  gameIcon,
   crownEl,
   chipStack,
 };

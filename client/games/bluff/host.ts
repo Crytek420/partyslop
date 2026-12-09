@@ -25,7 +25,6 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   return hostIntro(root, api, {
     game: 'bluff',
-    icon: '🤥',
     endsAt: d.endsAt,
     rules: [t('bluff.intro.rule1'), t('bluff.intro.rule2'), t('bluff.intro.rule3', { truth: d.points.truth }), t('bluff.intro.rule4', { fooled: d.points.fooled })],
     info: t('bluff.intro.info', { rounds: d.rounds }),

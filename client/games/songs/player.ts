@@ -62,10 +62,10 @@ function topBar(d: V<'place'> | V<'year'> | V<'reveal'>, api: Api) {
 // ------------------------------------------------------------------ screens
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
-  const { t, emojiImg } = api;
+  const { t, gameIcon } = api;
   const rules = d.mode === 'timeline' ? [1, 2, 3, 4].map((n) => t(`songs.intro.timeline${n}`, { target: d.target })) : [1, 2, 3].map((n) => t(`songs.intro.year${n}`));
   root.append(h('div.p-center.sqp',
-    emojiImg('🎵', 80),
+    gameIcon('songs', 80),
     h('div.qp-big', t('songs.name')),
     h('div.panel', h('ol.qp-rules', rules.map((r) => h('li', r)))),
     d.timeline?.length ? h('div', h('div.sqp-head', t('songs.player.start')), d.timeline.map((c) => songCard(c))) : null));

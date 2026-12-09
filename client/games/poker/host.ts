@@ -36,7 +36,7 @@ function intro(root: HTMLElement, data: V<'intro'>, api: Api) {
   audio.playMusic('casino');
   const bar = h('div.intro-bar-fill');
   root.append(h('div.pk-intro',
-    h('div.pk-logo', emojiImg('🃏', 72), h('h1', t('poker.name'))),
+    h('div.pk-logo', api.gameIcon('poker', 72), h('h1', t('poker.name'))),
     h('div.tagline', t('poker.tagline')),
     h('div.panel.rules',
       h('h2', t('poker.intro.title')),

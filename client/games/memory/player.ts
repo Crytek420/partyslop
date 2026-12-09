@@ -24,7 +24,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const rules = d.mode === 'teams'
     ? [t('memory.intro.rule1'), t('memory.intro.rule3teams'), t('memory.intro.rule4teams')]
     : [t('memory.intro.rule1'), t('memory.intro.rule2'), t('memory.intro.rule3ffa')];
-  const r = playerIntro(root, api, { icon: '🃏', rules });
+  const r = playerIntro(root, api, { game: 'memory', rules });
   const tm = d.teams.find((x) => x.id === d.myTeam);
   if (tm) root.querySelector('.p-center')?.prepend(h('span.team-chip', { style: { '--team': tm.color } }, tm.name));
   return r;

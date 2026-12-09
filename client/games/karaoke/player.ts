@@ -29,7 +29,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const rules = d.judge === 'audience'
     ? [t(`karaoke.intro.${d.mode}`), t('karaoke.intro.audience')]
     : [t('karaoke.intro.rule1'), t('karaoke.intro.rule2'), t(`karaoke.intro.${d.mode}`)];
-  return playerIntro(root, api, { icon: '🎤', rules });
+  return playerIntro(root, api, { game: 'karaoke', rules });
 }
 
 function songLine(d: V<'ready' | 'sing' | 'rate' | 'result'>) {

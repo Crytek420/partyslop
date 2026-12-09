@@ -25,7 +25,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { icon: '🎤', rules: [1, 2, 3].map((n) => t(`quip.intro.rule${n}`)) });
+  return playerIntro(root, api, { game: 'quip', rules: [1, 2, 3].map((n) => t(`quip.intro.rule${n}`)) });
 }
 
 function write(root: HTMLElement, d: V<'write'>, api: Api) {

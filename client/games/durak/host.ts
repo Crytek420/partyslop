@@ -26,7 +26,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   const rules = [1, 2, 3, 4].map((n) => t(`durak.intro.rule${n}`));
   if (d.cheating) rules.push(t('durak.intro.cheat'));
-  const r = hostIntro(root, api, { game: 'durak', icon: '🤡', endsAt: d.endsAt, rules, info: null });
+  const r = hostIntro(root, api, { game: 'durak', endsAt: d.endsAt, rules, info: null });
   root.querySelector('.g-intro')?.append(h('div.chip.info.dk-trump-info', t('durak.intro.info', { n: d.players }), cardEl(d.trumpCard, { w: '3.2vw' }), suitImg(d.trumpCard.slice(-1), 28), SUIT_NAME[d.trumpCard.slice(-1)]));
   return r;
 }

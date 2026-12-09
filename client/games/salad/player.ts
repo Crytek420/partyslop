@@ -24,7 +24,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { icon: '🥗', rules: [t('salad.intro.rule1', { n: d.minWords }), t('salad.intro.rule3'), t('salad.intro.rule5', { n: d.mixAuthors })] });
+  return playerIntro(root, api, { game: 'salad', rules: [t('salad.intro.rule1', { n: d.minWords }), t('salad.intro.rule3'), t('salad.intro.rule5', { n: d.mixAuthors })] });
 }
 
 function topRow(api: Api, x: { final: boolean; round: number; rounds: number }, right: string) {

@@ -37,7 +37,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   const rules = [1, 2, 3].map((n) => t(`quip.intro.rule${n}`));
   if (d.finalRound) rules.push(t('quip.intro.rule4'));
-  return hostIntro(root, api, { game: 'quip', icon: '🎤', endsAt: d.endsAt, rules, info: t(d.finalRound ? 'quip.intro.info' : 'quip.intro.infoNoFinal', { rounds: d.rounds }) });
+  return hostIntro(root, api, { game: 'quip', endsAt: d.endsAt, rules, info: t(d.finalRound ? 'quip.intro.info' : 'quip.intro.infoNoFinal', { rounds: d.rounds }) });
 }
 
 function header(api: Api, d: { final: boolean; round: number; rounds: number }, extra: Child = null) {

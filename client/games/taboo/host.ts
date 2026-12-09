@@ -23,7 +23,6 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   const r = hostIntro(root, api, {
     game: 'taboo',
-    icon: '🤐',
     endsAt: d.endsAt,
     rules: [1, 2, 3, 4].map((n) => t(`taboo.intro.rule${n}`)),
     info: t('taboo.intro.info', { rounds: d.rounds, time: d.turnTime }),

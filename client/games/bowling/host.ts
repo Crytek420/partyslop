@@ -20,7 +20,7 @@ export function mount(root: HTMLElement, api: Api) {
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t, faceEl } = api;
   const r = hostIntro(root, api, {
-    game: 'bowling', icon: '🎳', endsAt: d.endsAt,
+    game: 'bowling', endsAt: d.endsAt,
     rules: [1, 2, 3, 4, 5, 6].map((n) => t(`bowling.intro.rule${n}`)),
     info: t('bowling.intro.frames', { n: d.frames }),
   });

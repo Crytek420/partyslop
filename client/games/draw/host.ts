@@ -30,7 +30,6 @@ function intro(root: HTMLElement, d: V<'intro'>, api: DrawApi) {
   const { t } = api;
   return hostIntro(root, api, {
     game: 'draw',
-    icon: '🖍️',
     endsAt: d.endsAt,
     rules: [1, 2, 3, 4].map((n) => t(`draw.intro.rule${n}`)),
     info: t('draw.intro.info', { rounds: d.rounds, time: d.drawTime }),

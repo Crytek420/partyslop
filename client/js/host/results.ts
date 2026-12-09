@@ -140,7 +140,7 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
 
 /** Stats & achievements after a game. */
 export function mountStats(el: HTMLElement, api: HostApi, view: Extract<HostView, { screen: 'stats' }>): HostScreen {
-  const { t, emojiImg, faceEl, audio } = api;
+  const { t, emojiImg, gameIcon, faceEl, audio } = api;
   el.classList.add('stats-screen');
   const grid = h(`div.stats-grid${view.cards.length > 4 ? '.many' : ''}`);
   el.append(h('h1', t('statsScreen.title')), grid, h('div.stats-actions',
@@ -154,7 +154,7 @@ export function mountStats(el: HTMLElement, api: HostApi, view: Extract<HostView
     for (const l of c.stats) {
       if (l.game && l.game !== lastGame) {
         lastGame = l.game;
-        lines.append(h('div', { style: { gridColumn: '1 / -1', color: 'var(--cyan)', marginTop: '.5vh' } }, emojiImg(l.icon || '', 20), ` ${l.game}`));
+        lines.append(h('div', { style: { gridColumn: '1 / -1', color: 'var(--cyan)', marginTop: '.5vh' } }, l.gameId ? gameIcon(l.gameId, 20, l.icon) : emojiImg(l.icon || '', 20), ` ${l.game}`));
       }
       lines.append(h('div', l.label), h('div.v', api.fmt(l.value)));
     }

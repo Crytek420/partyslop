@@ -7,7 +7,7 @@ import type { Attention } from './attention.js';
 import type { audio } from './audio.js';
 import type { h } from './dom.js';
 import type { fmt, points, t } from './i18n.js';
-import type { avatarEl, chipStack, crownEl, emojiImg, faceEl } from './pixel.js';
+import type { avatarEl, chipStack, crownEl, emojiImg, faceEl, gameIcon } from './pixel.js';
 
 /** What both sides offer. */
 export interface BaseApi {
@@ -22,6 +22,7 @@ export interface BaseApi {
   avatarEl: typeof avatarEl;
   faceEl: typeof faceEl;
   emojiImg: typeof emojiImg;
+  gameIcon: typeof gameIcon;
 }
 
 /** The TV. */

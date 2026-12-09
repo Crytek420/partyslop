@@ -14,7 +14,7 @@ const MAX_BOTS = 8;
  * Kick mode signs out single players (or all of them); profiles are managed on the admin page.
  */
 export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
-  const { t, audio, avatarEl, emojiImg } = api;
+  const { t, audio, avatarEl, emojiImg, gameIcon } = api;
   el.classList.add('lobby');
 
   const values: Record<string, Settings> = {};
@@ -242,13 +242,13 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
           audio.click();
           api.send({ t: 'select', gameId: g.id });
         },
-      }, emojiImg(g.icon, 40), h('div.ginfo',
+      }, gameIcon(g.id, 40, g.icon), h('div.ginfo',
         h('div.gname', g.name, betaBadge(g.beta)),
         h('div.gtag', g.tagline),
         h('div.grange', t('lobby.playerRange', { min: g.minPlayers, max: g.maxPlayers })))));
     }
     const sel = r.games.find((g) => g.id === r.selectedGame);
-    clear(setupTitle).append(sel ? h('div.row', emojiImg(sel.icon, 40), h('div',
+    clear(setupTitle).append(sel ? h('div.row', gameIcon(sel.id, 40, sel.icon), h('div',
       h('h3', sel.name, betaBadge(sel.beta)),
       h('div.muted', `${sel.tagline} · ${t('lobby.playerRange', { min: sel.minPlayers, max: sel.maxPlayers })}`))) : '');
   }

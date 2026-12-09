@@ -51,9 +51,9 @@ function timerBar(endsAt: number, api: Api) {
 // ------------------------------------------------------------------ screens
 
 function intro(root: HTMLElement, data: V<'intro'>, api: Api) {
-  const { t, emojiImg, fmt } = api;
+  const { t, gameIcon, fmt } = api;
   root.append(h('div.p-center.pkp',
-    emojiImg('🃏', 80),
+    gameIcon('poker', 80),
     h('div.qp-big', t('poker.name')),
     h('div.panel', h('ol.qp-rules', [1, 2, 3, 4].map((n) => h('li', t(`poker.intro.rule${n}`))))),
     h('div.chip', `${fmt(data.startChips)} ${t('poker.player.chips')}`)));

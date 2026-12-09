@@ -2,7 +2,7 @@ import { h, clear } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { serverNow, syncClock } from '../common/ws.js';
 import { audio } from '../common/audio.js';
-import { avatarEl, faceEl, emojiImg, crownEl, chipStack } from '../common/pixel.js';
+import { avatarEl, faceEl, emojiImg, gameIcon, crownEl, chipStack } from '../common/pixel.js';
 import { unknownPlayer, type GameScreen, type HostApi, type HostModule } from '../common/api.js';
 import type { HostView, RoomPlayer, ServerToHost } from '/shared/protocol.js';
 
@@ -33,6 +33,7 @@ const api: HostApi = {
   avatarEl,
   faceEl,
   emojiImg,
+  gameIcon,
   crownEl,
   chipStack,
 };

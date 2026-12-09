@@ -41,7 +41,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
     t('salad.intro.rule5', { n: d.mixAuthors }),
   ];
   if (d.finalRound) rules.push(t('salad.intro.rule6'));
-  return hostIntro(root, api, { game: 'salad', icon: '🥗', endsAt: d.endsAt, rules, info: t(d.finalRound ? 'salad.intro.info' : 'salad.intro.infoNoFinal', { rounds: d.rounds }) });
+  return hostIntro(root, api, { game: 'salad', endsAt: d.endsAt, rules, info: t(d.finalRound ? 'salad.intro.info' : 'salad.intro.infoNoFinal', { rounds: d.rounds }) });
 }
 
 function header(api: Api, d: { final: boolean; round: number; rounds: number }, extra: Child = null) {

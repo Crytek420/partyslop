@@ -21,10 +21,10 @@ export function mount(root: HTMLElement, api: Api) {
 }
 
 function intro(root: HTMLElement, data: V<'intro'>, api: Api) {
-  const { t, emojiImg } = api;
+  const { t, gameIcon } = api;
   const ns = data.ns || 'quiz';
   root.append(h('div.p-center.qp',
-    emojiImg(data.icon || '🔢', 80),
+    gameIcon(ns, 80, data.icon),
     h('div.qp-big', t('quiz.player.getReady')),
     h('div.panel', h('ol.qp-rules',
       h('li', t(`${ns}.intro.rule1`)),
