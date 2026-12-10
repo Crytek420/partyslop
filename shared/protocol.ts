@@ -232,13 +232,20 @@ export interface ProfileAchievement extends AchievementInfo {
   secret?: boolean;
   count: number;
   at: number | null;
+  /** name of the game (null: core achievement) */
   game: string | null;
+  /** id of the game ('arcade' for the minigames, null: core achievement) */
+  gameId: string | null;
+  /** the game's emoji icon (fallback for its pixel icon) */
+  gameIcon?: string;
 }
 
 export interface ProfileDetails {
   profile: PublicProfile;
   stats: StatLine[];
   achievements: ProfileAchievement[];
+  /** the profile's gold (only sent to the profile itself) */
+  gold: number;
 }
 
 // ------------------------------------------------------------------ arcade (minigames on the phone)

@@ -86,11 +86,11 @@
 
 /* profile editor: emotion selfies + wardrobe */
 .small-hint { font-size: .9em; }
-.emo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.emo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
 .emo-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; }
 .emo-cell.own { --bc: var(--green); }
 .emo-name { font-family: var(--title); font-size: 8px; color: var(--muted); }
-.emo-btns { gap: 4px; flex-wrap: wrap; justify-content: center; }
+.emo-btns { gap: 4px; flex-wrap: nowrap; justify-content: center; }
 .emo-btns .btn { padding: 6px 6px; }
 .shop-tabs { gap: 4px; }
 .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }

@@ -256,11 +256,11 @@
     "picture": "Face",
     "selfie": "Selfie",
     "uploadPicture": "Upload picture",
+    "gallery": "Gallery",
     "noPicture": "None",
     "taken": "This profile is in use right now.",
     "inLobby": "You're in!",
     "waitHost": "Waiting for the host to start a game…",
-    "playersOnline": "{n} players online",
     "spectate": "The game is already running. You'll be in next time!",
     "switchProfile": "Switch profile",
     "stats": "Stats",
@@ -632,8 +632,7 @@
     "badge": "TV view",
     "toStart": "To the start page",
     "open": "Just watch (TV picture)",
-    "hint": "Shows the TV picture on this device – for watching along without a Discord stream. Playing still works with your phone.",
-    "link": "TV picture on another device (PC, tablet): {url}"
+    "hint": "Shows the TV picture on this device – for watching along without a Discord stream. Playing still works with your phone."
   },
   "bots": {
     "FAMOUS": ["Taylor Swift", "Albert Einstein", "Homer Simpson", "Barack Obama", "Elvis", "Napoleon", "Mickey Mouse", "Oprah", "Beyoncé", "Michael Jordan", "Cleopatra", "Mario"],

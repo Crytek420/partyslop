@@ -256,11 +256,11 @@
     "picture": "Gesicht",
     "selfie": "Selfie",
     "uploadPicture": "Bild hochladen",
+    "gallery": "Galerie",
     "noPicture": "Keins",
     "taken": "Dieses Profil ist gerade belegt.",
     "inLobby": "Du bist drin!",
     "waitHost": "Warte, bis der Host ein Spiel startet…",
-    "playersOnline": "{n} Spieler online",
     "spectate": "Das Spiel läuft schon. Du bist beim nächsten Mal dabei!",
     "switchProfile": "Profil wechseln",
     "stats": "Statistiken",
@@ -633,7 +633,6 @@
     "badge": "TV-Ansicht",
     "toStart": "Zur Startseite",
     "open": "Nur zuschauen (TV-Bild)",
-    "hint": "Zeigt das TV-Bild auf diesem Gerät – zum Mitschauen ohne Discord-Stream. Mitspielen geht weiter mit dem Handy.",
-    "link": "TV-Bild auf einem anderen Gerät (PC, Tablet): {url}"
+    "hint": "Zeigt das TV-Bild auf diesem Gerät – zum Mitschauen ohne Discord-Stream. Mitspielen geht weiter mit dem Handy."
   }
 }

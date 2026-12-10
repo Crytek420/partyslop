@@ -1493,9 +1493,11 @@ export class Room {
         count: u?.count || 0,
         at: u?.at || null,
         game: a.game === 'core' ? null : this.d.i18n.t(`${a.game}.name`),
+        gameId: a.game === 'core' ? null : a.game,
+        gameIcon: a.game === 'arcade' ? '🕹️' : this.d.games.get(a.game)?.icon,
       };
     });
-    return { profile: this.publicProfile(p), stats: this.statLines(p), achievements };
+    return { profile: this.publicProfile(p), stats: this.statLines(p), achievements, gold: p.gold || 0 };
   }
 
   showStats() {
