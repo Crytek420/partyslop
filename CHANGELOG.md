@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.5.0](https://github.com/teasit/partyslop/compare/v0.4.0...v0.5.0) (2026-12-10)
+
+
+### Features
+
+* **discord:** show the image version as the bot's status ([f373fc1](https://github.com/teasit/partyslop/commit/f373fc17afebe2ae1465e6510aa38628fd8a8316))
+* **durak:** Schieben, reacting avatar heads on the TV, clown hat for the Dummkopf ([#35](https://github.com/teasit/partyslop/issues/35)) ([b122d9c](https://github.com/teasit/partyslop/commit/b122d9cfa5117de1c9680d6a7e8386fac236a09f))
+* **game:** Pärchenjagd and Reimschlacht out of beta ([8691a22](https://github.com/teasit/partyslop/commit/8691a224438ead71482c7645fcb2753c8ef14925))
+* **icons:** kick icon shows a foot mid-kick ([d49fda0](https://github.com/teasit/partyslop/commit/d49fda010fec68307461878822f3897e30444146))
+* **rap:** own rhyme words by default, gendered setup lines, no ad-libs from the rap voice ([67ac843](https://github.com/teasit/partyslop/commit/67ac8438dbc07af447963cc656a638e91c74c621))
+* **remote:** music volume slider and current track on the VIP phone remote ([b1cf5e2](https://github.com/teasit/partyslop/commit/b1cf5e20b5161f6f448e9dbf7afd02b6ce864deb))
+* **shop:** premium skins – 5 legendary, 2 epic ([42eed9e](https://github.com/teasit/partyslop/commit/42eed9ebb6962594888a37b7c678bdc361b59a6d))
+* **ui:** Improve mobile client and profile UI ([9b7b4b3](https://github.com/teasit/partyslop/commit/9b7b4b311f1632bf910bc757722b85d66856e9d8))
+* **ui:** motto "Minispiele für den Fernseher", social preview with the new branding ([8810fa6](https://github.com/teasit/partyslop/commit/8810fa6051fa6a8bf6251a1376b2c81e1b23ce75))
+* **ui:** music button opens a volume popover with the current track ([07b0a4d](https://github.com/teasit/partyslop/commit/07b0a4d3163588ff6ba976053c8c1a080a1fc36b))
+* **ui:** replace interface emoji with custom pixel-art icons ([230fdc6](https://github.com/teasit/partyslop/commit/230fdc63d8fb9e758897e8dfb3f90ef0d6d617c2))
+* **ui:** TV buddy logo, PARTY📺SLOP wordmark and PARTYSLOP tab titles ([#33](https://github.com/teasit/partyslop/issues/33)) ([12ee3dc](https://github.com/teasit/partyslop/commit/12ee3dc08f130c77e04f9e031c6ee9f64020189f))
+* **vip:** save the VIP PIN in the browser and let VIPs change it ([7d0cc83](https://github.com/teasit/partyslop/commit/7d0cc83ae517bdeb4beebc66a08d44074cddb483))
+
+
+### Bug fixes
+
+* **lobby:** no red slash on the new-profiles toggle ([e0e33df](https://github.com/teasit/partyslop/commit/e0e33dfe7234324909133da51754c8f4775f116e))
+* **memory:** no sad sound for a wrong pair, only when the time runs out ([0d746b3](https://github.com/teasit/partyslop/commit/0d746b3a382087050dd06740f36b2050970bbcca))
+* **memory:** same card grid on the phone as on the TV, played sideways only ([6e467c5](https://github.com/teasit/partyslop/commit/6e467c5e6f3d34fd22c9f9515ece797fc2c40441))
+* **social-preview:** count stable games only, so a new beta game doesn't change the image ([adaac61](https://github.com/teasit/partyslop/commit/adaac619c36989fa20eb3cb4fd8f654584acc3ea))
+* **ui:** show "sign out all devices" on its own line in kick mode ([fed03c1](https://github.com/teasit/partyslop/commit/fed03c1652453f2cb4295404d3c80548644eaec6))
+
 ## [0.4.0](https://github.com/teasit/partyslop/compare/v0.3.0...v0.4.0) (2026-12-10)
 
 
