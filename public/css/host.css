@@ -10,7 +10,9 @@ body.host {
 .screen { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 2.2vh 2.5vw; gap: 1.5vh; }
 
 /* ------------------------------------------------------------ start overlay */
-.start-screen { align-items: center; justify-content: center; text-align: center; cursor: pointer; gap: 5vh; }
+.start-screen { align-items: center; justify-content: center; text-align: center; cursor: pointer; gap: 4vh; }
+.start-screen .wordmark { gap: .25em; }
+.start-screen .wordmark .tv-buddy { height: min(3em, 26vh); margin-top: -.6em; }
 .start-screen .logo { font-size: 5rem; }
 .start-screen .press { font-family: var(--title); font-size: 1.6rem; color: var(--cyan); }
 .start-screen .avatars-row { display: flex; gap: 2vw; align-items: flex-end; }

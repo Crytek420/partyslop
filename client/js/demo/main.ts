@@ -5,6 +5,7 @@ import { audio } from '../common/audio.js';
 import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, crownEl, chipStack } from '../common/pixel.js';
 import { unknownPlayer, type GameScreen, type HostApi, type HostModule } from '../common/api.js';
 import type { HostView, RoomPlayer, ServerToHost } from '/shared/protocol.js';
+import { wordmark } from '../common/brand.js';
 
 /**
  * Demo viewer (/demo.html?game=<id>): shows the TV screens of a demo game played by bots
@@ -90,7 +91,7 @@ function ended(reason: string) {
   audio.fadeOutMusic(0.5);
   const texts: Record<string, string> = { busy: t('demo.busy'), too_many: t('demo.tooMany'), failed: t('demo.failed'), unknown: t('demo.failed') };
   const text = texts[reason] || t('demo.over');
-  clear(app).append(h('div.screen.center-screen', h('div.logo.demo-end-logo', t('app.name')), h('h2', text), h('div.muted', t('demo.joinHint'))));
+  clear(app).append(h('div.screen.center-screen', wordmark('logo demo-end-logo'), h('h2', text), h('div.muted', t('demo.joinHint'))));
   window.parent?.postMessage({ partyslopDemo: 'end', reason }, location.origin);
 }
 

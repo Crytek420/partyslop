@@ -266,6 +266,9 @@ img.emoji.inline { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
   text-shadow: 4px 4px 0 var(--pink), 8px 8px 0 var(--line);
   letter-spacing: .05em;
 }
+/* PARTY📺SLOP: both words without a space, the TV buddy between them (client/js/common/brand.ts) */
+.wordmark { display: inline-flex; align-items: center; justify-content: center; gap: .12em; white-space: nowrap; }
+.wordmark .tv-buddy { height: 1.35em; width: auto; aspect-ratio: 1; flex: none; margin-top: -.25em; }
 
 .scanlines::after {
   content: '';

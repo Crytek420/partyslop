@@ -4,6 +4,7 @@ import { confirmBtn, betaBadge } from '../common/ui.js';
 import type { HostApi } from '../common/api.js';
 import type { HostScreen } from './main.js';
 import type { HostRoomMsg, ModeratorPrefs, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
+import { wordmark } from '../common/brand.js';
 
 /** keep in sync with MAX_BOTS in server/lobbybots.ts */
 const MAX_BOTS = 8;
@@ -64,7 +65,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   closeBtn.title = t('lobby.close');
   closeBtn.setAttribute('aria-label', t('lobby.close'));
 
-  const head = h('div.lobby-head', h('div.logo', t('app.name')), h('div.tagline', t('app.tagline')));
+  const head = h('div.lobby-head', wordmark('logo'), h('div.tagline', t('app.tagline')));
   const left = h('div.left',
     h('div.panel.join-panel',
       h('h2', t('lobby.join')),

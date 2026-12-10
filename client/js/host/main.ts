@@ -9,6 +9,7 @@ import { mountPodium, mountStats } from './results.js';
 import { confirmBtn } from '../common/ui.js';
 import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
 import type { AchievementMsg, Emote, HostRoomMsg, HostToServer, HostView, RoomPlayer, SchemaField, ServerToHost, Settings } from '/shared/protocol.js';
+import { tvBuddy, wordmark } from '../common/brand.js';
 
 /** A mounted TV screen: the lobby, a game, the podium … (every hook is optional). */
 export interface HostScreen {
@@ -78,7 +79,7 @@ function showForeign() {
   current.inst?.destroy?.();
   current = { key: 'closed', inst: {} };
   clear(app).append(h('div.screen.center-screen.closed-screen',
-    h('div.logo', t('app.name')),
+    wordmark('logo'),
     h('h2', t('lobby.notYours')),
     h('button.btn.big.yellow', { onclick: () => { location.href = '/?host'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
 }
@@ -91,7 +92,7 @@ function showClosed() {
   audio.fadeOutMusic(0.5);
   try { sessionStorage.removeItem('pp_started'); } catch { /* ignore */ }
   clear(app).append(h('div.screen.center-screen.closed-screen',
-    h('div.logo', t('app.name')),
+    wordmark('logo'),
     h('h2', t('lobby.closed')),
     viewer
       ? h('a.btn.big.yellow.viewer-exit', { href: '/' }, emojiImg('📱', 28), t('viewer.toStart'))
@@ -242,8 +243,9 @@ function mountStart(el: HTMLElement): HostScreen {
     { color: '#ff4f9a', pose: 'happy' }, { color: '#3ee0d0', pose: 'proud' },
     { color: '#ffd23f', pose: 'idle' }, { color: '#6fdc4a', pose: 'disappointed' }, { color: '#4a8cff', pose: 'sad' },
   ];
+  const tv = tvBuddy();
   el.append(
-    h('div.logo', t('app.name')),
+    wordmark('logo', tv.el),
     h('div.avatars-row', demo.map((d) => avatarEl(d, { pose: d.pose, scale: 5 }))),
     h('div.press.blink', t('start.press')),
     h('div.muted', t('start.hint')),
@@ -257,7 +259,7 @@ function mountStart(el: HTMLElement): HostScreen {
   };
   el.addEventListener('click', go);
   window.addEventListener('keydown', go);
-  return { destroy: () => window.removeEventListener('keydown', go) };
+  return { destroy: () => { window.removeEventListener('keydown', go); tv.destroy(); } };
 }
 
 function markStarted() {

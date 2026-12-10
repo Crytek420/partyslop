@@ -14,6 +14,7 @@ import { BUILDS, type Build } from '/shared/items.js';
 import { unknownPlayer, type ApiCall, type GameScreen, type PlayerApi, type PlayerModule } from '../common/api.js';
 import type { Connection } from '../common/ws.js';
 import type { AchievementInfo, Emote, PlayerRoomMsg, PlayerToServer, PlayerView, ProfileDetails, PublicProfile, ServerToPlayer } from '/shared/protocol.js';
+import { wordmark } from '../common/brand.js';
 
 await loadI18n();
 // the phone is the controller: its screen should not go dark during a game
@@ -89,7 +90,7 @@ const reporter = createReporter({
 
 function setHeader(withProfile: boolean) {
   header.classList.remove('hidden');
-  clear(header).append(h('div.p-logo', t('app.name')));
+  clear(header).append(wordmark('p-logo'));
   // signed out, other profile, idle …: the arcade closes with the profile
   if (!withProfile) arcade.close();
   if (withProfile && state.me) {
@@ -163,7 +164,7 @@ function showLanding(room: string | null = null) {
       h('div.muted.landing-hint', hint));
   screen(h('div.p-center.landing-page',
     h('div.landing-head',
-      h('div.big-logo', t('app.name')),
+      wordmark('big-logo'),
       h('div.landing-tagline', t('app.tagline'))),
     h('div.col.landing',
       option('yellow', '📱', t('landing.join'), room ? t('landing.backTo', { code: room }) : t('landing.joinHint'), join),
@@ -263,7 +264,7 @@ function showCodeEntry(error: string | null = null, prefill = '') {
   input.addEventListener('input', () => { input.value = input.value.toUpperCase().replace(/[^A-Z]/g, ''); });
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
   screen(h('div.p-center',
-    h('div.big-logo', t('app.name')),
+    wordmark('big-logo'),
     h('div.panel.col',
       h('h2', t('player.enterCode')),
       input,

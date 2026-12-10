@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS, ITEM_PRICE, RARE_PRICE, TIERS, TIER_PRICE, isAnimated } from '../shared/items.ts';
+import { tvFavicon, tvFrame, tvSvg, TV_FRAMES, TV_PALETTE } from '../shared/tvbuddy.ts';
 import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from '../server/emotes.ts';
 
 let srv;
@@ -229,6 +230,16 @@ test('web app manifest: linked from the pages, served, icons exist', async () =>
     if (icon.type !== 'image/png') continue;
     const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
     assert.equal(`${meta.width}x${meta.height}`, icon.sizes, icon.src);
+  }
+});
+
+test('TV buddy logo: favicon.svg is up to date, every frame uses the palette', () => {
+  const file = path.join(import.meta.dirname, '..', 'public/img/favicon.svg');
+  assert.equal(fs.readFileSync(file, 'utf8'), tvSvg(tvFavicon()), 'stale favicon.svg: run node scripts/app-icons.ts');
+  for (let t = 0; t < TV_FRAMES; t++) {
+    const g = tvFrame(t);
+    assert.equal(g.px.length, 32 * 32);
+    for (const c of g.px) assert.ok(c === '' || c in TV_PALETTE, `frame ${t}: colour ${c}`);
   }
 });
 

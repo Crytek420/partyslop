@@ -4,6 +4,7 @@ import { faceEl, emojiImg } from '../common/pixel.js';
 import { confirmBtn } from '../common/ui.js';
 import { renderModerator } from './moderator.js';
 import type { AdminContent, AdminDiscord, AdminLobby, AdminOverview, AdminProfile } from '/shared/protocol.js';
+import { wordmark } from '../common/brand.js';
 
 /**
  * The admin page (admin port, LAN only): open lobbies and games (end them), profiles (VIP on/off,
@@ -55,7 +56,7 @@ async function createVip() {
 }
 
 app.append(
-  h('header.admin-head', h('div.logo', t('app.name')), h('h1', t('admin.title')), versionEl),
+  h('header.admin-head', wordmark('logo'), h('h1', t('admin.title')), versionEl),
   statusEl,
   h('section.panel', h('h2', emojiImg('📺', 22), ` ${t('admin.lobbies')}`), lobbiesEl),
   h('section.panel', h('h2', emojiImg('📣', 22), ` ${t('discord.admin.title')}`), discordEl),
