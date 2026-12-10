@@ -2,12 +2,12 @@
  * What game screens get from the TV / phone app (`api`) and what they return from mount().
  * Types only. G is the game's types from shared/games/<id>.ts, e.g. PokerTypes.
  */
-import type { GamePart, HostMsg, HostRoomMsg, HostToServer, PlayerRoomMsg, PublicProfile, RoomPlayer } from '/shared/protocol.js';
+import type { Emote, GamePart, HostMsg, HostRoomMsg, HostToServer, PlayerRoomMsg, PublicProfile, RoomPlayer } from '/shared/protocol.js';
 import type { Attention } from './attention.js';
 import type { audio } from './audio.js';
 import type { h } from './dom.js';
 import type { fmt, points, t } from './i18n.js';
-import type { avatarEl, chipStack, crownEl, emojiImg, faceEl, gameIcon } from './pixel.js';
+import type { avatarEl, chipStack, crownEl, emojiImg, emoteImg, faceEl, gameIcon } from './pixel.js';
 
 /** What both sides offer. */
 export interface BaseApi {
@@ -53,6 +53,12 @@ export interface PlayerApi<G = {}> extends BaseApi {
    * the game's screen (screen/key of the view) changes. Does nothing for the audience.
    */
   attention(a: Attention | null): void;
+  /** the round trip to the server in ms (one ping; see ping.ts for a meter) */
+  ping(): Promise<number>;
+  /** the emotes of this server, and sending one (for games that hide the emote bar behind a pad) */
+  emotes(): Emote[];
+  emote(id: string): void;
+  emoteImg: typeof emoteImg;
 }
 
 /** What mount() returns: the app calls update() with every new view of the game. */
@@ -62,6 +68,8 @@ export interface GameScreen<D, E = unknown> {
   destroy?(): void;
   /** false: avatars on these TV screens don't act out the emotions of emotes */
   reactions?: boolean;
+  /** TV: an emote of a player – return true when the game shows it itself (no flying emote) */
+  onEmote?(pid: string, emote: Emote): boolean;
 }
 
 /** client/games/<id>/host.ts */

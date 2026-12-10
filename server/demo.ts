@@ -37,6 +37,7 @@ export const DEMO_SETTINGS: Record<string, Settings> = {
   muehle: { flying: true, moveTime: 10 },
   memory: { pairs: 8, turnTime: 15 },
   bowling: { frames: 2, throwTime: 20 },
+  blast: { rounds: 2, roundTime: 90, arenas: 'auto', mix: 'ladder', final: false, items: ['bomb', 'range', 'speed', 'boots', 'fuse', 'pierce', 'bubble', 'mystery'], startKit: 'loaded', ghosts: true },
   snapshot: { duration: 45, cooldown: 4, items: true, pickups: ['speed', 'cloak', 'tiny', 'grenade', 'banana', 'claymore'], respawn: 20 },
   karaoke: { mode: 'battle', judge: 'pitch', difficulty: 'medium', length: 'excerpt', rounds: 1, vocals: 80 },
 };

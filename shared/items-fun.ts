@@ -1112,6 +1112,30 @@ const coffee = (f: number) => {
   for (const [x0, ph] of [[2, 0], [6, 2]] as Pt[]) for (let i = 0; i < 5; i++) put(g, x0 + Math.round(Math.sin((i + f * 2 + ph) / 1.4) * 1.2), i, 'v');
   return toRows(g);
 };
+/** Bombenstimmung trophy: a round bomb with a burning, sparking fuse. */
+const fuseBomb = (f: number) => {
+  const g = grid(23, 30);
+  disk(g, 10, 20, 8.6, 'k');
+  ellipse(g, 7, 16.5, 3, 2.2, 'g', 'k');
+  put(g, 6, 15, 'w'); put(g, 7, 15, 'w');
+  rect(g, 7, 9, 7, 3, 'm');
+  hline(g, 7, 13, 9, 'M');
+  // the fuse burns down a little every other frame
+  const fuse: Pt[] = [[12, 8], [13, 7], [14, 6], [15, 5], [16, 4], [16, 3]];
+  const n = fuse.length - (f % 2);
+  for (let i = 0; i < n; i++) put(g, fuse[i][0], fuse[i][1], 'f');
+  const [ex, ey] = fuse[n - 1];
+  // sparks around the end of the fuse
+  const sparks: Pt[][] = [
+    [[0, -1], [1, -2], [-1, -1], [2, 0], [-2, -2]],
+    [[1, -1], [-1, -2], [2, 1], [0, -3], [3, -1]],
+    [[-1, -1], [2, -2], [1, 1], [-2, 0], [0, -2]],
+  ];
+  for (const [dx, dy] of sparks[f % 3]) put(g, ex + dx, ey + dy, f % 2 ? 'o' : 'y');
+  put(g, ex, ey - 1, 'y');
+  put(g, ex, ey, 'w');
+  return toRows(g);
+};
 const phone = (f: number) => {
   const g = grid(9, 15);
   rect(g, 0, 0, 9, 15, 'k');
@@ -1307,6 +1331,8 @@ export const FUN_ITEMS: Def[] = [
   // animated gadgets (rare)
   { id: 'arms-cat', slot: 'arms', name: 'Katze im Arm', frameMs: 260, arm: { place: 'gadget', grip: [16, 14], over: true }, ...both(anim(6, (f) => cat([0, 1, 2, 1, 0, 3][f]), { c: '#f0962a', o: '#c06a10', w: '#fff4e0', p: '#ff9ab0', k: '#22202e', l: '#ffffff' })) },
   { id: 'arms-coffee', slot: 'arms', name: 'Hafermilch-Latte to go', frameMs: 200, arm: { place: 'gadget', grip: [4, 13] }, ...both(anim(3, coffee, { w: '#ffffff', k: '#5a3a20', b: '#c8965a', v: '#ffffffa0' })) },
+  // Bombenstimmung: 10 rounds won
+  { id: 'arms-fusebomb', slot: 'arms', name: 'Bombenstimmung', frameMs: 140, unlock: { achievement: 'blast:veteran' }, arm: { place: 'gadget', hold: 'high', grip: [10, 27] }, ...both(anim(6, fuseBomb, { k: '#2a2838', g: '#5a5870', w: '#c8c8e0', m: '#8a8aa0', M: '#c0c0d4', f: '#c8a070', y: '#ffd23f', o: '#ff7a1a' })) },
   { id: 'arms-phone', slot: 'arms', name: 'Handy (Doomscrolling)', frameMs: 160, arm: { place: 'gadget', grip: [4, 10] }, ...both(anim(3, phone, { k: '#22202e', S: '#3a4a7a', L: '#a8c8ff', p: '#ff7ab0' }, { flat: true })) },
   { id: 'arms-spinner', slot: 'arms', name: 'Fidget Spinner', frameMs: 70, arm: { place: 'gadget', grip: [7, 7], over: true }, ...both(anim(3, spinner, { b: '#3a8aff', s: '#c3c3c3', y: '#ffd23f' })) },
   { id: 'arms-vape', slot: 'arms', name: 'Dampfer (Geschmack: Mango-Eis)', frameMs: 240, arm: { place: 'gadget', grip: [14, 15] }, ...both(anim(4, vape, { k: '#2a2a34', b: '#3aa0ff', s: '#c3c3c3', v: '#e8f0ffc0', V: '#e8f0ff70' }, { flat: true })) },

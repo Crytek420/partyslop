@@ -5,6 +5,7 @@ import { emojiImg, faceEl, gameIcon } from './pixel.js';
 import type { Child } from './dom.js';
 import type { BaseApi, GameScreen, HostApi } from './api.js';
 import type { Standing } from '/shared/games/common.js';
+import type { Emote } from '/shared/protocol.js';
 
 /** Every game view has a screen name and a key (a new key rebuilds the screen). */
 export interface View {
@@ -17,6 +18,8 @@ export interface SubScreen<D, E> {
   update?(data: D): void;
   onEvent?(e: E): void;
   destroy?(): void;
+  /** TV: an emote of a player – true when this screen shows it itself (see GameScreen.onEmote) */
+  onEmote?(pid: string, emote: Emote): boolean;
 }
 
 /** One factory per screen name; each gets the view data of its screen. */
@@ -69,6 +72,9 @@ export function screenRouter<D extends View, A, E = unknown>(
     },
     onEvent(e) {
       sub?.onEvent?.(e);
+    },
+    onEmote(pid, emote) {
+      return sub?.onEmote?.(pid, emote) ?? false;
     },
     destroy() {
       sub?.destroy?.();

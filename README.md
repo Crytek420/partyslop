@@ -34,6 +34,7 @@ All features in detail: [docs/features.md](docs/features.md).
 | 🎳 | Bowling `BETA` | [bowling.md](docs/games/bowling.md) |
 | 📸 | Schnappschuss Spektakel `BETA` | [schnappschuss-spektakel.md](docs/games/schnappschuss-spektakel.md) |
 | 🎙️ | Karaoke `BETA` | [karaoke.md](docs/games/karaoke.md) |
+| 💣 | Bombenstimmung `BETA` | [bombenstimmung.md](docs/games/bombenstimmung.md) |
 
 Games marked `BETA` are still being tested: they are only in the `:beta` image (or with `BETA_GAMES=1`).
 All games share the pixel avatars, podium, stats and achievements. Every game page links to a

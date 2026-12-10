@@ -16,6 +16,7 @@ export interface HostScreen {
   onEvent?(e: unknown): void;
   destroy?(): void;
   reactions?: boolean;
+  onEmote?(pid: string, emote: Emote): boolean;
   onSettings?(m: { gameId: string; schema: SchemaField[]; values: Settings | null }): void;
   onSettingsChanged?(gameId: string): void;
 }
@@ -362,7 +363,13 @@ function onMessage(m: ServerToHost) {
 const emoteLayer = document.getElementById('emote-layer')!;
 function spawnEmote({ id, pid }: { id: string; pid: string }) {
   const e = state.emotes.get(id);
-  if (!e || emoteLayer.childElementCount > 80) return;
+  if (!e) return;
+  // the game shows it itself (e.g. over the player's head)
+  if (current.inst?.onEmote?.(pid, e)) {
+    if (state.started) audio.pop();
+    return;
+  }
+  if (emoteLayer.childElementCount > 80) return;
   const el = h('div.emote-fly', {
     style: { left: `${3 + Math.random() * 90}vw`, '--dur': `${3 + Math.random() * 1.4}s` },
   }, h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64)));

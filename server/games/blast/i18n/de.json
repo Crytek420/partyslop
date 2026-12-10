@@ -1,0 +1,182 @@
+{
+  "name": "Bombenstimmung",
+  "tagline": "Bomben legen, Kisten sprengen – wer zuletzt steht, gewinnt!",
+  "label": "{n} Punkte",
+  "settings": {
+    "rounds": "Runden",
+    "roundTime": "Rundenzeit",
+    "arenas": "Arenen",
+    "mix": "Zwischen den Runden (zwei Arenen)",
+    "final": "Großes Finale (zwei Arenen)",
+    "items": "Extras in den Kisten",
+    "startKit": "Start mit",
+    "ghosts": "Geister (wer raus ist, darf noch ein Geschenk fallen lassen)",
+    "how": "Handy quer halten: links der Joystick zum Laufen, rechts 💣 legt eine Bombe, der zweite Knopf zündet deine älteste Bombe (mit dem Zünder). Schau auf den Fernseher!"
+  },
+  "arenas": {
+    "auto": "Automatisch",
+    "autoDesc": "Bis 8 Spieler in einer Arena, ab 9 Spielern zwei Arenen nebeneinander.",
+    "one": "Eine Arena",
+    "oneDesc": "Alle in einer Arena (bis 8 – mehr spielen immer in zwei).",
+    "two": "Zwei Arenen",
+    "twoDesc": "Zwei Arenen nebeneinander auf dem Fernseher (ab 4 Spielern)."
+  },
+  "mix": {
+    "ladder": "Auf- und Abstieg",
+    "ladderDesc": "Die besten 2 aus Arena B steigen auf, die letzten 2 aus Arena A steigen ab.",
+    "shuffle": "Mischen",
+    "shuffleDesc": "Jede Runde neu ausgelost.",
+    "fixed": "Fest",
+    "fixedDesc": "Alle bleiben in ihrer Arena."
+  },
+  "kit": {
+    "basic": "1 Bombe, Reichweite 2",
+    "loaded": "3 Bomben, Reichweite 3, Tempo und Stiefel"
+  },
+  "item": {
+    "bomb": "Extrabombe",
+    "range": "Größere Explosion",
+    "speed": "Turnschuhe",
+    "boots": "Kickstiefel",
+    "fuse": "Zünder",
+    "pierce": "Bohrflamme",
+    "bubble": "Blase",
+    "mystery": "Wundertüte"
+  },
+  "itemDesc": {
+    "bomb": "Eine Bombe mehr gleichzeitig.",
+    "range": "Deine Flammen reichen ein Feld weiter.",
+    "speed": "Du läufst schneller.",
+    "boots": "Lauf gegen eine Bombe, um sie wegzukicken.",
+    "fuse": "Der zweite Knopf zündet deine älteste Bombe sofort.",
+    "pierce": "Deine Flammen brennen durch ganze Kistenreihen.",
+    "bubble": "Übersteht einen Treffer.",
+    "mystery": "10 Sekunden lang etwas Zufälliges – gut oder schlecht."
+  },
+  "curse": {
+    "reverse": "Steuerung verdreht!",
+    "short": "Mini-Flammen!",
+    "leaky": "Bomben fallen von selbst!",
+    "turbo": "Supertempo!",
+    "slow": "Zeitlupe!"
+  },
+  "intro": {
+    "rule1": "Linker Joystick = Laufen, rechter Knopf = Bombe.",
+    "rule2": "Berührst du eine Explosion, bist du raus. Wer zuletzt steht, gewinnt die Runde.",
+    "rule3": "Punkte gibt es für jeden Kill – und je länger du überlebst.",
+    "rule4": "In den Kisten findest du Items:",
+    "rule5": "Bist du raus, darfst du als Geist noch ein Geschenk überreichen.",
+    "two": "2 Arenen, Auf- und Abstieg",
+    "final": "Finale mit doppelten Punkten",
+    "mode": "{rounds} Runden",
+    "twoFixed": "2 Arenen"
+  },
+  "board": {
+    "round": "Runde {n}/{total}",
+    "final": "Großes Finale",
+    "arena": "Arena {name}",
+    "sudden": "Jetzt wird's eng!",
+    "wins": "{name} gewinnt!",
+    "teamWins": "Team {name} gewinnt!",
+    "draw": "Unentschieden!",
+    "nobody": "Keiner mehr da!",
+    "waiting": "Warten auf Arena {name} …",
+    "go": "LOS!",
+    "watching": "Schauen zu",
+    "chain": "{n}× Kette!"
+  },
+  "break": {
+    "title": "Nach Runde {n}",
+    "up": "Steigen auf in A",
+    "down": "Steigen ab in B",
+    "final": "Gleich: das große Finale",
+    "finalists": "Im Finale",
+    "next": "Gleich geht's weiter …",
+    "end": "Das war die letzte Runde!",
+    "place": "{n}.",
+    "kills": "{n} 💥"
+  },
+  "player": {
+    "stick": "Laufen",
+    "bomb": "Bombe legen",
+    "fuse": "Zünden",
+    "gift": "Geschenk fallen lassen",
+    "rotate": "Dreh dein Handy quer – dann hast du beide Daumen frei.",
+    "keys": "Tastatur: WASD/Pfeile laufen, Leertaste = Bombe, F = zünden",
+    "arena": "Arena {name}",
+    "watchTv": "Schau auf den Fernseher!",
+    "countdown": "Gleich geht's los …",
+    "out": "Du bist raus!",
+    "outBy": "{name} hat dich erwischt!",
+    "outSelf": "Die eigene Bombe …",
+    "outWall": "Von der Mauer erwischt!",
+    "outSleep": "Eingeschlafen …",
+    "ghost": "👻 Du bist ein Geist: schwebe herum und lass ein Geschenk fallen.",
+    "ghostUsed": "👻 Geschenk abgeworfen – jetzt anfeuern!",
+    "won": "Du gewinnst die Runde! 🏆",
+    "place": "Platz {n}",
+    "kill": "💥 Du hast {name} erwischt!",
+    "pop": "Deine Blase ist geplatzt!",
+    "watchLate": "Du steigst nächste Runde ein – schau auf den Fernseher!",
+    "watchFinal": "Das große Finale läuft – schau auf den Fernseher!",
+    "pts": "+{n} Punkte",
+    "total": "{n} Punkte insgesamt · Platz {rank}",
+    "up": "⬆ Du steigst auf in Arena A!",
+    "down": "⬇ Du steigst ab in Arena B.",
+    "finalist": "🏆 Du bist im großen Finale!",
+    "notFinalist": "Nicht im Finale – schau zu und feuer an!",
+    "end": "Das war's – schau auf den Fernseher!",
+    "settings": "Einstellungen",
+    "size": "Größe",
+    "size_s": "S",
+    "size_m": "M",
+    "size_l": "L",
+    "hand": "Joystick",
+    "righty": "Links (Rechtshänder)",
+    "lefty": "Rechts (Linkshänder)",
+    "close": "Fertig"
+  },
+  "stats": {
+    "played": "Bombenstimmung gespielt",
+    "won": "Bombenstimmung gewonnen",
+    "wins": "Runden gewonnen",
+    "kills": "Gegner gesprengt",
+    "crates": "Kisten gesprengt"
+  },
+  "ach": {
+    "chain": {
+      "name": "Kettenreaktion",
+      "desc": "Eine deiner Bomben hat vier oder mehr auf einmal gezündet."
+    },
+    "demolition": {
+      "name": "Abrissbirne",
+      "desc": "25 Kisten in einer Runde gesprengt."
+    },
+    "pacifist": {
+      "name": "Pazifist",
+      "desc": "Eine Runde gegen mindestens zwei andere gewonnen, ohne jemanden zu sprengen."
+    },
+    "climber": {
+      "name": "Aufsteiger",
+      "desc": "Aus Arena B aufgestiegen und eine Runde in Arena A gewonnen."
+    },
+    "bubble_win": {
+      "name": "Knapp vorbei",
+      "desc": "Eine Runde gewonnen, nachdem deine Blase geplatzt ist."
+    },
+    "veteran": {
+      "name": "Bombenstimmung",
+      "desc": "10 Runden gewonnen. Belohnung: die brennende Bombe für die Hand."
+    }
+  },
+  "itemShort": {
+    "bomb": "+1 Bombe",
+    "range": "+1 Reichweite",
+    "speed": "Schneller laufen",
+    "boots": "Bomben wegkicken",
+    "fuse": "Zünder (2. Knopf)",
+    "pierce": "Flammen durch Kisten",
+    "bubble": "Übersteht einen Treffer",
+    "mystery": "Zufall: gut oder schlecht"
+  }
+}

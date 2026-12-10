@@ -18,9 +18,10 @@ import bowling from './bowling/index.ts';
 import snapshot from './snapshot/index.ts';
 import salad from './salad/index.ts';
 import rap from './rap/index.ts';
+import blast from './blast/index.ts';
 import type { GameDef } from '../types.ts';
 
-const all: GameDef[] = [quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip, karaoke, muehle, memory, bowling, snapshot, salad, rap];
+const all: GameDef[] = [quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip, karaoke, muehle, memory, bowling, snapshot, salad, rap, blast];
 
 /** Every game, beta ones included: texts and achievements (earned titles stay visible). */
 export const allGames = new Map(all.map((g) => [g.id, g]));

@@ -133,3 +133,16 @@
 .demo-rotate { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: var(--muted); font-size: .9em; pointer-events: none; }
 @media (orientation: landscape) { .demo-rotate { display: none; } }
 .demo-after:not(.hidden) ~ .demo-rotate { display: none; }
+
+/* ping meter (client/js/common/ping.ts): three bars + ms, green / yellow / red */
+.ping { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ping-bars { display: inline-flex; align-items: flex-end; gap: 1px; height: .9em; }
+.ping-bars i { width: 3px; background: currentColor; opacity: .25; }
+.ping-bars i:nth-child(1) { height: 40%; }
+.ping-bars i:nth-child(2) { height: 70%; }
+.ping-bars i:nth-child(3) { height: 100%; }
+.ping[data-q='good'] { color: #5dff7a; }
+.ping[data-q='ok'] { color: #ffd23f; }
+.ping[data-q='bad'] { color: #ff6a5a; }
+.ping[data-q='good'] .ping-bars i, .ping[data-q='ok'] .ping-bars i:nth-child(-n+2), .ping[data-q='bad'] .ping-bars i:nth-child(1) { opacity: 1; }
+.ping .ping-ms { color: #fff; }

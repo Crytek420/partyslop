@@ -7,7 +7,7 @@
  * build, not the preview) for a given set of fake players.
  */
 import { BUILTIN_ITEMS, SLOTS, BUILDS, type Slot } from '/shared/items.js';
-import type { GamePart, RoomPlayer } from '/shared/protocol.js';
+import type { Emote, GamePart, RoomPlayer } from '/shared/protocol.js';
 
 export interface PreviewCtx {
   /** the fake players (`?players=N`, else the fixture's default) */
@@ -31,6 +31,8 @@ export interface Fixture<G> {
   view(ctx: PreviewCtx): GamePart<G, 'host'> | GamePart<G, 'host'>[];
   /** host events fired right after the view (bubbles, banners …) */
   events?(ctx: PreviewCtx): GamePart<G, 'hostEvent'>[];
+  /** emotes of players right after the events (games that show them themselves: GameScreen.onEmote) */
+  emotes?(ctx: PreviewCtx): { pid: string; emote: Emote }[];
 }
 
 export type Fixtures<G> = Record<string, Fixture<G>>;

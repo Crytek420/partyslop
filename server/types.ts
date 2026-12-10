@@ -315,6 +315,8 @@ export interface GameDef<S = any, G = any> {
   needs?: GameNeed[];
   /** false: the host can't pause it (real-time games: music, physics, live movement) */
   pausable?: boolean;
+  /** ms between two emotes of a player while this game runs (e.g. emotes shown over the players' heads) */
+  emoteCooldown?: number;
   /**
    * Still being tested: only offered in the beta channel (`:beta` image, dev checkouts) or with
    * BETA_GAMES=1, and marked with a BETA badge in the game selection.

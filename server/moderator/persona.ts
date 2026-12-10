@@ -112,6 +112,7 @@ const GAMES: Record<string, GameProfile> = {
   whoami: { talk: 0.4, about: 'Wer bin ich?: Gesucht ist eine berühmte Figur, alle paar Sekunden gibt es einen neuen Hinweis. Wer sie früher errät, bekommt mehr Punkte.' },
   salad: { talk: 0.5, about: 'Wortsalat: Die Spieler beantworten Eisbrecher-Fragen, die Sätze werden in Wort-Schnipsel zerlegt; aus den Schnipseln der anderen bauen alle Antworten auf neue Fragen, je zwei Antworten treten gegeneinander an und alle stimmen ab.' },
   rap: { talk: 0.5, about: 'Reimschlacht: Rap-Battles. Je zwei Spieler treten zu einem Thema an; jeder gibt dem Gegner Wörter vor, auf die er reimen muss, und schreibt die Punchlines seiner eigenen Strophe. Der Fernseher rappt die Strophen über einen Beat, alle anderen stimmen für die bessere Strophe.' },
+  blast: { talk: 0.3, about: 'Bombenstimmung: Alle laufen gleichzeitig durch ein Labyrinth aus Kisten, legen Bomben, sprengen Kisten und einander und sammeln Extras. Wer zuletzt steht, gewinnt die Runde. Ab neun Spielern laufen zwei Arenen gleichzeitig nebeneinander, die Besten steigen von Arena B in Arena A auf.' },
   snapshot: { talk: 0.35, about: 'Schnappschuss Spektakel: Alle laufen gleichzeitig mit riesigen Kameras durch den Schwarzwald und versuchen, die anderen zu fotografieren – je näher und mittiger, desto mehr Punkte.' },
   karaoke: { talk: 0.3, about: 'Karaoke: Spieler singen ins Handy-Mikrofon, die Treffsicherheit wird bewertet.' },
   bowling: { talk: 0.3, about: 'Bowling: Man wirft die Kugel mit einer Schwungbewegung des Handys.' },

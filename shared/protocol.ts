@@ -591,6 +591,8 @@ export type ServerToPlayer = Stamped<
   | ErrorMsg
   | AchievementMsg
   | GameEventMsg
+  /** the answer to a ping (round trip time, see client/js/common/ping.ts) */
+  | { t: 'pong'; n: number }
 >;
 
 // ------------------------------------------------------------------ messages: clients → server
@@ -626,6 +628,8 @@ export type HostToServer =
 
 export type PlayerToServer =
   | { t: 'hb'; v: boolean }
+  /** measures the round trip: answered at once with { t: 'pong', n } */
+  | { t: 'ping'; n: number }
   | { t: 'emote'; id: string }
   | { t: 'team'; team: number }
   | { t: 'watch'; on: boolean }

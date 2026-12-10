@@ -102,6 +102,8 @@ export class Room {
   /** the last finished game: ranking and the gold each player won */
   result: { gameId: string; ranking: RankEntry[]; gold: Map<string, number> } | null = null;
   emoteBuckets = new Map<string, { tokens: number; at: number }>();
+  /** the last emote of every player (GameDef.emoteCooldown) */
+  emoteAt = new Map<string, number>();
   teamCount = 2;
   /** pid → team index (lobby choice, kept between games) */
   teamOf = new Map<string, number>();
@@ -1003,9 +1005,16 @@ export class Room {
         if (msg.v === false) ws.hiddenSince ??= Date.now();
         else ws.hiddenSince = null;
         break;
+      case 'ping':
+        if (Number.isFinite(msg.n)) this.send(ws, { t: 'pong', n: msg.n });
+        break;
       case 'emote': {
         if (!this.d.media.emotes.some((e) => e.id === msg.id)) return;
         const now = Date.now();
+        // a game may ask for a slower pace (emotes over the players' heads)
+        const cd = this.phase === 'game' ? this.gameDef()?.emoteCooldown ?? 0 : 0;
+        if (cd && now - (this.emoteAt.get(pid) ?? 0) < cd) return;
+        this.emoteAt.set(pid, now);
         const b = this.emoteBuckets.get(pid) || { tokens: EMOTE_BURST, at: now };
         b.tokens = Math.min(EMOTE_BURST, b.tokens + ((now - b.at) / 1000) * EMOTE_RATE);
         b.at = now;

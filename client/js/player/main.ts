@@ -724,6 +724,12 @@ function onMessage(m: ServerToPlayer) {
     case 'gameEvent':
       current.inst?.onEvent?.(m.data);
       break;
+    case 'pong': {
+      const done = pings.get(m.n);
+      pings.delete(m.n);
+      done?.(0);
+      break;
+    }
     case 'settings':
       remote.onSettings(m);
       break;
@@ -779,11 +785,31 @@ const gameApi: PlayerApi = {
   serverNow,
   vibrate,
   attention: (a) => attention.set(a),
+  ping,
+  emotes: () => state.emotes,
+  emote: (id) => state.ws?.send({ t: 'emote', id }),
+  emoteImg,
   avatarEl,
   faceEl,
   emojiImg,
   gameIcon,
 };
+
+/** pings waiting for their pong: n → resolve */
+const pings = new Map<number, (ms: number) => void>();
+let pingN = 0;
+function ping(): Promise<number> {
+  const n = ++pingN;
+  const at = performance.now();
+  return new Promise((resolve, reject) => {
+    if (!state.ws) return reject(new Error('offline'));
+    pings.set(n, () => resolve(performance.now() - at));
+    setTimeout(() => {
+      if (pings.delete(n)) reject(new Error('lost'));
+    }, 5000);
+    state.ws.send({ t: 'ping', n });
+  });
+}
 
 function mountView(key: string, factory: (el: HTMLElement) => Screen | void): Screen {
   if (current.key === key && current.inst) return current.inst;

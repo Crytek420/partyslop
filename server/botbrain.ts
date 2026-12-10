@@ -26,6 +26,8 @@ import { MILLS_AT, type MuehlePlayerView } from '../shared/games/muehle.ts';
 import type { MemoryPlayerView } from '../shared/games/memory.ts';
 import type { BowlingPlayerView } from '../shared/games/bowling.ts';
 import { randomThrow } from './games/bowling/sim.ts';
+import { decodeTiles, type BlastPlayerEvent, type BlastPlayerView } from '../shared/games/blast.ts';
+import { botPad, type BotState } from './games/blast/bot.ts';
 import { buildMap, statusOf, viewRows, FOV_H, FOV_V, TINY_SCALE, type SnapMap, type SnapPlayerEvent, type SnapPlayerView } from '../shared/games/snapshot.ts';
 
 const FAMOUS = ['Helene Fischer', 'Albert Einstein', 'Homer Simpson', 'Angela Merkel', 'Elvis', 'Napoleon', 'Pippi Langstrumpf', 'Bud Spencer', 'Heidi Klum', 'Michael Jordan', 'Kleopatra', 'Mario'];
@@ -431,9 +433,53 @@ export function createBotBrain({ send, speed = 1, texts }: { send: (msg: BotMsg)
     snap.vfAt = Date.now();
   }
 
+  /**
+   * Bombenstimmung: the bot keeps the arena from the view and the ticks (tiles, players, bombs,
+   * flames) and asks botPad (games/blast/bot.ts) for its stick and buttons ten times a second.
+   */
+  const bl = { running: false, key: '', me: -1, state: null as BotState | null, b: 0 };
+  function blast(d: BlastPlayerView) {
+    if (d.screen !== 'play') {
+      bl.state = null;
+      return;
+    }
+    if (d.key !== bl.key || !bl.state) {
+      bl.key = d.key;
+      bl.state = { w: d.w, h: d.h, tiles: decodeTiles(d.tiles), order: d.order, rows: [], bombs: [], flames: [] };
+    }
+    bl.me = d.order.indexOf(d.me);
+    if (bl.running) return;
+    bl.running = true;
+    // a fixed pace: the arena doesn't wait (not scaled by `speed`)
+    const h = setInterval(() => {
+      if (stopped || !bl.state) {
+        clearInterval(h);
+        timers.delete(h);
+        bl.running = false;
+        if (!stopped) send({ a: 'pad', x: 0, y: 0, p: 0, b: 0 });
+        return;
+      }
+      const pad = botPad(bl.state, bl.me);
+      // a button is a press: down now, up with the next message
+      const b = bl.b ? 0 : pad.b;
+      bl.b = b;
+      send({ a: 'pad', x: pad.x, y: pad.y, p: 0, b });
+    }, 100);
+    timers.add(h);
+  }
+  function blastEvent(e: BlastPlayerEvent) {
+    const s = bl.state;
+    if (e.e !== 'tick' || !s) return;
+    if (e.full) s.tiles = decodeTiles(e.full);
+    else for (const [i, c] of e.d) (s.tiles as Uint8Array)[i] = c;
+    s.rows = e.p;
+    s.bombs = e.b;
+    s.flames = e.f;
+  }
+
   // the view data is typed by the game it belongs to
-  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, salad, rap, karaoke, muehle, memory, bowling, snapshot };
-  const EVENTS: Record<string, (e: any) => void> = { snapshot: snapshotEvent };
+  const GAMES: Record<string, (d: any, audience: boolean) => void> = { poker, songs, whoami, draw, taboo, geo, durak, bluff, quip, salad, rap, karaoke, muehle, memory, bowling, snapshot, blast };
+  const EVENTS: Record<string, (e: any) => void> = { snapshot: snapshotEvent, blast: blastEvent };
 
   return {
     onMessage(m) {

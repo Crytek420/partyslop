@@ -22,7 +22,7 @@ import type { RoomPlayer } from '/shared/protocol.js';
  */
 
 /** Games with client/games/<id>/fixtures.ts. */
-export const PREVIEW_GAMES = ['poker', 'rap'];
+export const PREVIEW_GAMES = ['poker', 'rap', 'blast'];
 
 declare global {
   interface Window {
@@ -106,6 +106,8 @@ async function show(gameId: string) {
     screen.update(v);
   }
   for (const e of f.events?.(ctx) || []) screen.onEvent?.(e);
+  if (f.emotes) await frames(2);
+  for (const { pid, emote } of f.emotes?.(ctx) || []) screen.onEmote?.(pid, emote);
 }
 
 const frames = (n: number) => new Promise<void>((r) => {

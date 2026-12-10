@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { allGames, enabledGames } from '../server/games/index.ts';
 import { startServer, openHost, type Msg } from './helpers.ts';
 
-const BETA = ['snapshot', 'bowling', 'muehle', 'rap', 'memory', 'karaoke'];
+const BETA = ['blast', 'snapshot', 'bowling', 'muehle', 'rap', 'memory', 'karaoke'];
 
 test('the beta flag is set exactly on the games in testing', () => {
   const flagged = [...allGames.values()].filter((g) => g.beta).map((g) => g.id).sort();
