@@ -125,8 +125,11 @@ picker with a ⭐ but can only be taken with their PIN.
    pause, *Nochmal*, sound on the TV, the lobby switches (*Ab 18*, Discord …) – so the TV browser
    needs no mouse.
 3. To use the VIP profile on another phone: *Profil wechseln* → tap the profile with the ⭐ →
-   enter the PIN.
-4. **Report problems:** VIP phones have a 🚩 button in the header. Pick a category –
+   enter the PIN. The PIN screens are login forms with the VIP's name as user name, so the browser
+   offers to save the PIN (the lobby code is kept out of the password manager).
+4. **Change the PIN:** in the profile (tap your face) → *PIN ändern* – needs the current PIN; wrong
+   ones count like wrong logins. A forgotten PIN is reset on the admin page as before.
+5. **Report problems:** VIP phones have a 🚩 button in the header. Pick a category –
    *Darstellung* (something looks wrong), *Fehler im Ablauf* (something does not work) or *Inhalt*
    (question, figure, prompt …) – and a prefilled GitHub issue opens with the context (screen, game,
    device) or the content on screen; you only describe the problem. Content reports only work for

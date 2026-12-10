@@ -1,4 +1,4 @@
-import { h, clear, toast } from '../common/dom.js';
+import { h, clear, toast, type Child } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
 import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, emoteImg, refreshChangedPlayers, reactAvatars } from '../common/pixel.js';
@@ -214,28 +214,59 @@ async function openLobbyAs(p: PublicProfile, pin?: string): Promise<{ ok: boolea
 }
 
 function showHostPin(p: PublicProfile) {
-  const pin = h('input.input.code-input', { type: 'password', inputmode: 'numeric', maxlength: '8', placeholder: '••••', autocomplete: 'current-password' });
+  const pin = pinInput('current-password');
   const err = h('div.err');
   const submit = async () => {
     err.textContent = '';
     const r = await openLobbyAs(p, pin.value);
     if (!r.ok) {
-      err.textContent = r.error === 'locked' || r.error === 'too_many'
-        ? t('player.pinLocked', { min: Math.max(1, Math.ceil((r.retry || 60) / 60)) })
-        : t('player.badPin');
+      err.textContent = pinError(r);
       pin.value = '';
       vibrate(120);
     }
   };
-  pin.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
-  screen(h('div.col',
+  screen(pinForm(p.name, submit,
     h('h2', emojiImg('📺', 22), ` ${t('host.title')}`),
     h('div.vip-who', faceEl(p, 56), h('b', p.name)),
     h('label.lbl', t('player.pin')), pin,
     err,
-    h('button.btn.block.yellow', { onclick: submit }, t('host.open')),
-    h('button.btn.block.ghost', { onclick: () => showHostLogin() }, t('common.back'))));
+    h('button.btn.block.yellow', { type: 'submit' }, t('host.open')),
+    h('button.btn.block.ghost', { type: 'button', onclick: () => showHostLogin() }, t('common.back'))));
   setTimeout(() => pin.focus(), 100);
+}
+
+// ================================================================= VIP PINs
+// The PIN screens are real forms with the VIP's name as a hidden username, so the browser offers to
+// save the PIN as this VIP's password (and fills it in next time). The lobby code is never part of
+// such a form and has autocomplete off – it must not end up in the password manager.
+
+/** A PIN field: `current-password` to log in, `new-password` when the VIP picks a new PIN. */
+function pinInput(autocomplete: 'current-password' | 'new-password') {
+  const el = h('input.input.code-input', {
+    type: 'password', name: autocomplete === 'new-password' ? 'new-pin' : 'pin', inputmode: 'numeric',
+    maxlength: '8', placeholder: '••••', autocomplete,
+  });
+  el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, ''); });
+  return el;
+}
+
+/** A form around PIN fields: Enter or the submit button send it, the hidden username names the VIP. */
+function pinForm(name: string, submit: () => void | Promise<void>, ...children: Child[]) {
+  return h('form.col', {
+    onsubmit: (e) => {
+      e.preventDefault();
+      submit();
+    },
+  },
+  h('input', { type: 'text', name: 'username', autocomplete: 'username', value: name, readOnly: true, hidden: true, tabindex: '-1', 'aria-hidden': 'true' }),
+  ...children);
+}
+
+/** The message for a refused PIN: wrong, or locked after too many wrong tries. */
+function pinError(r: { error?: string; retry?: number }) {
+  return r.error === 'locked' || r.error === 'too_many'
+    ? t('player.pinLocked', { min: Math.max(1, Math.ceil((r.retry || 60) / 60)) })
+    : t('player.badPin');
 }
 
 // =============================================================== code entry
@@ -243,8 +274,9 @@ function showHostPin(p: PublicProfile) {
 function showCodeEntry(error: string | null = null, prefill = '') {
   setHeader(false);
   emoteBar.classList.add('hidden');
+  // the lobby code is no password: keep it out of password managers (unlike the VIP PIN forms)
   const input = h('input.input.code-input', {
-    maxlength: '5', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', value: prefill,
+    name: 'lobby-code', maxlength: '5', autocomplete: 'off', 'data-1p-ignore': 'true', 'data-lpignore': 'true', autocapitalize: 'characters', spellcheck: 'false', value: prefill,
     placeholder: '•••••',
   });
   const err = h('div.err', error ? t(error === 'too_many' ? 'player.tooMany' : 'player.badCode') : '');
@@ -382,33 +414,69 @@ async function showProfilePicker() {
 
 /** A VIP profile from the list: taken with its PIN. */
 function showVipLogin(p: PublicProfile) {
-  const pin = h('input.input.code-input', { type: 'password', inputmode: 'numeric', maxlength: '8', placeholder: '••••', autocomplete: 'current-password' });
+  const pin = pinInput('current-password');
   const err = h('div.err');
   const submit = async () => {
     err.textContent = '';
     const r = await call('POST', '/api/profile/vip', { id: p.id, pin: pin.value });
     if (!r.ok) {
       // too many wrong PINs lock the login for a while
-      err.textContent = r.error === 'locked' || r.error === 'too_many'
-        ? t('player.pinLocked', { min: Math.max(1, Math.ceil((r.retry || 60) / 60)) })
-        : t('player.badPin');
+      err.textContent = pinError(r);
       pin.value = '';
       vibrate(120);
       return;
     }
+    // the form leaves the page: the browser now offers to save the PIN
     state.me = r.profile;
     startPlaying();
   };
-  pin.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
-  screen(h('div.col',
+  screen(pinForm(p.name, submit,
     h('h2', emojiImg('⭐', 22), ` ${t('player.vipLogin')}`),
     h('div.vip-who', faceEl(p, 56), h('b', p.name)),
     h('div.muted', t('player.vipHint')),
     h('label.lbl', t('player.pin')), pin,
     err,
-    h('button.btn.block.yellow', { onclick: submit }, t('player.join')),
-    h('button.btn.block.ghost', { onclick: showProfilePicker }, t('common.back'))));
+    h('button.btn.block.yellow', { type: 'submit' }, t('player.join')),
+    h('button.btn.block.ghost', { type: 'button', onclick: showProfilePicker }, t('common.back'))));
   setTimeout(() => pin.focus(), 100);
+}
+
+/** Profile sheet of a VIP: change the own PIN (needs the current one; the admin can still reset it). */
+function changePinSection(name: string, done: () => void) {
+  const current = pinInput('current-password');
+  const next = pinInput('new-password');
+  const again = pinInput('new-password');
+  const err = h('div.err');
+  const submit = async () => {
+    err.textContent = '';
+    if (!/^\d{4,8}$/.test(next.value)) {
+      err.textContent = t('player.pinFormat');
+      return;
+    }
+    if (next.value !== again.value) {
+      err.textContent = t('player.pinMismatch');
+      again.value = '';
+      return;
+    }
+    const r = await call('POST', '/api/profile/pin', { current: current.value, pin: next.value });
+    if (!r.ok) {
+      err.textContent = r.error === 'bad_new_pin' ? t('player.pinFormat') : pinError(r);
+      current.value = '';
+      vibrate(120);
+      return;
+    }
+    toast(t('player.pinChanged'), { icon: emojiImg('🔑', 18) });
+    // closing the sheet removes the form: the browser offers to update the saved PIN
+    done();
+  };
+  return h('details.game-group.pin-change',
+    h('summary', emojiImg('🔑', 20), h('span.grow', t('player.changePin'))),
+    pinForm(name, submit,
+      h('label.lbl', t('player.currentPin')), current,
+      h('label.lbl', t('player.newPin')), next,
+      h('label.lbl', t('player.newPinAgain')), again,
+      err,
+      h('button.btn.block.yellow', { type: 'submit' }, t('player.savePin'))));
 }
 
 // ============================================================ profile editor
@@ -596,6 +664,7 @@ async function openProfileSheet() {
           },
         }, t('player.switchProfile')),
         h('div.shop-gold.sheet-gold', emojiImg('🪙', 22), t('shop.gold', { n: fmt(d.gold) })))),
+    ...(d.profile.vip ? [changePinSection(d.profile.name, close)] : []),
     h('h3', t('player.stats')),
     statsSection(d.stats),
     h('h3', `${t('player.achievements')} (${d.achievements.filter((a) => a.unlocked).length}/${d.achievements.length})`),

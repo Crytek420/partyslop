@@ -167,6 +167,18 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   assert.equal(ok.status, 200);
   assert.equal(ok.json.profile.id, vera.pid);
   assert.equal(ok.json.profile.vip, true);
+  // the VIP changes the own PIN: needs the current one and a valid new one
+  const changePin = (body: unknown, cookie = dev) => req('POST', `${srv.P}/api/profile/pin`, { cookie, body });
+  assert.equal((await changePin({ current: '1111', pin: '8642' })).status, 403, 'wrong current PIN');
+  assert.equal((await changePin({ current: '2468', pin: '12' })).json.error, 'bad_new_pin');
+  assert.equal((await changePin({ current: '2468', pin: '86420' })).status, 200);
+  assert.equal((await changePin({ current: '1', pin: '1234' }, nils.cookie)).status, 403, 'only VIPs');
+  const dev2 = await newDevice(srv, room.code);
+  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev2, body: { id: vera.pid, pin: '2468' } })).status, 403, 'old PIN gone');
+  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev2, body: { id: vera.pid, pin: '86420' } })).status, 200, 'new PIN works');
+  // the admin can still reset it
+  assert.equal((await setVip(srv, vera.pid, '2468')).status, 200);
+  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie: dev, body: { id: vera.pid, pin: '2468' } })).status, 200, 'admin reset');
   // removing VIP makes the profile normal again
   assert.equal((await setVip(srv, vera.pid, null)).status, 200);
   await host.wait((m) => m.t === 'room' && m.players.every((p) => !p.vip), 3000, 'vip removed');

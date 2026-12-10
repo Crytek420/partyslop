@@ -105,6 +105,8 @@ h3 { font-size: 12px; color: var(--cyan); margin-top: 18px; }
 .game-group > summary::after { content: '▸'; color: var(--muted); }
 .game-group[open] > summary::after { content: '▾'; }
 .game-group > :not(summary) { padding: 4px 10px 10px; }
+/* VIP profile sheet: change the own PIN */
+.pin-change { margin-top: 12px; }
 
 /* toasts */
 #toasts { top: max(70px, calc(env(safe-area-inset-top) + 60px)); left: 10px; right: 10px; }
