@@ -20,7 +20,7 @@ import type { LobbySnapshot } from './discord/card.ts';
 import type { Deps, GameCtx, GameDef, GameInstance, ModEvent, PlayerSocket, Profile, Socket } from './types.ts';
 import type {
   AchievementInfo, GameInfo, HostRoomMsg, HostToServer, HostView, Phase, PlayerRoomMsg, PlayerToServer,
-  MotionState, PlayerView, ProfileDetails, PublicProfile, RankEntry, RankingInput, RoomPlayer, SchemaField, ServerToHost, ServerToPlayer,
+  ModeratorInfo, MotionState, PlayerView, ProfileDetails, PublicProfile, RankEntry, RankingInput, RoomPlayer, SchemaField, ServerToHost, ServerToPlayer,
   Settings, StatLine, StatsCard, Team, TeamsInfo,
 } from '../shared/protocol.ts';
 
@@ -33,6 +33,8 @@ const IN_DOCKER = fs.existsSync('/.dockerenv');
 
 /** Host commands a VIP may send from their phone. */
 const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'pause', 'resume', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord', 'newProfiles', 'sfw']);
+/** Remote commands only the lobby owner's phone may send (the AI moderator settings are stored on its profile). */
+const OWNER_COMMANDS = new Set<string>(['moderator', 'moderatorTest']);
 /** Remote commands that only the TV can execute (sound toggles). */
 const REMOTE_ONLY = new Set<string>(['music', 'sfx']);
 
@@ -487,7 +489,7 @@ export class Room {
       newProfiles: this.newProfiles,
       sfw: this.sfw,
       sfwLocked: this.sfwLocked,
-      moderator: this.mod ? this.d.moderator!.info(this.modPrefs(), (id) => this.d.i18n.t(`moderator.moods.${id}`)) : undefined,
+      moderator: this.moderatorInfo(),
       paused: this.pausedAt !== null,
       pausable: this.canPause(),
     };
@@ -500,8 +502,17 @@ export class Room {
       paused: this.pausedAt !== null,
     };
     // the VIP remote control needs what the TV lobby shows
-    if (this.d.store.profile(pid)?.vip) msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause(), sfw: this.sfw, sfwLocked: this.sfwLocked };
+    if (this.d.store.profile(pid)?.vip) {
+      msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause(), sfw: this.sfw, sfwLocked: this.sfwLocked };
+      // the lobby owner's phone can change the AI moderator (its own stored settings)
+      if (pid === this.owner) msg.vip.moderator = this.moderatorInfo();
+    }
     return msg;
+  }
+
+  /** The AI moderator for the settings (TV modal, owner's remote) – only when the server has one. */
+  moderatorInfo(): ModeratorInfo | undefined {
+    return this.mod ? this.d.moderator!.info(this.modPrefs(), (id) => this.d.i18n.t(`moderator.moods.${id}`)) : undefined;
   }
 
   broadcastRoom() {
@@ -911,7 +922,7 @@ export class Room {
       return;
     }
     if (cmd.t === 'report') return this.sendReport(ws, cmd);
-    if (!VIP_COMMANDS.has(cmd.t)) return;
+    if (OWNER_COMMANDS.has(cmd.t) ? ws.pid !== this.owner : !VIP_COMMANDS.has(cmd.t)) return;
     this.toHosts({ t: 'remote', cmd: 'wake' });
     await this.onHostMessage(ws, cmd as HostToServer);
   }

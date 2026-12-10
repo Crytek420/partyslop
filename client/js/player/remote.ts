@@ -1,9 +1,9 @@
-import { h, clear, append } from '../common/dom.js';
+import { h, clear, append, type Child } from '../common/dom.js';
 import { t } from '../common/i18n.js';
 import { emojiImg, gameIcon } from '../common/pixel.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
 import { confirmBtn, betaBadge } from '../common/ui.js';
-import type { HostToServer, PlayerRoomMsg, PlayerToServer, SchemaField, Settings, SettingsMsg } from '/shared/protocol.js';
+import type { HostToServer, ModeratorPrefs, PlayerRoomMsg, PlayerToServer, SchemaField, Settings, SettingsMsg } from '/shared/protocol.js';
 
 /** What the remote can send to the TV: host commands plus the sound toggles. */
 type RemoteCmd = Extract<PlayerToServer, { t: 'vip' }>['cmd'];
@@ -19,6 +19,8 @@ export interface Remote {
 /**
  * VIP remote control: a VIP profile can run the evening from their phone (pick a game, change
  * settings, start, skip, abort, toggle the TV's sound) – handy when the TV browser has no mouse.
+ * The lobby owner also gets a submenu with the AI moderator settings (like the TV's 🎙️ modal),
+ * in every phase, so it can be tuned while playing.
  */
 export function createRemote({ send, room }: { send: (m: PlayerToServer) => void; room: () => PlayerRoomMsg | null }): Remote {
   const vip = (cmd: RemoteCmd | HostToServer) => send({ t: 'vip', cmd });
@@ -31,8 +33,36 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
   let lastPaused = false;
   /** the lobby's SFW mode the cached settings belong to (18+ sets come and go) */
   let lastSfw: boolean | null = null;
+  /** main panel or the AI moderator submenu */
+  let view: 'main' | 'mod' = 'main';
+  /** the moderator info the submenu shows (re-rendered only when it changes – keeps the typing) */
+  let lastMod = '';
+  const styleInput = h('textarea.input.mod-style', { maxlength: '300', rows: '2', placeholder: t('moderator.stylePlaceholder'), spellcheck: 'true' }) as HTMLTextAreaElement;
+  styleInput.addEventListener('change', () => setMod({ style: styleInput.value }));
+  const setMod = (prefs: Partial<ModeratorPrefs>) => vip({ t: 'moderator', prefs });
+
+  /** a wish typed but not confirmed yet is kept (as on the TV) */
+  function flushStyle() {
+    const info = room()?.vip?.moderator;
+    if (view === 'mod' && info && styleInput.value !== info.prefs.style) setMod({ style: styleInput.value });
+  }
+
+  function openMod() {
+    styleInput.value = room()?.vip?.moderator?.prefs.style || '';
+    view = 'mod';
+    render();
+  }
+
+  function closeMod() {
+    flushStyle();
+    view = 'main';
+    lastPhase = null;
+    render();
+  }
 
   function close() {
+    flushStyle();
+    view = 'main';
     sheet?.remove();
     sheet = null;
   }
@@ -44,12 +74,14 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
     sheet = bg;
     document.body.append(bg);
     lastPhase = null;
+    view = 'main';
     render();
   }
 
-  function render() {
+  function render(): void {
     const r = room();
     if (!sheet || !r?.vip) return;
+    if (view === 'mod') return renderMod();
     const remote = r.vip;
     const keepScroll = body.scrollTop;
     lastPhase = r.phase;
@@ -125,8 +157,53 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
         remote.canAgain ? h('button.btn.block.yellow', { onclick: () => vip({ t: 'again' }) }, t('statsScreen.again')) : null,
         h('button.btn.block.ghost', { onclick: () => vip({ t: 'lobby' }) }, t('statsScreen.lobby'))]);
     }
+    // AI moderator (lobby owner only, server with an API key): its settings in a submenu
+    const mod = remote.moderator;
+    if (mod) body.append(h(`button.btn.block${mod.prefs.on ? '.cyan' : '.ghost'}`, { onclick: openMod },
+      emojiImg('🎙️', 20), ` ${t('moderator.title')}`, mod.prefs.on ? ' ✓' : ' ✕'));
     body.append(h('h3', t('remote.sound')), sound);
     requestAnimationFrame(() => { body.scrollTop = keepScroll; });
+  }
+
+  /** The AI moderator submenu: everything the TV's 🎙️ modal offers. */
+  function renderMod(): void {
+    const info = room()?.vip?.moderator;
+    if (!info) {
+      view = 'main';
+      return render();
+    }
+    lastMod = JSON.stringify(info);
+    const p = info.prefs;
+    // the TV (or another tab) changed the wish: show it – unless it is being typed right now
+    if (document.activeElement !== styleInput && styleInput.value !== p.style) styleInput.value = p.style;
+    const choice = (on: boolean, label: Child, onclick: () => void) => h(`button.btn.small${on ? '.cyan' : '.ghost'}`, { onclick }, label);
+    clear(body).append(
+      h('button.btn.small.ghost', { onclick: closeMod }, `← ${t('common.back')}`),
+      h('h2', emojiImg('🎙️', 22), ` ${t('moderator.title')}`),
+      append(h('div.mod-settings'), [
+        h('div.muted', t('moderator.intro')),
+        info.limited ? h('div.warn', t('moderator.limited')) : null,
+        h('div.mod-row', h('div.mod-label', t('moderator.title')),
+          h('div.row.wrap', choice(p.on, t('moderator.on'), () => setMod({ on: true })), choice(!p.on, t('moderator.off'), () => setMod({ on: false })))),
+        h('div.mod-row', h('div.mod-label', t('moderator.mood')),
+          h('div.row.wrap', info.moods.map((m) => choice(p.mood === m.id, m.name, () => setMod({ mood: m.id }))))),
+        h('div.mod-row', h('div.mod-label', t('moderator.talk')),
+          h('div.row.wrap', [1, 2, 3].map((n) => choice(p.talk === n, t(`moderator.talkLevels.${n}`), () => setMod({ talk: n }))))),
+        info.voices
+          ? h('div.mod-row', h('div.mod-label', t('moderator.voice')),
+            h('div.row.wrap', info.voices.map((v) => choice(p.voice === v, v, () => setMod({ voice: v })))))
+          : h('div.muted', t(info.speech === 'browser' ? 'moderator.browserVoice' : 'moderator.noVoice')),
+        // without any voice the bubble is all there is – no switch then
+        info.speech !== 'off'
+          ? h('div.mod-row', h('div.mod-label', t('moderator.subtitles')),
+            h('div.row.wrap', choice(p.subtitles, t('moderator.on'), () => setMod({ subtitles: true })), choice(!p.subtitles, t('moderator.off'), () => setMod({ subtitles: false }))))
+          : null,
+        info.speech === 'browser' && !p.subtitles ? h('div.warn', t('moderator.subtitlesHint')) : null,
+        h('div.mod-row', h('div.mod-label', t('moderator.style')), styleInput),
+        h('button.btn.block.yellow', {
+          disabled: !p.on || info.limited,
+          onclick: () => { setMod({ style: styleInput.value }); vip({ t: 'moderatorTest' }); },
+        }, emojiImg('🎙️', 20), t('moderator.test'))]));
   }
 
   return {
@@ -144,12 +221,16 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       if (r?.vip) lastSfw = r.vip.sfw;
       if (!sheet) return;
       if (!r?.vip) return close();
+      if (view === 'mod') {
+        if (JSON.stringify(r.vip.moderator ?? null) !== lastMod) render();
+        return;
+      }
       if (r.phase !== lastPhase || r.selectedGame !== lastGame || r.paused !== lastPaused || r.phase === 'lobby') render();
     },
     onSettings(m: SettingsMsg) {
       schemas[m.gameId] = m.schema;
       values[m.gameId] = values[m.gameId] || initialValues(m.schema, m.values);
-      if (room()?.selectedGame === m.gameId) render();
+      if (view === 'main' && room()?.selectedGame === m.gameId) render();
     },
   };
 }

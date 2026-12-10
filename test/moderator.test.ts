@@ -9,7 +9,7 @@ import { normalizePrefs, DEFAULT_PREFS, systemPrompt, userPrompt, splitDelivery,
 import { ModeratorService, RoomModerator, drawingPng } from '../server/moderator/index.ts';
 import { moderatorConfig } from '../server/config.ts';
 import { Store } from '../server/store.ts';
-import { startServer, setupTable, schemaOf, sleep, adminReq, type TestServer } from './helpers.ts';
+import { startServer, setupTable, schemaOf, sleep, adminReq, hostCookie, newDevice, req, setVip, Client, type TestServer } from './helpers.ts';
 import type { CommentRequest, Llm } from '../server/moderator/providers.ts';
 import type { ModEvent } from '../server/types.ts';
 
@@ -314,6 +314,47 @@ test('e2e: switched off → silent', { timeout: 30_000 }, async () => {
   await sleep(500);
   assert.ok(!host.msgs.some((m) => m.t === 'mod'));
   host.send({ t: 'moderator', prefs: { on: true } });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});
+
+test('e2e: the lobby owner changes the moderator from the phone remote, other VIPs can\'t', { timeout: 30_000 }, async () => {
+  const { host, phones, room } = await setupTable(srv, ['Gil', 'Hal']);
+  const [gil] = phones;
+  // the lobby owner logs in on a phone with its VIP profile (the remote)
+  const owner = await hostCookie(srv);
+  const cookie = await newDevice(srv, room.code);
+  assert.equal((await req('POST', `${srv.P}/api/profile/vip`, { cookie, body: { id: owner.id, pin: '1357' } })).status, 200);
+  const phone = new Client(`ws://127.0.0.1:${srv.PP}/ws`, cookie);
+  await phone.opened;
+  const r = await phone.wait((m) => m.t === 'room' && m.vip?.moderator, 3000, 'moderator on the owner\'s phone');
+  assert.ok(r.vip.moderator.moods.length > 0);
+  // another VIP gets the remote, but not the owner's moderator settings
+  assert.equal((await setVip(srv, gil.pid, '2468')).status, 200);
+  const gr = await gil.ws.wait((m) => m.t === 'room' && m.vip, 3000, 'vip room');
+  assert.equal(gr.vip.moderator, undefined);
+  gil.ws.send({ t: 'vip', cmd: { t: 'moderator', prefs: { mood: 'chaos' } } });
+  gil.ws.send({ t: 'vip', cmd: { t: 'moderatorTest' } });
+  await sleep(300);
+  assert.ok(!host.msgs.some((m) => m.t === 'room' && m.moderator?.prefs.mood === 'chaos'), 'not the owner: ignored');
+  assert.ok(!host.msgs.some((m) => m.t === 'mod'), 'not the owner: no test comment');
+
+  // the owner's phone: everything the TV modal can change, also while a game runs
+  host.send({ t: 'start', gameId: 'quiz', settings: { rounds: 1, answerTime: 10 } });
+  await host.view('intro');
+  phone.send({ t: 'vip', cmd: { t: 'moderator', prefs: { mood: 'freundlich', talk: 1, style: 'Reimt immer', subtitles: false } } });
+  const upd = await host.wait((m) => m.t === 'room' && m.moderator?.prefs.mood === 'freundlich', 3000, 'prefs from the phone');
+  assert.deepEqual([upd.moderator.prefs.talk, upd.moderator.prefs.style, upd.moderator.prefs.subtitles], [1, 'Reimt immer', false]);
+  assert.equal(upd.phase, 'game');
+  await phone.wait((m) => m.t === 'room' && m.vip?.moderator?.prefs.mood === 'freundlich', 3000, 'phone sees its change');
+  phone.send({ t: 'vip', cmd: { t: 'moderatorTest' } });
+  const say = await host.wait((m) => m.t === 'mod' && /: test$/.test(m.text), 5000, 'test comment from the phone');
+  assert.equal(say.mood, 'freundlich');
+
+  phone.send({ t: 'vip', cmd: { t: 'moderator', prefs: { mood: 'zynisch', talk: 2, style: '', subtitles: true } } });
+  await host.wait((m) => m.t === 'room' && m.moderator?.prefs.mood === 'zynisch', 3000, 'restored');
+  host.send({ t: 'abort' });
+  phone.close();
   for (const ph of phones) ph.ws.close();
   host.close();
 });

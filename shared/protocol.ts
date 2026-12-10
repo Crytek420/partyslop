@@ -530,7 +530,9 @@ export interface PlayerRoomMsg {
   /** the running game is paused by the host */
   paused: boolean;
   /** VIP phones: what the TV lobby shows (remote control) */
-  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean }; newProfiles: boolean; pausable: boolean; sfw: boolean; sfwLocked: boolean };
+  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean }; newProfiles: boolean; pausable: boolean; sfw: boolean; sfwLocked: boolean;
+    /** only the lobby owner's phone: the AI moderator settings (same as the TV's 🎙️ modal) */
+    moderator?: ModeratorInfo };
 }
 
 export interface GameEventMsg<D = unknown> {

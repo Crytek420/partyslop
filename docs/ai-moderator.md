@@ -37,6 +37,10 @@ Under 🎙️ the VIP picks:
 
 The settings are stored per VIP. *Probe-Spruch* tries it out; *Aus* switches it off for this VIP.
 
+The lobby owner can change all of this from the phone too: the 🎮 remote has a 🎙️ submenu with the
+same settings and *Probe-Spruch* – also while a game runs. Other VIPs in the lobby don't get it
+(the settings belong to the owner's profile).
+
 ## What it comments on
 
 - **[Kritzeln](games/kritzeln.md)** gets the most comments: the moderator looks at the picture
