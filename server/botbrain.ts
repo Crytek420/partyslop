@@ -197,7 +197,7 @@ export function createBotBrain({ send, speed = 1, texts }: { send: (msg: BotMsg)
     if (d.screen === 'guess' && !d.pin) once(`g${d.key}`, () => send({ a: 'pin', x: 0.2 + Math.random() * 0.6, y: 0.2 + Math.random() * 0.6 }), 2000, 12000);
   }
 
-  // Dummkopf: plays the lowest legal card; the defender takes when it can't beat
+  // Dummkopf: plays the lowest legal card; the defender pushes on (Schieben) or takes when it can't beat
   function durak(d: DurakPlayerView) {
     if (d.screen !== 'table') return;
     const sig = `${d.bout}|${d.table.map((t) => `${t.a}${t.d || ''}`).join()}|${d.taking}|${d.hand.length}`;
@@ -210,6 +210,9 @@ export function createBotBrain({ send, speed = 1, texts }: { send: (msg: BotMsg)
         if (!d.legal.length) return send({ a: 'take' });
         const i = open[0];
         const card = d.legal.find((c) => beats(d.table[i].a, c, d.trump));
+        // "Schieben": push the attack on rather than taking (and sometimes even when it could beat)
+        const push = d.transfer?.find((c) => c.slice(-1) !== d.trump) || d.transfer?.[0];
+        if (push && (!card || Math.random() < 0.4)) return send({ a: 'transfer', card: push });
         return card ? send({ a: 'defend', i, card }) : send({ a: 'take' });
       }, 1200, 3500);
     } else if (d.canAttack && d.legal.length && (!d.table.length || Math.random() < 0.5)) {

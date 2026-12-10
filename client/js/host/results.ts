@@ -1,5 +1,5 @@
 import { h, sleep } from '../common/dom.js';
-import { HEAD_Y } from '../common/pixel.js';
+import { HEAD_Y, wearClownHat } from '../common/pixel.js';
 import type { HostApi } from '../common/api.js';
 import type { HostScreen } from './main.js';
 import type { HostView } from '/shared/protocol.js';
@@ -23,7 +23,8 @@ function confetti(n = 90) {
 }
 
 /**
- * Podium with poses (happy / proud / disappointed / sad) and a crown dropping onto the winner.
+ * Podium with poses (happy / proud / disappointed / sad), a crown dropping onto the winner and
+ * hats a game hands out (the Dummkopf's clown hat).
  */
 export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostView, { screen: 'podium' }>): HostScreen {
   const { t, audio, avatarEl, crownEl } = api;
@@ -63,12 +64,20 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
   if (below.length) {
     const strip = h('div.podium-rest');
     for (const r of below) {
-      const slot = h('div.podium-slot.rest-slot', avatarEl(api.player(r.id), { pose: r.pose, scale: 2, name: true }), h('div.score', `${r.rank}. · ${r.label || api.points(r.score)}`));
-      slots.set(r, { slot });
+      const av = avatarEl(api.player(r.id), { pose: r.pose, scale: 2, name: true });
+      const slot = h('div.podium-slot.rest-slot', av, h('div.score', `${r.rank}. · ${r.label || api.points(r.score)}`));
+      slots.set(r, { slot, av, scale: 2 });
       strip.append(slot);
     }
     el.append(strip);
   }
+
+  /** shows a slot – and drops the hat its player gets (once) */
+  const reveal1 = (r: (typeof ranking)[number]) => {
+    const s = slots.get(r);
+    s.slot.classList.add('show');
+    if (r.hat === 'clown' && !s.hat) s.hat = wearClownHat(s.av, s.scale);
+  };
 
   let alive = true;
   (async () => {
@@ -78,14 +87,14 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
     for (const r of reveal) {
       if (!alive) return;
       if (r.rank === 1) break;
-      slots.get(r).slot.classList.add('show');
+      reveal1(r);
       audio.blip();
       await sleep(ranking.length > 6 ? 280 : 700);
     }
     if (!alive) return;
     if (view.noWinner) {
       // nobody won (e.g. nobody scored): no crown, no fanfare
-      for (const r of ranking) slots.get(r).slot.classList.add('show');
+      for (const r of ranking) reveal1(r);
       winnerText.textContent = t('podium.noWinner');
       winnerText.classList.add('pop-in');
       audio.sad?.();
@@ -95,7 +104,7 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
     await sleep(1900);
     if (!alive) return;
     const winners = ranking.filter((r) => r.rank === 1);
-    for (const w of winners) slots.get(w).slot.classList.add('show');
+    for (const w of winners) reveal1(w);
     const bestTeam = view.teams?.length ? [...view.teams].sort((a, b) => b.score - a.score) : null;
     if (bestTeam && bestTeam[0].score !== bestTeam[1]?.score) {
       winnerText.textContent = t('podium.teamWins', { name: bestTeam[0].name });

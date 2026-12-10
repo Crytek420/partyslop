@@ -2,10 +2,12 @@
   "name": "Dummkopf",
   "tagline": "Wer zuletzt Karten hat, ist der Dummkopf!",
   "settings": {
+    "schieben": "Schieben erlaubt",
     "cheating": "Schummeln erlaubt",
     "actionTime": "Zeit pro Zug"
   },
   "intro": {
+    "schieben": "Schieben erlaubt: Solange noch nichts geschlagen ist, darf der Verteidiger eine Karte mit demselben Wert dazulegen – dann muss der Nächste alles abwehren.",
     "rule1": "36 Karten (6 bis Ass), jeder hat 6 auf der Hand. Trumpf ist die Farbe der untersten Karte.",
     "rule2": "Der Angreifer spielt eine Karte aus, der Nächste verteidigt: höhere Karte derselben Farbe oder Trumpf.",
     "rule3": "Alle anderen dürfen Karten mit Werten nachlegen, die schon auf dem Tisch liegen. Wer nicht schlagen kann, muss alles nehmen.",
@@ -24,6 +26,7 @@
   "passed": "fertig",
   "out": "{n}. raus",
   "ev": {
+    "transfer": "{name} schiebt weiter an {to}!",
     "take": "{name} nimmt die Karten",
     "took": "{name} hat {n} Karten aufgenommen",
     "beaten": "{name} hat alles abgewehrt!",
@@ -40,6 +43,8 @@
     "out": "{n}. raus"
   },
   "player": {
+    "transfer": "Schieben",
+    "defendOrPush": "Verteidige – oder schieb mit einer gleichen Karte weiter (auf den freien Tisch ziehen).",
     "yourTurnAttack": "Du greifst an! Zieh eine Karte auf den Tisch.",
     "throwIn": "Leg nach (Karte auf den Tisch ziehen) oder drück „Fertig“.",
     "defend": "Verteidige: Zieh eine Karte auf die Karte im Tisch.",
@@ -54,6 +59,7 @@
     "youAreDurak": "Du bist der Dummkopf!",
     "pickCard": "Wähle zuerst eine Karte aus deiner Hand.",
     "errors": {
+      "cant_transfer": "Schieben geht hier nicht.",
       "illegal": "Diese Karte geht hier nicht.",
       "table_full": "Der Tisch ist voll.",
       "not_your_turn": "Der Angreifer muss anfangen.",

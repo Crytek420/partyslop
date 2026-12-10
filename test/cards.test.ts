@@ -93,6 +93,81 @@ test('durak: take, throw in while taking, refill order', () => {
   assert.equal(g.attacker, 'b', 'after taking the defender is skipped');
 });
 
+/** A full 36-card deck that deals the given hands round-robin and has `trump` at the bottom. */
+function deckForAll(hands: string[][], trump: string) {
+  const used = new Set([...hands.flat(), trump]);
+  const rest = createDeck({ minRank: 6 }).filter((c) => !used.has(c));
+  const deal: string[] = [];
+  for (let i = 0; i < 6; i++) for (const h of hands) deal.push(h[i]);
+  return [...deal, ...rest, trump];
+}
+
+test('durak: schieben (pushing the attack on)', () => {
+  const A = ['6D', '7H', '8C', '9C', '10C', '11C'];
+  const B = ['7S', '7C', '8S', '9S', '10S', '11S'];
+  const C = ['6C', '12C', '13C', '14C', '12S', '13S'];
+  const deck = deckForAll([A, B, C], '14D');
+
+  const off = new DurakEngine(['a', 'b', 'c'], { deck });
+  off.attack('a', ['7H']);
+  assert.deepEqual(off.transferCards('b'), [], 'not without the setting');
+  assert.equal(off.transfer('b', '7S').error, 'no_schieben');
+
+  const g = new DurakEngine(['a', 'b', 'c'], { deck, schieben: true });
+  assert.equal(g.attacker, 'a', 'lowest trump starts');
+  assert.deepEqual(g.transferCards('b'), [], 'nothing on the table yet');
+  assert.ok(g.attack('a', ['7H']).ok);
+  assert.deepEqual(g.transferCards('b'), ['7S', '7C']);
+  assert.deepEqual(g.legalCards('b'), ['7S', '7C'], 'pushing counts as a legal card');
+  assert.equal(g.transfer('a', '7S').error, 'not_defender');
+  assert.equal(g.transfer('b', '8S').error, 'cant_transfer', 'other rank');
+  const r = g.transfer('b', '7S');
+  assert.ok(r.ok);
+  assert.deepEqual(r.ev, [{ e: 'transfer', pid: 'b', card: '7S', to: 'c' }]);
+  assert.equal(g.attacker, 'b', 'the pusher becomes the attacker');
+  assert.equal(g.defender, 'c');
+  assert.deepEqual(g.table.map((t) => t.a), ['7H', '7S'], 'the cards stay on the table');
+  assert.equal(g.limit, 6);
+  // b pushes again around the table (c has no 7): a may throw in, b too (same rank)
+  assert.deepEqual(g.transferCards('c'), []);
+  assert.deepEqual(g.legalCards('b'), ['7C']);
+  assert.ok(g.attack('b', ['7C']).ok);
+  // c can't beat the hearts → takes everything
+  assert.ok(g.take('c').ok);
+  assert.ok(g.pass('a').ok);
+  assert.ok(g.pass('b').ok);
+  assert.ok(g.boutDone());
+  const end = g.endBout();
+  assert.equal(end.ev![0].e, 'took');
+  assert.equal(g.hand('c').length, 9);
+  assert.equal(g.attacker, 'a', 'after c took, the next one after c attacks');
+});
+
+test('durak: schieben only before anything is beaten and if the next one can hold it', () => {
+  const A = ['6D', '7H', '8C', '9C', '10C', '11C'];
+  const B = ['7S', '8H', '8S', '9S', '10S', '11S'];
+  const C = ['6C', '12C', '13C', '14C', '12S', '13S'];
+  const g = new DurakEngine(['a', 'b', 'c'], { deck: deckForAll([A, B, C], '14D'), schieben: true });
+  g.attack('a', ['7H']);
+  assert.ok(g.defend('b', 0, '8H').ok);
+  assert.deepEqual(g.transferCards('b'), [], 'already beaten one');
+
+  const h = new DurakEngine(['a', 'b', 'c'], { deck: deckForAll([A, B, C], '14D'), schieben: true });
+  h.attack('a', ['7H']);
+  h.hand('c').splice(1); // c only holds one card: two cards on the table would be too many
+  assert.deepEqual(h.transferCards('b'), []);
+  assert.equal(h.transfer('b', '7S').error, 'cant_transfer');
+
+  // two players: pushing goes back to the attacker
+  const P = ['6D', '7H', '8C', '9C', '10C', '11C'];
+  const Q = ['7S', '8H', '8S', '9S', '10S', '11S'];
+  const two = new DurakEngine(['p', 'q'], { deck: deckFor(P, Q, '14D'), schieben: true });
+  two.attack('p', ['7H']);
+  assert.ok(two.transfer('q', '7S').ok);
+  assert.equal(two.attacker, 'q');
+  assert.equal(two.defender, 'p');
+});
+
 test('durak: cheating, accusations and penalties', () => {
   const A = ['6H', '7H', '8H', '9C', '10C', '11S'];
   const B = ['7C', '12H', '6C', '13D', '14H', '8S'];

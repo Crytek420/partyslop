@@ -23,13 +23,13 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
   constructor(ctx: Durak['ctx'], s: DurakSettings) {
     super(ctx, s);
     this.seats = shuffle(ctx.participants());
-    this.g = new DurakEngine(this.seats, { deck: shuffledDeck({ minRank: 6 }), cheating: s.cheating });
+    this.g = new DurakEngine(this.seats, { deck: shuffledDeck({ minRank: 6 }), cheating: s.cheating, schieben: !!s.schieben });
     this.stats = new Map(this.seats.map((p) => [p, { away: 0, caught: 0, beatenInBout: 0 }]));
   }
 
   override start() {
     this.phase = 'intro';
-    const info = { cheating: this.s.cheating, trumpCard: this.g.trumpCard, players: this.seats.length };
+    const info = { cheating: this.s.cheating, schieben: !!this.s.schieben, trumpCard: this.g.trumpCard, players: this.seats.length };
     this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, ...info });
     this.ctx.allPlayers((pid) => ({ screen: 'intro', key: 'intro', ...info, hand: this.g.sorted(pid) }));
     this.after(INTRO_MS, () => {
@@ -117,6 +117,7 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
     const say = (kind: string, what: string, weight: number) => this.ctx.moderate({ kind, what, weight, stale });
     if (ev.e === 'caught') say('caught', `${this.pname(ev.by)} hat ${this.pname(ev.pid)} beim Schummeln erwischt – Strafkarten!`, 0.8);
     else if (ev.e === 'got_away') say('cheat', `${ev.cheats.map((c) => this.pname(c.pid)).join(' und ')} hat geschummelt und ist damit durchgekommen.`, 0.5);
+    else if (ev.e === 'transfer' && this.g.table.length >= 3) say('transfer', `${this.pname(ev.pid)} schiebt ${this.g.table.length} Karten weiter an ${this.pname(ev.to)}.`, 0.4);
     else if (ev.e === 'took' && ev.n >= 4) say('took', `${this.pname(ev.pid)} konnte nicht abwehren und muss ${ev.n} Karten aufnehmen.`, 0.45);
     else if (ev.e === 'out') say('out', `${ev.pids.map((p) => this.pname(p)).join(' und ')} ${ev.pids.length > 1 ? 'haben' : 'hat'} keine Karten mehr und ${ev.pids.length > 1 ? 'sind' : 'ist'} raus – in Sicherheit.`, 0.5);
   }
@@ -152,6 +153,7 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
       limit: g.limit,
       bout: g.bout,
       cheating: this.s.cheating,
+      schieben: !!this.s.schieben,
       endsAt: this.endsAt,
       closing: g.boutDone(),
     };
@@ -169,6 +171,7 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
         hand: g.sorted(pid),
         legal: g.legalCards(pid),
         canTake: pid === g.defender && !g.taking && g.table.length > 0 && !g.over,
+        transfer: g.transferCards(pid),
         canPass: isAtt && g.table.length > 0 && !g.passed.has(pid),
         canAttack: isAtt && g.roomForAttack() && (g.table.length > 0 || pid === g.attacker),
         canAccuse: this.s.cheating && g.table.length > 0 && !g.isOut(pid),
@@ -185,6 +188,7 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
     switch (msg.a) {
       case 'attack': r = g.attack(pid, Array.isArray(msg.cards) ? msg.cards.map(String).slice(0, 6) : []); break;
       case 'defend': r = g.defend(pid, Number(msg.i), String(msg.card)); break;
+      case 'transfer': r = g.transfer(pid, String(msg.card)); break;
       case 'take': r = g.take(pid); break;
       case 'pass': r = g.pass(pid); break;
       case 'accuse': r = g.accuse(pid); break;
@@ -229,6 +233,7 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
       rank: r.rank,
       score: n - r.rank,
       label: r.pid === g.durak ? ctx.t('durak.label.durak') : ctx.t('durak.label.out', { n: r.rank }),
+      ...(r.pid === g.durak ? { hat: 'clown' as const } : {}),
     }))));
   }
 }
@@ -249,6 +254,7 @@ const durak: GameDef<DurakSettings, DurakTypes> = {
 
   async settingsSchema() {
     return [
+      { key: 'schieben', type: 'bool', default: false },
       { key: 'cheating', type: 'bool', default: false },
       { key: 'actionTime', type: 'number', min: 10, max: 90, step: 5, default: 30, unit: 's' },
     ];

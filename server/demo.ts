@@ -30,7 +30,7 @@ export const DEMO_SETTINGS: Record<string, Settings> = {
   geo: { rounds: 3, guessTime: 10, mode: 'name' },
   draw: { rounds: 1, drawTime: 30, choices: 3, hints: 2 },
   taboo: { rounds: 1, turnTime: 30, skipPenalty: false },
-  durak: { cheating: true, actionTime: 10 },
+  durak: { cheating: true, schieben: true, actionTime: 10 },
   quip: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
   salad: { rounds: 1, writeTime: 30, buildTime: 45, voteTime: 10, finalRound: false },
   rap: { rounds: 1, wordTime: 20, writeTime: 45, voteTime: 10, voice: false },

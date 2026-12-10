@@ -2,10 +2,12 @@
   "name": "Durak",
   "tagline": "Whoever still has cards at the end is the fool!",
   "settings": {
+    "schieben": "Pushing on allowed",
     "cheating": "Cheating allowed",
     "actionTime": "Time per move"
   },
   "intro": {
+    "schieben": "Pushing on: while nothing is beaten yet, the defender may add a card of the same rank – then the next player has to defend everything.",
     "rule1": "36 cards (6 to ace), everyone holds 6. Trump is the suit of the bottom card.",
     "rule2": "The attacker plays a card, the next player defends: a higher card of the same suit or a trump.",
     "rule3": "Everyone else may throw in cards whose ranks are already on the table. Whoever can't beat them must take everything.",
@@ -24,6 +26,7 @@
   "passed": "done",
   "out": "out {n}.",
   "ev": {
+    "transfer": "{name} pushes it on to {to}!",
     "take": "{name} takes the cards",
     "took": "{name} picked up {n} cards",
     "beaten": "{name} fended off everything!",
@@ -40,6 +43,8 @@
     "out": "out {n}."
   },
   "player": {
+    "transfer": "Push on",
+    "defendOrPush": "Defend – or push it on with a card of the same rank (drag it onto the free table).",
     "yourTurnAttack": "You attack! Drag a card onto the table.",
     "throwIn": "Throw in (drag a card onto the table) or press “Done”.",
     "defend": "Defend: drag a card onto the card on the table.",
@@ -54,6 +59,7 @@
     "youAreDurak": "You're the fool!",
     "pickCard": "Pick a card from your hand first.",
     "errors": {
+      "cant_transfer": "You can't push this on.",
       "illegal": "That card doesn't work here.",
       "table_full": "The table is full.",
       "not_your_turn": "The attacker has to start.",

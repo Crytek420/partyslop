@@ -1,4 +1,4 @@
-/** Dummkopf (Durak, throw-in variant) – optionally with cheating ("Schummeln"). */
+/** Dummkopf (Durak, throw-in variant) – optionally with pushing on ("Schieben") and cheating ("Schummeln"). */
 
 /** A card: "<rank><suit>", e.g. "10H", "14S" (Ass). */
 export type Card = string;
@@ -11,6 +11,8 @@ export function beats(a: Card, d: Card, trump: string): boolean {
 
 export interface DurakSettings {
   cheating: boolean;
+  /** "Schieben": the defender may pass the attack on with a card of the same rank */
+  schieben: boolean;
   actionTime: number;
 }
 
@@ -22,6 +24,8 @@ export type DurakEvent =
   | { e: 'attack'; pid: string; cards: Card[] }
   | { e: 'defend'; pid: string; card: Card; on: Card }
   | { e: 'take'; pid: string }
+  /** pid pushed the attack on to `to` with `card` ("Schieben") */
+  | { e: 'transfer'; pid: string; card: Card; to: string }
   | { e: 'pass'; pid: string }
   | { e: 'caught'; pid: string; by: string; info: CheatInfo | null; penalty: number }
   | { e: 'false_alarm'; pid: string; penalty: number }
@@ -64,6 +68,7 @@ export interface DurakTable {
   limit: number;
   bout: number;
   cheating: boolean;
+  schieben: boolean;
   endsAt: number;
   closing: boolean;
 }
@@ -80,6 +85,7 @@ interface Intro {
   screen: 'intro';
   key: string;
   cheating: boolean;
+  schieben: boolean;
   trumpCard: Card;
   players: number;
 }
@@ -94,6 +100,8 @@ export type DurakPlayerView =
       /** cards that may be played now */
       legal: Card[];
       canTake: boolean;
+      /** cards the defender can push the attack on with ("Schieben") */
+      transfer: Card[];
       canPass: boolean;
       canAttack: boolean;
       canAccuse: boolean;
@@ -103,6 +111,7 @@ export type DurakPlayerView =
 export type DurakMsg =
   | { a: 'attack'; cards: Card[] }
   | { a: 'defend'; i: number; card: Card }
+  | { a: 'transfer'; card: Card }
   | { a: 'take' }
   | { a: 'pass' }
   | { a: 'accuse' };

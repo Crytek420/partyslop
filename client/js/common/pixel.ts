@@ -23,6 +23,8 @@ export interface Look {
 export type LiveEl = HTMLElement & {
   ppSetPlayer?: (p: Look) => void;
   ppPose?: (p: Pose | null) => void;
+  /** changes the resting pose (shown again once an emote reaction is over) */
+  ppBase?: (p: Pose) => void;
 };
 
 export type { Pose };
@@ -1080,6 +1082,11 @@ export function faceEl(player: Look | null | undefined, size = 40, cls = '', pos
     canvas.dataset.pid = player.id;
     canvas.ppPose = (p) => draw(p || pose);
   }
+  canvas.ppBase = (p) => {
+    if (p === pose) return;
+    pose = p;
+    if (!canvas.dataset.reacting) draw(p);
+  };
   return canvas;
 }
 
@@ -1142,22 +1149,65 @@ const CROWN = [
 ];
 const CROWN_COLORS: Record<string, string> = { o: '#fff6b0', y: '#ffd23f', d: '#c8861a', r: '#ff3355', b: '#3ea0ff', g: '#45d06a' };
 
-export function crownEl(scale = 6): HTMLCanvasElement {
-  const c = h('canvas.px.crown');
-  const w = CROWN[0].length + 2;
-  const hh = CROWN.length + 2;
+/** A small piece of pixel art with a 1-pixel outline, `scale` CSS pixels per pixel. */
+function artEl(rows: string[], colors: Record<string, string>, cls: string, scale: number): HTMLCanvasElement {
+  const c = h(`canvas.px.${cls}`);
+  const w = rows[0].length + 2;
+  const hh = rows.length + 2;
   c.width = w;
   c.height = hh;
   const ctx = c.getContext('2d')!;
-  CROWN.forEach((row, y) => [...row].forEach((ch, x) => {
+  rows.forEach((row, y) => [...row].forEach((ch, x) => {
     if (ch === '.') return;
-    ctx.fillStyle = CROWN_COLORS[ch];
+    ctx.fillStyle = colors[ch];
     ctx.fillRect(x + 1, y + 1, 1, 1);
   }));
   outline(ctx, w, hh);
   c.style.width = `${w * scale}px`;
   c.style.height = `${hh * scale}px`;
   return c;
+}
+
+export function crownEl(scale = 6): HTMLCanvasElement {
+  return artEl(CROWN, CROWN_COLORS, 'crown', scale);
+}
+
+// ------------------------------------------------------------------ clown hat
+
+/** The loser's hat (e.g. the Dummkopf): a dotted cone with a pom-pom and a ruff. */
+const CLOWN_HAT = [
+  '......www......',
+  '.....wwwww.....',
+  '......www......',
+  '.......r.......',
+  '......rrr......',
+  '......ryr......',
+  '.....rryrr.....',
+  '.....rrrrr.....',
+  '....rbbrrrr....',
+  '....rbbrrrr....',
+  '...rrrrrrggr...',
+  '...rrrrrrggr...',
+  '..ryyrrrrrrrr..',
+  '..ryyrrrrrrrr..',
+  '.wwpwwpwwpwwpw.',
+  'wpwwpwwpwwpwwpw',
+];
+const CLOWN_COLORS: Record<string, string> = { w: '#fbf8ff', r: '#e8323c', y: '#ffd23f', b: '#3ea0ff', g: '#45d06a', p: '#ff4f9a' };
+/** Height of the clown hat incl. outline (pixels). */
+export const CLOWN_HAT_H = CLOWN_HAT.length + 2;
+
+export function clownHatEl(scale = 6): HTMLCanvasElement {
+  return artEl(CLOWN_HAT, CLOWN_COLORS, 'clown-hat', scale);
+}
+
+/** Puts the clown hat on a full-body avatar (avatarEl) drawn at `scale`. */
+export function wearClownHat(av: HTMLElement, scale: number): HTMLCanvasElement {
+  const hat = clownHatEl(scale);
+  // the ruff overlaps the top of the head by 4 pixels
+  hat.style.top = `${(HEAD_Y - CLOWN_HAT_H + 4) * scale}px`;
+  (av.querySelector('.avatar-body') || av).append(hat);
+  return hat;
 }
 
 // ------------------------------------------------------------------ emoji

@@ -29,6 +29,10 @@ export { beats };
  * Whoever has no cards left once the deck is empty is out; the last one holding cards is the
  * Dummkopf.
  *
+ * With `schieben` on, a defender who hasn't beaten anything yet may push the attack on: they lay
+ * a card of the same rank as all attack cards, become the attacker, and the next player has to
+ * defend all of them (only if that player holds enough cards). Pushing can't be faked.
+ *
  * With `cheating` on, illegal moves are allowed but recorded; other players can call
  * "Schummel!" until the bout ends. A caught cheat is undone and the cheater draws a penalty
  * card; a false accusation costs the accuser a penalty card.
@@ -38,6 +42,7 @@ export { beats };
 export class DurakEngine {
   seats: string[];
   cheating: boolean;
+  schieben: boolean;
   deck: Card[];
   trumpCard: Card;
   trump: string;
@@ -58,9 +63,10 @@ export class DurakEngine {
   /** max attack cards in this bout */
   limit = 0;
 
-  constructor(seats: string[], { deck, cheating = false }: { deck: Card[]; cheating?: boolean }) {
+  constructor(seats: string[], { deck, cheating = false, schieben = false }: { deck: Card[]; cheating?: boolean; schieben?: boolean }) {
     this.seats = [...seats];
     this.cheating = cheating;
+    this.schieben = schieben;
     this.deck = [...deck];
     this.trumpCard = this.deck[this.deck.length - 1];
     this.trump = suitOf(this.trumpCard);
@@ -134,13 +140,29 @@ export class DurakEngine {
     this.cheats.close();
   }
 
+  /**
+   * Cards the defender can push the attack on with ("Schieben"): only while nothing is beaten,
+   * all attack cards share one rank, and the next player can hold all cards on the table.
+   */
+  transferCards(p: string): Card[] {
+    if (!this.schieben || this.over || p !== this.defender || this.taking || !this.table.length) return [];
+    if (this.table.some((t) => t.d)) return [];
+    const rank = rankOf(this.table[0].a);
+    if (this.table.some((t) => rankOf(t.a) !== rank)) return [];
+    const next = this.nextActive(p);
+    const n = this.table.length + 1;
+    if (n > HAND_SIZE || this.hand(next).length < n) return [];
+    return this.hand(p).filter((c) => rankOf(c) === rank);
+  }
+
   /** Cards of p that can legally be played right now (for the phone UI). */
   legalCards(p: string): Card[] {
     if (this.over) return [];
     const h = this.hand(p);
     if (p === this.defender) {
       if (this.taking) return [];
-      return h.filter((c) => this.open().some((t) => beats(t.a, c, this.trump)));
+      const push = new Set(this.transferCards(p));
+      return h.filter((c) => push.has(c) || this.open().some((t) => beats(t.a, c, this.trump)));
     }
     if (!this.attackers().includes(p) || !this.roomForAttack()) return [];
     if (!this.table.length) return p === this.attacker ? h : [];
@@ -223,6 +245,23 @@ export class DurakEngine {
     }
     this.passed = new Set();
     return ok([{ e: 'defend', pid: p, card, on: t.a }]);
+  }
+
+  /** "Schieben": the defender lays `card` (same rank) and the next player has to defend everything. */
+  transfer(p: string, card: Card): MoveResult {
+    if (this.over) return fail('over');
+    if (!this.schieben) return fail('no_schieben');
+    if (p !== this.defender) return fail('not_defender');
+    if (this.taking) return fail('taking');
+    if (!this.hand(p).includes(card)) return fail('not_in_hand');
+    if (!this.transferCards(p).includes(card)) return fail('cant_transfer');
+    takeFromHand(this.hand(p), [card]);
+    this.table.push({ a: card, by: p, d: null });
+    this.attacker = p;
+    this.defender = this.nextActive(p);
+    this.limit = Math.min(HAND_SIZE, this.hand(this.defender).length);
+    this.passed = new Set();
+    return ok([{ e: 'transfer', pid: p, card, to: this.defender }]);
   }
 
   take(p: string): MoveResult {

@@ -1415,7 +1415,7 @@ export class Room {
     this.hostView = {
       screen: 'podium',
       gameId: def.id,
-      ranking: sorted.map(({ id, score, rank, pose, label }) => ({ id, score, rank, pose, label })),
+      ranking: sorted.map(({ id, score, rank, pose, label, hat }) => ({ id, score, rank, pose, label, ...(hat ? { hat } : {}) })),
       noWinner: allTied,
       teams: extra.teams ? extra.teams.map((tm) => ({ ...tm, name: this.teamName(tm.id), color: TEAM_COLORS[tm.id] })) : null,
     };

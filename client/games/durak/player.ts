@@ -25,6 +25,7 @@ export function mount(root: HTMLElement, api: Api) {
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
   const rules = [2, 3, 4].map((n) => t(`durak.intro.rule${n}`));
+  if (d.schieben) rules.push(t('durak.intro.schieben'));
   if (d.cheating) rules.push(t('durak.intro.cheat'));
   const r = playerIntro(root, api, { game: 'durak', rules });
   root.querySelector('.p-center')?.append(handEl(d.hand, { w: '46px' }));
@@ -52,7 +53,11 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
   const canPlay = (x: V<'table'>) => (me === x.defender ? !x.taking && openPairs(x).length > 0 : x.canAttack);
   const verdict = (ok: boolean): DropVerdict => (ok ? true : cur.cheating ? 'warn' : false);
 
-  // drag & drop: hand → table (attack) or hand → an open attack card (defend); tapping still works
+  /** Defender: may this card push the attack on ("Schieben")? */
+  const canPush = (x: V<'table'>, c: Card) => me === x.defender && x.transfer.includes(c);
+
+  // drag & drop: hand → table (attack) or hand → an open attack card (defend); the defender pushes
+  // on by dropping a card of the same rank onto the free table; tapping still works
   const drag = cardDrag(root, {
     vibrate,
     canDrag: () => canPlay(cur),
@@ -63,6 +68,7 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
       if (!canPlay(x)) return false;
       if (me !== x.defender) return zone === 'table' && verdict(cards.every((c) => x.legal.includes(c)));
       if (cards.length !== 1) return false;
+      if (zone === 'table' && canPush(x, cards[0])) return true;
       const open = openPairs(x);
       // dropped anywhere on the table: fine if only one attack is open
       const i = zone === 'table' ? (open.length === 1 ? open[0] : -1) : zone.startsWith('pair:') ? Number(zone.slice(5)) : -1;
@@ -71,6 +77,7 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
     onDrop({ zone, cards }) {
       const x = cur;
       if (me !== x.defender) send({ a: 'attack', cards });
+      else if (zone === 'table' && canPush(x, cards[0])) send({ a: 'transfer', card: cards[0] });
       else send({ a: 'defend', i: zone === 'table' ? openPairs(x)[0] : Number(zone.slice(5)), card: cards[0] });
       selected.clear();
       draw(cur);
@@ -121,7 +128,7 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
     // what to do?
     let msg = '';
     if (mineSeat?.out) msg = t('durak.player.out', { n: mineSeat.out });
-    else if (isDef) msg = x.taking ? t('durak.player.taking') : x.table.length ? t('durak.player.defend') : t('durak.player.wait');
+    else if (isDef) msg = x.taking ? t('durak.player.taking') : x.transfer.length ? t('durak.player.defendOrPush') : x.table.length ? t('durak.player.defend') : t('durak.player.wait');
     else if (me === x.attacker && !x.table.length) msg = t('durak.player.yourTurnAttack');
     else if (x.canAttack || x.canPass) msg = t('durak.player.throwIn');
     status.className = 'dkp-status';
@@ -147,7 +154,13 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
     }
     if (isDef && sel.length && !x.taking) {
       const open = openPairs(x);
-      if (open.length === 1) btns.append(h(`button.btn${legal.has(sel[0]) ? '.yellow' : '.red'}`, { onclick: () => defendAt(open[0]) }, api.emojiImg(legal.has(sel[0]) ? '🛡️' : '🤫', 16, 'inline'), ' ', cardEl(sel[0], { w: '22px' })));
+      if (open.length === 1) {
+        const ok = beats(x.table[open[0]].a, sel[0], x.trump);
+        if (ok || x.cheating) btns.append(h(`button.btn${ok ? '.yellow' : '.red'}`, { onclick: () => defendAt(open[0]) }, api.emojiImg(ok ? '🛡️' : '🤫', 16, 'inline'), ' ', cardEl(sel[0], { w: '22px' })));
+      }
+      if (canPush(x, sel[0])) {
+        btns.append(h('button.btn', { onclick: () => { send({ a: 'transfer', card: sel[0] }); selected.clear(); } }, api.emojiImg('➡️', 16, 'inline'), ' ', t('durak.player.transfer'), ' ', cardEl(sel[0], { w: '22px' })));
+      }
     }
     if (x.canTake) btns.append(h('button.btn.cyan', { onclick: () => send({ a: 'take' }) }, t('durak.player.take')));
     if (x.canPass) btns.append(h('button.btn.green', { onclick: () => send({ a: 'pass' }) }, t('durak.player.pass')));

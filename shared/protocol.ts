@@ -357,7 +357,12 @@ export interface RankingInput {
   rank?: number;
   /** score text, e.g. "1.200 Chips" */
   label?: string;
+  /** a hat the avatar wears on the podium (e.g. the Dummkopf's clown hat) */
+  hat?: PodiumHat;
 }
+
+/** Hats a game can put on a player for the podium. */
+export type PodiumHat = 'clown';
 
 export interface RankEntry {
   id: string;
@@ -365,6 +370,7 @@ export interface RankEntry {
   rank: number;
   pose: Pose;
   label?: string;
+  hat?: PodiumHat;
 }
 
 export interface TeamResult extends TeamRef {
