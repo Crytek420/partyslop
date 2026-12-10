@@ -9,6 +9,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { BUILTIN_ITEMS, SLOTS, FACE_EMOTIONS, ITEM_PRICE, RARE_PRICE, TIERS, TIER_PRICE, isAnimated } from '../shared/items.ts';
 import { tvFavicon, tvFrame, tvSvg, TV_FRAMES, TV_PALETTE } from '../shared/tvbuddy.ts';
+import { socialPreviewSvg, SVG_FILE } from '../scripts/social-preview.ts';
 import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from '../server/emotes.ts';
 
 let srv;
@@ -256,6 +257,10 @@ test('web app manifest: linked from the pages, served, icons exist', async () =>
     const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
     assert.equal(`${meta.width}x${meta.height}`, icon.sizes, icon.src);
   }
+});
+
+test('social preview: docs/partyslop.svg is up to date (branding, tagline, game count)', () => {
+  assert.equal(fs.readFileSync(SVG_FILE, 'utf8'), socialPreviewSvg(), 'stale docs/partyslop.svg: run node scripts/social-preview.ts');
 });
 
 test('TV buddy logo: favicon.svg is up to date, every frame uses the palette', () => {
