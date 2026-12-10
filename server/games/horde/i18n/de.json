@@ -1,0 +1,101 @@
+{
+  "name": "Hordenalarm",
+  "tagline": "Rücken an Rücken gegen die Zombiewellen!",
+  "label": "{n} Punkte",
+  "settings": {
+    "waves": "Wellen bis zum Sieg (0 = endlos)",
+    "map": "Karte",
+    "difficulty": "Schwierigkeit",
+    "how": "Handy quer halten: der linke Stick läuft, der rechte zielt und schießt, der Knopf in der Mitte wechselt die Waffe. Am Computer: WASD laufen, Pfeiltasten schießen, Q/E wechseln. Schau auf den Fernseher!"
+  },
+  "map": {
+    "random": "Zufällig",
+    "halle": "Lagerhalle",
+    "kreuzung": "Kreuzung",
+    "labor": "Labor"
+  },
+  "difficulty": {
+    "easy": "Leicht",
+    "normal": "Normal",
+    "hard": "Schwer"
+  },
+  "weapon": {
+    "pistol": "Pistole",
+    "smg": "MP",
+    "shotgun": "Schrotflinte",
+    "rifle": "Gewehr",
+    "launcher": "Granatwerfer"
+  },
+  "pickup": {
+    "med": "+ Leben",
+    "ammo": "+ Munition"
+  },
+  "intro": {
+    "rule1": "Zusammen gegen Zombiewellen: der linke Stick läuft, der rechte zielt und schießt.",
+    "rule2": "Jeder Treffer gibt Erfahrung. Mit jedem Level hast du mehr Leben und machst mehr Schaden.",
+    "rule3": "Neue Level schalten neue Waffen frei (Knopf in der Mitte wechselt):",
+    "rule4": "Liegt jemand am Boden, stell dich daneben, um ihn aufzuheben. Jede fünfte Welle kommt ein Boss!",
+    "level": "ab Level {n}",
+    "waves": "{n} Wellen",
+    "endless": "Endlos"
+  },
+  "board": {
+    "ready": "Macht euch bereit!",
+    "wave": "Welle {n}/{total}",
+    "waveEndless": "Welle {n}",
+    "waveStart": "Welle {n}",
+    "bossWave": "Boss-Welle {n}!",
+    "bossHint": "Weicht seinem Ansturm aus, wenn er rot blinkt!",
+    "boss": "FLEISCHBERG",
+    "bossDown": "Boss besiegt!",
+    "clear": "Welle {n} geschafft!",
+    "next": "Nächste Welle in {s} s",
+    "level": "Lv {n}",
+    "levelUp": "Level {n}!",
+    "unlock": "Neu: {w}",
+    "down": "{name} liegt am Boden!",
+    "revived": "Wieder auf den Beinen!",
+    "won": "Überlebt! 🏆",
+    "lost": "Überrannt in Welle {n}!"
+  },
+  "player": {
+    "move": "Laufen",
+    "aim": "Zielen & Schießen",
+    "swap": "Waffe wechseln",
+    "pad": "Halte dein Handy quer: links laufen, rechts zielen und schießen.",
+    "keys": "Tastatur: WASD laufen · Pfeiltasten schießen · Q/E Waffe wechseln",
+    "down": "Du liegst am Boden! Ein Mitspieler muss sich neben dich stellen.",
+    "downToast": "Erwischt! Warte auf Hilfe …",
+    "revived": "Du bist wieder dabei!",
+    "break": "Durchatmen – gleich kommt die nächste Welle.",
+    "level": "Level {n}!",
+    "levelUnlock": "Level {n}! Neue Waffe: {w}",
+    "won": "Geschafft – ihr habt überlebt! 🏆",
+    "lost": "Überrannt in Welle {n} – schau auf den Fernseher!"
+  },
+  "stats": {
+    "played": "Hordenalarm gespielt",
+    "won": "Hordenalarm gewonnen",
+    "kills": "Zombies erledigt",
+    "bosses": "Bosse besiegt",
+    "bestWave": "Beste Welle"
+  },
+  "ach": {
+    "boss": {
+      "name": "Bossbezwinger",
+      "desc": "Beim Sieg über einen Boss-Zombie noch gestanden."
+    },
+    "wave10": {
+      "name": "Durchhalter",
+      "desc": "Welle 10 überlebt."
+    },
+    "medic": {
+      "name": "Sanitäter",
+      "desc": "Drei Mitspieler in einem Spiel wieder auf die Beine geholt."
+    },
+    "untouched": {
+      "name": "Unberührbar",
+      "desc": "Ab Welle 5 eine ganze Welle ohne einen einzigen Biss überstanden."
+    }
+  }
+}
