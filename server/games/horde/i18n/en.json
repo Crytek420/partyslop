@@ -1,0 +1,101 @@
+{
+  "name": "Horde Alert",
+  "tagline": "Back to back against the zombie waves!",
+  "label": "{n} points",
+  "settings": {
+    "waves": "Waves to win (0 = endless)",
+    "map": "Map",
+    "difficulty": "Difficulty",
+    "how": "Hold your phone sideways: the left stick walks, the right one aims and shoots, the button in the middle switches weapons. On a computer: WASD walks, arrow keys shoot, Q/E switch. Watch the TV!"
+  },
+  "map": {
+    "random": "Random",
+    "halle": "Warehouse",
+    "kreuzung": "Crossroads",
+    "labor": "Lab"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "normal": "Normal",
+    "hard": "Hard"
+  },
+  "weapon": {
+    "pistol": "Pistol",
+    "smg": "SMG",
+    "shotgun": "Shotgun",
+    "rifle": "Rifle",
+    "launcher": "Grenade launcher"
+  },
+  "pickup": {
+    "med": "+ Health",
+    "ammo": "+ Ammo"
+  },
+  "intro": {
+    "rule1": "Together against waves of zombies: the left stick walks, the right one aims and shoots.",
+    "rule2": "Every kill gives XP. Every level gives you more health and more damage.",
+    "rule3": "New levels unlock new weapons (the button in the middle switches):",
+    "rule4": "Somebody down? Stand next to them to help them up. Every fifth wave brings a boss!",
+    "level": "from level {n}",
+    "waves": "{n} waves",
+    "endless": "Endless"
+  },
+  "board": {
+    "ready": "Get ready!",
+    "wave": "Wave {n}/{total}",
+    "waveEndless": "Wave {n}",
+    "waveStart": "Wave {n}",
+    "bossWave": "Boss wave {n}!",
+    "bossHint": "Dodge its charge when it flashes red!",
+    "boss": "MEAT MOUNTAIN",
+    "bossDown": "Boss down!",
+    "clear": "Wave {n} cleared!",
+    "next": "Next wave in {s} s",
+    "level": "Lv {n}",
+    "levelUp": "Level {n}!",
+    "unlock": "New: {w}",
+    "down": "{name} is down!",
+    "revived": "Back on their feet!",
+    "won": "Survived! 🏆",
+    "lost": "Overrun in wave {n}!"
+  },
+  "player": {
+    "move": "Walk",
+    "aim": "Aim & shoot",
+    "swap": "Switch weapon",
+    "pad": "Hold your phone sideways: walk on the left, aim and shoot on the right.",
+    "keys": "Keyboard: WASD walk · arrow keys shoot · Q/E switch weapon",
+    "down": "You're down! A teammate has to stand next to you.",
+    "downToast": "Got you! Wait for help …",
+    "revived": "You're back!",
+    "break": "Catch your breath – the next wave is coming.",
+    "level": "Level {n}!",
+    "levelUnlock": "Level {n}! New weapon: {w}",
+    "won": "You made it – you survived! 🏆",
+    "lost": "Overrun in wave {n} – watch the TV!"
+  },
+  "stats": {
+    "played": "Horde Alert played",
+    "won": "Horde Alert won",
+    "kills": "Zombies beaten",
+    "bosses": "Bosses beaten",
+    "bestWave": "Best wave"
+  },
+  "ach": {
+    "boss": {
+      "name": "Boss slayer",
+      "desc": "Still standing when a boss zombie went down."
+    },
+    "wave10": {
+      "name": "Stayer",
+      "desc": "Survived wave 10."
+    },
+    "medic": {
+      "name": "Medic",
+      "desc": "Helped three teammates up in one game."
+    },
+    "untouched": {
+      "name": "Untouchable",
+      "desc": "From wave 5 on, a whole wave without a single bite."
+    }
+  }
+}
