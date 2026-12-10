@@ -11,13 +11,15 @@ const int = (v: string | undefined, d: number) => (Number.isFinite(parseInt(v ??
 const channel: 'stable' | 'beta' = env.RELEASE_CHANNEL === 'stable' ? 'stable' : 'beta';
 
 /**
- * The running version: the release (APP_VERSION, set by CI for releases), otherwise the commit the
- * Docker image was built from (GIT_SHA, "beta-abc1234"), otherwise the package.json version of a
- * dev checkout.
+ * The running version: the release (APP_VERSION, set by CI for releases), otherwise the branch of a
+ * pull-request image (IMAGE_TAG, the Docker tag of the branch, e.g. "feat-xyz"), otherwise the
+ * commit the Docker image was built from (GIT_SHA, "beta-abc1234"), otherwise the package.json
+ * version of a dev checkout. Shown on the admin page and as the Discord bot's status.
  */
-function appVersion(): string {
-  if (env.APP_VERSION) return env.APP_VERSION;
-  if (env.GIT_SHA) return `${channel}-${env.GIT_SHA.slice(0, 7)}`;
+export function appVersion(e: Record<string, string | undefined> = env): string {
+  if (e.APP_VERSION) return e.APP_VERSION;
+  if (e.IMAGE_TAG) return e.IMAGE_TAG;
+  if (e.GIT_SHA) return `${e.RELEASE_CHANNEL === 'stable' ? 'stable' : 'beta'}-${e.GIT_SHA.slice(0, 7)}`;
   try {
     const pkg = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', 'package.json'), 'utf8'));
     return `${pkg.version}-dev`;

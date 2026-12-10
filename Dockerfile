@@ -22,10 +22,13 @@ FROM node:24-slim
 # shown on the admin page: the release (CI sets it for releases) or the commit the image was built from
 ARG APP_VERSION=""
 ARG GIT_SHA=""
+# the branch of a pull-request image (its Docker tag, e.g. "feat-xyz"); empty for :beta and releases
+ARG IMAGE_TAG=""
 # "stable" for releases (:latest) – hides the beta games unless BETA_GAMES=1; "beta" for :beta
 ARG RELEASE_CHANNEL=beta
 ENV APP_VERSION=$APP_VERSION \
     GIT_SHA=$GIT_SHA \
+    IMAGE_TAG=$IMAGE_TAG \
     RELEASE_CHANNEL=$RELEASE_CHANNEL
 
 ENV NODE_ENV=production \

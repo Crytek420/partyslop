@@ -1,5 +1,5 @@
 import {
-  AttachmentBuilder, Client, Events, GatewayIntentBits, InteractionContextType, MessageFlags, PermissionFlagsBits,
+  ActivityType, AttachmentBuilder, Client, Events, GatewayIntentBits, InteractionContextType, MessageFlags, PermissionFlagsBits,
   PermissionsBitField, SlashCommandBuilder, type ChatInputCommandInteraction, type Interaction,
   type MessageCreateOptions, type MessageEditOptions, type SendableChannels,
 } from 'discord.js';
@@ -28,6 +28,14 @@ export function inviteUrl(clientId: string): string {
 }
 
 /** The application id is the first part of the token (base64). */
+/**
+ * The bot's custom status: the running image version – "v0.4.0" for a release, "beta-abc1234" for
+ * :beta, the branch ("feat-xyz") for a pull-request image.
+ */
+export function statusText(version: string): string {
+  return /^\d+\.\d+\.\d+/.test(version) ? `v${version}` : version;
+}
+
 export function clientIdFromToken(token: string): string {
   try {
     const id = Buffer.from(token.split('.')[0] || '', 'base64').toString('utf8');
@@ -126,6 +134,8 @@ export function startDiscord(deps: Deps): DiscordService {
     user = c.user.tag;
     clientId = config.discord.clientId || c.application.id;
     log(`Eingeloggt als ${user} – einladen: ${inviteUrl(clientId)}`);
+    // shown under the bot's name in the member list (kept by discord.js across reconnects)
+    c.user.setPresence({ activities: [{ type: ActivityType.Custom, name: 'version', state: statusText(config.version) }] });
     if (!config.publicUrl) log('Hinweis: PUBLIC_URL fehlt – der Beitreten-Knopf führt auf die Adresse des TVs (meist nur im selben WLAN nutzbar).');
     try {
       await c.application.commands.set(commands.map((cmd) => cmd.toJSON()));

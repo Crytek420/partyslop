@@ -9,7 +9,8 @@ import sharp from 'sharp';
 import { buildCard, countComponents, escapeMd, joinLink, tvLink, type LobbySnapshot, type SnapPlayer } from '../server/discord/card.ts';
 import { renderRoster, rosterSize, imageName, woffToSfnt, TILE } from '../server/discord/roster.ts';
 import { LobbyPoster, type DiscordTransport, type OutMessage } from '../server/discord/bot.ts';
-import { clientIdFromToken, inviteUrl } from '../server/discord/index.ts';
+import { clientIdFromToken, inviteUrl, statusText } from '../server/discord/index.ts';
+import { appVersion } from '../server/config.ts';
 import { Room } from '../server/room.ts';
 import { startServer, adminReq, openHost, type TestServer } from './helpers.ts';
 import type { Deps, DiscordState } from '../server/types.ts';
@@ -454,4 +455,12 @@ test('PUBLIC_URL without scheme gets https://, invalid links never reach a Disco
   assert.doesNotMatch(json, /discord\.watch/);
   assert.match(json, /discord\.noLink code=ABCDE/);
   assert.match(texts(buildCard(snap(), t).components), /"style":5/);
+});
+
+test('status: the bot shows the image version – release, PR branch or beta commit', () => {
+  const sha = '0123456789abcdef';
+  assert.equal(statusText(appVersion({ APP_VERSION: '0.4.0', GIT_SHA: sha, RELEASE_CHANNEL: 'stable' })), 'v0.4.0');
+  assert.equal(statusText(appVersion({ IMAGE_TAG: 'feat-xyz', GIT_SHA: sha, RELEASE_CHANNEL: 'beta' })), 'feat-xyz');
+  assert.equal(statusText(appVersion({ GIT_SHA: sha, RELEASE_CHANNEL: 'beta' })), 'beta-0123456');
+  assert.match(statusText(appVersion({})), /^v\d+\.\d+\.\d+-dev$/);
 });

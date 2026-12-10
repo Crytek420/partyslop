@@ -14,7 +14,7 @@ listed in the [README](../README.md#environment-variables).
 | `PUBLIC_HTTPS_PORT` | `HTTPS_PORT` | HTTPS port as seen from the LAN when Docker maps it differently. |
 | `TLS_CERT` / `TLS_KEY` | – | Own certificate + key (PEM files). Without them a self-signed certificate is created once in `/data/tls`. |
 | `PLAYER_PORT` / `HOST_PORT` | `8080` / `8081` | Ports inside the container (app / admin page). |
-| `APP_VERSION` / `GIT_SHA` | set by CI | Shown on the admin page: the release (e.g. `0.1.0`), otherwise channel and commit of the image (`beta-abc1234`). |
+| `APP_VERSION` / `IMAGE_TAG` / `GIT_SHA` | set by CI | Shown on the admin page and as the Discord bot's status: the release (e.g. `0.1.0`, bot: `v0.1.0`), the branch of a pull-request image (`IMAGE_TAG`, e.g. `feat-xyz`), otherwise channel and commit of the image (`beta-abc1234`). |
 | `RELEASE_CHANNEL` | set by CI | `stable` in `:latest`/release images, `beta` in `:beta`. Decides whether beta games are offered. |
 | `BETA_GAMES` | `0` | `1` also offers the games still in testing (marked **BETA** in the game selection) on a release image; `0` hides them on `:beta`. |
 | `EMOTES` | `😂,❤️,🔥,…` | Comma-separated emoji list for the emote bar, optionally with an emotion (`😎=proud`), see [Emotes](shares/emotes.md). |

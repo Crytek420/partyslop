@@ -78,6 +78,7 @@ jobs:
           build-args: |
             RELEASE_CHANNEL=beta
             GIT_SHA=${{ github.event.pull_request.head.sha }}
+            IMAGE_TAG=${{ needs.tag.outputs.tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       # one comment per PR with the pull command (not repeated on later pushes)
