@@ -13,6 +13,33 @@ export interface BoardOptions {
   /** the selected piece (phone, moving) */
   selected?: number | null;
   onTap?: ((p: number) => void) | null;
+  /** remembers the moves already shown, so a redraw continues their animations instead of replaying them */
+  clock?: MoveClock | null;
+}
+
+/** How long ago (ms) a board's last drop and last removal were first drawn. */
+export type MoveClock = (b: MuehleBoard) => { drop: number; removed: number };
+
+/**
+ * The board is rebuilt on every update, also when only another board (or a timer) changed. A clock
+ * remembers when each board's last move was first drawn; the redraw then starts the drop/fade
+ * animations that far in (negative delay) instead of playing them again on stones that stand still.
+ */
+export function moveClock(): MoveClock {
+  const seen = new Map<string, { key: string; at: number }>();
+  const since = (id: string, key: string, now: number) => {
+    const s = seen.get(id);
+    if (s?.key === key) return now - s.at;
+    seen.set(id, { key, at: now });
+    return 0;
+  };
+  return (b) => {
+    const now = performance.now();
+    return {
+      drop: since(`d${b.id}`, `${b.pids}|${b.last.from}>${b.last.to}`, now),
+      removed: since(`r${b.id}`, `${b.pids}|${b.last.removed}`, now),
+    };
+  };
 }
 
 /** The lines of the board (static SVG). */
@@ -35,9 +62,10 @@ function linesEl(): SVGSVGElement {
  * A Mühle board: lines, the 24 points with their pieces, the last move, the mill just closed and
  * (on the phone) the points that can be tapped. Square; sized by the parent (--mh-size).
  */
-export function boardEl(b: MuehleBoard, { can = new Set(), selected = null, onTap = null }: BoardOptions = {}): HTMLElement {
+export function boardEl(b: MuehleBoard, { can = new Set(), selected = null, onTap = null, clock = null }: BoardOptions = {}): HTMLElement {
   const el = h(`div.mh-board${b.result ? '.over' : ''}`, linesEl());
   const mill = new Set(b.mill);
+  const ago = clock ? clock(b) : { drop: 0, removed: 0 };
   for (let i = 0; i < POINTS; i++) {
     const c = b.cells[i];
     const cls = ['mh-pt'];
@@ -49,7 +77,10 @@ export function boardEl(b: MuehleBoard, { can = new Set(), selected = null, onTa
     if (can.has(i)) cls.push('can');
     if (selected === i) cls.push('selected');
     const tap = onTap && can.has(i) ? () => onTap(i) : null;
-    el.append(h(`div.${cls.join('.')}`, { style: { left: `${pos(XY[i][0])}%`, top: `${pos(XY[i][1])}%` }, onclick: tap }, h('div.mh-dot')));
+    const style: Record<string, string> = { left: `${pos(XY[i][0])}%`, top: `${pos(XY[i][1])}%` };
+    if (cls.includes('last') && ago.drop) style['--mh-drop-at'] = `${-ago.drop}ms`;
+    if (cls.includes('removed') && ago.removed) style['--mh-fade-at'] = `${-ago.removed}ms`;
+    el.append(h(`div.${cls.join('.')}`, { style, onclick: tap }, h('div.mh-dot')));
   }
   return el;
 }

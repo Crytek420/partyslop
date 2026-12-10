@@ -1,6 +1,6 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro, playerMessage, timerBar } from '/js/common/ui.js';
-import { boardEl, handEl } from './board.js';
+import { boardEl, handEl, moveClock } from './board.js';
 import { lost, phaseText, resultText } from './host.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { PlayerApi } from '/js/common/api.js';
@@ -36,6 +36,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   const { t, vibrate, faceEl } = api;
   let cur = d;
   let selected: number | null = null;
+  const clock = moveClock();
   const bar = timerBar();
   const top = h('div.mhp-top');
   const boardBox = h('div.mhp-board');
@@ -82,7 +83,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       if (selected !== null) for (const p of a.moves[selected]) can.add(p);
     }
     clear(top).append(playerChip(cur.me), h('span.mh-vs', 'vs'), playerChip(cur.me === 0 ? 1 : 0));
-    clear(boardBox).append(boardEl(b, { can, selected, onTap: a ? tap : null }));
+    clear(boardBox).append(boardEl(b, { can, selected, onTap: a ? tap : null, clock }));
     if (b.hand[x.me]) boardBox.append(handEl(b.hand[x.me], x.me));
     bar.set(b.result ? null : b.endsAt);
     // 📳 your move (every move has its own deadline): buzz now and shortly before the time is up;

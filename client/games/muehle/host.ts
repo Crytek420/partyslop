@@ -1,6 +1,6 @@
 import { h, clear, append } from '/js/common/dom.js';
 import { useCss, screenRouter, hostIntro, timerBar, type TimerBar } from '/js/common/ui.js';
-import { boardEl, handEl } from './board.js';
+import { boardEl, handEl, moveClock } from './board.js';
 import { QUIET_LIMIT } from '/shared/games/muehle.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { HostApi, BaseApi } from '/js/common/api.js';
@@ -59,6 +59,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   root.append(head, grid);
 
   // one panel per board, rebuilt on every update (cheap: 24 points)
+  const clock = moveClock();
   const panels = d.boards.map(() => {
     const bar = timerBar({ onSecond: (s) => { if (s <= 5 && s > 0) audio.tick(s <= 3); } });
     const left = h('div.mh-side');
@@ -95,7 +96,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       P.el.dataset.turn = b.result ? '' : String(b.turn);
       append(clear(P.left), sideEl(b, 0));
       append(clear(P.right), sideEl(b, 1));
-      clear(P.center).append(boardEl(b));
+      clear(P.center).append(boardEl(b, { clock }));
       const res = resultText(api, b);
       clear(P.status);
       if (res) P.status.append(h('div.mh-result.pop-in', res.head), h('div.muted', res.reason));

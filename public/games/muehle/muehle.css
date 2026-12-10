@@ -9,9 +9,9 @@
 .mh-pt.stone .mh-dot { width: 86%; height: 86%; box-shadow: 0 0 0 calc(var(--mh, 60vh) * .006 + 1px) var(--line), inset -3px -4px 0 rgba(0, 0, 0, .25), inset 3px 3px 0 rgba(255, 255, 255, .35); }
 .mh-pt.white .mh-dot { background: #fbf8ff; }
 .mh-pt.black .mh-dot { background: #2b2140; }
-.mh-pt.last .mh-dot { animation: mh-drop .35s steps(3); }
+.mh-pt.last .mh-dot { animation: mh-drop .35s steps(3) var(--mh-drop-at, 0s); }
 .mh-pt.from::after { content: ''; position: absolute; width: 55%; height: 55%; border-radius: 50%; border: 2px dashed var(--ink); opacity: .7; }
-.mh-pt.removed::after { content: ''; position: absolute; width: 70%; height: 70%; animation: mh-fade 2s steps(4) forwards;
+.mh-pt.removed::after { content: ''; position: absolute; width: 70%; height: 70%; animation: mh-fade 2s steps(4) var(--mh-fade-at, 0s) forwards;
   background: linear-gradient(45deg, transparent 40%, var(--red) 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, var(--red) 40% 60%, transparent 60%); }
 .mh-pt.mill .mh-dot { box-shadow: 0 0 0 calc(var(--mh, 60vh) * .012 + 2px) var(--yellow), 0 0 0 calc(var(--mh, 60vh) * .018 + 3px) var(--line); animation: mh-glow .8s steps(2) infinite; }
 .mh-pt.can { cursor: pointer; }
