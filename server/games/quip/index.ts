@@ -409,6 +409,7 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
 
 const quip: GameDef<QuipSettings, QuipTypes> = {
   id: 'quip',
+  order: 110,
   contentDirs: (config) => [BUILTIN_DIR, config.quipDir],
   icon: '🎤',
   minPlayers: 3,

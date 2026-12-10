@@ -451,6 +451,7 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
 
 const karaoke: GameDef<KaraokeSettings, KaraokeTypes> = {
   id: 'karaoke',
+  order: 120,
   contentDirs: (config) => [BUILTIN_DIR, config.karaokeDir],
   /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
   beta: true,

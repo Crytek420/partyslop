@@ -701,6 +701,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
 
 const rap: GameDef<RapSettings, RapTypes> = {
   id: 'rap',
+  order: 180,
   contentDirs: (config) => [BUILTIN_DIR, config.rapDir],
   icon: '📻',
   minPlayers: 3,

@@ -374,6 +374,7 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
 
 const whoami: GameDef<WhoAmISettings, WhoAmITypes> = {
   id: 'whoami',
+  order: 40,
   contentDirs: (config) => [BUILTIN_DIR, config.figuresDir],
   icon: '🕵️',
   minPlayers: 1,

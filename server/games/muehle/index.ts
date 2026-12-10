@@ -216,6 +216,7 @@ class Muehle extends RoundGame<MuehleTypes, MuehleSettings> {
 
 const muehle: GameDef<MuehleSettings, MuehleTypes> = {
   id: 'muehle',
+  order: 130,
   /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
   beta: true,
   icon: '⚪',

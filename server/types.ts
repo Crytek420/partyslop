@@ -304,6 +304,12 @@ export interface GameAchievement {
 /** A game module (server/games/<id>/index.ts). */
 export interface GameDef<S = any, G = any> {
   id: string;
+  /**
+   * Position in the game selection (ascending; games without one come last, by id). The registry
+   * (server/games/index.ts) finds games by their folder, so this is where a game's place in the
+   * list is set. Leave gaps (10, 20, …) so new games fit in between.
+   */
+  order?: number;
   /** emoji, rendered as pixel art */
   icon: string;
   minPlayers: number;

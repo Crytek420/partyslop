@@ -4,11 +4,15 @@ import assert from 'node:assert/strict';
 import { allGames, enabledGames } from '../server/games/index.ts';
 import { startServer, openHost, type Msg } from './helpers.ts';
 
-const BETA = ['blast', 'snapshot', 'bowling', 'muehle', 'karaoke'];
+// The games out of beta. Listed instead of the beta ones on purpose: a new game starts in beta and
+// so doesn't touch this file (no conflicts between parallel game branches) – only taking a game
+// out of beta adds it here.
+const STABLE = ['quiz', 'poker', 'songs', 'whoami', 'bluff', 'price', 'draw', 'taboo', 'geo', 'durak', 'quip', 'memory', 'salad', 'rap'];
+const BETA = [...allGames.keys()].filter((id) => !STABLE.includes(id));
 
-test('the beta flag is set exactly on the games in testing', () => {
-  const flagged = [...allGames.values()].filter((g) => g.beta).map((g) => g.id).sort();
-  assert.deepEqual(flagged, [...BETA].sort());
+test('every game outside STABLE is flagged beta – new games start in beta', () => {
+  for (const id of STABLE) assert.ok(allGames.has(id), `${id} (in STABLE) exists`);
+  for (const g of allGames.values()) assert.equal(!!g.beta, !STABLE.includes(g.id), `${g.id}: beta flag`);
 });
 
 test('enabledGames leaves out beta games unless they are on', () => {

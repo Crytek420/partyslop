@@ -560,6 +560,7 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
 
 const salad: GameDef<SaladSettings, SaladTypes> = {
   id: 'salad',
+  order: 170,
   contentDirs: (config) => [QUESTIONS_DIR, config.saladDir],
   icon: '🥗',
   minPlayers: 3,

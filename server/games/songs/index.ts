@@ -335,6 +335,7 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
 
 const songs: GameDef<SongSettings, SongTypes> = {
   id: 'songs',
+  order: 30,
   contentDirs: (config) => [builtinDir('songs'), config.songsDir],
   icon: '🎵',
   minPlayers: 1,

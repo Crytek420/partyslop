@@ -21,8 +21,12 @@ import type { RoomPlayer } from '/shared/protocol.js';
  * (…&nosettle: right away); errors are collected in window.__previewErrors.
  */
 
-/** Games with client/games/<id>/fixtures.ts. */
-export const PREVIEW_GAMES = ['poker', 'rap', 'blast', 'durak'];
+/** Games with client/games/<id>/fixtures.ts – the server lists them (GET /preview/games.json). */
+async function previewGames(): Promise<string[]> {
+  const res = await fetch('/preview/games.json');
+  if (!res.ok) throw new Error(`/preview/games.json: HTTP ${res.status}`);
+  return (await res.json()).games;
+}
 
 declare global {
   interface Window {
@@ -71,7 +75,7 @@ async function index() {
   const games: NonNullable<Window['__previewGames']> = {};
   const screen = h('div.screen.preview-index', h('h1', 'TV preview'),
     h('div.muted', 'Sample data instead of a running game. Add fixtures in client/games/<id>/fixtures.ts.'));
-  for (const id of PREVIEW_GAMES) {
+  for (const id of await previewGames()) {
     const fx = await loadFixtures(id);
     games[id] = Object.entries(fx).map(([fid, f]) => ({ id: fid, title: f.title, ...range(f) }));
     screen.append(h('h2', t(`${id}.name`)), h('ul', games[id].map((f) => {

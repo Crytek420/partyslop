@@ -215,7 +215,8 @@ beta channel (`:beta` image, dev checkouts) or with `BETA_GAMES=1`, and gets a *
 the game selection (TV lobby and VIP remote). Its texts and achievements stay registered in every
 channel (`allGames` in [`server/games/index.ts`](../server/games/index.ts)), so earned titles and
 items don't disappear; only the picker, demo mode and everything else that uses `deps.games`
-leave it out. When a game is ready, remove the flag – it ships with the next release.
+leave it out. New games start with the flag. When a game is ready, remove the flag and add its id
+to `STABLE` in `test/channels.test.ts` – it ships with the next release.
 
 ## Commits & releases
 

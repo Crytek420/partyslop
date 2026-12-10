@@ -506,6 +506,7 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
 
 const draw: GameDef<DrawSettings, DrawTypes> = {
   id: 'draw',
+  order: 70,
   contentDirs: (config) => [BUILTIN_DIR, config.wordsDir],
   icon: '🖍️',
   minPlayers: 2,

@@ -12,7 +12,9 @@ client/games/<id>/fixtures.ts     sample TV screens for the preview (optional, r
 public/games/<id>/<id>.css        styles (optional)
 ```
 
-Register the server module in `server/games/index.ts`. That's it: the lobby, settings form,
+There is no list to register in: `server/games/index.ts` picks up every `server/games/<id>/`
+folder (the folder name must equal the `id`), and `order` in the `GameDef` sets its place in the
+game selection (gaps of 10, so pick a free number in between). That's it: the lobby, settings form,
 podium (with poses + crown), stats screen, achievements and emotes are provided by the core.
 
 ## The contract
@@ -163,8 +165,8 @@ Game CSS lives in `public/games/<id>/` and is loaded with `useCss(…)`.
 
 Working on a TV layout doesn't need a running game: `client/games/<id>/fixtures.ts` exports
 `fixtures: Fixtures<XTypes>` – named host views built for any number of fake players (typed
-against the contract, so they break the build instead of silently going stale) – and the game id
-goes into `PREVIEW_GAMES` in `client/js/preview/main.ts`. Then:
+against the contract, so they break the build instead of silently going stale). The preview finds
+the file on its own (the server lists the games that have one at `/preview/games.json`). Then:
 
 - `/preview.html` lists every fixture; `/preview.html?game=<id>&fixture=<name>&players=8`
   renders one, exactly as on the TV (reload after a change – `npm run dev` recompiles).

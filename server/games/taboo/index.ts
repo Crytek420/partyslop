@@ -254,6 +254,7 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
 
 const taboo: GameDef<TabooSettings, TabooTypes> = {
   id: 'taboo',
+  order: 80,
   contentDirs: (config) => [BUILTIN_DIR, config.tabooDir],
   icon: '🤐',
   minPlayers: 4,

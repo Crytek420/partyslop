@@ -60,12 +60,35 @@ function serveFile(res: ServerResponse, file: string, cache = 'no-cache'): boole
   return true;
 }
 
+/**
+ * The games with sample screens for the TV preview (/preview.html): every client/games/<id>/ with a
+ * fixtures.ts, i.e. a compiled dist/web/client/games/<id>/fixtures.js. Read from disk on each
+ * request, so a game opts in by adding the file – no list to keep.
+ */
+function previewGames(): string[] {
+  const dir = path.join(WEB, 'client', 'games');
+  try {
+    return fs.readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'fixtures.js')))
+      .map((e) => e.name)
+      .sort();
+  } catch {
+    return [];
+  }
+}
+
 function serveStatic(res: ServerResponse, pathname: string): boolean {
   let rel: string;
   try {
     rel = decodeURIComponent(pathname);
   } catch {
     return false;
+  }
+  if (rel === '/preview/games.json') {
+    const body = JSON.stringify({ games: previewGames() });
+    res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-cache' });
+    res.end(body);
+    return true;
   }
   if (rel.startsWith('/vendor/pixi3d/')) {
     // PixiJS 3D: the core loads its WebGL/WebGPU backend from the same folder

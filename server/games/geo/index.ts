@@ -251,6 +251,7 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
 
 const geo: GameDef<GeoSettings, GeoTypes> = {
   id: 'geo',
+  order: 90,
   contentDirs: (config) => [BUILTIN_DIR, config.placesDir],
   icon: '🗺️',
   minPlayers: 1,

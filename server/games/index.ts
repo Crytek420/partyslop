@@ -1,27 +1,23 @@
-// Registry of all available games. To add a game, create server/games/<id>/index.ts,
-// client/games/<id>/{host,player}.ts and register it here. See server/games/README.md.
-import quiz from './quiz/index.ts';
-import poker from './poker/index.ts';
-import songs from './songs/index.ts';
-import whoami from './whoami/index.ts';
-import bluff from './bluff/index.ts';
-import price from './price/index.ts';
-import draw from './draw/index.ts';
-import taboo from './taboo/index.ts';
-import geo from './geo/index.ts';
-import durak from './durak/index.ts';
-import quip from './quip/index.ts';
-import karaoke from './karaoke/index.ts';
-import muehle from './muehle/index.ts';
-import memory from './memory/index.ts';
-import bowling from './bowling/index.ts';
-import snapshot from './snapshot/index.ts';
-import salad from './salad/index.ts';
-import rap from './rap/index.ts';
-import blast from './blast/index.ts';
+// Registry of all available games: every folder server/games/<id>/ with an index.ts that
+// default-exports its GameDef. Nothing to register – adding the folder is enough, so parallel
+// game branches don't conflict on a shared list. See server/games/README.md.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { GameDef } from '../types.ts';
 
-const all: GameDef[] = [quiz, poker, songs, whoami, bluff, price, draw, taboo, geo, durak, quip, karaoke, muehle, memory, bowling, snapshot, salad, rap, blast];
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+
+const ids = fs.readdirSync(DIR, { withFileTypes: true })
+  .filter((e) => e.isDirectory() && fs.existsSync(path.join(DIR, e.name, 'index.ts')))
+  .map((e) => e.name);
+
+const all: GameDef[] = (await Promise.all(ids.map(async (id) => {
+  const def: GameDef | undefined = (await import(`./${id}/index.ts`)).default;
+  if (!def) throw new Error(`server/games/${id}/index.ts has no default export (its GameDef)`);
+  if (def.id !== id) throw new Error(`server/games/${id}/index.ts: id "${def.id}" must match its folder "${id}"`);
+  return def;
+}))).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.id.localeCompare(b.id));
 
 /** Every game, beta ones included: texts and achievements (earned titles stay visible). */
 export const allGames = new Map(all.map((g) => [g.id, g]));

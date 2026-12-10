@@ -400,6 +400,7 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
 
 const bluff: GameDef<BluffSettings, BluffTypes> = {
   id: 'bluff',
+  order: 50,
   contentDirs: (config) => [BUILTIN_DIR, config.bluffDir],
   icon: '🤥',
   minPlayers: 2,

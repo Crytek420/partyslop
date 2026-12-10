@@ -438,6 +438,7 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
 
 const poker: GameDef<PokerSettings, PokerTypes> = {
   id: 'poker',
+  order: 20,
   contentDirs: (config) => [BUILTIN_DIR, config.questionsDir],
   icon: '🃏',
   minPlayers: 2,

@@ -429,6 +429,7 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
 
 const blast: GameDef<BlastSettings, BlastTypes> = {
   id: 'blast',
+  order: 190,
   beta: true,
   icon: '💣',
   pausable: false,

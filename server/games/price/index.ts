@@ -19,6 +19,7 @@ const VARIANT: QuizVariant = {
 
 const price: GameDef<QuizSettings, QuizTypes> = {
   id: 'price',
+  order: 60,
   contentDirs: (config) => [BUILTIN_DIR, config.pricesDir],
   icon: '🏷️',
   minPlayers: 1,

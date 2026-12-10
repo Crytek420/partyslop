@@ -352,6 +352,7 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
 
 const quiz: GameDef<QuizSettings, QuizTypes> = {
   id: 'quiz',
+  order: 10,
   contentDirs: (config) => [BUILTIN_DIR, config.questionsDir],
   icon: '🔢',
   minPlayers: 1,

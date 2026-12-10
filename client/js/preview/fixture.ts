@@ -1,8 +1,8 @@
 /**
  * Sample data for the TV preview (/preview.html, client/js/preview/main.ts).
  *
- * A game opts in with client/games/<id>/fixtures.ts, exporting `fixtures: Fixtures<XTypes>` and
- * listed in PREVIEW_GAMES (client/js/preview/main.ts). Each fixture builds one host view of the
+ * A game opts in with client/games/<id>/fixtures.ts, exporting `fixtures: Fixtures<XTypes>` – the
+ * index page finds it on its own (GET /preview/games.json). Each fixture builds one host view of the
  * game (typed against its contract in shared/games/<id>.ts, so a changed view shape breaks the
  * build, not the preview) for a given set of fake players.
  */

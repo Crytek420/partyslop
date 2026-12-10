@@ -240,6 +240,7 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
 
 const durak: GameDef<DurakSettings, DurakTypes> = {
   id: 'durak',
+  order: 100,
   icon: '🤡',
   minPlayers: 2,
   maxPlayers: 6,
