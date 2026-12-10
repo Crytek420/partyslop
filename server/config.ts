@@ -48,6 +48,8 @@ export function publicUrl(v: string | undefined): string {
 
 export type ModeratorProvider = 'openai' | 'anthropic' | 'mock';
 
+const isOff = (v: string | undefined) => v === '0' || v === 'false' || v === 'off';
+
 /**
  * The AI moderator (server/moderator/): one server-wide API key, a provider, optional speech
  * (OpenAI TTS – otherwise the TV's browser voice) and limits. No key → no moderator.
@@ -91,6 +93,10 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
     /** at most this many comments per hour / per day – all lobbies together (0 = no limit) */
     maxPerHour: int(e.MODERATOR_MAX_PER_HOUR, 120),
     maxPerDay: int(e.MODERATOR_MAX_PER_DAY, 600),
+    /** notes about players (a markdown file per profile, server/moderator/memory.ts) – MODERATOR_MEMORY=0 switches it off */
+    memory: !isOff(e.MODERATOR_MEMORY),
+    /** profile pictures are described once by the model (vision) so it knows how players look – MODERATOR_PICTURES=0: never sent */
+    pictures: !isOff(e.MODERATOR_PICTURES),
     /** in the lobby (no game running) a remark every this many seconds – about the players or the wait (0 = off) */
     lobbySeconds: int(e.MODERATOR_LOBBY_SECONDS, 60),
     /** give up on a comment after this many ms (the moment would be gone) */

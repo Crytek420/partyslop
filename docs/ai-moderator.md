@@ -69,6 +69,30 @@ same settings and *Probe-Spruch* – also while a game runs. Other VIPs in the l
 
 The music ducks while it talks. Demo games stay silent.
 
+## It remembers the players
+
+- **Notes:** when something memorable happens – somebody misses a Schätzomat question by
+  miles, draws a word beyond recognition, nails a price to the cent – the moderator may keep a
+  short note. Each profile gets a small markdown file, `<DATA_DIR>/moderator-memory/<profile id>.md`:
+
+  ```markdown
+  # Ada
+
+  - 2026-12-09 · Schätzomat: schätzte den Eiffelturm auf 30 Meter
+  - 2026-12-09 · Kritzeln: ihre Giraffe hielten alle für einen Staubsauger
+  ```
+
+  When a player is part of a moment, their newest notes go into the prompt, and it brings up old
+  disasters now and then. The model asks for a note with an extra line in its answer (never
+  spoken); a note that names a still-secret solution is dropped. Guests and lobby bots get no
+  notes; deleting a profile deletes its file. At most 30 notes per player (the oldest go first).
+  The files are plain text – read, edit or delete them as you like.
+- **Looks:** it also knows what the players of a moment wear (hat, glasses, outfit … from the
+  shop), their title and what is on their profile picture. Each picture is looked at once (one
+  model call with the picture, counted on the usage panel as `look` and against the limit); the
+  description is kept with the profile until the picture changes. It may tease about gear, poses,
+  props and grimaces – never about body or face.
+
 ## Cost and limits
 
 Every comment is one model call (+ one speech call); Kritzeln calls also send a small picture.
@@ -87,7 +111,10 @@ price table (`MODERATOR_PRICE_*`); the real bill is at the provider.
 
 - The key never leaves the server; phones get nothing from the moderator.
 - What the moderator comments on goes to the AI provider – player names, guesses and answers,
-  Kritzeln drawings. Switch it off per VIP (🎙️ → *Aus*) or leave the key unset.
+  Kritzeln drawings, the notes about the players and what they wear. Switch it off per VIP
+  (🎙️ → *Aus*) or leave the key unset.
+- **Profile pictures** (selfies!) are sent to the AI provider once each so it can describe them.
+  `MODERATOR_PICTURES=0` never sends them; `MODERATOR_MEMORY=0` keeps no notes.
 
 ## Environment variables
 
@@ -104,6 +131,8 @@ price table (`MODERATOR_PRICE_*`); the real bill is at the provider.
 | `MODERATOR_TTS_PRICE` | `15` | … and USD per million characters of speech. |
 | `MODERATOR_MAX_PER_HOUR` | `120` | At most this many comments per hour – all lobbies together, `0` = no limit. |
 | `MODERATOR_MAX_PER_DAY` | `600` | At most this many comments per day (stored in `db.json`, survives restarts), `0` = no limit. |
+| `MODERATOR_MEMORY` | `1` | `0`: no notes about players (no files written or read). |
+| `MODERATOR_PICTURES` | `1` | `0`: profile pictures are never sent to the AI provider (gear and titles are still known). |
 | `MODERATOR` | `1` | `0` switches the moderator off although a key is set. |
 
 ## How it works
@@ -111,7 +140,9 @@ price table (`MODERATOR_PRICE_*`); the real bill is at the provider.
 ```
 game ── ctx.moderate(event) ──▶ RoomModerator (one per lobby)
                                  • speak now? (weights, chattiness of game + VIP, pauses, limits)
-                                 • prompt (persona + game + facts [+ picture]) → model
+                                 • prompt (persona + game + facts [+ picture]
+                                   + the players of the moment: gear, picture, notes) → model
+                                 • "Merken: …" lines → the player's notes (memory.ts)
                                  • spoiler filter, stale check → speech (OpenAI Realtime/TTS or the TV's voice)
                                  ▼
                                TV: { t: 'mod', text, audio? } → speech bubble + voice
@@ -119,6 +150,6 @@ game ── ctx.moderate(event) ──▶ RoomModerator (one per lobby)
 
 The code lives in [`server/moderator/`](../server/moderator/): `index.ts` (when to speak,
 limits), `persona.ts` (moods, prompts, per-game chattiness), `providers.ts` (Claude / OpenAI /
-mock, speech over the Realtime API or the speech API), `spoiler.ts` (solution filter), `usage.ts` (the admin page's numbers). Games offer moments
+mock, speech over the Realtime API or the speech API), `spoiler.ts` (solution filter), `memory.ts` (notes about players), `usage.ts` (the admin page's numbers). Games offer moments
 with `ctx.moderate({ kind, what, facts, secrets, weight, image, stale })`, see
 [Writing a game](../server/games/README.md#ctx-api-gamectxdrawingtypes).

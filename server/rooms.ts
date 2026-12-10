@@ -194,6 +194,8 @@ export class RoomManager {
     this.disconnectHosts(id);
     media.removeAvatar(p, null, { all: true });
     store.deleteProfile(id);
+    // what the AI moderator noted about the player goes with the profile
+    this.deps.moderator?.memory.remove(id);
     for (const r of this.rooms.values()) {
       r.participants.delete(id);
       r.teamOf.delete(id);

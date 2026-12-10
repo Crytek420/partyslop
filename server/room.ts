@@ -9,7 +9,8 @@ import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
 import { ARCADE_GAMES } from './arcade.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { LobbyBots } from './lobbybots.ts';
-import { RoomModerator, normalizePrefs, DEFAULT_PREFS } from './moderator/index.ts';
+import { RoomModerator, normalizePrefs, DEFAULT_PREFS, type ModPlayer } from './moderator/index.ts';
+import type { Slot } from '../shared/items.ts';
 
 const MOTION_STATES: MotionState[] = ['ok', 'none', 'ask', 'denied', 'insecure', 'unknown'];
 import { ContentTrack } from './tracking.ts';
@@ -66,6 +67,9 @@ function lanAddress(): string | null {
  * routes messages between them. Games are plugged in via the game module interface
  * (see server/games/README.md).
  */
+/** Shop slots as the moderator reads them (German, like the rest of its prompt). */
+const SLOT_LABELS: Record<Slot, string> = { hat: 'Hut', hair: 'Frisur', glasses: 'Brille', outfit: 'Outfit', pants: 'Hose', arms: 'Ärmel', cape: 'Umhang', boots: 'Schuhe' };
+
 /** at most this many lobby remarks in a row (reset when a game ends) */
 const LOBBY_TALK_MAX = 20;
 
@@ -214,6 +218,7 @@ export class Room {
           const p = room.d.store.profile(room.owner);
           return p ? { id: p.id, name: p.name } : null;
         },
+        players: () => room.modPlayers(),
       });
     }
     return this.modInst;
@@ -267,6 +272,29 @@ export class Room {
   /** The moderator settings of the VIP hosting this lobby. */
   modPrefs() {
     return normalizePrefs(this.d.store.profile(this.owner)?.moderator, DEFAULT_PREFS);
+  }
+
+  /** The players of the lobby as the moderator sees them: name, worn items, title, profile picture. */
+  modPlayers(): ModPlayer[] {
+    const { store, shop, media } = this.d;
+    const out: ModPlayer[] = [];
+    for (const rp of this.playerList()) {
+      const p = store.profile(rp.id);
+      if (!p) continue;
+      const gear: string[] = [];
+      for (const [slot, id] of Object.entries(shop ? shop.equipOf(p, { sfw: this.sfw }) : {})) {
+        const it = id && shop!.item(id);
+        if (it) gear.push(`${SLOT_LABELS[slot as Slot] || slot}: ${it.name}`);
+      }
+      out.push({
+        id: p.id,
+        name: p.name,
+        gear,
+        title: shop?.titleOf(p)?.text || null,
+        picture: p.image ? { file: media.avatarPath(p.id), v: p.image } : null,
+      });
+    }
+    return out;
   }
 
   /** Offers a moment to the moderator (if there is one). */

@@ -59,6 +59,8 @@ export interface Profile {
   arcade?: Partial<Record<string, number>>;
   /** guest profile: only lives in memory for one lobby (Room.guests), gone when the lobby closes */
   guest?: boolean;
+  /** what the AI moderator saw on the profile picture (`v`: the picture version it describes) */
+  moderatorLook?: { v: number; text: string };
   /** VIPs: how the AI moderator of their lobbies behaves (server/moderator/) */
   moderator?: ModeratorPrefs;
   /** VIPs: the admin limited their lobbies to SFW (no 18+ switch, see Room.sfw) */
