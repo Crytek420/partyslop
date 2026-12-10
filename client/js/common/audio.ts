@@ -425,7 +425,11 @@ export class Chip {
   noiseBuf!: AudioBuffer;
   sfxMuted: boolean;
   musicMuted: boolean;
+  /** music volume, 0..1 (scales MUSIC_VOL; the mute switch is separate so unmuting restores it) */
+  musicLevel: number;
   music: Music | null = null;
+  /** called whenever the playing track changes (or the music stops) */
+  private trackListeners = new Set<() => void>();
   /** the music to play as soon as audio is unlocked */
   wanted: string | null = null;
   intensity = 0;
@@ -436,11 +440,30 @@ export class Chip {
     const legacy = localStorage.getItem('pp_muted');
     this.sfxMuted = (localStorage.getItem('pp_muted_sfx') ?? legacy) === '1';
     this.musicMuted = (localStorage.getItem('pp_muted_music') ?? legacy) === '1';
+    const level = Number(localStorage.getItem('pp_music_vol') ?? 1);
+    this.musicLevel = Number.isFinite(level) ? Math.max(0, Math.min(1, level)) : 1;
   }
 
-  /** Target gain of the music bus, respecting the mute setting. */
+  /** Target gain of the music bus, respecting the mute setting and the volume. */
   get musicVol() {
-    return this.musicMuted ? 0 : MUSIC_VOL;
+    return this.musicMuted ? 0 : MUSIC_VOL * this.musicLevel;
+  }
+
+  /** Name (SONGS key) of the track that is playing right now, or null. */
+  get currentTrack(): string | null {
+    const m = this.music;
+    if (!m) return null;
+    return m.track ?? m.name;
+  }
+
+  /** Subscribes to track changes; returns the unsubscribe function. */
+  onTrackChange(fn: () => void) {
+    this.trackListeners.add(fn);
+    return () => { this.trackListeners.delete(fn); };
+  }
+
+  private emitTrack() {
+    for (const fn of this.trackListeners) fn();
   }
 
   get ready() {
@@ -490,10 +513,20 @@ export class Chip {
   setMusicMuted(m: boolean) {
     this.musicMuted = m;
     localStorage.setItem('pp_muted_music', m ? '1' : '0');
-    if (this.ctx) {
-      this.musicBus.gain.cancelScheduledValues(this.ctx.currentTime);
-      this.musicBus.gain.setTargetAtTime(this.musicVol, this.ctx.currentTime, 0.05);
-    }
+    this.applyMusicVol();
+  }
+
+  /** Sets the music volume (0..1) and remembers it. */
+  setMusicLevel(v: number) {
+    this.musicLevel = Math.max(0, Math.min(1, v));
+    localStorage.setItem('pp_music_vol', String(this.musicLevel));
+    this.applyMusicVol();
+  }
+
+  private applyMusicVol() {
+    if (!this.ctx) return;
+    this.musicBus.gain.cancelScheduledValues(this.ctx.currentTime);
+    this.musicBus.gain.setTargetAtTime(this.musicVol, this.ctx.currentTime, 0.05);
   }
 
   makePulse(duty: number): PeriodicWave {
@@ -570,6 +603,7 @@ export class Chip {
     if (list) this.nextTrack(m);
     m.timer = setInterval(() => this.schedule(m), 25);
     this.music = m;
+    this.emitTrack();
   }
 
   /** Next track of a playlist: a shuffled round through all tracks, never the same one twice in a row. */
@@ -592,6 +626,7 @@ export class Chip {
         // a short breath between two tracks
         m.next += 0.35;
         this.nextTrack(m);
+        this.emitTrack();
       }
       const song = m.song!;
       const d = 60 / song.bpm(this.intensity) / 4;
@@ -603,8 +638,10 @@ export class Chip {
 
   stopMusic(keepWanted = false) {
     if (!keepWanted) this.wanted = null;
-    if (this.music) clearInterval(this.music.timer);
+    if (!this.music) return;
+    clearInterval(this.music.timer);
     this.music = null;
+    this.emitTrack();
   }
 
   fadeOutMusic(sec = 0.6) {

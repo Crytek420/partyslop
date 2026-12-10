@@ -74,9 +74,7 @@
     "questions": "{n} Fragen",
     "fileErrors": "{n} fehlerhafte Zeilen",
     "muteSfx": "Soundeffekte an/aus",
-    "muteMusic": "Musik an/aus",
     "sfxOff": "Soundeffekte sind aus – klicken zum Einschalten",
-    "musicOff": "Musik ist aus – klicken zum Einschalten",
     "teamCount": "{n} Teams",
     "modeFfa": "Jeder gegen jeden",
     "modeTeams": "In Teams",
@@ -627,6 +625,31 @@
         "empty": "leer",
         "error": "Fehler"
       }
+    }
+  },
+  "music": {
+    "title": "Musik",
+    "titleOff": "Musik ist aus",
+    "nowPlaying": "Läuft gerade",
+    "nothing": "Gerade keine Musik",
+    "volume": "Musiklautstärke",
+    "mute": "Musik stummschalten",
+    "unmute": "Musik einschalten",
+    "tracks": {
+      "lobby": "Party-Lobby",
+      "sunny": "Sonnenseite",
+      "groove": "Pixel-Groove",
+      "chase": "Die Verfolgung",
+      "dreamy": "Tagtraum",
+      "boogie": "Boogie-Bits",
+      "think": "Denkpause",
+      "ponder": "Grübeln",
+      "tiptoe": "Auf Zehenspitzen",
+      "casino": "Glückschips",
+      "victory": "Ehrenrunde",
+      "tension": "Hochspannung",
+      "beatDusty": "Staubiger Beat",
+      "beatStreet": "Straßen-Beat"
     }
   },
   "viewer": {

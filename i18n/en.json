@@ -74,9 +74,7 @@
     "questions": "{n} questions",
     "fileErrors": "{n} broken lines",
     "muteSfx": "Sound effects on/off",
-    "muteMusic": "Music on/off",
     "sfxOff": "Sound effects are off – click to turn on",
-    "musicOff": "Music is off – click to turn on",
     "teamCount": "{n} teams",
     "modeFfa": "Free for all",
     "modeTeams": "In teams",
@@ -633,6 +631,31 @@
     "toStart": "To the start page",
     "open": "Just watch (TV picture)",
     "hint": "Shows the TV picture on this device – for watching along without a Discord stream. Playing still works with your phone."
+  },
+  "music": {
+    "title": "Music",
+    "titleOff": "Music is off",
+    "nowPlaying": "Now playing",
+    "nothing": "No music playing",
+    "volume": "Music volume",
+    "mute": "Mute music",
+    "unmute": "Unmute music",
+    "tracks": {
+      "lobby": "Party Lobby",
+      "sunny": "Sunny Side",
+      "groove": "Pixel Groove",
+      "chase": "The Chase",
+      "dreamy": "Daydream",
+      "boogie": "Boogie Bits",
+      "think": "Thinking Time",
+      "ponder": "Ponder",
+      "tiptoe": "Tiptoe",
+      "casino": "Lucky Chips",
+      "victory": "Victory Lap",
+      "tension": "Tension",
+      "beatDusty": "Dusty Beat",
+      "beatStreet": "Street Beat"
+    }
   },
   "bots": {
     "FAMOUS": ["Taylor Swift", "Albert Einstein", "Homer Simpson", "Barack Obama", "Elvis", "Napoleon", "Mickey Mouse", "Oprah", "Beyoncé", "Michael Jordan", "Cleopatra", "Mario"],

@@ -144,12 +144,61 @@ const api: HostApi = {
 // ------------------------------------------------------------- top bar
 
 const sfxBtn = h('button.btn.ghost.icon', { title: t('lobby.muteSfx'), onclick: () => { audio.unlock(); audio.setSfxMuted(!audio.sfxMuted); updateMute(); } });
-const musicBtn = h('button.btn.ghost.icon.music-btn', { title: t('lobby.muteMusic'), onclick: () => { audio.unlock(); audio.setMusicMuted(!audio.musicMuted); updateMute(); } });
+// the music button opens a small popover: current track, mute switch and volume slider
+const musicBtn = h('button.btn.ghost.icon.music-btn', { 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: () => { audio.unlock(); toggleMusicPop(); } });
+const musicMuteBtn = h('button.btn.ghost.icon.small', { onclick: () => {
+  audio.unlock();
+  // unmuting with the slider at zero would stay silent: bring the volume back up
+  if (audio.musicMuted && audio.musicLevel === 0) audio.setMusicLevel(0.5);
+  audio.setMusicMuted(!audio.musicMuted);
+  updateMute();
+} });
+const musicSlider = h('input.music-slider', { type: 'range', min: '0', max: '100', step: '1', 'aria-label': t('music.volume'), oninput: () => {
+  audio.unlock();
+  const v = Number(musicSlider.value);
+  audio.setMusicLevel(v / 100);
+  if (audio.musicMuted !== (v === 0)) audio.setMusicMuted(v === 0);
+  updateMute();
+} }) as HTMLInputElement;
+const musicPct = h('span.music-pct');
+const musicTrack = h('span.music-track-name');
+const musicPop = h('div.panel.music-pop.hidden', { role: 'dialog', 'aria-label': t('music.title') },
+  h('div.music-pop-track', emojiImg('🎶', 18), h('div', h('div.music-pop-label', t('music.nowPlaying')), musicTrack)),
+  h('div.music-pop-row', musicMuteBtn, musicSlider, musicPct));
+const musicWrap = h('div.music-wrap', musicBtn, musicPop);
+
+/** Display name of a track (SONGS key), e.g. "beatDusty" → "Dusty Beat". */
+function trackName(key: string | null) {
+  if (!key) return t('music.nothing');
+  const name = t(`music.tracks.${key}`);
+  return name === `music.tracks.${key}` ? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase()) : name;
+}
+function updateTrack() {
+  musicTrack.textContent = trackName(audio.currentTrack);
+}
+audio.onTrackChange(updateTrack);
+updateTrack();
+
+function toggleMusicPop(open = musicPop.classList.contains('hidden')) {
+  musicPop.classList.toggle('hidden', !open);
+  musicBtn.setAttribute('aria-expanded', String(open));
+  if (open) updateTrack();
+}
+// a click anywhere else or Escape closes it
+document.addEventListener('pointerdown', (e) => { if (!musicWrap.contains(e.target as Node)) toggleMusicPop(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMusicPop(false); });
+
 function updateMute() {
   clear(sfxBtn).append(emojiImg(audio.sfxMuted ? '🔇' : '🔊', 28));
   clear(musicBtn).append(emojiImg('🎵', 28));
   musicBtn.classList.toggle('off', audio.musicMuted);
-  musicBtn.title = t(audio.musicMuted ? 'lobby.musicOff' : 'lobby.muteMusic');
+  musicBtn.title = t(audio.musicMuted ? 'music.titleOff' : 'music.title');
+  clear(musicMuteBtn).append(emojiImg(audio.musicMuted ? '🔇' : '🔊', 18));
+  musicMuteBtn.title = t(audio.musicMuted ? 'music.unmute' : 'music.mute');
+  const pct = audio.musicMuted ? 0 : Math.round(audio.musicLevel * 100);
+  musicSlider.value = String(pct);
+  musicSlider.style.setProperty('--fill', `${pct}%`);
+  musicPct.textContent = `${pct}%`;
   sfxBtn.title = t(audio.sfxMuted ? 'lobby.sfxOff' : 'lobby.muteSfx');
 }
 updateMute();
@@ -161,8 +210,8 @@ skipBtn.classList.add('hidden');
 abortBtn.classList.add('hidden');
 pauseBtn.classList.add('hidden');
 const topbar = viewer
-  ? h('div.topbar', h('span.chip.viewer-chip', emojiImg('📺', 18), t('viewer.badge')), musicBtn, sfxBtn)
-  : h('div.topbar', pauseBtn, skipBtn, abortBtn, musicBtn, sfxBtn);
+  ? h('div.topbar', h('span.chip.viewer-chip', emojiImg('📺', 18), t('viewer.badge')), musicWrap, sfxBtn)
+  : h('div.topbar', pauseBtn, skipBtn, abortBtn, musicWrap, sfxBtn);
 document.body.append(topbar);
 
 // ------------------------------------------------------------- screens
