@@ -66,10 +66,10 @@
       <text class="tile-title" x="70" y="42">Phones = pads</text>
       <text class="tile-sub" x="70" y="70">join via QR, no app</text>
     </g>
-    <g class="tile" transform="translate(355 300)"> <!-- 19 games -->
+    <g class="tile" transform="translate(355 300)"> <!-- 14 games -->
       <use href="#tile-frame" class="accent-yellow"/>
       <text class="icon" x="40" y="58">🎮</text>
-      <text class="tile-title" x="70" y="42">19 games</text>
+      <text class="tile-title" x="70" y="42">14 games</text>
       <text class="tile-sub" x="70" y="70">quiz, draw, cards …</text>
     </g>
     <g class="tile" transform="translate(651 300)"> <!-- Pixel avatars -->

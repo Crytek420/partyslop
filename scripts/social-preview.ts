@@ -3,7 +3,8 @@
 //
 // Generated, don't edit the SVG by hand: the branding comes from the app itself – the PARTY📺SLOP
 // wordmark with the TV buddy of shared/tvbuddy.ts, the English app.tagline from i18n/en.json, the
-// game count from server/games/index.ts, the colours of public/css/pixel.css and the fonts of
+// count of stable games from server/games/index.ts (beta ones left out, so adding a beta game
+// doesn't change the image), the colours of public/css/pixel.css and the fonts of
 // @fontsource (embedded). The feature tiles are the TILES list below.
 //
 //   node scripts/social-preview.ts            writes docs/partyslop.svg and docs/partyslop.png
@@ -13,7 +14,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { tvFavicon, tvRects } from '../shared/tvbuddy.ts';
-import { allGames } from '../server/games/index.ts';
+import { enabledGames } from '../server/games/index.ts';
+
+/** The games a release (:latest) offers: beta games don't count until they ship. */
+const STABLE_GAMES = enabledGames(false).size;
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 export const SVG_FILE = path.join(ROOT, 'docs/partyslop.svg');
@@ -33,7 +37,7 @@ type Accent = (typeof ACCENTS)[number];
 /** Feature tiles, row by row on a 4×3 grid. Titles fit ~16 characters, subtitles ~20. */
 const TILES: { icon: string; title: string; sub: string; accent: Accent }[] = [
   { icon: '📱', title: 'Phones = pads', sub: 'join via QR, no app', accent: 'cyan' },
-  { icon: '🎮', title: `${allGames.size} games`, sub: 'quiz, draw, cards …', accent: 'yellow' },
+  { icon: '🎮', title: `${STABLE_GAMES} games`, sub: 'quiz, draw, cards …', accent: 'yellow' },
   { icon: '👾', title: 'Pixel avatars', sub: 'your selfie, 9 moods', accent: 'pink' },
   { icon: '🎩', title: 'Gold & shop', sub: 'win gold, buy hats', accent: 'orange' },
   { icon: '🏆', title: 'Achievements', sub: 'stats for everyone', accent: 'green' },

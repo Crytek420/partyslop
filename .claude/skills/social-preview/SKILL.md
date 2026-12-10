@@ -16,7 +16,7 @@ byte for byte with the generator's output.
 | PARTY📺SLOP wordmark, TV buddy pixels | `shared/tvbuddy.ts` (`tvFavicon`), styled like `.logo`/`.wordmark` in `public/css/pixel.css` |
 | Tagline (first half) | `app.tagline` in `i18n/en.json` |
 | Tagline (cyan second half) | `TAGLINE_HL` in the script |
-| "N games" tile | `allGames.size` from `server/games/index.ts` (beta games included) |
+| "N games" tile | `enabledGames(false).size` from `server/games/index.ts`: stable games only, so it changes when a game leaves beta, not when one is added |
 | Feature tiles (icon, title, subtitle, accent) | `TILES` in the script, 4×3 grid, titles ≲16 chars, subtitles ≲20 |
 | Colours | `C` in the script, mirrors `public/css/pixel.css` |
 | Fonts | `@fontsource/press-start-2p`, `@fontsource/vt323` (embedded as base64 woff2) |
