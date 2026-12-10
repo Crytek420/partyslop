@@ -446,24 +446,21 @@ export const CHROME: Record<string, string[]> = {
     '................',
   ),
 
-  kick: ROWS(
-    '................',
-    '....ssss........',
-    '....ssss........',
-    '....ssss........',
-    '....ssss........',
-    '....sssS........',
-    '....sssS........',
-    '...ssssS........',
-    '...sssssS.......',
-    '...ssssssSs.s.s.',
-    '...ssssssssssss.',
-    '...ssssssssssss.',
-    '...SSSSSSSSSSSS.',
-    '................',
-    '................',
-    '................',
-  ),
+  /** A foot mid-kick: the leg swings forward past speed lines, the toes about to hit a ball. */
+  kick: draw((g) => {
+    for (const [x, y] of [[0, 6], [1, 6], [0, 9], [1, 9], [2, 9], [1, 12], [2, 12]]) put(g, x, y, '*');
+    seg(g, 3, 3, 6, 9, 2.6, (x, y) => (2 * x - y > 3 ? 'S' : 's'));
+    rect(g, 5, 9, 4, 1, 's');
+    rect(g, 4, 10, 7, 2, 's');
+    hline(g, 5, 10, 12, 'S');
+    put(g, 4, 12, 'S');
+    put(g, 11, 11, 's');
+    layer(g, (t) => {
+      disk(t, 13, 9.5, 2.6, 'w', 'm');
+      put(t, 13, 9, 'k'); put(t, 12, 9, 'k');
+      put(t, 14, 7, 'M'); put(t, 11, 11, 'M'); put(t, 14, 11, 'M');
+    });
+  }),
 
   globe: draw((g) => {
     disk(g, 8, 8, 6.5, 'b', 'B');
