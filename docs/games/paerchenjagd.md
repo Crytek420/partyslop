@@ -8,7 +8,8 @@
 
 ## How to play
 
-The cards lie on the TV; you tap them on your phone. Flip two cards: a **pair** stays open, scores
+The cards lie on the TV; you tap them on your phone, **held sideways** – it shows exactly the same
+grid as the TV (held upright it only asks you to turn it). Flip two cards: a **pair** stays open, scores
 and you go again; a **miss** is shown for a moment and turned back.
 
 - **Jeder gegen jeden** (free-for-all): the next player is at turn after a miss.

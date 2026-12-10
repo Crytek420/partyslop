@@ -150,14 +150,7 @@
 .sn-toast.miss { border-color: var(--muted); }
 .sn-toast.snapped { border-color: var(--pink); color: var(--pink); }
 .sn-keys { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font-size: 11px; color: rgba(0, 0, 0, .45); pointer-events: none; z-index: 2; }
-.sn-rotate { display: none; }
-
-@media (orientation: portrait) {
-  .sn-rotate { display: block; position: absolute; left: 10%; right: 10%; top: 40%; text-align: center; font-size: 14px; padding: 10px; background: rgba(10, 16, 12, .8); z-index: 3; pointer-events: none; }
-  .sn-left { top: 55%; width: 50%; }
-  .sn-right { top: 50%; }
-  .sn-right pp-button.sn-shutter { --pp-btn-size: min(30vw, 22vh); }
-}
+/* (no portrait layout: the pad is landscapeOnly) */
 @media (orientation: landscape) and (max-height: 420px) {
   .sn-hud .chip { font-size: 11px; padding: 2px 6px; }
 }

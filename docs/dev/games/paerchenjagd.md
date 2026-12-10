@@ -12,7 +12,7 @@ the lobby chooses free-for-all or two teams; in free-for-all `ctx.teams()` is `[
 |------|-|
 | [`shared/games/memory.ts`](../../../shared/games/memory.ts) | contract: `MemoryBoard` (cards, turn, scores), `MemoryCard`, `MemoryMode` (`ffa` / `teams`) |
 | [`server/games/memory/index.ts`](../../../server/games/memory/index.ts) | `Memory`, `SYMBOLS`, `makeDeck` |
-| [`client/games/memory/`](../../../client/games/memory/) | `board.ts` (card grid, shared by TV and phone), `host.ts`, `player.ts` |
+| [`client/games/memory/`](../../../client/games/memory/) | `board.ts` (card grid, shared by TV and phone – one aspect, so both show the same columns), `host.ts`, `player.ts` (`landscapeOnly`: the phone is played sideways) |
 
 ## Flow
 

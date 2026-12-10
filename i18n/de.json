@@ -6,6 +6,12 @@
     "tagline": "Minispiele für Wohnzimmer-Helden"
   },
   "common": {
+    "landscape": {
+      "title": "Handy quer halten!",
+      "text": "Dieses Spiel geht nur im Querformat – dann sieht dein Handy genauso aus wie der Fernseher. Ist die Bildschirmdrehung gesperrt, entsperre sie kurz.",
+      "button": "Vollbild & quer",
+      "soon": "Gespielt wird mit dem Handy quer"
+    },
     "ok": "OK",
     "cancel": "Abbrechen",
     "save": "Speichern",

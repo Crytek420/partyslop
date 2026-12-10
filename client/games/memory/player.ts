@@ -1,5 +1,6 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro, playerMessage } from '/js/common/ui.js';
+import { landscapeOnly } from '/js/common/landscape.js';
 import { memoryBoard } from './board.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { PlayerApi } from '/js/common/api.js';
@@ -14,7 +15,7 @@ type V<S extends View['screen']> = Extract<View, { screen: S }>;
 
 useCss('/games/memory/memory.css');
 
-/** Phone of "Pärchenjagd": the same card grid as the TV – tap a card to flip it when it's your turn. */
+/** Phone of "Pärchenjagd": the same card grid as the TV (sideways only) – tap a card to flip it when it's your turn. */
 export function mount(root: HTMLElement, api: Api) {
   return screenRouter<View, Api, Ev>(root, api, { intro, board }, { fallback: (r) => playerMessage(r, api.t('common.getReady')) });
 }
@@ -24,7 +25,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const rules = d.mode === 'teams'
     ? [t('memory.intro.rule1'), t('memory.intro.rule3teams'), t('memory.intro.rule4teams')]
     : [t('memory.intro.rule1'), t('memory.intro.rule2'), t('memory.intro.rule3ffa')];
-  const r = playerIntro(root, api, { game: 'memory', rules });
+  const r = playerIntro(root, api, { game: 'memory', rules, landscape: true });
   const tm = d.teams.find((x) => x.id === d.myTeam);
   if (tm) root.querySelector('.p-center')?.prepend(h('span.team-chip', { style: { '--team': tm.color } }, tm.name));
   return r;
@@ -33,9 +34,12 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
 function board(root: HTMLElement, d: V<'board'>, api: Api) {
   const { t, vibrate } = api;
   const status = h('div.mmp-status');
-  const score = h('div.g-top');
-  const grid = memoryBoard(api, d.cards.length, { aspect: 0.75, size: 32, onFlip: (i) => { vibrate(15); api.send({ a: 'flip', i }); } });
-  root.append(h('div.g-col.mmp', score, status, h('div.mm-board-wrap', grid.el)));
+  const teamChip = h('span.mmp-team');
+  const pairs = h('span.mmp-pairs');
+  // the same grid as on the TV – played sideways, there is no portrait layout
+  const grid = memoryBoard(api, d.cards.length, { size: 32, onFlip: (i) => { vibrate(15); api.send({ a: 'flip', i }); } });
+  root.append(h('div.g-col.mmp', h('div.g-top.mmp-top', teamChip, status, pairs), h('div.mm-board-wrap', grid.el)));
+  const release = landscapeOnly(root);
   function draw(x: V<'board'>) {
     grid.update(x.cards, x.teams);
     grid.setActive(x.myTurn);
@@ -44,9 +48,8 @@ function board(root: HTMLElement, d: V<'board'>, api: Api) {
     const me = api.me();
     const mine = x.players.find((p) => p.pid === me?.id)?.score || 0;
     const myTeam = x.teams.find((tm) => tm.id === x.myTeam);
-    clear(score).append(
-      myTeam ? h('span.team-chip', { style: { '--team': myTeam.color } }, `${myTeam.name}: ${myTeam.score}`) : h('span'),
-      h('span', t('memory.player.pairs', { n: mine })));
+    clear(teamChip).append(myTeam ? h('span.team-chip', { style: { '--team': myTeam.color } }, `${myTeam.name}: ${myTeam.score}`) : '');
+    pairs.textContent = t('memory.player.pairs', { n: mine });
     const turnTeam = x.teams.find((tm) => tm.id === x.turnTeam);
     let text: string;
     if (x.done) text = t('memory.allFound');
@@ -63,5 +66,6 @@ function board(root: HTMLElement, d: V<'board'>, api: Api) {
     onEvent(e: Ev) {
       if (e.e === 'yourTurn') vibrate([60, 40, 60]);
     },
+    destroy: release,
   };
 }

@@ -2,6 +2,7 @@ import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro } from '/js/common/ui.js';
 import { Controller, joystick, padButton, padSession } from '/js/common/controller/index.js';
 import { pingMeter } from '/js/common/ping.js';
+import { landscapeOnly } from '/js/common/landscape.js';
 import type { BlastPlayerEvent, BlastPlayerView, BlastTypes, Kit } from '/shared/games/blast.js';
 import { itemCanvas } from './sprites.js';
 import type { PlayerApi } from '/js/common/api.js';
@@ -24,7 +25,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  playerIntro(root, api, { game: 'blast', rules: [1, 2, ...(d.ghosts ? [5] : [])].map((n) => t(`blast.intro.rule${n}`)) });
+  playerIntro(root, api, { game: 'blast', rules: [1, 2, ...(d.ghosts ? [5] : [])].map((n) => t(`blast.intro.rule${n}`)), landscape: true });
   return {};
 }
 
@@ -149,11 +150,11 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     h('div.bl-left', stick),
     h('div.bl-right', fuseBtn, bombBtn),
     emoteStrip(api),
-    h('div.bl-rotate', t('blast.player.rotate')),
     count, toast, panel,
     ...(matchMedia('(pointer: fine)').matches ? [h('div.bl-keys', t('blast.player.keys'))] : []));
   root.append(pad);
   const release = padSession(pad);
+  const gateOff = landscapeOnly(pad);
 
   bombBtn.addEventListener('press', () => vibrate(12));
   fuseBtn.addEventListener('press', () => vibrate(12));
@@ -236,6 +237,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       ctl.stop();
       ping.stop();
       release();
+      gateOff();
       clearInterval(loop);
       if (toastTimer) clearTimeout(toastTimer);
     },

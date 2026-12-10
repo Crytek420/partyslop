@@ -162,16 +162,7 @@
 .bl-toast.bad { border-color: #ff5a3a; color: #ffb0a0; }
 .bl-toast.good { border-color: #5dff7a; }
 .bl-keys { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font-size: 11px; color: rgba(255, 255, 255, .4); pointer-events: none; z-index: 2; }
-.bl-rotate { display: none; }
-@media (orientation: portrait) {
-  .bl-rotate { display: block; position: absolute; left: 10%; right: 10%; top: 40%; text-align: center; font-size: 14px; padding: 10px; background: rgba(0, 0, 0, .8); z-index: 3; pointer-events: none; }
-  .bl-hud-l, .bl-hud-c, .bl-hud-r { zoom: calc(var(--hud) * .7); }
-  .bl-left { top: 55%; width: 55%; }
-  .bl-right { top: 50%; flex-direction: column-reverse; align-items: flex-end; }
-  .bl-right pp-button.bl-bomb { --pp-btn-size: min(34vw, 22vh); }
-  .bl-emotes { bottom: auto; top: 46%; max-width: 80vw; }
-  .bl-status { top: 30%; max-width: 80%; }
-}
+/* (no portrait layout: the pad is landscapeOnly) */
 
 .bl-pwatch, .bl-pbreak { gap: 12px; text-align: center; }
 .bl-ppts { color: #ffd23f; }

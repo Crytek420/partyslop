@@ -127,7 +127,7 @@ The TV previews: `/preview.html?game=blast` (the `wide` fixture shows two emotes
 
 ## Phone
 
-A landscape pad (`padSession`): stick left, 💣 right (as big as the corner allows), the detonator
+A landscape pad (`padSession`, `landscapeOnly` – no portrait layout): stick left, 💣 right (as big as the corner allows), the detonator
 button only with the item. The HUD shows the arena or round with the team colour, the clock, the
 ping (`pingMeter` from [`ping.ts`](../../../client/js/common/ping.ts): a `{t:'ping'}` every second,
 the average of 5 s shown every 3 s – reusable for any real-time game), the kit and an active curse.

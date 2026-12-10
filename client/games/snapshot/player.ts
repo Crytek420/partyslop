@@ -1,6 +1,7 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro } from '/js/common/ui.js';
 import { probeMotion } from '/js/common/motion.js';
+import { landscapeOnly } from '/js/common/landscape.js';
 import { Controller, joystick, padButton, padSession, tilt as tiltEl, type PpTilt } from '/js/common/controller/index.js';
 import { iconCanvas } from './icons.js';
 import { buildMap, DAZZLE_MS, GRENADE_MAX_CHARGE_MS, STUNNED, type Item, type SnapPlayerEvent, type SnapPlayerView, type SnapTypes } from '/shared/games/snapshot.js';
@@ -25,7 +26,7 @@ function tiltOf(api: Api): PpTilt {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  playerIntro(root, api, { game: 'snapshot', rules: [2, 3, 4, 5].map((n) => t(`snapshot.intro.rule${n}`, { cooldown: d.cooldown })) });
+  playerIntro(root, api, { game: 'snapshot', rules: [2, 3, 4, 5].map((n) => t(`snapshot.intro.rule${n}`, { cooldown: d.cooldown })), landscape: true });
   // try the tilt before the round starts (and allow the sensors on iPhones – that needs a tap)
   root.querySelector('.g-pintro')?.append(h('div.panel.sn-try', h('div.muted', t('snapshot.player.tilt')), tiltOf(api)));
   return {};
@@ -69,11 +70,11 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     h('div.sn-hud', h('div.sn-hud-l', score, kept), h('div.sn-hud-c', clock), h('div.sn-hud-r', chip, album)),
     h('div.sn-left', stick),
     h('div.sn-right', tilt, h('div.sn-btns', itemBtn, power, shutter)),
-    h('div.sn-rotate', t('snapshot.player.rotate')),
     flash, toast,
     matchMedia('(pointer: fine)').matches ? h('div.sn-keys', t('snapshot.player.keys')) : null);
   root.append(pad);
   const release = padSession(pad);
+  const gateOff = landscapeOnly(pad);
 
   let cur = d;
   /** the shutter is held: first person, zooming while the flash is charged */
@@ -244,6 +245,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     destroy() {
       ctl.stop();
       release();
+      gateOff();
       clearInterval(loop);
       cancelAnimationFrame(raf);
       cancelAnimationFrame(powerRaf);

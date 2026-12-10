@@ -146,3 +146,19 @@
 .ping[data-q='bad'] { color: #ff6a5a; }
 .ping[data-q='good'] .ping-bars i, .ping[data-q='ok'] .ping-bars i:nth-child(-n+2), .ping[data-q='bad'] .ping-bars i:nth-child(1) { opacity: 1; }
 .ping .ping-ms { color: #fff; }
+
+/* "only playable sideways" (client/js/common/landscape.ts): touch devices held upright see only
+   this gate – there is no portrait layout to play with */
+.pp-landscape-gate { display: none; }
+@media (orientation: portrait) and (pointer: coarse) {
+  .pp-landscape-gate {
+    position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 24px; text-align: center; background: var(--bg); touch-action: none;
+  }
+}
+.pp-landscape-phone { animation: pp-turn 2.4s steps(6) infinite; }
+.pp-landscape-title { font-family: var(--title); font-size: 15px; color: var(--yellow); line-height: 1.5; }
+.pp-landscape-text { color: var(--muted); max-width: 32ch; }
+@keyframes pp-turn { 0%, 30% { transform: rotate(0); } 55%, 90% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .pp-landscape-phone { animation: none; transform: rotate(-90deg); } }
+.pp-landscape-hint { display: inline-flex; align-items: center; gap: 6px; }

@@ -52,7 +52,7 @@ function board(root: HTMLElement, d: V<'board'>, api: Api) {
   const bar = timerBar({ onSecond: (s) => { if (s <= 5 && s > 0) audio.tick(s <= 2); } });
   const top = h('div.mm-top');
   const banner = h('div.mm-banner');
-  const grid = memoryBoard(api, d.cards.length, { aspect: 2.1, size: 64 });
+  const grid = memoryBoard(api, d.cards.length, { size: 64 });
   root.append(top, banner, bar.el, h('div.mm-board-wrap', grid.el));
   let lastTurn = '';
   let missing = false;

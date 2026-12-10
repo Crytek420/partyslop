@@ -6,6 +6,12 @@
     "tagline": "Minigames for living-room heroes"
   },
   "common": {
+    "landscape": {
+      "title": "Turn your phone sideways!",
+      "text": "This game only works in landscape – then your phone looks just like the TV. If screen rotation is locked, unlock it for now.",
+      "button": "Full screen & sideways",
+      "soon": "This game is played with your phone sideways"
+    },
     "ok": "OK",
     "cancel": "Cancel",
     "save": "Save",

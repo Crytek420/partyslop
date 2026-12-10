@@ -31,9 +31,12 @@
 .mm-done { color: var(--green); }
 .memory .mm-board-wrap { padding: 0 2vw 1vh; }
 
-/* phone */
-.mmp { gap: 8px; }
-.mmp-status { font-family: var(--title); font-size: 11px; text-align: center; min-height: 1.4em; color: var(--muted); }
+/* phone: sideways only (landscapeOnly) – one slim row, then the same grid as the TV */
+.mmp { gap: 6px; }
+.mmp-top { align-items: center; }
+.mmp-team, .mmp-pairs { flex: 1; display: flex; }
+.mmp-pairs { justify-content: flex-end; }
+.mmp-status { font-family: var(--title); font-size: 11px; text-align: center; min-height: 1.4em; color: var(--muted); white-space: nowrap; }
 .mmp-status.on { color: var(--yellow); animation: blink 1s steps(2) infinite; }
 .mmp .mm-board { gap: 6px; }
 .mmp .mm-card.down .mm-face::after { font-size: 12px; }
