@@ -148,6 +148,10 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
     mockReply: e.MODERATOR_MOCK_REPLY || '',
     /** tests: the mock provider also speaks (silent MP3, MODERATOR_MOCK_TTS=1) */
     mockTts: e.MODERATOR_MOCK_TTS === '1',
+    /** speech to text (Deine Mutter Battle freestyle): OpenAI realtime transcription model */
+    sttModel: (e.MODERATOR_STT_MODEL || '').trim() || 'gpt-4o-transcribe',
+    /** tests: the mock provider transcribes everything as this text (MODERATOR_MOCK_STT) */
+    mockStt: e.MODERATOR_MOCK_STT || '',
   };
 }
 
@@ -206,6 +210,8 @@ export const config = {
   wordsDir: path.join(contentDir, 'kritzeln'),
   tabooDir: path.join(contentDir, 'wortverbot'),
   quipDir: path.join(contentDir, 'pointenduell'),
+  /** Deine Mutter Battle prompts (*.txt). */
+  mutterDir: path.join(contentDir, 'deinemutter'),
   /** Wortsalat questions and icebreakers (*.txt). */
   saladDir: path.join(contentDir, 'wortsalat'),
   icebreakerDir: path.join(contentDir, 'eisbrecher'),

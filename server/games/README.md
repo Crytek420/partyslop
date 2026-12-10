@@ -98,6 +98,7 @@ const drawing: GameDef<DrawingSettings, DrawingTypes> = {
   minPlayers: 3,
   maxPlayers: 12,
   achievements: [{ id: 'liked_by_all', icon: '❤️' }], // texts in i18n: ach.<id>.name/desc
+  // a crude name: { id, icon, nsfw: true } – SFW lobbies show ach.<id>.sfwName/sfwDesc (else ★-masked)
   stats: ['likes'], // keys of profile.stats.games.<id> shown in the profile (i18n: stats.<key>)
 
   // Settings shown in the lobby. Types: number {min,max,step,default,unit}, multi {options,default},

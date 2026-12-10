@@ -16,6 +16,7 @@ const BAD_STEMS = [
   'faggot',
   'fuck',
   'ficken',
+  'ficker',
 ];
 const BAD_WORDS = [
   'arschgeige',

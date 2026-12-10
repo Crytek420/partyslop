@@ -351,6 +351,27 @@ const ICONS: Record<string, () => Grid> = {
       '................',
     ]),
 
+  /** Deine Mutter Battle: a mother with permed hair, earrings, lipstick and pearls. */
+  mutter: () =>
+    fromRows([
+      '.....nnnnnn.....',
+      '...nnnnnnnnnn...',
+      '..nnnNNNNNNnnn..',
+      '..nnNssssssNnn..',
+      '..nnsssssssSnn..',
+      '..nnswksswkSnn..',
+      '..nnssssssssnn..',
+      '..nyssssSsssyn..',
+      '..n.ssrrrrsS.n..',
+      '..n..SssssS..n..',
+      '......SssS......',
+      '....pwpwpwpw....',
+      '...pppppppppp...',
+      '..pppppppppppp..',
+      '..pPPPPPPPPPPP..',
+      '................',
+    ]),
+
   /** Karaoke: a microphone with sound waves. */
   karaoke: () =>
     fromRows([

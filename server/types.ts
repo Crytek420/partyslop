@@ -2,6 +2,7 @@
  * Server-side types: the stored data, the shared services (`deps`) and the game module contract.
  * Types only – nothing in here exists at runtime.
  */
+import type { TranscribeHandlers, TranscribeSession } from './moderator/transcribe.ts';
 import type { WebSocket } from 'ws';
 import type { Config } from './config.ts';
 import type { Store } from './store.ts';
@@ -291,6 +292,14 @@ export interface GameCtx<G = {}> {
     text: string,
     opts: { voice: string; instructions: string; kind: string; banned?: RegExp },
   ): Promise<Buffer | null>;
+  /** The server can turn speech into text (OpenAI realtime transcription; not in demo rooms). */
+  canTranscribe(): boolean;
+  /** Live speech to text: push PCM16 24 kHz, stop() → onEnd(text) (null: not available). */
+  transcribe(h: TranscribeHandlers, opts?: { language?: string }): TranscribeSession | null;
+  /** The server has an AI (the moderator's model) this lobby may ask (not in demo rooms). */
+  canAsk(): boolean;
+  /** One question to the AI (e.g. a judge's rating) – null: no AI or it failed. Shown on the usage panel as `kind`. */
+  ask(q: { system: string; user: string; kind: string }): Promise<string | null>;
   /** End the game → podium. `teams`: [{ id, score }] for team games. */
   finish(ranking: RankingInput[], extra?: { teams?: { id: number; score: number }[] }): void;
   dispose(): void;
@@ -315,6 +324,11 @@ export interface GameAchievement {
   id: string;
   icon: string;
   secret?: boolean;
+  /**
+   * The name (or description) is not family friendly: SFW lobbies show `ach.<id>.sfwName` /
+   * `ach.<id>.sfwDesc` instead (name fallback: masked like offensive player text). See achText().
+   */
+  nsfw?: boolean;
 }
 
 /** A game module (server/games/<id>/index.ts). */

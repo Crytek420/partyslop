@@ -5,7 +5,7 @@ import { genCode } from './auth.ts';
 import { PALETTE, randomId } from './util.ts';
 import { payouts } from './gold.ts';
 import { saveDrawing } from './drawings.ts';
-import { CORE_ACHIEVEMENTS, missingCoreAchievements } from './achievements.ts';
+import { CORE_ACHIEVEMENTS, achText, missingCoreAchievements } from './achievements.ts';
 import { ARCADE_GAMES } from './arcade.ts';
 import { issueUrl, isReportKind, type ContentReport } from './report.ts';
 import { LobbyBots } from './lobbybots.ts';
@@ -374,7 +374,7 @@ export class Room {
         id: p.id,
         name: p.name,
         gear,
-        title: shop?.titleOf(p)?.text || null,
+        title: shop?.titleOf(p, { sfw: this.sfw })?.text || null,
         picture: p.image ? { file: media.avatarPath(p.id), v: p.image } : null,
       });
     }
@@ -468,7 +468,8 @@ export class Room {
     return this.socks.has(pid);
   }
 
-  publicProfile(p: Profile): PublicProfile {
+  /** `sfw`: without adult items, family-friendly title (default: this lobby). */
+  publicProfile(p: Profile, sfw = this.sfw): PublicProfile {
     return {
       id: p.id,
       name: p.name,
@@ -480,8 +481,8 @@ export class Room {
           .filter(([, v]) => v)
           .map(([e, v]) => [e, `/media/avatars/${p.id}-${e}.png?v=${v}`]),
       ),
-      equip: this.d.shop ? this.d.shop.equipOf(p, { sfw: this.sfw }) : {},
-      title: this.d.shop ? this.d.shop.titleOf(p) : null,
+      equip: this.d.shop ? this.d.shop.equipOf(p, { sfw }) : {},
+      title: this.d.shop ? this.d.shop.titleOf(p, { sfw }) : null,
       build: p.build || 'normal',
       ...(p.skin ? { skin: p.skin } : {}),
       ...(p.glassesY ? { glassesY: p.glassesY } : {}),
@@ -1417,6 +1418,50 @@ export class Room {
         room.moderate({ ...ev, stale: () => ctx.disposed || !!ev.stale?.() });
       },
       canSpeak: () => !!room.d.moderator?.tts && !!room.manager,
+      canTranscribe: () => !!room.d.moderator?.stt && !!room.manager,
+      transcribe(h, opts) {
+        const svc = room.d.moderator;
+        if (!svc?.stt || !room.manager || ctx.disposed) return null;
+        return svc.stt.start(h, opts);
+      },
+      canAsk: () => !!room.d.moderator?.llm && !!room.manager,
+      async ask({ system, user, kind }) {
+        const svc = room.d.moderator;
+        if (!svc?.llm || !room.manager || ctx.disposed) return null;
+        const vip = store.profile(room.owner);
+        const rec = {
+          lobby: room.code,
+          vip: vip?.id ?? null,
+          vipName: vip?.name ?? null,
+          game: gameId,
+          kind,
+          image: false,
+          ttsChars: 0,
+        };
+        const t0 = Date.now();
+        try {
+          const r = await svc.llm.comment({ system, user });
+          svc.usage.record({
+            ...rec,
+            outcome: 'said',
+            text: r.text,
+            ms: Date.now() - t0,
+            inTokens: r.inTokens,
+            outTokens: r.outTokens,
+          });
+          return r.text;
+        } catch (e) {
+          svc.usage.record({
+            ...rec,
+            outcome: 'error',
+            error: String((e as Error)?.message || e).slice(0, 300),
+            ms: Date.now() - t0,
+            inTokens: 0,
+            outTokens: 0,
+          });
+          return null;
+        }
+      },
       async speak(text, { voice, instructions, kind, banned }) {
         const svc = room.d.moderator;
         if (!svc?.tts || !room.manager || ctx.disposed) return null;
@@ -1598,9 +1643,10 @@ export class Room {
 
   // ------------------------------------------------------ achievements & results
 
-  achInfo(key: string): AchievementInfo | null {
+  /** An achievement as this lobby shows it (`sfw`: family-friendly texts of `nsfw` achievements). */
+  achInfo(key: string, sfw = this.sfw): AchievementInfo | null {
     const a = this.d.achievements.get(key);
-    return a ? { key, icon: a.icon, name: a.name, desc: a.desc } : null;
+    return a ? { key, icon: a.icon, ...achText(a, sfw) } : null;
   }
 
   unlock(pid: string, key: string, { once = false } = {}) {
@@ -1797,16 +1843,17 @@ export class Room {
     return lines;
   }
 
-  profileDetails(p: Profile): ProfileDetails {
+  profileDetails(p: Profile, sfw = this.sfw): ProfileDetails {
     const achievements = [...this.d.achievements.values()].map((a) => {
       const u = p.achievements[a.key];
       // hidden achievements stay a mystery until they are unlocked
       const hidden = a.secret && !u;
+      const txt = achText(a, sfw);
       return {
         key: a.key,
         icon: hidden ? '❓' : a.icon,
-        name: hidden ? '???' : a.name,
-        desc: hidden ? this.d.i18n.t('player.secretAch') : a.desc,
+        name: hidden ? '???' : txt.name,
+        desc: hidden ? this.d.i18n.t('player.secretAch') : txt.desc,
         ...(hidden ? { secret: true } : {}),
         unlocked: !!u,
         count: u?.count || 0,
@@ -1817,7 +1864,7 @@ export class Room {
       };
     });
     return {
-      profile: this.publicProfile(p),
+      profile: this.publicProfile(p, sfw),
       stats: this.statLines(p),
       achievements,
       gold: p.gold || 0,

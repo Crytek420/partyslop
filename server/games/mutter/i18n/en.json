@@ -1,0 +1,133 @@
+{
+  "name": "Yo Mama Battle",
+  "tagline": "One-on-one roast battle: who fires the meanest yo mama jokes?",
+  "mode": {
+    "tournament": "Tournament",
+    "tournamentDesc": "Knockout to the final – odd player counts play a qualifier first",
+    "quick": "Quick Battle",
+    "quickDesc": "Everyone against everyone – most fire wins"
+  },
+  "settings": {
+    "mode": "Mode",
+    "bestOf": "Battle length",
+    "bestOfN": "Best of {n}",
+    "escalate": "Tournament: longer battles every stage",
+    "writeTime": "Time to write jokes (at the start)",
+    "topUpTime": "Time to write jokes (between battles)",
+    "voteTime": "Voting time",
+    "voice": "AI presentation",
+    "voiceInfo": "AI presentation",
+    "noVoice": "Without an OpenAI key on the server the jokes pop in word by word at reading pace, so you can say them yourself.",
+    "freestyleInfo": "Freestyle",
+    "noTranscribe": "Without an OpenAI key freestyles aren't transcribed: say it out loud, everybody votes on what they heard.",
+    "sets": "Sentence starters"
+  },
+  "stage": {
+    "quick": "Quick Battle",
+    "qualifier": "Qualifier",
+    "quarter": "Quarter-final",
+    "semi": "Semi-final",
+    "final": "Final"
+  },
+  "intro": {
+    "rule1": "Write your jokes first – sentence starters help, your own ideas are better.",
+    "rule2": "Then it's one on one: take turns firing a joke – or freestyle into your phone.",
+    "rule3": "Each round, everybody tells one joke. Everybody else throws up to 3× 🔥 and 1× 🍅 per joke – more fire wins the round.",
+    "rule4": "Best of {bestOf}: first to win {wins} rounds wins the battle. Rounds won in a row = HYPE bonus."
+  },
+  "write": {
+    "title": "Load up!",
+    "topUp": "Reload!",
+    "hint": "Write your jokes on your phone",
+    "jokes": "{n} jokes"
+  },
+  "battle": {
+    "round": "Round {n}/{total}",
+    "suddenDeath": "SUDDEN DEATH",
+    "picking": "{name} is reloading…",
+    "countdown": "Out of jokes – {name} has to freestyle!",
+    "freestyle": "FREESTYLE",
+    "listening": "Listening…",
+    "vote": "Fire or tomato?",
+    "noText": "(Freestyle – you heard it)",
+    "judged": "AI judge",
+    "hype": "HYPE ×{n}",
+    "flop": "FLOP!",
+    "roast1": "Ouch!",
+    "roast2": "ROASTED!",
+    "roast3": "BURNT!",
+    "tie": "Tie!",
+    "won": "{name} takes the round",
+    "left": "{n} jokes left"
+  },
+  "result": {
+    "winner": "{name} wins the battle!",
+    "rounds": "{a} : {b} rounds"
+  },
+  "standings": {
+    "quick": "Table",
+    "qualifier": "Qualifier",
+    "advance": "The best make the tournament"
+  },
+  "bracket": {
+    "title": "Bracket",
+    "champion": "Champion: {name}"
+  },
+  "summary": {
+    "title": "Jokes of the night",
+    "best": "Best joke",
+    "worst": "Worst joke"
+  },
+  "player": {
+    "placeholder": "Yo mama is so …",
+    "add": "Save joke",
+    "starters": "Sentence starters (tap to use):",
+    "count": "{n} jokes – goal: {target}",
+    "yourTurn": "Your turn! Pick a joke",
+    "freestyle": "Freestyle",
+    "stop": "Done",
+    "speak": "Speak now! Tap “Done” when you're through.",
+    "speakNoMic": "Say your joke out loud! Tap “Done” when you're through.",
+    "forced": "Out of jokes! Freestyle in {n}…",
+    "micDenied": "No microphone – just say it out loud.",
+    "opponent": "{name}'s turn…",
+    "delivering": "Your joke is on!",
+    "rate": "Rate {name}'s joke",
+    "vs": "{a} vs {b}",
+    "react": "Throw fire or tomatoes!",
+    "wait": "Up in a moment…",
+    "next": "Up next: {a} vs {b}",
+    "rank": "Rank {rank} of {n} · {score} points",
+    "shuffle": "Shuffle",
+    "out": "You're out – but you still vote. Fire away!"
+  },
+  "errors": {
+    "noStarters": "No sentence starters selected."
+  },
+  "stats": {
+    "played": "Yo Mama Battle played",
+    "won": "Yo Mama Battle won",
+    "matchesWon": "Battles won",
+    "fire": "Fire received",
+    "jokes": "Yo mama jokes written"
+  },
+  "ach": {
+    "mutterficker": {
+      "name": "Motherfucker",
+      "sfwName": "Mother★★★★★",
+      "desc": "Won Yo Mama Battle."
+    },
+    "mama_bombe": {
+      "name": "Mama Bomb",
+      "desc": "Landed a joke so hard the opponent crumbled to ash."
+    },
+    "hype": {
+      "name": "Hype Train",
+      "desc": "Won three rounds in a row."
+    },
+    "freestyler": {
+      "name": "Freestyler",
+      "desc": "Won a round with a freestyle."
+    }
+  }
+}

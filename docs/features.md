@@ -101,12 +101,14 @@ Lobbies are **18+ by default**: every category, every shop item, uncensored play
 remote) switches a lobby to **SFW** (crossed-out 🔞):
 
 - categories marked `@nsfw: ja` (built-in _Ab 18_ sets of Schätzomat/Quiz Poker, Pointen Duell,
-  Wortverbot, Kritzeln, Wortsalat – and your own files with that header, see
+  Deine Mutter Battle, Wortverbot, Kritzeln, Wortsalat – and your own files with that header, see
   [Content files](shares/content.md#common-format)) are hidden in the game settings; in 18+ lobbies
   they carry a red **18+** chip,
 - 18+ shop items are hidden completely; whoever wears one when they join (or when the lobby switches
   to SFW) has it taken off,
 - offensive words in player answers are masked with ★ (18+ lobbies don't censor anything),
+- achievements with a crude name (_Mutterficker_ of Deine Mutter Battle) show a censored one
+  (_Mutter★★★★★_) – in toasts, on the podium, in the profile and as a title under the name,
 - the AI moderator keeps it clean (no swear words, nothing suggestive).
 
 On the admin page, **Ab 18 erlaubt / Nur jugendfrei** next to a VIP limits that VIP's lobbies to

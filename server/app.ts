@@ -304,7 +304,7 @@ async function playerApi(
     return sendJson(res, 200, {
       authed: true,
       room: lobby.code,
-      profile: prof ? room.publicProfile(prof) : null,
+      profile: prof ? room.publicProfile(prof, lobby.sfw) : null,
       newProfiles: lobby.newProfiles,
       emotes: media.emotes,
       palette: PALETTE,
@@ -368,7 +368,7 @@ async function playerApi(
       .filter((x): x is NonNullable<typeof x> => !!x);
     const list = [...store.profiles(), ...guests]
       .filter((x) => !room.isOnline(x.id) && x.id !== prof?.id)
-      .map((x) => room.publicProfile(x));
+      .map((x) => room.publicProfile(x, !!lobby?.sfw));
     return sendJson(res, 200, { profiles: list, newProfiles: lobby?.newProfiles ?? true });
   }
 
@@ -386,7 +386,7 @@ async function playerApi(
       if (isBuild(body.build)) guest.build = body.build;
       if (deps.config.startGold > 0) guest.gold = deps.config.startGold;
       store.bindDevice(dev.hash, guest.id);
-      return sendJson(res, 200, { profile: room.publicProfile(guest) });
+      return sendJson(res, 200, { profile: room.publicProfile(guest, !!lobby?.sfw) });
     }
     // the VIP locked new profiles for this lobby: existing profiles and guests only
     if (lobby && !lobby.newProfiles) return sendJson(res, 403, { error: 'new_profiles_off' });
@@ -397,7 +397,7 @@ async function playerApi(
     if (isBuild(body.build)) created.build = body.build;
     if (deps.config.startGold > 0) created.gold = deps.config.startGold;
     store.bindDevice(dev.hash, created.id);
-    return sendJson(res, 200, { profile: room.publicProfile(created) });
+    return sendJson(res, 200, { profile: room.publicProfile(created, !!lobby?.sfw) });
   }
 
   if (p === '/api/profile/claim' && m === 'POST') {
@@ -410,7 +410,7 @@ async function playerApi(
     if (target.vip) return sendJson(res, 403, { error: 'vip' });
     if (room.isOnline(target.id)) return sendJson(res, 409, { error: 'taken' });
     store.bindDevice(dev.hash, target.id);
-    return sendJson(res, 200, { profile: room.publicProfile(target) });
+    return sendJson(res, 200, { profile: room.publicProfile(target, !!lobby?.sfw) });
   }
 
   if (p === '/api/profile/vip' && m === 'POST') {
@@ -429,7 +429,7 @@ async function playerApi(
     auth.clearFailures(`pin:${target.id}`);
     if (room.isOnline(target.id)) room.disconnectProfile(target.id, 4001, 'vip_login');
     store.bindDevice(dev.hash, target.id);
-    return sendJson(res, 200, { profile: room.publicProfile(target) });
+    return sendJson(res, 200, { profile: room.publicProfile(target, !!lobby?.sfw) });
   }
 
   if (!prof) return sendJson(res, 409, { error: 'no_profile' });
@@ -476,7 +476,7 @@ async function playerApi(
     if (gy !== null) prof.glassesY = gy || undefined;
     store.save();
     room.profileChanged(prof.id);
-    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+    return sendJson(res, 200, { profile: room.publicProfile(prof, !!lobby?.sfw) });
   }
 
   // ?face=<emotion> sets the selfie for one emotion (happy, laughing, …), without it the normal face
@@ -494,17 +494,17 @@ async function playerApi(
       return sendJson(res, 400, { error: 'bad_image' });
     }
     room.profileChanged(prof.id);
-    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+    return sendJson(res, 200, { profile: room.publicProfile(prof, !!lobby?.sfw) });
   }
 
   if (p === '/api/profile/image' && m === 'DELETE') {
     media.removeAvatar(prof, face);
     room.profileChanged(prof.id);
-    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+    return sendJson(res, 200, { profile: room.publicProfile(prof, !!lobby?.sfw) });
   }
 
   if (p === '/api/profile/details' && m === 'GET')
-    return sendJson(res, 200, room.profileDetails(prof));
+    return sendJson(res, 200, room.profileDetails(prof, !!lobby?.sfw));
 
   // ------------------------------------------------------------ arcade (minigames on the phone)
   if (p === '/api/arcade' && m === 'GET') return sendJson(res, 200, { best: arcadeBest(prof) });
@@ -518,7 +518,7 @@ async function playerApi(
       return sendJson(res, 400, { error: 'bad_score' });
     const r = recordArcade(prof, game, score);
     if (r.record || r.achKey) store.save();
-    const ach = r.achKey ? room.profiles.achInfo(r.achKey) : null;
+    const ach = r.achKey ? room.profiles.achInfo(r.achKey, !!lobby?.sfw) : null;
     const items = r.achKey ? shop.itemsFor(r.achKey) : [];
     return sendJson(res, 200, {
       best: r.best,
@@ -537,7 +537,10 @@ async function playerApi(
     const err = shop.buy(prof, body.id);
     if (err) return sendJson(res, err === 'not_found' ? 404 : 409, { error: err });
     store.save();
-    return sendJson(res, 200, { profile: room.publicProfile(prof), shop: shop.listing(prof, sfw) });
+    return sendJson(res, 200, {
+      profile: room.publicProfile(prof, !!lobby?.sfw),
+      shop: shop.listing(prof, sfw),
+    });
   }
 
   if (p === '/api/profile/equip' && m === 'POST') {
@@ -551,7 +554,7 @@ async function playerApi(
     if (err) return sendJson(res, err === 'locked' ? 403 : 400, { error: err });
     store.save();
     room.profileChanged(prof.id);
-    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+    return sendJson(res, 200, { profile: room.publicProfile(prof, !!lobby?.sfw) });
   }
 
   if (p === '/api/profile/title' && m === 'POST') {
@@ -563,7 +566,7 @@ async function playerApi(
     if (err) return sendJson(res, 403, { error: err });
     store.save();
     room.profileChanged(prof.id);
-    return sendJson(res, 200, { profile: room.publicProfile(prof) });
+    return sendJson(res, 200, { profile: room.publicProfile(prof, !!lobby?.sfw) });
   }
 
   return sendJson(res, 404, { error: 'not_found' });

@@ -1,5 +1,6 @@
 import { BUILTIN_ITEMS, SLOTS, isSlot, type Item, type Slot } from '../shared/items.ts';
 import type { ItemLock, ShopListing, Title } from '../shared/protocol.ts';
+import { achText } from './achievements.ts';
 import type { Deps, Profile } from './types.ts';
 
 /** An item as the shop lists it (built-in pixel art and drawing details stay on the client). */
@@ -56,10 +57,11 @@ export class Shop {
   }
 
   /** Why an item can't be used (null = usable): { reason: 'achievement', key } | { reason: 'price', price } */
-  lockOf(profile: Profile, item: ShopItem): ItemLock | null {
+  lockOf(profile: Profile, item: ShopItem, { sfw = false } = {}): ItemLock | null {
     const ach = item.unlock?.achievement;
+    const def = ach ? this.achievements.get(ach) : null;
     if (ach && !profile.achievements?.[ach])
-      return { reason: 'achievement', key: ach, name: this.achievements.get(ach)?.name || ach };
+      return { reason: 'achievement', key: ach, name: def ? achText(def, sfw).name : ach };
     if (item.price > 0 && !(profile.owned || []).includes(item.id))
       return { reason: 'price', price: item.price };
     return null;
@@ -110,20 +112,21 @@ export class Shop {
     return changed;
   }
 
-  /** Titles a profile can show under its name: every unlocked achievement. */
-  titles(profile: Profile): Title[] {
+  /** Titles a profile can show under its name: every unlocked achievement (`sfw`: family-friendly names). */
+  titles(profile: Profile, { sfw = false } = {}): Title[] {
     const out: Title[] = [];
     for (const a of this.achievements.values()) {
-      if (profile.achievements?.[a.key]) out.push({ key: a.key, text: a.name, icon: a.icon });
+      if (profile.achievements?.[a.key])
+        out.push({ key: a.key, text: achText(a, sfw).name, icon: a.icon });
     }
     return out;
   }
 
-  titleOf(profile: Profile): Title | null {
+  titleOf(profile: Profile, { sfw = false } = {}): Title | null {
     const key = profile.title;
     if (!key || !profile.achievements?.[key]) return null;
     const a = this.achievements.get(key);
-    return a ? { key, text: a.name, icon: a.icon } : null;
+    return a ? { key, text: achText(a, sfw).name, icon: a.icon } : null;
   }
 
   /** Equipped items that still exist and may be used (`sfw`: without adult items). */
@@ -161,7 +164,7 @@ export class Shop {
       items: this.items()
         .filter((it) => !(sfw && it.nsfw))
         .map((it) => {
-          const lock = this.lockOf(profile, it);
+          const lock = this.lockOf(profile, it, { sfw });
           const kind = kindOf(it);
           // achievement rewards stay a secret ("?") until they are unlocked
           const hidden = kind === 'achievement' && !!lock;
@@ -175,7 +178,7 @@ export class Shop {
           };
         }),
       equip: this.equipOf(profile, { sfw }),
-      titles: this.titles(profile),
+      titles: this.titles(profile, { sfw }),
       title: this.titleOf(profile)?.key || null,
     };
   }

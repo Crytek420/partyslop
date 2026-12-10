@@ -13,6 +13,7 @@ import { loadBluffSets } from '../server/games/bluff/index.ts';
 import { loadWordSets } from '../server/games/draw/index.ts';
 import { loadTabooSets } from '../server/games/taboo/index.ts';
 import { loadPromptSets } from '../server/games/quip/index.ts';
+import { loadStarterSets } from '../server/games/mutter/index.ts';
 import { loadQuestionSets, loadIcebreakerSets } from '../server/games/salad/index.ts';
 import { loadTopicSets } from '../server/games/rap/index.ts';
 import { loadPlaceSets } from '../server/games/geo/index.ts';
@@ -58,6 +59,7 @@ const checks: Check[] = [
   { game: 'Kritzeln', sets: loadWordSets(null), field: 'words', label: (w) => w.word },
   { game: 'Wortverbot', sets: loadTabooSets(null), field: 'cards', label: (c) => c.term },
   { game: 'Pointen-Duell', sets: loadPromptSets(null), field: 'prompts', label: (p) => p.prompt },
+  { game: 'Deine Mutter Battle', sets: loadStarterSets(null), field: 'starters', label: (p) => p },
   {
     game: 'Wortsalat (Fragen)',
     sets: loadQuestionSets(null),
@@ -172,18 +174,16 @@ if (process.argv.includes('-s')) {
         .split(' ')
         .filter((w) => w.length > 2 && !STOP.has(w)),
     );
-  const all = checks
-    .slice(0, 2)
-    .flatMap((c) =>
-      c.sets.flatMap((s) =>
-        (s[c.field] as any[]).map((it) => ({
-          q: c.label(it) as string,
-          a: it.a,
-          f: path.basename(s.file),
-          w: words(c.label(it)),
-        })),
-      ),
-    );
+  const all = checks.slice(0, 2).flatMap((c) =>
+    c.sets.flatMap((s) =>
+      (s[c.field] as any[]).map((it) => ({
+        q: c.label(it) as string,
+        a: it.a,
+        f: path.basename(s.file),
+        w: words(c.label(it)),
+      })),
+    ),
+  );
   for (let i = 0; i < all.length; i++) {
     for (let j = i + 1; j < all.length; j++) {
       const [x, y] = [all[i], all[j]];

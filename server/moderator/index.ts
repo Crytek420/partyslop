@@ -13,6 +13,7 @@
  * The API key and the limits are server-wide (ENV, see config.ts → moderatorConfig); mood and
  * behaviour are settings of each VIP (stored in their profile).
  */
+import { createTranscriber, type Transcriber } from './transcribe.ts';
 import sharp from 'sharp';
 import { DRAW_W, DRAW_H, rasterize, type DrawOp } from '../../shared/draw-core.ts';
 import { createLlm, createTts, type Llm, type Tts } from './providers.ts';
@@ -68,6 +69,8 @@ export class ModeratorService {
   store: Store;
   llm: Llm | null;
   tts: Tts | null;
+  /** speech to text (freestyle in Deine Mutter Battle) – needs an OpenAI key */
+  stt: Transcriber | null;
   usage: ModeratorUsage;
   /** notes about players (written and read only with MODERATOR_MEMORY on; deleted with the profile either way) */
   memory: PlayerMemory;
@@ -86,6 +89,7 @@ export class ModeratorService {
     this.memory = new PlayerMemory(store.dir);
     this.llm = llm !== undefined ? llm : createLlm(cfg);
     this.tts = tts !== undefined ? tts : createTts(cfg);
+    this.stt = createTranscriber(cfg);
     if (this.llm) {
       const speech = this.tts
         ? `Sprache: OpenAI ${cfg.ttsModel}`

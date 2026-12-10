@@ -1,0 +1,133 @@
+{
+  "name": "Deine Mutter Battle",
+  "tagline": "Roast-Battle eins gegen eins: Wer feuert die gemeinsten „Deine Mutter …“-Witze?",
+  "mode": {
+    "tournament": "Turnier",
+    "tournamentDesc": "K.-o.-System bis zum Finale – bei krummen Spielerzahlen erst eine Qualifikation",
+    "quick": "Quick Battle",
+    "quickDesc": "Jeder gegen jeden – am Ende gewinnt, wer das meiste Feuer bekommen hat"
+  },
+  "settings": {
+    "mode": "Modus",
+    "bestOf": "Länge eines Battles",
+    "bestOfN": "Best of {n}",
+    "escalate": "Turnier: Längere Battles jede Stufe",
+    "writeTime": "Zeit zum Witzeschreiben (am Anfang)",
+    "topUpTime": "Zeit zum Witzeschreiben (zwischen den Battles)",
+    "voteTime": "Zeit zum Abstimmen",
+    "voice": "Präsentation durch KI",
+    "voiceInfo": "Präsentation durch KI",
+    "noVoice": "Ohne OpenAI-Key auf dem Server werden die Witze nur Wort für Wort eingeblendet – im Tempo des Vorlesens, damit ihr selbst mitsprechen könnt.",
+    "freestyleInfo": "Freestyle",
+    "noTranscribe": "Ohne OpenAI-Key wird Freestyle nicht mitgeschrieben: Wer freestylt, spricht laut, alle stimmen über das Gehörte ab.",
+    "sets": "Satzanfänge"
+  },
+  "stage": {
+    "quick": "Quick Battle",
+    "qualifier": "Qualifikation",
+    "quarter": "Viertelfinale",
+    "semi": "Halbfinale",
+    "final": "Finale"
+  },
+  "intro": {
+    "rule1": "Schreibt vorab eure Witze – Satzanfänge helfen, eigene Ideen sind besser.",
+    "rule2": "Dann Battle eins gegen eins: abwechselnd feuert ihr einen Witz ab – oder freestylt ins Handy.",
+    "rule3": "Pro Runde macht jeder einen Witz. Alle anderen werfen pro Witz bis zu 3× 🔥 und 1× 🍅 – mehr Feuer gewinnt die Runde.",
+    "rule4": "Best of {bestOf}: Wer zuerst {wins} Runden gewinnt, gewinnt das Battle. Runden in Folge gewonnen = HYPE-Bonus."
+  },
+  "write": {
+    "title": "Munition sammeln!",
+    "topUp": "Nachschub!",
+    "hint": "Schreibt eure Witze auf dem Handy",
+    "jokes": "{n} Witze"
+  },
+  "battle": {
+    "round": "Runde {n}/{total}",
+    "suddenDeath": "SUDDEN DEATH",
+    "picking": "{name} lädt nach…",
+    "countdown": "Keine Witze mehr – {name} muss freestylen!",
+    "freestyle": "FREESTYLE",
+    "listening": "Hört zu…",
+    "vote": "Feuer oder Tomate?",
+    "noText": "(Freestyle – ihr habt es gehört)",
+    "judged": "KI-Jury",
+    "hype": "HYPE ×{n}",
+    "flop": "FLOP!",
+    "roast1": "Autsch!",
+    "roast2": "GERÖSTET!",
+    "roast3": "VERBRANNT!",
+    "tie": "Unentschieden!",
+    "won": "{name} holt die Runde",
+    "left": "{n} Witze übrig"
+  },
+  "result": {
+    "winner": "{name} gewinnt das Battle!",
+    "rounds": "{a} : {b} Runden"
+  },
+  "standings": {
+    "quick": "Tabelle",
+    "qualifier": "Qualifikation",
+    "advance": "Die Besten ziehen ins Turnier ein"
+  },
+  "bracket": {
+    "title": "Turnierbaum",
+    "champion": "Champion: {name}"
+  },
+  "summary": {
+    "title": "Die Witze des Abends",
+    "best": "Bester Witz",
+    "worst": "Schlimmster Witz"
+  },
+  "player": {
+    "placeholder": "Deine Mutter ist so …",
+    "add": "Witz speichern",
+    "starters": "Satzanfänge (tippen zum Übernehmen):",
+    "count": "{n} Witze – Ziel: {target}",
+    "yourTurn": "Du bist dran! Wähle einen Witz",
+    "freestyle": "Freestyle",
+    "stop": "Fertig",
+    "speak": "Sprich jetzt! Tippe auf „Fertig“, wenn du durch bist.",
+    "speakNoMic": "Sag deinen Witz laut! Tippe auf „Fertig“, wenn du durch bist.",
+    "forced": "Keine Witze mehr! Freestyle in {n}…",
+    "micDenied": "Kein Mikrofon – sag den Witz einfach laut.",
+    "opponent": "{name} ist dran…",
+    "delivering": "Dein Witz läuft!",
+    "rate": "Bewerte den Witz von {name}",
+    "vs": "{a} gegen {b}",
+    "react": "Werft Feuer oder Tomaten!",
+    "wait": "Gleich geht's weiter…",
+    "next": "Als Nächstes: {a} gegen {b}",
+    "rank": "Platz {rank} von {n} · {score} Punkte",
+    "shuffle": "Mischen",
+    "out": "Du bist raus – aber du stimmst weiter mit ab. Feuer frei!"
+  },
+  "errors": {
+    "noStarters": "Keine Satzanfänge ausgewählt."
+  },
+  "stats": {
+    "played": "Deine Mutter Battle gespielt",
+    "won": "Deine Mutter Battle gewonnen",
+    "matchesWon": "Battles gewonnen",
+    "fire": "Feuer bekommen",
+    "jokes": "Mutterwitze geschrieben"
+  },
+  "ach": {
+    "mutterficker": {
+      "name": "Mutterficker",
+      "sfwName": "Mutter★★★★★",
+      "desc": "Deine Mutter Battle gewonnen."
+    },
+    "mama_bombe": {
+      "name": "Mama-Bombe",
+      "desc": "Einen Witz so hart gelandet, dass der Gegner zu Asche zerfallen ist."
+    },
+    "hype": {
+      "name": "Hype-Train",
+      "desc": "Drei Runden in Folge gewonnen."
+    },
+    "freestyler": {
+      "name": "Freestyler",
+      "desc": "Eine Runde mit einem Freestyle gewonnen."
+    }
+  }
+}

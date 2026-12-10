@@ -1,0 +1,642 @@
+/* Deine Mutter Battle – TV arena and phone controller */
+
+.mutter .mu-title {
+  font-size: 2.4rem;
+  text-align: center;
+  color: var(--yellow);
+  margin: 0.5rem 0;
+}
+.mutter .mu-status {
+  font-size: 1.4rem;
+  text-align: center;
+}
+.mutter .mu-note {
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--yellow);
+}
+
+/* ------------------------------------------------------------ writing */
+.mu-writers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.mu-writer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* ------------------------------------------------------------ matchup */
+.mu-matchup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  margin-top: 2rem;
+}
+.mu-mu-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  animation: mu-in-left 0.6s ease-out both;
+}
+.mu-mu-side.right {
+  animation-name: mu-in-right;
+}
+.mu-mu-side.right .avatar {
+  transform: scaleX(-1);
+}
+.mu-vs {
+  font-size: 3rem;
+  color: var(--yellow);
+  text-shadow: 0 0 12px var(--red);
+}
+.mu-vs.slam {
+  font-size: 6rem;
+  animation: mu-slam 0.5s 1.1s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+.mu-name {
+  font-size: 1.5rem;
+  color: var(--c, #fff);
+}
+@keyframes mu-in-left {
+  from {
+    transform: translateX(-60vw);
+  }
+}
+@keyframes mu-in-right {
+  from {
+    transform: translateX(60vw);
+  }
+}
+@keyframes mu-slam {
+  from {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ arena */
+.mu-arena {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.mu-stage {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 6vw;
+  height: 100%;
+}
+.mu-fighter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+/* facing each other: the left one leans right, the right one is mirrored */
+.mu-fighter.right .mu-body {
+  transform: scaleX(-1);
+}
+.mu-body {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s;
+}
+.mu-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+.mu-stat {
+  font-size: 1.3rem;
+}
+.mu-pips {
+  display: flex;
+  gap: 0.35rem;
+}
+.mu-pips span {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--c, #fff);
+}
+.mu-pips span.on {
+  background: var(--c, #fff);
+  box-shadow: 0 0 8px var(--c, #fff);
+}
+.mu-hype {
+  color: var(--yellow);
+  font-size: 1.2rem;
+  animation: mu-pulse 0.6s infinite alternate;
+}
+.mu-sd {
+  color: var(--red);
+}
+
+.mu-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.mu-turn-status {
+  min-height: 1.6rem;
+  font-size: 1.4rem;
+  color: var(--yellow);
+}
+.mu-bubble {
+  position: relative;
+  max-width: 70vw;
+  min-height: 5rem;
+  padding: 1rem 1.6rem;
+  border-color: var(--c, #fff);
+  text-align: center;
+}
+.mu-bubble::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 18%;
+  border: 14px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--c, #fff);
+}
+.mu-bubble.right::after {
+  left: auto;
+  right: 18%;
+}
+.mu-joke {
+  font-size: 2rem;
+  line-height: 1.3;
+}
+.mu-wait {
+  font-size: 1.5rem;
+}
+.mu-tag {
+  color: var(--yellow);
+  margin-bottom: 0.3rem;
+}
+.mu-w {
+  display: inline-block;
+  white-space: pre;
+}
+.mu-w.hide {
+  visibility: hidden;
+}
+.mu-w.pop {
+  animation: mu-pop 0.25s ease-out;
+}
+@keyframes mu-pop {
+  from {
+    transform: scale(1.8) translateY(-6px);
+    opacity: 0;
+  }
+}
+.mu-counts {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1.5rem;
+}
+.mu-counts span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.mu-stamp {
+  position: absolute;
+  right: -1.5rem;
+  top: -1.5rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 1.6rem;
+  background: var(--red);
+  color: #fff;
+  transform: rotate(8deg);
+}
+.mu-stamp.r3 {
+  background: var(--yellow);
+  color: #000;
+  font-size: 2.2rem;
+}
+.mu-stamp.r-1 {
+  background: #555;
+}
+.mu-judge {
+  margin-top: 0.4rem;
+}
+
+/* ------------------------------------------------------------ effects */
+.mu-fx {
+  position: absolute;
+  inset: -20% -40% -4% -40%;
+  pointer-events: none;
+}
+.mu-fx > * {
+  position: absolute;
+}
+/* attacker: cool face – pixel sunglasses over the eyes */
+.mu-wrap {
+  position: relative;
+}
+.mu-over {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.mu-shades {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 23%;
+  height: 7%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 7px solid #111;
+  animation: mu-drop 0.4s ease-out both;
+}
+.mu-shades i {
+  width: 44%;
+  height: 100%;
+  background: linear-gradient(135deg, #3a3850 0 30%, #111 30%);
+  border-radius: 0 0 35% 35%;
+}
+@keyframes mu-drop {
+  from {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+/* … with fire around … */
+.mu-flames {
+  inset: 25% 18% 0 18%;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 100%, #ff6a00cc 0 35%, transparent 60%),
+    radial-gradient(ellipse at 30% 90%, #ffb300aa 0 25%, transparent 50%),
+    radial-gradient(ellipse at 70% 90%, #ff3d00aa 0 25%, transparent 50%);
+  filter: blur(4px);
+  animation: mu-flicker 0.18s infinite alternate;
+}
+/* … or the full super aura */
+.mu-aura {
+  inset: 0 22% 0 22%;
+  z-index: 1;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(ellipse at 50% 60%, #fff7a0 0 25%, #ffd400aa 45%, transparent 70%);
+  box-shadow:
+    0 0 40px 20px #ffd40088,
+    0 0 90px 40px #ffae0055;
+  animation: mu-aura 0.25s infinite alternate;
+}
+.mu-aura.two {
+  inset: -8% 28% 10% 28%;
+  animation-duration: 0.17s;
+  opacity: 0.7;
+}
+.fx-cool3 .mu-body {
+  filter: drop-shadow(0 0 10px #ffe94d) brightness(1.15);
+  animation: mu-shake 0.08s infinite;
+}
+@keyframes mu-flicker {
+  to {
+    transform: scaleY(1.12) translateY(-4%);
+    opacity: 0.85;
+  }
+}
+@keyframes mu-aura {
+  to {
+    transform: scale(1.06, 1.12);
+    opacity: 0.8;
+  }
+}
+@keyframes mu-shake {
+  50% {
+    transform: translate(1px, -1px);
+  }
+}
+
+/* target: angry → dying → explosion, skeleton, ash */
+.fx-roast1 .mu-body {
+  animation: mu-shake 0.1s 6;
+  filter: hue-rotate(-20deg) saturate(1.6);
+}
+.fx-roast2 .mu-body {
+  transform-origin: 50% 100%;
+  animation: mu-die 1.6s ease-in forwards;
+}
+.mu-fighter.right.fx-roast2 .mu-body {
+  animation-name: mu-die-right;
+}
+@keyframes mu-die {
+  30% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(-80deg) translateY(10%);
+    filter: grayscale(0.7);
+  }
+}
+@keyframes mu-die-right {
+  30% {
+    transform: scaleX(-1) rotate(-8deg);
+  }
+  100% {
+    transform: scaleX(-1) rotate(-80deg) translateY(10%);
+    filter: grayscale(0.7);
+  }
+}
+.fx-roast3 .mu-body {
+  animation: mu-burn 0.9s ease-in forwards;
+}
+@keyframes mu-burn {
+  60% {
+    filter: brightness(3) sepia(1) saturate(4);
+  }
+  100% {
+    filter: brightness(0.1);
+    opacity: 0;
+  }
+}
+.mu-boom {
+  left: 50%;
+  top: 30%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  animation: mu-boom 0.9s ease-out forwards;
+}
+@keyframes mu-boom {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+.mu-skeleton {
+  left: 50%;
+  top: 30%;
+  z-index: 3;
+  transform: translateX(-50%);
+  filter: sepia(1) brightness(0.6);
+  animation: mu-crumble 1.4s 0.6s ease-in forwards;
+}
+@keyframes mu-crumble {
+  to {
+    transform: translate(-50%, 140%) scaleY(0.1);
+    opacity: 0;
+  }
+}
+.mu-ash {
+  left: 30%;
+  right: 30%;
+  bottom: 0;
+  height: 14px;
+  background: radial-gradient(ellipse at 50% 100%, #555 0 50%, transparent 70%);
+  animation: mu-ash 0.6s ease-out both;
+}
+@keyframes mu-ash {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* a flop: the attacker is sad, the target laughs */
+.fx-flop .mu-body {
+  filter: grayscale(0.6);
+}
+
+/* reactions */
+.mu-float {
+  bottom: 30%;
+  z-index: 6;
+  animation: mu-float 1.6s ease-out forwards;
+}
+@keyframes mu-float {
+  to {
+    transform: translateY(-260px) scale(1.4);
+    opacity: 0;
+  }
+}
+.mu-tomato {
+  top: 20%;
+  z-index: 6;
+  animation: mu-tomato 1.6s ease-in forwards;
+}
+.mu-fighter.left .mu-tomato {
+  --from: 60vw;
+}
+.mu-fighter.right .mu-tomato {
+  --from: -60vw;
+}
+@keyframes mu-tomato {
+  from {
+    transform: translate(var(--from), -40vh) rotate(0);
+  }
+  35% {
+    transform: translate(0, 0) rotate(360deg) scale(1);
+  }
+  45% {
+    transform: translate(0, 0) scale(1.6, 0.5);
+  }
+  to {
+    transform: translate(0, 0) scale(1.6, 0.5);
+    opacity: 0;
+  }
+}
+@keyframes mu-pulse {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* ------------------------------------------------------------ result, bracket, summary */
+.mu-result {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+.mu-res-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.mu-res-side.lost {
+  opacity: 0.7;
+}
+.mu-res-mid {
+  text-align: center;
+}
+.mu-rounds {
+  font-size: 1.6rem;
+}
+.mu-bracket {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+.mu-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 1rem;
+}
+.mu-match {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 14rem;
+}
+.mu-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--c, #fff);
+}
+.mu-slot.empty {
+  color: #888;
+}
+.mu-slot.won {
+  font-weight: bold;
+  text-shadow: 0 0 6px var(--c);
+}
+.mu-slot.lost {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.mu-champ {
+  text-align: center;
+  font-size: 2.4rem;
+  color: var(--yellow);
+  margin-top: 1rem;
+}
+.mu-hls {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.mu-hl {
+  max-width: 40vw;
+  border-color: var(--c);
+}
+.mu-hl.best {
+  box-shadow: 0 0 24px #ffb30088;
+}
+.mu-hl.worst .mu-joke {
+  opacity: 0.8;
+}
+.mu-by {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+/* ------------------------------------------------------------ phone */
+.mup .mu-count {
+  text-align: center;
+  font-size: 1.1rem;
+}
+.mup .mu-count.ok {
+  color: var(--yellow);
+}
+.mu-starters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.mu-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.mu-starter {
+  text-align: left;
+  cursor: pointer;
+}
+.mu-mine {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.mu-joke-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+}
+.mu-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+.mu-pick {
+  text-align: left;
+}
+.mu-free {
+  margin-top: 0.6rem;
+}
+.mu-countdown {
+  font-size: 1.8rem;
+  text-align: center;
+  color: var(--yellow);
+}
+.mu-mic.pulse {
+  animation: mu-pulse 0.5s infinite alternate;
+}
+.mu-live {
+  min-height: 3rem;
+  font-size: 1.2rem;
+  text-align: center;
+}
+.mu-reacts {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+.mu-react {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.8rem 1.2rem;
+}
+.mu-react[disabled] {
+  opacity: 0.4;
+}
+.mu-react.hit {
+  animation: mu-hit 0.2s;
+}
+@keyframes mu-hit {
+  50% {
+    transform: scale(0.85);
+  }
+}
+.mu-vsline {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-content: center;
+}

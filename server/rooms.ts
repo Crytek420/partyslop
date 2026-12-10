@@ -120,12 +120,13 @@ export class RoomManager {
     return !!this.roomOf(pid);
   }
 
-  publicProfile(p: Profile): PublicProfile {
-    return this.profiles.publicProfile(p);
+  /** A profile outside of a lobby view (`sfw`: as a SFW lobby shows it – the device's lobby). */
+  publicProfile(p: Profile, sfw = false): PublicProfile {
+    return this.profiles.publicProfile(p, sfw);
   }
 
-  profileDetails(p: Profile): ProfileDetails {
-    return this.profiles.profileDetails(p);
+  profileDetails(p: Profile, sfw = false): ProfileDetails {
+    return this.profiles.profileDetails(p, sfw);
   }
 
   /** A profile changed (name, look …): every lobby that shows it updates. */

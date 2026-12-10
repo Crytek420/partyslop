@@ -26,6 +26,7 @@ import type { DurakPlayerView } from '../shared/games/durak.ts';
 import type { QuipAudienceView, QuipPlayerView } from '../shared/games/quip.ts';
 import type { SaladAudienceView, SaladPlayerView } from '../shared/games/salad.ts';
 import type { RapAudienceView, RapPlayerView } from '../shared/games/rap.ts';
+import type { MutterAudienceView, MutterPlayerView } from '../shared/games/mutter.ts';
 import type { KaraokePlayerView } from '../shared/games/karaoke.ts';
 import { MILLS_AT, type MuehlePlayerView } from '../shared/games/muehle.ts';
 import type { MemoryPlayerView } from '../shared/games/memory.ts';
@@ -78,6 +79,14 @@ const PUNCHLINES = [
   'Ein singender Kühlschrank',
   'Dreißig Gartenzwerge',
   'Linkshändige Pinguine',
+];
+const MOM_JOKES = [
+  'Deine Mutter ist so langsam, sogar das Navi sagt „Bitte wenden“ zu ihr.',
+  'Deine Mutter ist so alt, ihr Ausweis ist auf Steintafeln.',
+  'Deine Mutter sucht das WLAN mit dem Bügeleisen.',
+  'Deine Mutter ist so geizig, sie fragt beim Zahnarzt nach Rabatt.',
+  'Deine Mutter ist so laut, der Toaster flieht vor ihr.',
+  'Deine Mutter hält Pinguine für Kellner.',
 ];
 const SENTENCES = [
   'Ich esse gerne Pizza mit Ananas und Senf.',
@@ -458,6 +467,27 @@ export function createBotBrain({
   // Karaoke: sings with a "microphone" – mostly the right notes (sometimes an octave up), with
   // wobbles and missed bits depending on the bot's talent; rates with 3–5 stars
   const talent = 0.45 + Math.random() * 0.5;
+  // Deine Mutter Battle: a few canned jokes, a random one per turn, some fire for the others
+  function mutter(d: MutterPlayerView | MutterAudienceView, audience: boolean) {
+    if (d.screen === 'write' && !audience && d.jokes.length < 4)
+      once(
+        `mw${d.key}-${d.jokes.length}`,
+        () => send({ a: 'write', text: pick(list('MOM_JOKES', MOM_JOKES)) }),
+        1500,
+        6000,
+      );
+    if (d.screen !== 'battle') return;
+    if (d.role === 'fighter' && d.myTurn && d.state === 'pick' && d.jokes.length)
+      once(`mp${d.turnN}`, () => send({ a: 'pick', id: pick(d.jokes).id }), 1500, 5000);
+    const vote = d.role === 'voter' ? d.voteOpen : d.canVote;
+    if (vote && !reacted.has(`m${d.turnN}`)) {
+      reacted.add(`m${d.turnN}`);
+      const boo = Math.random() < 0.2;
+      for (let n = boo ? 1 : 1 + Math.floor(Math.random() * 3); n > 0; n--)
+        later(() => send({ a: 'react', kind: boo ? 'boo' : 'fire' }), 300, 2500);
+    }
+  }
+
   function karaoke(d: KaraokePlayerView) {
     if (d.screen === 'ready' && d.role === 'singer' && !d.ready)
       once(`r${d.key}`, () => send({ a: 'ready', mic: d.usesMic }), 1500, 5000);
@@ -745,6 +775,7 @@ export function createBotBrain({
     quip,
     salad,
     rap,
+    mutter,
     karaoke,
     muehle,
     memory,

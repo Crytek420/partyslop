@@ -66,6 +66,11 @@ same settings and _Probe-Spruch_ – also while a game runs. Other VIPs in the l
   nothing suggestive); in 18+ lobbies (the default) it may swear.
 - **[Reimschlacht](games/reimschlacht.md)**: the same voice raps the verses (one speech call per
   verse, counted on the usage panel as `rap`).
+- **[Deine Mutter Battle](games/deine-mutter-battle.md)**: the voice reads the jokes out (one speech
+  call per joke, made when it's written; usage `read`). With fewer than two voters the moderator's
+  model judges each joke 1–10 (usage `judge`), and with an OpenAI key freestyles are transcribed live
+  (Realtime API, `MODERATOR_STT_MODEL`, default `gpt-4o-transcribe`). At the end it sums up the best
+  and the worst joke.
 
 The music ducks while it talks. Demo games stay silent.
 
