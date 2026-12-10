@@ -1,7 +1,7 @@
 import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
-import { avatarEl, faceEl, emojiImg, gameIcon, emoteImg, refreshChangedPlayers } from '../common/pixel.js';
+import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, emoteImg, refreshChangedPlayers } from '../common/pixel.js';
 import { cutoutEditor } from './editor.js';
 import { createRemote } from './remote.js';
 import { createReporter } from './report.js';
@@ -792,6 +792,8 @@ const gameApi: PlayerApi = {
   avatarEl,
   faceEl,
   emojiImg,
+  rawEmojiImg,
+  iconText,
   gameIcon,
 };
 

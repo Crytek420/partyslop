@@ -385,7 +385,7 @@ function table(root: HTMLElement, first: TableData, api: Api) {
       showBanner(t('poker.showdown'));
     } else if (d.phase === 'win' && d.result) {
       const pid = Object.keys(d.result.won)[0];
-      status.textContent = t('poker.noShowdown', { name: api.player(pid).name });
+      clear(status).append(...api.iconText(t('poker.noShowdown', { name: api.player(pid).name })));
     } else status.textContent = '';
 
     // music & sounds on phase changes

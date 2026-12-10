@@ -58,7 +58,7 @@ export function mount(root: HTMLElement, api: Api) {
   };
   player.onBlocked = (resume) => {
     blockedEl?.remove();
-    const btn = h('button.btn.big.yellow.sq-blocked', { onclick: () => { resume(); btn.remove(); blockedEl = null; } }, api.t('songs.clickToPlay'));
+    const btn = h('button.btn.big.yellow.sq-blocked', { onclick: () => { resume(); btn.remove(); blockedEl = null; } }, ...api.iconText(api.t('songs.clickToPlay')));
     blockedEl = btn;
     document.body.append(btn);
   };

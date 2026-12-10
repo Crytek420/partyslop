@@ -28,9 +28,9 @@ export const PALETTE: Record<string, string> = {
   l: '#bdeef0',
   '~': '#3ee0d0', '^': '#ffd23f', '*': '#f4f0ff',
 };
-const NO_OUTLINE = '~^*';
+export const NO_OUTLINE = '~^*';
 
-type Grid = string[][];
+export type Grid = string[][];
 const blank = (): Grid => Array.from({ length: N }, () => Array<string>(N).fill('.'));
 const put = (g: Grid, x: number, y: number, ch: string) => { if (x >= 0 && y >= 0 && x < N && y < N) g[y][x] = ch; };
 const rect = (g: Grid, x: number, y: number, w: number, h: number, ch: string) => {
@@ -57,7 +57,7 @@ const fromRows = (rows: string[]): Grid => {
 };
 
 /** 1px outline around everything opaque (4-neighbourhood, like the avatars). */
-function outline(g: Grid): Grid {
+export function outline(g: Grid): Grid {
   const solid = (x: number, y: number) => { const ch = g[y]?.[x] ?? '.'; return ch !== '.' && !NO_OUTLINE.includes(ch); };
   const out = g.map((r) => [...r]);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {

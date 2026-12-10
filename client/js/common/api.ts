@@ -7,7 +7,7 @@ import type { Attention } from './attention.js';
 import type { audio } from './audio.js';
 import type { h } from './dom.js';
 import type { fmt, points, t } from './i18n.js';
-import type { avatarEl, chipStack, crownEl, emojiImg, emoteImg, faceEl, gameIcon } from './pixel.js';
+import type { avatarEl, chipStack, crownEl, emojiImg, emoteImg, faceEl, gameIcon, iconText, rawEmojiImg } from './pixel.js';
 
 /** What both sides offer. */
 export interface BaseApi {
@@ -21,7 +21,12 @@ export interface BaseApi {
   serverNow(): number;
   avatarEl: typeof avatarEl;
   faceEl: typeof faceEl;
+  /** an emoji of the interface: shown as its pixel-art UI icon (shared/ui-icons.ts) */
   emojiImg: typeof emojiImg;
+  /** an emoji that is content (memory cards …): always the emoji itself */
+  rawEmojiImg: typeof rawEmojiImg;
+  /** text whose emoji become inline UI icons */
+  iconText: typeof iconText;
   gameIcon: typeof gameIcon;
 }
 

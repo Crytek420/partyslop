@@ -174,7 +174,7 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     // players whose phone is reconnecting keep their place (greyed out)
     const list = room.players.filter((p) => p.online || p.reconnecting);
     const playing = list.filter((p) => !p.watching);
-    playersCount.textContent = playing.length === list.length ? String(list.length) : `${playing.length} + ${list.length - playing.length} 👀`;
+    clear(playersCount).append(...(playing.length === list.length ? [String(list.length)] : [`${playing.length} + ${list.length - playing.length} `, emojiImg('👀', 16, 'inline')]));
     addBotBtn.disabled = list.filter((p) => p.bot).length >= MAX_BOTS;
     clear(playersGrid);
     clear(teamTools);

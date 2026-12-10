@@ -42,7 +42,7 @@ export function memoryBoard(api: BaseApi, n: number, { size, onFlip = null }: { 
         shown[i] = sig;
         c.className = `mm-card ${card.state}`;
         const face = clear(c.firstElementChild as HTMLElement);
-        if (card.sym) face.append(api.emojiImg(card.sym, size));
+        if (card.sym) face.append(api.rawEmojiImg(card.sym, size));
         // found pairs carry the color of the finder's team (or the finder)
         const team = card.by ? teams.find((tm) => tm.members.includes(card.by!)) : null;
         c.style.setProperty('--by', team?.color || (card.by ? api.player(card.by).color || '' : ''));

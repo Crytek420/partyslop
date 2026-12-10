@@ -112,7 +112,7 @@ function lane(root: HTMLElement, d: V<'lane'>, api: Api) {
       faceEl(p, 32),
       h('div.bw-sname', h('b', t('bowling.board.up', { name: p.name })), h('div.muted', `${t('bowling.board.frame', { n: tn.frame + 1, total: x.frames })} · ${t('bowling.board.roll', { n: tn.roll + 1 })}`)),
       holding ? h(`span.chip${steady ? '.bw-ready' : '.blink'}`, t(steady ? 'bowling.board.ready' : 'bowling.board.holding')) : null,
-      tn.target ? h('span.chip.bw-target', t('bowling.training.goal', { target: t(`bowling.training.target.${tn.target}`) })) : null,
+      tn.target ? h('span.chip.bw-target', ...api.iconText(t('bowling.training.goal', { target: t(`bowling.training.target.${tn.target}`) }))) : null,
       pinsEl(tn.standing),
     ]);
     bar.set(tn.endsAt);

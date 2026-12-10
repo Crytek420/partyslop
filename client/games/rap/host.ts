@@ -52,7 +52,7 @@ function waiting(root: HTMLElement, d: V<'words'> | V<'write'>, api: Api, icon: 
   const bar = timerBar({ label: true, onSecond: (s) => { if (s <= 5 && s > 0) audio.tick(s <= 3); } });
   bar.set(d.endsAt);
   const faces = h('div');
-  root.append(header(api, d), h('div.g-center', h('div.rp-big-title', icon), h('div.rp-status.blink', text)), bar.el, faces);
+  root.append(header(api, d), h('div.g-center', h('div.rp-big-title', api.emojiImg(icon, 16, 'inline')), h('div.rp-status.blink', text)), bar.el, faces);
   const draw = (x: V<'words'> | V<'write'>) => clear(faces).append(doneFaces(api, x.players, new Set(x.done)));
   draw(d);
   return { update: draw, onEvent(e: Ev) { if (e.e === 'done') audio.submit(); }, destroy: () => bar.stop() };
@@ -63,7 +63,7 @@ const write = (root: HTMLElement, d: V<'write'>, api: Api) => waiting(root, d, a
 
 function prep(root: HTMLElement, d: V<'prep'>, api: Api) {
   api.audio.fadeOutMusic(1);
-  root.append(header(api, d), h('div.g-center', h('div.rp-big-title.rp-pulse', '🎙️'), h('div.rp-status.blink', api.t('rap.prep'))));
+  root.append(header(api, d), h('div.g-center', h('div.rp-big-title.rp-pulse', api.emojiImg('🎙️', 16, 'inline')), h('div.rp-status.blink', api.t('rap.prep'))));
   return {};
 }
 
@@ -119,7 +119,7 @@ function battle(root: HTMLElement, d: V<'battle'>, api: Api) {
     const v = x.verses[x.active];
     const tm = x.timing[x.active];
     const p = api.player(v.pid);
-    callout = h('div.rp-callout.pop-in', { style: { color: p.color } }, `🎤 ${p.name}`);
+    callout = h('div.rp-callout.pop-in', { style: { color: p.color } }, api.emojiImg('🎤', 16, 'inline'), ` ${p.name}`);
     lyrics.append(callout);
     v.bars.forEach((b, k) => {
       for (const [j, el] of [[0, setupEl(api, b)], [1, punchEl(api, b, { tag: false })]] as const) {

@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 import { SLOTS, SLOT_DEFAULTS, BUILTIN_BY_ID, isCustomItem, isAnimated, slotOfCustom, FACE_EMOTIONS, type ArmSpec, type Build, type FaceEmotion, type Facing, type Item, type ItemAnchors, type Pose, type Skin, type Slot } from '/shared/items.js';
 import type { Emote, Title } from '/shared/protocol.js';
+import { splitIcons, uiIconFor } from '/shared/ui-icons.js';
 
 /** What it takes to draw a player: any part of a public profile (missing parts get defaults). */
 export interface Look {
@@ -1183,15 +1184,30 @@ export function pixelEmoji(emoji: string, px = 18): string {
   return url;
 }
 
+/** A UI icon's image: public/img/icons/<name>.svg (made by scripts/ui-icons.ts). */
+export const uiIconUrl = (name: string) => `/img/icons/${name}.svg`;
+
+/** An emoji of the interface: its pixel-art UI icon (shared/ui-icons.ts), or the pixelated emoji if it has none. */
 export function emojiImg(emoji: string, size = 32, cls = ''): HTMLImageElement {
+  const icon = uiIconFor(emoji);
+  return h(`img.px.emoji${icon ? '.ui-icon' : ''}${cls ? `.${cls}` : ''}`, { src: icon ? uiIconUrl(icon) : pixelEmoji(emoji), alt: emoji, width: size, height: size, draggable: 'false' });
+}
+
+/** Always the emoji itself, never a UI icon – for content: emotes, memory cards. */
+export function rawEmojiImg(emoji: string, size = 32, cls = ''): HTMLImageElement {
   return h(`img.px.emoji${cls ? `.${cls}` : ''}`, { src: pixelEmoji(emoji), alt: emoji, width: size, height: size, draggable: 'false' });
+}
+
+/** Text with its UI-icon emoji as inline icons ("🏆 Final" → [icon, " Final"]); other emoji stay text. */
+export function iconText(text: string): (string | HTMLImageElement)[] {
+  return splitIcons(String(text)).map((p) => (typeof p === 'string' ? p : emojiImg(p.emoji, 16, 'inline')));
 }
 
 /** A game's pixel-art icon: public/img/games/<id>.svg (made by scripts/game-icons.ts).
  *  `fallback`: an emoji to show instead if there is no icon file for this game. */
 export function gameIcon(id: string, size = 32, fallback = '🎮'): HTMLImageElement {
   const img = h('img.px.emoji.game-icon', { src: `/img/games/${encodeURIComponent(id)}.svg`, alt: '', width: size, height: size, draggable: 'false' }) as HTMLImageElement;
-  img.onerror = () => { img.onerror = null; img.src = pixelEmoji(fallback); };
+  img.onerror = () => { img.onerror = null; const icon = uiIconFor(fallback); img.src = icon ? uiIconUrl(icon) : pixelEmoji(fallback); };
   return img;
 }
 
@@ -1199,7 +1215,7 @@ export function gameIcon(id: string, size = 32, fallback = '🎮'): HTMLImageEle
 export function emoteImg(emote: Emote | null | undefined, size = 32, cls = ''): HTMLElement {
   if (!emote) return h('span');
   if (emote.type === 'img') return h(`img.px.emoji${cls ? `.${cls}` : ''}`, { src: emote.url, alt: emote.name || '', width: size, height: size, draggable: 'false' });
-  return emojiImg(emote.value || '', size, cls);
+  return rawEmojiImg(emote.value || '', size, cls);
 }
 
 // ------------------------------------------------------------------ chips

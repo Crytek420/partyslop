@@ -69,7 +69,7 @@ function field(root: HTMLElement, d: V<'field'>, api: Api) {
   });
   const over = h('div.sn-over.hidden', h('div.sn-over-title', t('snapshot.board.over')));
   stageBox.append(over);
-  root.append(h('div.sn-wrap', stageBox, h('div.sn-side', h('div.sn-time', clock, bar.el), board, h('div.sn-feed-title', '📸 ', h('span.muted', t('snapshot.board.latest'))), feed)));
+  root.append(h('div.sn-wrap', stageBox, h('div.sn-side', h('div.sn-time', clock, bar.el), board, h('div.sn-feed-title', api.emojiImg('📸', 16, 'inline'), ' ', h('span.muted', t('snapshot.board.latest'))), feed)));
 
   const runners = runnersOf(api, d.order);
   const stage = new SnapStage(stageBox, d.seed);
@@ -203,7 +203,7 @@ function show(root: HTMLElement, d: V<'show'>, api: Api) {
       const dist = Math.min(c.dist, shownStars);
       const aim = Math.min(c.aim, Math.max(0, shownStars - 5));
       const pts = local > 0 ? POINTS.base + POINTS.level * (dist + aim) : 0;
-      return h('div.sn-rate-row', faceEl(p, 30), h('span.sn-rate-name', p.name, c.front ? ' 👀' : ''),
+      return h('div.sn-rate-row', faceEl(p, 30), h('span.sn-rate-name', p.name, c.front ? [' ', api.emojiImg('👀', 16, 'inline')] : ''),
         h('span.sn-rate-part', h('small', t('snapshot.show.dist')), stars(c.dist, Math.min(5, shownStars))),
         h('span.sn-rate-part', h('small', t('snapshot.show.aim')), stars(c.aim, Math.max(0, shownStars - 5))),
         h('b', `+${pts}`));
@@ -254,7 +254,7 @@ function show(root: HTMLElement, d: V<'show'>, api: Api) {
       pic.classList.add('flash');
       audio.click();
       clear(head).append(faceEl(by, 30), h('span', t('snapshot.show.by', { name: by.name })),
-        h('span.chip', p.zoom > 1.2 ? t('snapshot.show.zoom', { z: p.zoom.toFixed(1) }) : '📷'),
+        h('span.chip', p.zoom > 1.2 ? t('snapshot.show.zoom', { z: p.zoom.toFixed(1) }) : api.emojiImg('📷', 16, 'inline')),
         h('span.muted', t('snapshot.show.of', { n: x.idx + 1, total: x.photos.length })));
       if (x.stage === 'rate' && !x.paused) animate(p);
       else rateRows(p.caught, 1);
@@ -263,7 +263,7 @@ function show(root: HTMLElement, d: V<'show'>, api: Api) {
       rateRows(p.caught, 1);
     }
     pause.classList.toggle('hidden', !x.paused);
-    if (x.paused) pause.textContent = `⏸ ${t('snapshot.show.paused', { name: api.player(x.paused).name })}`;
+    if (x.paused) clear(pause).append(api.emojiImg('⏸', 16, 'inline'), ` ${t('snapshot.show.paused', { name: api.player(x.paused).name })}`);
   };
   draw(d);
 

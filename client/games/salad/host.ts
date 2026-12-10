@@ -68,7 +68,7 @@ function waiting(root: HTMLElement, d: V<'write'> | V<'build'>, api: Api, title:
 }
 
 function write(root: HTMLElement, d: V<'write'>, api: Api) {
-  return waiting(root, d, api, h('div', h('div.sl-big-title', d.final ? api.t('salad.final') : '🥗'), h('div.sl-status.blink', api.t('salad.writing'))), () => null);
+  return waiting(root, d, api, h('div', h('div.sl-big-title', d.final ? api.t('salad.final') : api.emojiImg('🥗', 16, 'inline')), h('div.sl-status.blink', api.t('salad.writing'))), () => null);
 }
 
 function build(root: HTMLElement, d: V<'build'>, api: Api) {
@@ -76,7 +76,7 @@ function build(root: HTMLElement, d: V<'build'>, api: Api) {
   const deco = h('div.sl-confetti', ['Wort', 'und', '!', 'Salat', '?', 'ich', 'Chef', '…', 'nie'].map((w, i) => h('span.sl-tile.float', { style: { animationDelay: `${i * 0.4}s`, left: `${6 + i * 10}%` } }, w)));
   root.append(deco);
   let cur = d;
-  const r = waiting(root, d, api, h('div', h('div.sl-big-title', '✂️'), h('div.sl-status.blink', api.t('salad.building'))), () => api.t('salad.tiles', { n: cur.words }));
+  const r = waiting(root, d, api, h('div', h('div.sl-big-title', api.emojiImg('✂️', 16, 'inline')), h('div.sl-status.blink', api.t('salad.building'))), () => api.t('salad.tiles', { n: cur.words }));
   return { ...r, update: (x: V<'build'>) => { cur = x; r.update(x); } };
 }
 

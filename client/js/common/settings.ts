@@ -1,6 +1,6 @@
 import { h, clear } from './dom.js';
 import { t } from './i18n.js';
-import { emojiImg } from './pixel.js';
+import { emojiImg, iconText } from './pixel.js';
 import type { SchemaField, SettingValue, Settings } from '/shared/protocol.js';
 
 /**
@@ -45,7 +45,7 @@ export function settingsForm<E extends HTMLElement>(el: E, gid: string, schema: 
       draw();
       el.append(h('div.setting-row', h('label', label), row));
     } else if (f.type === 'info') {
-      el.append(h(`div.setting-info${f.warn ? '.warn' : ''}`, f.icon ? emojiImg(f.icon, 22) : null, h('span', f.text)));
+      el.append(h(`div.setting-info${f.warn ? '.warn' : ''}`, f.icon ? emojiImg(f.icon, 22) : null, h('span', ...iconText(f.text))));
     } else if (f.type === 'multi') {
       const grid = h('div.sets-grid');
       const list = () => (values[f.key] as string[]) || [];

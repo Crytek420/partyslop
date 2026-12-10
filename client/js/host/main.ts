@@ -2,7 +2,7 @@ import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
 import { audio } from '../common/audio.js';
-import { avatarEl, faceEl, emojiImg, gameIcon, emoteImg, crownEl, chipStack, reactAvatars, refreshChangedPlayers, type Pose } from '../common/pixel.js';
+import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, emoteImg, crownEl, chipStack, reactAvatars, refreshChangedPlayers, type Pose } from '../common/pixel.js';
 import { mountLobby } from './lobby.js';
 import { createModerator } from './moderator.js';
 import { mountPodium, mountStats } from './results.js';
@@ -133,6 +133,8 @@ const api: HostApi = {
   avatarEl,
   faceEl,
   emojiImg,
+  rawEmojiImg,
+  iconText,
   gameIcon,
   crownEl,
   chipStack,
@@ -150,7 +152,7 @@ function updateMute() {
   sfxBtn.title = t(audio.sfxMuted ? 'lobby.sfxOff' : 'lobby.muteSfx');
 }
 updateMute();
-const skipBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: 'next' }) }, t('game.skip'));
+const skipBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: 'next' }) }, ...iconText(t('game.skip')));
 const abortBtn = confirmBtn('btn.red.small', t('game.abort'), () => ws.send({ t: 'abort' }));
 // pause: the game's timers stand still, the phones wait (real-time games can't be paused)
 const pauseBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: state.room?.paused ? 'resume' : 'pause' }) });
@@ -198,7 +200,7 @@ async function render() {
   skipBtn.classList.toggle('hidden', paused || !(inGame || room.phase === 'podium'));
   abortBtn.classList.toggle('hidden', room.phase === 'lobby');
   pauseBtn.classList.toggle('hidden', !(inGame && room.pausable));
-  clear(pauseBtn).append(t(paused ? 'game.resume' : 'game.pause'));
+  clear(pauseBtn).append(...iconText(t(paused ? 'game.resume' : 'game.pause')));
   pauseBtn.classList.toggle('yellow', paused);
   pauseBtn.classList.toggle('ghost', !paused);
 

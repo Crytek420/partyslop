@@ -1,6 +1,6 @@
 import { h, clear, toast } from '../common/dom.js';
 import { t } from '../common/i18n.js';
-import { avatarEl, emojiImg, FACE_EMOTIONS } from '../common/pixel.js';
+import { avatarEl, emojiImg, iconText, FACE_EMOTIONS } from '../common/pixel.js';
 import { cutoutEditor } from './editor.js';
 import type { ApiCall } from '../common/api.js';
 import type { Look } from '../common/pixel.js';
@@ -195,7 +195,7 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
       h(`button.card.title-item${!s.title ? '.on' : ''}`, { onclick: () => setTitle(null) }, t('shop.noTitle')),
       s.titles.map((x) => h(`button.card.title-item${s.title === x.key ? '.on' : ''}`, { onclick: () => setTitle(x.key) }, emojiImg(x.icon, 18), h('span', x.text))));
     box.append(h('div.shop-gold', emojiImg('🪙', 20), h('b', t('shop.gold', { n: s.gold }))),
-      h('div.muted.small-hint', t('shop.legend')), tabs);
+      h('div.muted.small-hint', ...iconText(t('shop.legend'))), tabs);
     const slider = glassesSlider();
     if (slider) box.append(slider);
     box.append(grid, h('label.lbl', t('shop.titles')),

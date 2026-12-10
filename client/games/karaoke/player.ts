@@ -245,7 +245,7 @@ function result(root: HTMLElement, d: V<'result'>, api: Api) {
     songLine(d),
     h('div.kp-faces', d.results.map((r) => h('div.kp-res',
       api.faceEl(api.player(r.pid), 56),
-      r.pitch != null ? h('div', `🎯 ${api.fmt(r.pitch)}`) : null,
+      r.pitch != null ? h('div', api.emojiImg('🎯', 16, 'inline'), ` ${api.fmt(r.pitch)}`) : null,
       r.stars != null ? h('div', `★ ${r.stars.toFixed(1).replace('.', ',')}`) : null,
       h('div.kp-res-pts', `+${api.fmt(r.points)}`)))),
     d.mine != null ? h('div.panel', h('div.muted', t('karaoke.player.yourPoints')), h('div.qp-big', `+${api.fmt(d.mine)}`)) : null));

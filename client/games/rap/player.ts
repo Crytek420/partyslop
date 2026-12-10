@@ -137,7 +137,7 @@ function battle(root: HTMLElement, d: V<'battle'>, api: Api) {
     const me = api.me()?.id;
     if (!api.audience && me && x.active === me) {
       vibrate([40, 30, 40]);
-      box.append(h('div.qp-big.blink', t('rap.player.yourTurn')));
+      box.append(h('div.qp-big.blink', ...api.iconText(t('rap.player.yourTurn'))));
       return;
     }
     if (!x.active) {

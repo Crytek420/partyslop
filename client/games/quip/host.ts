@@ -53,7 +53,7 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
   const bar = timerBar({ label: true, onSecond: (s) => { if (s <= 5 && s > 0) audio.tick(s <= 3); } });
   bar.set(d.endsAt);
   const faces = h('div');
-  root.append(header(api, d), h('div.g-center', h('div.qp-big-title', d.final ? t('quip.final') : '🎤'), h('div.qp-writing.blink', t('quip.writing'))), bar.el, faces);
+  root.append(header(api, d), h('div.g-center', h('div.qp-big-title', d.final ? t('quip.final') : api.emojiImg('🎤', 16, 'inline')), h('div.qp-writing.blink', t('quip.writing'))), bar.el, faces);
   const draw = (x: V<'write'>) => clear(faces).append(doneFaces(api, x.players, new Set(x.done)));
   draw(d);
   return { update: draw, onEvent(e: Ev) { if (e.e === 'done') audio.submit(); }, destroy: () => bar.stop() };

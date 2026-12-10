@@ -63,7 +63,7 @@ function turn(root: HTMLElement, d: V<'turn'>, api: Api) {
         const key = x.card.key;
         body.append(cardEl(api, x.card), h('div.tbp-btns',
           h('button.btn.green', { onclick: () => { vibrate(25); api.send({ a: 'ok', key }); } }, '✔ ', t('taboo.player.right')),
-          h('button.btn.ghost', { onclick: () => { vibrate(10); api.send({ a: 'skip', key }); } }, '⏭ ', t('taboo.player.skip'))));
+          h('button.btn.ghost', { onclick: () => { vibrate(10); api.send({ a: 'skip', key }); } }, api.emojiImg('⏭', 16, 'inline'), ' ', t('taboo.player.skip'))));
       }
     } else if (x.role === 'guesser') {
       body.append(h('div.p-center', h('div.qp-big', t('taboo.player.teamExplains', { name: api.player(x.explainer).name }))));
@@ -72,7 +72,7 @@ function turn(root: HTMLElement, d: V<'turn'>, api: Api) {
     } else {
       const key = x.card.key;
       body.append(cardEl(api, x.card), h('div.muted.center', t('taboo.player.buzzHint')),
-        h('button.btn.red.tbp-buzz', { onclick: () => { vibrate([80, 30, 80]); api.send({ a: 'buzz', key }); } }, '🚨 ', t('taboo.player.buzz')));
+        h('button.btn.red.tbp-buzz', { onclick: () => { vibrate([80, 30, 80]); api.send({ a: 'buzz', key }); } }, api.emojiImg('🚨', 16, 'inline'), ' ', t('taboo.player.buzz')));
     }
   }
   draw(d);
@@ -83,6 +83,6 @@ function summary(root: HTMLElement, d: V<'summary'>, api: Api) {
   const { t } = api;
   root.append(h('div.p-center',
     h('div.qp-big', t('taboo.summary')),
-    h('div.tbp-sum', d.results.map((r) => h('div', `${t(`taboo.res.${r.res}`)} ${r.term}`)))));
+    h('div.tbp-sum', d.results.map((r) => h('div', ...api.iconText(`${t(`taboo.res.${r.res}`)} ${r.term}`))))));
   return {};
 }

@@ -95,7 +95,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     const res = resultText(api, b);
     if (res) {
       const w = b.result!.winner;
-      status.append(h('div.qp-big', w === null ? t('muehle.player.draw') : w === x.me ? t('muehle.player.won') : t('muehle.player.lost')),
+      status.append(h('div.qp-big', ...api.iconText(w === null ? t('muehle.player.draw') : w === x.me ? t('muehle.player.won') : t('muehle.player.lost'))),
         h('div.muted', res.reason), h('div.muted.blink', t('muehle.player.waitOthers')));
     } else if (a) {
       status.classList.add('mine');

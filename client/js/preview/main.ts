@@ -2,7 +2,7 @@ import { h, clear } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { serverNow } from '../common/ws.js';
 import { audio } from '../common/audio.js';
-import { avatarEl, faceEl, emojiImg, gameIcon, crownEl, chipStack } from '../common/pixel.js';
+import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, crownEl, chipStack } from '../common/pixel.js';
 import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
 import { fakePlayers, type Fixture, type Fixtures, type PreviewCtx } from './fixture.js';
 import type { RoomPlayer } from '/shared/protocol.js';
@@ -57,6 +57,8 @@ const api: HostApi = {
   avatarEl,
   faceEl,
   emojiImg,
+  rawEmojiImg,
+  iconText,
   gameIcon,
   crownEl,
   chipStack,
@@ -94,7 +96,7 @@ async function show(gameId: string) {
   document.title = `${gameId} · ${fid} · ${n}P – Preview`;
   // the TV's top bar (Weiter / Abbrechen / sound) – game headers leave room for it
   document.body.append(h('div.topbar',
-    h('button.btn.ghost.small', t('game.skip')), h('button.btn.red.small', t('game.abort')),
+    h('button.btn.ghost.small', ...iconText(t('game.skip'))), h('button.btn.red.small', t('game.abort')),
     h('button.btn.ghost.icon.music-btn', emojiImg('🎵', 28)), h('button.btn.ghost.icon', emojiImg('🔊', 28))));
   const mod: HostModule = await import(`/games/${gameId}/host.js`);
   const el = h('div.screen');

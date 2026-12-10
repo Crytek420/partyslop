@@ -111,7 +111,7 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
   bar.set(d.endsAt);
   const status = h('div.bw-status');
   const pad = h('div.bw-pad');
-  const circle = h('div.bw-circle', h('span', '🎳'));
+  const circle = h('div.bw-circle', api.emojiImg('🎳', 16, 'inline'));
   pad.append(circle);
   // the start position on the approach: ◀ ▶ move the bowler on the TV
   let pos = d.pos;
@@ -145,7 +145,7 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
   const nudge = () => api.attention(thrown || circle.classList.contains('held') ? null : { key: cur.key, endsAt: cur.endsAt, turn: cur.roll === 0 });
   // training mode: the target of this throw, the raw data goes with it
   const training = !!d.target;
-  if (d.target) root.querySelector('.bw-top')?.append(h('div.bw-target', t('bowling.training.goal', { target: t(`bowling.training.target.${d.target}`) })));
+  if (d.target) root.querySelector('.bw-top')?.append(h('div.bw-target', ...api.iconText(t('bowling.training.goal', { target: t(`bowling.training.target.${d.target}`) }))));
   const setStatus = (text: string, cls = '') => {
     status.className = `bw-status ${cls}`;
     status.textContent = text;

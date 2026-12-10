@@ -63,7 +63,7 @@
   background: radial-gradient(circle at 35% 30%, #ff7a86, #e0182f 55%, #8a0718); box-shadow: 0 0 0 6px #2a0a14, 0 0 30px rgba(255, 59, 79, .7);
   transition: transform .12s, box-shadow .12s; touch-action: none;
 }
-.bw-circle span { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .35)); pointer-events: none; }
+.bw-circle .emoji { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .35)); pointer-events: none; }
 .bw-circle.held { transform: scale(.92); box-shadow: 0 0 0 6px #2a0a14, 0 0 60px rgba(255, 225, 77, .95); }
 .bw-circle.gone { opacity: .25; transform: scale(.7); }
 .bw-pad.swipe .bw-circle { width: min(36vw, 26vh); font-size: 9vw; transition: none; }

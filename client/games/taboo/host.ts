@@ -34,7 +34,7 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
 function resultsList(api: Api, results: CardResult[]) {
   const { t } = api;
   return h('div.tb-results', results.map((r) => h(`div.tb-res.${r.res}.slide-up`,
-    h('span.tb-res-icon', t(`taboo.res.${r.res}`)),
+    h('span.tb-res-icon', ...api.iconText(t(`taboo.res.${r.res}`))),
     h('span', r.term),
     r.by ? api.faceEl(api.player(r.by), 22) : null)));
 }

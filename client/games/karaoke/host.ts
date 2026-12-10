@@ -83,7 +83,7 @@ function ready(root: HTMLElement, d: V<'ready'>, api: KApi) {
     for (const s of x.singers) {
       singers.append(singerCard(api, s, h('div.k-ready-state',
         x.singers.length > 1 || x.mode === 'duet' ? h('span.chip', t('karaoke.part', { n: s.part + 1 })) : null,
-        s.ready ? h('span.k-ok', s.mic ? '🎤 ✔' : '✔') : h('span.muted.blink', '…'))));
+        s.ready ? h('span.k-ok', s.mic ? api.emojiImg('🎤', 16, 'inline') : null, '✔') : h('span.muted.blink', '…'))));
     }
     sit.textContent = x.sitOut ? t('karaoke.sitOut', { name: api.player(x.sitOut).name }) : '';
     bar.set(x.endsAt);
@@ -110,7 +110,7 @@ function sing(root: HTMLElement, d: V<'sing'>, api: KApi) {
   const singersEl = h('div.k-live');
   for (const s of d.singers) {
     const p = api.player(s.pid);
-    const score = h('div.k-live-score', s.mic ? '0' : '🎤✖');
+    const score = h('div.k-live-score', ...(s.mic ? ['0'] : [api.emojiImg('🎤', 16, 'inline'), '✖']));
     const pop = h('div.k-pop');
     chips.set(s.pid, { score, pop });
     singersEl.append(h(`div.k-live-singer.part${s.part}`, api.faceEl(p, 40), h('div.k-live-name', p.name), score, pop));

@@ -63,7 +63,7 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
     header(api, d, t('bluff.writeNow')),
     h('div.g-center',
       h('div.panel.bl-q', h('div.g-big-text', { style: { fontSize: qSize(d.q) } }, d.q)),
-      h('div.bl-hint.blink', '🤥 ', t('bluff.writeNow'))),
+      h('div.bl-hint.blink', ...api.iconText(`🤥 ${t('bluff.writeNow')}`))),
     bar.el,
     h('div.bl-foot', faces, count));
   const draw = (x: V<'write'>) => {

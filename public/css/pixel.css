@@ -149,6 +149,8 @@ h1, h2, h3, h4 { font-family: var(--title); font-weight: normal; margin: 0 0 .6e
 }
 
 .emoji { display: inline-block; vertical-align: middle; }
+/* a UI icon inside running text (iconText, clocks, titles): as tall as the letters around it */
+img.emoji.inline { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
 
 /* --------------------------------------------------------------- checkbox */
 .check {

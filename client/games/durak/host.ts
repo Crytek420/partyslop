@@ -118,7 +118,7 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
       else if (e.e === 'out') audio.fanfare();
       else if (e.e === 'caught' || e.e === 'false_alarm') {
         audio[e.e === 'caught' ? 'alarm' : 'buzzer']();
-        clear(flash).append(h(`div.dk-flash-box.pop-in.${e.e}`, eventText(api, e)));
+        clear(flash).append(h(`div.dk-flash-box.pop-in.${e.e}`, ...api.iconText(eventText(api, e) || '')));
         setTimeout(() => clear(flash), 2500);
       }
     },

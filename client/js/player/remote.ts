@@ -1,6 +1,6 @@
 import { h, clear, append, type Child } from '../common/dom.js';
 import { t } from '../common/i18n.js';
-import { emojiImg, gameIcon } from '../common/pixel.js';
+import { emojiImg, gameIcon, iconText } from '../common/pixel.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
 import { confirmBtn, betaBadge } from '../common/ui.js';
 import type { HostToServer, ModeratorPrefs, PlayerRoomMsg, PlayerToServer, SchemaField, Settings, SettingsMsg } from '/shared/protocol.js';
@@ -147,9 +147,9 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
     } else if (r.phase === 'game') {
       append(body, [
         remote.pausable ? (r.paused
-          ? h('button.btn.block.yellow', { onclick: () => vip({ t: 'resume' }) }, t('game.resume'))
-          : h('button.btn.block.ghost', { onclick: () => vip({ t: 'pause' }) }, t('game.pause'))) : null,
-        r.paused ? null : h('button.btn.block.cyan', { onclick: () => vip({ t: 'next' }) }, t('game.skip')),
+          ? h('button.btn.block.yellow', { onclick: () => vip({ t: 'resume' }) }, ...iconText(t('game.resume')))
+          : h('button.btn.block.ghost', { onclick: () => vip({ t: 'pause' }) }, ...iconText(t('game.pause')))) : null,
+        r.paused ? null : h('button.btn.block.cyan', { onclick: () => vip({ t: 'next' }) }, ...iconText(t('game.skip'))),
         confirmBtn('btn.block.red', t('game.abort'), () => vip({ t: 'abort' }))]);
     } else {
       append(body, [

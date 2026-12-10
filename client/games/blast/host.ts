@@ -55,7 +55,8 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   audio.playMusic('tension');
   audio.setIntensity(0.3);
   const two = d.arenas.length > 1;
-  const clock = h('div.bl-clock');
+  const clockText = h('span');
+  const clock = h('div.bl-clock', api.emojiImg('⏱', 16, 'inline'), ' ', clockText);
   const roundChip = h('div.bl-round');
   const sudden = h('div.bl-sudden.hidden', t('blast.board.sudden'));
   const count = h('div.bl-count.hidden');
@@ -99,7 +100,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
         faceEl(p, 26),
         h('div.bl-pname', p.name),
         h('div.bl-pscore', String(x.scores[pid] || 0)),
-        place && !won ? h('div.bl-pplace', `${place}.`) : won ? h('div.bl-pplace', '🏆') : null);
+        place && !won ? h('div.bl-pplace', `${place}.`) : won ? h('div.bl-pplace', api.emojiImg('🏆', 16, 'inline')) : null);
     }));
     if (a.over) {
       const other = x.arenas.find((o) => o.id !== a.id && !o.over);
@@ -118,7 +119,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
 
   const draw = (x: V<'play'>) => {
     cur = x;
-    roundChip.textContent = x.final ? `🏆 ${t('blast.board.final')}` : t('blast.board.round', { n: x.round, total: x.rounds });
+    clear(roundChip).append(...api.iconText(x.final ? `🏆 ${t('blast.board.final')}` : t('blast.board.round', { n: x.round, total: x.rounds })));
     x.arenas.forEach((a, i) => {
       const u = ui[i];
       if (!u) return;
@@ -150,7 +151,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       }
     } else count.classList.add('hidden');
     const left = cur.endsAt - now;
-    clock.textContent = `⏱ ${fmtClock(Math.min(left, cur.endsAt - cur.goAt))}`;
+    clockText.textContent = fmtClock(Math.min(left, cur.endsAt - cur.goAt));
     const s = Math.ceil(left / 1000);
     if (s !== lastSec && s <= 10 && s > 0 && toGo <= 0) audio.tick(s <= 3);
     lastSec = s;
@@ -169,7 +170,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     const u = ui[a];
     if (!u) return;
     const [rx, ry] = u.stage.rel(x, y);
-    const el = h(`div.bl-label${cls ? `.${cls}` : ''}`, { style: { left: `${rx * 100}%`, top: `${ry * 100}%` } }, text);
+    const el = h(`div.bl-label${cls ? `.${cls}` : ''}`, { style: { left: `${rx * 100}%`, top: `${ry * 100}%` } }, ...api.iconText(text));
     u.labels.append(el);
     setTimeout(() => el.remove(), 1600);
   };
@@ -253,7 +254,7 @@ function breakScreen(root: HTMLElement, d: V<'break'>, api: Api) {
         h('span.bl-res-place', t('blast.break.place', { n: r.place })),
         faceEl(p, 28),
         h('span.bl-res-name', p.name),
-        r.kills ? h('span.bl-res-kills', t('blast.break.kills', { n: r.kills })) : h('span'),
+        r.kills ? h('span.bl-res-kills', ...api.iconText(t('blast.break.kills', { n: r.kills }))) : h('span'),
         h('span.bl-res-pts', `+${r.pts}`),
         h(`span.bl-res-move${move === '⬆' ? '.up' : move ? '.down' : ''}`, move));
     }));
@@ -263,7 +264,7 @@ function breakScreen(root: HTMLElement, d: V<'break'>, api: Api) {
       ? d.teams.map((tm) => h('div.bl-tot.team', { style: { '--c': tm.color } }, h('span.bl-tot-name', tm.name), h('span.bl-tot-pts', String(tm.score))))
       : totals.slice(0, 16).map(([pid, n], i) => h('div.bl-tot', faceEl(api.player(pid), 22), h('span.bl-tot-rank', `${i + 1}.`), h('span.bl-tot-name', api.player(pid).name), h('span.bl-tot-pts', String(n)))));
   const next = d.next === 'final'
-    ? h('div.bl-next', h('div', `🏆 ${t('blast.break.final')}`), h('div.bl-finalists', d.finalists.map((pid) => faceEl(api.player(pid), 34))))
+    ? h('div.bl-next', h('div', ...api.iconText(`🏆 ${t('blast.break.final')}`)), h('div.bl-finalists', d.finalists.map((pid) => faceEl(api.player(pid), 34))))
     : h('div.bl-next', d.next === 'end' ? t('blast.break.end') : t('blast.break.next'));
   root.append(h('div.bl-break',
     h('h2.bl-break-title', d.round >= d.rounds && d.next === 'end' ? t('blast.break.end') : t('blast.break.title', { n: d.round })),

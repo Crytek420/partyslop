@@ -107,7 +107,7 @@ function turn(root: HTMLElement, d: V<'turn'>, api: DrawApi) {
       const p = api.player(s.pid);
       scoresEl.append(h(`div.dr-score${guessed.has(s.pid) ? '.ok' : ''}${s.pid === x.drawer ? '.drawer' : ''}`,
         h('span.dr-rank', `${s.rank}.`), faceEl(p, 28), h('span.dr-name', p.name),
-        s.pid === x.drawer ? h('span', '🖍️') : guessed.has(s.pid) ? h('span.dr-tick', '✔') : null,
+        s.pid === x.drawer ? api.emojiImg('🖍️', 16, 'inline') : guessed.has(s.pid) ? h('span.dr-tick', '✔') : null,
         h('span.dr-pts', String(s.score))));
     }
     clear(feedBox).append(feedEl(api, x.feed));

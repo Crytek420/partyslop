@@ -143,15 +143,15 @@ function table(root: HTMLElement, d: V<'table'>, api: Api) {
       btns.append(h(`button.btn${illegal ? '.red' : '.yellow'}`, {
         disabled: !sel.length || (illegal && !x.cheating),
         onclick: () => { send({ a: 'attack', cards: sel }); selected.clear(); },
-      }, illegal && x.cheating ? t('durak.player.cheatPlay') : t('durak.player.play')));
+      }, ...api.iconText(illegal && x.cheating ? t('durak.player.cheatPlay') : t('durak.player.play'))));
     }
     if (isDef && sel.length && !x.taking) {
       const open = openPairs(x);
-      if (open.length === 1) btns.append(h(`button.btn${legal.has(sel[0]) ? '.yellow' : '.red'}`, { onclick: () => defendAt(open[0]) }, legal.has(sel[0]) ? '🛡️' : '🤫', ' ', cardEl(sel[0], { w: '22px' })));
+      if (open.length === 1) btns.append(h(`button.btn${legal.has(sel[0]) ? '.yellow' : '.red'}`, { onclick: () => defendAt(open[0]) }, api.emojiImg(legal.has(sel[0]) ? '🛡️' : '🤫', 16, 'inline'), ' ', cardEl(sel[0], { w: '22px' })));
     }
     if (x.canTake) btns.append(h('button.btn.cyan', { onclick: () => send({ a: 'take' }) }, t('durak.player.take')));
     if (x.canPass) btns.append(h('button.btn.green', { onclick: () => send({ a: 'pass' }) }, t('durak.player.pass')));
-    if (x.canAccuse) btns.append(h('button.btn.red.dkp-accuse', { onclick: () => send({ a: 'accuse' }) }, '🚨 ', t('durak.player.accuse')));
+    if (x.canAccuse) btns.append(h('button.btn.red.dkp-accuse', { onclick: () => send({ a: 'accuse' }) }, api.emojiImg('🚨', 16, 'inline'), ' ', t('durak.player.accuse')));
     drag.refresh();
   }
   draw(d);
