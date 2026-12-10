@@ -55,8 +55,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
   const sfwBtn = h('button.btn.small.icon.sfw-btn.hidden', {
     onclick: () => { audio.click(); if (room && !room.sfwLocked) api.send({ t: 'sfw', on: !room.sfw }); },
   }, emojiImg('🔞', 20));
-  // 🆕 on (cyan): phones may create new profiles – off (crossed out, default): existing profiles and guests only
-  const newProfilesBtn = h('button.btn.small.icon.sfw-btn', {
+  // 🆕 on (cyan): phones may create new profiles – off (ghost, default): existing profiles and guests only
+  const newProfilesBtn = h('button.btn.small.icon', {
     onclick: () => { audio.click(); if (room) api.send({ t: 'newProfiles', on: !room.newProfiles }); },
   }, emojiImg('🆕', 20));
   // closes this lobby: all phones are sent back to the code entry
@@ -404,7 +404,6 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       renderPicker();
       newProfilesBtn.classList.toggle('cyan', r.newProfiles);
       newProfilesBtn.classList.toggle('ghost', !r.newProfiles);
-      newProfilesBtn.classList.toggle('off', !r.newProfiles);
       newProfilesBtn.title = t(r.newProfiles ? 'lobby.newProfilesOn' : 'lobby.newProfilesOff');
       newProfilesBtn.setAttribute('aria-label', newProfilesBtn.title);
       newProfilesBtn.setAttribute('aria-pressed', String(r.newProfiles));
