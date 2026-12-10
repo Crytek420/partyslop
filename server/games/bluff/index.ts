@@ -401,6 +401,8 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
 const bluff: GameDef<BluffSettings, BluffTypes> = {
   id: 'bluff',
   order: 50,
+  demo: { rounds: 1, writeTime: 20, voteTime: 10, doubleLast: false },
+  moderator: { talk: 0.5, about: 'Lügenbaron: Zu einer kuriosen Frage erfinden alle eine falsche Antwort, dann muss man die echte unter den Lügen finden.' },
   contentDirs: (config) => [BUILTIN_DIR, config.bluffDir],
   icon: '🤥',
   minPlayers: 2,

@@ -375,6 +375,8 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
 const whoami: GameDef<WhoAmISettings, WhoAmITypes> = {
   id: 'whoami',
   order: 40,
+  demo: { figures: 1, hintTime: 5, letterTime: 1 },
+  moderator: { talk: 0.4, about: 'Wer bin ich?: Gesucht ist eine berühmte Figur, alle paar Sekunden gibt es einen neuen Hinweis. Wer sie früher errät, bekommt mehr Punkte.' },
   contentDirs: (config) => [BUILTIN_DIR, config.figuresDir],
   icon: '🕵️',
   minPlayers: 1,

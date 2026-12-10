@@ -410,6 +410,8 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
 const quip: GameDef<QuipSettings, QuipTypes> = {
   id: 'quip',
   order: 110,
+  demo: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
+  moderator: { talk: 0.5, about: 'Pointen Duell: Je zwei Spieler schreiben eine Pointe zur selben Vorlage, alle anderen stimmen ab.' },
   contentDirs: (config) => [BUILTIN_DIR, config.quipDir],
   icon: '🎤',
   minPlayers: 3,

@@ -241,6 +241,8 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
 const durak: GameDef<DurakSettings, DurakTypes> = {
   id: 'durak',
   order: 100,
+  demo: { cheating: true, schieben: true, actionTime: 10 },
+  moderator: { talk: 0.25, about: 'Dummkopf (Durak): Russisches Kartenspiel – wer zum Schluss noch Karten auf der Hand hat, ist der Dummkopf.' },
   icon: '🤡',
   minPlayers: 2,
   maxPlayers: 6,

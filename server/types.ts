@@ -329,6 +329,23 @@ export interface GameDef<S = any, G = any> {
    */
   beta?: boolean;
   /**
+   * Demo mode (server/demo.ts): short settings for the 60-second bot demo on the join page (the
+   * rest are the game's defaults). Without it the game has no demo.
+   */
+  demo?: Settings;
+  /**
+   * AI moderator (server/moderator/): `talk` multiplies how often it comments during this game
+   * (1 = a lot, quizzes and drawing; 0.25 = little, board and card games), `about` explains the
+   * game to it in one or two German sentences.
+   */
+  moderator?: { talk: number; about: string };
+  /**
+   * Bot player (server/botbrain.ts: demo mode, lobby bots, scripts/bots.ts). Called once per bot
+   * with its helpers; returns what to do with the phone views (and events) of this game. Put it in
+   * server/games/<id>/bot.ts. Without one, bots only answer number questions (`estimate`).
+   */
+  bot?(kit: BotKit): GameBot;
+  /**
    * Games that need content (questions, words, …): the folders it comes from, i.e. the built-in
    * one in the configured language (see builtinDir) and the custom one. Without a single content
    * file there the game is "not translated yet": greyed out in the lobby and can't be started.
@@ -343,3 +360,30 @@ export interface GameDef<S = any, G = any> {
 
 /** Normalized settings as the game receives them. */
 export type { Settings };
+
+/** A game message of a bot ({ a: 'answer', … }). */
+export type BotMsg = { a: string; [key: string]: unknown };
+
+/** What a game's bot (GameDef.bot) gets from the bot brain – all timers stop with the bot. */
+export interface BotKit {
+  /** sends a game message for this bot */
+  send(msg: BotMsg): void;
+  /** runs `fn` after a random human-ish delay between min and max ms (scaled by the bot's speed) */
+  later(fn: () => void, min?: number, max?: number): void;
+  /** runs `fn` every `ms` until it returns false */
+  every(fn: () => boolean, ms: number): void;
+  /** `later`, but only once per `key` in a row – views repeat, a bot shouldn't answer twice */
+  once(key: string, fn: () => void, min?: number, max?: number): void;
+  /** a random element */
+  pick<T>(arr: T[]): T;
+  /** canned texts in the server's language (i18n list `bots.<name>`), else `fallback` */
+  list(name: string, fallback: string[]): string[];
+  /** the bot was stopped (check it in long-running loops) */
+  stopped(): boolean;
+}
+
+/** A game's bot: gets every phone view of the game (and its events, if it has any). */
+export interface GameBot {
+  view(data: any, audience: boolean): void;
+  event?(data: any): void;
+}

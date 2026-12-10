@@ -383,6 +383,8 @@ export function cleanThrow(raw: unknown): SwingThrow | null {
 const bowling: GameDef<BowlingSettings, BowlingTypes> = {
   id: 'bowling',
   order: 150,
+  demo: { frames: 2, throwTime: 20 },
+  moderator: { talk: 0.3, about: 'Bowling: Man wirft die Kugel mit einer Schwungbewegung des Handys.' },
   /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
   beta: true,
   icon: '🎳',

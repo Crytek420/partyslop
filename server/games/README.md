@@ -10,12 +10,34 @@ client/games/<id>/host.ts         renders the TV screen
 client/games/<id>/player.ts       renders the phone controller
 client/games/<id>/fixtures.ts     sample TV screens for the preview (optional, recommended)
 public/games/<id>/<id>.css        styles (optional)
+server/games/<id>/bot.ts          the bot player, GameDef.bot (optional, recommended)
+scripts/game-icons/<id>.ts        the pixel-art icon → public/img/games/<id>.svg
+docs/games/<page>.md              the player docs
 ```
 
 There is no list to register in: `server/games/index.ts` picks up every `server/games/<id>/`
 folder (the folder name must equal the `id`), and `order` in the `GameDef` sets its place in the
 game selection (gaps of 10, so pick a free number in between). That's it: the lobby, settings form,
 podium (with poses + crown), stats screen, achievements and emotes are provided by the core.
+
+### Keep a new game in its own files
+
+Several games are often developed in parallel branches. Everything a game needs is a field of its
+`GameDef` or a file in its own folders, so two game branches never edit the same file:
+
+| What | Where |
+|---|---|
+| place in the game selection | `order` |
+| bot player (demo mode, lobby bots, `scripts/bots.ts`) | `bot(kit)` in `server/games/<id>/bot.ts` (see `BotKit` in `server/types.ts`) |
+| 60-second demo on the join page | `demo: { …short settings }` |
+| AI moderator: how chatty, what the game is | `moderator: { talk, about }` |
+| TV preview | `client/games/<id>/fixtures.ts` |
+| pixel-art icon | `scripts/game-icons/<id>.ts`, then `node scripts/game-icons.ts` |
+| beta | `beta: true` – new games start in beta |
+
+Don't add the game to shared lists: the README's games table and the "N games" in
+`docs/partyslop.svg` only count released games, and `STABLE` in `test/channels.test.ts` only
+changes when a game leaves beta – those edits belong in that later change.
 
 ## The contract
 

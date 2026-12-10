@@ -336,6 +336,7 @@ class SongQuiz extends RoundGame<SongTypes, SongSettings> {
 const songs: GameDef<SongSettings, SongTypes> = {
   id: 'songs',
   order: 30,
+  moderator: { talk: 0.4, about: 'Song Quiz: Ein Song läuft, alle schätzen das Erscheinungsjahr (oder sortieren ihn in ihren Zeitstrahl ein); Titel und Interpret bringen Extrapunkte.' },
   contentDirs: (config) => [builtinDir('songs'), config.songsDir],
   icon: '🎵',
   minPlayers: 1,

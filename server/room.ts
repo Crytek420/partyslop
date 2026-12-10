@@ -213,6 +213,7 @@ export class Room {
       this.modInst = new RoomModerator(svc, {
         prefs: () => room.modPrefs(),
         gameId: () => room.gameId,
+        gameProfile: () => (room.gameId ? room.d.games.get(room.gameId)?.moderator : undefined),
         gameName: () => (room.gameId ? room.d.i18n.t(`${room.gameId}.name`) : room.d.i18n.t('moderator.lobby')),
         send: (msg) => room.toHosts({ t: 'mod', id: ++room.modSeq, ...msg }),
         sfw: () => room.sfw,

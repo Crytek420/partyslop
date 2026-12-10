@@ -452,6 +452,8 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
 const karaoke: GameDef<KaraokeSettings, KaraokeTypes> = {
   id: 'karaoke',
   order: 120,
+  demo: { mode: 'battle', judge: 'pitch', difficulty: 'medium', length: 'excerpt', rounds: 1, vocals: 80 },
+  moderator: { talk: 0.3, about: 'Karaoke: Spieler singen ins Handy-Mikrofon, die Treffsicherheit wird bewertet.' },
   contentDirs: (config) => [BUILTIN_DIR, config.karaokeDir],
   /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
   beta: true,

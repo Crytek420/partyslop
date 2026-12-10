@@ -138,7 +138,7 @@ server/            Node.js server (no framework): HTTP, WebSockets (ws), JSON st
   cards.ts         decks, hands and cheat tracking for card games
   geo.ts           pixel maps (Natural Earth) and distances for Kartenraten
   wikiimg.ts       cached Wikipedia pictures (faces, photos)
-  botbrain.ts      bot players for every game (scripts/bots.ts and the demo mode)
+  botbrain.ts      bot players (scripts/bots.ts, demo mode); newer games bring theirs (GameDef.bot)
   discord/         optional Discord bot, see docs/discord-bot.md
   moderator/       optional AI moderator, see docs/ai-moderator.md
   games/base.ts    base class for round based games (timers, scores)

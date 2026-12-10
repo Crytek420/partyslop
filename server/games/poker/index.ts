@@ -439,6 +439,8 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
 const poker: GameDef<PokerSettings, PokerTypes> = {
   id: 'poker',
   order: 20,
+  demo: { startChips: 1000, bigBlind: 100, blindEvery: 1, guessTime: 10, actionTime: 5 },
+  moderator: { talk: 0.3, about: 'Quiz-Poker: Schätzfragen, auf deren Antworten wie beim Poker gesetzt wird.' },
   contentDirs: (config) => [BUILTIN_DIR, config.questionsDir],
   icon: '🃏',
   minPlayers: 2,

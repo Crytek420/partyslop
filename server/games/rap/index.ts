@@ -702,6 +702,8 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
 const rap: GameDef<RapSettings, RapTypes> = {
   id: 'rap',
   order: 180,
+  demo: { rounds: 1, wordTime: 20, writeTime: 45, voteTime: 10, voice: false },
+  moderator: { talk: 0.5, about: 'Reimschlacht: Rap-Battles. Je zwei Spieler treten zu einem Thema an; jeder füllt die Lücken am Ende seiner Zeilen mit einem Wort (je nach Einstellung sucht es der Gegner aus) und schreibt dann die Punchlines, die sich darauf reimen sollen. Der Fernseher rappt die Strophen über einen Beat, alle anderen stimmen für die bessere Strophe.' },
   contentDirs: (config) => [BUILTIN_DIR, config.rapDir],
   icon: '📻',
   minPlayers: 3,

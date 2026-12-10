@@ -2,6 +2,10 @@
 // Every character is one art pixel ('.' = transparent); opaque pixels get the same 1px dark outline as the
 // avatars (client/js/common/pixel.ts). Characters in NO_OUTLINE (sound waves, sparkles) stay unoutlined.
 //
+// New games draw their icon in scripts/game-icons/<id>.ts (file name = game id), a default export
+// `(kit: IconKit) => Grid` – picked up on its own, so parallel game branches don't edit this file.
+// The older icons are still in ICONS below.
+//
 //   node scripts/game-icons.ts            writes public/img/games/<id>.svg
 //   node scripts/game-icons.ts --check    fails if a committed SVG is out of date
 import fs from 'node:fs';
@@ -66,6 +70,10 @@ export function outline(g: Grid): Grid {
   }
   return out;
 }
+
+/** The drawing helpers, for the icons in scripts/game-icons/<id>.ts. */
+export const ICON_KIT = { N, blank, put, rect, paste, inDisk, stamp, fromRows };
+export type IconKit = typeof ICON_KIT;
 
 // ---------------------------------------------------------------- the icons
 
@@ -492,6 +500,16 @@ export function toSvg(g: Grid, title: string): string {
   }
   const groups = [...byColor].map(([fill, rects]) => `<g fill="${fill}">${rects.join('')}</g>`).join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N} ${N}" width="${N * 4}" height="${N * 4}" shape-rendering="crispEdges">\n<title>${title}</title>\n${groups}\n</svg>\n`;
+}
+
+/** scripts/game-icons/<id>.ts – one file per game, the file name is the game id. */
+const ICON_DIR = path.join(ROOT, 'scripts/game-icons');
+for (const file of fs.existsSync(ICON_DIR) ? fs.readdirSync(ICON_DIR).filter((f) => f.endsWith('.ts')).sort() : []) {
+  const id = file.slice(0, -3);
+  if (ICONS[id]) throw new Error(`game icon "${id}" is both in ICONS and in scripts/game-icons/${file}`);
+  const draw: ((kit: IconKit) => Grid) | undefined = (await import(path.join(ICON_DIR, file))).default;
+  if (typeof draw !== 'function') throw new Error(`scripts/game-icons/${file}: default export must be (kit) => Grid`);
+  ICONS[id] = () => draw(ICON_KIT);
 }
 
 export const GAME_ICONS = Object.fromEntries(Object.entries(ICONS).map(([id, draw]) => [id, outline(draw())]));

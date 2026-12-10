@@ -20,6 +20,8 @@ const VARIANT: QuizVariant = {
 const price: GameDef<QuizSettings, QuizTypes> = {
   id: 'price',
   order: 60,
+  demo: { rounds: 3, answerTime: 10 },
+  moderator: { talk: 0.85, about: 'Preisfieber: Alle schätzen den Preis von Produkten und Kuriositäten. Wer über dem echten Preis liegt, geht leer aus – am nächsten dran, ohne drüber, gewinnt.' },
   contentDirs: (config) => [BUILTIN_DIR, config.pricesDir],
   icon: '🏷️',
   minPlayers: 1,

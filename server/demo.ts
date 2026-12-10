@@ -1,6 +1,7 @@
 import { Room } from './room.ts';
 import { isUntranslated } from './content.ts';
 import { createBotBrain, type BotBrain } from './botbrain.ts';
+import { allGames } from './games/index.ts';
 import { Store } from './store.ts';
 import { randomOutfit } from './lobbybots.ts';
 import type { Auth } from './auth.ts';
@@ -20,27 +21,10 @@ const MAX_SESSIONS = 4;
 const IDLE_MS = 7_000;
 const INTRO_MS = 3_500;
 
-/** Short settings per game (the rest are the game's defaults). Song Quiz needs music → no demo. */
-export const DEMO_SETTINGS: Record<string, Settings> = {
-  quiz: { rounds: 3, answerTime: 10 },
-  price: { rounds: 3, answerTime: 10 },
-  poker: { startChips: 1000, bigBlind: 100, blindEvery: 1, guessTime: 10, actionTime: 5 },
-  whoami: { figures: 1, hintTime: 5, letterTime: 1 },
-  bluff: { rounds: 1, writeTime: 20, voteTime: 10, doubleLast: false },
-  geo: { rounds: 3, guessTime: 10, mode: 'name' },
-  draw: { rounds: 1, drawTime: 30, choices: 3, hints: 2 },
-  taboo: { rounds: 1, turnTime: 30, skipPenalty: false },
-  durak: { cheating: true, schieben: true, actionTime: 10 },
-  quip: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
-  salad: { rounds: 1, writeTime: 30, buildTime: 45, voteTime: 10, finalRound: false },
-  rap: { rounds: 1, wordTime: 20, writeTime: 45, voteTime: 10, voice: false },
-  muehle: { flying: true, moveTime: 10 },
-  memory: { pairs: 8, turnTime: 15 },
-  bowling: { frames: 2, throwTime: 20 },
-  blast: { rounds: 2, roundTime: 90, arenas: 'auto', mix: 'ladder', final: false, items: ['bomb', 'range', 'speed', 'boots', 'fuse', 'pierce', 'bubble', 'mystery'], startKit: 'loaded', ghosts: true },
-  snapshot: { duration: 45, cooldown: 4, items: true, pickups: ['speed', 'cloak', 'tiny', 'grenade', 'banana', 'claymore'], respawn: 20 },
-  karaoke: { mode: 'battle', judge: 'pitch', difficulty: 'medium', length: 'excerpt', rounds: 1, vocals: 80 },
-};
+/** Short settings per game (GameDef.demo; the rest are the game's defaults). Song Quiz needs music → no demo. */
+export const DEMO_SETTINGS: Record<string, Settings> = Object.fromEntries(
+  [...allGames.values()].filter((g) => g.demo).map((g) => [g.id, g.demo!]),
+);
 
 const BOTS = [
   { name: 'Bit', color: '#3ee0d0' },

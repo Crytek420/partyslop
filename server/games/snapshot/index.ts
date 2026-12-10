@@ -507,6 +507,8 @@ class Snapshot extends RoundGame<SnapTypes, SnapSettings> {
 const snapshot: GameDef<SnapSettings, SnapTypes> = {
   id: 'snapshot',
   order: 160,
+  demo: { duration: 45, cooldown: 4, items: true, pickups: ['speed', 'cloak', 'tiny', 'grenade', 'banana', 'claymore'], respawn: 20 },
+  moderator: { talk: 0.35, about: 'Schnappschuss Spektakel: Alle laufen gleichzeitig mit riesigen Kameras durch den Schwarzwald und versuchen, die anderen zu fotografieren – je näher und mittiger, desto mehr Punkte.' },
   /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
   beta: true,
   icon: '📸',

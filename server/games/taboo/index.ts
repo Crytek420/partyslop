@@ -255,6 +255,8 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
 const taboo: GameDef<TabooSettings, TabooTypes> = {
   id: 'taboo',
   order: 80,
+  demo: { rounds: 1, turnTime: 30, skipPenalty: false },
+  moderator: { talk: 0.4, about: 'Wortverbot: Ein Spieler erklärt Begriffe, ohne die verbotenen Wörter zu sagen; sein Team rät.' },
   contentDirs: (config) => [BUILTIN_DIR, config.tabooDir],
   icon: '🤐',
   minPlayers: 4,

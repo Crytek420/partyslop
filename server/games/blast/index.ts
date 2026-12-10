@@ -430,6 +430,8 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
 const blast: GameDef<BlastSettings, BlastTypes> = {
   id: 'blast',
   order: 190,
+  demo: { rounds: 2, roundTime: 90, arenas: 'auto', mix: 'ladder', final: false, items: ['bomb', 'range', 'speed', 'boots', 'fuse', 'pierce', 'bubble', 'mystery'], startKit: 'loaded', ghosts: true },
+  moderator: { talk: 0.3, about: 'Bombenstimmung: Alle laufen gleichzeitig durch ein Labyrinth aus Kisten, legen Bomben, sprengen Kisten und einander und sammeln Extras. Wer zuletzt steht, gewinnt die Runde. Ab neun Spielern laufen zwei Arenen gleichzeitig nebeneinander, die Besten steigen von Arena B in Arena A auf.' },
   beta: true,
   icon: '💣',
   pausable: false,

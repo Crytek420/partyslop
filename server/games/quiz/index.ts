@@ -353,6 +353,8 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
 const quiz: GameDef<QuizSettings, QuizTypes> = {
   id: 'quiz',
   order: 10,
+  demo: { rounds: 3, answerTime: 10 },
+  moderator: { talk: 0.85, about: 'Schätzomat: Alle schätzen eine Zahl (Jahr, Höhe, Anzahl …), wer am nächsten dran ist, bekommt die meisten Punkte.' },
   contentDirs: (config) => [BUILTIN_DIR, config.questionsDir],
   icon: '🔢',
   minPlayers: 1,

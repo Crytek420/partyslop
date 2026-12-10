@@ -561,6 +561,8 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
 const salad: GameDef<SaladSettings, SaladTypes> = {
   id: 'salad',
   order: 170,
+  demo: { rounds: 1, writeTime: 30, buildTime: 45, voteTime: 10, finalRound: false },
+  moderator: { talk: 0.5, about: 'Wortsalat: Die Spieler beantworten Eisbrecher-Fragen, die Sätze werden in Wort-Schnipsel zerlegt; aus den Schnipseln der anderen bauen alle Antworten auf neue Fragen, je zwei Antworten treten gegeneinander an und alle stimmen ab.' },
   contentDirs: (config) => [QUESTIONS_DIR, config.saladDir],
   icon: '🥗',
   minPlayers: 3,

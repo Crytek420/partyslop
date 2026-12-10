@@ -16,7 +16,7 @@
 import sharp from 'sharp';
 import { DRAW_W, DRAW_H, rasterize, type DrawOp } from '../../shared/draw-core.ts';
 import { createLlm, createTts, type Llm, type Tts } from './providers.ts';
-import { DEFAULT_PREFS, MOODS, TALK, VOICES, gameProfile, normalizePrefs, spokenLanguage, splitDelivery, splitNotes, systemPrompt, userPrompt, voiceInstructions, type PlayerContext } from './persona.ts';
+import { DEFAULT_PREFS, MOODS, TALK, VOICES, gameProfile, normalizePrefs, spokenLanguage, splitDelivery, splitNotes, systemPrompt, userPrompt, voiceInstructions, type GameProfile, type PlayerContext } from './persona.ts';
 import { PlayerMemory, PROMPT_NOTES, cleanNote } from './memory.ts';
 import { cleanComment, leaksSecret } from './spoiler.ts';
 import { ModeratorUsage, emptyCounters } from './usage.ts';
@@ -234,6 +234,8 @@ export interface ModeratorHost {
   prefs(): ModeratorPrefs;
   gameId(): string | null;
   gameName(): string;
+  /** the running game's GameDef.moderator (how chatty, what the game is) */
+  gameProfile?(): GameProfile | undefined;
   /** to the TV(s) of the lobby */
   send(msg: Omit<ModeratorSay, 't' | 'id'>): void;
   /** the lobby still exists */
@@ -285,7 +287,7 @@ export class RoomModerator {
     }
     if (!force) {
       if (ev.weight < 1 && now - this.lastAt < TALK.gapMs[prefs.talk]) return false;
-      const chance = ev.weight * gameProfile(this.host.gameId()).talk * TALK.chance[prefs.talk];
+      const chance = ev.weight * gameProfile(this.host.gameId(), this.host.gameProfile?.()).talk * TALK.chance[prefs.talk];
       if (ev.weight < 1 && this.random() >= chance) return false;
     }
     if (!this.svc.take()) return false;
@@ -397,7 +399,7 @@ export class RoomModerator {
       this.lookAt(involved, rec);
       const image = ev.image ? await ev.image() : undefined;
       const r = await svc.llm!.comment({
-        system: systemPrompt(prefs, this.host.gameName(), this.host.gameId(), { delivery: !!svc.tts, sfw: this.host.sfw?.() ?? true, memory: svc.cfg.memory && all.length > 0 }),
+        system: systemPrompt(prefs, this.host.gameName(), this.host.gameId(), { delivery: !!svc.tts, sfw: this.host.sfw?.() ?? true, memory: svc.cfg.memory && all.length > 0, profile: this.host.gameProfile?.() }),
         user: userPrompt(ev, this.history, involved.map((p) => this.context(p))),
         image,
       });

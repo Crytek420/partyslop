@@ -252,6 +252,8 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
 const geo: GameDef<GeoSettings, GeoTypes> = {
   id: 'geo',
   order: 90,
+  demo: { rounds: 3, guessTime: 10, mode: 'name' },
+  moderator: { talk: 0.85, about: 'Kartenraten: Ein Ort wird genannt (oder als Foto gezeigt), alle setzen einen Pin auf der Karte. Je näher, desto mehr Punkte.' },
   contentDirs: (config) => [BUILTIN_DIR, config.placesDir],
   icon: '🗺️',
   minPlayers: 1,

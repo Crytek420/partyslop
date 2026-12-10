@@ -94,37 +94,22 @@ export function normalizePrefs(raw: Partial<ModeratorPrefs> | null | undefined, 
   };
 }
 
-/** Per game: how much there is to talk about (multiplies the event weights) and what the game is. */
+/** Per game (GameDef.moderator): how much there is to talk about (multiplies the event weights) and what the game is. */
 export interface GameProfile {
   talk: number;
   about: string;
 }
 
-const GAMES: Record<string, GameProfile> = {
-  draw: { talk: 1, about: 'Kritzeln: Einer malt ein geheimes Wort live auf dem Handy, alle anderen sehen das Bild auf dem Fernseher und raten. Die Bilder sind kleine, grobe Pixelzeichnungen mit dem Finger.' },
-  quiz: { talk: 0.85, about: 'Schätzomat: Alle schätzen eine Zahl (Jahr, Höhe, Anzahl …), wer am nächsten dran ist, bekommt die meisten Punkte.' },
-  price: { talk: 0.85, about: 'Preisfieber: Alle schätzen den Preis von Produkten und Kuriositäten. Wer über dem echten Preis liegt, geht leer aus – am nächsten dran, ohne drüber, gewinnt.' },
-  geo: { talk: 0.85, about: 'Kartenraten: Ein Ort wird genannt (oder als Foto gezeigt), alle setzen einen Pin auf der Karte. Je näher, desto mehr Punkte.' },
-  bluff: { talk: 0.5, about: 'Lügenbaron: Zu einer kuriosen Frage erfinden alle eine falsche Antwort, dann muss man die echte unter den Lügen finden.' },
-  quip: { talk: 0.5, about: 'Pointen Duell: Je zwei Spieler schreiben eine Pointe zur selben Vorlage, alle anderen stimmen ab.' },
-  taboo: { talk: 0.4, about: 'Wortverbot: Ein Spieler erklärt Begriffe, ohne die verbotenen Wörter zu sagen; sein Team rät.' },
-  songs: { talk: 0.4, about: 'Song Quiz: Ein Song läuft, alle schätzen das Erscheinungsjahr (oder sortieren ihn in ihren Zeitstrahl ein); Titel und Interpret bringen Extrapunkte.' },
-  whoami: { talk: 0.4, about: 'Wer bin ich?: Gesucht ist eine berühmte Figur, alle paar Sekunden gibt es einen neuen Hinweis. Wer sie früher errät, bekommt mehr Punkte.' },
-  salad: { talk: 0.5, about: 'Wortsalat: Die Spieler beantworten Eisbrecher-Fragen, die Sätze werden in Wort-Schnipsel zerlegt; aus den Schnipseln der anderen bauen alle Antworten auf neue Fragen, je zwei Antworten treten gegeneinander an und alle stimmen ab.' },
-  rap: { talk: 0.5, about: 'Reimschlacht: Rap-Battles. Je zwei Spieler treten zu einem Thema an; jeder füllt die Lücken am Ende seiner Zeilen mit einem Wort (je nach Einstellung sucht es der Gegner aus) und schreibt dann die Punchlines, die sich darauf reimen sollen. Der Fernseher rappt die Strophen über einen Beat, alle anderen stimmen für die bessere Strophe.' },
-  blast: { talk: 0.3, about: 'Bombenstimmung: Alle laufen gleichzeitig durch ein Labyrinth aus Kisten, legen Bomben, sprengen Kisten und einander und sammeln Extras. Wer zuletzt steht, gewinnt die Runde. Ab neun Spielern laufen zwei Arenen gleichzeitig nebeneinander, die Besten steigen von Arena B in Arena A auf.' },
-  snapshot: { talk: 0.35, about: 'Schnappschuss Spektakel: Alle laufen gleichzeitig mit riesigen Kameras durch den Schwarzwald und versuchen, die anderen zu fotografieren – je näher und mittiger, desto mehr Punkte.' },
-  karaoke: { talk: 0.3, about: 'Karaoke: Spieler singen ins Handy-Mikrofon, die Treffsicherheit wird bewertet.' },
-  bowling: { talk: 0.3, about: 'Bowling: Man wirft die Kugel mit einer Schwungbewegung des Handys.' },
-  poker: { talk: 0.3, about: 'Quiz-Poker: Schätzfragen, auf deren Antworten wie beim Poker gesetzt wird.' },
-  durak: { talk: 0.25, about: 'Dummkopf (Durak): Russisches Kartenspiel – wer zum Schluss noch Karten auf der Hand hat, ist der Dummkopf.' },
-  muehle: { talk: 0.25, about: 'Mühle: Das klassische Brettspiel für zwei.' },
-  memory: { talk: 0.25, about: 'Pärchenjagd: Karten umdrehen und Paare finden – wer sich am meisten merkt, gewinnt.' },
-};
 
 const LOBBY: GameProfile = { talk: 1, about: 'Gerade läuft kein Spiel: Alle sind in der Lobby, neue Gäste kommen mit dem Handy dazu, der Gastgeber sucht ein Spiel aus und startet es.' };
 
-export const gameProfile = (id: string | null): GameProfile => (id ? GAMES[id] || { talk: 0.3, about: 'Ein Partyspiel.' } : LOBBY);
+/**
+ * The profile while `gameId` runs: its GameDef.moderator (passed in by the room – this module must
+ * not import the game registry: games import the moderator, and the registry loads them with a
+ * top-level await, so the cycle would hang), else a generic one; the lobby's without a game.
+ */
+export const gameProfile = (gameId: string | null, profile?: GameProfile | null): GameProfile =>
+  gameId ? profile || { talk: 0.3, about: 'Ein Partyspiel.' } : LOBBY;
 
 /** talk 1/2/3 → factor on the chance to speak and the pause between comments */
 export const TALK = {
@@ -151,7 +136,7 @@ const REMEMBER = 'Merken';
  * `sfw`: a SFW lobby (clean language) – see TASTE.
  * `memory`: the model may keep notes about players ("Merken: …", see splitNotes / memory.ts).
  */
-export function systemPrompt(prefs: ModeratorPrefs, gameName: string, gameId: string | null, { delivery = false, sfw = true, memory = false } = {}): string {
+export function systemPrompt(prefs: ModeratorPrefs, gameName: string, gameId: string | null, { delivery = false, sfw = true, memory = false, profile = null as GameProfile | null | undefined } = {}): string {
   const mood = moodOf(prefs.mood);
   const lines = [
     'Du bist der Live-Moderator einer Spieleparty: Freunde spielen Minispiele, der Fernseher zeigt das Spiel, gespielt wird mit dem Handy. Was du schreibst, wird sofort laut vorgelesen.',
@@ -190,7 +175,7 @@ export function systemPrompt(prefs: ModeratorPrefs, gameName: string, gameId: st
   }
   lines.push(
     '',
-    `Das Spiel: ${gameName}. ${gameProfile(gameId).about}`,
+    `Das Spiel: ${gameName}. ${gameProfile(gameId, profile).about}`,
   );
   return lines.join('\n');
 }

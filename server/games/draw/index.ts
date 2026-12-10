@@ -507,6 +507,8 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
 const draw: GameDef<DrawSettings, DrawTypes> = {
   id: 'draw',
   order: 70,
+  demo: { rounds: 1, drawTime: 30, choices: 3, hints: 2 },
+  moderator: { talk: 1, about: 'Kritzeln: Einer malt ein geheimes Wort live auf dem Handy, alle anderen sehen das Bild auf dem Fernseher und raten. Die Bilder sind kleine, grobe Pixelzeichnungen mit dem Finger.' },
   contentDirs: (config) => [BUILTIN_DIR, config.wordsDir],
   icon: '🖍️',
   minPlayers: 2,

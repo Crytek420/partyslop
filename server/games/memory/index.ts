@@ -286,6 +286,8 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
 const memory: GameDef<MemorySettings, MemoryTypes> = {
   id: 'memory',
   order: 140,
+  demo: { pairs: 8, turnTime: 15 },
+  moderator: { talk: 0.25, about: 'Pärchenjagd: Karten umdrehen und Paare finden – wer sich am meisten merkt, gewinnt.' },
   icon: '🃏',
   minPlayers: 1,
   maxPlayers: 16,
