@@ -274,7 +274,7 @@ export interface GameCtx<G = {}> {
   /** The server has a voice (OpenAI TTS of the AI moderator) and this lobby may use it (not in demo rooms). */
   canSpeak(): boolean;
   /** Text → audio (WAV / MP3) with the server's voice (null: no voice or it failed). Shown on the admin usage panel as `kind`. */
-  speak(text: string, opts: { voice: string; instructions: string; kind: string }): Promise<Buffer | null>;
+  speak(text: string, opts: { voice: string; instructions: string; kind: string; banned?: RegExp }): Promise<Buffer | null>;
   /** End the game → podium. `teams`: [{ id, score }] for team games. */
   finish(ranking: RankingInput[], extra?: { teams?: { id: number; score: number }[] }): void;
   dispose(): void;

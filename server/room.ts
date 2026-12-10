@@ -1178,14 +1178,14 @@ export class Room {
         room.moderate({ ...ev, stale: () => ctx.disposed || !!ev.stale?.() });
       },
       canSpeak: () => !!room.d.moderator?.tts && !!room.manager,
-      async speak(text, { voice, instructions, kind }) {
+      async speak(text, { voice, instructions, kind, banned }) {
         const svc = room.d.moderator;
         if (!svc?.tts || !room.manager || ctx.disposed) return null;
         const vip = store.profile(room.owner);
         const rec = { lobby: room.code, vip: vip?.id ?? null, vipName: vip?.name ?? null, game: gameId, kind, image: false, inTokens: 0, outTokens: 0 };
         const t0 = Date.now();
         try {
-          const mp3 = await svc.tts.speak(text, voice, instructions);
+          const mp3 = await svc.tts.speak(text, voice, instructions, { banned });
           svc.usage.record({ ...rec, outcome: 'said', text, ms: Date.now() - t0, ttsChars: text.length });
           return mp3;
         } catch (e) {

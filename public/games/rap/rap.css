@@ -79,6 +79,9 @@
 .rpp-setup { font-size: 1.2em; line-height: 1.35; text-align: center; padding: 8px; background: var(--panel2); }
 .rpp-setup .rp-gap { color: var(--yellow); border-bottom: 3px solid var(--yellow); padding: 0 .3em; }
 .rpp-by { font-size: .8em; }
+.rpp-gender { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .9em; }
+.rpp-genders { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.rpp-genders .btn.on { background: var(--yellow); color: var(--line); text-shadow: none; }
 .rpp-rhyme { min-height: 1.3em; text-align: center; color: var(--muted); font-family: var(--title); font-size: 10px; }
 .rpp-rhyme.ok { color: var(--green); }
 .rpp-onstage { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 1.2em; }

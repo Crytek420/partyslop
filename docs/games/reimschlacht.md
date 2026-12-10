@@ -1,6 +1,6 @@
 # 📻 Reimschlacht
 
-> Rap battles with words your opponent picked for you.
+> Rap battles: fill the gap, rhyme the punchline, win the crowd.
 
 | Players | Teams | Audience | Pause |
 |---------|-------|----------|-------|
@@ -11,15 +11,21 @@
 Every round the players are paired up on a topic ("Battle im Baumarkt"); with an odd number one
 battle has three rappers.
 
-1. **Words:** you give your opponent two words, answering small questions ("Ein Getränk"). They
-   end up at the end of the setup lines of their verse, so they have to rhyme on them – pick mean
-   ones. The examples from the battle file stand in when nobody answers.
-2. **Punchlines:** you write the punchline under each of your own setup lines. The phone shows
-   live whether a line rhymes. Typed but unsent words and lines are sent automatically when the time
+1. **Words:** you fill the gaps at the end of the two setup lines of your verse, answering small
+   questions ("Ein Getränk") – pick words you can rhyme on. With the setting **Reimwörter: Vom
+   Gegner** you fill your *opponent's* lines instead – pick mean ones. Where the line depends on the
+   gender of the word ("den größten Hammer" / "die größte Zange"), the phone asks for
+   der/die/das/Mehrzahl – guessed from the word (or an article typed in front), changeable with one
+   tap – and shows the finished line. The examples from the battle file stand in when nobody
+   answers.
+2. **Punchlines:** you write the punchline under each of your setup lines. The phone shows live
+   whether a line rhymes. Typed but unsent words and lines are sent automatically when the time
    runs out.
 3. **Battle:** the TV performs the battles over a chiptune boom-bap beat, word by word, with the
    avatars on a stage – and **raps them out loud** if the server has an OpenAI key (see
-   [AI moderator](../ai-moderator.md)). Without a punchline the rapper stutters.
+   [AI moderator](../ai-moderator.md)). The voice raps exactly the lines – a take with ad-libs
+   (like a shouted "Reim!") is thrown away and tried once more. Without a punchline the rapper
+   stutters.
 4. Everybody else throws 🔥 and 🍅 during the verse and then votes for the better verse.
 
 ## Scoring
@@ -39,6 +45,7 @@ Everything is multiplied by the round number. The rhyme check is forgiving: "Ham
 | Setting | Default | Range |
 |---------|---------|-------|
 | Runden | 2 | 1–3 |
+| Reimwörter | Selbst aussuchen | Selbst aussuchen / Vom Gegner |
 | Zeit für die Reimwörter | 40 s | 20–90 s |
 | Zeit für die Punchlines | 90 s | 45–180 s |
 | Zeit zum Abstimmen | 20 s | 10–60 s |
@@ -48,14 +55,19 @@ Everything is multiplied by the round number. The rhyme check is forgiving: "Ham
 ## Own battles (`/content/reimschlacht/`)
 
 One battle per line: the topic, then two slots. A slot is the question for the word giver with
-example answers in brackets, `::`, and the setup line; `___` is the opponent's word and must end
-the line (punctuation may follow):
+example answers in brackets, `::`, and the setup line; `___` is the word to rhyme on and must end
+the line (punctuation may follow).
+
+Words before the gap that depend on the gender of the word come as
+`{männlich|weiblich|sächlich|Mehrzahl}` – exactly four forms, a form may be empty ("du bist nur
+`{ein|eine|ein|}` ___"). In such a line every example carries its article: `der Hammer`,
+`die Zange`, `das Brot`, plural `die Socken (Mz.)`. Lines without `{…}` take plain examples.
 
 ```
 # Thema | Frage [Beispiel, Beispiel] :: Zeile, die mit ___ endet | Frage [Beispiele] :: Zeile ___
 @titel: Meine Battles
 @icon: 🎤
-Battle in der Stammkneipe | Ein Getränk [Bier, Korn, Apfelschorle] :: Ich bin hier Stammgast, du verträgst kein ___ | Ein Kneipenspiel [Dart, Kicker, Skat] :: Und du verlierst sogar beim ___
+Battle in der Stammkneipe | Ein Getränk [das Bier, der Korn, die Apfelschorle] :: Ich bin hier Stammgast, du verträgst {keinen|keine|kein|keine} ___ | Ein Kneipenspiel [Dart, Kicker, Skat] :: Und du verlierst sogar beim ___
 ```
 
 General rules (headers, comments, folders): [Content files](../shares/content.md). Examples:

@@ -50,12 +50,12 @@ function result(ctx: PreviewCtx, k: number, sweep: boolean): Result {
 export const fixtures: Fixtures<RapTypes> = {
   intro: {
     title: 'Intro mit Regeln',
-    view: (ctx) => ({ screen: 'intro', key: 'intro', rounds: 2, points: { vote: 100, win: 100, sweep: 200, rhyme: 50 }, voice: true, endsAt: ctx.now + 60_000 }),
+    view: (ctx) => ({ screen: 'intro', key: 'intro', rounds: 2, points: { vote: 100, win: 100, sweep: 200, rhyme: 50 }, voice: true, words: 'self', endsAt: ctx.now + 60_000 }),
   },
   words: {
     title: 'Reimwörter werden gesucht',
     players: 6,
-    view: (ctx) => ({ screen: 'words', key: 'w1', round: 1, rounds: 2, endsAt: ctx.now + 30_000, players: ctx.players.map((p) => p.id), done: ctx.players.slice(0, 2).map((p) => p.id) }),
+    view: (ctx) => ({ screen: 'words', key: 'w1', round: 1, rounds: 2, endsAt: ctx.now + 30_000, players: ctx.players.map((p) => p.id), done: ctx.players.slice(0, 2).map((p) => p.id), words: 'self' }),
   },
   prep: {
     title: 'Mikrofon-Check (Stimmen werden erzeugt)',

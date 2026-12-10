@@ -8,8 +8,15 @@ import type { Standing } from './common.ts';
 export const BPM = 90;
 export const BAR_MS = (4 * 60_000) / BPM;
 
+/**
+ * Who gives the words a rapper has to rhyme on: `self` – you fill in your own setup lines (the
+ * default), `opponent` – your opponent picks them for you (mean words allowed).
+ */
+export type WordsFrom = 'self' | 'opponent';
+
 export interface RapSettings {
   rounds: number;
+  words: WordsFrom;
   wordTime: number;
   writeTime: number;
   voteTime: number;
@@ -57,6 +64,7 @@ interface Intro {
   rounds: number;
   points: RapPoints;
   voice: boolean;
+  words: WordsFrom;
 }
 
 /** Timing of the verse on stage (server time): verse i starts at verses[i].at, a line every lineMs. */
@@ -116,7 +124,7 @@ interface Waiting extends Base {
 
 export type RapHostView =
   | (Intro & { endsAt: number })
-  | (Waiting & { screen: 'words' })
+  | (Waiting & { screen: 'words'; words: WordsFrom })
   | (Waiting & { screen: 'write' })
   | (Base & { screen: 'prep' })
   | BattleView
@@ -128,10 +136,14 @@ export type RapHostView =
 export interface WordTask {
   i: number;
   question: string;
+  /** with the article in a gendered slot ("die Zange") */
   examples: string[];
+  /** the setup line before the word, still with its {m|f|n|pl} groups (see inflect) */
   pre: string;
   post: string;
-  /** the rapper who has to rhyme on it */
+  /** the line depends on the gender of the word: the phone asks der/die/das/Mehrzahl */
+  gendered: boolean;
+  /** the rapper who has to rhyme on it (the player themself with words: 'self') */
   target: string;
 }
 
@@ -179,9 +191,59 @@ export type RapTypes = {
     | { e: 'verse'; i: number; audio: string | null };
   playerEvent: { e: 'voted'; id: number };
   playerMsg:
-    | { a: 'word'; i: number; text: string }
+    /** g: the gender of the word in a gendered slot (missing: from an article in text, else guessed) */
+    | { a: 'word'; i: number; text: string; g?: Gender }
     | { a: 'bar'; i: number; text: string }
     | { a: 'vote'; id: number }
     | { a: 'react'; kind: 'fire' | 'boo' };
   hostMsg: { a: 'censor'; id: number };
 };
+
+// ------------------------------------------------------------------ grammar
+
+/**
+ * Grammatical gender of the word in the gap – the setup lines say "{den größten|die größte|das
+ * größte|die größten} ___", so "Zange" gets "die größte Zange" and not "den größten Zange".
+ */
+export type Gender = 'm' | 'f' | 'n' | 'pl';
+export const GENDERS: readonly Gender[] = ['m', 'f', 'n', 'pl'];
+/** the definite article in the nominative, as the phone shows it */
+export const ARTICLE: Record<Gender, string> = { m: 'der', f: 'die', n: 'das', pl: 'die' };
+
+const GROUP = /\{([^{}]*)\}/g;
+
+/** The line has {m|f|n|pl} groups. */
+export const isGendered = (line: string) => /\{[^{}]*\|[^{}]*\}/.test(line);
+
+/** Fills the {m|f|n|pl} groups of a setup line for a gender. */
+export function inflect(line: string, g: Gender): string {
+  const k = Math.max(0, GENDERS.indexOf(g));
+  // an empty form ("du bist nur {ein|eine|ein|} ___" in the plural) leaves no double space
+  return line.replace(GROUP, (_, body: string) => body.split('|')[k] ?? '').replace(/ {2,}/g, ' ');
+}
+
+/**
+ * A word as typed, maybe with an article in front ("die Zange", "ein Hammer"): the bare word and
+ * the gender the article says (null: no article, or an ambiguous one like "ein").
+ */
+export function splitArticle(text: string): { word: string; g: Gender | null } {
+  // "die Socken (Mz.)" – an example copied from the phone
+  const pl = /\s*\(Mz\.?\)$/i.exec(text.trim());
+  if (pl) return { word: splitArticle(text.trim().slice(0, pl.index)).word, g: 'pl' };
+  const m = /^(der|die|das|einen|eine|ein)\s+(.*\p{L}.*)$/iu.exec(text.trim());
+  if (!m) return { word: text.trim(), g: null };
+  const art = m[1].toLowerCase();
+  const g: Gender | null = art === 'der' || art === 'einen' ? 'm' : art === 'die' || art === 'eine' ? 'f' : art === 'das' ? 'n' : null;
+  return { word: m[2].trim(), g };
+}
+
+/**
+ * A guess at the gender of a German noun from its ending – right for most words; the phone
+ * pre-selects it and the player can change it.
+ */
+export function guessGender(word: string): Gender {
+  const w = word.trim().toLowerCase().split(/[\s-]+/).pop() || '';
+  if (/(chen|lein|ment|tum|um|nis|zeug|o)$/.test(w)) return 'n';
+  if (/(ung|heit|keit|schaft|ion|tät|ik|ei|ie|ur|e)$/.test(w)) return 'f';
+  return 'm';
+}

@@ -23,6 +23,13 @@ test('verbatim check: lenient with numbers and small slips, strict with answers'
   assert.ok(!readVerbatim(line, 'Gern! Hier ist ein lustiger Kommentar: Anna liegt leider weit daneben.'));
   assert.ok(!readVerbatim(line, ''));
   assert.ok(!readVerbatim('Ist das ein Hund?', 'Das sieht für mich eher aus wie eine Katze mit sehr langen Beinen und einem großen Hut auf dem Kopf.'));
+  // the rap voice must not shout "Reimt!" after a punchline – unless it is in the lines
+  const verse = 'Ich bin hier der Chef, ich hab den größten Hammer\nWas für ein Jammer';
+  assert.ok(readVerbatim(verse, 'Ich bin hier der Chef, ich hab den größten Hammer. Reimt! Was für ein Jammer'), 'lenient without banned words');
+  assert.ok(!readVerbatim(verse, 'Ich bin hier der Chef, ich hab den größten Hammer. Reimt! Was für ein Jammer', /^reim/));
+  assert.ok(!readVerbatim(verse, 'Ich bin hier der Chef, ich hab den größten Hammer – was für ein Jammer, Reim!', /^reim/));
+  assert.ok(readVerbatim(verse, 'Ich bin hier der Chef, ich hab den größten Hammer, was für ein Jammer!', /^reim/));
+  assert.ok(readVerbatim('Bei mir reimt sich alles', 'Bei mir reimt sich alles!', /^reim/), 'a word of the line is fine');
 });
 
 test('speech model: Realtime by default, the old API on request; marin is the default voice', () => {

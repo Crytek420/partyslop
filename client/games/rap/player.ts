@@ -4,7 +4,7 @@ import { textEntry } from '/js/common/textinput.js';
 import { rhymes } from '/shared/rhyme.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { PlayerApi } from '/js/common/api.js';
-import type { RapAudienceView, RapPlayerView, RapTypes } from '/shared/games/rap.js';
+import { GENDERS, inflect, splitArticle, guessGender, type Gender, type RapAudienceView, type RapPlayerView, type RapTypes } from '/shared/games/rap.js';
 
 type Api = PlayerApi<RapTypes>;
 /** Fire-and-forget events of the game. */
@@ -22,7 +22,7 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { game: 'rap', rules: [1, 2, 3, 4].map((n) => t(`rap.intro.rule${n}`)) });
+  return playerIntro(root, api, { game: 'rap', rules: [1, 2, 3, 4].map((n) => t(`rap.intro.rule${n}${n === 2 && d.words !== 'opponent' ? 'Self' : ''}`)) });
 }
 
 /** Header row, timer and a body that is rebuilt when the task changes. */
@@ -53,14 +53,37 @@ function words(root: HTMLElement, d: V<'words'>, api: Api) {
   return taskScreen(root, d, api, (x) => t('rap.player.wordOf', { n: x.answered + 1, total: x.count }), (el, x) => {
     const w = x.current!;
     const target = api.player(w.target);
-    const entry = textEntry({ placeholder: t('rap.player.wordPlaceholder'), max: x.max, sendLabel: t('rap.player.send'), vibrate, deadline: x.endsAt, onSubmit: (text) => api.send({ a: 'word', i: w.i, text }) });
+    const self = w.target === api.me()?.id;
+    // the gender of the word picks the forms of the line ("den größten Hammer" / "die größte Zange"):
+    // guessed from the word (or an article typed in front) until the player picks one
+    let g: Gender = 'm';
+    let picked = false;
+    const setup = h('div.rpp-setup');
+    const genders = h('div.rpp-genders');
+    const entry = textEntry({
+      placeholder: t('rap.player.wordPlaceholder'), max: x.max, sendLabel: t('rap.player.send'), vibrate, deadline: x.endsAt,
+      onSubmit: (text) => api.send({ a: 'word', i: w.i, text, ...(w.gendered ? { g } : {}) }),
+    });
+    const draw = () => {
+      const typed = entry.value().trim();
+      const { word, g: art } = w.gendered ? splitArticle(typed) : { word: typed, g: null };
+      if (w.gendered && !picked && word) g = art ?? guessGender(word);
+      clear(setup).append(w.gendered ? inflect(w.pre, g) : w.pre, word ? h('span.rp-word', word) : h('span.rp-gap', '???'), w.post);
+      if (!w.gendered) return;
+      clear(genders).append(...GENDERS.map((k) => h(`button.btn.small${k === g ? '.on' : ''}`, {
+        type: 'button', onclick: () => { g = k; picked = true; vibrate(8); draw(); },
+      }, t(`rap.player.genders.${k}`))));
+    };
+    entry.input.addEventListener('input', draw);
+    draw();
     el.append(
-      h('div.rpp-for', api.faceEl(target, 28), h('span', t('rap.player.against', { name: target.name })), h('span.chip', x.topic)),
+      h('div.rpp-for', self ? null : api.faceEl(target, 28), h('span', self ? t('rap.player.forMe') : t('rap.player.against', { name: target.name })), h('span.chip', x.topic)),
       h('div.rpp-question', w.question),
       h('div.muted.center', t('rap.player.examples', { list: w.examples.join(', ') })),
       entry.el,
-      h('div.rpp-hint', t('rap.player.wordHint', { name: target.name })),
-      h('div.rpp-setup', w.pre, h('span.rp-gap', '???'), w.post));
+      h('div.rpp-hint', self ? t('rap.player.wordHintSelf') : t('rap.player.wordHint', { name: target.name })),
+      setup);
+    if (w.gendered) el.append(h('div.rpp-gender', h('span.muted', t('rap.player.gender')), genders));
     entry.focus();
   });
 }
@@ -69,7 +92,8 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
   const { t, vibrate } = api;
   return taskScreen(root, d, api, (x) => t('rap.player.barOf', { n: x.answered + 1, total: x.count }), (el, x) => {
     const b = x.current!;
-    const by = b.wordBy ? api.player(b.wordBy) : null;
+    // with own words there is nobody to name
+    const by = b.wordBy && b.wordBy !== api.me()?.id ? api.player(b.wordBy) : null;
     const setup = `${b.pre}${b.word}`;
     const hint = h('div.rpp-rhyme');
     const entry = textEntry({ placeholder: t('rap.player.barPlaceholder'), max: x.max, multiline: true, sendLabel: t('rap.player.send'), vibrate, deadline: x.endsAt, onSubmit: (text) => api.send({ a: 'bar', i: b.i, text }) });

@@ -37,7 +37,7 @@ function verseEl(api: BaseApi, bars: Bar[]) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  const rules = [1, 2, 3, 4, 5].map((n) => t(`rap.intro.rule${n}`));
+  const rules = [1, 2, 3, 4, 5].map((n) => t(`rap.intro.rule${n}${n === 2 && d.words !== 'opponent' ? 'Self' : ''}`));
   return hostIntro(root, api, { game: 'rap', endsAt: d.endsAt, rules, music: 'beatDusty', info: t(d.voice ? 'rap.intro.infoVoice' : 'rap.intro.info', { rounds: d.rounds }) });
 }
 
@@ -58,7 +58,7 @@ function waiting(root: HTMLElement, d: V<'words'> | V<'write'>, api: Api, icon: 
   return { update: draw, onEvent(e: Ev) { if (e.e === 'done') audio.submit(); }, destroy: () => bar.stop() };
 }
 
-const words = (root: HTMLElement, d: V<'words'>, api: Api) => waiting(root, d, api, '🎲', api.t('rap.words'));
+const words = (root: HTMLElement, d: V<'words'>, api: Api) => waiting(root, d, api, '🎲', api.t(d.words === 'opponent' ? 'rap.words' : 'rap.wordsSelf'));
 const write = (root: HTMLElement, d: V<'write'>, api: Api) => waiting(root, d, api, '✍️', api.t('rap.writing'));
 
 function prep(root: HTMLElement, d: V<'prep'>, api: Api) {

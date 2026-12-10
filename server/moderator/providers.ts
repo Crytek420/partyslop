@@ -25,9 +25,14 @@ export interface Llm {
   comment(req: CommentRequest): Promise<CommentResult>;
 }
 
+export interface SpeakOpts {
+  /** words the reader must not add on its own (see readVerbatim – only the Realtime API can check) */
+  banned?: RegExp;
+}
+
 export interface Tts {
   /** WAV (Realtime API) or MP3 (old speech API) */
-  speak(text: string, voice: string, instructions: string): Promise<Buffer>;
+  speak(text: string, voice: string, instructions: string, opts?: SpeakOpts): Promise<Buffer>;
 }
 
 type ModConfig = Config['moderator'];

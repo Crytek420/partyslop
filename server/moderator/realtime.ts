@@ -14,7 +14,7 @@
  */
 import WebSocket from 'ws';
 import { norm } from '../text.ts';
-import type { Tts } from './providers.ts';
+import type { SpeakOpts, Tts } from './providers.ts';
 
 export const RATE = 24_000;
 
@@ -64,11 +64,17 @@ export function wavDurationMs(buf: Buffer): number {
 /**
  * The reader said (about) the line: most of its words are there and not much else. Lenient with
  * numbers ("2000" → "zweitausend"), short words and the odd mishearing in the transcript.
+ * `banned`: (normalised) words the reader must not add on its own – one of them in the transcript
+ * that isn't in the line fails it (the rap voice shouted "Reimt!" after the punchlines).
  */
-export function readVerbatim(line: string, transcript: string): boolean {
+export function readVerbatim(line: string, transcript: string, banned?: RegExp): boolean {
   const words = (s: string) => norm(s).split(' ').filter((w) => w.length >= 3 && !/\d/.test(w));
   const want = words(line);
   const got = words(transcript);
+  if (banned) {
+    const own = new Set(norm(line).split(' '));
+    if (norm(transcript).split(' ').some((w) => w && !own.has(w) && banned.test(w))) return false;
+  }
   if (!want.length) return true;
   if (!got.length) return false;
   const have = new Set(got);
@@ -83,7 +89,7 @@ export class RealtimeTts implements Tts {
     this.opts = opts;
   }
 
-  speak(text: string, voice: string, instructions: string): Promise<Buffer> {
+  speak(text: string, voice: string, instructions: string, opts: SpeakOpts = {}): Promise<Buffer> {
     const { key, model, timeoutMs } = this.opts;
     const url = this.opts.url || `wss://api.openai.com/v1/realtime?model=${encodeURIComponent(model)}`;
     return new Promise<Buffer>((resolve, reject) => {
@@ -140,7 +146,7 @@ export class RealtimeTts implements Tts {
             if (status && status !== 'completed') return finish(new Error(`Realtime: Antwort ${status} ${JSON.stringify(ev.response?.status_details ?? '')}`.trim()));
             const audio = Buffer.concat(pcm);
             if (!audio.length) return finish(new Error('Realtime: keine Audiodaten'));
-            if (!readVerbatim(text, transcript)) return finish(new Error(`Realtime: hat nicht vorgelesen („${transcript.slice(0, 80)}“)`));
+            if (!readVerbatim(text, transcript, opts.banned)) return finish(new Error(`Realtime: hat nicht vorgelesen („${transcript.slice(0, 80)}“)`));
             finish(null, pcmToWav(audio));
             break;
           }

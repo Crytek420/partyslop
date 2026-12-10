@@ -1,6 +1,6 @@
 {
   "name": "Reimschlacht",
-  "tagline": "Rap-Battles mit Wörtern, die dir dein Gegner eingebrockt hat.",
+  "tagline": "Rap-Battles: Lücke füllen, Punchline reimen, die Menge überzeugen.",
   "settings": {
     "rounds": "Runden",
     "wordTime": "Zeit für die Reimwörter",
@@ -9,11 +9,19 @@
     "voice": "Der Fernseher rappt (KI-Stimme)",
     "voiceInfo": "Stimme",
     "noVoice": "Ohne OpenAI-Key auf dem Server werden die Strophen nur angezeigt, nicht gerappt.",
-    "sets": "Battle-Sammlungen"
+    "sets": "Battle-Sammlungen",
+    "words": "Reimwörter"
+  },
+  "wordsFrom": {
+    "self": "Selbst aussuchen",
+    "selfDesc": "Jeder füllt die Lücken seiner eigenen Zeilen und reimt dann darauf.",
+    "opponent": "Vom Gegner",
+    "opponentDesc": "Der Gegner sucht dir die Wörter aus, auf die du reimen musst – gemein sein erlaubt!"
   },
   "intro": {
     "rule1": "Ihr tretet paarweise zu einem Thema gegeneinander an.",
     "rule2": "Zuerst gibst du deinem Gegenüber zwei Wörter, auf die es reimen muss. Gemein sein erlaubt!",
+    "rule2Self": "Zuerst füllst du die Lücken in deinen zwei Zeilen – mit Wörtern, auf die du gut reimen kannst.",
     "rule3": "Dann schreibst du die Punchlines deiner Strophe: jede soll sich auf die Zeile davor reimen.",
     "rule4": "Die Strophen laufen auf dem Fernseher über den Beat – werft Feuer oder Tomaten!",
     "rule5": "Alle anderen stimmen ab. Punkte für jede Stimme, jeden Reim und den Sieg – alle Stimmen = MIC DROP!",
@@ -21,6 +29,7 @@
     "infoVoice": "{rounds} Runden · Mit Rap-Stimme · Das Publikum stimmt mit ab"
   },
   "words": "Alle suchen fiese Reimwörter…",
+  "wordsSelf": "Alle suchen sich Reimwörter aus…",
   "writing": "Alle schreiben ihre Punchlines…",
   "prep": "Mikrofon-Check…",
   "battle": "Battle {n}/{total}",
@@ -40,6 +49,10 @@
     "wordOf": "Wort {n} von {total}",
     "against": "Für {name}",
     "wordHint": "Dein Wort landet am Ende dieser Zeile – {name} muss darauf reimen:",
+    "forMe": "Für deine Strophe",
+    "wordHintSelf": "Dein Wort landet am Ende dieser Zeile – darauf reimst du gleich selbst:",
+    "gender": "Welcher Artikel?",
+    "genders": { "m": "der", "f": "die", "n": "das", "pl": "Mehrzahl" },
     "examples": "z. B. {list}",
     "wordPlaceholder": "Ein Wort…",
     "barOf": "Punchline {n} von {total}",

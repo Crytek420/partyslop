@@ -4,7 +4,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { startServer, setupTable, schemaOf, type Phone } from './helpers.ts';
 import { rhymes, rhymeKey } from '../shared/rhyme.ts';
-import { BAR_MS } from '../shared/games/rap.ts';
+import { BAR_MS, inflect, isGendered, splitArticle, guessGender } from '../shared/games/rap.ts';
 import { parseTopicFile, loadTopicSets, pairUp, scoreBattle, POINTS } from '../server/games/rap/index.ts';
 import { mp3DurationMs } from '../server/games/rap/mp3.ts';
 import { silentMp3 } from '../server/moderator/providers.ts';
@@ -28,7 +28,7 @@ test('reimschlacht: battle files', () => {
   assert.equal(ok.topics.length, 1);
   const tp = ok.topics[0];
   assert.equal(tp.topic, 'Battle im Test');
-  assert.deepEqual(tp.slots[0], { question: 'Ein Tier', examples: ['Hund', 'Katze'], pre: 'Ich bin der King, du bist nur ein ', post: '!' });
+  assert.deepEqual(tp.slots[0], { question: 'Ein Tier', examples: [{ word: 'Hund', g: null }, { word: 'Katze', g: null }], pre: 'Ich bin der King, du bist nur ein ', post: '!' });
   assert.equal(tp.slots[1].post, '');
   const bad = parseTopicFile([
     'Nur zwei | Teile [a] :: x ___',
@@ -39,6 +39,35 @@ test('reimschlacht: battle files', () => {
   ].join('\n'));
   assert.equal(bad.topics.length, 0);
   assert.equal(bad.errors.length, 5);
+});
+
+test('reimschlacht: gendered setup lines', () => {
+  const f = parseTopicFile('Battle | Ein Werkzeug [der Hammer, die Zange, das Brett, die Nägel (Mz.)] :: Ich hab {den größten|die größte|das größte|die größten} ___! | Ein Tier [der Hund] :: Du bist nur {ein|eine|ein|} ___');
+  assert.deepEqual(f.errors, []);
+  const [a, b] = f.topics[0].slots;
+  assert.deepEqual(a.examples, [{ word: 'Hammer', g: 'm' }, { word: 'Zange', g: 'f' }, { word: 'Brett', g: 'n' }, { word: 'Nägel', g: 'pl' }]);
+  assert.ok(isGendered(a.pre));
+  assert.equal(inflect(a.pre, 'm'), 'Ich hab den größten ');
+  assert.equal(inflect(a.pre, 'f'), 'Ich hab die größte ');
+  assert.equal(inflect(a.pre, 'n'), 'Ich hab das größte ');
+  assert.equal(inflect(a.pre, 'pl'), 'Ich hab die größten ');
+  assert.equal(inflect(b.pre, 'pl'), 'Du bist nur ', 'an empty form leaves no double space');
+  assert.ok(!isGendered('Ich bin der King, du bist nur ein '));
+  const bad = parseTopicFile([
+    'T | F [der a] :: Ich hab {den|die|das} ___ | F [a] :: Zeile ___',
+    'T | F [Hammer] :: Ich hab {den|die|das|die} ___ | F [a] :: Zeile ___',
+    'T | F [das Brett (Mz.)] :: Ich hab {den|die|das|die} ___ | F [a] :: Zeile ___',
+    'T | F [a] :: Ich hab ___ {x|y|z|w} | F [a] :: Zeile ___',
+  ].join('\n'));
+  assert.equal(bad.topics.length, 0);
+  assert.equal(bad.errors.length, 4);
+  // typed with an article, and the guess from the ending
+  assert.deepEqual(splitArticle('die Zange'), { word: 'Zange', g: 'f' });
+  assert.deepEqual(splitArticle('einen Hammer'), { word: 'Hammer', g: 'm' });
+  assert.deepEqual(splitArticle('die Pommes (Mz.)'), { word: 'Pommes', g: 'pl' });
+  assert.deepEqual(splitArticle('Hammer'), { word: 'Hammer', g: null });
+  assert.deepEqual(splitArticle('ein Brot'), { word: 'Brot', g: null }, 'ein: masculine or neuter');
+  for (const [w, g] of [['Zange', 'f'], ['Rechnung', 'f'], ['Würstchen', 'n'], ['Aquarium', 'n'], ['Radio', 'n'], ['Hammer', 'm'], ['Fuchs', 'm']] as const) assert.equal(guessGender(w), g, w);
 });
 
 test('reimschlacht: pairing', () => {
@@ -87,6 +116,11 @@ test('reimschlacht: built-in content parses', () => {
   assert.ok(sets.every((s) => !s.errors.length), JSON.stringify(sets.flatMap((s) => s.errors)));
   assert.ok(sets.reduce((n, s) => n + s.topics.length, 0) >= 30, 'enough battles for 10 players, 3 rounds and more');
   for (const s of sets) for (const tp of s.topics) for (const sl of tp.slots) assert.ok(sl.examples.length >= 2, `${tp.topic}: two or more examples`);
+  // a line with an article or adjective right before the gap has the forms for every gender
+  for (const s of sets) for (const tp of s.topics) for (const sl of tp.slots) {
+    if (!isGendered(sl.pre)) assert.ok(!/\b(der|die|das|den|dem|ein|eine|einen|einem|einer|dein|deine|deinen|deinem|mein|meinem|kein|jeden|jede)\s+$/i.test(sl.pre), `${tp.topic}: „${sl.pre}___“ needs {m|f|n|pl}`);
+    else assert.ok(sl.examples.every((e) => e.g), `${tp.topic}: examples with article`);
+  }
 });
 
 /** Starts a game of Reimschlacht and gets past the intro. */
@@ -100,7 +134,7 @@ async function start(host, settings: Record<string, unknown>) {
   return intro;
 }
 
-/** Everybody gives their two words: "Hammer" and "Zange" (the first try of the first player is empty). */
+/** Everybody gives their two words to the opponent: "Hammer" and "Zange" (the first try of the first player is empty). */
 async function giveWords(players: Phone[]) {
   const targets = new Map<string, string>();
   for (const [n, ph] of players.entries()) {
@@ -122,8 +156,9 @@ test('reimschlacht: words, bars, voice, reactions, votes, audience', { timeout: 
   const aud = phones[4];
   aud.ws.send({ t: 'watch', on: true });
   await host.wait((m) => m.t === 'room' && m.players.find((p) => p.id === aud.pid)?.watching, 3000, 'watcher');
-  const intro = await start(host, { voice: true });
+  const intro = await start(host, { voice: true, words: 'opponent' });
   assert.equal(intro.voice, true);
+  assert.equal(intro.words, 'opponent');
 
   const targets = await giveWords(players);
   // in a pair you give your words to your opponent
@@ -208,7 +243,7 @@ test('reimschlacht: words, bars, voice, reactions, votes, audience', { timeout: 
 
 test('reimschlacht: a battle of three – the rappers vote for each other', { timeout: 90_000 }, async () => {
   const { host, phones, by } = await setupTable(srv, ['Ta', 'Tb', 'Tc']);
-  await start(host, { voice: false });
+  await start(host, { voice: false, words: 'opponent' });
   const targets = await giveWords(phones);
   assert.equal(new Set(targets.values()).size, 3, 'everybody gets words from somebody else');
   for (const ph of phones) {
@@ -237,6 +272,42 @@ test('reimschlacht: a battle of three – the rappers vote for each other', { ti
   assert.equal(res.winner, null, 'three-way tie');
   host.send({ t: 'next' });
   await host.game('scores', (d) => d.last);
+  host.send({ t: 'lobby' });
+  for (const ph of phones) ph.ws.close();
+  host.close();
+});
+
+test('reimschlacht: own words (the default) with der/die/das', { timeout: 90_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['Sa', 'Sb', 'Sc']);
+  const schema = await schemaOf(host, 'rap');
+  assert.equal(schema.find((f) => f.key === 'words').default, 'self');
+  const intro = await start(host, { voice: false, words: undefined });
+  assert.equal(intro.words, 'self');
+  const tasks = new Map<string, { pre: string; gendered: boolean }>();
+  for (const ph of phones) {
+    for (let k = 0; k < 2; k++) {
+      const v = await ph.ws.game('words', (d) => d.current && d.answered === k, 5000, `${ph.name} word ${k}`);
+      assert.equal(v.current.target, ph.pid, 'you fill in your own lines');
+      tasks.set(`${ph.pid}${k}`, v.current);
+      // typed with an article, but the button says plural: the button wins
+      ph.ws.send({ t: 'game', a: 'word', i: v.current.i, text: k ? 'die Zange' : 'Hammer', g: k ? 'pl' : undefined });
+    }
+  }
+  for (const ph of phones) {
+    for (let k = 0; k < 2; k++) {
+      const v = await ph.ws.game('write', (d) => d.current && d.answered === k, 5000, `${ph.name} bar ${k}`);
+      const task = tasks.get(`${ph.pid}${v.current.i}`)!;
+      assert.equal(v.current.wordBy, ph.pid);
+      if (task.gendered) {
+        assert.equal(v.current.word, k ? 'Zange' : 'Hammer', 'the article is not part of the word');
+        assert.equal(v.current.pre, inflect(task.pre, k ? 'pl' : 'm'), 'the line follows the gender');
+        assert.ok(!/[{}|]/.test(v.current.pre));
+      } else assert.equal(v.current.word, k ? 'die Zange' : 'Hammer');
+      ph.ws.send({ t: 'game', a: 'bar', i: v.current.i, text: k ? 'So lange' : 'Jammer' });
+    }
+  }
+  const b = await host.game('battle', (d) => d.active === -1, 8000, 'battle');
+  b.verses.forEach((v) => assert.ok(v.bars.every((x) => x.wordBy === v.pid && !/[{}|]/.test(x.pre))));
   host.send({ t: 'lobby' });
   for (const ph of phones) ph.ws.close();
   host.close();

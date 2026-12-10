@@ -5,7 +5,10 @@ import { shuffle } from '../../util.ts';
 import { mp3DurationMs } from './mp3.ts';
 import { wavDurationMs } from '../../moderator/realtime.ts';
 import { rhymes } from '../../../shared/rhyme.ts';
-import { BAR_MS, type Bar, type BarTask, type RapSettings, type RapTypes, type ResultView, type VerseTiming, type VoteOption, type WordTask } from '../../../shared/games/rap.ts';
+import {
+  BAR_MS, ARTICLE, GENDERS, inflect, isGendered, splitArticle, guessGender,
+  type Bar, type BarTask, type Gender, type RapSettings, type RapTypes, type ResultView, type VerseTiming, type VoteOption, type WordTask,
+} from '../../../shared/games/rap.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 
@@ -26,16 +29,44 @@ export const STUTTER = 'Äh… ähm… äh…';
 export const POINTS = { vote: 100, win: 100, sweep: 200, rhyme: 50 };
 /** Realtime API voices – a different one per rapper */
 const VOICES = ['cedar', 'marin', 'ash', 'coral', 'verse', 'sage', 'echo', 'shimmer'];
-const RAP_STYLE = 'Du bist ein deutscher Battle-Rapper auf einer Bühne. Rappe den Text auf Deutsch – rhythmisch, druckvoll, '
+// No "Reim" in here: the realtime voice is a conversational model and may take it as a cue to
+// shout "Reim!" / "Reimt!" after the punchlines. It raps exactly the text – no ad-libs, no comments.
+export const RAP_STYLE = 'Du bist ein deutscher Battle-Rapper auf einer Bühne. Rappe den Text auf Deutsch – rhythmisch, druckvoll, '
   + 'mit viel Selbstbewusstsein und Angeberei, im Takt von etwa 90 BPM. Jede Zeile ist ein Takt: betone das letzte Wort '
-  + 'jeder Zeile (den Reim) deutlich und mach danach eine kurze Pause. Zeilen, die nur aus „Äh… ähm“ bestehen, stotterst du verlegen.';
+  + 'jeder Zeile deutlich und mach danach eine kurze Pause. Zeilen, die nur aus „Äh… ähm“ bestehen, stotterst du verlegen. '
+  + 'Rappe nur die Zeilen, die dastehen: keine Ad-libs, keine Zwischenrufe, keine Kommentare, nichts über Reime oder das Battle.';
+/** words the voice must not add on its own (normalised, see readVerbatim) – e.g. "Reimt!" after a punchline */
+export const RAP_BANNED = /^(reim|yeah$|yo$|aha$)/;
 
-/** One word a rapper has to rhyme on: question for the word giver, examples (stand-ins), the setup line. */
+/** An example answer (also the stand-in when nobody answers); g: null in a slot without genders. */
+export interface Example {
+  word: string;
+  g: Gender | null;
+}
+
+/**
+ * One word a rapper has to rhyme on: question for the word giver, examples (stand-ins), the setup
+ * line – pre may hold {m|f|n|pl} groups that follow the gender of the word.
+ */
 export interface Slot {
   question: string;
-  examples: string[];
+  examples: Example[];
   pre: string;
   post: string;
+}
+
+/** "die Zange" / "die Socken (Mz.)" in a gendered slot, a plain word otherwise. */
+export function exampleText(e: Example): string {
+  return e.g ? `${ARTICLE[e.g]} ${e.word}${e.g === 'pl' ? ' (Mz.)' : ''}` : e.word;
+}
+
+/** An example of a battle file: "der Hammer", "die Zange", "das Brot", "die Socken (Mz.)". */
+function parseExample(raw: string, gendered: boolean): Example | string {
+  if (!gendered) return { word: raw, g: null };
+  const m = /^(der|die|das)\s+(.+?)(\s*\(Mz\.\))?$/.exec(raw);
+  if (!m) return `„${raw}“: in einer Zeile mit {…|…|…|…} braucht jedes Beispiel der, die oder das (Mehrzahl: „die Socken (Mz.)“)`;
+  if (m[3] && m[1] !== 'die') return `„${raw}“: Mehrzahl immer mit „die“`;
+  return { word: m[2], g: m[3] ? 'pl' : m[1] === 'der' ? 'm' : m[1] === 'die' ? 'f' : 'n' };
 }
 
 export interface Topic {
@@ -46,10 +77,15 @@ export interface Topic {
 
 /**
  * Battle file: one battle per line – "Thema | Frage [Beispiel, Beispiel] :: Zeile mit ___ | …"
- * (two slots). ___ is the word of the opponent and must end the line (punctuation may follow).
+ * (two slots). ___ is the word to rhyme on and must end the line (punctuation may follow).
+ * Words that depend on the gender of that word come as {männlich|weiblich|sächlich|Mehrzahl} –
+ * "Ich hab {den größten|die größte|das größte|die größten} ___" – and the examples then carry
+ * their article ("die Zange", plural "die Socken (Mz.)").
  */
 export function parseTopicFile(text: string, fallbackTitle = 'Reimschlacht'): LineFile<Topic> & { topics: Topic[] } {
-  const r = parseLineFile(text, fallbackTitle, (parts): Topic | string | null => {
+  const r = parseLineFile(text, fallbackTitle, (cells): Topic | string | null => {
+    // the file is split at every |, but the {m|f|n|pl} groups have them too: split again outside { }
+    const parts = cells.join('|').split(/\|(?![^{}]*\})/).map((s) => s.trim());
     if (parts.length === 1 && !parts[0].trim()) return null;
     if (parts.length !== 3) return 'Format: Thema | Frage [Beispiele] :: Zeile ___ | Frage [Beispiele] :: Zeile ___';
     const topic = parts[0].trim();
@@ -60,15 +96,25 @@ export function parseTopicFile(text: string, fallbackTitle = 'Reimschlacht'): Li
       if (!q || !line || rest.length) return `„${raw.trim()}“: Frage und Zeile mit :: trennen`;
       const m = /^(.+?)\s*\[([^\]]+)\]$/.exec(q);
       if (!m) return `„${q}“: Beispiele in [eckigen Klammern] fehlen`;
-      const examples = m[2].split(',').map((s) => s.trim()).filter(Boolean);
-      if (!examples.length || examples.some((e) => e.length > MAX_WORD)) return `„${q}“: Beispiele fehlen oder sind zu lang (max. ${MAX_WORD} Zeichen)`;
       const gap = line.split('___');
       if (gap.length !== 2) return `„${line}“: genau eine Lücke ___ nötig`;
       if (!/^[\s.,!?…»«“”"')]*$/.test(gap[1])) return `„${line}“: die Lücke ___ muss am Zeilenende stehen`;
-      if (line.length > 70) return `„${line}“: Zeile zu lang (max. 70 Zeichen)`;
+      const bad = [...gap[0].matchAll(/\{([^{}]*)\}/g)].find((g) => g[1].split('|').length !== 4);
+      if (bad) return `„${bad[0]}“: {männlich|weiblich|sächlich|Mehrzahl} – genau vier Formen`;
+      if (/[{}]/.test(gap[0].replace(/\{[^{}]*\}/g, '') + gap[1])) return `„${line}“: geschweifte Klammern nur als {…|…|…|…} vor der Lücke`;
+      const gendered = isGendered(gap[0]);
+      if (Math.max(...GENDERS.map((g) => inflect(line, g).length)) > 70) return `„${line}“: Zeile zu lang (max. 70 Zeichen)`;
+      const examples: Example[] = [];
+      for (const e of m[2].split(',').map((x) => x.trim()).filter(Boolean)) {
+        const ex = parseExample(e, gendered);
+        if (typeof ex === 'string') return ex;
+        if (ex.word.length > MAX_WORD) return `„${e}“: Beispiel zu lang (max. ${MAX_WORD} Zeichen)`;
+        examples.push(ex);
+      }
+      if (!examples.length) return `„${q}“: Beispiele fehlen`;
       slots.push({ question: m[1], examples, pre: gap[0], post: gap[1].trim() });
     }
-    return { topic, slots, key: contentKey(topic + slots.map((s) => s.pre).join('|')) };
+    return { topic, slots, key: contentKey(topic + slots.map((s) => inflect(s.pre, 'm')).join('|')) };
   });
   return { ...r, topics: r.items };
 }
@@ -119,8 +165,10 @@ export function scoreBattle(rappers: string[], verses: Record<string, boolean>, 
 interface Battle {
   topic: Picked<Topic>;
   rappers: string[];
-  /** words[r][j]: the word rapper r has to rhyme on in bar j (given by the rapper after r) */
+  /** words[r][j]: the word rapper r has to rhyme on in bar j (given by r, or by the rapper after r) */
   words: (string | undefined)[][];
+  /** the gender of words[r][j] – it picks the forms of the setup line */
+  genders: Gender[][];
   /** stand-ins for missing words */
   wordBy: (string | null)[][];
   punches: (string | undefined)[][];
@@ -135,8 +183,8 @@ type RapMsg = RapTypes['playerMsg'];
 
 /**
  * "Reimschlacht": rap battles. Every round the players are paired up (a battle of three with an
- * odd number); everybody gives their opponent two words to rhyme on, then writes the punchlines
- * under their own setup lines. The TV performs the battles over a beat (rapped by the server's
+ * odd number); everybody fills the two words to rhyme on into their own setup lines (with words:
+ * 'opponent' into their opponent's), then writes the punchlines under their own setup lines. The TV performs the battles over a beat (rapped by the server's
  * voice if there is one), the others throw 🔥/🍅 and vote for the better verse.
  */
 class Rap extends RoundGame<RapTypes, RapSettings> {
@@ -170,11 +218,16 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
   override start() {
     this.initScores();
     this.phase = 'intro';
-    const info = { rounds: this.s.rounds, points: POINTS, voice: this.voice };
+    const info = { rounds: this.s.rounds, points: POINTS, voice: this.voice, words: this.wordsFrom };
     this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, ...info });
     this.ctx.allPlayers(() => ({ screen: 'intro', key: 'intro', ...info }));
     this.ctx.audience({ screen: 'intro', key: 'intro', ...info });
     this.after(INTRO_MS, () => this.nextRound());
+  }
+
+  /** own words unless the opponent's are chosen (also for saved settings without the field) */
+  get wordsFrom() {
+    return this.s.words === 'opponent' ? 'opponent' as const : 'self' as const;
   }
 
   get mult() {
@@ -203,6 +256,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
       topic: this.topics.shift()!,
       rappers,
       words: rappers.map(() => []),
+      genders: rappers.map(() => []),
       wordBy: rappers.map(() => []),
       punches: rappers.map(() => []),
       bars: [],
@@ -217,10 +271,11 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     this.after(this.s.wordTime * 1000 + 300, () => this.startWrite());
   }
 
-  /** The rapper a player gives words to: the one before them in their battle. */
+  /** The rapper a player gives words to: themself, or (words: 'opponent') the one before them in their battle. */
   target(pid: string): { b: number; t: number } | null {
     const s = this.seat(pid);
     if (!s) return null;
+    if (this.wordsFrom === 'self') return { b: s.b, t: s.r };
     const k = this.battles[s.b].rappers.length;
     return { b: s.b, t: (s.r - 1 + k) % k };
   }
@@ -229,7 +284,9 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     const tg = this.target(pid);
     if (!tg) return [];
     const bt = this.battles[tg.b];
-    return bt.topic.slots.map((sl, i) => ({ i, question: sl.question, examples: sl.examples.slice(0, 3), pre: sl.pre, post: sl.post, target: bt.rappers[tg.t] }));
+    return bt.topic.slots.map((sl, i) => ({
+      i, question: sl.question, examples: sl.examples.slice(0, 3).map(exampleText), pre: sl.pre, post: sl.post, gendered: isGendered(sl.pre), target: bt.rappers[tg.t],
+    }));
   }
 
   wordsLeft(pid: string): WordTask[] {
@@ -241,7 +298,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
   broadcastWords() {
     const done = this.ctx.participants().filter((p) => !this.wordsLeft(p).length);
     const key = `w${this.round}`;
-    this.ctx.host({ screen: 'words', key, ...this.base(), endsAt: this.endsAt, players: this.ctx.participants(), done });
+    this.ctx.host({ screen: 'words', key, ...this.base(), endsAt: this.endsAt, players: this.ctx.participants(), done, words: this.wordsFrom });
     this.ctx.allPlayers((pid) => {
       const all = this.wordTasks(pid);
       const left = this.wordsLeft(pid);
@@ -260,10 +317,19 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     const i = Number(msg.i);
     if (!tg || !Number.isInteger(i)) return;
     const bt = this.battles[tg.b];
-    if (!bt.topic.slots[i] || bt.words[tg.t][i] !== undefined) return;
-    const text = playerText(msg.text, MAX_WORD, this.ctx.sfw);
+    const sl = bt.topic.slots[i];
+    if (!sl || bt.words[tg.t][i] !== undefined) return;
+    let text = playerText(msg.text, MAX_WORD, this.ctx.sfw);
     if (!/\p{L}/u.test(text)) return;
+    let g: Gender = 'm';
+    if (isGendered(sl.pre)) {
+      // "die Zange": the article is in the setup line already
+      const a = splitArticle(text);
+      text = a.word;
+      g = GENDERS.includes(msg.g as Gender) ? msg.g! : a.g ?? guessGender(text);
+    }
     bt.words[tg.t][i] = text;
+    bt.genders[tg.t][i] = g;
     bt.wordBy[tg.t][i] = pid;
     if (!this.wordsLeft(pid).length) this.ctx.hostEvent({ e: 'done', pid });
     this.broadcastWords();
@@ -278,7 +344,9 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     for (const bt of this.battles) {
       bt.rappers.forEach((_, r) => bt.topic.slots.forEach((sl, j) => {
         if (bt.words[r][j] === undefined) {
-          bt.words[r][j] = sl.examples[Math.floor(Math.random() * sl.examples.length)];
+          const ex = sl.examples[Math.floor(Math.random() * sl.examples.length)];
+          bt.words[r][j] = ex.word;
+          bt.genders[r][j] = ex.g ?? 'm';
           bt.wordBy[r][j] = null;
         }
       }));
@@ -293,7 +361,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     const s = this.seat(pid);
     if (!s) return [];
     const bt = this.battles[s.b];
-    return bt.topic.slots.map((sl, i) => ({ i, pre: sl.pre, word: bt.words[s.r][i] || '', post: sl.post, wordBy: bt.wordBy[s.r][i] ?? null }));
+    return bt.topic.slots.map((sl, i) => ({ i, pre: inflect(sl.pre, bt.genders[s.r][i] ?? 'm'), word: bt.words[s.r][i] || '', post: sl.post, wordBy: bt.wordBy[s.r][i] ?? null }));
   }
 
   barsLeft(pid: string): BarTask[] {
@@ -340,8 +408,9 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     for (const bt of this.battles) {
       bt.bars = bt.rappers.map((_, r) => bt.topic.slots.map((sl, j): Bar => {
         const word = bt.words[r][j] || '';
+        const pre = inflect(sl.pre, bt.genders[r][j] ?? 'm');
         const punch = bt.punches[r][j] ?? null;
-        return { pre: sl.pre, word, post: sl.post, wordBy: bt.wordBy[r][j] ?? null, punch, rhymes: !!punch && rhymes(`${sl.pre}${word}`, punch) };
+        return { pre, word, post: sl.post, wordBy: bt.wordBy[r][j] ?? null, punch, rhymes: !!punch && rhymes(`${pre}${word}`, punch) };
       }));
       bt.audio = bt.rappers.map(() => null);
     }
@@ -357,7 +426,9 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     const round = this.round;
     const jobs = this.battles.flatMap((bt) => bt.rappers.map(async (pid, r) => {
       const text = bt.bars[r].flatMap((b) => [`${b.pre}${b.word}${b.post}`, b.punch ?? STUTTER]).join('\n');
-      bt.audio[r] = await this.ctx.speak(text, { voice: this.voiceOf.get(pid) || VOICES[0], instructions: RAP_STYLE, kind: 'rap' });
+      const opts = { voice: this.voiceOf.get(pid) || VOICES[0], instructions: RAP_STYLE, kind: 'rap', banned: RAP_BANNED };
+      // a take with ad-libs ("Reimt!") or not read verbatim is rejected: one more try
+      bt.audio[r] = await this.ctx.speak(text, opts) ?? (this.phase === 'prep' && this.round === round ? await this.ctx.speak(text, opts) : null);
     }));
     Promise.allSettled(jobs).then(() => {
       if (this.phase === 'prep' && this.round === round && !this.ctx.disposed) this.skip();
@@ -613,7 +684,7 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
     if (!topics.length) return null;
     const own = topics.filter((t) => !t.setCustom);
     if (!own.length) return { set: topics[0].setTitle, custom: true, lines: [] };
-    return { set: own[0].setTitle, lines: own.map((t): [string, string] => [t.topic, t.slots.map((s) => `${s.question}: ${s.pre}___${s.post}`).join(' / ')]) as ContentReport['lines'] };
+    return { set: own[0].setTitle, lines: own.map((t): [string, string] => [t.topic, t.slots.map((s) => `${s.question}: ${inflect(s.pre, 'm')}___${s.post}`).join(' / ')]) as ContentReport['lines'] };
   }
 
   onJoin() {
@@ -651,6 +722,7 @@ const rap: GameDef<RapSettings, RapTypes> = {
     const voice = !!moderator?.tts;
     return [
       { key: 'rounds', type: 'number', min: 1, max: 3, step: 1, default: 2 },
+      { key: 'words', type: 'select', default: 'self', options: (['self', 'opponent'] as const).map((v) => ({ value: v, label: i18n.t(`rap.wordsFrom.${v}`), desc: i18n.t(`rap.wordsFrom.${v}Desc`) })) },
       { key: 'wordTime', type: 'number', min: 20, max: 90, step: 10, default: 40, unit: 's' },
       { key: 'writeTime', type: 'number', min: 45, max: 180, step: 15, default: 90, unit: 's' },
       { key: 'voteTime', type: 'number', min: 10, max: 60, step: 5, default: 20, unit: 's' },

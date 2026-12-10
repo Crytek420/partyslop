@@ -1,6 +1,9 @@
 # Eigene Battles für Reimschlacht: ein Battle pro Zeile
 # Thema | Frage [Beispiel, Beispiel] :: Zeile, die mit ___ endet | Frage [Beispiele] :: Zeile ___
-# Das Wort für ___ gibt der Gegner vor, die nächste Zeile (die Punchline) schreibt der Rapper selbst.
+# Das Wort für ___ sucht sich der Rapper selbst aus (oder der Gegner), die nächste Zeile (die Punchline) schreibt der Rapper.
+# Was vom Geschlecht des Worts abhängt, steht als {männlich|weiblich|sächlich|Mehrzahl} vor der Lücke –
+# „du verträgst kein Bier“, aber „du verträgst keine Apfelschorle“. Die Beispiele dann mit Artikel,
+# Mehrzahl als „die Shots (Mz.)“. Zeilen ohne {…} brauchen keine Artikel.
 @titel: Meine Battles
 @icon: 🎤
-# Battle in der Stammkneipe | Ein Getränk [Bier, Korn, Apfelschorle] :: Ich bin hier Stammgast, du verträgst kein ___ | Ein Kneipenspiel [Dart, Kicker, Skat] :: Und du verlierst sogar beim ___
+# Battle in der Stammkneipe | Ein Getränk [das Bier, der Korn, die Apfelschorle] :: Ich bin hier Stammgast, du verträgst {keinen|keine|kein|keine} ___ | Ein Kneipenspiel [Dart, Kicker, Skat] :: Und du verlierst sogar beim ___

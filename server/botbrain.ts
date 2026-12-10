@@ -35,7 +35,7 @@ const LIES = ['Ein rostiger Löffel', 'Linkshänder', 'Gummistiefel', 'Im Jahr 1
 const PUNCHLINES = ['Ein nasser Socken', 'Mein Steuerberater', 'Zu viel Senf', 'Ein Hamster mit Krawatte', 'Omas Geheimrezept', 'Ein singender Kühlschrank', 'Dreißig Gartenzwerge', 'Linkshändige Pinguine'];
 const SENTENCES = ['Ich esse gerne Pizza mit Ananas und Senf.', 'Mein Hamster heißt Kurt und hasst Montage!', 'Ich habe einmal im Zoo einen Pinguin umarmt.', 'Am liebsten tanze ich nachts heimlich im Keller.', 'Meine Oma fährt schneller Auto als ich, ehrlich!', 'Ich sammle Gartenzwerge, weil sie nie widersprechen.', 'Im Urlaub habe ich mich dreimal im Hotel verlaufen.', 'Mein Kühlschrank singt manchmal leise Schlager.'];
 const RAP_WORDS = ['Orange', 'Pinguin', 'Kartoffel', 'Mensch', 'Socke', 'Fenster', 'Hamster', 'Milch'];
-const RAP_BARS = ['Ich bin der Boss, das weiß hier jeder', 'Du rappst so schlecht, ich hör dich nicht mal', 'Mein Flow ist heiß, dein Flow ist kalt', 'Ich komm aus dem Block hinter der Bäckerei', 'Nimm das Mikro, aber gib es mir zurück', 'Bei mir reimt sich alles – fast immer', 'Mama sagt, ich bin der Beste', 'Das war ein Diss, du hast es nur nicht gemerkt'];
+const RAP_BARS = ['Ich bin der Boss, das weiß hier jeder', 'Du rappst so schlecht, ich hör dich nicht mal', 'Mein Flow ist heiß, dein Flow ist kalt', 'Ich komm aus dem Block hinter der Bäckerei', 'Nimm das Mikro, aber gib es mir zurück', 'Bei mir sitzt jede Zeile – fast immer', 'Mama sagt, ich bin der Beste', 'Das war ein Diss, du hast es nur nicht gemerkt'];
 const WORDS = ['Haus', 'Katze', 'Auto', 'Baum', 'Pizza', 'Sonne', 'Hund', 'Rakete', 'Giraffe', 'Banane'];
 
 const pick = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];

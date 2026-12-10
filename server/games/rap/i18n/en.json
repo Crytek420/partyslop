@@ -1,6 +1,6 @@
 {
   "name": "Rhyme Battle",
-  "tagline": "Rap battles with words your opponent stuck you with.",
+  "tagline": "Rap battles: fill the gap, rhyme the punchline, win the crowd.",
   "settings": {
     "rounds": "Rounds",
     "wordTime": "Time for the rhyme words",
@@ -9,11 +9,19 @@
     "voice": "The TV raps (AI voice)",
     "voiceInfo": "Voice",
     "noVoice": "Without an OpenAI key on the server the verses are only shown, not rapped.",
-    "sets": "Battle collections"
+    "sets": "Battle collections",
+    "words": "Rhyme words"
+  },
+  "wordsFrom": {
+    "self": "Pick your own",
+    "selfDesc": "Everyone fills the gaps of their own lines and then rhymes on them.",
+    "opponent": "From the opponent",
+    "opponentDesc": "Your opponent picks the words you have to rhyme on – being mean is allowed!"
   },
   "intro": {
     "rule1": "You go head to head in pairs on a topic.",
     "rule2": "First you give your opponent two words they have to rhyme on. Being mean is allowed!",
+    "rule2Self": "First you fill the gaps in your two lines – with words you can rhyme on.",
     "rule3": "Then you write the punchlines of your verse: each one should rhyme with the line before it.",
     "rule4": "The verses play on the TV over the beat – throw fire or tomatoes!",
     "rule5": "Everyone else votes. Points for every vote, every rhyme and the win – all the votes = MIC DROP!",
@@ -21,6 +29,7 @@
     "infoVoice": "{rounds} rounds · With a rap voice · The audience votes too"
   },
   "words": "Everyone is looking for nasty rhyme words…",
+  "wordsSelf": "Everyone is picking their rhyme words…",
   "writing": "Everyone is writing their punchlines…",
   "prep": "Mic check…",
   "battle": "Battle {n}/{total}",
@@ -40,6 +49,10 @@
     "wordOf": "Word {n} of {total}",
     "against": "For {name}",
     "wordHint": "Your word ends up at the end of this line – {name} has to rhyme on it:",
+    "forMe": "For your verse",
+    "wordHintSelf": "Your word ends up at the end of this line – you'll rhyme on it yourself:",
+    "gender": "Which article?",
+    "genders": { "m": "der", "f": "die", "n": "das", "pl": "plural" },
     "examples": "e.g. {list}",
     "wordPlaceholder": "A word…",
     "barOf": "Punchline {n} of {total}",
