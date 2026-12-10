@@ -1451,22 +1451,27 @@ export class Room {
     return [...(this.earned.get(pid) || new Map())].map(([key, e]) => ({ ...this.achInfo(key)!, first: e.first, count: e.count }));
   }
 
-  /** Stat lines for a profile: core stats + stats of each game the player has played. */
-  statLines(p: Profile): StatLine[] {
+  /**
+   * Stat lines for a profile: core stats + stats of each game the player has played.
+   * With `gameId` (the stats screen after a game) only the core stats and that game's stats are listed,
+   * otherwise the list grows with every game the player has ever played.
+   */
+  statLines(p: Profile, gameId?: string): StatLine[] {
     const { t } = this.d.i18n;
     const lines: StatLine[] = [
       { label: t('stats.gamesPlayed'), value: p.stats.gamesPlayed },
       { label: t('stats.gamesWon'), value: p.stats.gamesWon },
     ];
     for (const g of this.d.games.values()) {
+      if (gameId && g.id !== gameId) continue;
       const s = p.stats.games[g.id];
       if (!s) continue;
       for (const key of ['played', 'won', ...(g.stats || [])]) {
         lines.push({ game: t(`${g.id}.name`), gameId: g.id, icon: g.icon, label: t(`${g.id}.stats.${key}`), value: s[key] || 0 });
       }
     }
-    // best scores of the arcade minigames
-    for (const g of ARCADE_GAMES) {
+    // best scores of the arcade minigames (full profile only)
+    if (!gameId) for (const g of ARCADE_GAMES) {
       const best = p.arcade?.[g.id];
       if (best) lines.push({ game: t('arcade.name'), icon: '🕹️', label: t('arcade.best', { game: t(`arcade.${g.id}.name`) }), value: best });
     }
@@ -1501,7 +1506,7 @@ export class Room {
       screen: 'stats',
       cards: this.result.ranking.flatMap((r): StatsCard[] => {
         const p = store.profile(r.id);
-        return p ? [{ id: r.id, rank: r.rank, score: r.score, label: r.label, stats: this.statLines(p), earned: this.earnedList(r.id), gold: this.result?.gold.get(r.id) || 0 }] : [];
+        return p ? [{ id: r.id, rank: r.rank, score: r.score, label: r.label, stats: this.statLines(p, this.result!.gameId), earned: this.earnedList(r.id), gold: this.result?.gold.get(r.id) || 0 }] : [];
       }),
     };
     this.broadcastRoom();

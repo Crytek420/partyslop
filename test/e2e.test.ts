@@ -245,6 +245,11 @@ test('full game flow', { timeout: 60_000 }, async () => {
   host.send({ t: 'next' });
   const st = await host.view('stats');
   assert.equal(st.view.cards.length, 3);
+  // only the core stats and the stats of the game just played, not every game of the profile
+  for (const card of st.view.cards) {
+    assert.ok(card.stats.every((l) => !l.game || l.gameId === 'quiz'), 'only quiz stats on the stats screen');
+    assert.ok(card.stats.some((l) => l.gameId === 'quiz'));
+  }
 
   const det = (await req('GET', `${P}/api/profile/details`, { cookie: c1 })).json;
   const line = (label) => det.stats.find((l) => l.label === label)?.value;
