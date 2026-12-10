@@ -2,7 +2,7 @@ import { h, clear, append, type Child } from '../common/dom.js';
 import { t } from '../common/i18n.js';
 import { emojiImg, gameIcon, iconText } from '../common/pixel.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
-import { confirmBtn, betaBadge } from '../common/ui.js';
+import { confirmBtn, betaBadge, trackName } from '../common/ui.js';
 import type { HostToServer, ModeratorPrefs, PlayerRoomMsg, PlayerToServer, SchemaField, Settings, SettingsMsg } from '/shared/protocol.js';
 
 /** What the remote can send to the TV: host commands plus the sound toggles. */
@@ -40,6 +40,54 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
   const styleInput = h('textarea.input.mod-style', { maxlength: '300', rows: '2', placeholder: t('moderator.stylePlaceholder'), spellcheck: 'true' }) as HTMLTextAreaElement;
   styleInput.addEventListener('change', () => setMod({ style: styleInput.value }));
   const setMod = (prefs: Partial<ModeratorPrefs>) => vip({ t: 'moderator', prefs });
+
+  // TV sound: built once and updated in place – the lobby panel re-renders often, a slider being
+  // dragged must not be replaced (or moved) under the finger
+  const musicTrack = h('span.remote-track-name');
+  const musicToggle = h('button.btn.small.ghost', { onclick: () => vip({ t: 'music' }) });
+  const musicPct = h('span.remote-music-pct');
+  let dragging = false;
+  let volTimer: ReturnType<typeof setTimeout> | null = null;
+  let volSentAt = 0;
+  const sendVol = () => {
+    volTimer = null;
+    volSentAt = Date.now();
+    vip({ t: 'musicVol', vol: Number(musicSlider.value) });
+  };
+  const musicSlider = h('input.music-slider', { type: 'range', min: '0', max: '100', step: '1', 'aria-label': t('music.volume'), oninput: () => {
+    const v = Number(musicSlider.value);
+    musicSlider.style.setProperty('--fill', `${v}%`);
+    musicPct.textContent = `${v}%`;
+    // at most ~8 commands a second while dragging, the last value always goes out
+    if (!volTimer) volTimer = setTimeout(sendVol, Math.max(0, 120 - (Date.now() - volSentAt)));
+  } }) as HTMLInputElement;
+  musicSlider.addEventListener('pointerdown', () => { dragging = true; });
+  for (const ev of ['pointerup', 'pointercancel', 'change']) musicSlider.addEventListener(ev, () => { dragging = false; updateSound(); });
+  const sfxToggle = h('button.btn.small.ghost', { onclick: () => vip({ t: 'sfx' }) }, emojiImg('🔊', 18), t('remote.sfx'));
+  const trackLine = h('div.remote-track', emojiImg('🎶', 18), h('span.muted', t('music.nowPlaying')), musicTrack);
+  const sound = h('div.remote-sound', trackLine,
+    h('div.remote-music-row', musicToggle, musicSlider, musicPct), h('div.row.wrap', sfxToggle));
+  /** the room message without the music state: a volume echo alone doesn't re-render the panel */
+  let lastRoomKey = '';
+  const roomKey = (r: PlayerRoomMsg) => JSON.stringify({ ...r, vip: r.vip && { ...r.vip, music: undefined } });
+
+  /** Shows the TV's music as it reported it (until it did: just the on/off switch). */
+  function updateSound() {
+    const m = room()?.vip?.music;
+    for (const el of [trackLine, musicSlider, musicPct]) el.classList.toggle('hidden', !m);
+    if (!m) {
+      clear(musicToggle).append(emojiImg('🎵', 18), t('remote.music'));
+      return;
+    }
+    musicTrack.textContent = trackName(m.track);
+    clear(musicToggle).append(emojiImg(m.muted ? '🔇' : '🎵', 18));
+    musicToggle.title = t(m.muted ? 'music.unmute' : 'music.mute');
+    musicToggle.setAttribute('aria-label', musicToggle.title);
+    if (dragging || volTimer) return;
+    musicSlider.value = String(m.vol);
+    musicSlider.style.setProperty('--fill', `${m.vol}%`);
+    musicPct.textContent = `${m.vol}%`;
+  }
 
   /** a wish typed but not confirmed yet is kept (as on the TV) */
   function flushStyle() {
@@ -88,9 +136,7 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
     lastGame = r.selectedGame;
     lastPaused = r.paused;
     clear(body).append(h('h2', emojiImg('⭐', 22), ` ${t('remote.title')}`));
-    const sound = h('div.row.wrap',
-      h('button.btn.small.ghost', { onclick: () => vip({ t: 'music' }) }, emojiImg('🎵', 18), t('remote.music')),
-      h('button.btn.small.ghost', { onclick: () => vip({ t: 'sfx' }) }, emojiImg('🔊', 18), t('remote.sfx')));
+    updateSound();
 
     if (r.phase === 'lobby') {
       const games = h('div.remote-games');
@@ -221,6 +267,10 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
       if (r?.vip) lastSfw = r.vip.sfw;
       if (!sheet) return;
       if (!r?.vip) return close();
+      updateSound();
+      const key = roomKey(r);
+      if (key === lastRoomKey) return;
+      lastRoomKey = key;
       if (view === 'mod') {
         if (JSON.stringify(r.vip.moderator ?? null) !== lastMod) render();
         return;

@@ -22,7 +22,7 @@ import type { Deps, GameCtx, GameDef, GameInstance, ModEvent, PlayerSocket, Prof
 import type {
   AchievementInfo, GameInfo, HostRoomMsg, HostToServer, HostView, Phase, PlayerRoomMsg, PlayerToServer,
   ModeratorInfo, MotionState, PlayerView, ProfileDetails, PublicProfile, RankEntry, RankingInput, RoomPlayer, SchemaField, ServerToHost, ServerToPlayer,
-  Settings, StatLine, StatsCard, Team, TeamsInfo,
+  MusicState, Settings, StatLine, StatsCard, Team, TeamsInfo,
 } from '../shared/protocol.ts';
 
 /** Messages without the server clock (send() adds it). */
@@ -36,7 +36,7 @@ const IN_DOCKER = fs.existsSync('/.dockerenv');
 const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'pause', 'resume', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord', 'newProfiles', 'sfw']);
 /** Remote commands only the lobby owner's phone may send (the AI moderator settings are stored on its profile). */
 const OWNER_COMMANDS = new Set<string>(['moderator', 'moderatorTest']);
-/** Remote commands that only the TV can execute (sound toggles). */
+/** Remote commands that only the TV can execute (sound toggles; musicVol is checked separately). */
 const REMOTE_ONLY = new Set<string>(['music', 'sfx']);
 
 /** Game timers that can be frozen while the host pauses the game. */
@@ -134,6 +134,8 @@ export class Room {
   reconnecting = new Map<string, NodeJS.Timeout>();
   /** when the host paused the running game (null: running) */
   pausedAt: number | null = null;
+  /** the TV's music (volume, track) as it last reported it – for the VIP remotes */
+  music: MusicState | null = null;
   /** when the running game started (older timestamps are not shifted on resume) */
   gameStartedAt = 0;
   clocks = new WeakMap<GameCtx, GameClock>();
@@ -536,6 +538,7 @@ export class Room {
       msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause(), sfw: this.sfw, sfwLocked: this.sfwLocked };
       // the lobby owner's phone can change the AI moderator (its own stored settings)
       if (pid === this.owner) msg.vip.moderator = this.moderatorInfo();
+      if (this.music) msg.vip.music = this.music;
     }
     return msg;
   }
@@ -810,6 +813,20 @@ export class Room {
       // heartbeat: counted in ws.ts (Room.hostAlive) – VIP phones can't send it (not in VIP_COMMANDS)
       case 'hb':
         break;
+      // the TV's music changed: the VIP remotes show volume and track (VIP phones can't send it)
+      case 'audio': {
+        const m = msg.music;
+        const vol = Number(m?.vol);
+        if (!Number.isFinite(vol)) return;
+        const track = typeof m.track === 'string' ? m.track.slice(0, 40) : null;
+        const music: MusicState = { vol: Math.round(Math.max(0, Math.min(100, vol))), muted: !!m.muted, track };
+        if (JSON.stringify(music) === JSON.stringify(this.music)) return;
+        this.music = music;
+        const players = this.playerList();
+        const teams = this.teamsInfo();
+        for (const pid of this.socks.keys()) if (store.profile(pid)?.vip) this.toPlayer(pid, this.roomMsgForPlayer(pid, players, teams));
+        break;
+      }
       case 'settings': {
         const g = games.get(msg.gameId);
         if (!g) return;
@@ -949,6 +966,11 @@ export class Room {
     if (!this.d.store.profile(ws.pid)?.vip || typeof cmd?.t !== 'string') return;
     if (REMOTE_ONLY.has(cmd.t)) {
       this.toHosts({ t: 'remote', cmd: cmd.t as 'music' | 'sfx' });
+      return;
+    }
+    if (cmd.t === 'musicVol') {
+      const vol = Number((cmd as { vol?: unknown }).vol);
+      if (Number.isFinite(vol)) this.toHosts({ t: 'remote', cmd: 'musicVol', vol: Math.round(Math.max(0, Math.min(100, vol))) });
       return;
     }
     if (cmd.t === 'report') return this.sendReport(ws, cmd);

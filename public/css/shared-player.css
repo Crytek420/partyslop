@@ -162,3 +162,11 @@
 @keyframes pp-turn { 0%, 30% { transform: rotate(0); } 55%, 90% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .pp-landscape-phone { animation: none; transform: rotate(-90deg); } }
 .pp-landscape-hint { display: inline-flex; align-items: center; gap: 6px; }
+
+/* remote: the TV's music – track, on/off, volume */
+.remote-sound { display: flex; flex-direction: column; gap: 8px; }
+.remote-track { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.remote-track-name { color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.remote-music-row { display: flex; align-items: center; gap: 10px; }
+.remote-music-row .music-slider { --px: 5px; height: 32px; }
+.remote-music-pct { font-family: var(--title); font-size: 10px; min-width: 3.4em; text-align: right; }

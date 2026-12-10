@@ -86,6 +86,19 @@ test('VIP profiles: hidden, PIN login, remote control', { timeout: 30_000 }, asy
   await host.wait((m) => m.t === 'remote' && m.cmd === 'wake', 3000, 'wake');
   vera.ws.send({ t: 'vip', cmd: { t: 'music' } });
   await host.wait((m) => m.t === 'remote' && m.cmd === 'music', 3000, 'music toggle');
+  // the music volume slider: clamped and forwarded to the TV – only from VIP phones
+  nils.ws.send({ t: 'vip', cmd: { t: 'musicVol', vol: 10 } });
+  vera.ws.send({ t: 'vip', cmd: { t: 'musicVol', vol: 140 } });
+  const mv = await host.wait((m) => m.t === 'remote' && m.cmd === 'musicVol', 3000, 'music volume');
+  assert.equal(mv.vol, 100, 'clamped, and nils\' command was dropped');
+  // the TV reports its music: the VIP remote shows volume and track, normal phones get nothing
+  host.send({ t: 'audio', music: { vol: 40, muted: false, track: 'sunny' } });
+  const vm = await vera.ws.wait((m) => m.t === 'room' && m.vip?.music, 3000, 'music state on the remote');
+  assert.deepEqual(vm.vip.music, { vol: 40, muted: false, track: 'sunny' });
+  // a VIP phone can't fake the TV's report
+  vera.ws.send({ t: 'vip', cmd: { t: 'audio', music: { vol: 1, muted: true, track: 'x' } } });
+  await new Promise((res) => setTimeout(res, 200));
+  assert.ok(!vera.ws.msgs.some((m) => m.t === 'room' && m.vip?.music?.track === 'x'), 'not taken from a phone');
   vera.ws.send({ t: 'vip', cmd: { t: 'settings', gameId: 'quiz' } });
   const s = await vera.ws.wait((m) => m.t === 'settings' && m.gameId === 'quiz', 3000, 'settings on phone');
   const sets = s.schema.find((f) => f.key === 'sets').options.map((o) => o.value);

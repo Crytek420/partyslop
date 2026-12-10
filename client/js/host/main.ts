@@ -6,7 +6,7 @@ import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, emoteImg, 
 import { mountLobby } from './lobby.js';
 import { createModerator } from './moderator.js';
 import { mountPodium, mountStats } from './results.js';
-import { confirmBtn } from '../common/ui.js';
+import { confirmBtn, trackName } from '../common/ui.js';
 import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
 import type { AchievementMsg, Emote, HostRoomMsg, HostToServer, HostView, RoomPlayer, SchemaField, ServerToHost, Settings } from '/shared/protocol.js';
 import { tvBuddy, wordmark } from '../common/brand.js';
@@ -59,7 +59,7 @@ if (viewer && state.code) {
 const ws = connect<ServerToHost, HostToServer>(onMessage, {
   path: viewer ? '/ws/tv' : '/ws/host',
   query: () => (state.code ? `room=${state.code}` : ''),
-  onOpen: () => { state.connected = true; },
+  onOpen: () => { state.connected = true; musicReported = ''; reportMusic(true); },
   onClose: () => {
     if (state.connected) toast(t('common.reconnecting'), { cls: 'err', ms: 2000 });
     state.connected = false;
@@ -167,14 +167,25 @@ const musicPop = h('div.panel.music-pop.hidden', { role: 'dialog', 'aria-label':
   h('div.music-pop-row', musicMuteBtn, musicSlider, musicPct));
 const musicWrap = h('div.music-wrap', musicBtn, musicPop);
 
-/** Display name of a track (SONGS key), e.g. "beatDusty" → "Dusty Beat". */
-function trackName(key: string | null) {
-  if (!key) return t('music.nothing');
-  const name = t(`music.tracks.${key}`);
-  return name === `music.tracks.${key}` ? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase()) : name;
-}
 function updateTrack() {
   musicTrack.textContent = trackName(audio.currentTrack);
+  reportMusic();
+}
+
+// the VIP remotes show the music volume and track: tell the server (debounced – the slider fires often)
+let musicReported = '';
+let musicReportTimer: ReturnType<typeof setTimeout> | null = null;
+function reportMusic(now = false) {
+  if (viewer) return;
+  if (musicReportTimer) clearTimeout(musicReportTimer);
+  musicReportTimer = setTimeout(() => {
+    musicReportTimer = null;
+    const music = { vol: audio.musicMuted ? 0 : Math.round(audio.musicLevel * 100), muted: audio.musicMuted, track: audio.currentTrack };
+    const s = JSON.stringify(music);
+    if (s === musicReported) return;
+    musicReported = s;
+    ws.send({ t: 'audio', music });
+  }, now ? 0 : 150);
 }
 audio.onTrackChange(updateTrack);
 updateTrack();
@@ -199,6 +210,7 @@ function updateMute() {
   musicSlider.value = String(pct);
   musicSlider.style.setProperty('--fill', `${pct}%`);
   musicPct.textContent = `${pct}%`;
+  reportMusic();
   sfxBtn.title = t(audio.sfxMuted ? 'lobby.sfxOff' : 'lobby.muteSfx');
 }
 updateMute();
@@ -339,9 +351,18 @@ function wake() {
 try { if (sessionStorage.getItem('pp_started') === '1') state.started = true; } catch { /* ignore */ }
 if (state.started) soundHint.classList.remove('hidden');
 
+/** The VIP's remote sets the music volume (0–100); zero mutes. */
+function onRemoteVolume(vol: number) {
+  audio.setMusicLevel(vol / 100);
+  if (audio.musicMuted !== (vol === 0)) audio.setMusicMuted(vol === 0);
+  updateMute();
+}
+
 function onRemote(cmd: string) {
   wake();
   if (cmd === 'music') {
+    // unmuting at volume zero would stay silent (as with the TV's own switch)
+    if (audio.musicMuted && audio.musicLevel === 0) audio.setMusicLevel(0.5);
     audio.setMusicMuted(!audio.musicMuted);
     updateMute();
   } else if (cmd === 'sfx') {
@@ -399,7 +420,9 @@ function onMessage(m: ServerToHost) {
       break;
     case 'remote':
       // the VIP's remote controls the TV's sound – a TV view keeps its own settings
-      if (!viewer) onRemote(m.cmd);
+      if (viewer) break;
+      if (m.cmd === 'musicVol') onRemoteVolume(m.vol);
+      else onRemote(m.cmd);
       break;
     case 'mod':
       moderator.say(m);

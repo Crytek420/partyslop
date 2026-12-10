@@ -254,3 +254,10 @@ export function doneFaces(api: BaseApi, pids: string[], done: Set<string>): HTML
   }
   return el;
 }
+
+/** Display name of a background music track (SONGS key), e.g. "beatDusty" → "Dusty Beat". */
+export function trackName(key: string | null | undefined): string {
+  if (!key) return t('music.nothing');
+  const name = t(`music.tracks.${key}`);
+  return name === `music.tracks.${key}` ? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase()) : name;
+}
