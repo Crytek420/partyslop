@@ -32,6 +32,7 @@
  */
 import { mirrorRows, grid, toRows, at, put, rect, hline, vline, ellipse, disk, line, poly, map, noise, bez, tube, symmetric, rim, P, hair, faceWindow, strands, shine, type Grid, type Pt } from './pixelkit.ts';
 import { FUN_ITEMS } from './items-fun.ts';
+import { PREMIUM_ITEMS } from './items-premium.ts';
 export const SLOTS = ['hat', 'hair', 'glasses', 'outfit', 'pants', 'arms', 'cape', 'boots'] as const;
 export type Slot = (typeof SLOTS)[number];
 /** How far a profile moves its glasses up (negative) or down (positive), in art pixels. */
@@ -946,6 +947,8 @@ const ITEMS: (Omit<Item, 'price' | 'unlock'> & Partial<Pick<Item, 'price' | 'unl
   { id: 'boots-gold', slot: 'boots', name: 'Goldene Treter', dx: -4, art: P(GOLD_SHOE, { y: '#ffd23f', w: '#fff6b0', d: '#c8861a', D: '#8a5a10' }), back: P(GOLD_BACK, { y: '#ffd23f', w: '#fff6b0', d: '#c8861a', D: '#8a5a10' }) },
   // the big collection of silly stuff (shared/items-fun.ts)
   ...FUN_ITEMS,
+  // legendary and epic showpieces (shared/items-premium.ts)
+  ...PREMIUM_ITEMS,
 ];
 
 /** What a buyable item costs. One win ≈ one item (see server/gold.ts). */
