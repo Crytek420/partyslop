@@ -285,8 +285,6 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
 
 const memory: GameDef<MemorySettings, MemoryTypes> = {
   id: 'memory',
-  /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
-  beta: true,
   icon: '🃏',
   minPlayers: 1,
   maxPlayers: 16,

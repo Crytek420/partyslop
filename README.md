@@ -28,9 +28,9 @@ All features in detail: [docs/features.md](docs/features.md).
 | ⚪ | Mühle `BETA` | [muehle.md](docs/games/muehle.md) |
 | 🎤 | Pointen Duell | [pointen-duell.md](docs/games/pointen-duell.md) |
 | 🥗 | Wortsalat | [wortsalat.md](docs/games/wortsalat.md) |
-| 📻 | Reimschlacht `BETA` | [reimschlacht.md](docs/games/reimschlacht.md) |
+| 📻 | Reimschlacht | [reimschlacht.md](docs/games/reimschlacht.md) |
 | 🕵️ | Wer bin ich? | [wer-bin-ich.md](docs/games/wer-bin-ich.md) |
-| 🃏 | Pärchenjagd `BETA` | [paerchenjagd.md](docs/games/paerchenjagd.md) |
+| 🃏 | Pärchenjagd | [paerchenjagd.md](docs/games/paerchenjagd.md) |
 | 🎳 | Bowling `BETA` | [bowling.md](docs/games/bowling.md) |
 | 📸 | Schnappschuss Spektakel `BETA` | [schnappschuss-spektakel.md](docs/games/schnappschuss-spektakel.md) |
 | 🎙️ | Karaoke `BETA` | [karaoke.md](docs/games/karaoke.md) |

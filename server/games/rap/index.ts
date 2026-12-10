@@ -702,8 +702,6 @@ class Rap extends RoundGame<RapTypes, RapSettings> {
 const rap: GameDef<RapSettings, RapTypes> = {
   id: 'rap',
   contentDirs: (config) => [BUILTIN_DIR, config.rapDir],
-  /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
-  beta: true,
   icon: '📻',
   minPlayers: 3,
   maxPlayers: 10,
