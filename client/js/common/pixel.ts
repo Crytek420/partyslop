@@ -1018,7 +1018,8 @@ export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale
   }
   if (name) {
     el.append(h('div.avatar-name', player?.name || '?'));
-    if (player?.title) el.append(h('div.avatar-title', player.title.text));
+    // always present (empty without a title) so avatars line up at the same height
+    el.append(h('div.avatar-title', player?.title?.text || ''));
   }
   // live updates when the player changes their look (gear, selfies …), see refreshPlayer
   if (player?.id && head !== 'mystery') {
@@ -1029,8 +1030,8 @@ export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale
       const nameEl = el.querySelector('.avatar-name');
       if (nameEl) {
         nameEl.textContent = player?.name || '?';
-        el.querySelector('.avatar-title')?.remove();
-        if (player?.title) el.append(h('div.avatar-title', player.title.text));
+        const titleEl = el.querySelector('.avatar-title');
+        if (titleEl) titleEl.textContent = player?.title?.text || '';
       }
     };
   }
