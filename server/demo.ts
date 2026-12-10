@@ -57,7 +57,7 @@ class MemoryStore extends Store {
   addBot(i: number, { name, color }: { name: string; color: string }): Profile {
     // every bot gets a random outfit – the demo shows off the shop too
     const equip = randomOutfit();
-    const p: Profile = { id: `demo-bot-${i}`, name, color, image: 0, equip, createdAt: Date.now(), stats: { gamesPlayed: 0, gamesWon: 0, games: {} }, achievements: {} };
+    const p: Profile = { id: `demo-bot-${i}`, name, color, image: 0, skin: 'robot', equip, createdAt: Date.now(), stats: { gamesPlayed: 0, gamesWon: 0, games: {} }, achievements: {} };
     this.data.profiles[p.id] = p;
     return p;
   }

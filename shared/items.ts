@@ -41,6 +41,9 @@ export const glassesYOf = (x: unknown): number | null => (Number.isInteger(x) &&
 /** Body builds a profile can choose. */
 export const BUILDS = ['slim', 'normal', 'fat'] as const;
 export type Build = (typeof BUILDS)[number];
+/** Head skins instead of the pixel face (robot: the default look of bots). */
+export const SKINS = ['robot'] as const;
+export type Skin = (typeof SKINS)[number];
 /** Emotions a player can upload an own selfie for (idle = the normal profile picture). */
 export const FACE_EMOTIONS = ['happy', 'laughing', 'proud', 'thinking', 'surprised', 'angry', 'sad'] as const;
 export type FaceEmotion = (typeof FACE_EMOTIONS)[number];

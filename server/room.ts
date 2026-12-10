@@ -360,6 +360,7 @@ export class Room {
       equip: this.d.shop ? this.d.shop.equipOf(p, { sfw: this.sfw }) : {},
       title: this.d.shop ? this.d.shop.titleOf(p) : null,
       build: p.build || 'normal',
+      ...(p.skin ? { skin: p.skin } : {}),
       ...(p.glassesY ? { glassesY: p.glassesY } : {}),
       vip: !!p.vip,
       ...(p.guest ? { guest: true } : {}),

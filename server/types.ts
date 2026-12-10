@@ -16,7 +16,7 @@ import type { AchievementDef } from './achievements.ts';
 import type { DrawOp } from '../shared/draw-core.ts';
 import type { ContentReport } from './report.ts';
 import type { ContentTrack } from './tracking.ts';
-import type { Build, FaceEmotion, Slot } from '../shared/items.ts';
+import type { Build, FaceEmotion, Skin, Slot } from '../shared/items.ts';
 import type { AdminDiscord, GameNeed, GamePart, HostMsg, ModeratorPrefs, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
 import type { ModeratorService } from './moderator/index.ts';
 import type { StoredUsage } from './moderator/usage.ts';
@@ -44,6 +44,8 @@ export interface Profile {
   equip?: Partial<Record<Slot, string>>;
   title?: string;
   build?: Build;
+  /** head skin instead of the pixel face (bots: robot) */
+  skin?: Skin;
   /** glasses moved up (−) or down (+) by this many art pixels (GLASSES_Y_MAX) */
   glassesY?: number;
   /** VIP profiles are protected by a PIN */

@@ -60,6 +60,7 @@ export class LobbyBots {
       name: `🤖 ${NAMES[i < 0 ? 0 : i]}`,
       color: COLORS[(i < 0 ? this.bots.size : i) % COLORS.length],
       image: 0,
+      skin: 'robot',
       equip: randomOutfit(),
       createdAt: Date.now(),
       stats: { gamesPlayed: 0, gamesWon: 0, games: {} },

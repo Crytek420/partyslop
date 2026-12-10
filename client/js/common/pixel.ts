@@ -1,5 +1,5 @@
 import { h } from './dom.js';
-import { SLOTS, SLOT_DEFAULTS, BUILTIN_BY_ID, isCustomItem, isAnimated, slotOfCustom, FACE_EMOTIONS, type ArmSpec, type Build, type FaceEmotion, type Facing, type Item, type ItemAnchors, type Pose, type Slot } from '/shared/items.js';
+import { SLOTS, SLOT_DEFAULTS, BUILTIN_BY_ID, isCustomItem, isAnimated, slotOfCustom, FACE_EMOTIONS, type ArmSpec, type Build, type FaceEmotion, type Facing, type Item, type ItemAnchors, type Pose, type Skin, type Slot } from '/shared/items.js';
 import type { Emote, Title } from '/shared/protocol.js';
 
 /** What it takes to draw a player: any part of a public profile (missing parts get defaults). */
@@ -14,6 +14,8 @@ export interface Look {
   build?: Build;
   /** glasses moved up (−) or down (+), art pixels */
   glassesY?: number;
+  /** head skin instead of the pixel face (bots: robot) */
+  skin?: Skin;
 }
 
 /** An avatar or face element that repaints itself (see refreshPlayer and reactAvatars). */
@@ -361,10 +363,41 @@ const HEAD_ROUND = [6, 4, 3, 2, 1, 1];
 /**
  * Draws the 40×40 (art pixels) rounded head onto a new canvas (k = canvas pixels per logical
  * pixel, i.e. k/2 per art pixel).
- * head: 'face' (selfie or pixel face for the emotion) | 'mystery' (question mark).
+ * head: 'face' (selfie or pixel face for the emotion) | 'mystery' (question mark) | 'robot'
+ * (metal head, the emotion glows on its visor; a selfie still wins).
  * k > 2 pixelates a photo on a 10*k grid (used for the "Wer bin ich?" faces).
  */
-export type HeadKind = 'face' | 'mystery';
+export type HeadKind = 'face' | 'mystery' | 'robot';
+
+/** The head a player gets: their skin replaces the pixel face (callers asking for 'mystery' keep it). */
+const headOf = (player: Look | null | undefined, head: HeadKind): HeadKind => (head === 'face' && player?.skin === 'robot' ? 'robot' : head);
+
+const ROBOT = { metal: '#c3cad6', dark: '#7a8496', frame: '#4a5262', screen: '#141a26' };
+
+/** The robot head (40×40 art pixels): rivets, side bolts and a visor that shows the emotion in the player colour. */
+function drawRobotHead(f: Rect, color: string, emotion: Pose, back: boolean) {
+  const glow = shade(color, 0.35);
+  f(0, 0, 40, 40, ROBOT.metal);
+  for (const [x, y] of [[4, 3], [34, 3], [4, 36], [34, 36]]) f(x, y, 2, 2, ROBOT.dark);
+  // side bolts with a status light
+  f(0, 15, 2, 10, ROBOT.frame);
+  f(38, 15, 2, 10, ROBOT.frame);
+  f(0, 19, 2, 2, glow);
+  f(38, 19, 2, 2, glow);
+  if (back) {
+    // the service hatch with vents
+    f(9, 8, 22, 22, ROBOT.dark);
+    f(10, 9, 20, 20, ROBOT.metal);
+    for (let i = 0; i < 4; i++) f(13, 12 + i * 4, 14, 2, ROBOT.frame);
+    return;
+  }
+  // the forehead light and the visor
+  f(17, 2, 6, 4, ROBOT.frame);
+  f(18, 3, 4, 2, glow);
+  f(4, 8, 32, 27, ROBOT.frame);
+  f(5, 9, 30, 25, ROBOT.screen);
+  (FACES[emotion] || FACES.idle)(f, glow, shade(glow, -0.5), shade(glow, -0.3), ROBOT.screen);
+}
 
 function drawHead(color: string, faceImg: Img | null, k = K, head: HeadKind = 'face', emotion: Pose = 'idle', facing: Facing = 'front'): HTMLCanvasElement {
   const c = document.createElement('canvas');
@@ -379,7 +412,9 @@ function drawHead(color: string, faceImg: Img | null, k = K, head: HeadKind = 'f
   // a custom face image is shown as-is (its own shape/transparency), without the square head
   const custom = facing === 'front' && !!faceImg && head !== 'mystery';
   const skin = shade(color, 0.55);
-  if (facing === 'back') {
+  const robot = head === 'robot' && !faceImg;
+  if (robot) drawRobotHead(f, color, emotion, facing === 'back');
+  else if (facing === 'back') {
     // the back of the head: no face, no selfie – a little shade at the neck and the ears
     f(0, 0, 40, 40, skin);
     f(4, 33, 32, 7, shade(color, 0.42));
@@ -959,7 +994,7 @@ export function avatarEl(player: Look | null | undefined, { pose = 'idle', scale
   /** (re)paints the avatar in a pose – the pixel body first, then selfie & items when loaded */
   const draw = (p: Pose) => {
     current = p;
-    const opts: PaintOptions = { color: player?.color || '#ff4f9a', pose: p, k, head, build: player?.build, facing, glassesY: player?.glassesY || 0 };
+    const opts: PaintOptions = { color: player?.color || '#ff4f9a', pose: p, k, head: headOf(player, head), build: player?.build, facing, glassesY: player?.glassesY || 0 };
     // from behind there is no face to show
     const src = head === 'mystery' || facing === 'back' ? null : faceFor(player, p);
     paintAvatar(canvas, opts, null);
@@ -1022,7 +1057,7 @@ export function faceEl(player: Look | null | undefined, size = 40, cls = '', pos
   const paint = (img: Img | null, p: Pose) => {
     const ctx = canvas.getContext('2d')!;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(drawHead(player?.color || '#ff4f9a', img, K, 'face', p), K, K);
+    ctx.drawImage(drawHead(player?.color || '#ff4f9a', img, K, headOf(player, 'face'), p), K, K);
     outline(ctx, canvas.width, canvas.height);
   };
   const draw = (p: Pose) => {
