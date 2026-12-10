@@ -45,6 +45,8 @@ body.host {
 .warn { color: var(--orange); font-size: 1rem; }
 
 .lobby .players-panel { flex: 1; min-height: 0; max-height: none; display: flex; flex-direction: column; }
+/* (kick mode) on its own line below the header, so it doesn't push the kick button out of the panel */
+.players-panel .revoke-all { flex: 0 0 auto; align-self: flex-end; margin-top: 1vh; }
 .players-panel .team-tools { flex: 0 0 auto; justify-content: space-between; margin-top: 1vh; }
 /* the right column is narrow: teams are stacked as rows instead of side by side */
 .lobby .players-grid.teams { grid-auto-flow: row; grid-auto-columns: auto; grid-auto-rows: auto; align-content: start; gap: 1vh; }

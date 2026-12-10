@@ -97,13 +97,13 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
     revokeBtn.classList.toggle('hidden', !on);
   }
   // (kick mode) signs out every phone of this lobby – profiles stay
-  const revokeBtn = confirmBtn('btn.red.small.hidden', t('lobby.revokeAll'), () => { api.send({ t: 'revokeAll' }); setKickMode(false); });
+  const revokeBtn = confirmBtn('btn.red.small.revoke-all.hidden', t('lobby.revokeAll'), () => { api.send({ t: 'revokeAll' }); setKickMode(false); });
   revokeBtn.title = t('lobby.revokeAllHint');
   function kickPlayer(p: RoomPlayer) {
     audio.click();
     api.send(p.bot ? { t: 'removeBot', id: p.id } : { t: 'kick', id: p.id });
   }
-  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), h('span.row', playersCount, addBotBtn, revokeBtn, kickBtn)), teamTools, playersGrid);
+  const playersPanel = h('div.panel.players-panel', h('h3', h('span', t('lobby.players')), h('span.row', playersCount, addBotBtn, kickBtn)), revokeBtn, teamTools, playersGrid);
 
   // ----------------------------------------------------- middle, step 1: pick a game
   const picker = h('div.game-picker');
