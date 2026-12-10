@@ -85,10 +85,10 @@ function board(root: HTMLElement, d: V<'board'>, api: Api) {
     onEvent(e: Ev) {
       if (e.e === 'flip') audio.flip();
       else if (e.e === 'match') audio.coin();
-      else if (e.e === 'miss') {
-        missing = true;
-        audio.sad();
-      } else if (e.e === 'turn') audio.blip();
+      // a wrong pair is part of the game: no sound – only letting the time run out is sad
+      else if (e.e === 'miss') missing = true;
+      else if (e.e === 'timeout') audio.sad();
+      else if (e.e === 'turn') audio.blip();
       else if (e.e === 'done') audio.fanfare();
     },
     destroy: () => bar.stop(),

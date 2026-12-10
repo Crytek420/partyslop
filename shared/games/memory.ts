@@ -70,7 +70,7 @@ export type MemoryPlayerView =
 export type MemoryTypes = {
   host: MemoryHostView;
   player: MemoryPlayerView;
-  hostEvent: { e: 'flip'; i: number } | { e: 'match'; by: string } | { e: 'miss' } | { e: 'turn' } | { e: 'done' };
+  hostEvent: { e: 'flip'; i: number } | { e: 'match'; by: string } | { e: 'miss' } | { e: 'timeout' } | { e: 'turn' } | { e: 'done' };
   playerEvent: { e: 'yourTurn' };
   playerMsg: { a: 'flip'; i: number };
 };

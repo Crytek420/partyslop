@@ -75,17 +75,39 @@ test('memory free-for-all: a miss passes the turn, only the player at turn may f
   await new Promise((r) => setTimeout(r, 200));
   assert.ok(!host.msgs.some((m) => m.t === 'view' && m.view?.data?.cards?.[0]?.state === 'up'), 'not your turn');
 
+  const events: string[] = [];
+  host.ws.on('message', (d) => {
+    const m = JSON.parse(String(d));
+    if (m.t === 'gameEvent') events.push(m.data.e);
+  });
   let misses = 0;
   const end = await playOut(host, b, (v) => by(v.turnPid).ws, (before, afterMiss) => {
     misses++;
     assert.notEqual(afterMiss.turnPid, before.turnPid, 'next player after a miss');
   });
   assert.ok(misses >= 1, 'learning the cards costs at least one miss');
+  assert.ok(events.includes('miss') && !events.includes('timeout'), 'a wrong pair is no timeout (no sad sound on the TV)');
   assert.equal(end.players.reduce((s: number, p: Msg) => s + p.score, 0), 5);
   host.send({ t: 'next' });
   const pod = await host.view('podium', 8000);
   assert.equal(pod.view.teams, null);
   assert.equal(pod.view.ranking.reduce((s: number, r: Msg) => s + r.score, 0), 5);
+  host.send({ t: 'lobby' });
+  for (const ph of phones) ph.ws.close();
+  host.ws.close();
+});
+
+test('memory: letting the time run out sends "timeout" and passes the turn', { timeout: 30_000 }, async () => {
+  const { host, phones } = await setupTable(srv, ['O1', 'O2']);
+  host.send({ t: 'select', gameId: 'memory' });
+  await host.wait((m) => m.t === 'room' && m.selectedGame === 'memory');
+  host.send({ t: 'start', gameId: 'memory', settings: { pairs: 4, turnTime: 10 } });
+  await host.game('intro');
+  host.send({ t: 'next' });
+  const b = await host.game('board', (d) => !!d.turnPid);
+  await host.event((e) => e.e === 'timeout', 13_000, 'timeout event');
+  const next = await host.game('board', (d) => d.turnPid && d.turnPid !== b.turnPid);
+  assert.notEqual(next.turnPid, b.turnPid);
   host.send({ t: 'lobby' });
   for (const ph of phones) ph.ws.close();
   host.ws.close();

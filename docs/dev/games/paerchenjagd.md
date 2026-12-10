@@ -28,7 +28,8 @@ intro (12 s) → turn → flip → flip ─┬─ pair → same player/team agai
   (`mayFlip`: the player at turn, or any member of the team at turn).
 - `nextTurn()` moves to the next player, or the next team; players/teams without anybody online
   are skipped.
-- `armTimer()` – `turnTime` per card; a timeout passes the turn on. "Weiter" on the TV ends the
+- `armTimer()` – `turnTime` per card; a timeout passes the turn on (host event `timeout`: the TV
+  sounds sad – a wrong pair (`miss`) stays silent, a pair (`match`) plays the coin). "Weiter" on the TV ends the
   intro / the miss display or passes the turn on (`onHost`).
 
 ## Rules in code
