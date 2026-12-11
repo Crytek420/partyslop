@@ -215,7 +215,9 @@
   position: fixed;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
+  /* "translate", not "transform": .btn:active sets a transform – it replaced the centering, the
+     button jumped away on mousedown and the click never happened */
+  translate: -50% -50%;
   z-index: 600;
 }
 
