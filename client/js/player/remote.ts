@@ -54,13 +54,15 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
     volSentAt = Date.now();
     vip({ t: 'musicVol', vol: Number(musicSlider.value) });
   };
-  const musicSlider = h('input.music-slider', { type: 'range', min: '0', max: '100', step: '1', 'aria-label': t('music.volume'), oninput: () => {
-    const v = Number(musicSlider.value);
-    musicSlider.style.setProperty('--fill', `${v}%`);
-    musicPct.textContent = `${v}%`;
-    // at most ~8 commands a second while dragging, the last value always goes out
-    if (!volTimer) volTimer = setTimeout(sendVol, Math.max(0, 120 - (Date.now() - volSentAt)));
-  } }) as HTMLInputElement;
+  const musicSlider = h('input.music-slider', {
+    type: 'range', min: '0', max: '100', step: '10', 'aria-label': t('music.volume'), oninput: () => {
+      const v = Number(musicSlider.value);
+      musicSlider.style.setProperty('--fill', `${v}%`);
+      musicPct.textContent = `${v}%`;
+      // at most ~8 commands a second while dragging, the last value always goes out
+      if (!volTimer) volTimer = setTimeout(sendVol, Math.max(0, 120 - (Date.now() - volSentAt)));
+    }
+  }) as HTMLInputElement;
   musicSlider.addEventListener('pointerdown', () => { dragging = true; });
   for (const ev of ['pointerup', 'pointercancel', 'change']) musicSlider.addEventListener(ev, () => { dragging = false; updateSound(); });
   const sfxToggle = h('button.btn.small.ghost', { onclick: () => vip({ t: 'sfx' }) }, emojiImg('🔊', 18), t('remote.sfx'));

@@ -146,20 +146,24 @@ const api: HostApi = {
 const sfxBtn = h('button.btn.ghost.icon', { title: t('lobby.muteSfx'), onclick: () => { audio.unlock(); audio.setSfxMuted(!audio.sfxMuted); updateMute(); } });
 // the music button opens a small popover: current track, mute switch and volume slider
 const musicBtn = h('button.btn.ghost.icon.music-btn', { 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: () => { audio.unlock(); toggleMusicPop(); } });
-const musicMuteBtn = h('button.btn.ghost.icon.small', { onclick: () => {
-  audio.unlock();
-  // unmuting with the slider at zero would stay silent: bring the volume back up
-  if (audio.musicMuted && audio.musicLevel === 0) audio.setMusicLevel(0.5);
-  audio.setMusicMuted(!audio.musicMuted);
-  updateMute();
-} });
-const musicSlider = h('input.music-slider', { type: 'range', min: '0', max: '100', step: '1', 'aria-label': t('music.volume'), oninput: () => {
-  audio.unlock();
-  const v = Number(musicSlider.value);
-  audio.setMusicLevel(v / 100);
-  if (audio.musicMuted !== (v === 0)) audio.setMusicMuted(v === 0);
-  updateMute();
-} }) as HTMLInputElement;
+const musicMuteBtn = h('button.btn.ghost.icon.small', {
+  onclick: () => {
+    audio.unlock();
+    // unmuting with the slider at zero would stay silent: bring the volume back up
+    if (audio.musicMuted && audio.musicLevel === 0) audio.setMusicLevel(0.5);
+    audio.setMusicMuted(!audio.musicMuted);
+    updateMute();
+  }
+});
+const musicSlider = h('input.music-slider', {
+  type: 'range', min: '0', max: '100', step: '10', 'aria-label': t('music.volume'), oninput: () => {
+    audio.unlock();
+    const v = Number(musicSlider.value);
+    audio.setMusicLevel(v / 100);
+    if (audio.musicMuted !== (v === 0)) audio.setMusicMuted(v === 0);
+    updateMute();
+  }
+}) as HTMLInputElement;
 const musicPct = h('span.music-pct');
 const musicTrack = h('span.music-track-name');
 const musicPop = h('div.panel.music-pop.hidden', { role: 'dialog', 'aria-label': t('music.title') },
