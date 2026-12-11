@@ -32,8 +32,14 @@
     "pairs": "Pairs found"
   },
   "ach": {
-    "streak": { "name": "Memory of an elephant", "desc": "Found three pairs in a row in one turn." },
-    "lucky": { "name": "Lucky duck", "desc": "Found a pair from two cards that had never been revealed before." },
+    "streak": {
+      "name": "Memory of an elephant",
+      "desc": "Found three pairs in a row in one turn."
+    },
+    "lucky": {
+      "name": "Lucky duck",
+      "desc": "Found a pair from two cards that had never been revealed before."
+    },
     "team_win": { "name": "Stronger together", "desc": "Won Pair Hunt with your team." }
   }
 }

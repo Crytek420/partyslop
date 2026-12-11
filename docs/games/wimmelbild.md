@@ -3,8 +3,8 @@
 > One person is wanted. They're hiding somewhere in a crowded picture – who spots them first?
 
 | Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 1–24 | – | – | ✔ |
+| ------- | ----- | -------- | ----- |
+| 1–24    | –     | –        | ✔    |
 
 [Developer docs](../dev/games/wimmelbild.md)
 
@@ -27,32 +27,32 @@ counter or in a window). Every round has a new wanted person and new places for 
 
 ## Scoring
 
-| | Points |
-|-|--------|
-| Found right away | 1000 |
-| Found at the last second | 200 (linear in between) |
-| First finder of the round | +150 |
-| Not found / out | 0 |
+|                           | Points                  |
+| ------------------------- | ----------------------- |
+| Found right away          | 1000                    |
+| Found at the last second  | 200 (linear in between) |
+| First finder of the round | +150                    |
+| Not found / out           | 0                       |
 
 With **hints** on, a circle around the wanted person appears after half the time and a smaller
 one after three quarters.
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Rounds | 5 | 1–15 |
-| Search time | 60 s | 20–180 s |
-| Crowd | Busy | Relaxed (~140 people, few look-alikes) / Busy (~230) / Packed (~340, many look-alikes) |
-| Places | all | castle, village, city, mall, farm, winter, beach, funfair |
-| Hints | on | |
+| Setting     | Default | Range                                                                                  |
+| ----------- | ------- | -------------------------------------------------------------------------------------- |
+| Rounds      | 5       | 1–15                                                                                   |
+| Search time | 60 s    | 20–180 s                                                                               |
+| Crowd       | Busy    | Relaxed (~140 people, few look-alikes) / Busy (~230) / Packed (~340, many look-alikes) |
+| Places      | all     | castle, village, city, mall, farm, winter, beach, funfair                              |
+| Hints       | on      |                                                                                        |
 
 ## Achievements
 
-| | |
-|-|-|
-| Eagle Eye | Found the wanted person in under 5 seconds. |
-| Bloodhound | The fastest finder three times in one game. |
-| Flawless | Found them every round without a single miss (at least 3 rounds). |
-| Blind as a Bat | Three misses in one round. |
-| Master Detective | Won alone against at least 2 others. |
+|                  |                                                                   |
+| ---------------- | ----------------------------------------------------------------- |
+| Eagle Eye        | Found the wanted person in under 5 seconds.                       |
+| Bloodhound       | The fastest finder three times in one game.                       |
+| Flawless         | Found them every round without a single miss (at least 3 rounds). |
+| Blind as a Bat   | Three misses in one round.                                        |
+| Master Detective | Won alone against at least 2 others.                              |

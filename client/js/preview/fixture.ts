@@ -37,8 +37,34 @@ export interface Fixture<G> {
 
 export type Fixtures<G> = Record<string, Fixture<G>>;
 
-const NAMES = ['Bit', 'Byte', 'Pixel', 'Chip', 'Robo', 'Servo', 'Turbo', 'Gizmo', 'Sprite', 'Vektor', 'Joy', 'Glitch'];
-const COLORS = ['#3ee0d0', '#ff4f9a', '#ffd23f', '#b36bff', '#6fdc4a', '#4a8cff', '#ff8a3d', '#f4f0ff', '#ff5a5a', '#9be3ff', '#c7a8ff', '#a0e060'];
+const NAMES = [
+  'Bit',
+  'Byte',
+  'Pixel',
+  'Chip',
+  'Robo',
+  'Servo',
+  'Turbo',
+  'Gizmo',
+  'Sprite',
+  'Vektor',
+  'Joy',
+  'Glitch',
+];
+const COLORS = [
+  '#3ee0d0',
+  '#ff4f9a',
+  '#ffd23f',
+  '#b36bff',
+  '#6fdc4a',
+  '#4a8cff',
+  '#ff8a3d',
+  '#f4f0ff',
+  '#ff5a5a',
+  '#9be3ff',
+  '#c7a8ff',
+  '#a0e060',
+];
 
 /** A small seeded random (mulberry32) – the same players on every load. */
 function rng(seed: number) {
@@ -63,7 +89,8 @@ export function fakePlayers(n: number, seed = 1): RoomPlayer[] {
     }
     return {
       id: `p${i + 1}`,
-      name: NAMES[i % NAMES.length] + (i >= NAMES.length ? ` ${Math.floor(i / NAMES.length) + 1}` : ''),
+      name:
+        NAMES[i % NAMES.length] + (i >= NAMES.length ? ` ${Math.floor(i / NAMES.length) + 1}` : ''),
       color: COLORS[i % COLORS.length],
       avatar: null,
       faces: {},

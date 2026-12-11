@@ -40,10 +40,22 @@
   },
   "ach": {
     "bullseye": { "name": "Punktlandung", "desc": "Volle 1.000 Punkte in einer Runde." },
-    "navi": { "name": "Navi-Ersatz", "desc": "Einen Ort in Deutschland auf unter 10 km genau gefunden." },
-    "lost": { "name": "Verfahren", "desc": "Meilenweit danebengelegen – vermutlich auf dem falschen Kontinent." },
-    "cartographer": { "name": "Kartograf", "desc": "In jeder Runde mindestens 500 Punkte (mind. 5 Runden)." },
-    "globetrotter": { "name": "Globetrotter", "desc": "Kartenraten gegen mindestens 2 Gegner allein gewonnen." }
+    "navi": {
+      "name": "Navi-Ersatz",
+      "desc": "Einen Ort in Deutschland auf unter 10 km genau gefunden."
+    },
+    "lost": {
+      "name": "Verfahren",
+      "desc": "Meilenweit danebengelegen – vermutlich auf dem falschen Kontinent."
+    },
+    "cartographer": {
+      "name": "Kartograf",
+      "desc": "In jeder Runde mindestens 500 Punkte (mind. 5 Runden)."
+    },
+    "globetrotter": {
+      "name": "Globetrotter",
+      "desc": "Kartenraten gegen mindestens 2 Gegner allein gewonnen."
+    }
   },
   "errors": {
     "noPlaces": "Keine Orte gefunden. Wähle mindestens eine Karte."

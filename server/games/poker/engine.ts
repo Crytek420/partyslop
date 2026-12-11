@@ -43,7 +43,14 @@ export class PokerTable {
   sbIdx = -1;
   bbIdx = -1;
 
-  constructor(pids: string[], { startChips, smallBlind, bigBlind }: { startChips: number; smallBlind: number; bigBlind: number }) {
+  constructor(
+    pids: string[],
+    {
+      startChips,
+      smallBlind,
+      bigBlind,
+    }: { startChips: number; smallBlind: number; bigBlind: number },
+  ) {
     this.seats = pids.map((pid) => ({
       pid,
       chips: startChips,
@@ -118,7 +125,15 @@ export class PokerTable {
     if (alive.length < 2) return false;
     this.handNo++;
     for (const s of this.seats) {
-      Object.assign(s, { bet: 0, total: 0, folded: false, allIn: false, acted: false, guess: null, inHand: !s.out });
+      Object.assign(s, {
+        bet: 0,
+        total: 0,
+        folded: false,
+        allIn: false,
+        acted: false,
+        guess: null,
+        inHand: !s.out,
+      });
       s.handStartChips = s.chips;
     }
     this.dealer = this.next(this.dealer, (s) => s.inHand);
@@ -227,7 +242,8 @@ export class PokerTable {
         const want = Math.floor(Number(amount));
         if (!Number.isFinite(want)) return { ok: false, error: 'bad_amount' };
         if (want >= s.bet + s.chips) target = s.bet + s.chips;
-        else if (want < this.highest + this.minRaise) return { ok: false, error: 'raise_too_small' };
+        else if (want < this.highest + this.minRaise)
+          return { ok: false, error: 'raise_too_small' };
         else target = want;
         break;
       }
@@ -244,7 +260,8 @@ export class PokerTable {
         if (raiseBy >= this.minRaise) this.minRaise = raiseBy;
         this.highest = target;
         // everyone else has to respond to the raise
-        for (const o of this.seats) if (o !== s && o.inHand && !o.folded && !o.allIn) o.acted = false;
+        for (const o of this.seats)
+          if (o !== s && o.inHand && !o.folded && !o.allIn) o.acted = false;
       }
     }
     s.acted = true;
@@ -256,7 +273,10 @@ export class PokerTable {
       this.toAct = -1;
       return { ok: true, result: 'street' };
     }
-    this.toAct = this.next(i, (o) => o.inHand && !o.folded && !o.allIn && (!o.acted || o.bet < this.highest));
+    this.toAct = this.next(
+      i,
+      (o) => o.inHand && !o.folded && !o.allIn && (!o.acted || o.bet < this.highest),
+    );
     return { ok: true, result: 'next' };
   }
 
@@ -267,8 +287,13 @@ export class PokerTable {
     const pots: Pot[] = [];
     let prev = 0;
     for (const level of levels) {
-      const amount = contrib.reduce((a, s) => a + Math.min(s.total, level) - Math.min(s.total, prev), 0);
-      const eligible = this.seats.filter((s) => s.inHand && !s.folded && s.total >= level).map((s) => s.pid);
+      const amount = contrib.reduce(
+        (a, s) => a + Math.min(s.total, level) - Math.min(s.total, prev),
+        0,
+      );
+      const eligible = this.seats
+        .filter((s) => s.inHand && !s.folded && s.total >= level)
+        .map((s) => s.pid);
       if (amount > 0) {
         if (eligible.length === 0 && pots.length) pots[pots.length - 1].amount += amount;
         else if (eligible.length) {
@@ -292,7 +317,8 @@ export class PokerTable {
   settle(answer: number | null = null): PotResult[] {
     const order: string[] = [];
     // odd chips go to the first winner left of the dealer
-    for (let k = 1; k <= this.seats.length; k++) order.push(this.seats[(this.dealer + k) % this.seats.length].pid);
+    for (let k = 1; k <= this.seats.length; k++)
+      order.push(this.seats[(this.dealer + k) % this.seats.length].pid);
     const results: PotResult[] = [];
     if (answer === null) {
       const winner = this.contenders()[0];

@@ -19,12 +19,21 @@ export function parseCookies(header = ''): Record<string, string> {
     if (i < 0) continue;
     const k = part.slice(0, i).trim();
     const v = part.slice(i + 1).trim();
-    try { out[k] = decodeURIComponent(v); } catch { out[k] = v; }
+    try {
+      out[k] = decodeURIComponent(v);
+    } catch {
+      out[k] = v;
+    }
   }
   return out;
 }
 
-export function sendJson(res: ServerResponse, status: number, obj: unknown, headers: Record<string, string> = {}) {
+export function sendJson(
+  res: ServerResponse,
+  status: number,
+  obj: unknown,
+  headers: Record<string, string> = {},
+) {
   const body = JSON.stringify(obj);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
@@ -73,7 +82,12 @@ export function clientIp(req: IncomingMessage, trustProxy: boolean): string {
 
 export function isHttps(req: IncomingMessage, trustProxy: boolean): boolean {
   if ((req.socket as TLSSocket).encrypted) return true;
-  return trustProxy && String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https';
+  return (
+    trustProxy &&
+    String(req.headers['x-forwarded-proto'] || '')
+      .split(',')[0]
+      .trim() === 'https'
+  );
 }
 
 const v4 = (ip: string): number[] | null => {
@@ -87,8 +101,14 @@ export function isPrivateIp(raw: string): boolean {
   const p = v4(ip);
   if (p) {
     const [a, b] = p;
-    return a === 127 || a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)
-      || (a === 169 && b === 254) || (a === 100 && b >= 64 && b <= 127);
+    return (
+      a === 127 ||
+      a === 10 ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      (a === 169 && b === 254) ||
+      (a === 100 && b >= 64 && b <= 127)
+    );
   }
   return /^f[cd]/i.test(ip) || /^fe[89ab]/i.test(ip);
 }
@@ -131,4 +151,15 @@ export function cleanName(s: unknown): string {
     .slice(0, 16);
 }
 
-export const PALETTE = ['#ff4f9a', '#ffd23f', '#3ee0d0', '#6fdc4a', '#4a8cff', '#ff9a3c', '#b36bff', '#ff4057', '#f4f0ff', '#8b5a2b'];
+export const PALETTE = [
+  '#ff4f9a',
+  '#ffd23f',
+  '#3ee0d0',
+  '#6fdc4a',
+  '#4a8cff',
+  '#ff9a3c',
+  '#b36bff',
+  '#ff4057',
+  '#f4f0ff',
+  '#8b5a2b',
+];

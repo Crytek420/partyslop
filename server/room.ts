@@ -18,11 +18,42 @@ import { isUntranslated } from './content.ts';
 import { balanceTeams, shuffleTeams, TEAM_COLORS, MAX_TEAMS } from './teams.ts';
 import type { RoomManager } from './rooms.ts';
 import type { LobbySnapshot } from './discord/card.ts';
-import type { Deps, GameCtx, GameDef, GameInstance, ModEvent, PlayerSocket, Profile, Socket } from './types.ts';
 import type {
-  AchievementInfo, GameInfo, HostRoomMsg, HostToServer, HostView, Phase, PlayerRoomMsg, PlayerToServer,
-  ModeratorInfo, MotionState, PlayerView, ProfileDetails, PublicProfile, RankEntry, RankingInput, RoomPlayer, SchemaField, ServerToHost, ServerToPlayer,
-  MusicState, Settings, StatLine, StatsCard, Team, TeamsInfo,
+  Deps,
+  GameCtx,
+  GameDef,
+  GameInstance,
+  ModEvent,
+  PlayerSocket,
+  Profile,
+  Socket,
+} from './types.ts';
+import type {
+  AchievementInfo,
+  GameInfo,
+  HostRoomMsg,
+  HostToServer,
+  HostView,
+  Phase,
+  PlayerRoomMsg,
+  PlayerToServer,
+  ModeratorInfo,
+  MotionState,
+  PlayerView,
+  ProfileDetails,
+  PublicProfile,
+  RankEntry,
+  RankingInput,
+  RoomPlayer,
+  SchemaField,
+  ServerToHost,
+  ServerToPlayer,
+  MusicState,
+  Settings,
+  StatLine,
+  StatsCard,
+  Team,
+  TeamsInfo,
 } from '../shared/protocol.ts';
 
 /** Messages without the server clock (send() adds it). */
@@ -33,7 +64,26 @@ type PlayerOut = Unstamped<ServerToPlayer>;
 const IN_DOCKER = fs.existsSync('/.dockerenv');
 
 /** Host commands a VIP may send from their phone. */
-const VIP_COMMANDS = new Set<string>(['settings', 'select', 'start', 'again', 'next', 'pause', 'resume', 'lobby', 'abort', 'newCode', 'teamCount', 'teamMode', 'shuffleTeams', 'setTeam', 'closeLobby', 'discord', 'newProfiles', 'sfw']);
+const VIP_COMMANDS = new Set<string>([
+  'settings',
+  'select',
+  'start',
+  'again',
+  'next',
+  'pause',
+  'resume',
+  'lobby',
+  'abort',
+  'newCode',
+  'teamCount',
+  'teamMode',
+  'shuffleTeams',
+  'setTeam',
+  'closeLobby',
+  'discord',
+  'newProfiles',
+  'sfw',
+]);
 /** Remote commands only the lobby owner's phone may send (the AI moderator settings are stored on its profile). */
 const OWNER_COMMANDS = new Set<string>(['moderator', 'moderatorTest']);
 /** Remote commands that only the TV can execute (sound toggles; musicVol is checked separately). */
@@ -68,7 +118,16 @@ function lanAddress(): string | null {
  * (see server/games/README.md).
  */
 /** Shop slots as the moderator reads them (German, like the rest of its prompt). */
-const SLOT_LABELS: Record<Slot, string> = { hat: 'Hut', hair: 'Frisur', glasses: 'Brille', outfit: 'Outfit', pants: 'Hose', arms: 'Ärmel', cape: 'Umhang', boots: 'Schuhe' };
+const SLOT_LABELS: Record<Slot, string> = {
+  hat: 'Hut',
+  hair: 'Frisur',
+  glasses: 'Brille',
+  outfit: 'Outfit',
+  pants: 'Hose',
+  arms: 'Ärmel',
+  cape: 'Umhang',
+  boots: 'Schuhe',
+};
 
 /** at most this many lobby remarks in a row (reset when a game ends) */
 const LOBBY_TALK_MAX = 20;
@@ -149,7 +208,10 @@ export class Room {
     this.code = code;
     this.manager = manager;
     // the first game that can be played in the configured language
-    this.selectedGame = ([...deps.games.values()].find((g) => !isUntranslated(g, deps.config)) || [...deps.games.values()][0])?.id;
+    this.selectedGame = (
+      [...deps.games.values()].find((g) => !isUntranslated(g, deps.config)) ||
+      [...deps.games.values()][0]
+    )?.id;
     this.newProfiles = !!deps.config?.newProfiles;
   }
 
@@ -178,27 +240,37 @@ export class Room {
       return;
     }
     // an abandoned lobby (TV left on overnight) must not use up the comment limit
-    if (this.phase !== 'lobby' || !this.tvCount() || this.lobbyTalks >= LOBBY_TALK_MAX || !this.mod?.active) return;
+    if (
+      this.phase !== 'lobby' ||
+      !this.tvCount() ||
+      this.lobbyTalks >= LOBBY_TALK_MAX ||
+      !this.mod?.active
+    )
+      return;
     const online = this.playerList().filter((p) => p.online);
     if (!online.length) return;
     const fresh = online.filter((p) => !this.lobbySeen.has(p.id)).map((p) => p.name);
     const first = this.lobbyTalks === 0;
     const minutes = Math.round((Date.now() - this.lobbySince) / 60_000);
-    const said = this.mod.offer({
-      kind: 'lobby',
-      what: first && this.result === null
-        ? 'Die Party fängt gerade an, noch läuft kein Spiel. Sag kurz etwas über die Leute in der Lobby.'
-        : `Noch läuft kein Spiel – ihr wartet seit ${minutes} Minute(n) in der Lobby. Mach einen kurzen Spruch: über einen der Spieler, über neue Gäste oder darüber, wie lange du schon auf den Start wartest. Nicht immer dasselbe Thema.`,
-      facts: {
-        spieler: online.map((p) => p.name),
-        neuDazu: fresh.length && !first ? fresh : undefined,
-        wartezeitMinuten: minutes,
-        ausgewaehltesSpiel: this.d.i18n.t(`${this.selectedGame}.name`),
-        letztesSpiel: this.result ? this.d.i18n.t(`${this.result.gameId}.name`) : undefined,
+    const said = this.mod.offer(
+      {
+        kind: 'lobby',
+        what:
+          first && this.result === null
+            ? 'Die Party fängt gerade an, noch läuft kein Spiel. Sag kurz etwas über die Leute in der Lobby.'
+            : `Noch läuft kein Spiel – ihr wartet seit ${minutes} Minute(n) in der Lobby. Mach einen kurzen Spruch: über einen der Spieler, über neue Gäste oder darüber, wie lange du schon auf den Start wartest. Nicht immer dasselbe Thema.`,
+        facts: {
+          spieler: online.map((p) => p.name),
+          neuDazu: fresh.length && !first ? fresh : undefined,
+          wartezeitMinuten: minutes,
+          ausgewaehltesSpiel: this.d.i18n.t(`${this.selectedGame}.name`),
+          letztesSpiel: this.result ? this.d.i18n.t(`${this.result.gameId}.name`) : undefined,
+        },
+        weight: 1,
+        stale: () => this.phase !== 'lobby',
       },
-      weight: 1,
-      stale: () => this.phase !== 'lobby',
-    }, { force: true });
+      { force: true },
+    );
     if (!said) return;
     this.lobbyTalks++;
     this.lobbySeen = new Set(online.map((p) => p.id));
@@ -214,7 +286,8 @@ export class Room {
         prefs: () => room.modPrefs(),
         gameId: () => room.gameId,
         gameProfile: () => (room.gameId ? room.d.games.get(room.gameId)?.moderator : undefined),
-        gameName: () => (room.gameId ? room.d.i18n.t(`${room.gameId}.name`) : room.d.i18n.t('moderator.lobby')),
+        gameName: () =>
+          room.gameId ? room.d.i18n.t(`${room.gameId}.name`) : room.d.i18n.t('moderator.lobby'),
         send: (msg) => room.toHosts({ t: 'mod', id: ++room.modSeq, ...msg }),
         sfw: () => room.sfw,
         alive: () => room.manager?.rooms.get(room.code) === room,
@@ -268,7 +341,13 @@ export class Room {
       }
       if (f.type === 'select') {
         const options = f.options.filter((o) => !o.nsfw);
-        return { ...f, options, default: options.some((o) => o.value === f.default) ? f.default : options[0]?.value ?? f.default };
+        return {
+          ...f,
+          options,
+          default: options.some((o) => o.value === f.default)
+            ? f.default
+            : (options[0]?.value ?? f.default),
+        };
       }
       return f;
     });
@@ -339,7 +418,11 @@ export class Room {
       count,
       min,
       max,
-      list: TEAM_COLORS.slice(0, count).map((color, id) => ({ id, color, name: this.teamName(id) })),
+      list: TEAM_COLORS.slice(0, count).map((color, id) => ({
+        id,
+        color,
+        name: this.teamName(id),
+      })),
       of: Object.fromEntries(this.teamOf),
     };
   }
@@ -349,7 +432,8 @@ export class Room {
     const out: Team[] = [];
     for (let id = 0; id < this.teamCount; id++) {
       const members = [...this.participants].filter((pid) => this.teamOf.get(pid) === id);
-      if (members.length) out.push({ id, name: this.teamName(id), color: TEAM_COLORS[id], members });
+      if (members.length)
+        out.push({ id, name: this.teamName(id), color: TEAM_COLORS[id], members });
     }
     return out;
   }
@@ -391,7 +475,11 @@ export class Room {
       color: p.color,
       avatar: p.image ? `/media/avatars/${p.id}.png?v=${p.image}` : null,
       // selfies for emotions (optional, see FACE_EMOTIONS) – the avatar falls back to `avatar`
-      faces: Object.fromEntries(Object.entries(p.faces || {}).filter(([, v]) => v).map(([e, v]) => [e, `/media/avatars/${p.id}-${e}.png?v=${v}`])),
+      faces: Object.fromEntries(
+        Object.entries(p.faces || {})
+          .filter(([, v]) => v)
+          .map(([e, v]) => [e, `/media/avatars/${p.id}-${e}.png?v=${v}`]),
+      ),
       equip: this.d.shop ? this.d.shop.equipOf(p, { sfw: this.sfw }) : {},
       title: this.d.shop ? this.d.shop.titleOf(p) : null,
       build: p.build || 'normal',
@@ -444,7 +532,10 @@ export class Room {
       favorite: favs.has(g.id),
     }));
     const byName = new Intl.Collator(this.d.config?.lang || undefined).compare;
-    return [...list.filter((g) => g.favorite).sort((a, b) => byName(a.name, b.name)), ...list.filter((g) => !g.favorite)];
+    return [
+      ...list.filter((g) => g.favorite).sort((a, b) => byName(a.name, b.name)),
+      ...list.filter((g) => !g.favorite),
+    ];
   }
 
   /** ♥ on a game card: marks the game as one of the VIP's favorites (stored on the profile) or unmarks it. */
@@ -470,7 +561,8 @@ export class Room {
     if (config.publicUrl) return config.publicUrl;
     let hostname = String(ws?.hostHeader || 'localhost').replace(/:\d+$/, '');
     // outside of docker we can guess the LAN address; inside a container we would only see the container IP
-    if (/^(localhost|127\.|\[::1\])/.test(hostname) && !IN_DOCKER) hostname = lanAddress() || hostname;
+    if (/^(localhost|127\.|\[::1\])/.test(hostname) && !IN_DOCKER)
+      hostname = lanAddress() || hostname;
     // built-in HTTPS: phones only allow the microphone (Karaoke) on secure pages
     if (config.httpsPort) {
       const sp = config.publicHttpsPort || config.httpsPort;
@@ -496,9 +588,15 @@ export class Room {
       const prof = store.profile(p.id);
       const image = prof?.image || 0;
       return {
-        id: p.id, name: p.name, color: p.color,
-        avatar: image ? media.avatarPath(p.id) : null, avatarV: image,
-        online: p.online, playing: p.playing, watching: p.watching, bot: p.bot,
+        id: p.id,
+        name: p.name,
+        color: p.color,
+        avatar: image ? media.avatarPath(p.id) : null,
+        avatarV: image,
+        online: p.online,
+        playing: p.playing,
+        watching: p.watching,
+        bot: p.bot,
       };
     });
     return {
@@ -509,8 +607,12 @@ export class Room {
       host: (this.owner && store.profile(this.owner)?.name) || null,
       createdAt: this.createdAt,
       game: {
-        id, icon: def?.icon || '🎮', name: i18n.t(`${id}.name`), tagline: i18n.t(`${id}.tagline`),
-        minPlayers: def?.minPlayers ?? 1, maxPlayers: def?.maxPlayers ?? 1,
+        id,
+        icon: def?.icon || '🎮',
+        name: i18n.t(`${id}.name`),
+        tagline: i18n.t(`${id}.tagline`),
+        minPlayers: def?.minPlayers ?? 1,
+        maxPlayers: def?.maxPlayers ?? 1,
       },
       players,
     };
@@ -518,7 +620,8 @@ export class Room {
 
   /** Tells the Discord bot (via the RoomManager) that something about this lobby changed. */
   notifyLobby() {
-    if (this.manager?.rooms.get(this.code) === this) this.manager.events.emit('lobby', { type: 'change', code: this.code });
+    if (this.manager?.rooms.get(this.code) === this)
+      this.manager.events.emit('lobby', { type: 'change', code: this.code });
   }
 
   /** The "Auf Discord" switch: only while the bot is online. */
@@ -549,15 +652,35 @@ export class Room {
     };
   }
 
-  roomMsgForPlayer(pid: string, players = this.playerList(), teams = this.teamsInfo()): PlayerRoomMsg {
+  roomMsgForPlayer(
+    pid: string,
+    players = this.playerList(),
+    teams = this.teamsInfo(),
+  ): PlayerRoomMsg {
     const msg: PlayerRoomMsg = {
-      t: 'room', phase: this.phase, gameId: this.gameId, selectedGame: this.selectedGame,
-      selectedName: this.d.i18n.t(`${this.selectedGame}.name`), selectedNeeds: this.gameDef(this.selectedGame)?.needs || [], players, teams,
+      t: 'room',
+      phase: this.phase,
+      gameId: this.gameId,
+      selectedGame: this.selectedGame,
+      selectedName: this.d.i18n.t(`${this.selectedGame}.name`),
+      selectedNeeds: this.gameDef(this.selectedGame)?.needs || [],
+      players,
+      teams,
       paused: this.pausedAt !== null,
     };
     // the VIP remote control needs what the TV lobby shows
     if (this.d.store.profile(pid)?.vip) {
-      msg.vip = { code: this.code, games: this.gamesList(pid), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause(), sfw: this.sfw, sfwLocked: this.sfwLocked };
+      msg.vip = {
+        code: this.code,
+        games: this.gamesList(pid),
+        canAgain: !!this.result,
+        canReport: !!this.d.config.reportUrl,
+        discord: this.discordInfo(),
+        newProfiles: this.newProfiles,
+        pausable: this.canPause(),
+        sfw: this.sfw,
+        sfwLocked: this.sfwLocked,
+      };
       // the lobby owner's phone can change the AI moderator (its own stored settings)
       if (pid === this.owner) msg.vip.moderator = this.moderatorInfo();
       if (this.music) msg.vip.music = this.music;
@@ -567,14 +690,17 @@ export class Room {
 
   /** The AI moderator for the settings (TV modal, owner's remote) – only when the server has one. */
   moderatorInfo(): ModeratorInfo | undefined {
-    return this.mod ? this.d.moderator!.info(this.modPrefs(), (id) => this.d.i18n.t(`moderator.moods.${id}`)) : undefined;
+    return this.mod
+      ? this.d.moderator!.info(this.modPrefs(), (id) => this.d.i18n.t(`moderator.moods.${id}`))
+      : undefined;
   }
 
   broadcastRoom() {
     for (const ws of this.hosts) this.send(ws, this.roomMsgForHost(ws));
     const players = this.playerList();
     const teams = this.teamsInfo();
-    for (const pid of this.socks.keys()) this.toPlayer(pid, this.roomMsgForPlayer(pid, players, teams));
+    for (const pid of this.socks.keys())
+      this.toPlayer(pid, this.roomMsgForPlayer(pid, players, teams));
     this.notifyLobby();
   }
 
@@ -583,7 +709,9 @@ export class Room {
     const v = this.playerViews.get(pid);
     if (v) return v;
     if (this.phase === 'game' && !this.participants.has(pid)) {
-      return this.audienceView ? ({ ...this.audienceView, audience: true } as PlayerView) : { screen: 'spectate', audience: true };
+      return this.audienceView
+        ? ({ ...this.audienceView, audience: true } as PlayerView)
+        : { screen: 'spectate', audience: true };
     }
     return { screen: 'spectate' };
   }
@@ -643,9 +771,17 @@ export class Room {
     set.add(ws);
     const def = this.gameDef();
     const full = def && this.participants.size >= def.maxPlayers;
-    if (def && this.game && !this.participants.has(pid) && this.phase === 'game' && !this.watchers.has(pid) && !full) {
+    if (
+      def &&
+      this.game &&
+      !this.participants.has(pid) &&
+      this.phase === 'game' &&
+      !this.watchers.has(pid) &&
+      !full
+    ) {
       this.participants.add(pid);
-      if (this.teamsActive) this.teamOf = balanceTeams([...this.participants], this.teamOf, this.teamCount);
+      if (this.teamsActive)
+        this.teamOf = balanceTeams([...this.participants], this.teamOf, this.teamCount);
       if (this.game.onJoin?.(pid) === false) this.participants.delete(pid);
     } else if (this.game && fresh) {
       this.game.onReconnect?.(pid);
@@ -720,7 +856,9 @@ export class Room {
 
   /** A game is running that the host may pause (real-time games opt out with `pausable: false`). */
   canPause(): boolean {
-    return this.phase === 'game' && !!this.game && this.gameDef(this.gameId || '')?.pausable !== false;
+    return (
+      this.phase === 'game' && !!this.game && this.gameDef(this.gameId || '')?.pausable !== false
+    );
   }
 
   /** The host pauses the game: its timers stand still and phones can't play until it goes on. */
@@ -805,7 +943,12 @@ export class Room {
     if (this.guests.size >= MAX_GUESTS) return null;
     const id = `guest-${randomId(8)}`;
     const p: Profile = {
-      id, name, color, image: 0, guest: true, createdAt: Date.now(),
+      id,
+      name,
+      color,
+      image: 0,
+      guest: true,
+      createdAt: Date.now(),
       stats: { gamesPlayed: 0, gamesWon: 0, games: {} },
       achievements: {},
     };
@@ -820,7 +963,11 @@ export class Room {
     for (const id of this.guests) {
       const p = store.profile(id);
       if (p?.image || Object.keys(p?.faces || {}).length) {
-        try { media.removeAvatar(p!, null, { all: true }); } catch (e) { console.error(e); }
+        try {
+          media.removeAvatar(p!, null, { all: true });
+        } catch (e) {
+          console.error(e);
+        }
       }
       store.dropTransient(id);
     }
@@ -841,19 +988,32 @@ export class Room {
         const vol = Number(m?.vol);
         if (!Number.isFinite(vol)) return;
         const track = typeof m.track === 'string' ? m.track.slice(0, 40) : null;
-        const music: MusicState = { vol: Math.round(Math.max(0, Math.min(100, vol))), muted: !!m.muted, track };
+        const music: MusicState = {
+          vol: Math.round(Math.max(0, Math.min(100, vol))),
+          muted: !!m.muted,
+          track,
+        };
         if (JSON.stringify(music) === JSON.stringify(this.music)) return;
         this.music = music;
         const players = this.playerList();
         const teams = this.teamsInfo();
-        for (const pid of this.socks.keys()) if (store.profile(pid)?.vip) this.toPlayer(pid, this.roomMsgForPlayer(pid, players, teams));
+        for (const pid of this.socks.keys())
+          if (store.profile(pid)?.vip)
+            this.toPlayer(pid, this.roomMsgForPlayer(pid, players, teams));
         break;
       }
       case 'settings': {
         const g = games.get(msg.gameId);
         if (!g) return;
         const schema = this.sfwSchema(await g.settingsSchema(this.d));
-        this.send(ws, { t: 'settings', gameId: g.id, schema, values: this.lastSettings[g.id] ? this.normalizeSettings(schema, this.lastSettings[g.id]) : null });
+        this.send(ws, {
+          t: 'settings',
+          gameId: g.id,
+          schema,
+          values: this.lastSettings[g.id]
+            ? this.normalizeSettings(schema, this.lastSettings[g.id])
+            : null,
+        });
         break;
       }
       case 'select':
@@ -866,7 +1026,8 @@ export class Room {
         await this.startGame(msg.gameId, msg.settings || {}, ws);
         break;
       case 'again':
-        if (this.result) await this.startGame(this.result.gameId, this.lastSettings[this.result.gameId] || {}, ws);
+        if (this.result)
+          await this.startGame(this.result.gameId, this.lastSettings[this.result.gameId] || {}, ws);
         break;
       case 'next':
         if (this.phase === 'podium') this.showStats();
@@ -933,7 +1094,10 @@ export class Room {
       }
       case 'shuffleTeams':
         if (this.phase === 'game') return;
-        this.teamOf = shuffleTeams([...this.socks.keys()].filter((pid) => !this.watchers.has(pid)), this.teamsInfo().count);
+        this.teamOf = shuffleTeams(
+          [...this.socks.keys()].filter((pid) => !this.watchers.has(pid)),
+          this.teamsInfo().count,
+        );
         this.broadcastRoom();
         break;
       case 'discord':
@@ -966,19 +1130,25 @@ export class Room {
         this.setFavorite(this.owner, msg.gameId, msg.on);
         break;
       case 'moderatorTest': {
-        const players = this.playerList().filter((p) => p.online).map((p) => p.name);
-        this.moderate({
-          kind: 'test',
-          what: 'Der Gastgeber probiert dich gerade aus. Stell dich in deinem Stil kurz vor und begrüße die Runde.',
-          facts: { spieler: players },
-          weight: 1,
-        }, { force: true });
+        const players = this.playerList()
+          .filter((p) => p.online)
+          .map((p) => p.name);
+        this.moderate(
+          {
+            kind: 'test',
+            what: 'Der Gastgeber probiert dich gerade aus. Stell dich in deinem Stil kurz vor und begrüße die Runde.',
+            facts: { spieler: players },
+            weight: 1,
+          },
+          { force: true },
+        );
         break;
       }
       case 'setTeam': {
         if (this.phase === 'game' || !store.profile(msg.pid)) return;
         const team = Number(msg.team);
-        if (Number.isInteger(team) && team >= 0 && team < this.teamsInfo().count) this.teamOf.set(msg.pid, team);
+        if (Number.isInteger(team) && team >= 0 && team < this.teamsInfo().count)
+          this.teamOf.set(msg.pid, team);
         this.broadcastRoom();
         break;
       }
@@ -996,11 +1166,21 @@ export class Room {
     }
     if (cmd.t === 'musicVol') {
       const vol = Number((cmd as { vol?: unknown }).vol);
-      if (Number.isFinite(vol)) this.toHosts({ t: 'remote', cmd: 'musicVol', vol: Math.round(Math.max(0, Math.min(100, vol))) });
+      if (Number.isFinite(vol))
+        this.toHosts({
+          t: 'remote',
+          cmd: 'musicVol',
+          vol: Math.round(Math.max(0, Math.min(100, vol))),
+        });
       return;
     }
     if (cmd.t === 'report') return this.sendReport(ws, cmd);
-    if (cmd.t === 'favorite') return this.setFavorite(ws.pid, (cmd as { gameId?: unknown }).gameId, (cmd as { on?: unknown }).on);
+    if (cmd.t === 'favorite')
+      return this.setFavorite(
+        ws.pid,
+        (cmd as { gameId?: unknown }).gameId,
+        (cmd as { on?: unknown }).on,
+      );
     if (OWNER_COMMANDS.has(cmd.t) ? ws.pid !== this.owner : !VIP_COMMANDS.has(cmd.t)) return;
     this.toHosts({ t: 'remote', cmd: 'wake' });
     await this.onHostMessage(ws, cmd as HostToServer);
@@ -1011,7 +1191,10 @@ export class Room {
    * reports get the context (screen, game, device); content reports what the game shows right now
    * – only if it is shipped with partyslop (own sets are fixed in their own files).
    */
-  sendReport(ws: PlayerSocket, cmd: { kind?: unknown; client?: { screen?: unknown; ua?: unknown; size?: unknown } }) {
+  sendReport(
+    ws: PlayerSocket,
+    cmd: { kind?: unknown; client?: { screen?: unknown; ua?: unknown; size?: unknown } },
+  ) {
     const kind = isReportKind(cmd.kind) ? cmd.kind : 'bug';
     const repo = this.d.config.reportUrl;
     if (!repo) return this.send(ws, { t: 'report', kind, problem: 'off' });
@@ -1020,7 +1203,8 @@ export class Room {
     if (kind === 'content') {
       const r = this.gameId ? this.game?.report?.() : null;
       if (!r || !gameName) return this.send(ws, { t: 'report', kind, problem: 'nothing' });
-      if (r.custom) return this.send(ws, { t: 'report', kind, problem: 'custom', set: r.set || '' });
+      if (r.custom)
+        return this.send(ws, { t: 'report', kind, problem: 'custom', set: r.set || '' });
       return this.send(ws, { t: 'report', kind, url: issueUrl(repo, kind, gameName, r) });
     }
     const where = gameName || t(`report.phase.${this.phase}`);
@@ -1061,7 +1245,7 @@ export class Room {
         if (!this.d.media.emotes.some((e) => e.id === msg.id)) return;
         const now = Date.now();
         // a game may ask for a slower pace (emotes over the players' heads)
-        const cd = this.phase === 'game' ? this.gameDef()?.emoteCooldown ?? 0 : 0;
+        const cd = this.phase === 'game' ? (this.gameDef()?.emoteCooldown ?? 0) : 0;
         if (cd && now - (this.emoteAt.get(pid) ?? 0) < cd) return;
         this.emoteAt.set(pid, now);
         const b = this.emoteBuckets.get(pid) || { tokens: EMOTE_BURST, at: now };
@@ -1082,7 +1266,13 @@ export class Room {
       case 'team': {
         // lobby: pick a team for the selected team game
         const team = Number(msg.team);
-        if (this.phase === 'game' || !Number.isInteger(team) || team < 0 || team >= this.teamsInfo().count) return;
+        if (
+          this.phase === 'game' ||
+          !Number.isInteger(team) ||
+          team < 0 ||
+          team >= this.teamsInfo().count
+        )
+          return;
         this.teamOf.set(pid, team);
         this.broadcastRoom();
         break;
@@ -1198,7 +1388,7 @@ export class Room {
       },
       // ------------------------------------------------ teams (game modules opt in with `teams: {min,max}`)
       teams: () => (room.teamsActive ? room.teamsList() : []),
-      teamOf: (pid) => (room.teamsActive ? room.teamOf.get(pid) ?? null : null),
+      teamOf: (pid) => (room.teamsActive ? (room.teamOf.get(pid) ?? null) : null),
       timer(ms, fn) {
         const e: Timer = { fn, left: Math.max(0, ms), due: 0, h: null };
         timers.add(e);
@@ -1231,14 +1421,35 @@ export class Room {
         const svc = room.d.moderator;
         if (!svc?.tts || !room.manager || ctx.disposed) return null;
         const vip = store.profile(room.owner);
-        const rec = { lobby: room.code, vip: vip?.id ?? null, vipName: vip?.name ?? null, game: gameId, kind, image: false, inTokens: 0, outTokens: 0 };
+        const rec = {
+          lobby: room.code,
+          vip: vip?.id ?? null,
+          vipName: vip?.name ?? null,
+          game: gameId,
+          kind,
+          image: false,
+          inTokens: 0,
+          outTokens: 0,
+        };
         const t0 = Date.now();
         try {
           const mp3 = await svc.tts.speak(text, voice, instructions, { banned });
-          svc.usage.record({ ...rec, outcome: 'said', text, ms: Date.now() - t0, ttsChars: text.length });
+          svc.usage.record({
+            ...rec,
+            outcome: 'said',
+            text,
+            ms: Date.now() - t0,
+            ttsChars: text.length,
+          });
           return mp3;
         } catch (e) {
-          svc.usage.record({ ...rec, outcome: 'error', error: String((e as Error)?.message || e).slice(0, 300), ms: Date.now() - t0, ttsChars: 0 });
+          svc.usage.record({
+            ...rec,
+            outcome: 'error',
+            error: String((e as Error)?.message || e).slice(0, 300),
+            ms: Date.now() - t0,
+            ttsChars: 0,
+          });
           return null;
         }
       },
@@ -1282,7 +1493,11 @@ export class Room {
     const def = this.d.games.get(gameId);
     if (!def) return;
     if (this.untranslated(def)) {
-      this.send(ws, { t: 'error', key: 'errors.untranslated', params: { language: this.d.i18n.t('_language'), url: this.d.config.reportUrl } });
+      this.send(ws, {
+        t: 'error',
+        key: 'errors.untranslated',
+        params: { language: this.d.i18n.t('_language'), url: this.d.config.reportUrl },
+      });
       return;
     }
     const online = [...this.socks.keys()].filter((pid) => !this.watchers.has(pid));
@@ -1300,10 +1515,17 @@ export class Room {
       const info = this.teamsInfo();
       this.teamCount = Math.max(info.min, Math.min(info.max, this.teamCount));
       if (this.participants.size < this.teamCount * (def.teams.minPerTeam || 1)) {
-        this.send(ws, { t: 'error', key: 'errors.notEnoughForTeams', params: { n: this.teamCount * (def.teams.minPerTeam || 1) } });
+        this.send(ws, {
+          t: 'error',
+          key: 'errors.notEnoughForTeams',
+          params: { n: this.teamCount * (def.teams.minPerTeam || 1) },
+        });
         return;
       }
-      this.teamOf = new Map([...balanceTeams([...this.participants], this.teamOf, this.teamCount), ...[...this.teamOf].filter(([pid]) => !this.participants.has(pid))]);
+      this.teamOf = new Map([
+        ...balanceTeams([...this.participants], this.teamOf, this.teamCount),
+        ...[...this.teamOf].filter(([pid]) => !this.participants.has(pid)),
+      ]);
     }
     this.earned = new Map();
     this.playerViews = new Map();
@@ -1319,7 +1541,11 @@ export class Room {
       ctx.dispose();
       const err = e as Error & { i18nKey?: string };
       if (!err.i18nKey) console.error(e);
-      this.send(ws, { t: 'error', key: err.i18nKey || 'errors.startFailed', params: { msg: err.message } });
+      this.send(ws, {
+        t: 'error',
+        key: err.i18nKey || 'errors.startFailed',
+        params: { msg: err.message },
+      });
       return;
     }
     this.ctx = ctx;
@@ -1406,7 +1632,10 @@ export class Room {
     for (const key of missingCoreAchievements(p)) {
       p.achievements[key] = { at: Date.now(), count: 1 };
       const items = this.d.shop?.itemsFor(key) || [];
-      this.toPlayer(pid, { t: 'achievement', ach: { ...this.achInfo(key)!, first: true, ...(items.length ? { items } : {}) } });
+      this.toPlayer(pid, {
+        t: 'achievement',
+        ach: { ...this.achInfo(key)!, first: true, ...(items.length ? { items } : {}) },
+      });
     }
     this.d.store.save();
   }
@@ -1418,7 +1647,9 @@ export class Room {
     // Games may provide their own ranks (e.g. elimination order) and a score label ("1.200 Chips").
     const custom = input.some((r) => Number.isFinite(r.rank));
     // rank and pose are filled in below
-    const sorted = [...input].filter((r) => store.profile(r.id)).map((r) => ({ ...r, rank: r.rank ?? 0, pose: 'idle' }) as RankEntry)
+    const sorted = [...input]
+      .filter((r) => store.profile(r.id))
+      .map((r) => ({ ...r, rank: r.rank ?? 0, pose: 'idle' }) as RankEntry)
       .sort((a, b) => (custom ? a.rank - b.rank : 0) || b.score - a.score);
     const n = sorted.length;
     if (!custom) {
@@ -1449,7 +1680,8 @@ export class Room {
         p.stats.gamesWon++;
         g.won++;
       }
-      for (const a of CORE_ACHIEVEMENTS) if (a.earned(p)) this.unlock(r.id, `core:${a.id}`, { once: true });
+      for (const a of CORE_ACHIEVEMENTS)
+        if (a.earned(p)) this.unlock(r.id, `core:${a.id}`, { once: true });
     }
     // the prize pool (from 2 players): split by place, everybody gets something
     const gold = payouts(sorted);
@@ -1464,9 +1696,22 @@ export class Room {
     this.hostView = {
       screen: 'podium',
       gameId: def.id,
-      ranking: sorted.map(({ id, score, rank, pose, label, hat }) => ({ id, score, rank, pose, label, ...(hat ? { hat } : {}) })),
+      ranking: sorted.map(({ id, score, rank, pose, label, hat }) => ({
+        id,
+        score,
+        rank,
+        pose,
+        label,
+        ...(hat ? { hat } : {}),
+      })),
       noWinner: allTied,
-      teams: extra.teams ? extra.teams.map((tm) => ({ ...tm, name: this.teamName(tm.id), color: TEAM_COLORS[tm.id] })) : null,
+      teams: extra.teams
+        ? extra.teams.map((tm) => ({
+            ...tm,
+            name: this.teamName(tm.id),
+            color: TEAM_COLORS[tm.id],
+          }))
+        : null,
     };
     this.playerViews = new Map();
     this.audienceView = null;
@@ -1489,15 +1734,27 @@ export class Room {
     const result = this.result;
     this.moderate({
       kind: 'podium',
-      what: allTied ? 'Das Spiel ist vorbei – alle haben gleich viele Punkte, es gibt keinen Sieger.' : 'Das Spiel ist vorbei, die Siegerehrung läuft. Gratuliere dem Sieger und stichel gegen den Letzten.',
-      facts: { rangliste: sorted.map((r) => ({ platz: r.rank, name: this.nameOf(r.id), punkte: r.label || r.score })) },
+      what: allTied
+        ? 'Das Spiel ist vorbei – alle haben gleich viele Punkte, es gibt keinen Sieger.'
+        : 'Das Spiel ist vorbei, die Siegerehrung läuft. Gratuliere dem Sieger und stichel gegen den Letzten.',
+      facts: {
+        rangliste: sorted.map((r) => ({
+          platz: r.rank,
+          name: this.nameOf(r.id),
+          punkte: r.label || r.score,
+        })),
+      },
       weight: 1,
       stale: () => this.result !== result,
     });
   }
 
   earnedList(pid: string): AchievementInfo[] {
-    return [...(this.earned.get(pid) || new Map())].map(([key, e]) => ({ ...this.achInfo(key)!, first: e.first, count: e.count }));
+    return [...(this.earned.get(pid) || new Map())].map(([key, e]) => ({
+      ...this.achInfo(key)!,
+      first: e.first,
+      count: e.count,
+    }));
   }
 
   /**
@@ -1516,14 +1773,27 @@ export class Room {
       const s = p.stats.games[g.id];
       if (!s) continue;
       for (const key of ['played', 'won', ...(g.stats || [])]) {
-        lines.push({ game: t(`${g.id}.name`), gameId: g.id, icon: g.icon, label: t(`${g.id}.stats.${key}`), value: s[key] || 0 });
+        lines.push({
+          game: t(`${g.id}.name`),
+          gameId: g.id,
+          icon: g.icon,
+          label: t(`${g.id}.stats.${key}`),
+          value: s[key] || 0,
+        });
       }
     }
     // best scores of the arcade minigames (full profile only)
-    if (!gameId) for (const g of ARCADE_GAMES) {
-      const best = p.arcade?.[g.id];
-      if (best) lines.push({ game: t('arcade.name'), icon: '🕹️', label: t('arcade.best', { game: t(`arcade.${g.id}.name`) }), value: best });
-    }
+    if (!gameId)
+      for (const g of ARCADE_GAMES) {
+        const best = p.arcade?.[g.id];
+        if (best)
+          lines.push({
+            game: t('arcade.name'),
+            icon: '🕹️',
+            label: t('arcade.best', { game: t(`arcade.${g.id}.name`) }),
+            value: best,
+          });
+      }
     return lines;
   }
 
@@ -1546,7 +1816,12 @@ export class Room {
         gameIcon: a.game === 'arcade' ? '🕹️' : this.d.games.get(a.game)?.icon,
       };
     });
-    return { profile: this.publicProfile(p), stats: this.statLines(p), achievements, gold: p.gold || 0 };
+    return {
+      profile: this.publicProfile(p),
+      stats: this.statLines(p),
+      achievements,
+      gold: p.gold || 0,
+    };
   }
 
   showStats() {
@@ -1557,7 +1832,19 @@ export class Room {
       screen: 'stats',
       cards: this.result.ranking.flatMap((r): StatsCard[] => {
         const p = store.profile(r.id);
-        return p ? [{ id: r.id, rank: r.rank, score: r.score, label: r.label, stats: this.statLines(p, this.result!.gameId), earned: this.earnedList(r.id), gold: this.result?.gold.get(r.id) || 0 }] : [];
+        return p
+          ? [
+              {
+                id: r.id,
+                rank: r.rank,
+                score: r.score,
+                label: r.label,
+                stats: this.statLines(p, this.result!.gameId),
+                earned: this.earnedList(r.id),
+                gold: this.result?.gold.get(r.id) || 0,
+              },
+            ]
+          : [];
       }),
     };
     this.broadcastRoom();

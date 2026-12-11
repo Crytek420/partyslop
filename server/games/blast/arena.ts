@@ -4,10 +4,54 @@
  * (index.ts) runs one or two of these and turns their events into views and messages.
  */
 import {
-  buildArena, cross, dirOf, encodeTiles, itemCode, itemOf, rng, spiral, walkable,
-  BASE_SPEED, BTN_A, BTN_B, CRATE, CURSE_MS, CURSES, DEADZONE, DIRS, DROP_CHANCE, F_ALIVE, F_BUBBLE, F_CURSE, F_GHOST, F_GIFT, F_GRACE, F_MOVING,
-  FLAME_MS, FLOOR, FUSE_MS, GHOST_SPEED, GRACE_MS, ITEM_WEIGHT, KICK_SPEED, MAX_BOMBS, MAX_RANGE, MAX_SPEED_LEVEL, PILLAR, SPEED_STEP, SUDDEN_FILL_MS,
-  type ArenaTick, type BombRow, type Curse, type FlameRow, type FlameStop, type ItemKind, type Kit, type Layout, type OutHow, type PlayerRow,
+  buildArena,
+  cross,
+  dirOf,
+  encodeTiles,
+  itemCode,
+  itemOf,
+  rng,
+  spiral,
+  walkable,
+  BASE_SPEED,
+  BTN_A,
+  BTN_B,
+  CRATE,
+  CURSE_MS,
+  CURSES,
+  DEADZONE,
+  DIRS,
+  DROP_CHANCE,
+  F_ALIVE,
+  F_BUBBLE,
+  F_CURSE,
+  F_GHOST,
+  F_GIFT,
+  F_GRACE,
+  F_MOVING,
+  FLAME_MS,
+  FLOOR,
+  FUSE_MS,
+  GHOST_SPEED,
+  GRACE_MS,
+  ITEM_WEIGHT,
+  KICK_SPEED,
+  MAX_BOMBS,
+  MAX_RANGE,
+  MAX_SPEED_LEVEL,
+  PILLAR,
+  SPEED_STEP,
+  SUDDEN_FILL_MS,
+  type ArenaTick,
+  type BombRow,
+  type Curse,
+  type FlameRow,
+  type FlameStop,
+  type ItemKind,
+  type Kit,
+  type Layout,
+  type OutHow,
+  type PlayerRow,
 } from '../../../shared/games/blast.ts';
 
 export interface Bomber {
@@ -142,9 +186,33 @@ export class Arena {
     o.pids.forEach((pid, i) => {
       const [x, y] = map.spawns[i % map.spawns.length];
       const p: Bomber = {
-        pid, team: o.teamOf?.(pid) ?? null, x, y, dir: 0, moving: false, alive: true, ghost: false, outTick: -1, by: null, how: null,
-        kit: { ...o.kit }, curse: null, curseUntil: 0, graceUntil: 0, gift: true, kills: 0, crates: 0, popped: false,
-        sx: 0, sy: 0, held: 0, nx: 0, ny: 0, mdir: -1, wantA: false, wantB: false,
+        pid,
+        team: o.teamOf?.(pid) ?? null,
+        x,
+        y,
+        dir: 0,
+        moving: false,
+        alive: true,
+        ghost: false,
+        outTick: -1,
+        by: null,
+        how: null,
+        kit: { ...o.kit },
+        curse: null,
+        curseUntil: 0,
+        graceUntil: 0,
+        gift: true,
+        kills: 0,
+        crates: 0,
+        popped: false,
+        sx: 0,
+        sy: 0,
+        held: 0,
+        nx: 0,
+        ny: 0,
+        mdir: -1,
+        wantA: false,
+        wantB: false,
       };
       this.players.push(p);
       this.byPid.set(pid, p);
@@ -234,7 +302,8 @@ export class Arena {
     for (const b of this.bombs) {
       for (const pid of b.inside) {
         const p = this.byPid.get(pid)!;
-        if (!p.alive || Math.abs(p.x - b.x) >= OVERLAP || Math.abs(p.y - b.y) >= OVERLAP) b.inside.delete(pid);
+        if (!p.alive || Math.abs(p.x - b.x) >= OVERLAP || Math.abs(p.y - b.y) >= OVERLAP)
+          b.inside.delete(pid);
       }
     }
     this.explode(now, ev);
@@ -273,7 +342,8 @@ export class Arena {
     let s = this.speedOf(p) * dt;
     p.moving = false;
     for (let guard = 0; guard < 4 && s > 1e-9; guard++) {
-      const cx = Math.round(p.x), cy = Math.round(p.y);
+      const cx = Math.round(p.x),
+        cy = Math.round(p.y);
       const atRest = near(p.x, cx, 1e-6) && near(p.y, cy, 1e-6);
       if (atRest) {
         p.x = cx;
@@ -302,7 +372,8 @@ export class Arena {
       const to = d > 0 ? Math.floor(a + 1e-9) + 1 : Math.ceil(a - 1e-9) - 1;
       const from = to - d;
       const back = want[0] && want[0][0] === -dx && want[0][1] === -dy;
-      const tx = horiz ? to : Math.round(p.x), ty = horiz ? Math.round(p.y) : to;
+      const tx = horiz ? to : Math.round(p.x),
+        ty = horiz ? Math.round(p.y) : to;
       // turn back: on request while still more on the old tile, or when the tile ahead got blocked
       if ((back && Math.abs(a - from) < 0.5) || !this.free(tx, ty, p)) {
         p.mdir = dirOf(-dx, -dy);
@@ -329,10 +400,12 @@ export class Arena {
 
   /** The directions a stick asks for, the stronger axis first (empty inside the dead zone). */
   wish(sx: number, sy: number): [number, number][] {
-    const ax = Math.abs(sx), ay = Math.abs(sy);
+    const ax = Math.abs(sx),
+      ay = Math.abs(sy);
     if (Math.max(ax, ay) < DEADZONE) return [];
     const tries: [number, number][] = ax >= ay ? [[Math.sign(sx), 0]] : [[0, Math.sign(sy)]];
-    if (Math.min(ax, ay) >= DEADZONE) tries.push(ax >= ay ? [0, Math.sign(sy)] : [Math.sign(sx), 0]);
+    if (Math.min(ax, ay) >= DEADZONE)
+      tries.push(ax >= ay ? [0, Math.sign(sy)] : [Math.sign(sx), 0]);
     return tries;
   }
 
@@ -349,13 +422,25 @@ export class Arena {
   // ------------------------------------------------------------------ bombs
 
   layBomb(p: Bomber, now: number) {
-    const tx = Math.round(p.x), ty = Math.round(p.y);
+    const tx = Math.round(p.x),
+      ty = Math.round(p.y);
     if (!walkable(this.tile(tx, ty)) || this.bombAt(tx, ty)) return;
     if (this.bombs.filter((b) => b.owner === p.pid).length >= p.kit.bombs) return;
-    const inside = new Set(this.players.filter((q) => q.alive && Math.abs(q.x - tx) < OVERLAP && Math.abs(q.y - ty) < OVERLAP).map((q) => q.pid));
+    const inside = new Set(
+      this.players
+        .filter((q) => q.alive && Math.abs(q.x - tx) < OVERLAP && Math.abs(q.y - ty) < OVERLAP)
+        .map((q) => q.pid),
+    );
     this.bombs.push({
-      id: ++this.bombId, owner: p.pid, x: tx, y: ty, range: p.curse === 'short' ? 1 : p.kit.range, pierce: p.kit.pierce,
-      explodeAt: now + FUSE_MS, inside, slide: -1,
+      id: ++this.bombId,
+      owner: p.pid,
+      x: tx,
+      y: ty,
+      range: p.curse === 'short' ? 1 : p.kit.range,
+      pierce: p.kit.pierce,
+      explodeAt: now + FUSE_MS,
+      inside,
+      slide: -1,
     });
   }
 
@@ -366,7 +451,8 @@ export class Arena {
   }
 
   kick(p: Bomber, dx: number, dy: number, _ev: ArenaEvent[]) {
-    const tx = Math.round(p.x), ty = Math.round(p.y);
+    const tx = Math.round(p.x),
+      ty = Math.round(p.y);
     // only when standing right in front of it
     if (Math.abs(p.x - tx) > 0.1 || Math.abs(p.y - ty) > 0.1) return;
     const b = this.bombAt(tx + dx, ty + dy);
@@ -378,8 +464,11 @@ export class Arena {
   /** A sliding bomb stops before walls, crates, other bombs and players. */
   blocksBomb(tx: number, ty: number, self: Bomb): boolean {
     if (!walkable(this.tile(tx, ty))) return true;
-    if (this.bombs.some((b) => b !== self && Math.round(b.x) === tx && Math.round(b.y) === ty)) return true;
-    return this.players.some((p) => p.alive && Math.abs(p.x - tx) < OVERLAP && Math.abs(p.y - ty) < OVERLAP);
+    if (this.bombs.some((b) => b !== self && Math.round(b.x) === tx && Math.round(b.y) === ty))
+      return true;
+    return this.players.some(
+      (p) => p.alive && Math.abs(p.x - tx) < OVERLAP && Math.abs(p.y - ty) < OVERLAP,
+    );
   }
 
   slideBombs(dt: number) {
@@ -388,7 +477,8 @@ export class Arena {
       const [dx, dy] = DIRS[b.slide];
       let s = KICK_SPEED * dt;
       while (s > 0) {
-        const tx = Math.round(b.x), ty = Math.round(b.y);
+        const tx = Math.round(b.x),
+          ty = Math.round(b.y);
         // distance to the middle of the tile in the direction of travel
         const ahead = dx ? (tx - b.x) * dx : (ty - b.y) * dy;
         if (ahead >= 0 && this.blocksBomb(tx + dx, ty + dy, b)) {
@@ -413,7 +503,9 @@ export class Arena {
   /** Bombs whose time has come go off – and every bomb a flame reaches, in the same step. */
   explode(now: number, ev: ArenaEvent[]) {
     // due, or in a flame that still burns (a bomb kicked into it)
-    const queue = this.bombs.filter((b) => b.explodeAt <= now || this.flames.has(this.idx(Math.round(b.x), Math.round(b.y))));
+    const queue = this.bombs.filter(
+      (b) => b.explodeAt <= now || this.flames.has(this.idx(Math.round(b.x), Math.round(b.y))),
+    );
     if (!queue.length) return;
     /** chains: the bomb that started it → how many went off */
     const root = new Map<Bomb, Bomb>();
@@ -428,14 +520,16 @@ export class Arena {
       this.bombs.splice(this.bombs.indexOf(b), 1);
       const r = root.get(b)!;
       count.set(r, (count.get(r) || 0) + 1);
-      const tx = Math.round(b.x), ty = Math.round(b.y);
+      const tx = Math.round(b.x),
+        ty = Math.round(b.y);
       const owner = this.byPid.get(b.owner);
       const stop = (i: number): FlameStop => {
         const code = this.tiles[i];
         if (code === PILLAR) return 'stop';
         if (code === CRATE) return b.pierce && !this.burning.has(i) ? 'pass' : 'hit';
         if (itemOf(code)) return 'hit';
-        const x = i % this.w, y = (i - x) / this.w;
+        const x = i % this.w,
+          y = (i - x) / this.w;
         return this.bombAt(x, y) ? 'hit' : 'pass';
       };
       for (const [i, shape] of cross(this.w, this.h, tx, ty, b.range, stop)) {
@@ -444,14 +538,21 @@ export class Arena {
           this.burning.set(i, this.drop());
           if (owner) owner.crates++;
         } else if (itemOf(code)) this.setTile(i, FLOOR);
-        const x = i % this.w, y = (i - x) / this.w;
-        const other = this.bombs.find((o) => o !== b && Math.round(o.x) === x && Math.round(o.y) === y);
+        const x = i % this.w,
+          y = (i - x) / this.w;
+        const other = this.bombs.find(
+          (o) => o !== b && Math.round(o.x) === x && Math.round(o.y) === y,
+        );
         if (other && !root.has(other)) {
           root.set(other, r);
           queue.push(other);
         }
         const f = this.flames.get(i);
-        this.flames.set(i, { until: now + FLAME_MS, shape: (f && f.until > now ? f.shape : 0) | shape, owner: b.owner });
+        this.flames.set(i, {
+          until: now + FLAME_MS,
+          shape: (f && f.until > now ? f.shape : 0) | shape,
+          owner: b.owner,
+        });
       }
       ev.push({ e: 'boom', x: tx, y: ty, owner: b.owner, n: 1 });
     }
@@ -527,7 +628,8 @@ export class Arena {
   pickups(now: number, ev: ArenaEvent[]) {
     for (const p of this.players) {
       if (!p.alive) continue;
-      const tx = Math.round(p.x), ty = Math.round(p.y);
+      const tx = Math.round(p.x),
+        ty = Math.round(p.y);
       const i = this.idx(tx, ty);
       const kind = itemOf(this.tiles[i]);
       if (!kind) continue;
@@ -548,11 +650,15 @@ export class Arena {
 
   /** A ghost drops its one gift: a random item (sometimes a mystery) on a free floor tile. */
   gift(p: Bomber, ev: ArenaEvent[]) {
-    const tx = Math.round(p.x), ty = Math.round(p.y);
+    const tx = Math.round(p.x),
+      ty = Math.round(p.y);
     const i = this.idx(tx, ty);
     if (this.tiles[i] !== FLOOR || this.bombAt(tx, ty) || this.flames.has(i)) return;
     const pool = this.items.length ? this.items : (['mystery'] as ItemKind[]);
-    const kind = this.rnd() < 0.3 && pool.includes('mystery') ? 'mystery' : pool[Math.floor(this.rnd() * pool.length)];
+    const kind =
+      this.rnd() < 0.3 && pool.includes('mystery')
+        ? 'mystery'
+        : pool[Math.floor(this.rnd() * pool.length)];
     this.setTile(i, itemCode(kind));
     p.gift = false;
     ev.push({ e: 'gift', pid: p.pid, x: tx, y: ty });
@@ -569,12 +675,15 @@ export class Arena {
     const due = Math.floor((now - this.suddenAt) / this.wallEvery) + 1;
     while (this.wallIdx < Math.min(due, this.wall.length)) {
       const i = this.wall[this.wallIdx++];
-      const x = i % this.w, y = (i - x) / this.w;
+      const x = i % this.w,
+        y = (i - x) / this.w;
       this.setTile(i, PILLAR);
       this.flames.delete(i);
       this.burning.delete(i);
       this.bombs = this.bombs.filter((b) => Math.round(b.x) !== x || Math.round(b.y) !== y);
-      for (const p of this.players) if (p.alive && Math.round(p.x) === x && Math.round(p.y) === y) this.out(p, null, 'wall', ev);
+      for (const p of this.players)
+        if (p.alive && Math.round(p.x) === x && Math.round(p.y) === y)
+          this.out(p, null, 'wall', ev);
     }
   }
 
@@ -588,7 +697,8 @@ export class Arena {
     this.over = true;
     let winners: Bomber[] = alive;
     // a team wins together, also its members who are out
-    if (alive.length && alive[0].team !== null && sides.size === 1) winners = this.players.filter((p) => p.team === alive[0].team);
+    if (alive.length && alive[0].team !== null && sides.size === 1)
+      winners = this.players.filter((p) => p.team === alive[0].team);
     // everybody out in the same step: they share the win
     if (!alive.length && this.players.length) {
       const last = Math.max(...this.players.map((p) => p.outTick));
@@ -602,7 +712,9 @@ export class Arena {
   placeOf(p: Bomber, winners: Bomber[]): number {
     if (winners.includes(p)) return 1;
     // 1 + everybody who lasted longer (still in it, a winner, or out in a later step)
-    const better = this.players.filter((q) => q !== p && (winners.includes(q) || q.alive || q.outTick > p.outTick)).length;
+    const better = this.players.filter(
+      (q) => q !== p && (winners.includes(q) || q.alive || q.outTick > p.outTick),
+    ).length;
     return 1 + better;
   }
 
@@ -631,7 +743,13 @@ export class Arena {
   }
 
   bombRows(now: number): BombRow[] {
-    return this.bombs.map((b) => [b.id, Math.round(b.x * 100), Math.round(b.y * 100), b.range, Math.max(0, Math.round((b.explodeAt - now) / 100))]);
+    return this.bombs.map((b) => [
+      b.id,
+      Math.round(b.x * 100),
+      Math.round(b.y * 100),
+      b.range,
+      Math.max(0, Math.round((b.explodeAt - now) / 100)),
+    ]);
   }
 
   flameRows(): FlameRow[] {
@@ -641,7 +759,13 @@ export class Arena {
   /** The tick for the TV or the phones (each has its own buffer of changed tiles). */
   tick(now: number, forPhone: boolean, full: boolean): ArenaTick {
     const d = forPhone ? this.diffPhone : this.diffHost;
-    const t: ArenaTick = { a: this.id, p: this.rows(now), b: this.bombRows(now), f: this.flameRows(), d: d.splice(0) };
+    const t: ArenaTick = {
+      a: this.id,
+      p: this.rows(now),
+      b: this.bombRows(now),
+      f: this.flameRows(),
+      d: d.splice(0),
+    };
     if (full) t.full = encodeTiles(this.tiles);
     return t;
   }

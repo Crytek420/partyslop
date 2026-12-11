@@ -9,15 +9,30 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ImuSample, RawSample } from '../../shared/bowling-swing.ts';
 
-const FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'bowling-imu-2026-11-30.json.gz');
+const FILE = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  'bowling-imu-2026-11-30.json.gz',
+);
 
-interface Row { sensor: string; seconds_elapsed?: string; x?: string; y?: string; z?: string }
+interface Row {
+  sensor: string;
+  seconds_elapsed?: string;
+  x?: string;
+  y?: string;
+  z?: string;
+}
 
 export function loadSamples(): ImuSample[] {
   const rows: Row[] = JSON.parse(zlib.gunzipSync(fs.readFileSync(FILE)).toString('utf8'));
-  const series = (name: string) => rows.filter((r) => r.sensor === name).map((r) => ({
-    t: Number(r.seconds_elapsed) * 1000, x: Number(r.x), y: Number(r.y), z: Number(r.z),
-  }));
+  const series = (name: string) =>
+    rows
+      .filter((r) => r.sensor === name)
+      .map((r) => ({
+        t: Number(r.seconds_elapsed) * 1000,
+        x: Number(r.x),
+        y: Number(r.y),
+        z: Number(r.z),
+      }));
   const gyro = series('Gyroscope');
   const acc = series('TotalAcceleration');
   let j = 0;
@@ -42,24 +57,37 @@ export function loadTraining(file: string) {
     label: { dir?: string; timing?: string } | null;
     swing: { angle: number; method?: string };
     device?: { ua?: string };
-    recording: { v?: number; order?: string; samples: number[][]; events: { t: number; e: string }[] };
+    recording: {
+      v?: number;
+      order?: string;
+      samples: number[][];
+      events: { t: number; e: string }[];
+    };
   }[];
-  return all.sort((a, b) => (a.at < b.at ? -1 : 1)).map((r) => ({
-    target: r.target,
-    label: r.label,
-    swing: r.swing,
-    ua: r.device?.ua || '',
-    events: r.recording.events,
-    release: r.recording.events.find((e) => e.e === 'release')?.t ?? null,
-    // v1 stored the rotation in the spec order (gx = beta, gy = gamma, gz = alpha), v2 as reported
-    raw: r.recording.samples.map(([t, a, b, c, ax, ay, az]): RawSample => (r.recording.v === 2
-      ? { t, alpha: a, beta: b, gamma: c, ax, ay, az }
-      : { t, alpha: c, beta: a, gamma: b, ax, ay, az })),
-  }));
+  return all
+    .sort((a, b) => (a.at < b.at ? -1 : 1))
+    .map((r) => ({
+      target: r.target,
+      label: r.label,
+      swing: r.swing,
+      ua: r.device?.ua || '',
+      events: r.recording.events,
+      release: r.recording.events.find((e) => e.e === 'release')?.t ?? null,
+      // v1 stored the rotation in the spec order (gx = beta, gy = gamma, gz = alpha), v2 as reported
+      raw: r.recording.samples.map(
+        ([t, a, b, c, ax, ay, az]): RawSample =>
+          r.recording.v === 2
+            ? { t, alpha: a, beta: b, gamma: c, ax, ay, az }
+            : { t, alpha: c, beta: a, gamma: b, ax, ay, az },
+      ),
+    }));
 }
 
 /** The training throws of 2026-12-01 (Chrome on Android 10, one player, recorded with the spec axis order). */
-export const TRAINING_2026_12_01 = path.join(path.dirname(FILE), 'bowling-training-2026-12-01.json.gz');
+export const TRAINING_2026_12_01 = path.join(
+  path.dirname(FILE),
+  'bowling-training-2026-12-01.json.gz',
+);
 
 /**
  * The swings in the recording: press = the phone is still and upright (touch), then backswing,

@@ -56,7 +56,12 @@ export function pcmToWav(pcm: Buffer, rate = RATE): Buffer {
 
 /** Duration of a PCM WAV (0 if it isn't one). */
 export function wavDurationMs(buf: Buffer): number {
-  if (buf.length < 44 || buf.toString('latin1', 0, 4) !== 'RIFF' || buf.toString('latin1', 8, 12) !== 'WAVE') return 0;
+  if (
+    buf.length < 44 ||
+    buf.toString('latin1', 0, 4) !== 'RIFF' ||
+    buf.toString('latin1', 8, 12) !== 'WAVE'
+  )
+    return 0;
   const byteRate = buf.readUInt32LE(28);
   return byteRate ? Math.round(((buf.length - 44) / byteRate) * 1000) : 0;
 }
@@ -68,12 +73,20 @@ export function wavDurationMs(buf: Buffer): number {
  * that isn't in the line fails it (the rap voice shouted "Reimt!" after the punchlines).
  */
 export function readVerbatim(line: string, transcript: string, banned?: RegExp): boolean {
-  const words = (s: string) => norm(s).split(' ').filter((w) => w.length >= 3 && !/\d/.test(w));
+  const words = (s: string) =>
+    norm(s)
+      .split(' ')
+      .filter((w) => w.length >= 3 && !/\d/.test(w));
   const want = words(line);
   const got = words(transcript);
   if (banned) {
     const own = new Set(norm(line).split(' '));
-    if (norm(transcript).split(' ').some((w) => w && !own.has(w) && banned.test(w))) return false;
+    if (
+      norm(transcript)
+        .split(' ')
+        .some((w) => w && !own.has(w) && banned.test(w))
+    )
+      return false;
   }
   if (!want.length) return true;
   if (!got.length) return false;
@@ -91,7 +104,8 @@ export class RealtimeTts implements Tts {
 
   speak(text: string, voice: string, instructions: string, opts: SpeakOpts = {}): Promise<Buffer> {
     const { key, model, timeoutMs } = this.opts;
-    const url = this.opts.url || `wss://api.openai.com/v1/realtime?model=${encodeURIComponent(model)}`;
+    const url =
+      this.opts.url || `wss://api.openai.com/v1/realtime?model=${encodeURIComponent(model)}`;
     return new Promise<Buffer>((resolve, reject) => {
       const ws = new WebSocket(url, { headers: { authorization: `Bearer ${key}` } });
       const pcm: Buffer[] = [];
@@ -109,7 +123,10 @@ export class RealtimeTts implements Tts {
         if (err) reject(err);
         else resolve(wav!);
       };
-      const timer = setTimeout(() => finish(new Error(`Realtime: keine Antwort nach ${timeoutMs} ms`)), timeoutMs);
+      const timer = setTimeout(
+        () => finish(new Error(`Realtime: keine Antwort nach ${timeoutMs} ms`)),
+        timeoutMs,
+      );
       const send = (ev: unknown) => ws.send(JSON.stringify(ev));
       ws.on('open', () => {
         send({
@@ -121,11 +138,25 @@ export class RealtimeTts implements Tts {
             instructions: readerInstructions(instructions),
           },
         });
-        send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text }] } });
-        send({ type: 'response.create', response: { output_modalities: ['audio'], instructions: readerInstructions(instructions) } });
+        send({
+          type: 'conversation.item.create',
+          item: { type: 'message', role: 'user', content: [{ type: 'input_text', text }] },
+        });
+        send({
+          type: 'response.create',
+          response: {
+            output_modalities: ['audio'],
+            instructions: readerInstructions(instructions),
+          },
+        });
       });
       ws.on('message', (data) => {
-        let ev: { type?: string; delta?: string; error?: { message?: string }; response?: { status?: string; status_details?: unknown } };
+        let ev: {
+          type?: string;
+          delta?: string;
+          error?: { message?: string };
+          response?: { status?: string; status_details?: unknown };
+        };
         try {
           ev = JSON.parse(String(data));
         } catch {
@@ -143,17 +174,27 @@ export class RealtimeTts implements Tts {
             break;
           case 'response.done': {
             const status = ev.response?.status;
-            if (status && status !== 'completed') return finish(new Error(`Realtime: Antwort ${status} ${JSON.stringify(ev.response?.status_details ?? '')}`.trim()));
+            if (status && status !== 'completed')
+              return finish(
+                new Error(
+                  `Realtime: Antwort ${status} ${JSON.stringify(ev.response?.status_details ?? '')}`.trim(),
+                ),
+              );
             const audio = Buffer.concat(pcm);
             if (!audio.length) return finish(new Error('Realtime: keine Audiodaten'));
-            if (!readVerbatim(text, transcript, opts.banned)) return finish(new Error(`Realtime: hat nicht vorgelesen („${transcript.slice(0, 80)}“)`));
+            if (!readVerbatim(text, transcript, opts.banned))
+              return finish(
+                new Error(`Realtime: hat nicht vorgelesen („${transcript.slice(0, 80)}“)`),
+              );
             finish(null, pcmToWav(audio));
             break;
           }
           default:
         }
       });
-      ws.on('unexpected-response', (_req, res) => finish(new Error(`Realtime: HTTP ${res.statusCode}`)));
+      ws.on('unexpected-response', (_req, res) =>
+        finish(new Error(`Realtime: HTTP ${res.statusCode}`)),
+      );
       ws.on('error', (e) => finish(e));
       ws.on('close', () => finish(new Error('Realtime: Verbindung geschlossen')));
     });

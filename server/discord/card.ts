@@ -31,7 +31,14 @@ export interface LobbySnapshot {
   host: string | null;
   createdAt: number;
   /** the running game, or the one selected in the lobby */
-  game: { id: string; icon: string; name: string; tagline: string; minPlayers: number; maxPlayers: number };
+  game: {
+    id: string;
+    icon: string;
+    name: string;
+    tagline: string;
+    minPlayers: number;
+    maxPlayers: number;
+  };
   players: SnapPlayer[];
 }
 
@@ -51,7 +58,12 @@ const CONTAINER = 17;
 const LINK = 5;
 
 /** accent stripe of the card by phase (colors of the pixel UI) */
-const ACCENT: Record<Phase, number> = { lobby: 0x38b764, game: 0xffcd75, podium: 0xb55088, stats: 0xb55088 };
+const ACCENT: Record<Phase, number> = {
+  lobby: 0x38b764,
+  game: 0xffcd75,
+  podium: 0xb55088,
+  stats: 0xb55088,
+};
 
 /** Escapes Discord markdown in player names. */
 export function escapeMd(s: string): string {
@@ -60,7 +72,9 @@ export function escapeMd(s: string): string {
 
 /** The part of a snapshot the roster image is made of (re-rendered only when this changes). */
 export function rosterKey(players: SnapPlayer[]): string {
-  return JSON.stringify(players.map((p) => [p.id, p.name, p.color, p.avatarV, p.online, p.playing, p.watching, p.bot]));
+  return JSON.stringify(
+    players.map((p) => [p.id, p.name, p.color, p.avatarV, p.online, p.playing, p.watching, p.bot]),
+  );
 }
 
 export function joinLink(snap: LobbySnapshot): string {
@@ -104,23 +118,40 @@ export function buildCard(snap: LobbySnapshot, t: Translate): Card {
   const players = cardPlayers(snap);
   const active = players.filter((p) => !p.watching);
   const watchers = players.filter((p) => p.watching);
-  const range = g.minPlayers === g.maxPlayers ? String(g.minPlayers) : `${g.minPlayers}–${g.maxPlayers}`;
-  const gameLine = snap.phase === 'lobby'
-    ? `${g.icon} ${t('discord.selected', { game: `**${g.name}**` })}\n-# ${g.tagline} · ${t('discord.range', { range })}`
-    : snap.phase === 'game'
-      ? `▶️ ${t('discord.running', { game: `${g.icon} **${g.name}**` })}`
-      : `🏆 ${t('discord.podium', { game: `${g.icon} **${g.name}**` })}`;
+  const range =
+    g.minPlayers === g.maxPlayers ? String(g.minPlayers) : `${g.minPlayers}–${g.maxPlayers}`;
+  const gameLine =
+    snap.phase === 'lobby'
+      ? `${g.icon} ${t('discord.selected', { game: `**${g.name}**` })}\n-# ${g.tagline} · ${t('discord.range', { range })}`
+      : snap.phase === 'game'
+        ? `▶️ ${t('discord.running', { game: `${g.icon} **${g.name}**` })}`
+        : `🏆 ${t('discord.podium', { game: `${g.icon} **${g.name}**` })}`;
 
   const inner: unknown[] = [
-    { type: TEXT, content: `## 🎮 ${t('discord.title', { code: snap.code })}${snap.host ? `\n⭐ ${t('discord.host', { name: `**${escapeMd(snap.host)}**` })}` : ''}` },
+    {
+      type: TEXT,
+      content: `## 🎮 ${t('discord.title', { code: snap.code })}${snap.host ? `\n⭐ ${t('discord.host', { name: `**${escapeMd(snap.host)}**` })}` : ''}`,
+    },
     { type: TEXT, content: gameLine },
     { type: SEPARATOR, divider: true, spacing: 1 },
   ];
   const roster = players.length > 0;
   if (roster) {
-    inner.push({ type: MEDIA_GALLERY, items: [{ media: { url: `attachment://${ROSTER_FILE}` }, description: players.map((p) => p.name).join(', ').slice(0, 1000) }] });
+    inner.push({
+      type: MEDIA_GALLERY,
+      items: [
+        {
+          media: { url: `attachment://${ROSTER_FILE}` },
+          description: players
+            .map((p) => p.name)
+            .join(', ')
+            .slice(0, 1000),
+        },
+      ],
+    });
     let list = `**${t('discord.players', { n: active.length })}:** ${active.map(playerLine).join(', ') || '–'}`;
-    if (watchers.length) list += `\n👀 **${t('discord.watchers', { n: watchers.length })}:** ${watchers.map(playerLine).join(', ')}`;
+    if (watchers.length)
+      list += `\n👀 **${t('discord.watchers', { n: watchers.length })}:** ${watchers.map(playerLine).join(', ')}`;
     inner.push({ type: TEXT, content: list.slice(0, 3000) });
   } else {
     inner.push({ type: TEXT, content: t('discord.empty') });
@@ -128,15 +159,36 @@ export function buildCard(snap: LobbySnapshot, t: Translate): Card {
   inner.push(
     { type: SEPARATOR, divider: true, spacing: 1 },
     validLink(joinLink(snap))
-      ? { type: ACTION_ROW, components: [
-        { type: BUTTON, style: LINK, label: t(snap.phase === 'lobby' ? 'discord.join' : 'discord.joinRunning'), emoji: { name: '🎮' }, url: joinLink(snap) },
-        { type: BUTTON, style: LINK, label: t('discord.watch'), emoji: { name: '📺' }, url: tvLink(snap) },
-      ] }
+      ? {
+          type: ACTION_ROW,
+          components: [
+            {
+              type: BUTTON,
+              style: LINK,
+              label: t(snap.phase === 'lobby' ? 'discord.join' : 'discord.joinRunning'),
+              emoji: { name: '🎮' },
+              url: joinLink(snap),
+            },
+            {
+              type: BUTTON,
+              style: LINK,
+              label: t('discord.watch'),
+              emoji: { name: '📺' },
+              url: tvLink(snap),
+            },
+          ],
+        }
       : { type: TEXT, content: t('discord.noLink', { code: snap.code }) },
-    { type: TEXT, content: `-# ${t('discord.footer', { code: snap.code, since: `<t:${Math.floor(snap.createdAt / 1000)}:R>` })}` },
+    {
+      type: TEXT,
+      content: `-# ${t('discord.footer', { code: snap.code, since: `<t:${Math.floor(snap.createdAt / 1000)}:R>` })}`,
+    },
   );
   const components = [{ type: CONTAINER, accent_color: ACCENT[snap.phase], components: inner }];
-  const hash = createHash('sha1').update(JSON.stringify(components)).update(roster ? rosterKey(players) : '').digest('hex');
+  const hash = createHash('sha1')
+    .update(JSON.stringify(components))
+    .update(roster ? rosterKey(players) : '')
+    .digest('hex');
   return { components, flags: IS_COMPONENTS_V2, hash, roster };
 }
 

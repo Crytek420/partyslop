@@ -36,10 +36,35 @@ export interface TextEntry {
   setDeadline(at: number | null | undefined): void;
 }
 
-export function textEntry({ placeholder = '', max = 60, multiline = false, sendLabel = 'OK', onSubmit, vibrate = () => {}, autocapitalize = 'sentences', keepAfterSend = false, deadline = null }: TextEntryOptions = {}): TextEntry {
+export function textEntry({
+  placeholder = '',
+  max = 60,
+  multiline = false,
+  sendLabel = 'OK',
+  onSubmit,
+  vibrate = () => {},
+  autocapitalize = 'sentences',
+  keepAfterSend = false,
+  deadline = null,
+}: TextEntryOptions = {}): TextEntry {
   const input: HTMLInputElement | HTMLTextAreaElement = multiline
-    ? h('textarea.input', { placeholder, maxlength: String(max), rows: '2', autocomplete: 'off', spellcheck: 'true', autocapitalize, enterkeyhint: 'send' })
-    : h('input.input', { placeholder, maxlength: String(max), autocomplete: 'off', spellcheck: 'false', autocapitalize, enterkeyhint: 'send' });
+    ? h('textarea.input', {
+        placeholder,
+        maxlength: String(max),
+        rows: '2',
+        autocomplete: 'off',
+        spellcheck: 'true',
+        autocapitalize,
+        enterkeyhint: 'send',
+      })
+    : h('input.input', {
+        placeholder,
+        maxlength: String(max),
+        autocomplete: 'off',
+        spellcheck: 'false',
+        autocapitalize,
+        enterkeyhint: 'send',
+      });
   const btn = h('button.btn.yellow', { type: 'submit' }, sendLabel);
   const count = h('div.te-count');
   const err = h('div.te-err');
@@ -63,7 +88,10 @@ export function textEntry({ placeholder = '', max = 60, multiline = false, sendL
   };
   form.addEventListener('submit', submit);
   input.addEventListener('input', update);
-  if (multiline) input.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter' && !(e as KeyboardEvent).shiftKey) submit(e); });
+  if (multiline)
+    input.addEventListener('keydown', (e) => {
+      if ((e as KeyboardEvent).key === 'Enter' && !(e as KeyboardEvent).shiftKey) submit(e);
+    });
   update();
   // the time is up: send what is there (only while the field is on screen – a paused or finished
   // game unmounts it)
@@ -72,10 +100,13 @@ export function textEntry({ placeholder = '', max = 60, multiline = false, sendL
     clearTimeout(timer);
     timer = undefined;
     if (!at) return;
-    timer = setTimeout(() => {
-      timer = undefined;
-      if (form.isConnected && input.value.trim()) submit();
-    }, Math.max(0, at - serverNow() - DEADLINE_LEAD));
+    timer = setTimeout(
+      () => {
+        timer = undefined;
+        if (form.isConnected && input.value.trim()) submit();
+      },
+      Math.max(0, at - serverNow() - DEADLINE_LEAD),
+    );
   };
   setDeadline(deadline);
   return {
@@ -83,9 +114,17 @@ export function textEntry({ placeholder = '', max = 60, multiline = false, sendL
     input,
     focus: () => setTimeout(() => input.focus(), 60),
     value: () => input.value,
-    set(v: string) { input.value = v; update(); },
-    setError(msg: string | null | undefined) { err.textContent = msg || ''; },
-    setDisabled(d: boolean) { input.disabled = d; update(); },
+    set(v: string) {
+      input.value = v;
+      update();
+    },
+    setError(msg: string | null | undefined) {
+      err.textContent = msg || '';
+    },
+    setDisabled(d: boolean) {
+      input.disabled = d;
+      update();
+    },
     setDeadline,
   };
 }

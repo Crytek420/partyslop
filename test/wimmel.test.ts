@@ -6,7 +6,15 @@ import path from 'node:path';
 import { startServer, setupTable, schemaOf } from './helpers.ts';
 import { generateScene, hitsWanted, MAP_IDS, SCENE_W, SCENE_H } from '../shared/wimmel/scene.ts';
 import { personSprite, signature, FOOT_X, FOOT_Y } from '../shared/wimmel/people.ts';
-import { findPoints, MAX_POINTS, MIN_POINTS, FIRST_BONUS, MAX_MISSES, FREEZE_MS, HIT_MARGIN } from '../shared/games/wimmel.ts';
+import {
+  findPoints,
+  MAX_POINTS,
+  MIN_POINTS,
+  FIRST_BONUS,
+  MAX_MISSES,
+  FREEZE_MS,
+  HIT_MARGIN,
+} from '../shared/games/wimmel.ts';
 import wimmel from '../server/games/wimmel/index.ts';
 
 test('wimmel scenes: deterministic, one wanted person, never covered', () => {
@@ -15,24 +23,54 @@ test('wimmel scenes: deterministic, one wanted person, never covered', () => {
       const a = generateScene(map, 1234, difficulty);
       const b = generateScene(map, 1234, difficulty);
       assert.deepEqual(a.wanted, b.wanted, `${map}: same seed, same wanted person`);
-      assert.ok(Buffer.from(a.raster.data).equals(Buffer.from(b.raster.data)), `${map}: same seed, same picture`);
-      assert.ok(a.people > (difficulty === 'easy' ? 60 : 150), `${map} ${difficulty}: crowded (${a.people})`);
+      assert.ok(
+        Buffer.from(a.raster.data).equals(Buffer.from(b.raster.data)),
+        `${map}: same seed, same picture`,
+      );
+      assert.ok(
+        a.people > (difficulty === 'easy' ? 60 : 150),
+        `${map} ${difficulty}: crowded (${a.people})`,
+      );
       const w = a.wanted;
-      assert.ok(w.box.x >= 0 && w.box.y >= 0 && w.box.x + w.box.w <= SCENE_W && w.box.y + w.box.h <= SCENE_H, `${map}: inside the picture`);
+      assert.ok(
+        w.box.x >= 0 &&
+          w.box.y >= 0 &&
+          w.box.x + w.box.w <= SCENE_W &&
+          w.box.y + w.box.h <= SCENE_H,
+        `${map}: inside the picture`,
+      );
       // the standing/plain poses are drawn untouched: every opaque sprite pixel is in the picture
-      if (['stand', 'walk', 'wave', 'cheer', 'dance', 'disco', 'hips', 'point', 'phone', 'jump'].includes(w.pose)) {
+      if (
+        [
+          'stand',
+          'walk',
+          'wave',
+          'cheer',
+          'dance',
+          'disco',
+          'hips',
+          'point',
+          'phone',
+          'jump',
+        ].includes(w.pose)
+      ) {
         const s = personSprite(w.look, w.pose);
         let checked = 0;
-        for (let y = 0; y < s.h - 1; y++) for (let x = 0; x < s.w; x++) {
-          const i = (y * s.w + x) * 4;
-          if (s.data[i + 3] < 255) continue;
-          const sx = w.flip ? s.w - 1 - x : x;
-          const px = w.x - FOOT_X + sx;
-          const py = w.y - FOOT_Y + y;
-          const j = (py * SCENE_W + px) * 4;
-          assert.deepEqual([...a.raster.data.subarray(j, j + 3)], [...s.data.subarray(i, i + 3)], `${map}: wanted pixel (${x},${y}) covered`);
-          checked++;
-        }
+        for (let y = 0; y < s.h - 1; y++)
+          for (let x = 0; x < s.w; x++) {
+            const i = (y * s.w + x) * 4;
+            if (s.data[i + 3] < 255) continue;
+            const sx = w.flip ? s.w - 1 - x : x;
+            const px = w.x - FOOT_X + sx;
+            const py = w.y - FOOT_Y + y;
+            const j = (py * SCENE_W + px) * 4;
+            assert.deepEqual(
+              [...a.raster.data.subarray(j, j + 3)],
+              [...s.data.subarray(i, i + 3)],
+              `${map}: wanted pixel (${x},${y}) covered`,
+            );
+            checked++;
+          }
         assert.ok(checked > 40);
       }
     }
@@ -40,7 +78,10 @@ test('wimmel scenes: deterministic, one wanted person, never covered', () => {
   // different seeds → different places and people
   const s1 = generateScene('village', 1);
   const s2 = generateScene('village', 2);
-  assert.notDeepEqual([s1.wanted.x, s1.wanted.y, signature(s1.wanted.look, 'stand')], [s2.wanted.x, s2.wanted.y, signature(s2.wanted.look, 'stand')]);
+  assert.notDeepEqual(
+    [s1.wanted.x, s1.wanted.y, signature(s1.wanted.look, 'stand')],
+    [s2.wanted.x, s2.wanted.y, signature(s2.wanted.look, 'stand')],
+  );
 });
 
 test('wimmel: hit test and points', () => {
@@ -57,19 +98,53 @@ test('wimmel: hit test and points', () => {
 
 function fakeGame(pids: string[]) {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wimmel-'));
-  const log = { host: [] as any[], players: new Map<string, any>(), events: [] as any[], unlocked: [] as [string, string][], finished: null as any };
-  const ctx: any = {
-    gameId: 'wimmel', t: (k: string) => k, config: { dataDir }, disposed: false,
-    participants: () => pids, isOnline: () => true, onlineParticipants: () => pids, profile: () => null,
-    host: (d: any) => log.host.push(d), player: (pid: string, d: any) => log.players.set(pid, d),
-    allPlayers: (fn: (pid: string) => any) => pids.forEach((p) => log.players.set(p, fn(p))),
-    hostEvent: (d: any) => log.events.push(d), playerEvent() {}, broadcastEvent() {},
-    audienceMembers: () => [], isAudience: () => false, audience() {}, teams: () => [], teamOf: () => null,
-    timer: () => () => {}, // recorded, never run: the test drives the game
-    unlock: (pid: string, id: string) => log.unlocked.push([pid, id]), stat() {}, getStat: () => 0, data: () => ({}), content: () => ({}), save() {},
-    moderate() {}, canSpeak: () => false, speak: async () => null, finish: (r: any) => (log.finished = r), dispose() {},
+  const log = {
+    host: [] as any[],
+    players: new Map<string, any>(),
+    events: [] as any[],
+    unlocked: [] as [string, string][],
+    finished: null as any,
   };
-  const g: any = wimmel.create(ctx, { rounds: 2, searchTime: 60, difficulty: 'easy', maps: ['farm'], hints: true } as any);
+  const ctx: any = {
+    gameId: 'wimmel',
+    t: (k: string) => k,
+    config: { dataDir },
+    disposed: false,
+    participants: () => pids,
+    isOnline: () => true,
+    onlineParticipants: () => pids,
+    profile: () => null,
+    host: (d: any) => log.host.push(d),
+    player: (pid: string, d: any) => log.players.set(pid, d),
+    allPlayers: (fn: (pid: string) => any) => pids.forEach((p) => log.players.set(p, fn(p))),
+    hostEvent: (d: any) => log.events.push(d),
+    playerEvent() {},
+    broadcastEvent() {},
+    audienceMembers: () => [],
+    isAudience: () => false,
+    audience() {},
+    teams: () => [],
+    teamOf: () => null,
+    timer: () => () => {}, // recorded, never run: the test drives the game
+    unlock: (pid: string, id: string) => log.unlocked.push([pid, id]),
+    stat() {},
+    getStat: () => 0,
+    data: () => ({}),
+    content: () => ({}),
+    save() {},
+    moderate() {},
+    canSpeak: () => false,
+    speak: async () => null,
+    finish: (r: any) => (log.finished = r),
+    dispose() {},
+  };
+  const g: any = wimmel.create(ctx, {
+    rounds: 2,
+    searchTime: 60,
+    difficulty: 'easy',
+    maps: ['farm'],
+    hints: true,
+  } as any);
   return { g, log, dataDir };
 }
 
@@ -84,7 +159,7 @@ test('wimmel rules: lock in, misses freeze, out after three, first bonus', async
     g.search();
     const b = g.scene.wanted.box;
     const hit = { a: 'lock', x: (b.x + b.w / 2) / SCENE_W, y: (b.y + b.h / 2) / SCENE_H };
-    const miss = { a: 'lock', x: (b.x + 200) / SCENE_W % 1, y: 0.02 };
+    const miss = { a: 'lock', x: ((b.x + 200) / SCENE_W) % 1, y: 0.02 };
 
     g.onPlayer('B', miss);
     let vb = log.players.get('B');
@@ -114,21 +189,32 @@ test('wimmel rules: lock in, misses freeze, out after three, first bonus', async
     g.onPlayer('B', hit);
     const fb = log.players.get('B').found;
     assert.ok(fb.place === 2 && fb.points <= MAX_POINTS, 'no bonus for the second');
-    assert.deepEqual(log.events.filter((e) => e.e === 'found').map((e) => e.pid), ['A', 'B']);
+    assert.deepEqual(
+      log.events.filter((e) => e.e === 'found').map((e) => e.pid),
+      ['A', 'B'],
+    );
 
     g.giveHint(g.round, 0.2);
     // everybody done → reveal comes by timer; call it
     g.reveal();
     const rv = log.host.at(-1);
     assert.equal(rv.screen, 'reveal');
-    assert.deepEqual(rv.results.map((r: any) => r.pid), ['A', 'B', 'C']);
+    assert.deepEqual(
+      rv.results.map((r: any) => r.pid),
+      ['A', 'B', 'C'],
+    );
     assert.equal(rv.results[2].points, 0);
     assert.ok(log.unlocked.some(([p, id]) => p === 'C' && id === 'blind'));
     assert.ok(log.unlocked.some(([p, id]) => p === 'A' && id === 'eagle'));
     assert.ok(g.hint, 'hint given');
-    const hx = g.hint.x, hy = g.hint.y;
+    const hx = g.hint.x,
+      hy = g.hint.y;
     const aspect = SCENE_W / SCENE_H;
-    assert.ok(Math.hypot(hx - (b.x + b.w / 2) / SCENE_W, (hy - (b.y + b.h / 2) / SCENE_H) / aspect) <= g.hint.r, 'the person is inside the hint circle');
+    assert.ok(
+      Math.hypot(hx - (b.x + b.w / 2) / SCENE_W, (hy - (b.y + b.h / 2) / SCENE_H) / aspect) <=
+        g.hint.r,
+      'the person is inside the hint circle',
+    );
   } finally {
     g.dispose?.();
     fs.rmSync(dataDir, { recursive: true, force: true });
@@ -136,14 +222,20 @@ test('wimmel rules: lock in, misses freeze, out after three, first bonus', async
 });
 
 let srv: any;
-before(async () => { srv = await startServer(); });
+before(async () => {
+  srv = await startServer();
+});
 after(() => srv?.stop());
 
 test('wimmel: game over the wire, picture served as PNG', { timeout: 30_000 }, async () => {
   const { host, phones } = await setupTable(srv, ['Wa', 'Wb']);
   const schema = await schemaOf(host, 'wimmel');
   assert.ok(schema.find((f: any) => f.key === 'maps').options.length >= 8);
-  host.send({ t: 'start', gameId: 'wimmel', settings: { rounds: 1, searchTime: 20, difficulty: 'easy', maps: ['beach'], hints: false } });
+  host.send({
+    t: 'start',
+    gameId: 'wimmel',
+    settings: { rounds: 1, searchTime: 20, difficulty: 'easy', maps: ['beach'], hints: false },
+  });
   await host.game('intro');
   host.send({ t: 'next' });
   const w = await host.game('wanted', () => true, 10_000);

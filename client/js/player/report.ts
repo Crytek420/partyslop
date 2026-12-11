@@ -20,7 +20,13 @@ const KINDS: { kind: ReportKind; icon: string }[] = [
   { kind: 'content', icon: '📝' },
 ];
 
-export function createReporter({ send, screen }: { send: (m: ReportRequest) => void; screen: () => string }): Reporter {
+export function createReporter({
+  send,
+  screen,
+}: {
+  send: (m: ReportRequest) => void;
+  screen: () => string;
+}): Reporter {
   let sheet: HTMLElement | null = null;
   const result = h('div.report-result');
 
@@ -34,23 +40,50 @@ export function createReporter({ send, screen }: { send: (m: ReportRequest) => v
     send({
       t: 'report',
       kind,
-      client: { screen: screen(), ua: navigator.userAgent, size: `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio}x` },
+      client: {
+        screen: screen(),
+        ua: navigator.userAgent,
+        size: `${window.innerWidth}×${window.innerHeight} @${window.devicePixelRatio}x`,
+      },
     });
   }
 
   function open() {
     close();
     clear(result);
-    const bg = h('div.sheet-bg', { onclick: (e) => { if (e.target === bg) close(); } },
-      h('div.panel.sheet',
+    const bg = h(
+      'div.sheet-bg',
+      {
+        onclick: (e) => {
+          if (e.target === bg) close();
+        },
+      },
+      h(
+        'div.panel.sheet',
         h('button.btn.ghost.small.sheet-close', { onclick: close }, '✕'),
-        h('div.sheet-body.report',
+        h(
+          'div.sheet-body.report',
           h('h2', emojiImg('🚩', 22), ` ${t('report.title')}`),
           h('div.muted', t('report.hint')),
-          h('div.col', KINDS.map(({ kind, icon }) => h('button.card.report-kind', { onclick: () => ask(kind) },
-            emojiImg(icon, 28),
-            h('div.grow', h('div.report-kind-name', t(`report.kinds.${kind}`)), h('div.muted', t(`report.kinds.${kind}Desc`)))))),
-          result)));
+          h(
+            'div.col',
+            KINDS.map(({ kind, icon }) =>
+              h(
+                'button.card.report-kind',
+                { onclick: () => ask(kind) },
+                emojiImg(icon, 28),
+                h(
+                  'div.grow',
+                  h('div.report-kind-name', t(`report.kinds.${kind}`)),
+                  h('div.muted', t(`report.kinds.${kind}Desc`)),
+                ),
+              ),
+            ),
+          ),
+          result,
+        ),
+      ),
+    );
     sheet = bg;
     document.body.append(bg);
   }
@@ -61,10 +94,28 @@ export function createReporter({ send, screen }: { send: (m: ReportRequest) => v
       if (!sheet) return;
       clear(result);
       if (m.url) {
-        result.append(h('div.muted', t('report.ready')),
-          h('a.btn.block.yellow', { href: m.url, target: '_blank', rel: 'noopener', onclick: () => setTimeout(close, 300) }, emojiImg('🐙', 18), t('report.open')));
+        result.append(
+          h('div.muted', t('report.ready')),
+          h(
+            'a.btn.block.yellow',
+            {
+              href: m.url,
+              target: '_blank',
+              rel: 'noopener',
+              onclick: () => setTimeout(close, 300),
+            },
+            emojiImg('🐙', 18),
+            t('report.open'),
+          ),
+        );
       } else {
-        result.append(h('div.panel.report-warn', emojiImg('⚠️', 22), h('span', t(`report.${m.problem || 'off'}`, { set: m.set || '' }))));
+        result.append(
+          h(
+            'div.panel.report-warn',
+            emojiImg('⚠️', 22),
+            h('span', t(`report.${m.problem || 'off'}`, { set: m.set || '' })),
+          ),
+        );
       }
     },
   };

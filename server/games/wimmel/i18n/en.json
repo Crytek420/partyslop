@@ -49,13 +49,34 @@
     "glasses": "Glasses",
     "scarf": "Scarf ({color})"
   },
-  "hat": { "cap": "Cap", "beanie": "Beanie", "bobble": "Bobble hat", "top": "Top hat", "straw": "Straw hat" },
+  "hat": {
+    "cap": "Cap",
+    "beanie": "Beanie",
+    "bobble": "Bobble hat",
+    "top": "Top hat",
+    "straw": "Straw hat"
+  },
   "bottom": { "pants": "Trousers", "shorts": "Shorts", "skirt": "Skirt" },
   "style": { "short": "short", "long": "long", "bun": "bun", "bald": "bald" },
   "color": {
-    "red": "red", "orange": "orange", "yellow": "yellow", "green": "green", "blue": "light blue", "navy": "navy",
-    "purple": "purple", "pink": "pink", "white": "white", "black": "black", "brown": "brown", "teal": "teal",
-    "denim": "denim", "grey": "grey", "beige": "beige", "olive": "olive", "darkbrown": "dark brown", "blond": "blond"
+    "red": "red",
+    "orange": "orange",
+    "yellow": "yellow",
+    "green": "green",
+    "blue": "light blue",
+    "navy": "navy",
+    "purple": "purple",
+    "pink": "pink",
+    "white": "white",
+    "black": "black",
+    "brown": "brown",
+    "teal": "teal",
+    "denim": "denim",
+    "grey": "grey",
+    "beige": "beige",
+    "olive": "olive",
+    "darkbrown": "dark brown",
+    "blond": "blond"
   },
   "player": {
     "tap": "Tap the person you found.",
@@ -79,8 +100,14 @@
   "ach": {
     "eagle": { "name": "Eagle Eye", "desc": "Found the wanted person in under 5 seconds." },
     "nose": { "name": "Bloodhound", "desc": "The fastest finder three times in one game." },
-    "flawless": { "name": "Flawless", "desc": "Found them every round without a single miss (at least 3 rounds)." },
+    "flawless": {
+      "name": "Flawless",
+      "desc": "Found them every round without a single miss (at least 3 rounds)."
+    },
     "blind": { "name": "Blind as a Bat", "desc": "Three misses in one round." },
-    "detective": { "name": "Master Detective", "desc": "Won Seek & Find alone against at least 2 others." }
+    "detective": {
+      "name": "Master Detective",
+      "desc": "Won Seek & Find alone against at least 2 others."
+    }
   }
 }

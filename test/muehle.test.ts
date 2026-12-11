@@ -12,9 +12,18 @@ test('muehle: board geometry', () => {
     assert.equal(MILLS_AT[i].length, 2, `point ${i} is in two mills`);
     for (const j of ADJ[i]) assert.ok(ADJ[j].includes(i), `${i}–${j} symmetric`);
   }
-  assert.deepEqual(ADJ[1].sort((a, b) => a - b), [0, 2, 9]);
-  assert.deepEqual(ADJ[9].sort((a, b) => a - b), [1, 8, 10, 17]);
-  assert.deepEqual(ADJ[0].sort((a, b) => a - b), [1, 7]);
+  assert.deepEqual(
+    ADJ[1].sort((a, b) => a - b),
+    [0, 2, 9],
+  );
+  assert.deepEqual(
+    ADJ[9].sort((a, b) => a - b),
+    [1, 8, 10, 17],
+  );
+  assert.deepEqual(
+    ADJ[0].sort((a, b) => a - b),
+    [1, 7],
+  );
 });
 
 /** A board in the moving phase with the given pieces. */
@@ -93,7 +102,12 @@ test('muehle: random games always end', () => {
     let steps = 0;
     while (!g.over && steps++ < 3000) {
       const a = g.randomAction()!;
-      const r = a.a === 'place' ? g.place(g.turn, a.p) : a.a === 'remove' ? g.remove(g.turn, a.p) : g.move(g.turn, a.from, a.to);
+      const r =
+        a.a === 'place'
+          ? g.place(g.turn, a.p)
+          : a.a === 'remove'
+            ? g.remove(g.turn, a.p)
+            : g.move(g.turn, a.from, a.to);
       assert.ok(r.ok, JSON.stringify(a));
     }
     assert.ok(g.over, 'game ended');
@@ -105,7 +119,9 @@ test('muehle: random games always end', () => {
 // -------------------------------------------------------------------- e2e
 
 let srv;
-before(async () => { srv = await startServer(); });
+before(async () => {
+  srv = await startServer();
+});
 after(() => srv?.stop());
 
 /** Phones that answer every move request with a random legal move. */
@@ -127,47 +143,55 @@ function autoplay(phones) {
   }
 }
 
-test('muehle: random pairs on parallel boards, one sits out, podium after the last board', { timeout: 90_000 }, async () => {
-  const { host, phones, by } = await setupTable(srv, ['Ada', 'Ben', 'Cem', 'Dua', 'Eli']);
-  host.send({ t: 'start', gameId: 'muehle', settings: { flying: true, moveTime: 30 } });
-  const intro = await host.game('intro');
-  assert.equal(intro.pairs.length, 2, 'five players: two boards');
-  assert.equal(intro.bench.length, 1, 'one sits out');
-  const all = new Set([...intro.pairs.flat(), ...intro.bench]);
-  assert.equal(all.size, 5);
-  const benched = by(intro.bench[0]);
-  await benched.ws.game('bench');
-  const [w, b] = intro.pairs[0];
-  const pi = await by(w).ws.game('intro');
-  assert.equal(pi.side, 0);
-  assert.equal(pi.opponent, b);
+test(
+  'muehle: random pairs on parallel boards, one sits out, podium after the last board',
+  { timeout: 90_000 },
+  async () => {
+    const { host, phones, by } = await setupTable(srv, ['Ada', 'Ben', 'Cem', 'Dua', 'Eli']);
+    host.send({ t: 'start', gameId: 'muehle', settings: { flying: true, moveTime: 30 } });
+    const intro = await host.game('intro');
+    assert.equal(intro.pairs.length, 2, 'five players: two boards');
+    assert.equal(intro.bench.length, 1, 'one sits out');
+    const all = new Set([...intro.pairs.flat(), ...intro.bench]);
+    assert.equal(all.size, 5);
+    const benched = by(intro.bench[0]);
+    await benched.ws.game('bench');
+    const [w, b] = intro.pairs[0];
+    const pi = await by(w).ws.game('intro');
+    assert.equal(pi.side, 0);
+    assert.equal(pi.opponent, b);
 
-  host.send({ t: 'next' });
-  const v = await host.game('play', (d) => d.boards.length === 2);
-  assert.deepEqual(v.boards.map((x) => x.turn), [0, 0], 'white starts everywhere');
-  // a move out of turn is refused
-  by(b).ws.send({ t: 'game', a: 'place', p: 0 });
-  const err = await by(b).ws.event((e) => e.e === 'error');
-  assert.equal(err.error, 'not_your_turn');
-  // the first white player places; only their board changes
-  by(w).ws.send({ t: 'game', a: 'place', p: 4 });
-  const v2 = await host.game('play', (d) => d.boards[0].cells[4] === 0);
-  assert.equal(v2.boards[1].cells.filter((c) => c !== null).length, 0);
-  assert.equal(v2.boards[0].turn, 1);
+    host.send({ t: 'next' });
+    const v = await host.game('play', (d) => d.boards.length === 2);
+    assert.deepEqual(
+      v.boards.map((x) => x.turn),
+      [0, 0],
+      'white starts everywhere',
+    );
+    // a move out of turn is refused
+    by(b).ws.send({ t: 'game', a: 'place', p: 0 });
+    const err = await by(b).ws.event((e) => e.e === 'error');
+    assert.equal(err.error, 'not_your_turn');
+    // the first white player places; only their board changes
+    by(w).ws.send({ t: 'game', a: 'place', p: 4 });
+    const v2 = await host.game('play', (d) => d.boards[0].cells[4] === 0);
+    assert.equal(v2.boards[1].cells.filter((c) => c !== null).length, 0);
+    assert.equal(v2.boards[0].turn, 1);
 
-  autoplay(phones.filter((p) => p !== benched));
-  const done = await host.game('play', (d) => d.done, 60_000, 'all boards decided');
-  assert.ok(done.boards.every((x) => x.result));
-  host.send({ t: 'next' });
-  const podium = await host.view('podium', 5000);
-  assert.equal(podium.view.ranking.length, 4, 'the benched player is not ranked');
-  assert.ok(podium.view.ranking.every((r) => /Sieg|Remis|Niederlage/.test(r.label)));
+    autoplay(phones.filter((p) => p !== benched));
+    const done = await host.game('play', (d) => d.done, 60_000, 'all boards decided');
+    assert.ok(done.boards.every((x) => x.result));
+    host.send({ t: 'next' });
+    const podium = await host.view('podium', 5000);
+    assert.equal(podium.view.ranking.length, 4, 'the benched player is not ranked');
+    assert.ok(podium.view.ranking.every((r) => /Sieg|Remis|Niederlage/.test(r.label)));
 
-  // restart with the same settings: new pairings
-  host.send({ t: 'again' });
-  const again = await host.game('intro', () => true, 5000, 'restart');
-  assert.equal(again.pairs.length, 2);
-  host.send({ t: 'lobby' });
-  for (const ph of phones) ph.ws.close();
-  host.close();
-});
+    // restart with the same settings: new pairings
+    host.send({ t: 'again' });
+    const again = await host.game('intro', () => true, 5000, 'restart');
+    assert.equal(again.pairs.length, 2);
+    host.send({ t: 'lobby' });
+    for (const ph of phones) ph.ws.close();
+    host.close();
+  },
+);

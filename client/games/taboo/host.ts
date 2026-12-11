@@ -11,12 +11,16 @@ type View = TabooHostView;
 /** The view data of one screen. */
 type V<S extends View['screen']> = Extract<View, { screen: S }>;
 
-
 useCss('/games/taboo/taboo.css');
 
 /** TV of "Wortverbot". The cards are secret – the TV only shows what is done. */
 export function mount(root: HTMLElement, api: Api) {
-  return screenRouter<View, Api, Ev>(root, api, { intro, turn, summary }, { cls: 'taboo', onDestroy: () => api.audio.setIntensity(0) });
+  return screenRouter<View, Api, Ev>(
+    root,
+    api,
+    { intro, turn, summary },
+    { cls: 'taboo', onDestroy: () => api.audio.setIntensity(0) },
+  );
 }
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
@@ -33,15 +37,27 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
 
 function resultsList(api: Api, results: CardResult[]) {
   const { t } = api;
-  return h('div.tb-results', results.map((r) => h(`div.tb-res.${r.res}.slide-up`,
-    h('span.tb-res-icon', ...api.iconText(t(`taboo.res.${r.res}`))),
-    h('span', r.term),
-    r.by ? api.faceEl(api.player(r.by), 22) : null)));
+  return h(
+    'div.tb-results',
+    results.map((r) =>
+      h(
+        `div.tb-res.${r.res}.slide-up`,
+        h('span.tb-res-icon', ...api.iconText(t(`taboo.res.${r.res}`))),
+        h('span', r.term),
+        r.by ? api.faceEl(api.player(r.by), 22) : null,
+      ),
+    ),
+  );
 }
 
 function turn(root: HTMLElement, d: V<'turn'>, api: Api) {
   const { t, audio, avatarEl } = api;
-  const bar = timerBar({ label: true, onSecond: (s) => { if (s <= 10 && s > 0) audio.tick(s <= 3); } });
+  const bar = timerBar({
+    label: true,
+    onSecond: (s) => {
+      if (s <= 10 && s > 0) audio.tick(s <= 3);
+    },
+  });
   const teamsEl = h('div');
   const who = h('div.tb-who');
   const count = h('div.tb-count');
@@ -58,7 +74,8 @@ function turn(root: HTMLElement, d: V<'turn'>, api: Api) {
       append(clear(who), [
         avatarEl(p, { pose: x.phase === 'play' ? 'happy' : 'proud', scale: 6 }),
         h('div.tb-name', { style: { color: team?.color } }, t('taboo.explains', { name: p.name })),
-        x.phase === 'ready' ? h('div.blink.tb-ready', t('taboo.getReady')) : null]);
+        x.phase === 'ready' ? h('div.blink.tb-ready', t('taboo.getReady')) : null,
+      ]);
       // people talk and listen here – sound effects only, no music
       audio.stopMusic();
     }
@@ -86,10 +103,13 @@ function summary(root: HTMLElement, d: V<'summary'>, api: Api) {
   const team = d.teams.find((tm) => tm.id === d.team);
   root.append(
     teamsBar(api, d.teams, { active: d.team }),
-    h('div.g-center',
+    h(
+      'div.g-center',
       h('h1.tb-sum-title', { style: { color: team?.color } }, t('taboo.summary')),
       h('div.tb-name', t('taboo.explains', { name: api.player(d.explainer).name })),
       resultsList(api, d.results),
-      d.open ? h('div.muted', t('taboo.open', { term: d.open })) : null));
+      d.open ? h('div.muted', t('taboo.open', { term: d.open })) : null,
+    ),
+  );
   return {};
 }

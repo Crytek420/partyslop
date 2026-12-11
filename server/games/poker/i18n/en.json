@@ -99,13 +99,28 @@
     "biggestPot": "Biggest pot"
   },
   "ach": {
-    "bluff": { "name": "Poker face", "desc": "Won a pot without a showdown although someone else had estimated better." },
+    "bluff": {
+      "name": "Poker face",
+      "desc": "Won a pot without a showdown although someone else had estimated better."
+    },
     "all_in_win": { "name": "All or nothing", "desc": "Went all-in and won the showdown." },
-    "bullseye": { "name": "Bullseye at the table", "desc": "Estimated exactly right in a showdown." },
+    "bullseye": {
+      "name": "Bullseye at the table",
+      "desc": "Estimated exactly right in a showdown."
+    },
     "big_pot": { "name": "Big fish", "desc": "Won a pot with at least half of all chips." },
-    "poker_champ": { "name": "Chip leader", "desc": "Won Quiz Poker against at least 2 opponents." },
-    "comeback": { "name": "Comeback", "desc": "Won after being down to 20 % of your starting chips." },
-    "folded_winner": { "name": "Counted your chickens", "desc": "Folded although your estimate would have been the best." },
+    "poker_champ": {
+      "name": "Chip leader",
+      "desc": "Won Quiz Poker against at least 2 opponents."
+    },
+    "comeback": {
+      "name": "Comeback",
+      "desc": "Won after being down to 20 % of your starting chips."
+    },
+    "folded_winner": {
+      "name": "Counted your chickens",
+      "desc": "Folded although your estimate would have been the best."
+    },
     "busted": { "name": "Bust", "desc": "First one kicked off the table." }
   },
   "errors": {

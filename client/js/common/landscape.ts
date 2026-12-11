@@ -31,11 +31,15 @@ export function landscapeOnly(root: HTMLElement): () => void {
       .then(() => orient?.lock?.('landscape'))
       .catch(() => {});
   };
-  const gate = h('div.pp-landscape-gate',
+  const gate = h(
+    'div.pp-landscape-gate',
     h('div.pp-landscape-phone', emojiImg('📱', 72)),
     h('div.pp-landscape-title', t('common.landscape.title')),
     h('div.pp-landscape-text', t('common.landscape.text')),
-    'requestFullscreen' in de && orient?.lock ? h('button.btn.yellow', { onclick: goLandscape }, t('common.landscape.button')) : null);
+    'requestFullscreen' in de && orient?.lock
+      ? h('button.btn.yellow', { onclick: goLandscape }, t('common.landscape.button'))
+      : null,
+  );
   root.append(gate);
   document.body.classList.add('pp-landscape');
   return () => {

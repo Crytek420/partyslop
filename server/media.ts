@@ -2,7 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from './emotes.ts';
-import { FACE_EMOTIONS, SLOTS, SLOT_FOLDERS, SLOT_MAX, ITEM_PRICE, customItemId, type FaceEmotion, type Item } from '../shared/items.ts';
+import {
+  FACE_EMOTIONS,
+  SLOTS,
+  SLOT_FOLDERS,
+  SLOT_MAX,
+  ITEM_PRICE,
+  customItemId,
+  type FaceEmotion,
+  type Item,
+} from '../shared/items.ts';
 import type { ServerResponse } from 'node:http';
 import type { Config } from './config.ts';
 import type { Store } from './store.ts';
@@ -26,7 +35,14 @@ function walk(dir: string): string[] {
 }
 
 function slug(s: string): string {
-  return s.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'img';
+  return (
+    s
+      .normalize('NFKD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/[^\w-]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60) || 'img'
+  );
 }
 
 /**
@@ -53,16 +69,36 @@ export class Media {
   async prepare() {
     const t0 = Date.now();
     await this.prepareItems();
-    const imgEmotes = await this.processDir(this.config.emotesDir, path.join(this.cacheDir, 'emotes'), 32, 'contain');
+    const imgEmotes = await this.processDir(
+      this.config.emotesDir,
+      path.join(this.cacheDir, 'emotes'),
+      32,
+      'contain',
+    );
     this.emotes = [
       // an emotion makes the sender's avatar act it out on the TV (see server/emotes.ts)
-      ...this.config.emotes.map((spec, i): Emote => ({ id: `e${i}`, type: 'emoji', ...parseEmojiEmote(spec) })),
-      ...imgEmotes.map((x): Emote => ({ id: `img-${x.id}`, type: 'img', name: imageEmoteName(x.rel), emotion: imageEmoteEmotion(x.rel), url: `/media/emotes/${x.id}.png` })),
+      ...this.config.emotes.map(
+        (spec, i): Emote => ({ id: `e${i}`, type: 'emoji', ...parseEmojiEmote(spec) }),
+      ),
+      ...imgEmotes.map(
+        (x): Emote => ({
+          id: `img-${x.id}`,
+          type: 'img',
+          name: imageEmoteName(x.rel),
+          emotion: imageEmoteEmotion(x.rel),
+          url: `/media/emotes/${x.id}.png`,
+        }),
+      ),
     ];
     console.log(`[media] ${imgEmotes.length} Bild-Emotes vorbereitet (${Date.now() - t0} ms)`);
   }
 
-  async processDir(src: string, dest: string, size: number, fit: 'cover' | 'contain'): Promise<{ id: string; name: string; rel: string }[]> {
+  async processDir(
+    src: string,
+    dest: string,
+    size: number,
+    fit: 'cover' | 'contain',
+  ): Promise<{ id: string; name: string; rel: string }[]> {
     fs.rmSync(dest, { recursive: true, force: true });
     fs.mkdirSync(dest, { recursive: true });
     const out: { id: string; name: string; rel: string }[] = [];
@@ -151,20 +187,53 @@ export class Media {
         const id = customItemId(slot, slug(name).toLowerCase());
         if (items.some((x) => x.id === id)) continue;
         const [mw, mh] = SLOT_MAX[slot];
-        const scaled = (src: string) => sharp(src, { animated: false, limitInputPixels: 20e6 })
-          .trim({ threshold: 0 })
-          .resize(mw, mh, { fit: 'inside', kernel: 'nearest', withoutEnlargement: true });
+        const scaled = (src: string) =>
+          sharp(src, { animated: false, limitInputPixels: 20e6 })
+            .trim({ threshold: 0 })
+            .resize(mw, mh, { fit: 'inside', kernel: 'nearest', withoutEnlargement: true });
         try {
-          await scaled(file).png().toFile(path.join(dest, `${id}.png`));
+          await scaled(file)
+            .png()
+            .toFile(path.join(dest, `${id}.png`));
           // the back side: its own picture, else the mirrored front (glasses: not visible from behind)
-          const backFile = files.find((f) => isBack(f) && path.basename(f).replace(/\.[^.]+$/, '').slice(0, -5).toLowerCase() === name.toLowerCase());
+          const backFile = files.find(
+            (f) =>
+              isBack(f) &&
+              path
+                .basename(f)
+                .replace(/\.[^.]+$/, '')
+                .slice(0, -5)
+                .toLowerCase() === name.toLowerCase(),
+          );
           const backPath = path.join(dest, `${id}--back.png`);
           if (backFile) await scaled(backFile).png().toFile(backPath);
-          else if (slot === 'glasses') await sharp({ create: { width: 1, height: 1, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).png().toFile(backPath);
+          else if (slot === 'glasses')
+            await sharp({
+              create: {
+                width: 1,
+                height: 1,
+                channels: 4,
+                background: { r: 0, g: 0, b: 0, alpha: 0 },
+              },
+            })
+              .png()
+              .toFile(backPath);
           else await scaled(file).flop().png().toFile(backPath);
           // a sub folder "ab18" / "nsfw" marks adult items (hidden in SFW lobbies)
-          const nsfw = path.relative(dir, path.dirname(file)).split(path.sep).some((d) => /^(ab ?18|nsfw|18\+?)$/i.test(d));
-          items.push({ id, slot, name: name.replace(/[_-]+/g, ' '), url: `/media/items/${id}.png`, price: ITEM_PRICE, unlock: null, custom: true, ...(nsfw ? { nsfw: true } : {}) });
+          const nsfw = path
+            .relative(dir, path.dirname(file))
+            .split(path.sep)
+            .some((d) => /^(ab ?18|nsfw|18\+?)$/i.test(d));
+          items.push({
+            id,
+            slot,
+            name: name.replace(/[_-]+/g, ' '),
+            url: `/media/items/${id}.png`,
+            price: ITEM_PRICE,
+            unlock: null,
+            custom: true,
+            ...(nsfw ? { nsfw: true } : {}),
+          });
         } catch (e) {
           console.warn(`[media] Shop-Bild übersprungen: ${file} (${(e as Error).message})`);
         }
@@ -177,11 +246,12 @@ export class Media {
 
   /** Serves /media/{avatars|emotes|faces}/<id>.png (faces: "Wer bin ich?") */
   serve(res: ServerResponse, pathname: string): boolean {
-    const m = pathname.match(/^\/media\/(avatars|emotes|faces|maps|photos|items|wimmel)\/([\w-]+)\.png$/);
+    const m = pathname.match(
+      /^\/media\/(avatars|emotes|faces|maps|photos|items|wimmel)\/([\w-]+)\.png$/,
+    );
     if (!m || !SAFE_ID.test(m[2])) return false;
-    const file = m[1] === 'avatars'
-      ? this.avatarPath(m[2])
-      : path.join(this.cacheDir, m[1], `${m[2]}.png`);
+    const file =
+      m[1] === 'avatars' ? this.avatarPath(m[2]) : path.join(this.cacheDir, m[1], `${m[2]}.png`);
     if (!fs.existsSync(file)) return false;
     res.writeHead(200, {
       'Content-Type': 'image/png',

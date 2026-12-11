@@ -1,8 +1,24 @@
 import { RoundGame } from '../base.ts';
-import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import {
+  builtinDir,
+  loadTextSets,
+  parseLineFile,
+  pickFresh,
+  setsField,
+  gameError,
+  contentKey,
+  type LineFile,
+  type Picked,
+} from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
-import type { BluffAudienceView, BluffHostView, BluffPlayerView, BluffSettings, BluffTypes } from '../../../shared/games/bluff.ts';
+import type {
+  BluffAudienceView,
+  BluffHostView,
+  BluffPlayerView,
+  BluffSettings,
+  BluffTypes,
+} from '../../../shared/games/bluff.ts';
 
 export interface BluffQuestion {
   q: string;
@@ -35,24 +51,42 @@ export const POINTS = { truth: 3, fooled: 2 };
 /**
  * File format: Frage | Wahrheit | weitere richtige Schreibweisen (mit Komma getrennt) | Info
  */
-export function parseBluffFile(text: string, fallbackTitle = 'Fragen'): LineFile<BluffQuestion> & { questions: BluffQuestion[] } {
+export function parseBluffFile(
+  text: string,
+  fallbackTitle = 'Fragen',
+): LineFile<BluffQuestion> & { questions: BluffQuestion[] } {
   const r = parseLineFile(text, fallbackTitle, (parts): BluffQuestion | string => {
     const [q, a, alt = '', info = ''] = parts;
     if (!q || !a) return 'Frage oder Antwort fehlt';
-    return { q, a, alt: alt.split(',').map((s) => s.trim()).filter(Boolean), info, key: contentKey(q) };
+    return {
+      q,
+      a,
+      alt: alt
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      info,
+      key: contentKey(q),
+    };
   });
   return { ...r, questions: r.items };
 }
 
-export const loadBluffSets = (customDir: string | null) => loadTextSets(BUILTIN_DIR, customDir, parseBluffFile, { field: 'questions', tag: 'bluff' });
+export const loadBluffSets = (customDir: string | null) =>
+  loadTextSets(BUILTIN_DIR, customDir, parseBluffFile, { field: 'questions', tag: 'bluff' });
 
-export const isTruth = (text: string, q: Pick<BluffQuestion, 'a' | 'alt'>) => [q.a, ...q.alt].some((a) => sameAnswer(text, a, 0.85));
+export const isTruth = (text: string, q: Pick<BluffQuestion, 'a' | 'alt'>) =>
+  [q.a, ...q.alt].some((a) => sameAnswer(text, a, 0.85));
 
 /**
  * Scores a round. options: [{ id, truth, authors: [pid] }], votes: Map pid -> option id.
  * Returns Map pid -> { points, foundTruth, fooled: [pid] }. Exported for tests.
  */
-export function scoreBluff(options: Omit<BluffOption, 'text'>[], votes: Map<string, number>, mult = 1) {
+export function scoreBluff(
+  options: Omit<BluffOption, 'text'>[],
+  votes: Map<string, number>,
+  mult = 1,
+) {
   const res = new Map<string, { points: number; foundTruth: boolean; fooled: string[] }>();
   const get = (pid: string) => {
     if (!res.has(pid)) res.set(pid, { points: 0, foundTruth: false, fooled: [] });
@@ -103,7 +137,9 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
   constructor(ctx: Bluff['ctx'], s: BluffSettings) {
     super(ctx, s);
     const sets = loadBluffSets(ctx.config.bluffDir).filter((x) => s.sets.includes(x.id));
-    this.questions = pickFresh<BluffQuestion>(sets, s.rounds, ctx.content(), { field: 'questions' });
+    this.questions = pickFresh<BluffQuestion>(sets, s.rounds, ctx.content(), {
+      field: 'questions',
+    });
     if (!this.questions.length) throw gameError('bluff.errors.noQuestions');
     this.rounds = this.questions.length;
   }
@@ -147,16 +183,30 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
   }
 
   base() {
-    return { round: this.round, rounds: this.rounds, q: this.q.q, mult: this.mult, endsAt: this.endsAt };
+    return {
+      round: this.round,
+      rounds: this.rounds,
+      q: this.q.q,
+      mult: this.mult,
+      endsAt: this.endsAt,
+    };
   }
 
   hostView(): BluffHostView {
-    const b = { ...this.base(), key: `${this.phase}${this.round}`, players: this.ctx.participants() };
+    const b = {
+      ...this.base(),
+      key: `${this.phase}${this.round}`,
+      players: this.ctx.participants(),
+    };
     if (this.phase === 'write') return { ...b, screen: 'write', done: [...this.lies.keys()] };
     return {
       ...b,
       screen: 'vote',
-      options: this.options.map((o) => ({ id: o.id, text: o.text, censored: this.censored.has(o.id) })),
+      options: this.options.map((o) => ({
+        id: o.id,
+        text: o.text,
+        censored: this.censored.has(o.id),
+      })),
       done: [...this.votes.keys()],
       audience: this.audVotes.size,
     };
@@ -164,7 +214,8 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
 
   playerView(pid: string): BluffPlayerView {
     const b = { ...this.base(), key: `${this.phase}${this.round}` };
-    if (this.phase === 'write') return { ...b, screen: 'write', lie: this.lies.get(pid) ?? null, max: MAX_LIE };
+    if (this.phase === 'write')
+      return { ...b, screen: 'write', lie: this.lies.get(pid) ?? null, max: MAX_LIE };
     const mine = this.options.find((o) => o.authors.includes(pid));
     return {
       ...b,
@@ -177,7 +228,12 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
   audienceView(pid: string | null = null): BluffAudienceView {
     const b = { ...this.base(), key: `${this.phase}${this.round}` };
     if (this.phase === 'write') return { ...b, screen: 'write' };
-    return { ...b, screen: 'vote', options: this.visibleOptions().map((o) => ({ id: o.id, text: o.text })), vote: pid ? this.audVotes.get(pid) ?? null : null };
+    return {
+      ...b,
+      screen: 'vote',
+      options: this.visibleOptions().map((o) => ({ id: o.id, text: o.text })),
+      vote: pid ? (this.audVotes.get(pid) ?? null) : null,
+    };
   }
 
   visibleOptions() {
@@ -211,7 +267,8 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
     this.ctx.hostEvent({ e: 'done', pid });
     this.ctx.player(pid, this.playerView(pid));
     this.ctx.host(this.hostView());
-    if (this.ctx.onlineParticipants().every((p) => this.lies.has(p))) this.after(800, () => this.vote());
+    if (this.ctx.onlineParticipants().every((p) => this.lies.has(p)))
+      this.after(800, () => this.vote());
   }
 
   // ------------------------------------------------------------------- vote
@@ -251,7 +308,8 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
   checkVotes() {
     const online = this.ctx.onlineParticipants();
     // somebody whose own lie is the only other option cannot vote meaningfully – nobody is in that spot
-    if (online.length && online.every((p) => this.votes.has(p))) this.after(900, () => this.reveal());
+    if (online.length && online.every((p) => this.votes.has(p)))
+      this.after(900, () => this.reveal());
   }
 
   onAudience(pid: string, msg: BluffMsg) {
@@ -270,7 +328,8 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
       const o = this.options.find((x) => x.id === Number(msg.id));
       if (!o || o.truth || this.censored.has(o.id)) return;
       this.censored.add(o.id);
-      for (const m of [this.votes, this.audVotes]) for (const [pid, id] of m) if (id === o.id) m.delete(pid);
+      for (const m of [this.votes, this.audVotes])
+        for (const [pid, id] of m) if (id === o.id) m.delete(pid);
       this.broadcast();
     }
     return undefined;
@@ -303,7 +362,11 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
       }
     }
     // lies first (least convincing first), the truth last
-    const order = [...opts].sort((a, b) => (Number(a.truth) - Number(b.truth)) || (this.votersOf(a.id).length - this.votersOf(b.id).length));
+    const order = [...opts].sort(
+      (a, b) =>
+        Number(a.truth) - Number(b.truth) ||
+        this.votersOf(a.id).length - this.votersOf(b.id).length,
+    );
     const reveal = order.map((o) => ({
       id: o.id,
       text: o.text,
@@ -314,24 +377,52 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
       points: o.truth ? POINTS.truth * this.mult : POINTS.fooled * this.mult,
     }));
     const deltas = Object.fromEntries([...res].map(([pid, r]) => [pid, r.points]));
-    const view: BluffHostView = { screen: 'reveal', key: `reveal${this.round}`, round: this.round, rounds: this.rounds, q: this.q.q, info: this.q.info, truth: this.q.a, reveal, deltas, startedAt: Date.now() };
+    const view: BluffHostView = {
+      screen: 'reveal',
+      key: `reveal${this.round}`,
+      round: this.round,
+      rounds: this.rounds,
+      q: this.q.q,
+      info: this.q.info,
+      truth: this.q.a,
+      reveal,
+      deltas,
+      startedAt: Date.now(),
+    };
     ctx.host(view);
     ctx.allPlayers((pid) => {
       const r = res.get(pid);
       const voted = this.votes.get(pid);
       const o = opts.find((x) => x.id === voted);
       return {
-        screen: 'reveal', key: `reveal${this.round}`, truth: this.q.a, info: this.q.info,
-        points: r?.points || 0, foundTruth: !!r?.foundTruth, fooled: r?.fooled || [], votedFor: o ? { text: o.text, authors: o.authors } : null,
+        screen: 'reveal',
+        key: `reveal${this.round}`,
+        truth: this.q.a,
+        info: this.q.info,
+        points: r?.points || 0,
+        foundTruth: !!r?.foundTruth,
+        fooled: r?.fooled || [],
+        votedFor: o ? { text: o.text, authors: o.authors } : null,
       };
     });
-    ctx.audience({ screen: 'reveal', key: `reveal${this.round}`, truth: this.q.a, info: this.q.info });
+    ctx.audience({
+      screen: 'reveal',
+      key: `reveal${this.round}`,
+      truth: this.q.a,
+      info: this.q.info,
+    });
     this.after(4_000 + reveal.length * 3_600, () => this.showScores(deltas));
     // commented on the scores screen – during the reveal it would give the truth away early
     this.modReveal = {
       frage: this.q.q,
       wahrheit: this.q.a,
-      luegen: reveal.filter((o) => !o.truth).map((o) => ({ von: o.authors.map((p) => this.pname(p)), text: o.text, reingefallen: o.voters.map((p) => this.pname(p)) })),
+      luegen: reveal
+        .filter((o) => !o.truth)
+        .map((o) => ({
+          von: o.authors.map((p) => this.pname(p)),
+          text: o.text,
+          reingefallen: o.voters.map((p) => this.pname(p)),
+        })),
       wahrheitErkannt: reveal.find((o) => o.truth)?.voters.map((p) => this.pname(p)) || [],
     };
   }
@@ -348,7 +439,12 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
     const last = this.round >= this.rounds;
     this.ctx.host({ screen: 'scores', key: `scores${this.round}`, standings, last });
     const by = new Map(standings.map((r) => [r.pid, r]));
-    this.ctx.allPlayers((pid) => ({ screen: 'scores', key: `scores${this.round}`, ...(by.get(pid) || {}), players: standings.length }));
+    this.ctx.allPlayers((pid) => ({
+      screen: 'scores',
+      key: `scores${this.round}`,
+      ...(by.get(pid) || {}),
+      players: standings.length,
+    }));
     this.ctx.audience({ screen: 'wait', key: `scores${this.round}` });
     this.after(SCORES_MS, () => this.write());
     if (this.modReveal) {
@@ -370,7 +466,8 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
     const standings = this.standings();
     const winners = standings.filter((r) => r.rank === 1 && r.score > 0);
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'baron');
-    if (this.rounds >= 3) for (const [pid, n] of this.truthCount) if (n === this.rounds) ctx.unlock(pid, 'detector');
+    if (this.rounds >= 3)
+      for (const [pid, n] of this.truthCount) if (n === this.rounds) ctx.unlock(pid, 'detector');
     ctx.content().markUsed(this.questions.map((q) => q.key));
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
@@ -380,7 +477,15 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
 
   report() {
     if (!this.q) return null;
-    return { set: this.q.setTitle, custom: this.q.setCustom, lines: [['Frage', this.q.q], ['Wahrheit', this.q.a], ['Info', this.q.info]] as ContentReport['lines'] };
+    return {
+      set: this.q.setTitle,
+      custom: this.q.setCustom,
+      lines: [
+        ['Frage', this.q.q],
+        ['Wahrheit', this.q.a],
+        ['Info', this.q.info],
+      ] as ContentReport['lines'],
+    };
   }
 
   onJoin(pid: string) {
@@ -393,7 +498,8 @@ class Bluff extends RoundGame<BluffTypes, BluffSettings> {
   }
 
   onLeave() {
-    if (this.phase === 'write' && this.ctx.onlineParticipants().every((p) => this.lies.has(p))) this.after(800, () => this.vote());
+    if (this.phase === 'write' && this.ctx.onlineParticipants().every((p) => this.lies.has(p)))
+      this.after(800, () => this.vote());
     if (this.phase === 'vote') this.checkVotes();
   }
 }
@@ -402,7 +508,11 @@ const bluff: GameDef<BluffSettings, BluffTypes> = {
   id: 'bluff',
   order: 50,
   demo: { rounds: 1, writeTime: 20, voteTime: 10, doubleLast: false },
-  moderator: { talk: 0.5, about: 'Lügenbaron: Zu einer kuriosen Frage erfinden alle eine falsche Antwort, dann muss man die echte unter den Lügen finden.' },
+  moderator: {
+    talk: 0.5,
+    about:
+      'Lügenbaron: Zu einer kuriosen Frage erfinden alle eine falsche Antwort, dann muss man die echte unter den Lügen finden.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.bluffDir],
   icon: '🤥',
   minPlayers: 2,

@@ -7,7 +7,14 @@ import { Forest3D, forestStage } from './world3d.js';
 import { groundCanvas } from './ground.js';
 import { buildMap } from '/shared/games/snapshot.js';
 
-type Pose = { mode: 'chase' | 'first'; x: number; y: number; yaw: number; pitch: number; zoom?: number };
+type Pose = {
+  mode: 'chase' | 'first';
+  x: number;
+  y: number;
+  yaw: number;
+  pitch: number;
+  zoom?: number;
+};
 export const POSES: Record<string, Pose> = {
   'chase-mansion': { mode: 'chase', x: 60, y: 60, yaw: -90, pitch: 0 },
   'chase-forest': { mode: 'chase', x: 24, y: 40, yaw: 20, pitch: 0 },
@@ -47,31 +54,55 @@ export async function setup(parent: HTMLElement) {
     forest.addPlayer(`p${i}`, fig(c, false), fig(c, true));
     if (i) stage.tags.add(`p${i}`, ['', 'Chip', 'Bit'][i], { color: parseInt(c.slice(1), 16) });
   });
-  forest.setPickups([{ spot: 0, kind: 'speed' }, { spot: 1, kind: 'grenade' }, { spot: 2, kind: 'tiny' }]);
+  forest.setPickups([
+    { spot: 0, kind: 'speed' },
+    { spot: 1, kind: 'grenade' },
+    { spot: 2, kind: 'tiny' },
+  ]);
   return {
     stage,
     poses: Object.keys(POSES),
     pose(name: string) {
       const p = POSES[name];
       const rad = (p.yaw * Math.PI) / 180;
-      const look = (x: number, y: number, yaw: number, status: 'tiny' | null = null) => ({ x, y, yaw, pitch: 0, zoom: 1, moving: false, ready: true, status, dazzled: false });
+      const look = (x: number, y: number, yaw: number, status: 'tiny' | null = null) => ({
+        x,
+        y,
+        yaw,
+        pitch: 0,
+        zoom: 1,
+        moving: false,
+        ready: true,
+        status,
+        dazzled: false,
+      });
       chase.reset();
       if (p.mode === 'chase') {
         const at = chase.update(stage.view.camera, p.x, p.y, p.yaw, p.pitch);
         forest.firs.hideNear(at, { x: p.x, z: p.y });
       } else forest.firstPerson(p.x, p.y, p.yaw, p.pitch, 32 / (p.zoom ?? 1));
       const eye = { x: stage.view.camera.position.x, y: stage.view.camera.position.z };
-      forest.setPlayer('p0', p.mode === 'chase' ? { ...look(p.x, p.y, p.yaw), zoom: p.zoom ?? 1 } : null, eye);
+      forest.setPlayer(
+        'p0',
+        p.mode === 'chase' ? { ...look(p.x, p.y, p.yaw), zoom: p.zoom ?? 1 } : null,
+        eye,
+      );
       const others: [number, number, number, 'tiny' | null][] = [
         [p.x + Math.cos(rad) * 7, p.y + Math.sin(rad) * 7, p.yaw + 180, null],
         [p.x + Math.cos(rad + 0.25) * 12, p.y + Math.sin(rad + 0.25) * 12, p.yaw + 60, 'tiny'],
       ];
       others.forEach(([x, y, yaw, st], i) => {
         forest.setPlayer(`p${i + 1}`, look(x, y, yaw, st), eye);
-        stage.tags.place(`p${i + 1}`, { x, y: forest.ground(x, y) + 2.2, z: y }, Math.hypot(x - eye.x, y - eye.y));
+        stage.tags.place(
+          `p${i + 1}`,
+          { x, y: forest.ground(x, y) + 2.2, z: y },
+          Math.hypot(x - eye.x, y - eye.y),
+        );
       });
       forest.update(0.016);
-      return { cam: [eye.x, stage.view.camera.position.y, eye.y].map((v) => Math.round(v * 10) / 10) };
+      return {
+        cam: [eye.x, stage.view.camera.position.y, eye.y].map((v) => Math.round(v * 10) / 10),
+      };
     },
   };
 }

@@ -7,7 +7,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { RECORDING_MAX_SAMPLES, type TrainingLabel, type TrainingRecording, type TrainingTarget } from '../../../shared/games/bowling.ts';
+import {
+  RECORDING_MAX_SAMPLES,
+  type TrainingLabel,
+  type TrainingRecording,
+  type TrainingTarget,
+} from '../../../shared/games/bowling.ts';
 import type { SwingThrow } from '../../../shared/bowling-swing.ts';
 import type { Launch } from '../../../shared/games/bowling.ts';
 
@@ -42,7 +47,8 @@ const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : n
 export function cleanRecording(raw: unknown): TrainingRecording | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
-  if (!Array.isArray(r.samples) || r.samples.length < 2 || r.samples.length > RECORDING_MAX_SAMPLES) return null;
+  if (!Array.isArray(r.samples) || r.samples.length < 2 || r.samples.length > RECORDING_MAX_SAMPLES)
+    return null;
   const samples: number[][] = [];
   for (const row of r.samples) {
     if (!Array.isArray(row) || row.length !== 7) return null;
@@ -52,16 +58,27 @@ export function cleanRecording(raw: unknown): TrainingRecording | null {
   }
   const events = (Array.isArray(r.events) ? r.events : []).slice(0, 200).flatMap((e) => {
     const ev = e as { t?: unknown; e?: unknown };
-    return num(ev?.t) !== null && typeof ev?.e === 'string' && /^[a-z0-9]{1,16}$/i.test(ev.e) ? [{ t: ev.t as number, e: ev.e }] : [];
+    return num(ev?.t) !== null && typeof ev?.e === 'string' && /^[a-z0-9]{1,16}$/i.test(ev.e)
+      ? [{ t: ev.t as number, e: ev.e }]
+      : [];
   });
-  const point = (p: unknown) => (Array.isArray(p) && p.length === 3 && p.every((v) => num(v) !== null) ? (p as number[]) : null);
+  const point = (p: unknown) =>
+    Array.isArray(p) && p.length === 3 && p.every((v) => num(v) !== null) ? (p as number[]) : null;
   const x1s = (Array.isArray(r.x1s) ? r.x1s : []).slice(0, 50).flatMap((x) => {
     const q = x as { t?: unknown; p?: unknown };
     const p = point(q?.p);
     return num(q?.t) !== null && p ? [{ t: q.t as number, p }] : [];
   });
   const ua = typeof r.ua === 'string' ? r.ua.slice(0, 300) : '';
-  const rec: TrainingRecording = { v: r.v === 2 ? 2 : 1, interval: num(r.interval) ?? 0, samples, events, x1s, x2: point(r.x2), ua };
+  const rec: TrainingRecording = {
+    v: r.v === 2 ? 2 : 1,
+    interval: num(r.interval) ?? 0,
+    samples,
+    events,
+    x1s,
+    x2: point(r.x2),
+    ua,
+  };
   if (r.v === 2) {
     if (r.order === 'spec' || r.order === 'xyz') rec.order = r.order;
     const tilt = r.tilt as Record<string, unknown> | undefined;
@@ -89,7 +106,11 @@ export async function saveTraining(dataDir: string, rec: TrainingFile): Promise<
 }
 
 /** Sets the player's label of a saved throw (the full label). */
-export async function labelTraining(dataDir: string, file: string, label: TrainingLabel): Promise<void> {
+export async function labelTraining(
+  dataDir: string,
+  file: string,
+  label: TrainingLabel,
+): Promise<void> {
   if (!/^[\w.-]+\.json$/.test(file)) return;
   const p = path.join(trainingDir(dataDir), file);
   const rec = JSON.parse(await fs.promises.readFile(p, 'utf8')) as TrainingFile;
@@ -118,14 +139,29 @@ export function listTraining(dataDir: string): TrainingSummary[] {
   } catch {
     return [];
   }
-  return files.sort().reverse().flatMap((file) => {
-    try {
-      const r = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as TrainingFile;
-      return [{ file, at: r.at, player: r.player.name, target: r.target, label: r.label, angle: r.swing.angle, method: r.swing.method || 'plane', knocked: r.knocked, samples: r.recording.samples.length }];
-    } catch {
-      return [];
-    }
-  });
+  return files
+    .sort()
+    .reverse()
+    .flatMap((file) => {
+      try {
+        const r = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as TrainingFile;
+        return [
+          {
+            file,
+            at: r.at,
+            player: r.player.name,
+            target: r.target,
+            label: r.label,
+            angle: r.swing.angle,
+            method: r.swing.method || 'plane',
+            knocked: r.knocked,
+            samples: r.recording.samples.length,
+          },
+        ];
+      } catch {
+        return [];
+      }
+    });
 }
 
 /** Everything in one JSON array (download on the admin page). */

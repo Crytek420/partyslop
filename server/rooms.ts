@@ -2,7 +2,13 @@ import { EventEmitter } from 'node:events';
 import { Room } from './room.ts';
 import { genCode, hashPin, PIN_RE } from './auth.ts';
 import type { Deps, LobbyEvent, Profile } from './types.ts';
-import type { AdminContent, AdminLobby, AdminProfile, ProfileDetails, PublicProfile } from '../shared/protocol.ts';
+import type {
+  AdminContent,
+  AdminLobby,
+  AdminProfile,
+  ProfileDetails,
+  PublicProfile,
+} from '../shared/protocol.ts';
 
 export const CODE_RE = /^[A-Z]{5}$/;
 /** Lobbies without any connection are removed after this long. */
@@ -45,7 +51,8 @@ export class RoomManager {
 
   newCode(): string {
     let code: string;
-    do code = genCode(); while (this.rooms.has(code));
+    do code = genCode();
+    while (this.rooms.has(code));
     return code;
   }
 
@@ -72,7 +79,8 @@ export class RoomManager {
 
   /** Closes the host screens of a VIP (it was deleted or lost its VIP status). */
   disconnectHosts(owner: string, code = 4401, reason = 'host_revoked') {
-    for (const r of this.rooms.values()) for (const ws of [...r.hosts]) if (ws.hostPid === owner) ws.close(code, reason);
+    for (const r of this.rooms.values())
+      for (const ws of [...r.hosts]) if (ws.hostPid === owner) ws.close(code, reason);
   }
 
   /** New code for a lobby (the paired phones move along). */
@@ -122,7 +130,8 @@ export class RoomManager {
 
   /** A profile changed (name, look …): every lobby that shows it updates. */
   profileChanged(pid: string) {
-    for (const r of this.rooms.values()) if (r.socks.has(pid) || r.participants.has(pid)) r.broadcastRoom();
+    for (const r of this.rooms.values())
+      if (r.socks.has(pid) || r.participants.has(pid)) r.broadcastRoom();
   }
 
   disconnectProfile(pid: string, code: number, reason: string) {
@@ -160,7 +169,13 @@ export class RoomManager {
       adminResets: v.adminResets,
       lastAdminReset: v.lastAdminReset ?? null,
       games: Object.entries(v.games)
-        .map(([ns, g]) => ({ ns, used: g.used.length, total: Math.max(g.total || 0, g.used.length), cycles: g.resets, updatedAt: g.updatedAt ?? null }))
+        .map(([ns, g]) => ({
+          ns,
+          used: g.used.length,
+          total: Math.max(g.total || 0, g.used.length),
+          cycles: g.resets,
+          updatedAt: g.updatedAt ?? null,
+        }))
         .sort((a, b) => a.ns.localeCompare(b.ns)),
     };
   }
@@ -176,7 +191,12 @@ export class RoomManager {
         phase: r.phase,
         gameId: r.gameId,
         selectedGame: r.selectedGame,
-        players: [...ids].map((id) => ({ id, name: store.profile(id)?.name ?? '?', online: r.isOnline(id), playing: r.participants.has(id) })),
+        players: [...ids].map((id) => ({
+          id,
+          name: store.profile(id)?.name ?? '?',
+          online: r.isOnline(id),
+          playing: r.participants.has(id),
+        })),
         hosts: r.tvCount(),
         createdAt: r.createdAt,
         lastActive: r.lastActive,
@@ -252,7 +272,8 @@ export class RoomManager {
         }
         // (read-only TV views /tv/<CODE> don't beat and don't keep a lobby open)
         // a silent second TV next to a live one: drop it (it reconnects if it is still there)
-        for (const ws of [...room.hosts]) if (!ws.viewer && now - (ws.lastHb ?? now) > limit) ws.terminate();
+        for (const ws of [...room.hosts])
+          if (!ws.viewer && now - (ws.lastHb ?? now) > limit) ws.terminate();
       }
       for (const [pid, set] of room.socks) {
         // players of a running game may lock their phone while waiting – leave them alone
@@ -260,8 +281,10 @@ export class RoomManager {
         for (const ws of set) {
           if (ws.bot) continue;
           // a phone in the background sends no heartbeats (Android freezes the tab): only AWAY_TIMEOUT counts
-          if (idleTimeout && !ws.hiddenSince && now - (ws.lastHb ?? now) > idleTimeout * 1000) ws.close(4003, 'idle');
-          else if (awayTimeout && ws.hiddenSince && now - ws.hiddenSince > awayTimeout * 1000) ws.close(4003, 'away');
+          if (idleTimeout && !ws.hiddenSince && now - (ws.lastHb ?? now) > idleTimeout * 1000)
+            ws.close(4003, 'idle');
+          else if (awayTimeout && ws.hiddenSince && now - ws.hiddenSince > awayTimeout * 1000)
+            ws.close(4003, 'away');
         }
       }
       // forgotten lobbies (no TV, no phone) are closed after a while

@@ -668,12 +668,61 @@
     }
   },
   "bots": {
-    "FAMOUS": ["Taylor Swift", "Albert Einstein", "Homer Simpson", "Barack Obama", "Elvis", "Napoleon", "Mickey Mouse", "Oprah", "Beyoncé", "Michael Jordan", "Cleopatra", "Mario"],
-    "LIES": ["A rusty spoon", "Left-handers", "Rubber boots", "In the year 1873", "A hamster named Kevin", "Pickled herring", "Greenland", "With dental floss"],
-    "PUNCHLINES": ["A wet sock", "My tax advisor", "Way too much mustard", "A hamster in a tie", "Grandma's secret recipe", "A singing fridge", "Thirty garden gnomes", "Left-handed penguins"],
-    "SENTENCES": ["I like pizza with pineapple and mustard.", "My hamster is called Kevin and hates Mondays!", "I once hugged a penguin at the zoo.", "My favorite thing is dancing secretly in the basement at night.", "My grandma drives faster than me, honestly!", "I collect garden gnomes because they never argue.", "On vacation I got lost in the hotel three times.", "Sometimes my fridge quietly sings old pop songs."],
+    "FAMOUS": [
+      "Taylor Swift",
+      "Albert Einstein",
+      "Homer Simpson",
+      "Barack Obama",
+      "Elvis",
+      "Napoleon",
+      "Mickey Mouse",
+      "Oprah",
+      "Beyoncé",
+      "Michael Jordan",
+      "Cleopatra",
+      "Mario"
+    ],
+    "LIES": [
+      "A rusty spoon",
+      "Left-handers",
+      "Rubber boots",
+      "In the year 1873",
+      "A hamster named Kevin",
+      "Pickled herring",
+      "Greenland",
+      "With dental floss"
+    ],
+    "PUNCHLINES": [
+      "A wet sock",
+      "My tax advisor",
+      "Way too much mustard",
+      "A hamster in a tie",
+      "Grandma's secret recipe",
+      "A singing fridge",
+      "Thirty garden gnomes",
+      "Left-handed penguins"
+    ],
+    "SENTENCES": [
+      "I like pizza with pineapple and mustard.",
+      "My hamster is called Kevin and hates Mondays!",
+      "I once hugged a penguin at the zoo.",
+      "My favorite thing is dancing secretly in the basement at night.",
+      "My grandma drives faster than me, honestly!",
+      "I collect garden gnomes because they never argue.",
+      "On vacation I got lost in the hotel three times.",
+      "Sometimes my fridge quietly sings old pop songs."
+    ],
     "RAP_WORDS": ["Orange", "Penguin", "Potato", "Human", "Sock", "Window", "Hamster", "Milk"],
-    "RAP_BARS": ["I'm the boss, everybody knows it", "Your rap's so weak, I can't even hear you", "My flow is hot, your flow is cold", "I come from the block behind the bakery", "Take the mic, but give it back to me", "With me everything rhymes – almost always", "Mama says I'm the best", "That was a diss, you just didn't notice"],
+    "RAP_BARS": [
+      "I'm the boss, everybody knows it",
+      "Your rap's so weak, I can't even hear you",
+      "My flow is hot, your flow is cold",
+      "I come from the block behind the bakery",
+      "Take the mic, but give it back to me",
+      "With me everything rhymes – almost always",
+      "Mama says I'm the best",
+      "That was a diss, you just didn't notice"
+    ],
     "WORDS": ["House", "Cat", "Car", "Tree", "Pizza", "Sun", "Dog", "Rocket", "Giraffe", "Banana"]
   },
   "items": {

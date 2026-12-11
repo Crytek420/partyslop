@@ -8,7 +8,15 @@ import type { Figure } from './figures.ts';
 import type { Config } from '../../config.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
-import type { Guess, Solved, WhoAmIHostView, WhoAmIPhase, WhoAmIPlayerView, WhoAmISettings, WhoAmITypes } from '../../../shared/games/whoami.ts';
+import type {
+  Guess,
+  Solved,
+  WhoAmIHostView,
+  WhoAmIPhase,
+  WhoAmIPlayerView,
+  WhoAmISettings,
+  WhoAmITypes,
+} from '../../../shared/games/whoami.ts';
 
 const BUILTIN_DIR = builtinDir('figures');
 const INTRO_MS = 14_000;
@@ -20,7 +28,8 @@ const FIGURE_COLORS = ['#ff9a3c', '#4a8cff', '#6fdc4a', '#ff4f9a', '#3ee0d0', '#
 
 let faceCache: FaceCache | null = null;
 function faces(config: Config): FaceCache {
-  if (!faceCache || faceCache.dir !== path.join(config.dataDir, 'cache', 'faces')) faceCache = new FaceCache(config);
+  if (!faceCache || faceCache.dir !== path.join(config.dataDir, 'cache', 'faces'))
+    faceCache = new FaceCache(config);
   return faceCache;
 }
 
@@ -66,7 +75,9 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
 
   constructor(ctx: WhoAmI['ctx'], s: WhoAmISettings) {
     super(ctx, s);
-    const sets = loadFigureSets(BUILTIN_DIR, ctx.config.figuresDir).filter((x) => s.sets.includes(x.id));
+    const sets = loadFigureSets(BUILTIN_DIR, ctx.config.figuresDir).filter((x) =>
+      s.sets.includes(x.id),
+    );
     this.figures = pickFigures(sets, s.figures, ctx.content());
     if (!this.figures.length) throw gameError('whoami.errors.noFigures', 'no figures');
     this.faces = faces(ctx.config);
@@ -83,8 +94,6 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
     this.ctx.allPlayers(() => ({ screen: 'intro', key: 'intro', ...info }));
     this.after(INTRO_MS, () => this.nextFigure());
   }
-
-
 
   // ------------------------------------------------------------------ figure
 
@@ -168,7 +177,9 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
       endsAt: this.endsAt,
       // correct answers are shown without their text – the others are still guessing
       feed: this.feed.slice(-8).map((g) => (g.ok ? { ...g, text: null } : g)),
-      tried: [...this.tries].filter(([pid, st]) => st === this.step && !this.solved.has(pid)).map(([pid]) => pid),
+      tried: [...this.tries]
+        .filter(([pid, st]) => st === this.step && !this.solved.has(pid))
+        .map(([pid]) => pid),
       solved: [...this.solved].map(([pid, r]) => ({ pid, ...r })),
       players: this.ctx.participants(),
     };
@@ -190,7 +201,9 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
       tried: this.tries.get(pid) === this.step,
       solved: this.solved.get(pid) || null,
       solvedCount: this.solved.size,
-      mine: this.feed.filter((g) => g.pid === pid).map(({ text, ok, step }) => ({ text, ok, step })),
+      mine: this.feed
+        .filter((g) => g.pid === pid)
+        .map(({ text, ok, step }) => ({ text, ok, step })),
     };
   }
 
@@ -204,7 +217,10 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
   onPlayer(pid: string, msg: WhoAmITypes['playerMsg']) {
     if (msg.a !== 'guess' || (this.phase !== 'hint' && this.phase !== 'letters')) return;
     if (!this.scores.has(pid) || this.solved.has(pid) || this.tries.get(pid) === this.step) return;
-    const text = String(msg.text ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_GUESS_LEN);
+    const text = String(msg.text ?? '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, MAX_GUESS_LEN);
     if (!text) return;
     this.tries.set(pid, this.step);
     const ok = matchesFigure(text, this.fig);
@@ -241,9 +257,10 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
       const n = this.n;
       ctx.moderate({
         kind: 'solved',
-        what: this.step <= this.hintCount
-          ? `${this.pname(pid)} hat die gesuchte Person als Erste(r) erkannt – schon bei Hinweis ${this.step} von ${this.hintCount}. Die anderen raten noch.`
-          : `${this.pname(pid)} hat die gesuchte Person als Erste(r) erkannt – erst in der Buchstabenrunde. Die anderen raten noch.`,
+        what:
+          this.step <= this.hintCount
+            ? `${this.pname(pid)} hat die gesuchte Person als Erste(r) erkannt – schon bei Hinweis ${this.step} von ${this.hintCount}. Die anderen raten noch.`
+            : `${this.pname(pid)} hat die gesuchte Person als Erste(r) erkannt – erst in der Buchstabenrunde. Die anderen raten noch.`,
         secrets: [this.fig.name],
         weight: 0.6,
         stale: () => this.n !== n || this.phase === 'reveal',
@@ -280,12 +297,17 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
     this.phase = 'reveal';
     this.cancel?.();
     this.pending = null;
-    const solvers = [...this.solved].map(([pid, r]) => ({ pid, ...r })).sort((a, b) => a.order - b.order);
+    const solvers = [...this.solved]
+      .map(([pid, r]) => ({ pid, ...r }))
+      .sort((a, b) => a.order - b.order);
     const standings = this.standings();
     // the face is normally ready long before; wait a moment if the game was very quick
     let face = this.faces.url(fig);
     if (!face && !fig.noImage) {
-      face = await Promise.race([this.faces.ensure(fig), new Promise<null>((r) => setTimeout(() => r(null), 2_500))]);
+      face = await Promise.race([
+        this.faces.ensure(fig),
+        new Promise<null>((r) => setTimeout(() => r(null), 2_500)),
+      ]);
       if (ctx.disposed) return;
     }
     const view: Extract<WhoAmIHostView, { screen: 'reveal' }> = {
@@ -321,21 +343,27 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
         figures: this.figures.length,
       };
     });
-    this.after(REVEAL_MS + Math.min(4, solvers.length) * 600 + (view.standings ? 2_000 : 0), () => this.nextFigure());
+    this.after(REVEAL_MS + Math.min(4, solvers.length) * 600 + (view.standings ? 2_000 : 0), () =>
+      this.nextFigure(),
+    );
     const n = this.n;
     ctx.moderate({
       kind: 'reveal',
-      what: solvers.length ? 'Die gesuchte Person wird aufgedeckt. Kommentiere kurz die Person oder wer sie (früh oder spät) erkannt hat.' : 'Die gesuchte Person wird aufgedeckt – niemand hat sie erkannt.',
+      what: solvers.length
+        ? 'Die gesuchte Person wird aufgedeckt. Kommentiere kurz die Person oder wer sie (früh oder spät) erkannt hat.'
+        : 'Die gesuchte Person wird aufgedeckt – niemand hat sie erkannt.',
       facts: {
         person: fig.name,
         hinweise: this.hintCount,
-        erkannt: solvers.map((x) => ({ name: this.pname(x.pid), beiHinweis: x.step <= this.hintCount ? x.step : 'Buchstabenrunde' })),
+        erkannt: solvers.map((x) => ({
+          name: this.pname(x.pid),
+          beiHinweis: x.step <= this.hintCount ? x.step : 'Buchstabenrunde',
+        })),
       },
       weight: 0.85,
       stale: () => this.n !== n,
     });
   }
-
 
   finish() {
     this.phase = 'done';
@@ -352,7 +380,14 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
 
   report() {
     if (!this.fig) return null;
-    return { set: this.fig.setTitle, custom: this.fig.setCustom, lines: [['Figur', this.fig.name], ...this.fig.hints.map((h, i): [string, string] => [`Hinweis ${i + 1}`, h])] as ContentReport['lines'] };
+    return {
+      set: this.fig.setTitle,
+      custom: this.fig.setCustom,
+      lines: [
+        ['Figur', this.fig.name],
+        ...this.fig.hints.map((h, i): [string, string] => [`Hinweis ${i + 1}`, h]),
+      ] as ContentReport['lines'],
+    };
   }
 
   onJoin(pid: string) {
@@ -364,19 +399,20 @@ class WhoAmI extends RoundGame<WhoAmITypes, WhoAmISettings> {
     return true;
   }
 
-
   onLeave() {
     if (this.phase === 'hint' || this.phase === 'letters') this.checkAllTried();
   }
-
-
 }
 
 const whoami: GameDef<WhoAmISettings, WhoAmITypes> = {
   id: 'whoami',
   order: 40,
   demo: { figures: 1, hintTime: 5, letterTime: 1 },
-  moderator: { talk: 0.4, about: 'Wer bin ich?: Gesucht ist eine berühmte Figur, alle paar Sekunden gibt es einen neuen Hinweis. Wer sie früher errät, bekommt mehr Punkte.' },
+  moderator: {
+    talk: 0.4,
+    about:
+      'Wer bin ich?: Gesucht ist eine berühmte Figur, alle paar Sekunden gibt es einen neuen Hinweis. Wer sie früher errät, bekommt mehr Punkte.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.figuresDir],
   icon: '🕵️',
   minPlayers: 1,

@@ -10,7 +10,11 @@ export const MAX_TEAMS = TEAM_COLORS.length;
  * Makes sure every player has a team in [0, count) and no team is empty (as long as there are
  * enough players). Keeps existing choices where possible. Returns a new Map pid -> team.
  */
-export function balanceTeams(pids: string[], current: Map<string, number>, count: number): Map<string, number> {
+export function balanceTeams(
+  pids: string[],
+  current: Map<string, number>,
+  count: number,
+): Map<string, number> {
   const n = Math.max(1, Math.min(count, pids.length));
   const of = new Map<string, number>();
   const sizes: number[] = Array(n).fill(0);
@@ -44,7 +48,11 @@ export function balanceTeams(pids: string[], current: Map<string, number>, count
 }
 
 /** Random teams of (almost) equal size. */
-export function shuffleTeams(pids: string[], count: number, rnd = Math.random): Map<string, number> {
+export function shuffleTeams(
+  pids: string[],
+  count: number,
+  rnd = Math.random,
+): Map<string, number> {
   const a = [...pids];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));

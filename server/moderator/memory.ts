@@ -31,8 +31,15 @@ export function memoryFile(dataDir: string | null, pid: string): string | null {
 
 /** One line of plain text: no line breaks, no markdown structure, no control characters. */
 export function cleanNote(raw: string): string {
-  let s = String(raw || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
-  s = s.replace(/^[#>*\-–—\s]+/, '').replace(/[*_`]+/g, '').replace(/^["„“]+|["“”]+$/g, '').trim();
+  let s = String(raw || '')
+    .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  s = s
+    .replace(/^[#>*\-–—\s]+/, '')
+    .replace(/[*_`]+/g, '')
+    .replace(/^["„“]+|["“”]+$/g, '')
+    .trim();
   if (s.length > MAX_NOTE) s = `${s.slice(0, MAX_NOTE - 1).trimEnd()}…`;
   return s;
 }
@@ -59,7 +66,12 @@ export class PlayerMemory {
     let notes: string[] = [];
     if (file && fs.existsSync(file)) {
       try {
-        notes = fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.startsWith('- ')).map((l) => l.slice(2).trim()).filter(Boolean);
+        notes = fs
+          .readFileSync(file, 'utf8')
+          .split('\n')
+          .filter((l) => l.startsWith('- '))
+          .map((l) => l.slice(2).trim())
+          .filter(Boolean);
       } catch (e) {
         console.warn(`[moderator] Notizen von ${pid} nicht lesbar:`, (e as Error).message);
       }

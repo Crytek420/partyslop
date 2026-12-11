@@ -40,7 +40,10 @@
   },
   "ach": {
     "superstar": { "name": "Superstar", "desc": "Über 9.000 Punkte für die Töne" },
-    "ovation": { "name": "Standing Ovations", "desc": "Nur 5-Sterne-Bewertungen bekommen (mindestens 2)" },
+    "ovation": {
+      "name": "Standing Ovations",
+      "desc": "Nur 5-Sterne-Bewertungen bekommen (mindestens 2)"
+    },
     "harmony": { "name": "Traumpaar", "desc": "Im Duett fast alles zusammen gut getroffen" }
   },
   "stats": {
@@ -61,7 +64,13 @@
     "good": "Gut",
     "meh": "Daneben"
   },
-  "ranks": { "r0": "Brummbär", "r1": "Duschsänger", "r2": "Talent", "r3": "Star", "r4": "Superstar" },
+  "ranks": {
+    "r0": "Brummbär",
+    "r1": "Duschsänger",
+    "r2": "Talent",
+    "r3": "Star",
+    "r4": "Superstar"
+  },
   "turnOf": "Runde {round} · Song {turn} von {turns}",
   "nextUp": "Gleich auf der Bühne:",
   "part": "Stimme {n}",

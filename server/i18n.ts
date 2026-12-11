@@ -24,7 +24,8 @@ const isDict = (v: unknown): v is Dict => !!v && typeof v === 'object' && !Array
 /** `over` on top of `base`, nested objects merged (a partial translation keeps the rest German). */
 function merge(base: Dict | null, over: Dict | null): Dict {
   const out: Dict = { ...base };
-  for (const [k, v] of Object.entries(over || {})) out[k] = isDict(v) && isDict(out[k]) ? merge(out[k] as Dict, v) : v;
+  for (const [k, v] of Object.entries(over || {}))
+    out[k] = isDict(v) && isDict(out[k]) ? merge(out[k] as Dict, v) : v;
   return out;
 }
 
@@ -44,9 +45,11 @@ export class I18n {
   constructor(lang: string, games: Map<string, GameDef>) {
     this.lang = lang;
     const file = (dir: string, l: string) => readJson(path.join(dir, `${l}.json`));
-    const pick = (dir: string) => (lang === BASE ? file(dir, BASE) || {} : merge(file(dir, BASE), file(dir, lang)));
+    const pick = (dir: string) =>
+      lang === BASE ? file(dir, BASE) || {} : merge(file(dir, BASE), file(dir, lang));
     this.dict = pick(path.join(ROOT, 'i18n'));
-    for (const g of games.values()) this.dict[g.id] = pick(path.join(ROOT, 'server', 'games', g.id, 'i18n'));
+    for (const g of games.values())
+      this.dict[g.id] = pick(path.join(ROOT, 'server', 'games', g.id, 'i18n'));
     if (typeof this.dict._locale === 'string') currentLocale = this.dict._locale;
   }
 
@@ -55,7 +58,11 @@ export class I18n {
   }
 
   private get(key: string): string | string[] | Dict | undefined {
-    return key.split('.').reduce<string | string[] | Dict | undefined>((o, k) => (isDict(o) ? o[k] : undefined), this.dict);
+    return key
+      .split('.')
+      .reduce<
+        string | string[] | Dict | undefined
+      >((o, k) => (isDict(o) ? o[k] : undefined), this.dict);
   }
 
   t: Translate = (key, params = {}) => {

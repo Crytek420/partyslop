@@ -26,21 +26,33 @@ test('a phone that loses its connection keeps its place in the lobby for the gra
 
   // connection lost: still listed, marked as reconnecting
   anna.ws.close();
-  const r1 = await host.wait((m) => m.t === 'room' && playerIn(m, anna.pid)?.reconnecting === true, 3000, 'reconnecting');
+  const r1 = await host.wait(
+    (m) => m.t === 'room' && playerIn(m, anna.pid)?.reconnecting === true,
+    3000,
+    'reconnecting',
+  );
   assert.equal(playerIn(r1, anna.pid).online, false);
 
   // back within the grace period: online again, without the "joined" fanfare
   host.msgs = [];
   const again = phoneWs(srv, anna.cookie);
   await again.opened;
-  const r2 = await host.wait((m) => m.t === 'room' && playerIn(m, anna.pid)?.online === true, 3000, 'back online');
+  const r2 = await host.wait(
+    (m) => m.t === 'room' && playerIn(m, anna.pid)?.online === true,
+    3000,
+    'back online',
+  );
   assert.equal(playerIn(r2, anna.pid).reconnecting, false);
   await sleep(100);
   assert.ok(!host.msgs.some((m) => m.t === 'joined'), 'no joined message for a returning phone');
 
   // gone for longer than the grace period: removed from the lobby
   again.close();
-  await host.wait((m) => m.t === 'room' && playerIn(m, anna.pid)?.reconnecting === true, 3000, 'reconnecting again');
+  await host.wait(
+    (m) => m.t === 'room' && playerIn(m, anna.pid)?.reconnecting === true,
+    3000,
+    'reconnecting again',
+  );
   await host.wait((m) => m.t === 'room' && !playerIn(m, anna.pid), 4000, 'removed after grace');
 
   host.close();
@@ -52,7 +64,11 @@ test('kicked players leave at once (no grace period)', async () => {
   const [cleo] = phones;
   host.send({ t: 'kick', id: cleo.pid });
   assert.equal(await cleo.ws.closed, 4002);
-  const r = await host.wait((m) => m.t === 'room' && !playerIn(m, cleo.pid), 3000, 'kicked player gone');
+  const r = await host.wait(
+    (m) => m.t === 'room' && !playerIn(m, cleo.pid),
+    3000,
+    'kicked player gone',
+  );
   assert.ok(!r.players.some((p: any) => p.reconnecting));
   host.close();
   phones[1].ws.close();
@@ -81,7 +97,11 @@ test('the host pauses a game: timers stand still, input is ignored, deadlines mo
   host.send({ t: 'pause' });
 
   const sets = (await schemaOf(host, 'quiz')).find((f: any) => f.key === 'sets');
-  host.send({ t: 'start', gameId: 'quiz', settings: { rounds: 1, answerTime: 10, sets: sets.options.map((o: any) => o.value) } });
+  host.send({
+    t: 'start',
+    gameId: 'quiz',
+    settings: { rounds: 1, answerTime: 10, sets: sets.options.map((o: any) => o.value) },
+  });
   const started = await host.wait((m) => m.t === 'room' && m.phase === 'game', 3000, 'game room');
   assert.equal(started.pausable, true);
   assert.equal(started.paused, false, 'the pause in the lobby was ignored');
@@ -100,8 +120,14 @@ test('the host pauses a game: timers stand still, input is ignored, deadlines mo
   gina.ws.send({ t: 'game', a: 'answer', value: 42 });
   host.send({ t: 'next' });
   await sleep(1200);
-  assert.ok(!gina.ws.msgs.some((m) => m.t === 'view' && m.view.data?.submitted), 'no answer while paused');
-  assert.ok(!host.msgs.some((m) => m.t === 'view' && m.view?.data?.screen === 'reveal'), 'no reveal while paused');
+  assert.ok(
+    !gina.ws.msgs.some((m) => m.t === 'view' && m.view.data?.submitted),
+    'no answer while paused',
+  );
+  assert.ok(
+    !host.msgs.some((m) => m.t === 'view' && m.view?.data?.screen === 'reveal'),
+    'no reveal while paused',
+  );
 
   // resume: the views come again with the deadline moved by the paused time
   host.send({ t: 'resume' });
@@ -113,7 +139,11 @@ test('the host pauses a game: timers stand still, input is ignored, deadlines mo
 
   // playing works again
   gina.ws.send({ t: 'game', a: 'answer', value: 42 });
-  await gina.ws.wait((m) => m.t === 'view' && m.view.data?.submitted === true, 3000, 'answer after resume');
+  await gina.ws.wait(
+    (m) => m.t === 'view' && m.view.data?.submitted === true,
+    3000,
+    'answer after resume',
+  );
 
   // abort while paused: back in the lobby, not paused
   host.send({ t: 'pause' });

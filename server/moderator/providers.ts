@@ -51,7 +51,11 @@ export class AnthropicLlm implements Llm {
 
   async comment({ system, user, image }: CommentRequest): Promise<CommentResult> {
     const content: Anthropic.Beta.BetaContentBlockParam[] = [];
-    if (image) content.push({ type: 'image', source: { type: 'base64', media_type: 'image/png', data: image.toString('base64') } });
+    if (image)
+      content.push({
+        type: 'image',
+        source: { type: 'base64', media_type: 'image/png', data: image.toString('base64') },
+      });
     content.push({ type: 'text', text: user });
     const fallback = FALLBACK_MODELS.test(this.cfg.model);
     const res = await this.client.beta.messages.create({
@@ -61,16 +65,32 @@ export class AnthropicLlm implements Llm {
       output_config: { effort: this.cfg.effort },
       system,
       messages: [{ role: 'user', content }],
-      ...(fallback ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
+      ...(fallback
+        ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }
+        : {}),
     });
     const u = res.usage;
-    const inTokens = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
-    const text = res.stop_reason === 'refusal' ? '' : res.content.map((b) => (b.type === 'text' ? b.text : '')).join(' ').trim();
+    const inTokens =
+      (u.input_tokens || 0) +
+      (u.cache_read_input_tokens || 0) +
+      (u.cache_creation_input_tokens || 0);
+    const text =
+      res.stop_reason === 'refusal'
+        ? ''
+        : res.content
+            .map((b) => (b.type === 'text' ? b.text : ''))
+            .join(' ')
+            .trim();
     return { text, inTokens, outTokens: u.output_tokens || 0 };
   }
 }
 
-async function openaiFetch(key: string, timeoutMs: number, path: string, body: unknown): Promise<Response> {
+async function openaiFetch(
+  key: string,
+  timeoutMs: number,
+  path: string,
+  body: unknown,
+): Promise<Response> {
   const res = await fetch(`https://api.openai.com/v1/${path}`, {
     method: 'POST',
     headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
@@ -93,19 +113,30 @@ export class OpenAiLlm implements Llm {
 
   async comment({ system, user, image }: CommentRequest): Promise<CommentResult> {
     const content: unknown[] = [{ type: 'text', text: user }];
-    if (image) content.push({ type: 'image_url', image_url: { url: `data:image/png;base64,${image.toString('base64')}`, detail: 'low' } });
+    if (image)
+      content.push({
+        type: 'image_url',
+        image_url: { url: `data:image/png;base64,${image.toString('base64')}`, detail: 'low' },
+      });
     const res = await openaiFetch(this.cfg.apiKey, this.cfg.timeoutMs, 'chat/completions', {
       model: this.cfg.model,
       max_completion_tokens: 400,
-      messages: [{ role: 'system', content: system }, { role: 'user', content }],
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content },
+      ],
     });
-    const json = await res.json() as {
+    const json = (await res.json()) as {
       choices?: { message?: { content?: string | null; refusal?: string | null } }[];
       usage?: { prompt_tokens?: number; completion_tokens?: number };
     };
     const msg = json.choices?.[0]?.message;
     const text = !msg || msg.refusal ? '' : String(msg.content || '').trim();
-    return { text, inTokens: json.usage?.prompt_tokens || 0, outTokens: json.usage?.completion_tokens || 0 };
+    return {
+      text,
+      inTokens: json.usage?.prompt_tokens || 0,
+      outTokens: json.usage?.completion_tokens || 0,
+    };
   }
 }
 
@@ -145,7 +176,11 @@ export class MockLlm implements Llm {
     const kind = /Ereignis-Art: (\S+)/.exec(req.user)?.[1] || '?';
     await new Promise((r) => setTimeout(r, 20));
     // made-up token counts so the admin page has something to show in tests
-    return { text: this.reply.replace('{n}', String(this.n)).replace('{kind}', kind), inTokens: 500 + req.user.length, outTokens: 40 };
+    return {
+      text: this.reply.replace('{n}', String(this.n)).replace('{kind}', kind),
+      inTokens: 500 + req.user.length,
+      outTokens: 40,
+    };
   }
 }
 

@@ -2,7 +2,16 @@ import { h, clear } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { serverNow, syncClock } from '../common/ws.js';
 import { audio } from '../common/audio.js';
-import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, crownEl, chipStack } from '../common/pixel.js';
+import {
+  avatarEl,
+  faceEl,
+  emojiImg,
+  rawEmojiImg,
+  iconText,
+  gameIcon,
+  crownEl,
+  chipStack,
+} from '../common/pixel.js';
 import { unknownPlayer, type GameScreen, type HostApi, type HostModule } from '../common/api.js';
 import type { HostView, RoomPlayer, ServerToHost } from '/shared/protocol.js';
 import { wordmark } from '../common/brand.js';
@@ -16,12 +25,19 @@ await loadI18n();
 
 const gameId = new URLSearchParams(location.search).get('game') || '';
 const app = document.getElementById('app')!;
-const state = { players: new Map<string, RoomPlayer>(), endsAt: null as number | null, gameName: '' };
+const state = {
+  players: new Map<string, RoomPlayer>(),
+  endsAt: null as number | null,
+  gameName: '',
+};
 
 const api: HostApi = {
   send: () => {},
   // the viewer can't control the game – only Kritzeln's drawing sync is passed on
-  game: (msg) => { if ((msg as { a?: string })?.a === 'sync') ws.readyState === 1 && ws.send(JSON.stringify({ t: 'game', a: 'sync' })); },
+  game: (msg) => {
+    if ((msg as { a?: string })?.a === 'sync')
+      ws.readyState === 1 && ws.send(JSON.stringify({ t: 'game', a: 'sync' }));
+  },
   player: (pid) => state.players.get(pid) || unknownPlayer(pid),
   players: () => [...state.players.values()],
   room: () => null,
@@ -43,9 +59,21 @@ const api: HostApi = {
 
 // ------------------------------------------------------------------ banner
 const timeEl = h('span.demo-time');
-const soundBtn = h('button.btn.small.ghost', { onclick: () => { audio.unlock(); soundBtn.classList.add('hidden'); } }, emojiImg('🔊', 18), t('demo.sound'));
+const soundBtn = h(
+  'button.btn.small.ghost',
+  {
+    onclick: () => {
+      audio.unlock();
+      soundBtn.classList.add('hidden');
+    },
+  },
+  emojiImg('🔊', 18),
+  t('demo.sound'),
+);
 const titleEl = h('span.demo-title');
-document.body.append(h('div.demo-banner', h('span.demo-badge', 'DEMO'), titleEl, h('span.grow'), soundBtn, timeEl));
+document.body.append(
+  h('div.demo-banner', h('span.demo-badge', 'DEMO'), titleEl, h('span.grow'), soundBtn, timeEl),
+);
 setInterval(() => {
   if (!state.endsAt) return;
   timeEl.textContent = `${Math.max(0, Math.ceil((state.endsAt - serverNow()) / 1000))} s`;
@@ -78,10 +106,21 @@ function ranking(view: Extract<HostView, { screen: 'podium' }>) {
   mount('podium', (el) => {
     el.classList.add('center-screen', 'demo-podium');
     audio.fanfare();
-    el.append(h('h1', t('podium.title')), h('div.demo-ranking', view.ranking.map((r) => {
-      const p = api.player(r.id);
-      return h('div.demo-rank', h('div.demo-place', `${r.rank}.`), avatarEl(p, { pose: r.pose, scale: r.rank === 1 ? 6 : 4, name: true }), h('div.demo-score', r.label || points(r.score)));
-    })));
+    el.append(
+      h('h1', t('podium.title')),
+      h(
+        'div.demo-ranking',
+        view.ranking.map((r) => {
+          const p = api.player(r.id);
+          return h(
+            'div.demo-rank',
+            h('div.demo-place', `${r.rank}.`),
+            avatarEl(p, { pose: r.pose, scale: r.rank === 1 ? 6 : 4, name: true }),
+            h('div.demo-score', r.label || points(r.score)),
+          );
+        }),
+      ),
+    );
   });
 }
 
@@ -89,14 +128,28 @@ function ended(reason: string) {
   current.inst?.destroy?.();
   current = { key: 'end', inst: {} };
   audio.fadeOutMusic(0.5);
-  const texts: Record<string, string> = { busy: t('demo.busy'), too_many: t('demo.tooMany'), failed: t('demo.failed'), unknown: t('demo.failed') };
+  const texts: Record<string, string> = {
+    busy: t('demo.busy'),
+    too_many: t('demo.tooMany'),
+    failed: t('demo.failed'),
+    unknown: t('demo.failed'),
+  };
   const text = texts[reason] || t('demo.over');
-  clear(app).append(h('div.screen.center-screen', wordmark('logo demo-end-logo'), h('h2', text), h('div.muted', t('demo.joinHint'))));
+  clear(app).append(
+    h(
+      'div.screen.center-screen',
+      wordmark('logo demo-end-logo'),
+      h('h2', text),
+      h('div.muted', t('demo.joinHint')),
+    ),
+  );
   window.parent?.postMessage({ partyslopDemo: 'end', reason }, location.origin);
 }
 
 // ------------------------------------------------------------------ socket
-const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/demo?game=${encodeURIComponent(gameId)}`);
+const ws = new WebSocket(
+  `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/demo?game=${encodeURIComponent(gameId)}`,
+);
 let done = false;
 loading();
 ws.onmessage = async (e) => {
@@ -137,4 +190,6 @@ ws.onmessage = async (e) => {
     default:
   }
 };
-ws.onclose = () => { if (!done) ended('closed'); };
+ws.onclose = () => {
+  if (!done) ended('closed');
+};

@@ -28,7 +28,11 @@
     "cookies": "Mit YouTube-Konto.",
     "noYtdlp": "yt-dlp nicht gefunden – es sind nur lokale Audiodateien abspielbar.",
     "badge": "abspielbar / gesamt",
-    "modes": { "download": "Download", "stream": "Streaming", "auto": "Download + Streaming-Fallback" }
+    "modes": {
+      "download": "Download",
+      "stream": "Streaming",
+      "auto": "Download + Streaming-Fallback"
+    }
   },
   "intro": {
     "title": "So geht's",
@@ -91,13 +95,22 @@
     "named": "Songs erkannt"
   },
   "ach": {
-    "name_that_tune": { "name": "Shazam auf zwei Beinen", "desc": "Titel und Interpret eines Songs richtig erkannt." },
+    "name_that_tune": {
+      "name": "Shazam auf zwei Beinen",
+      "desc": "Titel und Interpret eines Songs richtig erkannt."
+    },
     "perfect_year": { "name": "Zeitreisender", "desc": "Das Erscheinungsjahr exakt getroffen." },
     "streak5": { "name": "Im Takt", "desc": "Fünf Songs hintereinander richtig einsortiert." },
     "oldie": { "name": "Oldie-Kenner", "desc": "Einen Song von vor 1970 richtig einsortiert." },
     "buyer": { "name": "Gekauft!", "desc": "Eine Karte mit Münzen gekauft." },
-    "historian": { "name": "Musikhistoriker", "desc": "Den Zeitstrahl als Erster vervollständigt." },
-    "song_champ": { "name": "Plattenkönig", "desc": "Song Quiz gegen mindestens 2 Gegner gewonnen." }
+    "historian": {
+      "name": "Musikhistoriker",
+      "desc": "Den Zeitstrahl als Erster vervollständigt."
+    },
+    "song_champ": {
+      "name": "Plattenkönig",
+      "desc": "Song Quiz gegen mindestens 2 Gegner gewonnen."
+    }
   },
   "errors": {
     "notEnough": "Zu wenige abspielbare Songs. Wähle mehr Listen oder prüfe die Musik-Einstellungen.",

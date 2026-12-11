@@ -26,7 +26,10 @@ async function png(g: PixelGrid, size: number, scale: number, file: string) {
       if (!c) continue;
       const hex = TV_PALETTE[c];
       const o = (y * art + x) * 4;
-      buf[o] = parseInt(hex.slice(1, 3), 16); buf[o + 1] = parseInt(hex.slice(3, 5), 16); buf[o + 2] = parseInt(hex.slice(5, 7), 16); buf[o + 3] = 255;
+      buf[o] = parseInt(hex.slice(1, 3), 16);
+      buf[o + 1] = parseInt(hex.slice(3, 5), 16);
+      buf[o + 2] = parseInt(hex.slice(5, 7), 16);
+      buf[o + 3] = 255;
     }
   }
   const at = Math.floor((size - art) / 2);

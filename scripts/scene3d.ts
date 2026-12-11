@@ -18,14 +18,17 @@ if (!game) {
   process.exit(2);
 }
 const OUT = process.env.SHOTS || 'shots';
-const W = Number(process.env.W || 844), H = Number(process.env.H || 390);
+const W = Number(process.env.W || 844),
+  H = Number(process.env.H || 390);
 mkdirSync(OUT, { recursive: true });
 
 // playwright-core is not a dependency of the app (see the Docker line above)
 const { chromium } = (await import('playwright-core' as string)) as { chromium: any };
 const errors: string[] = [];
 const srv = await startServer();
-const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const browser = await chromium.launch({
+  args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+});
 try {
   const page = await browser.newPage({ viewport: { width: W, height: H } });
   page.on('pageerror', (e: Error) => errors.push(e.message));
@@ -33,11 +36,14 @@ try {
     if (m.type() === 'error') errors.push(m.text());
   });
   // an empty page of the server's origin with the import map of the real pages
-  await page.route(`${srv.P}/__scene3d`, (r: any) => r.fulfill({
-    contentType: 'text/html',
-    body: '<!doctype html><html><head><script type="importmap">{ "imports": { "pixi.js": "/vendor/pixi.mjs" } }</script>'
-      + '<link rel="stylesheet" href="/css/pixel.css"></head><body style="margin:0"><div id="s" style="position:fixed;inset:0"></div></body></html>',
-  }));
+  await page.route(`${srv.P}/__scene3d`, (r: any) =>
+    r.fulfill({
+      contentType: 'text/html',
+      body:
+        '<!doctype html><html><head><script type="importmap">{ "imports": { "pixi.js": "/vendor/pixi.mjs" } }</script>' +
+        '<link rel="stylesheet" href="/css/pixel.css"></head><body style="margin:0"><div id="s" style="position:fixed;inset:0"></div></body></html>',
+    }),
+  );
   await page.goto(`${srv.P}/__scene3d`);
   const t0 = Date.now();
   // the browser side as source text (this file is type-checked without the DOM)

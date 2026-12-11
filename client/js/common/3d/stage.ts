@@ -25,7 +25,12 @@ export interface StageOptions {
   /** hemisphere light: sky and ground colours */
   sky?: number;
   groundLight?: number;
-  sun?: { color?: number; intensity?: number; from: { x: number; y: number; z: number }; to: { x: number; y: number; z: number } };
+  sun?: {
+    color?: number;
+    intensity?: number;
+    from: { x: number; y: number; z: number };
+    to: { x: number; y: number; z: number };
+  };
   fov?: number;
   near?: number;
   far?: number;
@@ -49,9 +54,22 @@ export class Tags {
 
   add(id: string, text: string, s: TagStyle = {}) {
     const tag = new Container();
-    const label = new Text({ text, style: { fontFamily: 'VT323, monospace', fontSize: s.size ?? 16, fill: 0xffffff, stroke: { color: 0x000000, width: 3 } }, resolution: 2 });
+    const label = new Text({
+      text,
+      style: {
+        fontFamily: 'VT323, monospace',
+        fontSize: s.size ?? 16,
+        fill: 0xffffff,
+        stroke: { color: 0x000000, width: 3 },
+      },
+      resolution: 2,
+    });
     label.anchor.set(0.5, 1);
-    const dot = new Text({ text: '▼', style: { fontSize: 10, fill: s.color ?? 0xffffff }, resolution: 2 });
+    const dot = new Text({
+      text: '▼',
+      style: { fontSize: 10, fill: s.color ?? 0xffffff },
+      resolution: 2,
+    });
     dot.anchor.set(0.5, 0);
     tag.addChild(label, dot);
     this.map.set(id, tag);
@@ -93,17 +111,39 @@ export class Stage3D {
     this.scale = typeof o.scale === 'number' ? o.scale : 1;
     this.ready = this.app
       .init({
-        ...(on ? { resizeTo: o.parent } : { width: o.width ?? 448, height: o.height ?? 252, preserveDrawingBuffer: true, autoStart: false }),
-        preference: 'webgl', antialias: false, resolution: on ? this.scale : 1, background: o.background ?? 0x000000, powerPreference: 'high-performance',
+        ...(on
+          ? { resizeTo: o.parent }
+          : {
+              width: o.width ?? 448,
+              height: o.height ?? 252,
+              preserveDrawingBuffer: true,
+              autoStart: false,
+            }),
+        preference: 'webgl',
+        antialias: false,
+        resolution: on ? this.scale : 1,
+        background: o.background ?? 0x000000,
+        powerPreference: 'high-performance',
       })
       .then(() => {
         if (this.destroyed) return;
         const { width, height } = this.app.screen;
         this.view = new View3D({
-          width, height, autoResize: on,
+          width,
+          height,
+          autoResize: on,
           background: o.background ?? 0x000000,
           environment: { skyColor: o.sky ?? 0xffffff, groundColor: o.groundLight ?? 0x606060 },
-          ...(o.fog === false || !o.fog ? {} : { fog: { type: 'linear', color: o.fog.color ?? o.background ?? 0xffffff, near: o.fog.near, far: o.fog.far } }),
+          ...(o.fog === false || !o.fog
+            ? {}
+            : {
+                fog: {
+                  type: 'linear',
+                  color: o.fog.color ?? o.background ?? 0xffffff,
+                  near: o.fog.near,
+                  far: o.fog.far,
+                },
+              }),
           toneMapping: 'none',
         });
         const cam = this.view.camera;
@@ -111,7 +151,10 @@ export class Stage3D {
         cam.near = o.near ?? 0.2;
         cam.far = o.far ?? 100;
         if (o.sun) {
-          const sun = new DirectionalLight({ intensity: o.sun.intensity ?? 1.2, color: o.sun.color ?? 0xffffff });
+          const sun = new DirectionalLight({
+            intensity: o.sun.intensity ?? 1.2,
+            color: o.sun.color ?? 0xffffff,
+          });
           sun.position.set(o.sun.from.x, o.sun.from.y, o.sun.from.z);
           this.view.root.addChild(sun);
           sun.lookAt(o.sun.to);

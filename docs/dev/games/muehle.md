@@ -5,12 +5,12 @@ Game id `muehle` · [Player docs](../../games/muehle.md) · general module contr
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/muehle.ts`](../../../shared/games/muehle.ts) | board geometry (used by server, TV, phones and bots) and the contract |
-| [`server/games/muehle/engine.ts`](../../../server/games/muehle/engine.ts) | `MuehleEngine`: the rules of one board |
-| [`server/games/muehle/index.ts`](../../../server/games/muehle/index.ts) | `Muehle`: pairing, parallel boards, timers, views |
-| [`client/games/muehle/`](../../../client/games/muehle/) | `board.ts` (the board with SVG lines, shared by TV and phone), `host.ts`, `player.ts` |
+| File                                                                      |                                                                                       |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [`shared/games/muehle.ts`](../../../shared/games/muehle.ts)               | board geometry (used by server, TV, phones and bots) and the contract                 |
+| [`server/games/muehle/engine.ts`](../../../server/games/muehle/engine.ts) | `MuehleEngine`: the rules of one board                                                |
+| [`server/games/muehle/index.ts`](../../../server/games/muehle/index.ts)   | `Muehle`: pairing, parallel boards, timers, views                                     |
+| [`client/games/muehle/`](../../../client/games/muehle/)                   | `board.ts` (the board with SVG lines, shared by TV and phone), `host.ts`, `player.ts` |
 
 ## Geometry
 

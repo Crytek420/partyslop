@@ -73,7 +73,15 @@ export type GeoPlayerView =
   | Intro
   | { screen: 'wait'; key: string }
   | (GuessBase & { screen: 'guess'; pin: XY | null })
-  | { screen: 'reveal'; key: string; name: string; info: string; map: MapInfo; target: XY; mine: GeoResult | null }
+  | {
+      screen: 'reveal';
+      key: string;
+      name: string;
+      info: string;
+      map: MapInfo;
+      target: XY;
+      mine: GeoResult | null;
+    }
   | (Scores & Partial<Standing> & { delta?: number; players: number });
 
 export type GeoTypes = {

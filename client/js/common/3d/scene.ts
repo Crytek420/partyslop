@@ -9,7 +9,18 @@
  * - `chaseCamera` / `firstPerson`: the two cameras of a third-person game
  */
 import { Texture } from '/vendor/pixi.mjs';
-import { BatchedMesh3D, Container3D, FlatMaterial, Matrix4, Mesh3D, RenderPassBit, SphereGeometry, Sprite3D, type Camera3D, type Geometry3D } from './pixi3d.js';
+import {
+  BatchedMesh3D,
+  Container3D,
+  FlatMaterial,
+  Matrix4,
+  Mesh3D,
+  RenderPassBit,
+  SphereGeometry,
+  Sprite3D,
+  type Camera3D,
+  type Geometry3D,
+} from './pixi3d.js';
 
 /** any material a batched slot takes (Phong, Flat, Standard …) */
 type AnyMaterial = Parameters<BatchedMesh3D['setMaterialAt']>[1];
@@ -66,13 +77,15 @@ export class Props {
 
   /** Hides the copies within `r` of the segment a→b (a = b: around a point); `null` shows all. */
   hideNear(a: XZ | null, b: XZ = a ?? { x: 0, z: 0 }, r = 1.9) {
-    const dx = b.x - (a?.x ?? 0), dz = b.z - (a?.z ?? 0);
+    const dx = b.x - (a?.x ?? 0),
+      dz = b.z - (a?.z ?? 0);
     const len2 = dx * dx + dz * dz || 1;
     this.items.forEach((c, i) => {
       let hide = 0;
       if (a) {
         const t = Math.max(0, Math.min(1, ((c.x - a.x) * dx + (c.z - a.z) * dz) / len2));
-        const px = a.x + dx * t - c.x, pz = a.z + dz * t - c.z;
+        const px = a.x + dx * t - c.x,
+          pz = a.z + dz * t - c.z;
         hide = px * px + pz * pz < r * r ? 1 : 0;
       }
       if (hide === this.hidden[i]) return;
@@ -141,7 +154,14 @@ export class Billboard {
     this.front = nearest(Texture.from(frontCanvas));
     this.back = nearest(Texture.from(backCanvas));
     this.lying = nearest(Texture.from(this.lyingCanvas));
-    this.sprite = new Sprite3D({ texture: this.front, billboardMode: 'cylindrical', anchor: { x: 0.5, y: 1 }, alphaMode: 'mask', alphaCutoff: 0.5, height });
+    this.sprite = new Sprite3D({
+      texture: this.front,
+      billboardMode: 'cylindrical',
+      anchor: { x: 0.5, y: 1 },
+      alphaMode: 'mask',
+      alphaCutoff: 0.5,
+      height,
+    });
     this.node.addChild(this.sprite, this.gear);
   }
 
@@ -168,7 +188,9 @@ export class Billboard {
     const tex = p.lying ? this.lying : Math.abs(rel) < Math.PI / 2 ? this.front : this.back;
     if (this.sprite.texture !== tex) this.sprite.texture = tex;
     const h = this.height;
-    this.sprite.setSize(p.lying ? { width: h, height: h * 0.55 } : { width: h * (tex.width / tex.height), height: h });
+    this.sprite.setSize(
+      p.lying ? { width: h, height: h * 0.55 } : { width: h * (tex.width / tex.height), height: h },
+    );
     const alpha = p.alpha ?? 1;
     this.sprite.alpha = alpha;
     this.sprite.alphaMode = alpha < 1 ? 'blend' : 'mask';
@@ -200,7 +222,12 @@ export class Bursts {
 
   /** colours: the first while young, the second after 30 % of the life */
   add(x: number, y: number, z: number, size: number, life: number, colors: [number, number]) {
-    const mat = new FlatMaterial({ baseColor: colors[0], alphaMode: 'blend', alpha: 0.85, fog: false });
+    const mat = new FlatMaterial({
+      baseColor: colors[0],
+      alphaMode: 'blend',
+      alpha: 0.85,
+      fog: false,
+    });
     const mesh = new Mesh3D({ geometry: this.geo, material: mat });
     mesh.position.set(x, y, z);
     mesh.scale.set(0.3);
@@ -226,12 +253,25 @@ export class Bursts {
 // ------------------------------------------------------------------ cameras
 
 /** The camera at an eye point, looking along yaw and pitch (degrees). */
-export function firstPerson(cam: Camera3D, x: number, eyeY: number, z: number, yaw: number, pitch: number, fovV: number) {
-  const r = yaw * D2R, p = pitch * D2R;
+export function firstPerson(
+  cam: Camera3D,
+  x: number,
+  eyeY: number,
+  z: number,
+  yaw: number,
+  pitch: number,
+  fovV: number,
+) {
+  const r = yaw * D2R,
+    p = pitch * D2R;
   cam.fov = fovV;
   cam.zoom = 1;
   cam.position.set(x, eyeY, z);
-  cam.lookAt({ x: x + Math.cos(r) * Math.cos(p), y: eyeY + Math.sin(p), z: z + Math.sin(r) * Math.cos(p) });
+  cam.lookAt({
+    x: x + Math.cos(r) * Math.cos(p),
+    y: eyeY + Math.sin(p),
+    z: z + Math.sin(r) * Math.cos(p),
+  });
 }
 
 export interface ChaseOptions {
@@ -274,9 +314,11 @@ export class ChaseCam {
     const head = gy + (o.head ?? 1.7);
     let back = o.back ?? 4.6;
     for (; back > 1; back -= 0.25) {
-      if (!o.blocked?.(x - Math.cos(r) * back, head + 1.2 + back * 0.12, z - Math.sin(r) * back)) break;
+      if (!o.blocked?.(x - Math.cos(r) * back, head + 1.2 + back * 0.12, z - Math.sin(r) * back))
+        break;
     }
-    const cx = x - Math.cos(r) * back, cz = z - Math.sin(r) * back;
+    const cx = x - Math.cos(r) * back,
+      cz = z - Math.sin(r) * back;
     const cy = Math.max(head + 0.65 + back * 0.12 - pitch * 0.03, o.ground(cx, cz) + 0.6);
     const k = this.init ? 0.35 : 1;
     this.init = true;
@@ -287,7 +329,11 @@ export class ChaseCam {
     cam.zoom = 1;
     cam.position.set(this.pos.x, this.pos.y, this.pos.z);
     const t = o.ahead ?? 10;
-    cam.lookAt({ x: x + Math.cos(r) * t, y: gy + 0.6 + Math.tan(pitch * D2R) * t, z: z + Math.sin(r) * t });
+    cam.lookAt({
+      x: x + Math.cos(r) * t,
+      y: gy + 0.6 + Math.tan(pitch * D2R) * t,
+      z: z + Math.sin(r) * t,
+    });
     return { x: this.pos.x, z: this.pos.z };
   }
 }

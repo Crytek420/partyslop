@@ -61,14 +61,23 @@ interface Intro {
   teams: TeamScore[];
 }
 
-export type TabooHostView = (Intro & { endsAt: number }) | (TabooTurn & { screen: 'turn'; results: CardResult[] }) | TabooSummary;
+export type TabooHostView =
+  | (Intro & { endsAt: number })
+  | (TabooTurn & { screen: 'turn'; results: CardResult[] })
+  | TabooSummary;
 
 export type TabooRole = 'explainer' | 'guesser' | 'watcher';
 
 export type TabooPlayerView =
   | (Intro & { myTeam: number | null })
   | { screen: 'wait'; key: string }
-  | (TabooTurn & { screen: 'turn'; myTeam: number | null; role: TabooRole; card: TabooCard | null; results: CardResult[] })
+  | (TabooTurn & {
+      screen: 'turn';
+      myTeam: number | null;
+      role: TabooRole;
+      card: TabooCard | null;
+      results: CardResult[];
+    })
   | TabooSummary;
 
 export type TabooTypes = {

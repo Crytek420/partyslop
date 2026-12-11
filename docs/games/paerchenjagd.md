@@ -2,9 +2,9 @@
 
 > Flip cards, find pairs – who remembers the most?
 
-| Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 1–16 | optional: 2 teams | – | ✔ |
+| Players | Teams             | Audience | Pause |
+| ------- | ----------------- | -------- | ----- |
+| 1–16    | optional: 2 teams | –        | ✔    |
 
 ## How to play
 
@@ -25,10 +25,10 @@ The lobby chooses free-for-all or teams. If the time per card runs out, the turn
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Anzahl Paare | 12 | 4–30 |
-| Zeit pro Karte | 20 s | 10–60 s |
+| Setting        | Default | Range   |
+| -------------- | ------- | ------- |
+| Anzahl Paare   | 12      | 4–30    |
+| Zeit pro Karte | 20 s    | 10–60 s |
 
 ---
 

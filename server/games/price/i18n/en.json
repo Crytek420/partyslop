@@ -25,7 +25,10 @@
     "close_call": { "name": "Just under", "desc": "Less than 1 % below the real price." },
     "quick_draw": { "name": "Bargain hunter", "desc": "Guessed within 5 seconds and still won." },
     "streak": { "name": "Price whiz", "desc": "Won three rounds in a row." },
-    "quiz_master": { "name": "Shopping queen", "desc": "Won Price Fever alone against at least 2 opponents." },
+    "quiz_master": {
+      "name": "Shopping queen",
+      "desc": "Won Price Fever alone against at least 2 opponents."
+    },
     "flawless": { "name": "Cashing up", "desc": "Won every round (at least 5 rounds)." },
     "way_off": { "name": "Out of touch", "desc": "Off by more than a factor of 10." }
   },

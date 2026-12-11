@@ -3,8 +3,28 @@ import { shuffle } from '../../util.ts';
 import { cleanPad } from '../../../shared/controller.ts';
 import { Arena, type ArenaEvent } from './arena.ts';
 import {
-  ARENA_MAX, ARENA_NAMES, BASIC_KIT, COUNTDOWN_MS, FULL_EVERY, ITEMS, LAYOUTS, LOADED_KIT, PHONE_EVERY, PLACE_PTS, SLEEP_MS, SUDDEN_MS, TICK_MS, TWO_FROM,
-  type ArenaInfo, type BlastMsg, type BlastSettings, type BlastTypes, type ItemKind, type Layout, type RoundResult, type TeamInfo,
+  ARENA_MAX,
+  ARENA_NAMES,
+  BASIC_KIT,
+  COUNTDOWN_MS,
+  FULL_EVERY,
+  ITEMS,
+  LAYOUTS,
+  LOADED_KIT,
+  PHONE_EVERY,
+  PLACE_PTS,
+  SLEEP_MS,
+  SUDDEN_MS,
+  TICK_MS,
+  TWO_FROM,
+  type ArenaInfo,
+  type BlastMsg,
+  type BlastSettings,
+  type BlastTypes,
+  type ItemKind,
+  type Layout,
+  type RoundResult,
+  type TeamInfo,
 } from '../../../shared/games/blast.ts';
 import type { GameDef } from '../../types.ts';
 import type { Team } from '../../../shared/protocol.ts';
@@ -84,7 +104,8 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
       const lists = this.teamList.map((t) => shuffle(t.members.filter((m) => pids.includes(m))));
       const rest = shuffle(pids.filter((p) => !lists.some((l) => l.includes(p))));
       order = [];
-      for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length) order.push(l[i]);
+      for (let i = 0; lists.some((l) => i < l.length); i++)
+        for (const l of lists) if (i < l.length) order.push(l[i]);
       order.push(...rest);
     } else order = shuffle(pids);
     const g: string[][] = [[], []];
@@ -98,8 +119,16 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
     this.phase = 'intro';
     const items = this.s.items;
     this.ctx.host({
-      screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, rounds: this.s.rounds, arenas: this.groups.length, items,
-      teams: this.teamList.length > 0, mix: this.s.mix, final: this.finalRound > 0, ghosts: this.s.ghosts,
+      screen: 'intro',
+      key: 'intro',
+      endsAt: Date.now() + INTRO_MS,
+      rounds: this.s.rounds,
+      arenas: this.groups.length,
+      items,
+      teams: this.teamList.length > 0,
+      mix: this.s.mix,
+      final: this.finalRound > 0,
+      ghosts: this.s.ghosts,
     });
     this.ctx.allPlayers(() => ({ screen: 'intro', key: 'intro', ghosts: this.s.ghosts }));
     this.after(INTRO_MS, () => this.startRound());
@@ -115,13 +144,21 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
     // late joiners: into the smaller arena (in the ladder: B)
     for (const pid of this.late.splice(0)) {
       if (!this.ctx.participants().includes(pid)) continue;
-      const g = this.groups.length > 1 && this.s.mix === 'ladder' ? this.groups[1] : this.groups.reduce((a, b) => (b.length < a.length ? b : a));
+      const g =
+        this.groups.length > 1 && this.s.mix === 'ladder'
+          ? this.groups[1]
+          : this.groups.reduce((a, b) => (b.length < a.length ? b : a));
       if (g.length < ARENA_MAX) g.push(pid);
     }
-    let groups = this.groups.map((g) => g.filter((pid) => this.ctx.participants().includes(pid))).filter((g) => g.length);
+    let groups = this.groups
+      .map((g) => g.filter((pid) => this.ctx.participants().includes(pid)))
+      .filter((g) => g.length);
     if (this.round === this.finalRound) {
       // the grand final: the best 4 of each arena
-      const best = (g: string[]) => rankScores(g.map((pid) => ({ pid, score: this.scores.get(pid) || 0 }))).slice(0, 4).map((r) => r.pid);
+      const best = (g: string[]) =>
+        rankScores(g.map((pid) => ({ pid, score: this.scores.get(pid) || 0 })))
+          .slice(0, 4)
+          .map((r) => r.pid);
       this.finalists = groups.flatMap(best);
       groups = [this.finalists];
     }
@@ -137,8 +174,15 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
       // teams only count in an arena with at least two of them
       const teamsHere = new Set(pids.map((p) => this.ctx.teamOf(p)).filter((t) => t !== null));
       return new Arena({
-        id, layout, seed: seed + id * 7919, pids: shuffle(pids), kit: this.s.startKit === 'loaded' ? LOADED_KIT : BASIC_KIT,
-        items: this.s.items, ghosts: this.s.ghosts, endsAt: this.endsAt, suddenAt: this.suddenAt,
+        id,
+        layout,
+        seed: seed + id * 7919,
+        pids: shuffle(pids),
+        kit: this.s.startKit === 'loaded' ? LOADED_KIT : BASIC_KIT,
+        items: this.s.items,
+        ghosts: this.s.ghosts,
+        endsAt: this.endsAt,
+        suddenAt: this.suddenAt,
         teamOf: teamsHere.size > 1 ? (p) => this.ctx.teamOf(p) : undefined,
       });
     });
@@ -150,8 +194,13 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
     this.loop();
     const names = groups.map((g) => g.map((p) => this.pname(p)));
     this.ctx.moderate({
-      kind: 'round', weight: 0.3, stale: () => Date.now() > this.goAt + 2000,
-      what: this.round === this.finalRound ? 'Das große Finale beginnt: die besten Bomber aus beiden Arenen in einer Arena.' : `Runde ${this.round} von ${this.s.rounds} beginnt${names.length > 1 ? ' in zwei Arenen gleichzeitig' : ''}.`,
+      kind: 'round',
+      weight: 0.3,
+      stale: () => Date.now() > this.goAt + 2000,
+      what:
+        this.round === this.finalRound
+          ? 'Das große Finale beginnt: die besten Bomber aus beiden Arenen in einer Arena.'
+          : `Runde ${this.round} von ${this.s.rounds} beginnt${names.length > 1 ? ' in zwei Arenen gleichzeitig' : ''}.`,
       facts: { arenen: names },
     });
   }
@@ -213,7 +262,9 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
       switch (ev.e) {
         case 'boom':
           this.ctx.hostEvent({ e: 'boom', a: a.id, x: ev.x, y: ev.y, n: ev.n });
-          for (const p of a.players) if (p.alive && Math.abs(p.x - ev.x) + Math.abs(p.y - ev.y) <= NEAR) this.ctx.playerEvent(p.pid, { e: 'near' });
+          for (const p of a.players)
+            if (p.alive && Math.abs(p.x - ev.x) + Math.abs(p.y - ev.y) <= NEAR)
+              this.ctx.playerEvent(p.pid, { e: 'near' });
           break;
         case 'out':
           this.ctx.hostEvent({ e: 'out', a: a.id, pid: ev.pid, by: ev.by, how: ev.how });
@@ -225,7 +276,15 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
           changed = true;
           break;
         case 'pickup':
-          this.ctx.hostEvent({ e: 'pickup', a: a.id, pid: ev.pid, kind: ev.kind, x: ev.x, y: ev.y, curse: ev.curse });
+          this.ctx.hostEvent({
+            e: 'pickup',
+            a: a.id,
+            pid: ev.pid,
+            kind: ev.kind,
+            x: ev.x,
+            y: ev.y,
+            curse: ev.curse,
+          });
           this.ctx.playerEvent(ev.pid, { e: 'pickup', kind: ev.kind, curse: ev.curse });
           break;
         case 'pop':
@@ -239,7 +298,14 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
         case 'chain':
           this.ctx.hostEvent({ e: 'chain', a: a.id, pid: ev.pid, n: ev.n });
           if (ev.n >= 4) this.ctx.unlock(ev.pid, 'chain');
-          if (ev.n >= 4) this.ctx.moderate({ kind: 'chain', weight: 0.35, what: `Kettenreaktion: ${ev.n} Bomben auf einmal!`, facts: { name: this.pname(ev.pid), bomben: ev.n }, stale: () => this.phase !== 'play' });
+          if (ev.n >= 4)
+            this.ctx.moderate({
+              kind: 'chain',
+              weight: 0.35,
+              what: `Kettenreaktion: ${ev.n} Bomben auf einmal!`,
+              facts: { name: this.pname(ev.pid), bomben: ev.n },
+              stale: () => this.phase !== 'play',
+            });
           break;
         case 'sudden':
           this.ctx.hostEvent({ e: 'sudden', a: a.id });
@@ -289,18 +355,28 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
     this.up = [];
     this.down = [];
     if (!final && two) this.groups = this.nextGroups();
-    const next: 'round' | 'final' | 'end' = this.round >= this.s.rounds ? 'end' : this.round + 1 === this.finalRound ? 'final' : 'round';
+    const next: 'round' | 'final' | 'end' =
+      this.round >= this.s.rounds ? 'end' : this.round + 1 === this.finalRound ? 'final' : 'round';
     if (next === 'final') {
-      const best = (g: string[]) => rankScores(g.map((pid) => ({ pid, score: this.scores.get(pid) || 0 }))).slice(0, 4).map((r) => r.pid);
+      const best = (g: string[]) =>
+        rankScores(g.map((pid) => ({ pid, score: this.scores.get(pid) || 0 })))
+          .slice(0, 4)
+          .map((r) => r.pid);
       this.finalists = this.groups.flatMap(best);
     }
     this.broadcastBreak(next);
     const st = this.standings();
     if (st.length >= 2) {
       this.ctx.moderate({
-        kind: 'standings', weight: 0.3, stale: () => this.phase !== 'break',
+        kind: 'standings',
+        weight: 0.3,
+        stale: () => this.phase !== 'break',
         what: `Zwischenstand nach Runde ${this.round} von ${this.s.rounds}. Nur kurz: eine Auffälligkeit.`,
-        facts: { stand: st.slice(0, 6).map((r) => ({ platz: r.rank, name: this.pname(r.pid), punkte: r.score })) },
+        facts: {
+          stand: st
+            .slice(0, 6)
+            .map((r) => ({ platz: r.rank, name: this.pname(r.pid), punkte: r.score })),
+        },
       });
     }
     this.after(BREAK_MS, () => (next === 'end' ? this.finishGame() : this.startRound()));
@@ -310,21 +386,34 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
   nextGroups(): string[][] {
     const [A, B] = this.arenas;
     if (this.s.mix === 'fixed') return [A.order, B.order];
-    if (this.s.mix === 'shuffle' || this.teamList.length) return this.split([...A.order, ...B.order]);
+    if (this.s.mix === 'shuffle' || this.teamList.length)
+      return this.split([...A.order, ...B.order]);
     // ladder: the best of B go up, the last of A go down
-    const byPlace = (a: Arena) => [...a.order].sort((x, y) => (a.places.get(x) ?? 99) - (a.places.get(y) ?? 99) || (a.byPid.get(y)!.kills - a.byPid.get(x)!.kills));
-    const sa = byPlace(A), sb = byPlace(B);
+    const byPlace = (a: Arena) =>
+      [...a.order].sort(
+        (x, y) =>
+          (a.places.get(x) ?? 99) - (a.places.get(y) ?? 99) ||
+          a.byPid.get(y)!.kills - a.byPid.get(x)!.kills,
+      );
+    const sa = byPlace(A),
+      sb = byPlace(B);
     const n = Math.min(2, sa.length - 1, sb.length - 1);
     if (n <= 0) return [A.order, B.order];
     this.down = sa.slice(sa.length - n);
     this.up = sb.slice(0, n);
     for (const pid of this.up) this.climbed.add(pid);
-    return [[...sa.slice(0, sa.length - n), ...this.up], [...this.down, ...sb.slice(n)]];
+    return [
+      [...sa.slice(0, sa.length - n), ...this.up],
+      [...this.down, ...sb.slice(n)],
+    ];
   }
 
   teamInfo(): TeamInfo[] {
     return this.teamList.map((t) => ({
-      id: t.id, name: t.name, color: t.color, members: t.members,
+      id: t.id,
+      name: t.name,
+      color: t.color,
+      members: t.members,
       score: t.members.reduce((a, pid) => a + (this.scores.get(pid) || 0), 0),
     }));
   }
@@ -337,7 +426,11 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
     this.phase = 'done';
     const teams = this.teamInfo();
     this.ctx.finish(
-      [...this.scores].map(([pid, score]) => ({ id: pid, score, label: this.ctx.t('blast.label', { n: score }) })),
+      [...this.scores].map(([pid, score]) => ({
+        id: pid,
+        score,
+        label: this.ctx.t('blast.label', { n: score }),
+      })),
       teams.length ? { teams: teams.map((t) => ({ id: t.id, score: t.score })) } : undefined,
     );
   }
@@ -347,8 +440,17 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
   arenaInfo(a: Arena): ArenaInfo {
     const { w, h } = LAYOUTS[a.layout];
     return {
-      id: a.id, name: ARENA_NAMES[a.id] ?? String(a.id + 1), layout: a.layout, w, h, tiles: a.encoded(), order: a.order,
-      places: a.livePlaces(), over: a.over, winners: a.winners, suddenOn: a.suddenOn,
+      id: a.id,
+      name: ARENA_NAMES[a.id] ?? String(a.id + 1),
+      layout: a.layout,
+      w,
+      h,
+      tiles: a.encoded(),
+      order: a.order,
+      places: a.livePlaces(),
+      over: a.over,
+      winners: a.winners,
+      suddenOn: a.suddenOn,
     };
   }
 
@@ -357,21 +459,61 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
     const key = `r${this.round}`;
     const final = this.round === this.finalRound;
     this.ctx.host({
-      screen: 'play', key, round: this.round, rounds: this.s.rounds, final, arenas: this.arenas.map((a) => this.arenaInfo(a)),
-      goAt: this.goAt, endsAt: this.endsAt, suddenAt: this.suddenAt, scores: this.totals(), teams: this.teamInfo(), watching: this.watching,
+      screen: 'play',
+      key,
+      round: this.round,
+      rounds: this.s.rounds,
+      final,
+      arenas: this.arenas.map((a) => this.arenaInfo(a)),
+      goAt: this.goAt,
+      endsAt: this.endsAt,
+      suddenAt: this.suddenAt,
+      scores: this.totals(),
+      teams: this.teamInfo(),
+      watching: this.watching,
     });
     const teams = this.teamInfo();
     this.ctx.allPlayers((pid) => {
       const a = this.arenas.find((x) => x.byPid.has(pid));
-      if (!a) return { screen: 'watch', key: `w${this.round}`, round: this.round, rounds: this.s.rounds, reason: final ? 'final' : 'late' };
+      if (!a)
+        return {
+          screen: 'watch',
+          key: `w${this.round}`,
+          round: this.round,
+          rounds: this.s.rounds,
+          reason: final ? 'final' : 'late',
+        };
       const p = a.byPid.get(pid)!;
       const t = p.team !== null ? teams.find((x) => x.id === p.team) : undefined;
       const { w, h } = LAYOUTS[a.layout];
       return {
-        screen: 'play', key, me: pid, arena: a.id, arenaName: ARENA_NAMES[a.id] ?? '', arenas: this.arenas.length, round: this.round, rounds: this.s.rounds, final,
-        layout: a.layout, w, h, tiles: a.encoded(), order: a.order, goAt: this.goAt, endsAt: this.endsAt, suddenAt: this.suddenAt,
-        alive: p.alive, ghost: p.ghost, gift: p.gift, kit: { ...p.kit }, curse: p.curse, curseUntil: p.curseUntil,
-        team: t ? { id: t.id, name: t.name, color: t.color } : null, over: a.over, place: a.over || !p.alive ? (a.livePlaces()[pid] ?? null) : null, by: p.by,
+        screen: 'play',
+        key,
+        me: pid,
+        arena: a.id,
+        arenaName: ARENA_NAMES[a.id] ?? '',
+        arenas: this.arenas.length,
+        round: this.round,
+        rounds: this.s.rounds,
+        final,
+        layout: a.layout,
+        w,
+        h,
+        tiles: a.encoded(),
+        order: a.order,
+        goAt: this.goAt,
+        endsAt: this.endsAt,
+        suddenAt: this.suddenAt,
+        alive: p.alive,
+        ghost: p.ghost,
+        gift: p.gift,
+        kit: { ...p.kit },
+        curse: p.curse,
+        curseUntil: p.curseUntil,
+        team: t ? { id: t.id, name: t.name, color: t.color } : null,
+        over: a.over,
+        place: a.over || !p.alive ? (a.livePlaces()[pid] ?? null) : null,
+        by: p.by,
       };
     });
   }
@@ -380,14 +522,32 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
     const totals = this.totals();
     const ranks = new Map(this.standings().map((r) => [r.pid, r.rank]));
     this.ctx.host({
-      screen: 'break', key: `b${this.round}`, round: this.round, rounds: this.s.rounds, endsAt: Date.now() + BREAK_MS, results: this.results, totals,
-      up: this.up, down: this.down, next, finalists: next === 'final' ? this.finalists : [], teams: this.teamInfo(), arenas: this.arenas.length,
+      screen: 'break',
+      key: `b${this.round}`,
+      round: this.round,
+      rounds: this.s.rounds,
+      endsAt: Date.now() + BREAK_MS,
+      results: this.results,
+      totals,
+      up: this.up,
+      down: this.down,
+      next,
+      finalists: next === 'final' ? this.finalists : [],
+      teams: this.teamInfo(),
+      arenas: this.arenas.length,
     });
     this.ctx.allPlayers((pid) => {
       const r = this.results.find((x) => x.pid === pid);
       return {
-        screen: 'break', key: `b${this.round}`, place: r?.place ?? null, pts: r?.pts ?? 0, total: totals[pid] || 0, rank: ranks.get(pid) ?? 0,
-        move: this.up.includes(pid) ? 'up' : this.down.includes(pid) ? 'down' : null, next, finalist: this.finalists.includes(pid),
+        screen: 'break',
+        key: `b${this.round}`,
+        place: r?.place ?? null,
+        pts: r?.pts ?? 0,
+        total: totals[pid] || 0,
+        rank: ranks.get(pid) ?? 0,
+        move: this.up.includes(pid) ? 'up' : this.down.includes(pid) ? 'down' : null,
+        next,
+        finalist: this.finalists.includes(pid),
       };
     });
   }
@@ -430,8 +590,21 @@ class Blast extends RoundGame<BlastTypes, BlastSettings> {
 const blast: GameDef<BlastSettings, BlastTypes> = {
   id: 'blast',
   order: 190,
-  demo: { rounds: 2, roundTime: 90, arenas: 'auto', mix: 'ladder', final: false, items: ['bomb', 'range', 'speed', 'boots', 'fuse', 'pierce', 'bubble', 'mystery'], startKit: 'loaded', ghosts: true },
-  moderator: { talk: 0.3, about: 'Bombenstimmung: Alle laufen gleichzeitig durch ein Labyrinth aus Kisten, legen Bomben, sprengen Kisten und einander und sammeln Extras. Wer zuletzt steht, gewinnt die Runde. Ab neun Spielern laufen zwei Arenen gleichzeitig nebeneinander, die Besten steigen von Arena B in Arena A auf.' },
+  demo: {
+    rounds: 2,
+    roundTime: 90,
+    arenas: 'auto',
+    mix: 'ladder',
+    final: false,
+    items: ['bomb', 'range', 'speed', 'boots', 'fuse', 'pierce', 'bubble', 'mystery'],
+    startKit: 'loaded',
+    ghosts: true,
+  },
+  moderator: {
+    talk: 0.3,
+    about:
+      'Bombenstimmung: Alle laufen gleichzeitig durch ein Labyrinth aus Kisten, legen Bomben, sprengen Kisten und einander und sammeln Extras. Wer zuletzt steht, gewinnt die Runde. Ab neun Spielern laufen zwei Arenen gleichzeitig nebeneinander, die Besten steigen von Arena B in Arena A auf.',
+  },
   beta: true,
   icon: '💣',
   pausable: false,
@@ -453,22 +626,70 @@ const blast: GameDef<BlastSettings, BlastTypes> = {
 
   settingsSchema({ i18n }) {
     const t = i18n.t;
-    const icons: Record<ItemKind, string> = { bomb: '💣', range: '🔥', speed: '⚡', boots: '👢', fuse: '📟', pierce: '🗡️', bubble: '🫧', mystery: '❓' };
+    const icons: Record<ItemKind, string> = {
+      bomb: '💣',
+      range: '🔥',
+      speed: '⚡',
+      boots: '👢',
+      fuse: '📟',
+      pierce: '🗡️',
+      bubble: '🫧',
+      mystery: '❓',
+    };
     return [
       { key: 'rounds', type: 'number', min: 1, max: 10, step: 1, default: 5 },
       { key: 'roundTime', type: 'number', min: 90, max: 300, step: 15, default: 150, unit: 's' },
-      { key: 'arenas', type: 'select', default: 'auto', options: (['auto', 'one', 'two'] as const).map((v) => ({ value: v, label: t(`blast.arenas.${v}`), desc: t(`blast.arenas.${v}Desc`) })) },
-      { key: 'mix', type: 'select', default: 'ladder', options: (['ladder', 'shuffle', 'fixed'] as const).map((v) => ({ value: v, label: t(`blast.mix.${v}`), desc: t(`blast.mix.${v}Desc`) })) },
+      {
+        key: 'arenas',
+        type: 'select',
+        default: 'auto',
+        options: (['auto', 'one', 'two'] as const).map((v) => ({
+          value: v,
+          label: t(`blast.arenas.${v}`),
+          desc: t(`blast.arenas.${v}Desc`),
+        })),
+      },
+      {
+        key: 'mix',
+        type: 'select',
+        default: 'ladder',
+        options: (['ladder', 'shuffle', 'fixed'] as const).map((v) => ({
+          value: v,
+          label: t(`blast.mix.${v}`),
+          desc: t(`blast.mix.${v}Desc`),
+        })),
+      },
       { key: 'final', type: 'bool', default: true },
-      { key: 'items', type: 'multi', default: [...ITEMS], options: ITEMS.map((k) => ({ value: k, label: t(`blast.item.${k}`), icon: icons[k], desc: t(`blast.itemDesc.${k}`) })) },
-      { key: 'startKit', type: 'select', default: 'basic', options: (['basic', 'loaded'] as const).map((v) => ({ value: v, label: t(`blast.kit.${v}`) })) },
+      {
+        key: 'items',
+        type: 'multi',
+        default: [...ITEMS],
+        options: ITEMS.map((k) => ({
+          value: k,
+          label: t(`blast.item.${k}`),
+          icon: icons[k],
+          desc: t(`blast.itemDesc.${k}`),
+        })),
+      },
+      {
+        key: 'startKit',
+        type: 'select',
+        default: 'basic',
+        options: (['basic', 'loaded'] as const).map((v) => ({
+          value: v,
+          label: t(`blast.kit.${v}`),
+        })),
+      },
       { key: 'ghosts', type: 'bool', default: true },
       { key: 'how', type: 'info', icon: '📱', text: t('blast.settings.how') },
     ];
   },
 
   create(ctx, settings) {
-    const s: BlastSettings = { ...settings, items: (settings.items || []).filter((k) => (ITEMS as readonly string[]).includes(k)) };
+    const s: BlastSettings = {
+      ...settings,
+      items: (settings.items || []).filter((k) => (ITEMS as readonly string[]).includes(k)),
+    };
     return new Blast(ctx, s);
   },
 };

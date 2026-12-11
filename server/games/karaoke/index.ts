@@ -8,7 +8,15 @@ import { TOLERANCE, bestOffset, cleanFrames, duetRounds, rateLine, scoreTrack } 
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { SchemaField } from '../../../shared/protocol.ts';
 import type {
-  KaraokeHostView, KaraokePlayerView, KaraokeSettings, KaraokeTypes, KLine, KSong, PitchFrames, Singer, TurnResult,
+  KaraokeHostView,
+  KaraokePlayerView,
+  KaraokeSettings,
+  KaraokeTypes,
+  KLine,
+  KSong,
+  PitchFrames,
+  Singer,
+  TurnResult,
 } from '../../../shared/games/karaoke.ts';
 
 const INTRO_MS = 12_000;
@@ -78,12 +86,27 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     const plan: Turn[] = [];
     if (this.s.mode === 'duet') {
       duetRounds(pids, this.s.rounds).forEach((r, i) => {
-        for (const [a, b] of r.pairs) plan.push({ round: i + 1, singers: [{ pid: a, part: 0 }, { pid: b, part: 1 }], sitOut: r.sitOut });
+        for (const [a, b] of r.pairs)
+          plan.push({
+            round: i + 1,
+            singers: [
+              { pid: a, part: 0 },
+              { pid: b, part: 1 },
+            ],
+            sitOut: r.sitOut,
+          });
       });
     } else if (this.s.mode === 'battle') {
-      for (let r = 1; r <= this.s.rounds; r++) plan.push({ round: r, singers: shuffle(pids).map((pid, i) => ({ pid, part: i % 2 })), sitOut: null });
+      for (let r = 1; r <= this.s.rounds; r++)
+        plan.push({
+          round: r,
+          singers: shuffle(pids).map((pid, i) => ({ pid, part: i % 2 })),
+          sitOut: null,
+        });
     } else {
-      for (let r = 1; r <= this.s.rounds; r++) for (const pid of shuffle(pids)) plan.push({ round: r, singers: [{ pid, part: 0 }], sitOut: null });
+      for (let r = 1; r <= this.s.rounds; r++)
+        for (const pid of shuffle(pids))
+          plan.push({ round: r, singers: [{ pid, part: 0 }], sitOut: null });
     }
     return plan;
   }
@@ -104,7 +127,13 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     this.initScores();
     this.plan = this.makePlan();
     this.phase = 'intro';
-    const view = { screen: 'intro' as const, key: 'intro', mode: this.s.mode, judge: this.s.judge, endsAt: Date.now() + INTRO_MS };
+    const view = {
+      screen: 'intro' as const,
+      key: 'intro',
+      mode: this.s.mode,
+      judge: this.s.judge,
+      endsAt: Date.now() + INTRO_MS,
+    };
     this.ctx.host(view);
     this.ctx.allPlayers(() => view);
     this.ctx.audience(view);
@@ -135,7 +164,12 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     const from = Math.max(song.start, win.from - LEAD_IN_MS);
     const to = Math.min(song.end ?? Infinity, win.to + TAIL_MS);
     this.ksong = { title: song.title, artist: song.artist, audio: audioUrl(song), from, to };
-    this.singers = new Map(turn.singers.map((x) => [x.pid, { ...x, ready: false, mic: false, frames: [], offset: 0, judged: 0, score: 0 }]));
+    this.singers = new Map(
+      turn.singers.map((x) => [
+        x.pid,
+        { ...x, ready: false, mic: false, frames: [], offset: 0, judged: 0, score: 0 },
+      ]),
+    );
     this.votes.clear();
     this.results = [];
     this.phase = 'ready';
@@ -244,8 +278,9 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
 
   /** Everybody who is not singing rates (players and audience); the duet jury chair counts double. */
   raters(): string[] {
-    return [...this.ctx.participants(), ...this.ctx.audienceMembers()]
-      .filter((pid) => !this.singers.has(pid) && this.ctx.isOnline(pid));
+    return [...this.ctx.participants(), ...this.ctx.audienceMembers()].filter(
+      (pid) => !this.singers.has(pid) && this.ctx.isOnline(pid),
+    );
   }
 
   onRate(pid: string, stars: unknown) {
@@ -285,7 +320,7 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
       if ((la[i] ?? 0) >= 0.6 && (lb[j] ?? 0) >= 0.6) good++;
     });
     // alternating lines: harmony = both sang their own lines well
-    if (!both) return Math.round(HARMONY_POINTS * Math.min(a.score, b.score) / 10_000);
+    if (!both) return Math.round((HARMONY_POINTS * Math.min(a.score, b.score)) / 10_000);
     return Math.round((HARMONY_POINTS * good) / both);
   }
 
@@ -301,12 +336,23 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     const singers = [...this.singers.values()];
     if (this.s.mode === 'duet' && singers.length === 2) {
       const scored = singers.filter((x) => x.mic);
-      const pitch = scored.length && this.s.judge !== 'audience'
-        ? Math.min(10_000, Math.round(scored.reduce((a, x) => a + x.score, 0) / 2) + this.harmony())
-        : null;
+      const pitch =
+        scored.length && this.s.judge !== 'audience'
+          ? Math.min(
+              10_000,
+              Math.round(scored.reduce((a, x) => a + x.score, 0) / 2) + this.harmony(),
+            )
+          : null;
       const points = pts(pitch);
-      this.results = singers.map((x) => ({ pid: x.pid, part: x.part, pitch: x.mic ? x.score : null, stars, points }));
-      if (this.harmony() >= HARMONY_POINTS * 0.8) for (const x of singers) this.ctx.unlock(x.pid, 'harmony');
+      this.results = singers.map((x) => ({
+        pid: x.pid,
+        part: x.part,
+        pitch: x.mic ? x.score : null,
+        stars,
+        points,
+      }));
+      if (this.harmony() >= HARMONY_POINTS * 0.8)
+        for (const x of singers) this.ctx.unlock(x.pid, 'harmony');
     } else {
       this.results = singers.map((x) => {
         const pitch = x.mic && this.s.judge !== 'audience' ? x.score : null;
@@ -318,7 +364,8 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
       this.ctx.stat(r.pid, 'sung');
       if ((r.pitch ?? 0) >= 9_000) this.ctx.unlock(r.pid, 'superstar');
     }
-    if (this.votes.size >= 2 && [...this.votes.values()].every((n) => n === 5)) for (const r of this.results) this.ctx.unlock(r.pid, 'ovation');
+    if (this.votes.size >= 2 && [...this.votes.values()].every((n) => n === 5))
+      for (const r of this.results) this.ctx.unlock(r.pid, 'ovation');
     this.pushViews();
     this.after(RESULT_MS, () => this.nextTurn());
     const turnNo = this.turnNo;
@@ -327,7 +374,12 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
       what: 'Die Wertung des Auftritts steht. Kommentiere kurz, wie gut (oder schief) gesungen wurde.',
       facts: {
         song: this.ksong ? `${this.ksong.artist} – ${this.ksong.title}` : undefined,
-        saenger: this.results.map((r) => ({ name: this.pname(r.pid), treffsicherheitProzent: r.pitch == null ? undefined : Math.round(r.pitch / 100), sterne: r.stars ?? undefined, punkte: r.points })),
+        saenger: this.results.map((r) => ({
+          name: this.pname(r.pid),
+          treffsicherheitProzent: r.pitch == null ? undefined : Math.round(r.pitch / 100),
+          sterne: r.stars ?? undefined,
+          punkte: r.points,
+        })),
       },
       weight: 0.9,
       stale: () => this.turnNo !== turnNo || this.phase !== 'result',
@@ -339,7 +391,13 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     this.stopTick?.();
     this.ctx.content().markUsed(this.played);
     this.ctx.save();
-    this.ctx.finish(this.standings().map((r) => ({ id: r.pid, score: r.score, label: r.score.toLocaleString(locale()) })));
+    this.ctx.finish(
+      this.standings().map((r) => ({
+        id: r.pid,
+        score: r.score,
+        label: r.score.toLocaleString(locale()),
+      })),
+    );
   }
 
   // ------------------------------------------------------------------- views
@@ -353,7 +411,12 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
       mode: this.s.mode,
       judge: this.s.judge,
       song: this.ksong!,
-      singers: [...this.singers.values()].map(({ pid, part, ready, mic }) => ({ pid, part, ready, mic })),
+      singers: [...this.singers.values()].map(({ pid, part, ready, mic }) => ({
+        pid,
+        part,
+        ready,
+        mic,
+      })),
       round: t.round,
     };
   }
@@ -361,10 +424,32 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
   hostView(): KaraokeHostView {
     const info = this.info();
     switch (this.phase) {
-      case 'ready': return { ...info, screen: 'ready', endsAt: this.readyEndsAt, sitOut: this.turn!.sitOut };
-      case 'sing': return { ...info, screen: 'sing', startAt: this.startAt, parts: this.parts, vocals: this.s.vocals / 100 };
-      case 'rate': return { ...info, screen: 'rate', endsAt: this.rateEndsAt, voted: this.votes.size, voters: this.raters().length };
-      default: return { ...info, screen: 'result', results: this.results, scores: this.standings(), last: !this.plan.length };
+      case 'ready':
+        return { ...info, screen: 'ready', endsAt: this.readyEndsAt, sitOut: this.turn!.sitOut };
+      case 'sing':
+        return {
+          ...info,
+          screen: 'sing',
+          startAt: this.startAt,
+          parts: this.parts,
+          vocals: this.s.vocals / 100,
+        };
+      case 'rate':
+        return {
+          ...info,
+          screen: 'rate',
+          endsAt: this.rateEndsAt,
+          voted: this.votes.size,
+          voters: this.raters().length,
+        };
+      default:
+        return {
+          ...info,
+          screen: 'result',
+          results: this.results,
+          scores: this.standings(),
+          last: !this.plan.length,
+        };
     }
   }
 
@@ -374,19 +459,49 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     switch (this.phase) {
       case 'ready':
         return st
-          ? { ...info, screen: 'ready', role: 'singer', part: st.part, ready: st.ready, usesMic: this.s.judge !== 'audience' }
+          ? {
+              ...info,
+              screen: 'ready',
+              role: 'singer',
+              part: st.part,
+              ready: st.ready,
+              usesMic: this.s.judge !== 'audience',
+            }
           : { ...info, screen: 'ready', role: 'wait', sitOut: pid === this.turn!.sitOut };
       case 'sing':
         return st
-          ? { ...info, screen: 'sing', role: 'singer', part: st.part, startAt: this.startAt, lines: this.parts[st.part] || [], mic: st.mic, difficulty: this.s.difficulty }
+          ? {
+              ...info,
+              screen: 'sing',
+              role: 'singer',
+              part: st.part,
+              startAt: this.startAt,
+              lines: this.parts[st.part] || [],
+              mic: st.mic,
+              difficulty: this.s.difficulty,
+            }
           : { ...info, screen: 'sing', role: 'listen' };
       case 'rate':
         return st || !this.raters().includes(pid)
           ? { ...info, screen: 'rate', role: 'wait', endsAt: this.rateEndsAt }
-          : { ...info, screen: 'rate', role: 'rater', endsAt: this.rateEndsAt, stars: this.votes.get(pid) ?? null, weight: pid === this.turn!.sitOut ? 2 : 1 };
+          : {
+              ...info,
+              screen: 'rate',
+              role: 'rater',
+              endsAt: this.rateEndsAt,
+              stars: this.votes.get(pid) ?? null,
+              weight: pid === this.turn!.sitOut ? 2 : 1,
+            };
       default: {
         const mine = this.results.find((r) => r.pid === pid);
-        return { ...info, screen: 'result', results: this.results, scores: this.standings(), last: !this.plan.length, mine: mine ? mine.points : null };
+        return {
+          ...info,
+          screen: 'result',
+          results: this.results,
+          scores: this.standings(),
+          last: !this.plan.length,
+          mine: mine ? mine.points : null,
+        };
       }
     }
   }
@@ -395,9 +510,17 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
     this.ctx.host(this.hostView());
     this.ctx.allPlayers((pid) => this.playerView(pid));
     // audience phones share one view: rate with their own (unknown) vote
-    const any = this.phase === 'rate'
-      ? { ...this.info(), screen: 'rate' as const, role: 'rater' as const, endsAt: this.rateEndsAt, stars: null, weight: 1 }
-      : this.playerView('');
+    const any =
+      this.phase === 'rate'
+        ? {
+            ...this.info(),
+            screen: 'rate' as const,
+            role: 'rater' as const,
+            endsAt: this.rateEndsAt,
+            stars: null,
+            weight: 1,
+          }
+        : this.playerView('');
     this.ctx.audience(any);
   }
 
@@ -434,13 +557,21 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
       if (!this.singers.size) return this.nextTurn();
       this.pushViews();
     }
-    if (this.phase === 'rate' && this.raters().every((r) => this.votes.has(r))) this.after(1_000, () => this.showResults());
+    if (this.phase === 'rate' && this.raters().every((r) => this.votes.has(r)))
+      this.after(1_000, () => this.showResults());
   }
 
   report() {
     const s = this.song;
     if (!s) return null;
-    return { set: 'Karaoke', custom: s.custom, lines: [['Song', `${s.artist} – ${s.title}`], ['Datei', s.file.split('/').slice(-2).join('/')]] as [string, string][] };
+    return {
+      set: 'Karaoke',
+      custom: s.custom,
+      lines: [
+        ['Song', `${s.artist} – ${s.title}`],
+        ['Datei', s.file.split('/').slice(-2).join('/')],
+      ] as [string, string][],
+    };
   }
 
   override dispose() {
@@ -452,8 +583,18 @@ class Karaoke extends RoundGame<KaraokeTypes, KaraokeSettings> {
 const karaoke: GameDef<KaraokeSettings, KaraokeTypes> = {
   id: 'karaoke',
   order: 120,
-  demo: { mode: 'battle', judge: 'pitch', difficulty: 'medium', length: 'excerpt', rounds: 1, vocals: 80 },
-  moderator: { talk: 0.3, about: 'Karaoke: Spieler singen ins Handy-Mikrofon, die Treffsicherheit wird bewertet.' },
+  demo: {
+    mode: 'battle',
+    judge: 'pitch',
+    difficulty: 'medium',
+    length: 'excerpt',
+    rounds: 1,
+    vocals: 80,
+  },
+  moderator: {
+    talk: 0.3,
+    about: 'Karaoke: Spieler singen ins Handy-Mikrofon, die Treffsicherheit wird bewertet.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.karaokeDir],
   /** BETA: only in :beta images (or with BETA_GAMES=1), marked with a badge */
   beta: true,
@@ -475,29 +616,65 @@ const karaoke: GameDef<KaraokeSettings, KaraokeTypes> = {
     const sets = loadSongSets(config.karaokeDir);
     const secure = config.httpsPort > 0 || config.publicUrl.startsWith('https://');
     const fields: SchemaField[] = [
-      { key: 'mode', type: 'select', default: 'stage', options: [
-        { value: 'stage', label: t('karaoke.modes.stage'), icon: '🎤', desc: t('karaoke.modes.stageDesc') },
-        { value: 'duet', label: t('karaoke.modes.duet'), icon: '🎶', desc: t('karaoke.modes.duetDesc') },
-        { value: 'battle', label: t('karaoke.modes.battle'), icon: '⚔️', desc: t('karaoke.modes.battleDesc') },
-      ] },
-      { key: 'judge', type: 'select', default: 'both', options: [
-        { value: 'both', label: t('karaoke.judge.both'), icon: '⚖️' },
-        { value: 'pitch', label: t('karaoke.judge.pitch'), icon: '🎯' },
-        { value: 'audience', label: t('karaoke.judge.audience'), icon: '⭐' },
-      ] },
-      { key: 'difficulty', type: 'select', default: 'medium', options: [
-        { value: 'easy', label: t('karaoke.difficulty.easy') },
-        { value: 'medium', label: t('karaoke.difficulty.medium') },
-        { value: 'hard', label: t('karaoke.difficulty.hard') },
-      ] },
-      { key: 'length', type: 'select', default: 'excerpt', options: [
-        { value: 'excerpt', label: t('karaoke.length.excerpt') },
-        { value: 'full', label: t('karaoke.length.full') },
-      ] },
+      {
+        key: 'mode',
+        type: 'select',
+        default: 'stage',
+        options: [
+          {
+            value: 'stage',
+            label: t('karaoke.modes.stage'),
+            icon: '🎤',
+            desc: t('karaoke.modes.stageDesc'),
+          },
+          {
+            value: 'duet',
+            label: t('karaoke.modes.duet'),
+            icon: '🎶',
+            desc: t('karaoke.modes.duetDesc'),
+          },
+          {
+            value: 'battle',
+            label: t('karaoke.modes.battle'),
+            icon: '⚔️',
+            desc: t('karaoke.modes.battleDesc'),
+          },
+        ],
+      },
+      {
+        key: 'judge',
+        type: 'select',
+        default: 'both',
+        options: [
+          { value: 'both', label: t('karaoke.judge.both'), icon: '⚖️' },
+          { value: 'pitch', label: t('karaoke.judge.pitch'), icon: '🎯' },
+          { value: 'audience', label: t('karaoke.judge.audience'), icon: '⭐' },
+        ],
+      },
+      {
+        key: 'difficulty',
+        type: 'select',
+        default: 'medium',
+        options: [
+          { value: 'easy', label: t('karaoke.difficulty.easy') },
+          { value: 'medium', label: t('karaoke.difficulty.medium') },
+          { value: 'hard', label: t('karaoke.difficulty.hard') },
+        ],
+      },
+      {
+        key: 'length',
+        type: 'select',
+        default: 'excerpt',
+        options: [
+          { value: 'excerpt', label: t('karaoke.length.excerpt') },
+          { value: 'full', label: t('karaoke.length.full') },
+        ],
+      },
       { key: 'rounds', type: 'number', min: 1, max: 5, step: 1, default: 1 },
       { key: 'vocals', type: 'number', min: 0, max: 100, step: 10, default: 80, unit: '%' },
     ];
-    if (!secure) fields.push({ key: 'mic', type: 'info', icon: '⚠️', text: t('karaoke.noHttps'), warn: true });
+    if (!secure)
+      fields.push({ key: 'mic', type: 'info', icon: '⚠️', text: t('karaoke.noHttps'), warn: true });
     fields.push({
       key: 'sets',
       type: 'multi',

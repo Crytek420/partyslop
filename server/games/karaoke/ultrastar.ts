@@ -49,7 +49,8 @@ export function decodeText(buf: Uint8Array): string {
   return text.replace(/^﻿/, '');
 }
 
-const num = (s: string | undefined) => (s == null || s.trim() === '' ? NaN : Number(s.trim().replace(',', '.')));
+const num = (s: string | undefined) =>
+  s == null || s.trim() === '' ? NaN : Number(s.trim().replace(',', '.'));
 
 export function parseUltraStar(text: string): ParsedSong {
   const tags: Record<string, string> = {};
@@ -67,7 +68,8 @@ export function parseUltraStar(text: string): ParsedSong {
     if (line.startsWith('#')) {
       const m = /^#([^:]+):(.*)$/.exec(line);
       if (m) tags[m[1].trim().toUpperCase()] = m[2].trim();
-      if (m?.[1].trim().toUpperCase() === 'RELATIVE') relative = /^(yes|true|1)$/i.test(m[2].trim());
+      if (m?.[1].trim().toUpperCase() === 'RELATIVE')
+        relative = /^(yes|true|1)$/i.test(m[2].trim());
       continue;
     }
     if (line[0] === 'E') break;
@@ -106,10 +108,22 @@ export function parseUltraStar(text: string): ParsedSong {
   const beatMs = bpm > 0 ? 60_000 / (bpm * 4) : 0;
   const ms = (beat: number) => Math.round(gap + beat * beatMs);
   const out: KLine[][] = parts
-    .map((p) => p.filter((l) => l.length).map((l): KLine => {
-      const n = l.map((r): KNote => ({ t: ms(r.beat), d: Math.max(1, Math.round(r.len * beatMs)), p: 60 + r.pitch, k: r.kind, s: r.s }));
-      return { t: n[0].t, e: Math.max(...n.map((x) => x.t + x.d)), n };
-    }))
+    .map((p) =>
+      p
+        .filter((l) => l.length)
+        .map((l): KLine => {
+          const n = l.map(
+            (r): KNote => ({
+              t: ms(r.beat),
+              d: Math.max(1, Math.round(r.len * beatMs)),
+              p: 60 + r.pitch,
+              k: r.kind,
+              s: r.s,
+            }),
+          );
+          return { t: n[0].t, e: Math.max(...n.map((x) => x.t + x.d)), n };
+        }),
+    )
     .filter((p) => p.length);
   if (!out.length) errors.push('keine Noten');
   const mFrom = num(tags.MEDLEYSTARTBEAT);
@@ -139,7 +153,11 @@ export function linesBetween(parts: KLine[][], from: number, to: number): KLine[
  * the medley (chorus) if marked, otherwise whole lines starting ~25 % into the song.
  * Returns ms of the first line start and the last line end.
  */
-export function pickWindow(song: Pick<ParsedSong, 'parts' | 'medley'>, length: 'excerpt' | 'full', target = 75_000): { from: number; to: number } {
+export function pickWindow(
+  song: Pick<ParsedSong, 'parts' | 'medley'>,
+  length: 'excerpt' | 'full',
+  target = 75_000,
+): { from: number; to: number } {
   const all = song.parts.flat().sort((a, b) => a.t - b.t);
   const first = all[0].t;
   const last = Math.max(...all.map((l) => l.e));
@@ -152,7 +170,11 @@ export function pickWindow(song: Pick<ParsedSong, 'parts' | 'medley'>, length: '
   let i = all.findIndex((l) => l.t >= startAt);
   if (i < 0) i = 0;
   // never more than what is left
-  if (last - all[i].t < target) i = Math.max(0, all.findIndex((l) => last - l.t <= target * 1.1));
+  if (last - all[i].t < target)
+    i = Math.max(
+      0,
+      all.findIndex((l) => last - l.t <= target * 1.1),
+    );
   const from = all[i].t;
   let to = all[i].e;
   for (let j = i; j < all.length && to - from < target; j++) to = Math.max(to, all[j].e);

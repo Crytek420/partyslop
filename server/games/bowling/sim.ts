@@ -12,7 +12,17 @@
  * The recorded frames are replayed on the TV, the server keeps the result: nobody has to agree on
  * floating point maths.
  */
-import { BALL_R, GUTTER, HEAD_PIN, LANE_HALF, PINS, PIN_R, PIT, type Launch, type RollSim } from '../../../shared/games/bowling.ts';
+import {
+  BALL_R,
+  GUTTER,
+  HEAD_PIN,
+  LANE_HALF,
+  PINS,
+  PIN_R,
+  PIT,
+  type Launch,
+  type RollSim,
+} from '../../../shared/games/bowling.ts';
 import type { SwingThrow } from '../../../shared/bowling-swing.ts';
 
 // the mapping swing → lane is shared with the phone (aiming line)
@@ -68,7 +78,11 @@ const r3 = (v: number) => Math.round(v * 1000) / 1000;
  * Simulates one roll. `standing` = pins on the deck before the roll; `rnd` adds tiny variations
  * (a real pin never stands exactly on its spot).
  */
-export function simulate(l: Launch, standing: boolean[], rnd: () => number = Math.random): SimResult {
+export function simulate(
+  l: Launch,
+  standing: boolean[],
+  rnd: () => number = Math.random,
+): SimResult {
   const pins: Pin[] = PINS.map(([x, y], i) => ({
     x: x + (rnd() - 0.5) * 0.02,
     y: y + (rnd() - 0.5) * 0.02,
@@ -80,7 +94,13 @@ export function simulate(l: Launch, standing: boolean[], rnd: () => number = Mat
     gone: !standing[i],
   }));
   const a = (l.angle * Math.PI) / 180;
-  const b = { x: l.x, y: l.loft ? 1.2 : 0, vx: Math.sin(a) * l.speed, vy: Math.cos(a) * l.speed, gutter: false };
+  const b = {
+    x: l.x,
+    y: l.loft ? 1.2 : 0,
+    vx: Math.sin(a) * l.speed,
+    vy: Math.cos(a) * l.speed,
+    gutter: false,
+  };
   const frames: number[][] = [];
   let gutterAt = -1;
   let hitAt = -1;
@@ -91,7 +111,13 @@ export function simulate(l: Launch, standing: boolean[], rnd: () => number = Mat
 
   const record = () => {
     const f = [r3(b.x), r3(b.y)];
-    for (const p of pins) f.push(r3(p.x), r3(p.gone ? PIT + 1 : p.y), Math.round(p.tilt * 100) / 100, Math.round(p.dir * 100) / 100);
+    for (const p of pins)
+      f.push(
+        r3(p.x),
+        r3(p.gone ? PIT + 1 : p.y),
+        Math.round(p.tilt * 100) / 100,
+        Math.round(p.dir * 100) / 100,
+      );
     frames.push(f);
   };
   record();
@@ -191,7 +217,12 @@ export function simulate(l: Launch, standing: boolean[], rnd: () => number = Mat
   }
   record();
   const after = pins.map((p) => !p.gone && p.tilt === 0);
-  return { sim: { fps: FPS, frames, gutterAt, hitAt }, after, gutter: b.gutter && hitAt < 0, hit: hitAt >= 0 };
+  return {
+    sim: { fps: FPS, frames, gutterAt, hitAt },
+    after,
+    gutter: b.gutter && hitAt < 0,
+    hit: hitAt >= 0,
+  };
 }
 
 interface Body {

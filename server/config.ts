@@ -2,8 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const env = process.env;
-const list = (v: string | undefined, d: string) => String(v ?? d).split(',').map((s) => s.trim()).filter(Boolean);
-const int = (v: string | undefined, d: number) => (Number.isFinite(parseInt(v ?? '', 10)) ? parseInt(v ?? '', 10) : d);
+const list = (v: string | undefined, d: string) =>
+  String(v ?? d)
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+const int = (v: string | undefined, d: number) =>
+  Number.isFinite(parseInt(v ?? '', 10)) ? parseInt(v ?? '', 10) : d;
 /**
  * Release channel, baked into the Docker image by CI: "stable" for releases (`:latest`, `:0.1.0`),
  * "beta" for every commit to main (`:beta`). Anything else (dev checkouts) counts as beta.
@@ -19,9 +24,12 @@ const channel: 'stable' | 'beta' = env.RELEASE_CHANNEL === 'stable' ? 'stable' :
 export function appVersion(e: Record<string, string | undefined> = env): string {
   if (e.APP_VERSION) return e.APP_VERSION;
   if (e.IMAGE_TAG) return e.IMAGE_TAG;
-  if (e.GIT_SHA) return `${e.RELEASE_CHANNEL === 'stable' ? 'stable' : 'beta'}-${e.GIT_SHA.slice(0, 7)}`;
+  if (e.GIT_SHA)
+    return `${e.RELEASE_CHANNEL === 'stable' ? 'stable' : 'beta'}-${e.GIT_SHA.slice(0, 7)}`;
   try {
-    const pkg = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '..', 'package.json'), 'utf8'));
+    const pkg = JSON.parse(
+      fs.readFileSync(path.resolve(import.meta.dirname, '..', 'package.json'), 'utf8'),
+    );
     return `${pkg.version}-dev`;
   } catch {
     return 'dev';
@@ -33,7 +41,9 @@ export function appVersion(e: Record<string, string | undefined> = env): string 
  * "https://party.example.com" (QR codes and Discord buttons need a full http(s) URL).
  */
 export function publicUrl(v: string | undefined): string {
-  let url = String(v || '').trim().replace(/\/+$/, '');
+  let url = String(v || '')
+    .trim()
+    .replace(/\/+$/, '');
   if (!url) return '';
   if (!/^https?:\/\//i.test(url)) {
     url = `https://${url.replace(/^\/+/, '')}`;
@@ -60,24 +70,39 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
   const openaiKey = (e.OPENAI_API_KEY || '').trim();
   const anthropicKey = (e.ANTHROPIC_API_KEY || '').trim();
   const generic = (e.MODERATOR_API_KEY || '').trim();
-  const wanted = String(e.MODERATOR_PROVIDER || '').trim().toLowerCase();
+  const wanted = String(e.MODERATOR_PROVIDER || '')
+    .trim()
+    .toLowerCase();
   let provider: ModeratorProvider | null = null;
   if (wanted === 'openai' || wanted === 'anthropic' || wanted === 'mock') provider = wanted;
   else if (wanted === 'claude') provider = 'anthropic';
   else if (anthropicKey || generic.startsWith('sk-ant-')) provider = 'anthropic';
   else if (openaiKey || generic) provider = 'openai';
-  const apiKey = provider === 'anthropic' ? generic || anthropicKey : provider === 'openai' ? generic || openaiKey : '';
+  const apiKey =
+    provider === 'anthropic'
+      ? generic || anthropicKey
+      : provider === 'openai'
+        ? generic || openaiKey
+        : '';
   const off = e.MODERATOR === '0' || e.MODERATOR === 'false';
   const enabled = !off && !!provider && (provider === 'mock' || !!apiKey);
   // speech: OpenAI TTS needs an OpenAI key (the moderator's own or OPENAI_API_KEY next to a Claude key)
   const ttsKey = provider === 'openai' ? apiKey : openaiKey;
   // auto: OpenAI speech if there is an OpenAI key – otherwise subtitles only (the browser voice is
   // missing on many TVs, e.g. Linux browsers without speech-dispatcher: opt in with MODERATOR_TTS=browser)
-  const ttsWanted = String(e.MODERATOR_TTS || 'auto').trim().toLowerCase();
-  const tts: 'openai' | 'browser' | 'off' = ttsWanted === 'off' || ttsWanted === '0' ? 'off'
-    : ttsWanted === 'browser' ? 'browser'
-      : ttsKey ? 'openai' : 'off';
-  const price = (v: string | undefined) => (v !== undefined && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : undefined);
+  const ttsWanted = String(e.MODERATOR_TTS || 'auto')
+    .trim()
+    .toLowerCase();
+  const tts: 'openai' | 'browser' | 'off' =
+    ttsWanted === 'off' || ttsWanted === '0'
+      ? 'off'
+      : ttsWanted === 'browser'
+        ? 'browser'
+        : ttsKey
+          ? 'openai'
+          : 'off';
+  const price = (v: string | undefined) =>
+    v !== undefined && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : undefined;
   return {
     enabled,
     /** MODERATOR=0 */
@@ -85,7 +110,13 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
     provider: enabled ? provider : null,
     apiKey,
     /** chat model; defaults per provider */
-    model: (e.MODERATOR_MODEL || '').trim() || (provider === 'anthropic' ? 'claude-opus-5-5' : provider === 'mock' ? 'mock' : 'gpt-4.1-mini'),
+    model:
+      (e.MODERATOR_MODEL || '').trim() ||
+      (provider === 'anthropic'
+        ? 'claude-opus-5-5'
+        : provider === 'mock'
+          ? 'mock'
+          : 'gpt-4.1-mini'),
     /** Claude: thinking effort (low keeps the comments quick) */
     effort: (['low', 'medium', 'high'] as const).find((x) => x === e.MODERATOR_EFFORT) ?? 'low',
     tts,
@@ -109,7 +140,10 @@ export function moderatorConfig(e: NodeJS.ProcessEnv) {
     /** … and USD per million characters of speech */
     ttsPrice: price(e.MODERATOR_TTS_PRICE),
     /** which keys there are (admin page: "APIs") */
-    keys: { anthropic: anthropicKey || (provider === 'anthropic' ? generic : ''), openai: openaiKey || (provider === 'openai' ? generic : '') },
+    keys: {
+      anthropic: anthropicKey || (provider === 'anthropic' ? generic : ''),
+      openai: openaiKey || (provider === 'openai' ? generic : ''),
+    },
     /** tests: what the mock provider answers */
     mockReply: e.MODERATOR_MOCK_REPLY || '',
     /** tests: the mock provider also speaks (silent MP3, MODERATOR_MOCK_TTS=1) */
@@ -128,7 +162,10 @@ export const config = {
   /** release channel of this build: "stable" (releases) or "beta" (main commits, dev) */
   channel,
   /** offer games flagged `beta`: BETA_GAMES=1/0 overrides, otherwise only in the beta channel */
-  betaGames: env.BETA_GAMES !== undefined && env.BETA_GAMES !== '' ? env.BETA_GAMES === '1' : channel === 'beta',
+  betaGames:
+    env.BETA_GAMES !== undefined && env.BETA_GAMES !== ''
+      ? env.BETA_GAMES === '1'
+      : channel === 'beta',
   /** full commit the image was built from (empty outside of CI builds) */
   gitSha: env.GIT_SHA || '',
   /** Port for the admin page. Keep this LAN-only. */
@@ -235,5 +272,7 @@ export type Config = typeof config;
 
 // the TV beats every 5 s (client/js/host/main.ts): shorter timeouts close lobbies that are in use
 if (config.hostTimeout > 0 && config.hostTimeout < 10) {
-  console.warn(`[partyslop] HOST_TIMEOUT=${config.hostTimeout} ist kürzer als 10 s – der TV sendet nur alle 5 s ein Lebenszeichen, Lobbys können mitten im Spiel schließen.`);
+  console.warn(
+    `[partyslop] HOST_TIMEOUT=${config.hostTimeout} ist kürzer als 10 s – der TV sendet nur alle 5 s ein Lebenszeichen, Lobbys können mitten im Spiel schließen.`,
+  );
 }

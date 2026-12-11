@@ -9,10 +9,33 @@
  *    their box.
  */
 import { Raster, rnd, type Rnd } from './raster.ts';
-import { SCENE_W, SCENE_H, WALK, WATER, SWIM, type MapBuilder, type Prop, type Spot, type WinSpot, type AnimalGroup } from './kit.ts';
 import {
-  FULL_POSES, FREE_POSES, animalSize, decoyLook, drawAnimal, drawPerson, personBox, randomLook, signature, wantedLook,
-  type Box, type Look, type Pose, type Season,
+  SCENE_W,
+  SCENE_H,
+  WALK,
+  WATER,
+  SWIM,
+  type MapBuilder,
+  type Prop,
+  type Spot,
+  type WinSpot,
+  type AnimalGroup,
+} from './kit.ts';
+import {
+  FULL_POSES,
+  FREE_POSES,
+  animalSize,
+  decoyLook,
+  drawAnimal,
+  drawPerson,
+  personBox,
+  randomLook,
+  signature,
+  wantedLook,
+  type Box,
+  type Look,
+  type Pose,
+  type Season,
 } from './people.ts';
 import { MAPS, type MapId } from './maps.ts';
 
@@ -48,7 +71,19 @@ export function builtMap(id: MapId): BuiltMap {
   let m = built.get(id);
   if (!m) {
     const b: MapBuilder = MAPS[id].build();
-    m = { base: b.r, mask: b.mask, props: b.props, seats: b.seats, leans: b.leans, windows: b.windows, insides: b.insides, towels: b.towels, animals: b.animals, season: b.season, crowd: b.crowd };
+    m = {
+      base: b.r,
+      mask: b.mask,
+      props: b.props,
+      seats: b.seats,
+      leans: b.leans,
+      windows: b.windows,
+      insides: b.insides,
+      towels: b.towels,
+      animals: b.animals,
+      season: b.season,
+      crowd: b.crowd,
+    };
     built.set(id, m);
   }
   return m;
@@ -76,20 +111,35 @@ export interface Scene {
 const INSIDE_POSES: Pose[] = ['stand', 'walk', 'phone', 'carry', 'point', 'hips'];
 const ACC = [0xff4f9a, 0xffd23f, 0x29adff, 0x3ddc84, 0xe8323c, 0xa259ff, 0xff8a1a, 0xf4f0ff];
 
-const hits = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+const hits = (a: Box, b: Box) =>
+  a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 
 /** Poses some outfits can't do (a top hat would leave the sprite when jumping). */
 function fit(L: Look, pose: Pose): Pose {
   return pose === 'jump' && L.hat === 'top' ? 'cheer' : pose;
 }
 
-export function generateScene(mapId: MapId, seed: number, difficulty: Difficulty = 'medium'): Scene {
+export function generateScene(
+  mapId: MapId,
+  seed: number,
+  difficulty: Difficulty = 'medium',
+): Scene {
   const m = builtMap(mapId);
   const R: Rnd = rnd(seed ^ 0x5bd1e995);
   const out = m.base.clone();
-  const maskAt = (x: number, y: number) => (x < 0 || y < 0 || x >= SCENE_W || y >= SCENE_H ? 0 : m.mask[Math.floor(y) * SCENE_W + Math.floor(x)]);
-  const feetOk = (x: number, y: number, bit = WALK) => x >= 6 && x < SCENE_W - 6 && y >= 22 && y < SCENE_H - 2
-    && !!(maskAt(x, y) & bit) && !!(maskAt(x - 3, y) & bit) && !!(maskAt(x + 3, y) & bit) && !!(maskAt(x, y - 2) & bit);
+  const maskAt = (x: number, y: number) =>
+    x < 0 || y < 0 || x >= SCENE_W || y >= SCENE_H
+      ? 0
+      : m.mask[Math.floor(y) * SCENE_W + Math.floor(x)];
+  const feetOk = (x: number, y: number, bit = WALK) =>
+    x >= 6 &&
+    x < SCENE_W - 6 &&
+    y >= 22 &&
+    y < SCENE_H - 2 &&
+    !!(maskAt(x, y) & bit) &&
+    !!(maskAt(x - 3, y) & bit) &&
+    !!(maskAt(x + 3, y) & bit) &&
+    !!(maskAt(x, y - 2) & bit);
 
   // ------------------------------------------------ the wanted person
   const look = wantedLook(R, m.season);
@@ -99,7 +149,10 @@ export function generateScene(mapId: MapId, seed: number, difficulty: Difficulty
     if (s === undefined) sigs.set(pose, (s = signature(look, pose)));
     return s;
   };
-  const clear = (box: Box, y: number) => !m.props.some((p) => p.base >= y && hits(p.box, { x: box.x - 1, y: box.y - 1, w: box.w + 2, h: box.h + 2 }));
+  const clear = (box: Box, y: number) =>
+    !m.props.some(
+      (p) => p.base >= y && hits(p.box, { x: box.x - 1, y: box.y - 1, w: box.w + 2, h: box.h + 2 }),
+    );
   let wanted: Wanted | null = null;
   let wantedBase = 0;
   const usedSeat = new Set<Spot>();
@@ -113,9 +166,17 @@ export function generateScene(mapId: MapId, seed: number, difficulty: Difficulty
   };
   const roll = R();
   if (roll < 0.2 && m.seats.length) {
-    for (const s of shuffled(R, m.seats)) if (tryAt(s.x, s.y, 'sit')) { usedSeat.add(s); break; }
+    for (const s of shuffled(R, m.seats))
+      if (tryAt(s.x, s.y, 'sit')) {
+        usedSeat.add(s);
+        break;
+      }
   } else if (roll < 0.35 && m.leans.length) {
-    for (const s of shuffled(R, m.leans)) if (feetOk(s.x, s.y) && tryAt(s.x, s.y, 'lean')) { usedSeat.add(s); break; }
+    for (const s of shuffled(R, m.leans))
+      if (feetOk(s.x, s.y) && tryAt(s.x, s.y, 'lean')) {
+        usedSeat.add(s);
+        break;
+      }
   }
   const freeFull = FULL_POSES.filter((p) => p !== 'sit' && p !== 'lean');
   for (let i = 0; !wanted && i < 5000; i++) {
@@ -128,8 +189,14 @@ export function generateScene(mapId: MapId, seed: number, difficulty: Difficulty
   const guard = { x: W.box.x - 2, y: W.box.y - 2, w: W.box.w + 4, h: W.box.h + 4 };
 
   // ------------------------------------------------ everybody else
-  const items: { base: number; draw: (r: Raster) => void }[] = m.props.map((p) => ({ base: p.base, draw: p.draw }));
-  items.push({ base: wantedBase, draw: (r) => drawPerson(r, W.x, W.y, look, W.pose, { flip: W.flip, acc: R.pick(ACC) }) });
+  const items: { base: number; draw: (r: Raster) => void }[] = m.props.map((p) => ({
+    base: p.base,
+    draw: p.draw,
+  }));
+  items.push({
+    base: wantedBase,
+    draw: (r) => drawPerson(r, W.x, W.y, look, W.pose, { flip: W.flip, acc: R.pick(ACC) }),
+  });
   const total = Math.round(CROWD[difficulty].people * m.crowd);
   let people = 1;
   const taken = new Set<number>();
@@ -137,7 +204,13 @@ export function generateScene(mapId: MapId, seed: number, difficulty: Difficulty
   const inFront = (box: Box, base: number) => base >= wantedBase && hits(box, guard);
 
   /** Adds a person unless they would cover the wanted one or look exactly like them. */
-  const add = (L: Look, pose: Pose, x: number, y: number, { base = y, reroll = true, clip }: { base?: number; reroll?: boolean; clip?: Box } = {}): boolean => {
+  const add = (
+    L: Look,
+    pose: Pose,
+    x: number,
+    y: number,
+    { base = y, reroll = true, clip }: { base?: number; reroll?: boolean; clip?: Box } = {},
+  ): boolean => {
     pose = fit(L, pose);
     if (!clip && inFront(personBox(x, y, L, pose), base)) return false;
     for (let k = 0; signature(L, pose) === wantedSig(pose); k++) {
@@ -162,14 +235,20 @@ export function generateScene(mapId: MapId, seed: number, difficulty: Difficulty
   };
 
   // people in windows and behind stall counters: part of the background, drawn right away
-  for (const w of m.windows) if (R.chance(0.42)) add(randomLook(R, m.season), 'window', w.x, w.y, { clip: w.clip });
-  for (const w of m.insides) if (R.chance(0.5)) add(randomLook(R, m.season), R.pick(INSIDE_POSES), w.x, w.y, { clip: w.clip });
-  for (const s of m.seats) if (!usedSeat.has(s) && R.chance(0.55)) add(randomLook(R, m.season), 'sit', s.x, s.y, { base: s.y + 0.5 });
+  for (const w of m.windows)
+    if (R.chance(0.42)) add(randomLook(R, m.season), 'window', w.x, w.y, { clip: w.clip });
+  for (const w of m.insides)
+    if (R.chance(0.5))
+      add(randomLook(R, m.season), R.pick(INSIDE_POSES), w.x, w.y, { clip: w.clip });
+  for (const s of m.seats)
+    if (!usedSeat.has(s) && R.chance(0.55))
+      add(randomLook(R, m.season), 'sit', s.x, s.y, { base: s.y + 0.5 });
   for (const s of m.leans) {
     if (usedSeat.has(s) || !R.chance(0.3) || !feetOk(s.x, s.y)) continue;
     if (add(randomLook(R, m.season), 'lean', s.x, s.y)) taken.add(cell(s.x, s.y));
   }
-  for (const s of m.towels) if (R.chance(0.7)) add(randomLook(R, m.season), 'lie', s.x, s.y, { base: s.y + 2 });
+  for (const s of m.towels)
+    if (R.chance(0.7)) add(randomLook(R, m.season), 'lie', s.x, s.y, { base: s.y + 2 });
   // swimmers
   const swimmers = Math.round(total * 0.06);
   for (let i = 0; i < swimmers; i++) {
@@ -188,7 +267,10 @@ export function generateScene(mapId: MapId, seed: number, difficulty: Difficulty
       const flip = R.chance(0.5);
       const kind = g.kind;
       const ar = rnd(R.int(0, 1e9));
-      items.push({ base: y, draw: (r) => drawAnimal(r, Math.round(x), Math.round(y), kind, ar, flip) });
+      items.push({
+        base: y,
+        draw: (r) => drawAnimal(r, Math.round(x), Math.round(y), kind, ar, flip),
+      });
       taken.add(cell(x, y));
       placed++;
     }
@@ -225,7 +307,9 @@ function shuffled<T>(R: Rnd, arr: readonly T[]): T[] {
 /** Is (x, y) – scene pixels – on the wanted person? `margin` forgives a thumb that is a bit off. */
 export function hitsWanted(w: Pick<Wanted, 'box'>, x: number, y: number, margin = 4): boolean {
   const b = w.box;
-  return x >= b.x - margin && x <= b.x + b.w + margin && y >= b.y - margin && y <= b.y + b.h + margin;
+  return (
+    x >= b.x - margin && x <= b.x + b.w + margin && y >= b.y - margin && y <= b.y + b.h + margin
+  );
 }
 
 export { type MapId, MAP_IDS } from './maps.ts';

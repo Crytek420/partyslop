@@ -1,8 +1,28 @@
 import { RoundGame } from '../base.ts';
-import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked, type SetSource } from '../../content.ts';
+import {
+  builtinDir,
+  loadTextSets,
+  parseLineFile,
+  pickFresh,
+  setsField,
+  gameError,
+  contentKey,
+  type LineFile,
+  type Picked,
+  type SetSource,
+} from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
-import type { DrawAudienceView, DrawHostView, DrawPlayerView, DrawSettings, DrawTypes, FeedEntry, TurnBase, TurnEnd } from '../../../shared/games/draw.ts';
+import type {
+  DrawAudienceView,
+  DrawHostView,
+  DrawPlayerView,
+  DrawSettings,
+  DrawTypes,
+  FeedEntry,
+  TurnBase,
+  TurnEnd,
+} from '../../../shared/games/draw.ts';
 import type { PaintOp } from '../../../shared/draw-core.ts';
 
 export interface Word {
@@ -32,12 +52,20 @@ export function parseWordFile(text: string, fallbackTitle = 'Wörter'): WordFile
     const [word, alt = ''] = parts;
     if (!word) return null;
     if ([...word].length > 30) return 'Wort zu lang (max. 30 Zeichen)';
-    return { word, alt: alt.split(',').map((s) => s.trim()).filter(Boolean), key: contentKey(word.toLowerCase()) };
+    return {
+      word,
+      alt: alt
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean),
+      key: contentKey(word.toLowerCase()),
+    };
   });
   return { ...r, words: r.items };
 }
 
-export const loadWordSets = (customDir: string | null) => loadTextSets(BUILTIN_DIR, customDir, parseWordFile, { field: 'words', tag: 'kritzeln' });
+export const loadWordSets = (customDir: string | null) =>
+  loadTextSets(BUILTIN_DIR, customDir, parseWordFile, { field: 'words', tag: 'kritzeln' });
 
 /** Points for a correct guess: the faster, the more; the first guesser gets a bonus. */
 export function guessPoints(left: number, total: number, order: number): number {
@@ -125,9 +153,13 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     if (!this.ctx.isOnline(this.drawer)) return this.nextTurn();
     this.turnNo++;
     this.phase = 'choose';
-    this.choices = pickFresh<Word>(this.sets, this.s.choices, this.ctx.content(), { field: 'words', exclude: new Set(this.used) });
+    this.choices = pickFresh<Word>(this.sets, this.s.choices, this.ctx.content(), {
+      field: 'words',
+      exclude: new Set(this.used),
+    });
     // small custom lists run out: then words may repeat
-    if (!this.choices.length) this.choices = pickFresh<Word>(this.sets, this.s.choices, [], { field: 'words' });
+    if (!this.choices.length)
+      this.choices = pickFresh<Word>(this.sets, this.s.choices, [], { field: 'words' });
     this.word = null;
     this.ops = [];
     this.feed = [];
@@ -136,7 +168,9 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     this.closeCount = new Map();
     this.endsAt = Date.now() + CHOOSE_MS;
     this.broadcast();
-    this.after(CHOOSE_MS, () => this.choose(this.choices[Math.floor(Math.random() * this.choices.length)].key));
+    this.after(CHOOSE_MS, () =>
+      this.choose(this.choices[Math.floor(Math.random() * this.choices.length)].key),
+    );
   }
 
   choose(key: string) {
@@ -152,13 +186,17 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     this.order = hintOrder(w.word);
     this.shown = new Set();
     // never reveal everything: at most all but two letters (or half of short words)
-    const maxHints = Math.max(0, Math.min(this.s.hints, this.order.length - Math.max(2, Math.ceil(this.order.length / 2))));
+    const maxHints = Math.max(
+      0,
+      Math.min(this.s.hints, this.order.length - Math.max(2, Math.ceil(this.order.length / 2))),
+    );
     this.hintTimers = [];
     for (let k = 1; k <= maxHints; k++) {
       this.hintTimers.push(this.ctx.timer((this.total * k) / (maxHints + 1), () => this.hint()));
     }
     // the AI moderator looks at the picture twice per turn (if it is on)
-    for (const f of [0.4, 0.75]) this.hintTimers.push(this.ctx.timer(this.total * f, () => this.moderateDrawing()));
+    for (const f of [0.4, 0.75])
+      this.hintTimers.push(this.ctx.timer(this.total * f, () => this.moderateDrawing()));
     const turn = this.turnNo;
     this.ctx.moderate({
       kind: 'turnStart',
@@ -188,7 +226,13 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
   wrongGuesses(): { name: string; tipp: string }[] {
     const secrets = this.secrets();
     return this.feed
-      .filter((f) => f.text && !f.ok && !secrets.some((w) => closeAnswer(f.text, w)) && !leaksSecret(f.text!, secrets))
+      .filter(
+        (f) =>
+          f.text &&
+          !f.ok &&
+          !secrets.some((w) => closeAnswer(f.text, w)) &&
+          !leaksSecret(f.text!, secrets),
+      )
       .slice(-8)
       .map((f) => ({ name: this.nameOf(f.pid), tipp: f.text! }));
   }
@@ -256,10 +300,23 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
   playerView(pid: string): DrawPlayerView {
     const b = { screen: 'turn' as const, ...this.base() };
     if (pid === this.drawer) {
-      return { ...b, role: 'drawer', choices: this.phase === 'choose' ? this.choices.map((c) => ({ key: c.key, word: c.word })) : null, word: this.word?.word || null, guessedCount: this.guessed.size };
+      return {
+        ...b,
+        role: 'drawer',
+        choices:
+          this.phase === 'choose' ? this.choices.map((c) => ({ key: c.key, word: c.word })) : null,
+        word: this.word?.word || null,
+        guessedCount: this.guessed.size,
+      };
     }
     const g = this.guessed.get(pid);
-    return { ...b, role: 'guesser', solved: g ? { points: g.points } : null, word: g ? this.word?.word ?? null : null, score: this.scores.get(pid) || 0 };
+    return {
+      ...b,
+      role: 'guesser',
+      solved: g ? { points: g.points } : null,
+      word: g ? (this.word?.word ?? null) : null,
+      score: this.scores.get(pid) || 0,
+    };
   }
 
   audienceView(): DrawAudienceView {
@@ -279,7 +336,8 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     if (msg.a === 'save') return this.save(pid);
     if (pid === this.drawer) {
       if (msg.a === 'choose') return this.choose(String(msg.key));
-      if (msg.a === 'draw' && this.phase === 'draw' && Array.isArray(msg.ops)) return this.onOps(msg.ops);
+      if (msg.a === 'draw' && this.phase === 'draw' && Array.isArray(msg.ops))
+        return this.onOps(msg.ops);
       return undefined;
     }
     if (msg.a === 'guess') return this.onGuess(pid, msg.text, false);
@@ -302,7 +360,12 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     if (this.phase !== 'end' || !this.word || !this.ops.length || !ctx.profile(pid)?.vip) return;
     const turn = this.turnNo;
     this.savedFile ??= new Map();
-    const file = this.savedFile.get(turn) ?? ctx.saveDrawing(this.ops, { word: this.word.word, artist: ctx.profile(this.drawer)?.name || '?' });
+    const file =
+      this.savedFile.get(turn) ??
+      ctx.saveDrawing(this.ops, {
+        word: this.word.word,
+        artist: ctx.profile(this.drawer)?.name || '?',
+      });
     this.savedFile.set(turn, file);
     file.then(
       (name) => ctx.playerEvent(pid, { e: 'saved', file: name }),
@@ -315,7 +378,10 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
   }
 
   onOps(raw: unknown[]) {
-    const ops = raw.slice(0, OPS_PER_MSG).map(sanitizeOp).filter((op) => op !== null);
+    const ops = raw
+      .slice(0, OPS_PER_MSG)
+      .map(sanitizeOp)
+      .filter((op) => op !== null);
     if (!ops.length) return;
     for (const op of ops) pushOp(this.ops, op);
     this.ctx.hostEvent({ e: 'ops', ops });
@@ -405,14 +471,21 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
     this.stopTimer();
     for (const c of this.hintTimers || []) c();
     const possible = ctx.participants().filter((p) => p !== this.drawer).length;
-    const dp = wasDrawing ? drawerPoints([...this.guessed.values()].map((g) => g.points), possible) : 0;
+    const dp = wasDrawing
+      ? drawerPoints(
+          [...this.guessed.values()].map((g) => g.points),
+          possible,
+        )
+      : 0;
     if (dp) this.addScore(this.drawer, dp);
     if (wasDrawing) {
       ctx.stat(this.drawer, 'drawn');
       if (possible >= 2 && this.guessed.size === possible) ctx.unlock(this.drawer, 'artist');
       if (possible >= 2 && this.guessed.size === 0) ctx.unlock(this.drawer, 'abstract');
     }
-    const deltas: Record<string, number> = Object.fromEntries([...this.guessed].map(([pid, g]) => [pid, g.points]));
+    const deltas: Record<string, number> = Object.fromEntries(
+      [...this.guessed].map(([pid, g]) => [pid, g.points]),
+    );
     if (dp) deltas[this.drawer] = dp;
     const view: TurnEnd = {
       screen: 'end',
@@ -435,9 +508,10 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
       const guessers = ctx.participants().filter((p) => p !== this.drawer);
       ctx.moderate({
         kind: 'turnEnd',
-        what: ops.length < 4
-          ? `Die Runde ist vorbei, ${this.nameOf(this.drawer)} hat praktisch nichts gemalt.`
-          : `Die Runde ist vorbei, das fertige Bild ist angehängt. Jetzt darfst du das Wort nennen. Bewerte das Bild: Passt es zum Wort? Lob ehrlich, wenn es gut ist, sonst spotte.`,
+        what:
+          ops.length < 4
+            ? `Die Runde ist vorbei, ${this.nameOf(this.drawer)} hat praktisch nichts gemalt.`
+            : `Die Runde ist vorbei, das fertige Bild ist angehängt. Jetzt darfst du das Wort nennen. Bewerte das Bild: Passt es zum Wort? Lob ehrlich, wenn es gut ist, sonst spotte.`,
         facts: {
           wort: this.word.word,
           maler: this.nameOf(this.drawer),
@@ -480,7 +554,14 @@ class Draw extends RoundGame<DrawTypes, DrawSettings> {
   report() {
     const w = this.word;
     if (!w) return null;
-    return { set: w.setTitle, custom: w.setCustom, lines: [['Wort', w.word], ['Auch richtig', w.alt.join(', ')]] as ContentReport['lines'] };
+    return {
+      set: w.setTitle,
+      custom: w.setCustom,
+      lines: [
+        ['Wort', w.word],
+        ['Auch richtig', w.alt.join(', ')],
+      ] as ContentReport['lines'],
+    };
   }
 
   onJoin(pid: string) {
@@ -508,7 +589,11 @@ const draw: GameDef<DrawSettings, DrawTypes> = {
   id: 'draw',
   order: 70,
   demo: { rounds: 1, drawTime: 30, choices: 3, hints: 2 },
-  moderator: { talk: 1, about: 'Kritzeln: Einer malt ein geheimes Wort live auf dem Handy, alle anderen sehen das Bild auf dem Fernseher und raten. Die Bilder sind kleine, grobe Pixelzeichnungen mit dem Finger.' },
+  moderator: {
+    talk: 1,
+    about:
+      'Kritzeln: Einer malt ein geheimes Wort live auf dem Handy, alle anderen sehen das Bild auf dem Fernseher und raten. Die Bilder sind kleine, grobe Pixelzeichnungen mit dem Finger.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.wordsDir],
   icon: '🖍️',
   minPlayers: 2,

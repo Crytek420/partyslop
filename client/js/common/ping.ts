@@ -33,7 +33,10 @@ export interface PingMeter {
 /** ms → good (green) / ok (yellow) / bad (red) */
 export const pingClass = (ms: number) => (ms < 80 ? 'good' : ms < 160 ? 'ok' : 'bad');
 
-export function pingMeter(api: Pinger, { every = 1000, window = 5000, show = 3000, timeout = 3000 }: PingMeterOptions = {}): PingMeter {
+export function pingMeter(
+  api: Pinger,
+  { every = 1000, window = 5000, show = 3000, timeout = 3000 }: PingMeterOptions = {},
+): PingMeter {
   const num = h('span.ping-ms', '–');
   const el = h('span.chip.ping', h('span.ping-bars', h('i'), h('i'), h('i')), num);
   let samples: { at: number; ms: number }[] = [];
@@ -47,11 +50,14 @@ export function pingMeter(api: Pinger, { every = 1000, window = 5000, show = 300
       done = true;
       samples.push({ at, ms: timeout });
     }, timeout);
-    api.ping().then((ms) => {
-      if (done || stopped) return;
-      clearTimeout(lost);
-      samples.push({ at, ms });
-    }).catch(() => {});
+    api
+      .ping()
+      .then((ms) => {
+        if (done || stopped) return;
+        clearTimeout(lost);
+        samples.push({ at, ms });
+      })
+      .catch(() => {});
   };
   const render = () => {
     const now = performance.now();

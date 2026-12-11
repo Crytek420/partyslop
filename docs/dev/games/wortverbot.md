@@ -9,11 +9,11 @@ The only game with mandatory teams: `teams: { min: 2, max: 4, minPerTeam: 2 }` i
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/taboo.ts`](../../../shared/games/taboo.ts) | contract: `TabooHostView`, `TabooPlayerView` with a `role` (`explainer` / `guesser` / `watcher`), `TabooCard`, `CardResult` |
-| [`server/games/taboo/index.ts`](../../../server/games/taboo/index.ts) | `Taboo`, `parseTabooFile` |
-| [`client/games/taboo/`](../../../client/games/taboo/) | `host.ts`, `player.ts` (card + ✔/skip for the explainer, buzzer for watchers) |
+| File                                                                  |                                                                                                                             |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/taboo.ts`](../../../shared/games/taboo.ts)             | contract: `TabooHostView`, `TabooPlayerView` with a `role` (`explainer` / `guesser` / `watcher`), `TabooCard`, `CardResult` |
+| [`server/games/taboo/index.ts`](../../../server/games/taboo/index.ts) | `Taboo`, `parseTabooFile`                                                                                                   |
+| [`client/games/taboo/`](../../../client/games/taboo/)                 | `host.ts`, `player.ts` (card + ✔/skip for the explainer, buzzer for watchers)                                              |
 
 ## Flow
 

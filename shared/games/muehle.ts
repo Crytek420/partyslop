@@ -46,15 +46,21 @@ export const ADJ: number[][] = Array.from({ length: POINTS }, (_, i) => {
 
 /** All 16 mills (three points in a row). */
 export const MILLS: number[][] = [
-  ...[0, 1, 2].flatMap((r) => [0, 2, 4, 6].map((p) => [r * 8 + p, r * 8 + p + 1, r * 8 + ((p + 2) % 8)])),
+  ...[0, 1, 2].flatMap((r) =>
+    [0, 2, 4, 6].map((p) => [r * 8 + p, r * 8 + p + 1, r * 8 + ((p + 2) % 8)]),
+  ),
   ...[1, 3, 5, 7].map((p) => [p, p + 8, p + 16]),
 ];
 
 /** The mills a point belongs to (always two). */
-export const MILLS_AT: number[][][] = Array.from({ length: POINTS }, (_, i) => MILLS.filter((m) => m.includes(i)));
+export const MILLS_AT: number[][][] = Array.from({ length: POINTS }, (_, i) =>
+  MILLS.filter((m) => m.includes(i)),
+);
 
 /** Lines of the board as pairs of points (for drawing). */
-export const LINES: [number, number][] = ADJ.flatMap((ns, i) => ns.filter((j) => j > i).map((j) => [i, j] as [number, number]));
+export const LINES: [number, number][] = ADJ.flatMap((ns, i) =>
+  ns.filter((j) => j > i).map((j) => [i, j] as [number, number]),
+);
 
 // ------------------------------------------------------------------ contract
 
@@ -105,7 +111,14 @@ export type MuehleEvent =
   | { e: 'over'; board: number; winner: string | null; reason: MuehleEnd };
 
 export type MuehleHostView =
-  | { screen: 'intro'; key: string; endsAt: number; pairs: [string, string][]; bench: string[]; flying: boolean }
+  | {
+      screen: 'intro';
+      key: string;
+      endsAt: number;
+      pairs: [string, string][];
+      bench: string[];
+      flying: boolean;
+    }
   | { screen: 'play'; key: string; boards: MuehleBoard[]; bench: string[]; done: boolean };
 
 export type MuehlePlayerView =

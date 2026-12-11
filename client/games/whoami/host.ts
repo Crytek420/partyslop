@@ -12,27 +12,44 @@ type View = WhoAmIHostView;
 /** The view data of one screen. */
 type V<S extends View['screen']> = Extract<View, { screen: S }>;
 
-
 useCss('/games/whoami/whoami.css');
 
 const MYSTERY_COLOR = '#7b6cc0';
 
 /** Host screen of "Wer bin ich?". */
 export function mount(root: HTMLElement, api: Api) {
-  return screenRouter<View, Api, Ev>(root, api, { intro, play, reveal }, { cls: 'whoami', onDestroy: () => api.audio.setIntensity(0) });
+  return screenRouter<View, Api, Ev>(
+    root,
+    api,
+    { intro, play, reveal },
+    { cls: 'whoami', onDestroy: () => api.audio.setIntensity(0) },
+  );
 }
 
 // ------------------------------------------------------------------ helpers
 
 function mysteryFigure(api: Api, scale: number) {
-  return api.avatarEl({ color: MYSTERY_COLOR }, { pose: 'idle', scale, hd: 4, head: 'mystery', cls: 'wa-mystery' });
+  return api.avatarEl(
+    { color: MYSTERY_COLOR },
+    { pose: 'idle', scale, hd: 4, head: 'mystery', cls: 'wa-mystery' },
+  );
 }
 
 /** Letter tiles. mask: array of chars (null = hidden). */
-function nameBoard(mask: (string | null)[], { revealAll = false, fresh = null }: { revealAll?: boolean; fresh?: number | null } = {}) {
+function nameBoard(
+  mask: (string | null)[],
+  { revealAll = false, fresh = null }: { revealAll?: boolean; fresh?: number | null } = {},
+) {
   const board = h('div.wa-board');
   // tiles as big as possible while the longest word still fits into the middle column
-  const longest = Math.max(...mask.map((ch) => ch ?? '_').join('').split(' ').map((w) => [...w].length), 1);
+  const longest = Math.max(
+    ...mask
+      .map((ch) => ch ?? '_')
+      .join('')
+      .split(' ')
+      .map((w) => [...w].length),
+    1,
+  );
   board.style.setProperty('--tile', `${Math.max(1.6, Math.min(4.2, 30 / longest))}vw`);
   let word = h('div.wa-word');
   mask.forEach((ch, i) => {
@@ -46,7 +63,10 @@ function nameBoard(mask: (string | null)[], { revealAll = false, fresh = null }:
       word.append(h('div.wa-punct', ch));
       return;
     }
-    const tile = h(`div.wa-tile${ch === null ? '.covered' : ''}${revealAll ? '.gold' : ''}${fresh === i ? '.fresh' : ''}`, ch ?? '');
+    const tile = h(
+      `div.wa-tile${ch === null ? '.covered' : ''}${revealAll ? '.gold' : ''}${fresh === i ? '.fresh' : ''}`,
+      ch ?? '',
+    );
     tile.style.animationDelay = revealAll ? `${i * 0.06}s` : '';
     word.append(tile);
   });
@@ -99,14 +119,29 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t, audio } = api;
   audio.playMusic('thinking');
   const bar = h('div.intro-bar-fill');
-  root.append(h('div.center-screen.wa-intro',
-    h('div.wa-logo', mysteryFigure(api, 4), h('h1', t('whoami.name'))),
-    h('div.muted.tagline', t('whoami.tagline')),
-    h('div.panel.rules',
-      h('h2', t('whoami.intro.title')),
-      h('ol', [1, 2, 3, 4].map((n, i) => h('li.slide-up', { style: { animationDelay: `${i * 0.6}s` } }, t(`whoami.intro.rule${n}`))))),
-    h('div.chip.info', t('whoami.intro.info', { figures: d.figures, time: d.hintTime })),
-    h('div.intro-bar', bar)));
+  root.append(
+    h(
+      'div.center-screen.wa-intro',
+      h('div.wa-logo', mysteryFigure(api, 4), h('h1', t('whoami.name'))),
+      h('div.muted.tagline', t('whoami.tagline')),
+      h(
+        'div.panel.rules',
+        h('h2', t('whoami.intro.title')),
+        h(
+          'ol',
+          [1, 2, 3, 4].map((n, i) =>
+            h(
+              'li.slide-up',
+              { style: { animationDelay: `${i * 0.6}s` } },
+              t(`whoami.intro.rule${n}`),
+            ),
+          ),
+        ),
+      ),
+      h('div.chip.info', t('whoami.intro.info', { figures: d.figures, time: d.hintTime })),
+      h('div.intro-bar', bar),
+    ),
+  );
   const total = d.endsAt - api.serverNow();
   let raf = 0;
   const loop = () => {
@@ -120,23 +155,31 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
 
 // --------------------------------------------------------------------- play
 
-function header(api: Api, d: { figure: number; figures: number; set?: { icon: string; title: string } }, extra?: Child) {
+function header(
+  api: Api,
+  d: { figure: number; figures: number; set?: { icon: string; title: string } },
+  extra?: Child,
+) {
   const { t, emojiImg } = api;
-  return h('div.wa-header',
+  return h(
+    'div.wa-header',
     h('div.chip.round', t('whoami.figure', { n: d.figure, total: d.figures })),
     d.set ? h('div.chip', emojiImg(d.set.icon, 24), d.set.title) : null,
     extra,
-    h('div.grow'));
+    h('div.grow'),
+  );
 }
 
 function feedItem(api: Api, g: Guess, isNew: boolean, points: number | null = null) {
   const p = api.player(g.pid);
   // correct answers stay secret until the reveal (text is null while the figure runs)
   const text = g.text ?? `${api.t('whoami.solvedIt')}${points ? ` +${points}` : ''}`;
-  return h(`div.wa-guess${g.ok ? '.ok' : '.no'}${isNew ? '.pop-in' : ''}`,
+  return h(
+    `div.wa-guess${g.ok ? '.ok' : '.no'}${isNew ? '.pop-in' : ''}`,
     api.faceEl(p, 36),
     h('div.wa-guess-body', h('div.wa-guess-name', p.name), h('div.wa-guess-text', text)),
-    h('div.wa-guess-mark', g.ok ? '✔' : '✘'));
+    h('div.wa-guess-mark', g.ok ? '✔' : '✘'),
+  );
 }
 
 function play(root: HTMLElement, d: V<'play'>, api: Api) {
@@ -146,17 +189,28 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   const worthChip = h('div.chip.wa-worth');
   const hintsEl = h('div.wa-hints');
   const feedEl = h('div.wa-feed');
-  const figure = h('div.wa-figure', h('div.wa-qmarks', ['?', '?', '?'].map((q, i) => h('span', { style: { animationDelay: `${i * 0.9}s` } }, q))), mysteryFigure(api, 7), h('div.wa-pedestal'));
+  const figure = h(
+    'div.wa-figure',
+    h(
+      'div.wa-qmarks',
+      ['?', '?', '?'].map((q, i) => h('span', { style: { animationDelay: `${i * 0.9}s` } }, q)),
+    ),
+    mysteryFigure(api, 7),
+    h('div.wa-pedestal'),
+  );
   const boardBox = h('div.wa-board-box');
   const tm = timer(api);
   const strip = h('div.wa-strip');
   root.append(
     header(api, d, [stepChip, worthChip]),
-    h('div.wa-main',
+    h(
+      'div.wa-main',
       h('div.wa-col.left', hintsEl),
       h('div.wa-col.center', figure, boardBox),
-      h('div.wa-col.right', h('div.wa-col-title', t('whoami.guesses')), feedEl)),
-    h('div.wa-bottom', tm.el, strip));
+      h('div.wa-col.right', h('div.wa-col-title', t('whoami.guesses')), feedEl),
+    ),
+    h('div.wa-bottom', tm.el, strip),
+  );
 
   let shownHints = 0;
   let shownFeed = 0;
@@ -164,9 +218,12 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
 
   function draw(x: V<'play'>) {
     const letters = x.phase === 'letters';
-    stepChip.textContent = letters ? t('whoami.lastRound') : t('whoami.hintOf', { n: x.step, total: x.hintCount });
+    stepChip.textContent = letters
+      ? t('whoami.lastRound')
+      : t('whoami.hintOf', { n: x.step, total: x.hintCount });
     stepChip.classList.toggle('last', letters);
-    worthChip.textContent = x.points === 1 ? t('whoami.worth1') : t('whoami.worth', { n: x.points });
+    worthChip.textContent =
+      x.points === 1 ? t('whoami.worth1') : t('whoami.worth', { n: x.points });
 
     // hints: append the new ones
     if (x.hints.length < shownHints) {
@@ -175,29 +232,53 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     }
     hintsEl.style.setProperty('--hint-size', hintSize(x.hints.length));
     for (let i = shownHints; i < x.hints.length; i++) {
-      hintsEl.append(h('div.wa-hint.slide-up', h('div.wa-hint-n', t('whoami.hint', { n: i + 1 })), h('div.wa-hint-text', x.hints[i])));
+      hintsEl.append(
+        h(
+          'div.wa-hint.slide-up',
+          h('div.wa-hint-n', t('whoami.hint', { n: i + 1 })),
+          h('div.wa-hint-text', x.hints[i]),
+        ),
+      );
     }
-    [...hintsEl.children].forEach((c, i) => c.classList.toggle('latest', i === x.hints.length - 1 && !letters));
+    [...hintsEl.children].forEach((c, i) =>
+      c.classList.toggle('latest', i === x.hints.length - 1 && !letters),
+    );
     shownHints = x.hints.length;
 
     // guesses
     clear(feedEl);
     const start = Math.max(0, x.feed.length - 7);
     const pts = new Map((x.solved || []).map((r) => [r.pid, r.points]));
-    x.feed.slice(start).forEach((g, i) => feedEl.append(feedItem(api, g, start + i >= shownFeed, g.ok ? pts.get(g.pid) ?? null : null)));
+    x.feed
+      .slice(start)
+      .forEach((g, i) =>
+        feedEl.append(
+          feedItem(api, g, start + i >= shownFeed, g.ok ? (pts.get(g.pid) ?? null) : null),
+        ),
+      );
     shownFeed = x.feed.length;
 
     // letters
     if (letters && x.mask) {
       let fresh: number | null = null;
       const prev = lastMask;
-      if (prev) x.mask.forEach((ch, i) => { if (ch !== null && prev[i] === null) fresh = i; });
+      if (prev)
+        x.mask.forEach((ch, i) => {
+          if (ch !== null && prev[i] === null) fresh = i;
+        });
       clear(boardBox).append(nameBoard(x.mask, { fresh }));
       lastMask = x.mask;
       figure.classList.add('small');
     }
 
-    tm.set(x, letters ? t('whoami.nextLetter') : (x.step < x.hintCount ? t('whoami.nextHint') : t('whoami.nameComing')));
+    tm.set(
+      x,
+      letters
+        ? t('whoami.nextLetter')
+        : x.step < x.hintCount
+          ? t('whoami.nextHint')
+          : t('whoami.nameComing'),
+    );
 
     // players: who used their guess for this round
     const tried = new Set(x.tried);
@@ -206,13 +287,32 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     for (const pid of x.players) {
       const p = api.player(pid);
       const cls = solved.has(pid) ? '.solved' : tried.has(pid) ? '.tried' : '';
-      strip.append(h(`div.wa-pl${cls}`, faceEl(p, 44), h('div.n', p.name),
-        solved.has(pid) ? h('div.ok', '✔') : tried.has(pid) ? h('div.x', '✘') : null));
+      strip.append(
+        h(
+          `div.wa-pl${cls}`,
+          faceEl(p, 44),
+          h('div.n', p.name),
+          solved.has(pid) ? h('div.ok', '✔') : tried.has(pid) ? h('div.x', '✘') : null,
+        ),
+      );
     }
-    strip.append(h('div.wa-tried', solved.size
-      ? t('whoami.solvedCount', { n: solved.size, total: x.players.length })
-      : t('whoami.tried', { n: tried.size, total: x.players.length })));
-    audio.setIntensity(letters ? Math.min(1, 0.5 + 0.5 * (1 - x.lettersLeft / Math.max(1, x.mask?.filter((c) => c !== ' ').length || 1))) : Math.min(0.45, (x.step - 1) * 0.1));
+    strip.append(
+      h(
+        'div.wa-tried',
+        solved.size
+          ? t('whoami.solvedCount', { n: solved.size, total: x.players.length })
+          : t('whoami.tried', { n: tried.size, total: x.players.length }),
+      ),
+    );
+    audio.setIntensity(
+      letters
+        ? Math.min(
+            1,
+            0.5 +
+              0.5 * (1 - x.lettersLeft / Math.max(1, x.mask?.filter((c) => c !== ' ').length || 1)),
+          )
+        : Math.min(0.45, (x.step - 1) * 0.1),
+    );
   }
   draw(d);
 
@@ -223,7 +323,7 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       else if (e.e === 'letters') audio.whoosh();
       else if (e.e === 'letter') audio.pop();
       else if (e.e === 'wrong') audio.buzzer();
-      else if (e.e === 'solved') (e.order === 0 ? audio.achievement() : audio.coin());
+      else if (e.e === 'solved') e.order === 0 ? audio.achievement() : audio.coin();
     },
     destroy: () => tm.stop(),
   };
@@ -235,54 +335,105 @@ function reveal(root: HTMLElement, d: V<'reveal'>, api: Api) {
   const { t, audio, avatarEl, faceEl } = api;
   audio.setIntensity(0);
   audio.stopMusic?.();
-  const figBox = h('div.wa-figure.reveal', h('div.wa-flash'), mysteryFigure(api, 7), h('div.wa-pedestal'));
+  const figBox = h(
+    'div.wa-figure.reveal',
+    h('div.wa-flash'),
+    mysteryFigure(api, 7),
+    h('div.wa-pedestal'),
+  );
   const winner = d.winner ? api.player(d.winner) : null;
   const won = h('div.wa-result');
-  const hintsEl = h('div.wa-hints.all', { style: { '--hint-size': hintSize(d.hints.length) } },
-    d.hints.map((x, i) => h('div.wa-hint', h('div.wa-hint-n', t('whoami.hint', { n: i + 1 })), h('div.wa-hint-text', x))));
+  const hintsEl = h(
+    'div.wa-hints.all',
+    { style: { '--hint-size': hintSize(d.hints.length) } },
+    d.hints.map((x, i) =>
+      h(
+        'div.wa-hint',
+        h('div.wa-hint-n', t('whoami.hint', { n: i + 1 })),
+        h('div.wa-hint-text', x),
+      ),
+    ),
+  );
   const right = h('div.wa-col.right');
   if (d.standings) {
     right.append(h('div.wa-col-title', t('whoami.standings')));
     for (const r of d.standings) {
       const p = api.player(r.pid);
-      right.append(h(`div.wa-stand${r.pid === d.winner ? '.hl' : ''}`, h('span.r', `${r.rank}.`), faceEl(p, 32), h('span.n', p.name), h('span.s', api.points(r.score))));
+      right.append(
+        h(
+          `div.wa-stand${r.pid === d.winner ? '.hl' : ''}`,
+          h('span.r', `${r.rank}.`),
+          faceEl(p, 32),
+          h('span.n', p.name),
+          h('span.s', api.points(r.score)),
+        ),
+      );
     }
   } else {
-    right.append(h('div.wa-col-title', t('whoami.guesses')), h('div.wa-feed', d.solvers.map((r) => feedItem(api, { pid: r.pid, ok: true, text: null, step: r.step }, false, r.points))));
+    right.append(
+      h('div.wa-col-title', t('whoami.guesses')),
+      h(
+        'div.wa-feed',
+        d.solvers.map((r) =>
+          feedItem(api, { pid: r.pid, ok: true, text: null, step: r.step }, false, r.points),
+        ),
+      ),
+    );
   }
   root.append(
     header(api, d, null),
-    h('div.wa-main',
+    h(
+      'div.wa-main',
       h('div.wa-col.left', hintsEl),
-      h('div.wa-col.center', h('div.wa-itwas', t('whoami.itWas')), figBox, h('div.wa-board-box', nameBoard([...d.name], { revealAll: true })), won),
-      right));
+      h(
+        'div.wa-col.center',
+        h('div.wa-itwas', t('whoami.itWas')),
+        figBox,
+        h('div.wa-board-box', nameBoard([...d.name], { revealAll: true })),
+        won,
+      ),
+      right,
+    ),
+  );
 
   // drum roll, then the mystery head is replaced by the real face
   audio.drumroll?.(1.2);
   const timers: ReturnType<typeof setTimeout>[] = [];
-  timers.push(setTimeout(() => {
-    const av = avatarEl({ color: d.color, avatar: d.face }, { pose: winner ? 'happy' : 'idle', scale: 7, hd: 4 });
-    figBox.querySelector('.wa-mystery')?.replaceWith(av);
-    figBox.classList.add('flash');
-    if (winner) {
-      audio.fanfare();
-      // everyone who got it, quickest first
-      const list = h('div.wa-solvers');
-      d.solvers.slice(0, 6).forEach((r, i) => {
-        const p = api.player(r.pid);
-        const when = r.step > d.hintCount ? t('whoami.afterLetters') : t('whoami.afterHint', { n: r.step });
-        list.append(h(`div.wa-solver.slide-up${i === 0 ? '.first' : ''}`, { style: { animationDelay: `${0.2 + i * 0.25}s` } },
-          i === 0 ? avatarEl(p, { pose: 'happy', scale: 2 }) : faceEl(p, 36),
-          h('div.wa-solver-name', i === 0 ? t('whoami.firstSolver', { name: p.name }) : p.name),
-          h('div.wa-solver-when', when),
-          h('div.wa-solver-pts', `+${r.points}`)));
-      });
-      if (d.solvers.length > 6) list.append(h('div.muted', t('whoami.moreSolvers', { n: d.solvers.length - 6 })));
-      won.append(list);
-    } else {
-      audio.sad();
-      won.append(h('div.wa-nobody.pop-in', t('whoami.nobody')));
-    }
-  }, 1300));
+  timers.push(
+    setTimeout(() => {
+      const av = avatarEl(
+        { color: d.color, avatar: d.face },
+        { pose: winner ? 'happy' : 'idle', scale: 7, hd: 4 },
+      );
+      figBox.querySelector('.wa-mystery')?.replaceWith(av);
+      figBox.classList.add('flash');
+      if (winner) {
+        audio.fanfare();
+        // everyone who got it, quickest first
+        const list = h('div.wa-solvers');
+        d.solvers.slice(0, 6).forEach((r, i) => {
+          const p = api.player(r.pid);
+          const when =
+            r.step > d.hintCount ? t('whoami.afterLetters') : t('whoami.afterHint', { n: r.step });
+          list.append(
+            h(
+              `div.wa-solver.slide-up${i === 0 ? '.first' : ''}`,
+              { style: { animationDelay: `${0.2 + i * 0.25}s` } },
+              i === 0 ? avatarEl(p, { pose: 'happy', scale: 2 }) : faceEl(p, 36),
+              h('div.wa-solver-name', i === 0 ? t('whoami.firstSolver', { name: p.name }) : p.name),
+              h('div.wa-solver-when', when),
+              h('div.wa-solver-pts', `+${r.points}`),
+            ),
+          );
+        });
+        if (d.solvers.length > 6)
+          list.append(h('div.muted', t('whoami.moreSolvers', { n: d.solvers.length - 6 })));
+        won.append(list);
+      } else {
+        audio.sad();
+        won.append(h('div.wa-nobody.pop-in', t('whoami.nobody')));
+      }
+    }, 1300),
+  );
   return { destroy: () => timers.forEach(clearTimeout) };
 }

@@ -2,7 +2,14 @@ import { RoundGame } from '../base.ts';
 import { shuffle } from '../../util.ts';
 import { MuehleEngine, type MoveResult } from './engine.ts';
 import type { GameDef } from '../../types.ts';
-import type { MuehleBoard, MuehleEvent, MuehleMsg, MuehleSettings, MuehleTypes, Side } from '../../../shared/games/muehle.ts';
+import type {
+  MuehleBoard,
+  MuehleEvent,
+  MuehleMsg,
+  MuehleSettings,
+  MuehleTypes,
+  Side,
+} from '../../../shared/games/muehle.ts';
 
 const INTRO_MS = 12_000;
 const END_MS = 6_000;
@@ -35,7 +42,14 @@ class Muehle extends RoundGame<MuehleTypes, MuehleSettings> {
     const order = shuffle(ctx.participants());
     const n = Math.min(MAX_BOARDS, Math.floor(order.length / 2));
     for (let i = 0; i < n; i++) {
-      const b: Board = { id: i, pids: [order[2 * i], order[2 * i + 1]], g: new MuehleEngine({ flying: s.flying }), endsAt: 0, cancel: null, streak: [0, 0] };
+      const b: Board = {
+        id: i,
+        pids: [order[2 * i], order[2 * i + 1]],
+        g: new MuehleEngine({ flying: s.flying }),
+        endsAt: 0,
+        cancel: null,
+        streak: [0, 0],
+      };
       this.boards.push(b);
       for (const pid of b.pids) this.boardOf.set(pid, b);
     }
@@ -44,12 +58,25 @@ class Muehle extends RoundGame<MuehleTypes, MuehleSettings> {
 
   override start() {
     this.phase = 'intro';
-    this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, pairs: this.boards.map((b) => b.pids), bench: this.bench, flying: this.s.flying });
+    this.ctx.host({
+      screen: 'intro',
+      key: 'intro',
+      endsAt: Date.now() + INTRO_MS,
+      pairs: this.boards.map((b) => b.pids),
+      bench: this.bench,
+      flying: this.s.flying,
+    });
     this.ctx.allPlayers((pid) => {
       const b = this.boardOf.get(pid);
       if (!b) return { screen: 'bench', key: 'bench' };
       const side = b.pids.indexOf(pid) as Side;
-      return { screen: 'intro', key: 'intro', side, opponent: b.pids[1 - side], flying: this.s.flying };
+      return {
+        screen: 'intro',
+        key: 'intro',
+        side,
+        opponent: b.pids[1 - side],
+        flying: this.s.flying,
+      };
     });
     this.after(INTRO_MS, () => {
       this.phase = 'play';
@@ -99,7 +126,12 @@ class Muehle extends RoundGame<MuehleTypes, MuehleSettings> {
       if (r.mill) {
         evs.push({ e: 'mill', board: b.id, pid });
         const opp = b.pids[1 - side];
-        ctx.moderate({ kind: 'mill', what: `${this.pname(pid)} schließt eine Mühle gegen ${this.pname(opp)} und darf einen Stein wegnehmen.`, weight: 0.3, stale: () => !!b.g.over });
+        ctx.moderate({
+          kind: 'mill',
+          what: `${this.pname(pid)} schließt eine Mühle gegen ${this.pname(opp)} und darf einen Stein wegnehmen.`,
+          weight: 0.3,
+          stale: () => !!b.g.over,
+        });
         ctx.stat(pid, 'mills');
         if (kind === 'move' && ++b.streak[side] === 3) ctx.unlock(pid, 'zwickmuehle');
       } else if (kind === 'move') b.streak[side] = 0;
@@ -155,7 +187,8 @@ class Muehle extends RoundGame<MuehleTypes, MuehleSettings> {
       const res = b.g.result;
       return b.pids.map((pid, i) => {
         const opp = ctx.profile(b.pids[1 - i])?.name || '?';
-        if (!res || res.winner === null) return { id: pid, score: 1, label: ctx.t('muehle.label.draw', { name: opp }) };
+        if (!res || res.winner === null)
+          return { id: pid, score: 1, label: ctx.t('muehle.label.draw', { name: opp }) };
         return res.winner === i
           ? { id: pid, score: 2, label: ctx.t('muehle.label.win', { name: opp }) }
           : { id: pid, score: 0, label: ctx.t('muehle.label.loss', { name: opp }) };
@@ -185,12 +218,24 @@ class Muehle extends RoundGame<MuehleTypes, MuehleSettings> {
 
   broadcast() {
     const views = new Map(this.boards.map((b) => [b, this.boardView(b)]));
-    this.ctx.host({ screen: 'play', key: 'play', boards: [...views.values()], bench: this.bench, done: this.phase === 'done' });
+    this.ctx.host({
+      screen: 'play',
+      key: 'play',
+      boards: [...views.values()],
+      bench: this.bench,
+      done: this.phase === 'done',
+    });
     this.ctx.allPlayers((pid) => {
       const b = this.boardOf.get(pid);
       if (!b) return { screen: 'bench', key: 'bench' };
       const me = b.pids.indexOf(pid) as Side;
-      return { screen: 'play', key: 'play', board: views.get(b)!, me, act: this.phase === 'play' && b.g.turn === me ? b.g.act() : null };
+      return {
+        screen: 'play',
+        key: 'play',
+        board: views.get(b)!,
+        me,
+        act: this.phase === 'play' && b.g.turn === me ? b.g.act() : null,
+      };
     });
   }
 
@@ -236,7 +281,12 @@ const muehle: GameDef<MuehleSettings, MuehleTypes> = {
     return [
       { key: 'flying', type: 'bool', default: true },
       { key: 'moveTime', type: 'number', min: 10, max: 120, step: 5, default: 30, unit: 's' },
-      { key: 'pairs', type: 'info', icon: '👥', text: i18n.t('muehle.settings.pairsInfo', { n: MAX_BOARDS }) },
+      {
+        key: 'pairs',
+        type: 'info',
+        icon: '👥',
+        text: i18n.t('muehle.settings.pairsInfo', { n: MAX_BOARDS }),
+      },
     ];
   },
 

@@ -5,11 +5,11 @@ Game id `bluff` · [Player docs](../../games/luegenbaron.md) · general module c
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/bluff.ts`](../../../shared/games/bluff.ts) | contract: host / player / **audience** views (`intro`, `write`, `vote`, `reveal`, `scores`), `RevealedOption` |
-| [`server/games/bluff/index.ts`](../../../server/games/bluff/index.ts) | `Bluff`, `parseBluffFile`, `scoreBluff`, `isTruth` |
-| [`client/games/bluff/`](../../../client/games/bluff/) | `host.ts`, `player.ts` |
+| File                                                                  |                                                                                                               |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/bluff.ts`](../../../shared/games/bluff.ts)             | contract: host / player / **audience** views (`intro`, `write`, `vote`, `reveal`, `scores`), `RevealedOption` |
+| [`server/games/bluff/index.ts`](../../../server/games/bluff/index.ts) | `Bluff`, `parseBluffFile`, `scoreBluff`, `isTruth`                                                            |
+| [`client/games/bluff/`](../../../client/games/bluff/)                 | `host.ts`, `player.ts`                                                                                        |
 
 ## Flow
 

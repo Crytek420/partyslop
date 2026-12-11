@@ -1,5 +1,16 @@
 import { h, clear } from './dom.js';
-import { DRAW_W, DRAW_H, SIZES, PALETTE, PALETTE_PX, pushOp, paintOp, type DrawOp, type LineOp, type PaintOp } from '/shared/draw-core.js';
+import {
+  DRAW_W,
+  DRAW_H,
+  SIZES,
+  PALETTE,
+  PALETTE_PX,
+  pushOp,
+  paintOp,
+  type DrawOp,
+  type LineOp,
+  type PaintOp,
+} from '/shared/draw-core.js';
 import type { emojiImg as EmojiImg } from './pixel.js';
 
 export { DRAW_W, DRAW_H, PALETTE };
@@ -97,7 +108,12 @@ export interface DrawPad {
   destroy(): void;
 }
 
-export function drawPad({ onOp = () => {}, t = (k) => k, emojiImg = null, vibrate = () => {} }: DrawPadOptions = {}): DrawPad {
+export function drawPad({
+  onOp = () => {},
+  t = (k) => k,
+  emojiImg = null,
+  vibrate = () => {},
+}: DrawPadOptions = {}): DrawPad {
   const board = new DrawBoard();
   const cv = board.canvas;
   let color = 1;
@@ -116,7 +132,10 @@ export function drawPad({ onOp = () => {}, t = (k) => k, emojiImg = null, vibrat
 
   const pos = (e: PointerEvent): [number, number] => {
     const r = cv.getBoundingClientRect();
-    return [Math.floor(((e.clientX - r.left) / r.width) * DRAW_W), Math.floor(((e.clientY - r.top) / r.height) * DRAW_H)];
+    return [
+      Math.floor(((e.clientX - r.left) / r.width) * DRAW_W),
+      Math.floor(((e.clientY - r.top) / r.height) * DRAW_H),
+    ];
   };
 
   function flushStroke(final = false) {
@@ -181,21 +200,81 @@ export function drawPad({ onOp = () => {}, t = (k) => k, emojiImg = null, vibrat
   const icon = (e: string, fallback: string) => (emojiImg ? emojiImg(e, 20) : fallback);
   function drawTools() {
     clear(palette);
-    PALETTE.forEach((c, i) => palette.append(h(`button.draw-swatch${i === color ? '.on' : ''}`, {
-      style: { background: c },
-      'aria-label': c,
-      onclick: () => { color = i; vibrate(5); drawTools(); },
-    })));
+    PALETTE.forEach((c, i) =>
+      palette.append(
+        h(`button.draw-swatch${i === color ? '.on' : ''}`, {
+          style: { background: c },
+          'aria-label': c,
+          onclick: () => {
+            color = i;
+            vibrate(5);
+            drawTools();
+          },
+        }),
+      ),
+    );
     clear(sizes);
     for (const s of SIZES) {
-      sizes.append(h(`button.btn.ghost.small${s === size && tool === 'pen' ? '.on' : ''}`, {
-        onclick: () => { size = s; tool = 'pen'; drawTools(); },
-      }, h('span.draw-size', { style: { width: `${s * 2 + 2}px`, height: `${s * 2 + 2}px`, color: PALETTE[color] === '#ffffff' ? '#ddd' : PALETTE[color] } })));
+      sizes.append(
+        h(
+          `button.btn.ghost.small${s === size && tool === 'pen' ? '.on' : ''}`,
+          {
+            onclick: () => {
+              size = s;
+              tool = 'pen';
+              drawTools();
+            },
+          },
+          h('span.draw-size', {
+            style: {
+              width: `${s * 2 + 2}px`,
+              height: `${s * 2 + 2}px`,
+              color: PALETTE[color] === '#ffffff' ? '#ddd' : PALETTE[color],
+            },
+          }),
+        ),
+      );
     }
-    sizes.append(h(`button.btn.ghost.small${tool === 'fill' ? '.on' : ''}`, { onclick: () => { tool = 'fill'; drawTools(); } }, icon('🪣', '▣')));
+    sizes.append(
+      h(
+        `button.btn.ghost.small${tool === 'fill' ? '.on' : ''}`,
+        {
+          onclick: () => {
+            tool = 'fill';
+            drawTools();
+          },
+        },
+        icon('🪣', '▣'),
+      ),
+    );
     clear(tools).append(
-      h('button.btn.ghost.small', { onclick: () => { if (enabled) { vibrate(8); emit({ t: 'u' }); } } }, icon('↩️', '↶'), t('drawing.undo')),
-      h('button.btn.red.small', { onclick: () => { if (enabled && board.ops.length) { vibrate(20); emit({ t: 'c' }); } } }, icon('🗑️', '✕'), t('drawing.clear')));
+      h(
+        'button.btn.ghost.small',
+        {
+          onclick: () => {
+            if (enabled) {
+              vibrate(8);
+              emit({ t: 'u' });
+            }
+          },
+        },
+        icon('↩️', '↶'),
+        t('drawing.undo'),
+      ),
+      h(
+        'button.btn.red.small',
+        {
+          onclick: () => {
+            if (enabled && board.ops.length) {
+              vibrate(20);
+              emit({ t: 'c' });
+            }
+          },
+        },
+        icon('🗑️', '✕'),
+        t('drawing.clear'),
+      ),
+    );
   }
   drawTools();
 

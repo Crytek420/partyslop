@@ -12,8 +12,14 @@ const TSC = path.join(ROOT, 'node_modules', 'typescript', 'bin', 'tsc');
 const inspect = process.argv.includes('--inspect') ? ['--inspect=0.0.0.0:9229'] : [];
 
 const children: ChildProcess[] = [
-  spawn(process.execPath, [TSC, '-p', 'client', '--watch', '--preserveWatchOutput'], { cwd: ROOT, stdio: 'inherit' }),
-  spawn(process.execPath, [...inspect, '--watch', 'server/index.ts'], { cwd: ROOT, stdio: 'inherit' }),
+  spawn(process.execPath, [TSC, '-p', 'client', '--watch', '--preserveWatchOutput'], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  }),
+  spawn(process.execPath, [...inspect, '--watch', 'server/index.ts'], {
+    cwd: ROOT,
+    stdio: 'inherit',
+  }),
 ];
 
 function stop() {
@@ -22,4 +28,7 @@ function stop() {
 }
 process.on('SIGINT', stop);
 process.on('SIGTERM', stop);
-for (const c of children) c.on('exit', (code) => { if (code) stop(); });
+for (const c of children)
+  c.on('exit', (code) => {
+    if (code) stop();
+  });

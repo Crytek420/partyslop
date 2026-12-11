@@ -7,7 +7,8 @@ export type ShopItem = Omit<Item, 'art' | 'arm' | 'pants'>;
 
 /** How an item is obtained. */
 export type ItemKind = 'achievement' | 'gold' | 'free';
-export const kindOf = (it: Pick<Item, 'unlock' | 'price'>): ItemKind => (it.unlock?.achievement ? 'achievement' : it.price > 0 ? 'gold' : 'free');
+export const kindOf = (it: Pick<Item, 'unlock' | 'price'>): ItemKind =>
+  it.unlock?.achievement ? 'achievement' : it.price > 0 ? 'gold' : 'free';
 
 /**
  * The accessory shop: hats, hair, glasses, outfits, pants, arm skins, capes, boots (built-in pixel art + custom images from
@@ -25,7 +26,11 @@ export class Shop {
   /** names of the built-in items in the server's language (`items.<id>`, the German name otherwise) */
   itemName: (id: string, name: string) => string;
 
-  constructor({ media, achievements, i18n }: Pick<Deps, 'media' | 'achievements'> & Partial<Pick<Deps, 'i18n'>>) {
+  constructor({
+    media,
+    achievements,
+    i18n,
+  }: Pick<Deps, 'media' | 'achievements'> & Partial<Pick<Deps, 'i18n'>>) {
     this.itemName = (id, name) => {
       const s = i18n?.t(`items.${id}`);
       return s && s !== `items.${id}` ? s : name;
@@ -36,7 +41,14 @@ export class Shop {
 
   /** All items: built-in ones first, then custom ones. */
   items(): ShopItem[] {
-    return [...BUILTIN_ITEMS.map(({ art, arm, pants, ...rest }) => ({ ...rest, name: this.itemName(rest.id, rest.name), builtin: true })), ...(this.media.items || [])];
+    return [
+      ...BUILTIN_ITEMS.map(({ art, arm, pants, ...rest }) => ({
+        ...rest,
+        name: this.itemName(rest.id, rest.name),
+        builtin: true,
+      })),
+      ...(this.media.items || []),
+    ];
   }
 
   item(id: string): ShopItem | null {
@@ -46,8 +58,10 @@ export class Shop {
   /** Why an item can't be used (null = usable): { reason: 'achievement', key } | { reason: 'price', price } */
   lockOf(profile: Profile, item: ShopItem): ItemLock | null {
     const ach = item.unlock?.achievement;
-    if (ach && !profile.achievements?.[ach]) return { reason: 'achievement', key: ach, name: this.achievements.get(ach)?.name || ach };
-    if (item.price > 0 && !(profile.owned || []).includes(item.id)) return { reason: 'price', price: item.price };
+    if (ach && !profile.achievements?.[ach])
+      return { reason: 'achievement', key: ach, name: this.achievements.get(ach)?.name || ach };
+    if (item.price > 0 && !(profile.owned || []).includes(item.id))
+      return { reason: 'price', price: item.price };
     return null;
   }
 
@@ -73,7 +87,9 @@ export class Shop {
 
   /** Names of the items an achievement unlocks (shown in the achievement toast). */
   itemsFor(achKey: string): string[] {
-    return this.items().filter((it) => it.unlock?.achievement === achKey).map((it) => it.name);
+    return this.items()
+      .filter((it) => it.unlock?.achievement === achKey)
+      .map((it) => it.name);
   }
 
   /**
@@ -142,13 +158,22 @@ export class Shop {
     return {
       slots: SLOTS,
       gold: profile.gold || 0,
-      items: this.items().filter((it) => !(sfw && it.nsfw)).map((it) => {
-        const lock = this.lockOf(profile, it);
-        const kind = kindOf(it);
-        // achievement rewards stay a secret ("?") until they are unlocked
-        const hidden = kind === 'achievement' && !!lock;
-        return { ...it, name: hidden ? '' : it.name, lock, kind, owned: kind !== 'gold' || this.owns(profile, it), hidden };
-      }),
+      items: this.items()
+        .filter((it) => !(sfw && it.nsfw))
+        .map((it) => {
+          const lock = this.lockOf(profile, it);
+          const kind = kindOf(it);
+          // achievement rewards stay a secret ("?") until they are unlocked
+          const hidden = kind === 'achievement' && !!lock;
+          return {
+            ...it,
+            name: hidden ? '' : it.name,
+            lock,
+            kind,
+            owned: kind !== 'gold' || this.owns(profile, it),
+            hidden,
+          };
+        }),
       equip: this.equipOf(profile, { sfw }),
       titles: this.titles(profile),
       title: this.titleOf(profile)?.key || null,

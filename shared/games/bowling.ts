@@ -24,7 +24,11 @@ export const ROW = 0.264;
 
 /** Pin positions (pin 1 = head pin, then rows 2–3, 4–6, 7–10 from left to right). */
 export const PINS: [number, number][] = [0, 1, 2, 3].flatMap((r) =>
-  Array.from({ length: r + 1 }, (_, k) => [(k - r / 2) * PIN_SPACING, HEAD_PIN + r * ROW] as [number, number]));
+  Array.from(
+    { length: r + 1 },
+    (_, k) => [(k - r / 2) * PIN_SPACING, HEAD_PIN + r * ROW] as [number, number],
+  ),
+);
 
 /** Pin numbers (1–10) in PINS order: row by row, left to right as seen from the bowler. */
 export const PIN_NUMBER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -35,7 +39,10 @@ export const PIN_NUMBER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
  */
 export function isSplit(standing: boolean[]): boolean {
   if (standing[0]) return false;
-  const left = standing.map((s, i) => (s ? PINS[i][0] : null)).filter((x): x is number => x !== null).sort((a, b) => a - b);
+  const left = standing
+    .map((s, i) => (s ? PINS[i][0] : null))
+    .filter((x): x is number => x !== null)
+    .sort((a, b) => a - b);
   if (left.length < 2) return false;
   for (let i = 1; i < left.length; i++) if (left[i] - left[i - 1] > PIN_SPACING * 1.01) return true;
   return false;
@@ -84,7 +91,12 @@ export function scoreCard(rolls: number[], frames: number): FrameScore[] {
     for (let k = 0; k < r.length; k++) {
       const v = r[k];
       // a spare: the second roll clears what the first one left (in the last frame also after a strike)
-      const prevOpen = k > 0 && marks[k - 1] !== 'X' && marks[k - 1] !== '/' && r[k - 1] + v === 10 && (k === 1 || last);
+      const prevOpen =
+        k > 0 &&
+        marks[k - 1] !== 'X' &&
+        marks[k - 1] !== '/' &&
+        r[k - 1] + v === 10 &&
+        (k === 1 || last);
       if (prevOpen) marks.push('/');
       else if (v === 10 && (k === 0 || last)) marks.push('X');
       else marks.push(v === 0 ? '-' : String(v));
@@ -92,7 +104,8 @@ export function scoreCard(rolls: number[], frames: number): FrameScore[] {
     let score: number | null = null;
     if (r.length && frameDone(r, last)) {
       if (last) score = r.reduce((a, b) => a + b, 0);
-      else if (r[0] === 10) score = rolls.length > idx + 2 ? 10 + rolls[idx + 1] + rolls[idx + 2] : null;
+      else if (r[0] === 10)
+        score = rolls.length > idx + 2 ? 10 + rolls[idx + 1] + rolls[idx + 2] : null;
       else if (r[0] + r[1] === 10) score = rolls.length > idx + 2 ? 10 + rolls[idx + 2] : null;
       else score = r[0] + r[1];
     }
@@ -119,7 +132,18 @@ export const maxScore = (frames: number) => frames * 30;
 // ------------------------------------------------------------------ effects (TV animations)
 
 /** The 10 celebrations / commiserations after a roll. */
-export const EFFECTS = ['strike', 'double', 'turkey', 'hambone', 'spare', 'splitSpare', 'split', 'gutter', 'miss', 'nine'] as const;
+export const EFFECTS = [
+  'strike',
+  'double',
+  'turkey',
+  'hambone',
+  'spare',
+  'splitSpare',
+  'split',
+  'gutter',
+  'miss',
+  'nine',
+] as const;
 export type BowlingEffect = (typeof EFFECTS)[number];
 
 /** The pose of the bowler after a roll. */
@@ -174,7 +198,9 @@ export interface Launch {
 /** Start positions on the approach (◀ ▶ on the phone): metres from the middle, in steps. */
 export const POS_MAX = 0.4;
 export const POS_STEP = 0.05;
-export const clampPos = (x: number) => Math.round(Math.round(Math.max(-POS_MAX, Math.min(POS_MAX, x)) / POS_STEP) * POS_STEP * 100) / 100;
+export const clampPos = (x: number) =>
+  Math.round(Math.round(Math.max(-POS_MAX, Math.min(POS_MAX, x)) / POS_STEP) * POS_STEP * 100) /
+  100;
 
 const dead = (v: number, d: number) => Math.sign(v) * Math.max(0, Math.abs(v) - d);
 
@@ -186,7 +212,10 @@ export function launchOf(t: SwingThrow, pos = 0): Launch {
   const speed = Math.max(2.2, Math.min(10.5, 2.2 + t.speed * 0.95));
   // a little drift is normal, a skewed swing plane counts
   const angle = Math.max(-2.5, Math.min(2.5, dead(t.angle, 4) * 0.07));
-  const x = Math.max(-LANE_HALF + BALL_R, Math.min(LANE_HALF - BALL_R, pos + Math.max(-0.25, Math.min(0.25, t.offset * 0.3))));
+  const x = Math.max(
+    -LANE_HALF + BALL_R,
+    Math.min(LANE_HALF - BALL_R, pos + Math.max(-0.25, Math.min(0.25, t.offset * 0.3))),
+  );
   // the twist of the wrist: hooks on the dry back end of the lane
   const hook = Math.max(-1.5, Math.min(1.5, dead(t.spin, 2.5) * 0.24));
   return { x, speed, angle, hook, loft: t.loft };
@@ -194,12 +223,16 @@ export function launchOf(t: SwingThrow, pos = 0): Launch {
 
 /** Where a ball with this direction would reach the head pin (without hook) – the aiming line on the TV. */
 export function aimAtPins(angle: number, offset: number, pos = 0): { x0: number; x1: number } {
-  const l = launchOf({ speed: 5, angle, offset, spin: 0, timing: 0, backswing: 80, loft: false }, pos);
+  const l = launchOf(
+    { speed: 5, angle, offset, spin: 0, timing: 0, backswing: 80, loft: false },
+    pos,
+  );
   return { x0: l.x, x1: l.x + Math.tan((l.angle * Math.PI) / 180) * HEAD_PIN };
 }
 
 /** Visual spin of the ball (rad/s about the direction of travel; 0 = it only rolls forward). */
-export const spinOf = (wristSpin: number) => Math.sign(wristSpin) * Math.min(9, dead(Math.abs(wristSpin), 2.5) * 0.9);
+export const spinOf = (wristSpin: number) =>
+  Math.sign(wristSpin) * Math.min(9, dead(Math.abs(wristSpin), 2.5) * 0.9);
 
 // ------------------------------------------------------------------ contract
 
@@ -324,9 +357,40 @@ export type BowlingHostView =
 
 export type BowlingPlayerView =
   | { screen: 'intro'; key: string }
-  | { screen: 'wait'; key: string; turn: string | null; card: BowlingCard; frames: number; done: boolean }
-  | { screen: 'aim'; key: string; frame: number; roll: number; frames: number; standing: boolean[]; endsAt: number; card: BowlingCard; pos: number; target: TrainingTarget | null }
-  | { screen: 'rolled'; key: string; result: Omit<RollResult, 'sim'>; card: BowlingCard; frames: number; training: { target: TrainingTarget | null; label: TrainingLabel; angle: number; method: string; planeAngle: number | null } | null };
+  | {
+      screen: 'wait';
+      key: string;
+      turn: string | null;
+      card: BowlingCard;
+      frames: number;
+      done: boolean;
+    }
+  | {
+      screen: 'aim';
+      key: string;
+      frame: number;
+      roll: number;
+      frames: number;
+      standing: boolean[];
+      endsAt: number;
+      card: BowlingCard;
+      pos: number;
+      target: TrainingTarget | null;
+    }
+  | {
+      screen: 'rolled';
+      key: string;
+      result: Omit<RollResult, 'sim'>;
+      card: BowlingCard;
+      frames: number;
+      training: {
+        target: TrainingTarget | null;
+        label: TrainingLabel;
+        angle: number;
+        method: string;
+        planeAngle: number | null;
+      } | null;
+    };
 
 export type BowlingMsg =
   | { a: 'hold' }

@@ -11,11 +11,14 @@ async function loadBitmap(file: Blob): Promise<ImageBitmap | HTMLImageElement> {
   } catch {
     const url = URL.createObjectURL(file);
     const img = new Image();
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+    await new Promise((res, rej) => {
+      img.onload = res;
+      img.onerror = rej;
+      img.src = url;
+    });
     return img;
   }
 }
-
 
 /** Height / width of the oval selection. */
 const OVAL = 1.3;
@@ -44,19 +47,41 @@ export async function cutoutEditor(file: Blob): Promise<Blob | null> {
     const canvas = h('canvas.editor-canvas');
     const wrap = h('div.editor-stage', canvas);
     const hint = h('div.editor-hint');
-    const slider = h('input.editor-slider', { type: 'range', min: '20', max: String(Math.round(Math.max(IW, IH) * 0.6)), value: String(Math.round(circle.r)) });
+    const slider = h('input.editor-slider', {
+      type: 'range',
+      min: '20',
+      max: String(Math.round(Math.max(IW, IH) * 0.6)),
+      value: String(Math.round(circle.r)),
+    });
     const sliderRow = h('div.row.editor-size', h('span', t('editor.size')), slider);
-    const btnCircle = h('button.btn.small', { onclick: () => setMode('circle') }, '⬯ ', t('editor.circle'));
-    const btnLasso = h('button.btn.small', { onclick: () => setMode('lasso') }, '✎ ', t('editor.lasso'));
+    const btnCircle = h(
+      'button.btn.small',
+      { onclick: () => setMode('circle') },
+      '⬯ ',
+      t('editor.circle'),
+    );
+    const btnLasso = h(
+      'button.btn.small',
+      { onclick: () => setMode('lasso') },
+      '✎ ',
+      t('editor.lasso'),
+    );
     const preview = h('canvas.px.editor-preview', { width: 64, height: 64 });
     const applyBtn = h('button.btn.green', { onclick: apply }, t('editor.apply'));
-    const overlay = h('div.editor',
+    const overlay = h(
+      'div.editor',
       h('div.editor-top', h('h3', t('editor.title')), preview),
       h('div.row.editor-modes', btnCircle, btnLasso),
       wrap,
       hint,
       sliderRow,
-      h('div.row.editor-actions', h('button.btn.ghost', { onclick: () => done(null) }, t('common.cancel')), h('div.grow'), applyBtn));
+      h(
+        'div.row.editor-actions',
+        h('button.btn.ghost', { onclick: () => done(null) }, t('common.cancel')),
+        h('div.grow'),
+        applyBtn,
+      ),
+    );
     document.body.append(overlay);
 
     let view = { s: 1, dpr: 1 };
@@ -79,7 +104,15 @@ export async function cutoutEditor(file: Blob): Promise<Blob | null> {
       if (mode === 'circle') {
         // an upright oval – heads are taller than wide
         ctx.moveTo((circle.x + circle.r) * k, circle.y * k);
-        ctx.ellipse(circle.x * k, circle.y * k, circle.r * k, circle.r * OVAL * k, 0, 0, Math.PI * 2);
+        ctx.ellipse(
+          circle.x * k,
+          circle.y * k,
+          circle.r * k,
+          circle.r * OVAL * k,
+          0,
+          0,
+          Math.PI * 2,
+        );
       } else if (lasso.length > 2) {
         ctx.moveTo(lasso[0].x * k, lasso[0].y * k);
         for (const p of lasso) ctx.lineTo(p.x * k, p.y * k);
@@ -123,13 +156,20 @@ export async function cutoutEditor(file: Blob): Promise<Blob | null> {
       out.width = size;
       out.height = size;
       if (!hasSelection()) return out;
-      let minX: number; let minY: number; let maxX: number; let maxY: number;
+      let minX: number;
+      let minY: number;
+      let maxX: number;
+      let maxY: number;
       if (mode === 'circle') {
-        minX = circle.x - circle.r; maxX = circle.x + circle.r;
-        minY = circle.y - circle.r * OVAL; maxY = circle.y + circle.r * OVAL;
+        minX = circle.x - circle.r;
+        maxX = circle.x + circle.r;
+        minY = circle.y - circle.r * OVAL;
+        maxY = circle.y + circle.r * OVAL;
       } else {
-        minX = Math.min(...lasso.map((p) => p.x)); maxX = Math.max(...lasso.map((p) => p.x));
-        minY = Math.min(...lasso.map((p) => p.y)); maxY = Math.max(...lasso.map((p) => p.y));
+        minX = Math.min(...lasso.map((p) => p.x));
+        maxX = Math.max(...lasso.map((p) => p.x));
+        minY = Math.min(...lasso.map((p) => p.y));
+        maxY = Math.max(...lasso.map((p) => p.y));
       }
       const side = Math.max(maxX - minX, maxY - minY, 1);
       const cx = (minX + maxX) / 2;
@@ -197,7 +237,10 @@ export async function cutoutEditor(file: Blob): Promise<Blob | null> {
       if (mode === 'circle') {
         if (pinch && pointers.size >= 2) {
           const [a, b] = [...pointers.values()];
-          circle.r = Math.max(20, pinch.r * (Math.hypot(a.x - b.x, a.y - b.y) / Math.max(1, pinch.d)));
+          circle.r = Math.max(
+            20,
+            pinch.r * (Math.hypot(a.x - b.x, a.y - b.y) / Math.max(1, pinch.d)),
+          );
           slider.value = String(Math.round(circle.r));
         } else if (drag) {
           circle.x = Math.max(0, Math.min(IW, p.x - drag.dx));

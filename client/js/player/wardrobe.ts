@@ -25,7 +25,12 @@ interface SectionOptions {
 export function emotionFaces({ call, me, onProfile }: SectionOptions): HTMLElement {
   const grid = h('div.emo-grid');
   // two inputs: `capture` opens the front camera straight away, without it the phone offers its photos
-  const cameraInput = h('input', { type: 'file', accept: 'image/*', capture: 'user', class: 'hidden' });
+  const cameraInput = h('input', {
+    type: 'file',
+    accept: 'image/*',
+    capture: 'user',
+    class: 'hidden',
+  });
   const fileInput = h('input', { type: 'file', accept: 'image/*', class: 'hidden' });
   let target: string | null = null;
   let profile = me();
@@ -54,30 +59,79 @@ export function emotionFaces({ call, me, onProfile }: SectionOptions): HTMLEleme
     clear(grid);
     for (const emo of FACE_EMOTIONS) {
       const own = !!profile.faces?.[emo];
-      grid.append(h(`div.card.emo-cell${own ? '.own' : ''}`,
-        avatarEl(profile, { pose: emo, scale: 2 }),
-        h('div.emo-name', t(`emotions.${emo}`)),
-        h('div.row.emo-btns',
-          h('button.btn.small', { onclick: () => { target = emo; cameraInput.click(); }, title: t('player.selfie'), 'aria-label': t('player.selfie') }, emojiImg('📷', 16)),
-          h('button.btn.small', { onclick: () => { target = emo; fileInput.click(); }, title: t('player.uploadPicture'), 'aria-label': t('player.uploadPicture') }, emojiImg('📁', 16)),
-          own ? h('button.btn.small.ghost', {
-            title: t('player.noPicture'),
-            onclick: async () => {
-              const r = await call('DELETE', `/api/profile/image?face=${emo}`);
-              if (r.ok) {
-                profile = r.profile;
-                onProfile(profile);
-                draw();
-              }
-            },
-          }, '✕') : null)));
+      grid.append(
+        h(
+          `div.card.emo-cell${own ? '.own' : ''}`,
+          avatarEl(profile, { pose: emo, scale: 2 }),
+          h('div.emo-name', t(`emotions.${emo}`)),
+          h(
+            'div.row.emo-btns',
+            h(
+              'button.btn.small',
+              {
+                onclick: () => {
+                  target = emo;
+                  cameraInput.click();
+                },
+                title: t('player.selfie'),
+                'aria-label': t('player.selfie'),
+              },
+              emojiImg('📷', 16),
+            ),
+            h(
+              'button.btn.small',
+              {
+                onclick: () => {
+                  target = emo;
+                  fileInput.click();
+                },
+                title: t('player.uploadPicture'),
+                'aria-label': t('player.uploadPicture'),
+              },
+              emojiImg('📁', 16),
+            ),
+            own
+              ? h(
+                  'button.btn.small.ghost',
+                  {
+                    title: t('player.noPicture'),
+                    onclick: async () => {
+                      const r = await call('DELETE', `/api/profile/image?face=${emo}`);
+                      if (r.ok) {
+                        profile = r.profile;
+                        onProfile(profile);
+                        draw();
+                      }
+                    },
+                  },
+                  '✕',
+                )
+              : null,
+          ),
+        ),
+      );
     }
   }
   draw();
-  return h('div.col', h('div.muted.small-hint', t('player.emotionsHint')), grid, cameraInput, fileInput);
+  return h(
+    'div.col',
+    h('div.muted.small-hint', t('player.emotionsHint')),
+    grid,
+    cameraInput,
+    fileInput,
+  );
 }
 
-const SLOT_ICON: Record<Slot, string> = { hat: '🎩', hair: '💇', glasses: '🕶️', outfit: '👕', pants: '👖', arms: '💪', cape: '🦸', boots: '👢' };
+const SLOT_ICON: Record<Slot, string> = {
+  hat: '🎩',
+  hair: '💇',
+  glasses: '🕶️',
+  outfit: '👕',
+  pants: '👖',
+  arms: '💪',
+  cape: '🦸',
+  boots: '👢',
+};
 
 export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
   const box = h('div.col.wardrobe', h('div.muted.blink', t('common.loading')));
@@ -125,8 +179,18 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
     if (slot !== 'glasses' || !shop?.equip.glasses) return null;
     let y = me().glassesY || 0;
     const preview = h('div.glasses-preview');
-    const paint = () => clear(preview).append(avatarEl({ ...me(), glassesY: y, equip: { ...shop?.equip } }, { pose: 'idle', scale: 3 }));
-    const input = h('input', { type: 'range', min: String(-GLASSES_Y_MAX), max: String(GLASSES_Y_MAX), step: '1', value: String(y), 'aria-label': t('shop.glassesY') }) as HTMLInputElement;
+    const paint = () =>
+      clear(preview).append(
+        avatarEl({ ...me(), glassesY: y, equip: { ...shop?.equip } }, { pose: 'idle', scale: 3 }),
+      );
+    const input = h('input', {
+      type: 'range',
+      min: String(-GLASSES_Y_MAX),
+      max: String(GLASSES_Y_MAX),
+      step: '1',
+      value: String(y),
+      'aria-label': t('shop.glassesY'),
+    }) as HTMLInputElement;
     input.addEventListener('input', () => {
       y = Number(input.value);
       paint();
@@ -137,9 +201,15 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
       }, 350);
     });
     paint();
-    return h('div.glasses-y', preview,
-      h('label.col.glasses-y-ctl', h('span.lbl', t('shop.glassesY')),
-        h('div.row', h('span.muted', '▲'), input, h('span.muted', '▼'))));
+    return h(
+      'div.glasses-y',
+      preview,
+      h(
+        'label.col.glasses-y-ctl',
+        h('span.lbl', t('shop.glassesY')),
+        h('div.row', h('span.muted', '▲'), input, h('span.muted', '▼')),
+      ),
+    );
   }
 
   async function setTitle(key: string | null) {
@@ -160,48 +230,116 @@ export function wardrobe({ call, me, onProfile }: SectionOptions): HTMLElement {
     if (!shop) return;
     const s = shop;
     clear(box);
-    const tabs = h('div.row.wrap.shop-tabs', shop.slots.map((s) => h(`button.btn.small${s === slot ? '.selected' : '.ghost'}`, {
-      onclick: () => { slot = s; draw(); },
-    }, emojiImg(SLOT_ICON[s], 18), t(`shop.slots.${s}`))));
+    const tabs = h(
+      'div.row.wrap.shop-tabs',
+      shop.slots.map((s) =>
+        h(
+          `button.btn.small${s === slot ? '.selected' : '.ghost'}`,
+          {
+            onclick: () => {
+              slot = s;
+              draw();
+            },
+          },
+          emojiImg(SLOT_ICON[s], 18),
+          t(`shop.slots.${s}`),
+        ),
+      ),
+    );
     const grid = h('div.shop-grid');
-    grid.append(h(`button.card.shop-item${!s.equip[slot] ? '.on' : ''}`, { onclick: () => equip(null) }, tryOn(null), h('div.shop-name', t('shop.none'))));
+    grid.append(
+      h(
+        `button.card.shop-item${!s.equip[slot] ? '.on' : ''}`,
+        { onclick: () => equip(null) },
+        tryOn(null),
+        h('div.shop-name', t('shop.none')),
+      ),
+    );
     for (const it of s.items.filter((x) => x.slot === slot)) {
       // achievement rewards stay a secret until they are unlocked
       if (it.hidden) {
-        grid.append(h('div.card.shop-item.mystery', { title: t('shop.secretHint') },
-          h('div.shop-q', '?'), h('div.shop-name', '???'), h('span.shop-tag.ach', emojiImg('🏆', 14), t('shop.secret'))));
+        grid.append(
+          h(
+            'div.card.shop-item.mystery',
+            { title: t('shop.secretHint') },
+            h('div.shop-q', '?'),
+            h('div.shop-name', '???'),
+            h('span.shop-tag.ach', emojiImg('🏆', 14), t('shop.secret')),
+          ),
+        );
         continue;
       }
       const forSale = it.kind === 'gold' && !it.owned;
       const asking = confirm === it.id;
-      const tag = it.kind === 'achievement' ? h('span.shop-tag.ach', { title: t('shop.rewardHint') }, emojiImg('🏆', 14), t('shop.reward'))
-        : forSale ? h('span.shop-tag.price', emojiImg('🪙', 14), String(it.price))
-          : it.kind === 'gold' ? h('span.shop-tag.owned', '✔ ', t('shop.owned')) : null;
-      grid.append(h(`button.card.shop-item${s.equip[slot] === it.id ? '.on' : ''}${forSale ? '.for-sale' : ''}${asking ? '.asking' : ''}${it.tier ? `.tier-${it.tier}` : ''}`, {
-        title: it.tier ? `${it.name} · ${t(`shop.tiers.${it.tier}`)}` : it.name,
-        onclick: () => {
-          if (!forSale) return equip(it.id);
-          if (asking) return buy(it.id);
-          confirm = it.id;
-          draw();
-          return undefined;
-        },
-      }, tryOn(it.id),
-      h('div.shop-name', asking ? (s.gold >= it.price ? t('shop.buyConfirm', { n: it.price }) : t('shop.notEnough')) : it.name),
-      tag,
-      it.custom ? h('span.chip.custom', t('lobby.custom')) : null));
+      const tag =
+        it.kind === 'achievement'
+          ? h(
+              'span.shop-tag.ach',
+              { title: t('shop.rewardHint') },
+              emojiImg('🏆', 14),
+              t('shop.reward'),
+            )
+          : forSale
+            ? h('span.shop-tag.price', emojiImg('🪙', 14), String(it.price))
+            : it.kind === 'gold'
+              ? h('span.shop-tag.owned', '✔ ', t('shop.owned'))
+              : null;
+      grid.append(
+        h(
+          `button.card.shop-item${s.equip[slot] === it.id ? '.on' : ''}${forSale ? '.for-sale' : ''}${asking ? '.asking' : ''}${it.tier ? `.tier-${it.tier}` : ''}`,
+          {
+            title: it.tier ? `${it.name} · ${t(`shop.tiers.${it.tier}`)}` : it.name,
+            onclick: () => {
+              if (!forSale) return equip(it.id);
+              if (asking) return buy(it.id);
+              confirm = it.id;
+              draw();
+              return undefined;
+            },
+          },
+          tryOn(it.id),
+          h(
+            'div.shop-name',
+            asking
+              ? s.gold >= it.price
+                ? t('shop.buyConfirm', { n: it.price })
+                : t('shop.notEnough')
+              : it.name,
+          ),
+          tag,
+          it.custom ? h('span.chip.custom', t('lobby.custom')) : null,
+        ),
+      );
     }
-    const titles = h('div.title-list',
-      h(`button.card.title-item${!s.title ? '.on' : ''}`, { onclick: () => setTitle(null) }, t('shop.noTitle')),
-      s.titles.map((x) => h(`button.card.title-item${s.title === x.key ? '.on' : ''}`, { onclick: () => setTitle(x.key) }, emojiImg(x.icon, 18), h('span', x.text))));
-    box.append(h('div.shop-gold', emojiImg('🪙', 20), h('b', t('shop.gold', { n: s.gold }))),
-      h('div.muted.small-hint', ...iconText(t('shop.legend'))), tabs);
+    const titles = h(
+      'div.title-list',
+      h(
+        `button.card.title-item${!s.title ? '.on' : ''}`,
+        { onclick: () => setTitle(null) },
+        t('shop.noTitle'),
+      ),
+      s.titles.map((x) =>
+        h(
+          `button.card.title-item${s.title === x.key ? '.on' : ''}`,
+          { onclick: () => setTitle(x.key) },
+          emojiImg(x.icon, 18),
+          h('span', x.text),
+        ),
+      ),
+    );
+    box.append(
+      h('div.shop-gold', emojiImg('🪙', 20), h('b', t('shop.gold', { n: s.gold }))),
+      h('div.muted.small-hint', ...iconText(t('shop.legend'))),
+      tabs,
+    );
     const slider = glassesSlider();
     if (slider) box.append(slider);
-    box.append(grid, h('label.lbl', t('shop.titles')),
-      s.titles.length ? titles : h('div.muted', t('shop.noTitles')));
+    box.append(
+      grid,
+      h('label.lbl', t('shop.titles')),
+      s.titles.length ? titles : h('div.muted', t('shop.noTitles')),
+    );
   }
   load();
   return box;
 }
-

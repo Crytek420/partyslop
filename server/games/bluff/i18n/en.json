@@ -53,10 +53,16 @@
   },
   "ach": {
     "pinocchio": { "name": "Pinocchio", "desc": "Everyone else (at least 2) fell for your lie." },
-    "detector": { "name": "Lie detector", "desc": "Found the truth in every round (at least 3 rounds)." },
+    "detector": {
+      "name": "Lie detector",
+      "desc": "Found the truth in every round (at least 3 rounds)."
+    },
     "honest": { "name": "Honest soul", "desc": "Accidentally typed the truth as your lie." },
     "gullible": { "name": "Gullible", "desc": "Fell for a lie three times in one game." },
-    "baron": { "name": "Baron Munchausen", "desc": "Won Baron of Lies alone against at least 2 opponents." }
+    "baron": {
+      "name": "Baron Munchausen",
+      "desc": "Won Baron of Lies alone against at least 2 opponents."
+    }
   },
   "errors": {
     "noQuestions": "No questions found. Pick at least one category."

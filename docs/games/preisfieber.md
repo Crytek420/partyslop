@@ -1,10 +1,10 @@
 # 🏷️ Preisfieber
 
-> Guess prices and fees – the closest guess *without going over* wins.
+> Guess prices and fees – the closest guess _without going over_ wins.
 
 | Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 1–24 | – | – | ✔ |
+| ------- | ----- | -------- | ----- |
+| 1–24    | –     | –        | ✔    |
 
 ## How to play
 
@@ -15,19 +15,19 @@ Like [Schätzomat](schaetzomat.md), with products, fees and curiosities: everybo
 
 Only guesses **not higher** than the real price count; over-bidders get nothing.
 
-| | Points |
-|-|--------|
-| Closest guess not over the price (ties share) | +3 |
-| Second closest not over the price (3+ valid guesses) | +1 |
-| Exact price | +2 bonus |
+|                                                      | Points   |
+| ---------------------------------------------------- | -------- |
+| Closest guess not over the price (ties share)        | +3       |
+| Second closest not over the price (3+ valid guesses) | +1       |
+| Exact price                                          | +2 bonus |
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Runden | 10 | 1–40 |
-| Antwortzeit | 25 s | 10–120 s |
-| Kategorien | all | built-in and own sets |
+| Setting     | Default | Range                 |
+| ----------- | ------- | --------------------- |
+| Runden      | 10      | 1–40                  |
+| Antwortzeit | 25 s    | 10–120 s              |
+| Kategorien  | all     | built-in and own sets |
 
 ## Own prices (`/content/preisfieber/`)
 

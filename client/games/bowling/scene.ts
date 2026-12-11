@@ -12,7 +12,19 @@
  */
 import { Application, Container, Graphics, Sprite, Texture, TextureSource } from '/vendor/pixi.mjs';
 import { audio } from '/js/common/audio.js';
-import { BALL_R, GUTTER, HEAD_PIN, LANE_HALF, PINS, PIT, SIM_BALL, SIM_PIN, aimAtPins, spinOf, type RollResult } from '/shared/games/bowling.js';
+import {
+  BALL_R,
+  GUTTER,
+  HEAD_PIN,
+  LANE_HALF,
+  PINS,
+  PIT,
+  SIM_BALL,
+  SIM_PIN,
+  aimAtPins,
+  spinOf,
+  type RollResult,
+} from '/shared/games/bowling.js';
 import { playEffect, NEON, W, H, type Step } from './effects.js';
 
 /** the ball leaves the hand this long after the run-up starts (s) */
@@ -51,7 +63,32 @@ function pinTexture(): Texture {
       c.fillStyle = col;
       c.fillRect(x, y, w, h);
     };
-    const rows: [number, number][] = [[3, 3], [2, 5], [2, 5], [2, 5], [3, 3], [3, 3], [3, 3], [2, 5], [1, 7], [1, 7], [0, 9], [0, 9], [0, 9], [0, 9], [0, 9], [0, 9], [0, 9], [0, 9], [1, 7], [1, 7], [1, 7], [2, 5], [2, 5], [2, 5]];
+    const rows: [number, number][] = [
+      [3, 3],
+      [2, 5],
+      [2, 5],
+      [2, 5],
+      [3, 3],
+      [3, 3],
+      [3, 3],
+      [2, 5],
+      [1, 7],
+      [1, 7],
+      [0, 9],
+      [0, 9],
+      [0, 9],
+      [0, 9],
+      [0, 9],
+      [0, 9],
+      [0, 9],
+      [0, 9],
+      [1, 7],
+      [1, 7],
+      [1, 7],
+      [2, 5],
+      [2, 5],
+      [2, 5],
+    ];
     rows.forEach(([x, w], y) => px(x, y, w, 1, '#f4f1ff'));
     px(3, 5, 3, 1, '#ff3b4f');
     px(3, 7, 3, 1, '#ff3b4f');
@@ -96,9 +133,16 @@ export class BallSkin {
     const S = BallSkin.SIZE;
     const d = this.img.data;
     // rolling away from the camera: the side we see turns upwards
-    const cr = Math.cos(roll), sr = -Math.sin(roll), cs = Math.cos(spin), ss = Math.sin(spin);
+    const cr = Math.cos(roll),
+      sr = -Math.sin(roll),
+      cs = Math.cos(spin),
+      ss = Math.sin(spin);
     // three finger holes and a band, fixed on the ball
-    const holes: [number, number, number][] = [[0.18, -0.25, 0.95], [-0.18, -0.25, 0.95], [0, 0.22, 0.97]].map(([x, y, z]) => {
+    const holes: [number, number, number][] = [
+      [0.18, -0.25, 0.95],
+      [-0.18, -0.25, 0.95],
+      [0, 0.22, 0.97],
+    ].map(([x, y, z]) => {
       const l = Math.hypot(x, y, z);
       return [x / l, y / l, z / l];
     });
@@ -122,10 +166,14 @@ export class BallSkin {
         const z1 = -ss * nx + cs * nz;
         const y2 = cr * ny + sr * z1;
         const z2 = -sr * ny + cr * z1;
-        const bx = x1, by = y2, bz = z2;
+        const bx = x1,
+          by = y2,
+          bz = z2;
         // light from the top left, a bit towards the camera
         const lit = 0.45 + 0.55 * Math.max(0, -0.45 * nx - 0.55 * ny + 0.7 * nz);
-        let r = r0 * lit, g = g0 * lit, b = b0 * lit;
+        let r = r0 * lit,
+          g = g0 * lit,
+          b = b0 * lit;
         // the neon band (a great circle)
         if (Math.abs(0.8 * bx + 0.6 * bz) < 0.16) {
           r = 255 * lit;
@@ -224,15 +272,25 @@ export class BowlingStage {
 
   constructor(parent: HTMLElement) {
     TextureSource.defaultOptions.scaleMode = 'nearest';
-    this.ready = this.app.init({ width: W, height: H, background: 0x0b0420, antialias: false, resolution: 1, roundPixels: true, preference: 'webgl' }).then(() => {
-      if (this.destroyed) return;
-      const cv = this.app.canvas;
-      cv.classList.add('bw-canvas');
-      parent.append(cv);
-      this.pinTex = pinTexture();
-      this.build();
-      this.app.ticker.add((tk) => this.tick(tk.deltaMS / 1000));
-    });
+    this.ready = this.app
+      .init({
+        width: W,
+        height: H,
+        background: 0x0b0420,
+        antialias: false,
+        resolution: 1,
+        roundPixels: true,
+        preference: 'webgl',
+      })
+      .then(() => {
+        if (this.destroyed) return;
+        const cv = this.app.canvas;
+        cv.classList.add('bw-canvas');
+        parent.append(cv);
+        this.pinTex = pinTexture();
+        this.build();
+        this.app.ticker.add((tk) => this.tick(tk.deltaMS / 1000));
+      });
   }
 
   build() {
@@ -404,7 +462,10 @@ export class BowlingStage {
       const k = Math.min(1, t / RELEASE_AT);
       this.bowlerY = STAND_Y + (FOUL_Y - STAND_Y) * (1 - (1 - k) * (1 - k));
       // the arm: back, then forward through the bottom
-      this.arm = t < RELEASE_AT * 0.55 ? -90 * (t / (RELEASE_AT * 0.55)) : -90 + 110 * Math.min(1, (t - RELEASE_AT * 0.55) / (RELEASE_AT * 0.45));
+      this.arm =
+        t < RELEASE_AT * 0.55
+          ? -90 * (t / (RELEASE_AT * 0.55))
+          : -90 + 110 * Math.min(1, (t - RELEASE_AT * 0.55) / (RELEASE_AT * 0.45));
       if (t >= RELEASE_AT && !this.released) {
         this.released = true;
         audio.knock();
@@ -428,7 +489,11 @@ export class BowlingStage {
         this.onRollDone?.();
       }
     } else {
-      f = [ballAt ? ballAt[0] : 0, ballAt ? ballAt[1] : -10, ...PINS.flatMap(([x, y], i) => [x, y, this.standing[i] ? 0 : 1, 0])];
+      f = [
+        ballAt ? ballAt[0] : 0,
+        ballAt ? ballAt[1] : -10,
+        ...PINS.flatMap(([x, y], i) => [x, y, this.standing[i] ? 0 : 1, 0]),
+      ];
     }
     this.drawLane();
     this.drawPins(f);
@@ -533,22 +598,56 @@ export class BowlingStage {
         if (y1 <= y0) continue;
         const deck = y0 >= HEAD_PIN - 0.6;
         const approach = y1 <= 0;
-        const col = approach ? (dim ? 0x170a2b : 0x231040) : deck ? (dim ? 0x2d1750 : 0x5a3590) : (dim ? 0x24113f : (Math.floor(y) % 2 ? 0x41206c : 0x3c1d64));
+        const col = approach
+          ? dim
+            ? 0x170a2b
+            : 0x231040
+          : deck
+            ? dim
+              ? 0x2d1750
+              : 0x5a3590
+            : dim
+              ? 0x24113f
+              : Math.floor(y) % 2
+                ? 0x41206c
+                : 0x3c1d64;
         quad(g, this, ox - LANE_HALF, ox + LANE_HALF, y0, y1, 0, col);
-        quad(g, this, ox - WALL, ox - LANE_HALF, y0, y1, approach ? 0 : -0.04, approach ? (dim ? 0x170a2b : 0x231040) : 0x12082a);
-        quad(g, this, ox + LANE_HALF, ox + WALL, y0, y1, approach ? 0 : -0.04, approach ? (dim ? 0x170a2b : 0x231040) : 0x12082a);
+        quad(
+          g,
+          this,
+          ox - WALL,
+          ox - LANE_HALF,
+          y0,
+          y1,
+          approach ? 0 : -0.04,
+          approach ? (dim ? 0x170a2b : 0x231040) : 0x12082a,
+        );
+        quad(
+          g,
+          this,
+          ox + LANE_HALF,
+          ox + WALL,
+          y0,
+          y1,
+          approach ? 0 : -0.04,
+          approach ? (dim ? 0x170a2b : 0x231040) : 0x12082a,
+        );
       }
       // neon edges of the lane (from the foul line on)
       const from = Math.max(near, 0);
       for (const ex of [ox - LANE_HALF, ox + LANE_HALF]) {
         const a = this.proj(ex, from, 0);
         const b = this.proj(ex, PIT + 0.6, 0);
-        g.moveTo(a[0], a[1]).lineTo(b[0], b[1]).stroke({ width: 1, color: dim ? 0x4b2a80 : NEON.cyan });
+        g.moveTo(a[0], a[1])
+          .lineTo(b[0], b[1])
+          .stroke({ width: 1, color: dim ? 0x4b2a80 : NEON.cyan });
       }
       for (const ex of [ox - WALL, ox + WALL]) {
         const a = this.proj(ex, from, 0.05);
         const b = this.proj(ex, PIT + 0.6, 0.05);
-        g.moveTo(a[0], a[1]).lineTo(b[0], b[1]).stroke({ width: 1, color: dim ? 0x3a1f66 : NEON.pink });
+        g.moveTo(a[0], a[1])
+          .lineTo(b[0], b[1])
+          .stroke({ width: 1, color: dim ? 0x3a1f66 : NEON.pink });
       }
     }
     // foul line, approach dots, arrows
@@ -594,7 +693,8 @@ export class BowlingStage {
       s.zIndex = -py;
       // lying pins: turned to the side they fell to, foreshortened when they fell along the lane
       const side = Math.sin(dir);
-      s.rotation = tilt * (Math.PI / 2) * (side >= 0 ? 1 : -1) * Math.min(1, Math.abs(side) * 1.5 + 0.35);
+      s.rotation =
+        tilt * (Math.PI / 2) * (side >= 0 ? 1 : -1) * Math.min(1, Math.abs(side) * 1.5 + 0.35);
       s.scale.set(scale, scale * (1 - tilt * 0.55 * Math.abs(Math.cos(dir))));
       s.tint = tilt > 0.99 ? 0xb8b0d8 : 0xffffff;
     }
@@ -610,7 +710,8 @@ export class BowlingStage {
     }
     s.visible = true;
     // the ball is held at the right side of the body
-    const bob = this.mode === 'runup' && !this.released ? Math.abs(Math.sin(this.runT * 16)) * 0.04 : 0;
+    const bob =
+      this.mode === 'runup' && !this.released ? Math.abs(Math.sin(this.runT * 16)) * 0.04 : 0;
     const [sx, sy, k] = this.proj(this.shownPos - HAND_X, y, bob);
     s.position.set(sx, sy);
     s.scale.set((BOWLER_H * k) / this.bowlerTex.height);
@@ -637,7 +738,9 @@ export class BowlingStage {
     }
     b.visible = true;
     const inGutter = Math.abs(bx) > LANE_HALF;
-    const z = (inGutter ? -0.05 : 0) + (this.roll.loft && by < 3 ? Math.abs(Math.sin(by * 1.6)) * 0.25 * (1 - by / 3) : 0);
+    const z =
+      (inGutter ? -0.05 : 0) +
+      (this.roll.loft && by < 3 ? Math.abs(Math.sin(by * 1.6)) * 0.25 * (1 - by / 3) : 0);
     const [sx, sy, k] = this.proj(bx, by, z + BALL_R);
     b.position.set(sx, sy);
     b.scale.set((BALL_R * 2 * k) / BallSkin.SIZE);
@@ -671,7 +774,9 @@ export class BowlingStage {
       if (y0 < this.cam.y + 0.5) continue;
       const a = this.proj(x0 + ((x1 - x0) * y0) / HEAD_PIN, y0, 0.01);
       const b = this.proj(x0 + ((x1 - x0) * y1) / HEAD_PIN, y1, 0.01);
-      g.moveTo(a[0], a[1]).lineTo(b[0], b[1]).stroke({ width: live ? 2 : 1, color: NEON.red, alpha: live ? 0.95 : 0.55 });
+      g.moveTo(a[0], a[1])
+        .lineTo(b[0], b[1])
+        .stroke({ width: live ? 2 : 1, color: NEON.red, alpha: live ? 0.95 : 0.55 });
     }
     // the target at the pins
     const t = this.proj(x1, HEAD_PIN - 0.3, 0.01);
@@ -695,7 +800,16 @@ export class BowlingStage {
 }
 
 /** A flat lane piece from x0..x1 and y0..y1 at height z. */
-function quad(g: Graphics, s: BowlingStage, x0: number, x1: number, y0: number, y1: number, z: number, color: number) {
+function quad(
+  g: Graphics,
+  s: BowlingStage,
+  x0: number,
+  x1: number,
+  y0: number,
+  y1: number,
+  z: number,
+  color: number,
+) {
   const a = s.proj(x0, y0, z);
   const b = s.proj(x1, y0, z);
   const c = s.proj(x1, y1, z);
@@ -711,6 +825,13 @@ function crash(n: number) {
   audio.noise({ t: t0, dur: 0.25 + n * 0.04, vol: 0.12 + n * 0.02, hp: 1200 });
   for (let i = 0; i < Math.max(2, n); i++) {
     const t = t0 + i * 0.035 + Math.random() * 0.05;
-    audio.tone({ freq: 380 + Math.random() * 500, slide: 140, t, dur: 0.08, vol: 0.12, wave: 'triangle' });
+    audio.tone({
+      freq: 380 + Math.random() * 500,
+      slide: 140,
+      t,
+      dur: 0.08,
+      vol: 0.12,
+      wave: 'triangle',
+    });
   }
 }

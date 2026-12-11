@@ -9,7 +9,24 @@
 import { ChaseCam, Stage3D } from '/js/common/3d/index.js';
 import { Forest3D, forestStage, AVATAR_H, type Look } from './world3d.js';
 import { groundCanvas } from './ground.js';
-import { lens, statusOf, step, EYE, MAX_ZOOM, SPEED_BOOST, STUNNED, TICK_MS, TINY_SPEED, ZOOM_MS, type GrenadeRow, type Hazard, type Mover, type Pickup, type SnapMap, type TickRow } from '/shared/games/snapshot.js';
+import {
+  lens,
+  statusOf,
+  step,
+  EYE,
+  MAX_ZOOM,
+  SPEED_BOOST,
+  STUNNED,
+  TICK_MS,
+  TINY_SPEED,
+  ZOOM_MS,
+  type GrenadeRow,
+  type Hazard,
+  type Mover,
+  type Pickup,
+  type SnapMap,
+  type TickRow,
+} from '/shared/games/snapshot.js';
 import type { PadState } from '/shared/controller.js';
 
 export interface PhoneRunner {
@@ -36,7 +53,8 @@ export const FRAME_H = 0.8;
 
 /** The size of the photo frame on a screen (16:9). */
 export function frameSize(w: number, h: number) {
-  let fh = h * FRAME_H, fw = (fh * 16) / 9;
+  let fh = h * FRAME_H,
+    fw = (fh * 16) / 9;
   if (fw > w * 0.92) {
     fw = w * 0.92;
     fh = (fw * 9) / 16;
@@ -72,7 +90,10 @@ export class PhoneStage {
     this.ready = this.stage.ready.then(() => {
       if (this.stage.destroyed) return;
       this.forest = new Forest3D(o.map, this.stage.view, { ground: groundCanvas(o.map) });
-      this.chase = new ChaseCam({ ground: (x, z) => this.forest.ground(x, z), blocked: this.forest.blocked });
+      this.chase = new ChaseCam({
+        ground: (x, z) => this.forest.ground(x, z),
+        blocked: this.forest.blocked,
+      });
       for (const r of o.runners) {
         this.forest.addPlayer(r.pid, r.front, r.back);
         if (r.pid !== o.me) this.stage.tags.add(r.pid, r.name, { color: r.color });
@@ -121,7 +142,8 @@ export class PhoneStage {
 
   /** The look of player i, interpolated between the last two ticks. */
   lookOf(i: number, k: number): Look | null {
-    const a = this.prev[i] || this.cur[i], b = this.cur[i];
+    const a = this.prev[i] || this.cur[i],
+      b = this.cur[i];
     if (!a || !b) return null;
     const far = Math.hypot(b[0] - a[0], b[1] - a[1]) > 3;
     let dyaw = b[2] - a[2];
@@ -154,7 +176,8 @@ export class PhoneStage {
     step(this.o.map, this.me, stick, dt, speed);
     const aiming = this.o.aiming() && !stunned;
     const ready = mine?.[5] === 1;
-    if (aiming && ready) this.me.zoom = Math.min(MAX_ZOOM, this.me.zoom + ((MAX_ZOOM - 1) * dt * 1000) / ZOOM_MS);
+    if (aiming && ready)
+      this.me.zoom = Math.min(MAX_ZOOM, this.me.zoom + ((MAX_ZOOM - 1) * dt * 1000) / ZOOM_MS);
     else if (!aiming) this.me.zoom = 1;
     if (this.first && !aiming) this.chase.reset();
     this.first = aiming;
@@ -181,7 +204,22 @@ export class PhoneStage {
     this.o.order.forEach((pid, i) => {
       if (pid === this.o.me) {
         const l = this.lookOf(i, 1);
-        f.setPlayer(pid, aiming || !l ? null : { ...l, x: this.me.x, y: this.me.y, yaw: this.me.yaw, pitch: this.me.pitch, zoom: this.me.zoom, moving: this.me.moving }, eye, dt);
+        f.setPlayer(
+          pid,
+          aiming || !l
+            ? null
+            : {
+                ...l,
+                x: this.me.x,
+                y: this.me.y,
+                yaw: this.me.yaw,
+                pitch: this.me.pitch,
+                zoom: this.me.zoom,
+                moving: this.me.moving,
+              },
+          eye,
+          dt,
+        );
         return;
       }
       const l = this.lookOf(i, k);
@@ -189,7 +227,8 @@ export class PhoneStage {
       // the name above the head: not for the cloaked, not through the fog, not through trees and walls
       const d = l ? Math.hypot(l.x - eye.x, l.y - eye.y) : 99;
       const head = l ? f.ground(l.x, l.y) + AVATAR_H * (l.status === 'tiny' ? 0.6 : 1) + 0.35 : 0;
-      if (l && check) this.seen.set(pid, d < 8 || f.clear(eye.x, eyeH, eye.y, l.x, head - 0.3, l.y));
+      if (l && check)
+        this.seen.set(pid, d < 8 || f.clear(eye.x, eyeH, eye.y, l.x, head - 0.3, l.y));
       const show = !!l && l.status !== 'cloak' && d < 55 && this.seen.get(pid) !== false;
       this.stage.tags.place(pid, show ? { x: l!.x, y: head, z: l!.y } : null, d);
     });

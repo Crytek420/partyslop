@@ -5,17 +5,17 @@ Game id `wimmel` · [Player docs](../../games/wimmelbild.md) · general module c
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/wimmel.ts`](../../../shared/games/wimmel.ts) | contract: views, `XY` (0…1 of the picture), `FBox`, `Hint`, scoring constants, `findPoints` |
-| [`shared/wimmel/raster.ts`](../../../shared/wimmel/raster.ts) | `Raster` (RGBA, rects/lines/polygons/blit), seeded `rnd` |
-| [`shared/wimmel/people.ts`](../../../shared/wimmel/people.ts) | `Look`, 18 poses, `personSprite` / `drawPerson`, `signature`, `wantedLook` / `decoyLook`, animals |
-| [`shared/wimmel/kit.ts`](../../../shared/wimmel/kit.ts) | `MapBuilder`: walk/water masks, houses, trees, benches, stalls … and the spots people use (seats, leans, windows, shop insides, towels) |
-| [`shared/wimmel/maps/`](../../../shared/wimmel/maps/) | the eight base maps (`town.ts`: castle, village, city, mall · `outdoor.ts`: farm, winter, beach, fair) |
-| [`shared/wimmel/scene.ts`](../../../shared/wimmel/scene.ts) | `generateScene(map, seed, difficulty)`: people, animals, the wanted person, `hitsWanted` |
-| [`server/games/wimmel/index.ts`](../../../server/games/wimmel/index.ts) | `Wimmel` (flow, lock-ins, scoring), PNG writing (sharp) |
-| [`server/games/wimmel/bot.ts`](../../../server/games/wimmel/bot.ts) | bots guess (inside the hint circle once there is one) |
-| [`client/games/wimmel/`](../../../client/games/wimmel/) | `host.ts`, `player.ts`, `view.ts` (pan/zoom picture, poster), `fixtures.ts` |
+| File                                                                    |                                                                                                                                         |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/wimmel.ts`](../../../shared/games/wimmel.ts)             | contract: views, `XY` (0…1 of the picture), `FBox`, `Hint`, scoring constants, `findPoints`                                             |
+| [`shared/wimmel/raster.ts`](../../../shared/wimmel/raster.ts)           | `Raster` (RGBA, rects/lines/polygons/blit), seeded `rnd`                                                                                |
+| [`shared/wimmel/people.ts`](../../../shared/wimmel/people.ts)           | `Look`, 18 poses, `personSprite` / `drawPerson`, `signature`, `wantedLook` / `decoyLook`, animals                                       |
+| [`shared/wimmel/kit.ts`](../../../shared/wimmel/kit.ts)                 | `MapBuilder`: walk/water masks, houses, trees, benches, stalls … and the spots people use (seats, leans, windows, shop insides, towels) |
+| [`shared/wimmel/maps/`](../../../shared/wimmel/maps/)                   | the eight base maps (`town.ts`: castle, village, city, mall · `outdoor.ts`: farm, winter, beach, fair)                                  |
+| [`shared/wimmel/scene.ts`](../../../shared/wimmel/scene.ts)             | `generateScene(map, seed, difficulty)`: people, animals, the wanted person, `hitsWanted`                                                |
+| [`server/games/wimmel/index.ts`](../../../server/games/wimmel/index.ts) | `Wimmel` (flow, lock-ins, scoring), PNG writing (sharp)                                                                                 |
+| [`server/games/wimmel/bot.ts`](../../../server/games/wimmel/bot.ts)     | bots guess (inside the hint circle once there is one)                                                                                   |
+| [`client/games/wimmel/`](../../../client/games/wimmel/)                 | `host.ts`, `player.ts`, `view.ts` (pan/zoom picture, poster), `fixtures.ts`                                                             |
 
 ## Pictures
 

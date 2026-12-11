@@ -80,6 +80,9 @@
     "first_out": { "name": "Schnell weg", "desc": "Als Erster raus (mind. 3 Spieler)." },
     "wall": { "name": "Bollwerk", "desc": "Sechs Karten in einem Stich abgewehrt." },
     "eagle": { "name": "Falkenauge", "desc": "Einen Schummler erwischt." },
-    "card_shark": { "name": "Falschspieler", "desc": "In einem Spiel dreimal unbemerkt geschummelt." }
+    "card_shark": {
+      "name": "Falschspieler",
+      "desc": "In einem Spiel dreimal unbemerkt geschummelt."
+    }
   }
 }

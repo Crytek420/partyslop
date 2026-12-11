@@ -17,7 +17,19 @@ import type { DrawOp } from '../shared/draw-core.ts';
 import type { ContentReport } from './report.ts';
 import type { ContentTrack } from './tracking.ts';
 import type { Build, FaceEmotion, Skin, Slot } from '../shared/items.ts';
-import type { AdminDiscord, GameNeed, GamePart, HostMsg, ModeratorPrefs, PublicProfile, RankingInput, SchemaField, Settings, Team, TeamRule } from '../shared/protocol.ts';
+import type {
+  AdminDiscord,
+  GameNeed,
+  GamePart,
+  HostMsg,
+  ModeratorPrefs,
+  PublicProfile,
+  RankingInput,
+  SchemaField,
+  Settings,
+  Team,
+  TeamRule,
+} from '../shared/protocol.ts';
 import type { ModeratorService } from './moderator/index.ts';
 import type { StoredUsage } from './moderator/usage.ts';
 
@@ -199,7 +211,6 @@ export type PlayerSocket = Socket & { pid: string };
 
 // ------------------------------------------------------------------ game modules
 
-
 /**
  * Something the AI moderator may comment on (`ctx.moderate`). Games describe what happens in
  * plain words + facts; the moderator decides whether it says something (see server/moderator/).
@@ -276,7 +287,10 @@ export interface GameCtx<G = {}> {
   /** The server has a voice (OpenAI TTS of the AI moderator) and this lobby may use it (not in demo rooms). */
   canSpeak(): boolean;
   /** Text → audio (WAV / MP3) with the server's voice (null: no voice or it failed). Shown on the admin usage panel as `kind`. */
-  speak(text: string, opts: { voice: string; instructions: string; kind: string; banned?: RegExp }): Promise<Buffer | null>;
+  speak(
+    text: string,
+    opts: { voice: string; instructions: string; kind: string; banned?: RegExp },
+  ): Promise<Buffer | null>;
   /** End the game → podium. `teams`: [{ id, score }] for team games. */
   finish(ranking: RankingInput[], extra?: { teams?: { id: number; score: number }[] }): void;
   dispose(): void;

@@ -16,10 +16,45 @@
  */
 import { Texture } from '/vendor/pixi.mjs';
 import {
-  Billboard, Bursts, Container3D, FlatMaterial, Geo, Mesh3D, PhongMaterial, Props, SphereGeometry, Sprite3D,
-  firstPerson, heightGrid, nearest, rgbOf, shade, type Geometry3D, type RGB, type StageOptions, type View3D,
+  Billboard,
+  Bursts,
+  Container3D,
+  FlatMaterial,
+  Geo,
+  Mesh3D,
+  PhongMaterial,
+  Props,
+  SphereGeometry,
+  Sprite3D,
+  firstPerson,
+  heightGrid,
+  nearest,
+  rgbOf,
+  shade,
+  type Geometry3D,
+  type RGB,
+  type StageOptions,
+  type View3D,
 } from '/js/common/3d/index.js';
-import { heightAt, lineOfSight, rng, EYE, MAP_H, MAP_W, PICKUP_SPOTS, STUNNED, TINY_SCALE, type Circle, type GrenadeRow, type Hazard, type Pickup, type PickupKind, type Rect, type SnapMap, type Status } from '/shared/games/snapshot.js';
+import {
+  heightAt,
+  lineOfSight,
+  rng,
+  EYE,
+  MAP_H,
+  MAP_W,
+  PICKUP_SPOTS,
+  STUNNED,
+  TINY_SCALE,
+  type Circle,
+  type GrenadeRow,
+  type Hazard,
+  type Pickup,
+  type PickupKind,
+  type Rect,
+  type SnapMap,
+  type Status,
+} from '/shared/games/snapshot.js';
 import { iconCanvas } from './icons.js';
 
 export const HAZE = 0xc3d3c4;
@@ -64,20 +99,90 @@ function fir(g: Geo, x: number, z: number, ground: number, v: number, scale = 1)
 }
 
 /** A gable roof over a rectangle, the ridge along the longer side. */
-function roof(g: Geo, b: { x0: number; x1: number; z0: number; z1: number }, eave: number, top: number, c: RGB, over = 0.35) {
-  const x0 = b.x0 - over, x1 = b.x1 + over, z0 = b.z0 - over, z1 = b.z1 + over;
+function roof(
+  g: Geo,
+  b: { x0: number; x1: number; z0: number; z1: number },
+  eave: number,
+  top: number,
+  c: RGB,
+  over = 0.35,
+) {
+  const x0 = b.x0 - over,
+    x1 = b.x1 + over,
+    z0 = b.z0 - over,
+    z1 = b.z1 + over;
   if (x1 - x0 >= z1 - z0) {
     const zm = (z0 + z1) / 2;
-    g.poly([[x0, eave, z1], [x1, eave, z1], [x1, top, zm], [x0, top, zm]], c);
-    g.poly([[x1, eave, z0], [x0, eave, z0], [x0, top, zm], [x1, top, zm]], shade(c, 0.8));
-    g.poly([[x0 + over, eave, z0 + over], [x0 + over, eave, z1 - over], [x0 + over, top, zm]], shade(C.wall, 0.8));
-    g.poly([[x1 - over, eave, z1 - over], [x1 - over, eave, z0 + over], [x1 - over, top, zm]], shade(C.wall, 0.85));
+    g.poly(
+      [
+        [x0, eave, z1],
+        [x1, eave, z1],
+        [x1, top, zm],
+        [x0, top, zm],
+      ],
+      c,
+    );
+    g.poly(
+      [
+        [x1, eave, z0],
+        [x0, eave, z0],
+        [x0, top, zm],
+        [x1, top, zm],
+      ],
+      shade(c, 0.8),
+    );
+    g.poly(
+      [
+        [x0 + over, eave, z0 + over],
+        [x0 + over, eave, z1 - over],
+        [x0 + over, top, zm],
+      ],
+      shade(C.wall, 0.8),
+    );
+    g.poly(
+      [
+        [x1 - over, eave, z1 - over],
+        [x1 - over, eave, z0 + over],
+        [x1 - over, top, zm],
+      ],
+      shade(C.wall, 0.85),
+    );
   } else {
     const xm = (x0 + x1) / 2;
-    g.poly([[x1, eave, z1], [x1, eave, z0], [xm, top, z0], [xm, top, z1]], shade(c, 0.85));
-    g.poly([[x0, eave, z0], [x0, eave, z1], [xm, top, z1], [xm, top, z0]], c);
-    g.poly([[x0 + over, eave, z1 - over], [x1 - over, eave, z1 - over], [xm, top, z1 - over]], shade(C.wall, 0.9));
-    g.poly([[x1 - over, eave, z0 + over], [x0 + over, eave, z0 + over], [xm, top, z0 + over]], shade(C.wall, 0.8));
+    g.poly(
+      [
+        [x1, eave, z1],
+        [x1, eave, z0],
+        [xm, top, z0],
+        [xm, top, z1],
+      ],
+      shade(c, 0.85),
+    );
+    g.poly(
+      [
+        [x0, eave, z0],
+        [x0, eave, z1],
+        [xm, top, z1],
+        [xm, top, z0],
+      ],
+      c,
+    );
+    g.poly(
+      [
+        [x0 + over, eave, z1 - over],
+        [x1 - over, eave, z1 - over],
+        [xm, top, z1 - over],
+      ],
+      shade(C.wall, 0.9),
+    );
+    g.poly(
+      [
+        [x1 - over, eave, z0 + over],
+        [x0 + over, eave, z0 + over],
+        [xm, top, z0 + over],
+      ],
+      shade(C.wall, 0.8),
+    );
   }
 }
 
@@ -89,23 +194,80 @@ function windows(g: Geo, b: Rect, base: number, floors: number[], door: boolean,
     return Array.from({ length: n }, (_, i) => ((i + 0.5) / n) * len);
   };
   for (const fy of floors) {
-    const y0 = base + fy, y1 = y0 + 1.1;
+    const y0 = base + fy,
+      y1 = y0 + 1.1;
     for (const t of wins(b.x1 - b.x0)) {
       const x = b.x0 + t;
-      g.poly([[x - 0.45, y0 - 0.08, b.y1 + off], [x + 0.45, y0 - 0.08, b.y1 + off], [x + 0.45, y1 + 0.08, b.y1 + off], [x - 0.45, y1 + 0.08, b.y1 + off]], frame);
-      g.poly([[x - 0.35, y0, b.y1 + off * 2], [x + 0.35, y0, b.y1 + off * 2], [x + 0.35, y1, b.y1 + off * 2], [x - 0.35, y1, b.y1 + off * 2]], C.window);
-      g.poly([[x + 0.45, y0 - 0.08, b.y0 - off], [x - 0.45, y0 - 0.08, b.y0 - off], [x - 0.45, y1 + 0.08, b.y0 - off], [x + 0.45, y1 + 0.08, b.y0 - off]], frame);
-      g.poly([[x + 0.35, y0, b.y0 - off * 2], [x - 0.35, y0, b.y0 - off * 2], [x - 0.35, y1, b.y0 - off * 2], [x + 0.35, y1, b.y0 - off * 2]], C.window);
+      g.poly(
+        [
+          [x - 0.45, y0 - 0.08, b.y1 + off],
+          [x + 0.45, y0 - 0.08, b.y1 + off],
+          [x + 0.45, y1 + 0.08, b.y1 + off],
+          [x - 0.45, y1 + 0.08, b.y1 + off],
+        ],
+        frame,
+      );
+      g.poly(
+        [
+          [x - 0.35, y0, b.y1 + off * 2],
+          [x + 0.35, y0, b.y1 + off * 2],
+          [x + 0.35, y1, b.y1 + off * 2],
+          [x - 0.35, y1, b.y1 + off * 2],
+        ],
+        C.window,
+      );
+      g.poly(
+        [
+          [x + 0.45, y0 - 0.08, b.y0 - off],
+          [x - 0.45, y0 - 0.08, b.y0 - off],
+          [x - 0.45, y1 + 0.08, b.y0 - off],
+          [x + 0.45, y1 + 0.08, b.y0 - off],
+        ],
+        frame,
+      );
+      g.poly(
+        [
+          [x + 0.35, y0, b.y0 - off * 2],
+          [x - 0.35, y0, b.y0 - off * 2],
+          [x - 0.35, y1, b.y0 - off * 2],
+          [x + 0.35, y1, b.y0 - off * 2],
+        ],
+        C.window,
+      );
     }
     for (const t of wins(b.y1 - b.y0)) {
       const z = b.y0 + t;
-      g.poly([[b.x1 + off, y0, z + 0.35], [b.x1 + off, y0, z - 0.35], [b.x1 + off, y1, z - 0.35], [b.x1 + off, y1, z + 0.35]], C.window);
-      g.poly([[b.x0 - off, y0, z - 0.35], [b.x0 - off, y0, z + 0.35], [b.x0 - off, y1, z + 0.35], [b.x0 - off, y1, z - 0.35]], C.window);
+      g.poly(
+        [
+          [b.x1 + off, y0, z + 0.35],
+          [b.x1 + off, y0, z - 0.35],
+          [b.x1 + off, y1, z - 0.35],
+          [b.x1 + off, y1, z + 0.35],
+        ],
+        C.window,
+      );
+      g.poly(
+        [
+          [b.x0 - off, y0, z - 0.35],
+          [b.x0 - off, y0, z + 0.35],
+          [b.x0 - off, y1, z + 0.35],
+          [b.x0 - off, y1, z - 0.35],
+        ],
+        C.window,
+      );
     }
   }
   if (door) {
     const x = (b.x0 + b.x1) / 2;
-    g.poly([[x - 0.8, base, b.y1 + off * 3], [x + 0.8, base, b.y1 + off * 3], [x + 0.8, base + 2.4, b.y1 + off * 3], [x - 0.8, base + 2.4, b.y1 + off * 3]], C.door);
+    g.poly(
+      [
+        [x - 0.8, base, b.y1 + off * 3],
+        [x + 0.8, base, b.y1 + off * 3],
+        [x + 0.8, base + 2.4, b.y1 + off * 3],
+        [x - 0.8, base + 2.4, b.y1 + off * 3],
+      ],
+      C.door,
+    );
   }
 }
 
@@ -117,11 +279,13 @@ function block(g: Geo, map: SnapMap, b: Rect) {
     const eave = base + b.h * 0.58;
     g.box(b.x0, foot, b.y0, b.x1, eave, b.y1, C.wall);
     // timber frame: a beam under the roof and one between the floors
-    for (const y of [base + 3.2, eave - 0.25]) g.box(b.x0 - 0.04, y, b.y0 - 0.04, b.x1 + 0.04, y + 0.25, b.y1 + 0.04, C.timber);
+    for (const y of [base + 3.2, eave - 0.25])
+      g.box(b.x0 - 0.04, y, b.y0 - 0.04, b.x1 + 0.04, y + 0.25, b.y1 + 0.04, C.timber);
     const main = b.x1 - b.x0 > 10;
     roof(g, rz, eave, base + b.h, C.roof, 0.5);
     windows(g, b, base, main ? [1.2, 4.2] : [1.2], main, C.frame);
-    if (main) g.box(b.x0 + 3, base + b.h - 2.5, b.y0 + 2, b.x0 + 4, base + b.h + 0.8, b.y0 + 3, C.chimney);
+    if (main)
+      g.box(b.x0 + 3, base + b.h - 2.5, b.y0 + 2, b.x0 + 4, base + b.h + 0.8, b.y0 + 3, C.chimney);
   } else if (b.kind === 'shack' || b.kind === 'shed') {
     const eave = base + b.h * 0.62;
     g.box(b.x0, foot, b.y0, b.x1, eave, b.y1, C.shackWall);
@@ -136,14 +300,17 @@ function block(g: Geo, map: SnapMap, b: Rect) {
     const n = Math.max(1, Math.round(len / 1.4));
     for (let i = 0; i <= n; i++) {
       const t = (i / n) * len;
-      const px = along ? b.x0 + t : (b.x0 + b.x1) / 2, pz = along ? (b.y0 + b.y1) / 2 : b.y0 + t;
+      const px = along ? b.x0 + t : (b.x0 + b.x1) / 2,
+        pz = along ? (b.y0 + b.y1) / 2 : b.y0 + t;
       const gy = heightAt(px, pz, map.seed);
       g.box(px - 0.06, gy - 0.3, pz - 0.06, px + 0.06, gy + b.h, pz + 0.06, shade(C.wood, 0.8));
     }
     for (const ry of [0.35, 0.8]) {
       const y = base + ry * b.h;
-      if (along) g.box(b.x0, y, (b.y0 + b.y1) / 2 - 0.03, b.x1, y + 0.1, (b.y0 + b.y1) / 2 + 0.03, C.wood);
-      else g.box((b.x0 + b.x1) / 2 - 0.03, y, b.y0, (b.x0 + b.x1) / 2 + 0.03, y + 0.1, b.y1, C.wood);
+      if (along)
+        g.box(b.x0, y, (b.y0 + b.y1) / 2 - 0.03, b.x1, y + 0.1, (b.y0 + b.y1) / 2 + 0.03, C.wood);
+      else
+        g.box((b.x0 + b.x1) / 2 - 0.03, y, b.y0, (b.x0 + b.x1) / 2 + 0.03, y + 0.1, b.y1, C.wood);
     }
   } else {
     // a log: a box with lighter ends
@@ -192,14 +359,25 @@ export interface ForestOptions {
 }
 
 /** The look of the forest for a Stage3D (haze, light, fog at the range of the cameras). */
-export function forestStage(o: { parent?: HTMLElement; width?: number; height?: number; scale?: number | 'auto'; fog?: { near: number; far: number } }): StageOptions {
+export function forestStage(o: {
+  parent?: HTMLElement;
+  width?: number;
+  height?: number;
+  scale?: number | 'auto';
+  fog?: { near: number; far: number };
+}): StageOptions {
   return {
     ...o,
     background: HAZE,
     sky: 0xfff3df,
     groundLight: 0x5a6a3a,
     fog: { color: HAZE, ...(o.fog ?? { near: 22, far: 68 }) },
-    sun: { color: 0xffe9c8, intensity: 1.3, from: { x: MAP_W / 2 - 40, y: 80, z: MAP_H / 2 - 30 }, to: { x: MAP_W / 2, y: 0, z: MAP_H / 2 } },
+    sun: {
+      color: 0xffe9c8,
+      intensity: 1.3,
+      from: { x: MAP_W / 2 - 40, y: 80, z: MAP_H / 2 - 30 },
+      to: { x: MAP_W / 2, y: 0, z: MAP_H / 2 },
+    },
     fov: 50,
     near: 0.2,
     far: 95,
@@ -221,7 +399,12 @@ export class Forest3D {
   ballMat = new PhongMaterial({ baseColor: 0x2f4a22, shininess: 30 });
   camBodyGeo: Geometry3D;
   lensGeo: Geometry3D;
-  camMat = new PhongMaterial({ baseColor: 0xffffff, vertexColors: true, flatShading: true, doubleSided: true });
+  camMat = new PhongMaterial({
+    baseColor: 0xffffff,
+    vertexColors: true,
+    flatShading: true,
+    doubleSided: true,
+  });
   firs: Props;
 
   constructor(map: SnapMap, view: View3D, o: ForestOptions) {
@@ -232,10 +415,28 @@ export class Forest3D {
 
     // the ground: the texture of the TV map stretched over the hills (unlit: the shading is painted in)
     const hAt = (x: number, z: number) => this.ground(x, z);
-    const terrain = heightGrid({ x0: -RIM, z0: -RIM, x1: MAP_W + RIM, z1: MAP_H + RIM, height: hAt, uv: (x, z) => [Math.max(0, Math.min(1, x / MAP_W)), Math.max(0, Math.min(1, z / MAP_H))] });
-    root.addChild(new Mesh3D({ geometry: terrain, material: new FlatMaterial({ baseColorTexture: nearest(Texture.from(o.ground)) }) }));
+    const terrain = heightGrid({
+      x0: -RIM,
+      z0: -RIM,
+      x1: MAP_W + RIM,
+      z1: MAP_H + RIM,
+      height: hAt,
+      uv: (x, z) => [Math.max(0, Math.min(1, x / MAP_W)), Math.max(0, Math.min(1, z / MAP_H))],
+    });
+    root.addChild(
+      new Mesh3D({
+        geometry: terrain,
+        material: new FlatMaterial({ baseColorTexture: nearest(Texture.from(o.ground)) }),
+      }),
+    );
 
-    const lowPoly = new PhongMaterial({ baseColor: 0xffffff, vertexColors: true, flatShading: true, shininess: 4, specularStrength: 0.05 });
+    const lowPoly = new PhongMaterial({
+      baseColor: 0xffffff,
+      vertexColors: true,
+      flatShading: true,
+      shininess: 4,
+      specularStrength: 0.05,
+    });
     // the firs of the map one by one (the chase camera hides the ones in its way)
     const firGeos = [0, 1, 2].map((v) => {
       const fg = new Geo();
@@ -243,18 +444,45 @@ export class Forest3D {
       return fg.build();
     });
     const trees = map.circles.filter((c) => c.kind === 'tree');
-    this.firs = new Props(firGeos, lowPoly, trees.map((c) => ({ x: c.x, y: heightAt(c.x, c.y, map.seed), z: c.y, shape: c.v, scale: 0.95 + ((c.x * 7 + c.y * 13) % 5) * 0.06 })));
+    this.firs = new Props(
+      firGeos,
+      lowPoly,
+      trees.map((c) => ({
+        x: c.x,
+        y: heightAt(c.x, c.y, map.seed),
+        z: c.y,
+        shape: c.v,
+        scale: 0.95 + ((c.x * 7 + c.y * 13) % 5) * 0.06,
+      })),
+    );
     root.addChild(this.firs.mesh);
 
     // everything else that stands: one mesh
     const g = new Geo();
     for (const c of map.circles) {
       const gy = heightAt(c.x, c.y, map.seed);
-      if (c.kind === 'rock') g.cone(c.x, gy - 0.3, c.y, c.r * 1.1, c.r * 0.55, c.h + 0.3, 6, C.rock, c.v);
+      if (c.kind === 'rock')
+        g.cone(c.x, gy - 0.3, c.y, c.r * 1.1, c.r * 0.55, c.h + 0.3, 6, C.rock, c.v);
       else if (c.kind === 'well') {
         g.cone(c.x, gy - 0.2, c.y, c.r, c.r, c.h + 0.2, 10, C.stone);
-        for (const s of [-1, 1]) g.box(c.x + s * c.r * 0.8 - 0.06, gy, c.y - 0.06, c.x + s * c.r * 0.8 + 0.06, gy + 2.2, c.y + 0.06, C.wood);
-        roof(g, { x0: c.x - c.r, x1: c.x + c.r, z0: c.y - 0.5, z1: c.y + 0.5 }, gy + 2.1, gy + 2.8, C.shackRoof, 0.2);
+        for (const s of [-1, 1])
+          g.box(
+            c.x + s * c.r * 0.8 - 0.06,
+            gy,
+            c.y - 0.06,
+            c.x + s * c.r * 0.8 + 0.06,
+            gy + 2.2,
+            c.y + 0.06,
+            C.wood,
+          );
+        roof(
+          g,
+          { x0: c.x - c.r, x1: c.x + c.r, z0: c.y - 0.5, z1: c.y + 0.5 },
+          gy + 2.1,
+          gy + 2.8,
+          C.shackRoof,
+          0.2,
+        );
       }
     }
     for (const b of map.rects) block(g, map, b);
@@ -285,14 +513,25 @@ export class Forest3D {
 
   /** The ground height (also outside the map: the height of the edge). */
   ground(x: number, y: number) {
-    return heightAt(Math.max(0, Math.min(MAP_W, x)), Math.max(0, Math.min(MAP_H, y)), this.map.seed);
+    return heightAt(
+      Math.max(0, Math.min(MAP_W, x)),
+      Math.max(0, Math.min(MAP_H, y)),
+      this.map.seed,
+    );
   }
 
   /** Is a camera position inside a wall or a roof? (Firs in the way are hidden instead.) */
   blocked = (x: number, h: number, y: number): boolean => {
     for (const b of this.map.rects) {
       if (b.kind === 'fence' || b.kind === 'log') continue;
-      if (x > b.x0 - 0.3 && x < b.x1 + 0.3 && y > b.y0 - 0.3 && y < b.y1 + 0.3 && h < this.ground((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2) + b.h + 0.5) return true;
+      if (
+        x > b.x0 - 0.3 &&
+        x < b.x1 + 0.3 &&
+        y > b.y0 - 0.3 &&
+        y < b.y1 + 0.3 &&
+        h < this.ground((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2) + b.h + 0.5
+      )
+        return true;
     }
     return false;
   };
@@ -323,7 +562,13 @@ export class Forest3D {
     if (!b) return;
     if (!l) return b.fig.set(null);
     b.fig.set({
-      x: l.x, y: this.ground(l.x, l.y), z: l.y, yaw: l.yaw, eye: { x: eye.x, z: eye.y }, moving: l.moving, dt,
+      x: l.x,
+      y: this.ground(l.x, l.y),
+      z: l.y,
+      yaw: l.yaw,
+      eye: { x: eye.x, z: eye.y },
+      moving: l.moving,
+      dt,
       pace: l.status === 'speed' ? 18 : 11,
       scale: l.status === 'tiny' ? TINY_SCALE * 1.1 : 1,
       lying: l.status === 'slip',
@@ -345,7 +590,13 @@ export class Forest3D {
     for (const [spot, kind] of want) {
       if (this.pickups.has(spot)) continue;
       const [x, y] = PICKUP_SPOTS[spot];
-      const sprite = new Sprite3D({ texture: this.icon(kind), billboardMode: 'spherical', alphaMode: 'mask', alphaCutoff: 0.5, height: 0.9 });
+      const sprite = new Sprite3D({
+        texture: this.icon(kind),
+        billboardMode: 'spherical',
+        alphaMode: 'mask',
+        alphaCutoff: 0.5,
+        height: 0.9,
+      });
       sprite.position.set(x, this.ground(x, y) + 0.9, y);
       this.view.root.addChild(sprite);
       this.pickups.set(spot, { sprite, kind });
@@ -362,7 +613,14 @@ export class Forest3D {
     for (const h of list) {
       let s = this.hazards.get(h.id);
       if (!s) {
-        s = new Sprite3D({ texture: this.icon(h.kind), billboardMode: 'cylindrical', anchor: { x: 0.5, y: 0.85 }, alphaMode: 'mask', alphaCutoff: 0.5, height: 0.6 });
+        s = new Sprite3D({
+          texture: this.icon(h.kind),
+          billboardMode: 'cylindrical',
+          anchor: { x: 0.5, y: 0.85 },
+          alphaMode: 'mask',
+          alphaCutoff: 0.5,
+          height: 0.6,
+        });
         s.position.set(h.x, this.ground(h.x, h.y), h.y);
         this.view.root.addChild(s);
         this.hazards.set(h.id, s);
@@ -403,7 +661,8 @@ export class Forest3D {
     this.clock += dt;
     for (const p of this.pickups.values()) {
       const [x, y] = [p.sprite.position.x, p.sprite.position.z];
-      p.sprite.position.y = this.ground(x, y) + 0.75 + Math.abs(Math.sin(this.clock * 2.5 + x)) * 0.25;
+      p.sprite.position.y =
+        this.ground(x, y) + 0.75 + Math.abs(Math.sin(this.clock * 2.5 + x)) * 0.25;
     }
     this.bursts.update(dt);
   }

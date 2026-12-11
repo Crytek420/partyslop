@@ -16,14 +16,35 @@
 import sharp from 'sharp';
 import { DRAW_W, DRAW_H, rasterize, type DrawOp } from '../../shared/draw-core.ts';
 import { createLlm, createTts, type Llm, type Tts } from './providers.ts';
-import { DEFAULT_PREFS, MOODS, TALK, VOICES, gameProfile, normalizePrefs, spokenLanguage, splitDelivery, splitNotes, systemPrompt, userPrompt, voiceInstructions, type GameProfile, type PlayerContext } from './persona.ts';
+import {
+  DEFAULT_PREFS,
+  MOODS,
+  TALK,
+  VOICES,
+  gameProfile,
+  normalizePrefs,
+  spokenLanguage,
+  splitDelivery,
+  splitNotes,
+  systemPrompt,
+  userPrompt,
+  voiceInstructions,
+  type GameProfile,
+  type PlayerContext,
+} from './persona.ts';
 import { PlayerMemory, PROMPT_NOTES, cleanNote } from './memory.ts';
 import { cleanComment, leaksSecret } from './spoiler.ts';
 import { ModeratorUsage, emptyCounters } from './usage.ts';
 import type { Config } from '../config.ts';
 import type { Store } from '../store.ts';
 import type { ModEvent } from '../types.ts';
-import type { AdminModerator, ModeratorInfo, ModeratorPrefs, ModeratorSay, ModUsageEntry } from '../../shared/protocol.ts';
+import type {
+  AdminModerator,
+  ModeratorInfo,
+  ModeratorPrefs,
+  ModeratorSay,
+  ModUsageEntry,
+} from '../../shared/protocol.ts';
 
 /** after this many ms of speech (estimated from the text) the moderator may talk again */
 const MS_PER_CHAR = 70;
@@ -54,7 +75,11 @@ export class ModeratorService {
   looked = new Set<string>();
   lastLog = 0;
 
-  constructor(cfg: Config['moderator'], store: Store, { llm, tts }: { llm?: Llm | null; tts?: Tts | null } = {}) {
+  constructor(
+    cfg: Config['moderator'],
+    store: Store,
+    { llm, tts }: { llm?: Llm | null; tts?: Tts | null } = {},
+  ) {
     this.cfg = cfg;
     this.store = store;
     this.usage = new ModeratorUsage(cfg, store);
@@ -62,8 +87,14 @@ export class ModeratorService {
     this.llm = llm !== undefined ? llm : createLlm(cfg);
     this.tts = tts !== undefined ? tts : createTts(cfg);
     if (this.llm) {
-      const speech = this.tts ? `Sprache: OpenAI ${cfg.ttsModel}` : this.speech === 'browser' ? 'Sprache: Browser-Stimme' : 'ohne Sprache (nur Untertitel – für Sprache OPENAI_API_KEY setzen)';
-      console.log(`[moderator] KI-Moderator aktiv: ${cfg.provider} ${cfg.model}, ${speech}, max. ${cfg.maxPerHour || '∞'}/h, ${cfg.maxPerDay || '∞'}/Tag`);
+      const speech = this.tts
+        ? `Sprache: OpenAI ${cfg.ttsModel}`
+        : this.speech === 'browser'
+          ? 'Sprache: Browser-Stimme'
+          : 'ohne Sprache (nur Untertitel – für Sprache OPENAI_API_KEY setzen)';
+      console.log(
+        `[moderator] KI-Moderator aktiv: ${cfg.provider} ${cfg.model}, ${speech}, max. ${cfg.maxPerHour || '∞'}/h, ${cfg.maxPerDay || '∞'}/Tag`,
+      );
     }
   }
 
@@ -111,8 +142,23 @@ export class ModeratorService {
     const hint = (k: string) => (k ? `…${k.slice(-4)}` : null);
     const textBy = this.enabled ? cfg.provider : null;
     const apis: AdminModerator['apis'] = [
-      { id: 'anthropic', name: 'Anthropic (Claude)', configured: !!cfg.keys.anthropic, keyHint: hint(cfg.keys.anthropic), usedFor: textBy === 'anthropic' ? ['text'] : [] },
-      { id: 'openai', name: 'OpenAI', configured: !!cfg.keys.openai, keyHint: hint(cfg.keys.openai), usedFor: [...(textBy === 'openai' ? ['text' as const] : []), ...(this.tts ? ['voice' as const] : [])] },
+      {
+        id: 'anthropic',
+        name: 'Anthropic (Claude)',
+        configured: !!cfg.keys.anthropic,
+        keyHint: hint(cfg.keys.anthropic),
+        usedFor: textBy === 'anthropic' ? ['text'] : [],
+      },
+      {
+        id: 'openai',
+        name: 'OpenAI',
+        configured: !!cfg.keys.openai,
+        keyHint: hint(cfg.keys.openai),
+        usedFor: [
+          ...(textBy === 'openai' ? ['text' as const] : []),
+          ...(this.tts ? ['voice' as const] : []),
+        ],
+      },
     ];
     const days: AdminModerator['days'] = [];
     for (let i = 13; i >= 0; i--) {
@@ -120,7 +166,8 @@ export class ModeratorService {
       const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       days.push({ day, ...(u.days?.[day] || emptyCounters()) });
     }
-    const byCost = <T extends { comments: number; costUsd: number }>(a: T, b: T) => b.costUsd - a.costUsd || b.comments - a.comments;
+    const byCost = <T extends { comments: number; costUsd: number }>(a: T, b: T) =>
+      b.costUsd - a.costUsd || b.comments - a.comments;
     return {
       enabled: this.enabled,
       switchedOff: cfg.off && !!(cfg.keys.anthropic || cfg.keys.openai),
@@ -131,13 +178,23 @@ export class ModeratorService {
       speech: this.enabled ? this.speech : 'off',
       ttsModel: this.tts ? cfg.ttsModel : null,
       prices: this.enabled ? usage.prices() : null,
-      limit: { perHour: cfg.maxPerHour, perDay: cfg.maxPerDay, hour: u.hourCount, day: u.dayCount, reached: usage.limited },
+      limit: {
+        perHour: cfg.maxPerHour,
+        perDay: cfg.maxPerDay,
+        hour: u.hourCount,
+        day: u.dayCount,
+        reached: usage.limited,
+      },
       today: u.days?.[u.day] || emptyCounters(),
       last30: usage.lastDays(30),
       total: u.total || null,
       days,
-      games: Object.entries(u.games || {}).map(([game, c]) => ({ game, name: names.game(game), ...c })).sort(byCost),
-      vips: Object.entries(u.vips || {}).map(([id, c]) => ({ name: names.vip(id), ...c })).sort(byCost),
+      games: Object.entries(u.games || {})
+        .map(([game, c]) => ({ game, name: names.game(game), ...c }))
+        .sort(byCost),
+      vips: Object.entries(u.vips || {})
+        .map(([id, c]) => ({ name: names.vip(id), ...c }))
+        .sort(byCost),
       recent: usage.recent,
       lastError: usage.lastError,
     };
@@ -157,45 +214,110 @@ export class ModeratorService {
       return null;
     }
     const t0 = Date.now();
-    const rec = { lobby: req.lobby, vip: req.vip, vipName: req.vipName, game: req.game, kind: 'look', image: true };
+    const rec = {
+      lobby: req.lobby,
+      vip: req.vip,
+      vipName: req.vipName,
+      game: req.game,
+      kind: 'look',
+      image: true,
+    };
     try {
-      const image = await sharp(req.file).resize(256, 256, { fit: 'inside', withoutEnlargement: true }).png().toBuffer();
-      const r = await this.llm.comment({ system: LOOK_SYSTEM, user: 'Beschreibe das Profilbild.', image });
+      const image = await sharp(req.file)
+        .resize(256, 256, { fit: 'inside', withoutEnlargement: true })
+        .png()
+        .toBuffer();
+      const r = await this.llm.comment({
+        system: LOOK_SYSTEM,
+        user: 'Beschreibe das Profilbild.',
+        image,
+      });
       let text = cleanNote(r.text);
       if (text.length > MAX_LOOK) text = `${text.slice(0, MAX_LOOK - 1).trimEnd()}…`;
-      this.usage.record({ ...rec, outcome: text ? 'said' : 'empty', text: text || undefined, ms: Date.now() - t0, inTokens: r.inTokens, outTokens: r.outTokens, ttsChars: 0 });
+      this.usage.record({
+        ...rec,
+        outcome: text ? 'said' : 'empty',
+        text: text || undefined,
+        ms: Date.now() - t0,
+        inTokens: r.inTokens,
+        outTokens: r.outTokens,
+        ttsChars: 0,
+      });
       // the picture may have changed meanwhile: only the version that was looked at is described
       profile.moderatorLook = { v: req.v, text };
       this.store.save();
       return text;
     } catch (e) {
       this.logError(e);
-      this.usage.record({ ...rec, outcome: 'error', error: errorText(e), ms: Date.now() - t0, inTokens: 0, outTokens: 0, ttsChars: 0 });
+      this.usage.record({
+        ...rec,
+        outcome: 'error',
+        error: errorText(e),
+        ms: Date.now() - t0,
+        inTokens: 0,
+        outTokens: 0,
+        ttsChars: 0,
+      });
       return null;
     }
   }
 
   /** Admin "test connection": one tiny call to the chat model (and the voice). */
-  async check(): Promise<{ ok: boolean; text?: string; ms: number; audio?: boolean; error?: string }> {
+  async check(): Promise<{
+    ok: boolean;
+    text?: string;
+    ms: number;
+    audio?: boolean;
+    error?: string;
+  }> {
     const t0 = Date.now();
     if (!this.llm) return { ok: false, ms: 0, error: 'Kein API-Key gesetzt.' };
     if (!this.take()) return { ok: false, ms: 0, error: 'Das Kommentar-Limit ist erreicht.' };
     const rec = { lobby: 'Admin', vip: null, game: null, kind: 'check', image: false };
     try {
-      const r = await this.llm.comment({ system: `Du testest eine Verbindung. Antworte mit einem kurzen, fröhlichen Satz auf ${spokenLanguage()}.`, user: 'Sag Hallo zur Party!' });
+      const r = await this.llm.comment({
+        system: `Du testest eine Verbindung. Antworte mit einem kurzen, fröhlichen Satz auf ${spokenLanguage()}.`,
+        user: 'Sag Hallo zur Party!',
+      });
       let ttsChars = 0;
       let audio: boolean | undefined;
       if (this.tts && r.text) {
-        await this.tts.speak(r.text.slice(0, 80), DEFAULT_PREFS.voice, `Sprich ${spokenLanguage()}.`);
+        await this.tts.speak(
+          r.text.slice(0, 80),
+          DEFAULT_PREFS.voice,
+          `Sprich ${spokenLanguage()}.`,
+        );
         ttsChars = Math.min(80, r.text.length);
         audio = true;
       }
       const ms = Date.now() - t0;
-      this.usage.record({ ...rec, outcome: r.text ? 'said' : 'empty', text: r.text, ms, inTokens: r.inTokens, outTokens: r.outTokens, ttsChars });
-      return { ok: !!r.text, text: r.text, ms, audio, error: r.text ? undefined : 'Leere Antwort.' };
+      this.usage.record({
+        ...rec,
+        outcome: r.text ? 'said' : 'empty',
+        text: r.text,
+        ms,
+        inTokens: r.inTokens,
+        outTokens: r.outTokens,
+        ttsChars,
+      });
+      return {
+        ok: !!r.text,
+        text: r.text,
+        ms,
+        audio,
+        error: r.text ? undefined : 'Leere Antwort.',
+      };
     } catch (e) {
       const ms = Date.now() - t0;
-      this.usage.record({ ...rec, outcome: 'error', error: errorText(e), ms, inTokens: 0, outTokens: 0, ttsChars: 0 });
+      this.usage.record({
+        ...rec,
+        outcome: 'error',
+        error: errorText(e),
+        ms,
+        inTokens: 0,
+        outTokens: 0,
+        ttsChars: 0,
+      });
       return { ok: false, ms, error: errorText(e) };
     }
   }
@@ -287,7 +409,10 @@ export class RoomModerator {
     }
     if (!force) {
       if (ev.weight < 1 && now - this.lastAt < TALK.gapMs[prefs.talk]) return false;
-      const chance = ev.weight * gameProfile(this.host.gameId(), this.host.gameProfile?.()).talk * TALK.chance[prefs.talk];
+      const chance =
+        ev.weight *
+        gameProfile(this.host.gameId(), this.host.gameProfile?.()).talk *
+        TALK.chance[prefs.talk];
       if (ev.weight < 1 && this.random() >= chance) return false;
     }
     if (!this.svc.take()) return false;
@@ -323,7 +448,11 @@ export class RoomModerator {
     const named = (name: string) => {
       const n = name.toLocaleLowerCase();
       for (let i = hay.indexOf(n); i >= 0; i = hay.indexOf(n, i + 1)) {
-        if (!/[\p{L}\p{N}]/u.test(hay[i - 1] || '') && !/[\p{L}\p{N}]/u.test(hay[i + n.length] || '')) return true;
+        if (
+          !/[\p{L}\p{N}]/u.test(hay[i - 1] || '') &&
+          !/[\p{L}\p{N}]/u.test(hay[i + n.length] || '')
+        )
+          return true;
       }
       return false;
     };
@@ -339,17 +468,31 @@ export class RoomModerator {
       gear: p.gear,
       title: p.title,
       picture: svc.cfg.pictures && p.picture && look?.v === p.picture.v ? look.text || null : null,
-      notes: svc.cfg.memory && svc.store.data.profiles[p.id] ? svc.memory.notes(p.id).slice(-PROMPT_NOTES) : [],
+      notes:
+        svc.cfg.memory && svc.store.data.profiles[p.id]
+          ? svc.memory.notes(p.id).slice(-PROMPT_NOTES)
+          : [],
     };
   }
 
   /** New profile pictures are described in the background – the next comments know them. */
-  lookAt(players: ModPlayer[], rec: { lobby: string; vip: string | null; vipName: string | null; game: string | null }) {
+  lookAt(
+    players: ModPlayer[],
+    rec: { lobby: string; vip: string | null; vipName: string | null; game: string | null },
+  ) {
     const { svc } = this;
     if (!svc.cfg.pictures) return;
     for (const p of players) {
       if (!p.picture || svc.store.profile(p.id)?.moderatorLook?.v === p.picture.v) continue;
-      void svc.describePicture({ pid: p.id, file: p.picture.file, v: p.picture.v, lobby: rec.lobby, vip: rec.vip, vipName: rec.vipName, game: rec.game });
+      void svc.describePicture({
+        pid: p.id,
+        file: p.picture.file,
+        v: p.picture.v,
+        lobby: rec.lobby,
+        vip: rec.vip,
+        vipName: rec.vipName,
+        game: rec.game,
+      });
     }
   }
 
@@ -363,13 +506,17 @@ export class RoomModerator {
     const log = (msg: string) => console.log(`[moderator] ${this.host.lobby()}: ${msg}`);
     for (const raw of notes.slice(0, 1)) {
       const s = raw.replace(/^[<\["„“*]+/, '');
-      const p = byName.find((x) => x.name && s.toLocaleLowerCase().startsWith(x.name.toLocaleLowerCase()));
+      const p = byName.find(
+        (x) => x.name && s.toLocaleLowerCase().startsWith(x.name.toLocaleLowerCase()),
+      );
       if (!p) {
         log(`Notiz verworfen (kein Spieler dieses Namens): ${raw.slice(0, 80)}`);
         continue;
       }
       if (!svc.store.data.profiles[p.id]) {
-        log(`Notiz über ${p.name} verworfen (Gast oder Bot – nur gespeicherte Profile bekommen Notizen)`);
+        log(
+          `Notiz über ${p.name} verworfen (Gast oder Bot – nur gespeicherte Profile bekommen Notizen)`,
+        );
         continue;
       }
       const note = s.slice(p.name.length).replace(/^[>\]"“”*]*[\s:–—,-]+/, '');
@@ -378,7 +525,9 @@ export class RoomModerator {
         continue;
       }
       const line = svc.memory.add(p.id, p.name, note, this.host.gameName());
-      log(line ? `Notiz über ${p.name} gespeichert: ${line}` : `Notiz über ${p.name} schon bekannt`);
+      log(
+        line ? `Notiz über ${p.name} gespeichert: ${line}` : `Notiz über ${p.name} schon bekannt`,
+      );
     }
   }
 
@@ -386,21 +535,44 @@ export class RoomModerator {
     const { svc } = this;
     const t0 = Date.now();
     const vip = this.host.vip();
-    const rec = { lobby: this.host.lobby(), vip: vip?.id ?? null, vipName: vip?.name ?? null, game: this.host.gameId(), kind: ev.kind, image: !!ev.image };
+    const rec = {
+      lobby: this.host.lobby(),
+      vip: vip?.id ?? null,
+      vipName: vip?.name ?? null,
+      game: this.host.gameId(),
+      kind: ev.kind,
+      image: !!ev.image,
+    };
     let tokens = { inTokens: 0, outTokens: 0 };
     let text = '';
     let ttsChars = 0;
-    const done = (outcome: ModUsageEntry['outcome'], error?: string) => svc.usage.record({
-      ...rec, outcome, text: text || undefined, error, ms: Date.now() - t0, ...tokens, ttsChars,
-    });
+    const done = (outcome: ModUsageEntry['outcome'], error?: string) =>
+      svc.usage.record({
+        ...rec,
+        outcome,
+        text: text || undefined,
+        error,
+        ms: Date.now() - t0,
+        ...tokens,
+        ttsChars,
+      });
     try {
       const all = this.host.players?.() || [];
       const involved = this.involved(ev, all);
       this.lookAt(involved, rec);
       const image = ev.image ? await ev.image() : undefined;
       const r = await svc.llm!.comment({
-        system: systemPrompt(prefs, this.host.gameName(), this.host.gameId(), { delivery: !!svc.tts, sfw: this.host.sfw?.() ?? true, memory: svc.cfg.memory && all.length > 0, profile: this.host.gameProfile?.() }),
-        user: userPrompt(ev, this.history, involved.map((p) => this.context(p))),
+        system: systemPrompt(prefs, this.host.gameName(), this.host.gameId(), {
+          delivery: !!svc.tts,
+          sfw: this.host.sfw?.() ?? true,
+          memory: svc.cfg.memory && all.length > 0,
+          profile: this.host.gameProfile?.(),
+        }),
+        user: userPrompt(
+          ev,
+          this.history,
+          involved.map((p) => this.context(p)),
+        ),
         image,
       });
       tokens = { inTokens: r.inTokens, outTokens: r.outTokens };
@@ -421,7 +593,9 @@ export class RoomModerator {
       let ttsError: string | undefined;
       if (svc.tts) {
         try {
-          audio = (await svc.tts.speak(text, prefs.voice, voiceInstructions(prefs, delivery))).toString('base64');
+          audio = (
+            await svc.tts.speak(text, prefs.voice, voiceInstructions(prefs, delivery))
+          ).toString('base64');
           ttsChars = text.length;
         } catch (e) {
           // no voice this time: the TV shows the subtitle only
@@ -432,7 +606,12 @@ export class RoomModerator {
       }
       this.history = [...this.history, text].slice(-HISTORY);
       this.speakingUntil = Date.now() + SPEECH_PAD_MS + text.length * MS_PER_CHAR;
-      this.host.send({ text, audio, browser: !audio && svc.speech === 'browser', mood: prefs.mood });
+      this.host.send({
+        text,
+        audio,
+        browser: !audio && svc.speech === 'browser',
+        mood: prefs.mood,
+      });
       done('said', ttsError);
     } catch (e) {
       svc.logError(e);

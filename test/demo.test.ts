@@ -5,7 +5,9 @@ import { startServer, Client, req, openHost } from './helpers.ts';
 import { DEMO_SETTINGS, DEMO_MS } from '../server/demo.ts';
 
 let srv;
-before(async () => { srv = await startServer({ env: { DEMO_STARTS: '40' } }); });
+before(async () => {
+  srv = await startServer({ env: { DEMO_STARTS: '40' } });
+});
 after(() => srv?.stop());
 
 const demo = (game) => new Client(`ws://127.0.0.1:${srv.PP}/ws/demo?game=${game}`);
@@ -32,10 +34,18 @@ test('every demo game starts and is played by four bots', { timeout: 120_000 }, 
     await c.opened;
     const info = await c.wait((m) => m.t === 'demo', 5000, `${game} demo`);
     assert.ok(info.endsAt - Date.now() <= DEMO_MS + 1000);
-    const room = await c.wait((m) => m.t === 'room' && m.players.length === 4, 5000, `${game} bots`);
+    const room = await c.wait(
+      (m) => m.t === 'room' && m.players.length === 4,
+      5000,
+      `${game} bots`,
+    );
     assert.ok(room.players.every((p) => p.id.startsWith('demo-bot-')));
     // the intro is skipped automatically and the game goes on
-    await c.wait((m) => m.t === 'view' && m.view?.screen === 'game' && m.view.data.screen !== 'intro', 12_000, `${game} past the intro`);
+    await c.wait(
+      (m) => m.t === 'view' && m.view?.screen === 'game' && m.view.data.screen !== 'intro',
+      12_000,
+      `${game} past the intro`,
+    );
     c.close();
     await c.closed;
     await new Promise((r) => setTimeout(r, 200));

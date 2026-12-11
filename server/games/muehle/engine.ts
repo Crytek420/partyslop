@@ -1,4 +1,12 @@
-import { ADJ, MILLS_AT, POINTS, QUIET_LIMIT, type MuehleAct, type MuehleEnd, type Side } from '../../../shared/games/muehle.ts';
+import {
+  ADJ,
+  MILLS_AT,
+  POINTS,
+  QUIET_LIMIT,
+  type MuehleAct,
+  type MuehleEnd,
+  type Side,
+} from '../../../shared/games/muehle.ts';
 
 export type MoveResult = { ok: true; mill: number[] | null } | { ok: false; error: string };
 
@@ -17,7 +25,11 @@ export class MuehleEngine {
   removing = false;
   flying: boolean;
   quiet = 0;
-  last: { from: number | null; to: number | null; removed: number | null } = { from: null, to: null, removed: null };
+  last: { from: number | null; to: number | null; removed: number | null } = {
+    from: null,
+    to: null,
+    removed: null,
+  };
   mill: number[] = [];
   result: { winner: Side | null; reason: MuehleEnd } | null = null;
   seen = new Map<string, number>();
@@ -71,7 +83,11 @@ export class MuehleEngine {
     if (this.result) return null;
     const s = this.turn;
     if (this.removing) return { kind: 'remove', from: this.removable(s) };
-    if (this.hand[s] > 0) return { kind: 'place', to: this.cells.map((c, i) => (c === null ? i : -1)).filter((i) => i >= 0) };
+    if (this.hand[s] > 0)
+      return {
+        kind: 'place',
+        to: this.cells.map((c, i) => (c === null ? i : -1)).filter((i) => i >= 0),
+      };
     return { kind: 'move', fly: this.flies(s), moves: this.moves(s) };
   }
 
@@ -111,7 +127,13 @@ export class MuehleEngine {
   }
 
   /** A random legal action of the player to move (time is up). */
-  randomAction(rnd = Math.random): { a: 'place'; p: number } | { a: 'move'; from: number; to: number } | { a: 'remove'; p: number } | null {
+  randomAction(
+    rnd = Math.random,
+  ):
+    | { a: 'place'; p: number }
+    | { a: 'move'; from: number; to: number }
+    | { a: 'remove'; p: number }
+    | null {
     const act = this.act();
     if (!act) return null;
     const pick = <T>(arr: T[]): T => arr[Math.floor(rnd() * arr.length)];

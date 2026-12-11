@@ -1,10 +1,28 @@
 import { RoundGame } from '../base.ts';
-import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import {
+  builtinDir,
+  loadTextSets,
+  parseLineFile,
+  pickFresh,
+  setsField,
+  gameError,
+  contentKey,
+  type LineFile,
+  type Picked,
+} from '../../content.ts';
 import { playerText } from '../../text.ts';
 import { shuffle } from '../../util.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
-import { joinWords, type SaladResult, type SaladSettings, type SaladTypes, type Tile, type VoteOption, type Word } from '../../../shared/games/salad.ts';
+import {
+  joinWords,
+  type SaladResult,
+  type SaladSettings,
+  type SaladTypes,
+  type Tile,
+  type VoteOption,
+  type Word,
+} from '../../../shared/games/salad.ts';
 
 type SaladMsg = SaladTypes['playerMsg'];
 
@@ -27,7 +45,28 @@ export const MAX_TILES = 18;
 export const POINTS = { vote: 100, win: 100, sweep: 200, mix: 150, supplier: 50, finalVote: 300 };
 
 /** Fills thin hands (players who wrote nothing) – marked as nobody's words. */
-const RESERVE = ['ich', 'du', 'und', 'nicht', 'immer', 'mein', 'sehr', 'weil', 'aber', 'gerne', 'nie', 'Chef', 'Kaffee', 'heimlich', 'ist', 'habe', '!', '?', '.', ','];
+const RESERVE = [
+  'ich',
+  'du',
+  'und',
+  'nicht',
+  'immer',
+  'mein',
+  'sehr',
+  'weil',
+  'aber',
+  'gerne',
+  'nie',
+  'Chef',
+  'Kaffee',
+  'heimlich',
+  'ist',
+  'habe',
+  '!',
+  '?',
+  '.',
+  ',',
+];
 
 // ------------------------------------------------------------------ content
 
@@ -41,12 +80,26 @@ function parseLines(text: string, fallbackTitle: string, max: number): LineFile<
 }
 
 /** Question file: one question per line. */
-export const parseQuestionFile = (text: string, fallbackTitle = 'Fragen') => { const r = parseLines(text, fallbackTitle, 140); return { ...r, questions: r.items }; };
+export const parseQuestionFile = (text: string, fallbackTitle = 'Fragen') => {
+  const r = parseLines(text, fallbackTitle, 140);
+  return { ...r, questions: r.items };
+};
 /** Icebreaker file: one icebreaker per line. */
-export const parseIcebreakerFile = (text: string, fallbackTitle = 'Eisbrecher') => { const r = parseLines(text, fallbackTitle, 140); return { ...r, icebreakers: r.items }; };
+export const parseIcebreakerFile = (text: string, fallbackTitle = 'Eisbrecher') => {
+  const r = parseLines(text, fallbackTitle, 140);
+  return { ...r, icebreakers: r.items };
+};
 
-export const loadQuestionSets = (customDir: string | null) => loadTextSets(QUESTIONS_DIR, customDir, parseQuestionFile, { field: 'questions', tag: 'wortsalat' });
-export const loadIcebreakerSets = (customDir: string | null) => loadTextSets(ICEBREAKERS_DIR, customDir, parseIcebreakerFile, { field: 'icebreakers', tag: 'eisbrecher' });
+export const loadQuestionSets = (customDir: string | null) =>
+  loadTextSets(QUESTIONS_DIR, customDir, parseQuestionFile, {
+    field: 'questions',
+    tag: 'wortsalat',
+  });
+export const loadIcebreakerSets = (customDir: string | null) =>
+  loadTextSets(ICEBREAKERS_DIR, customDir, parseIcebreakerFile, {
+    field: 'icebreakers',
+    tag: 'eisbrecher',
+  });
 
 // ------------------------------------------------------------------ words
 
@@ -66,10 +119,16 @@ export const wordCount = (text: string) => tokenize(text).filter(isWord).length;
  * other player is in every hand – the MIX bonus is always possible), no word twice in a hand.
  * Thin hands are filled from the reserve.
  */
-export function dealHands(players: string[], words: Map<string, string[]>, size = HAND_SIZE): Map<string, Tile[]> {
+export function dealHands(
+  players: string[],
+  words: Map<string, string[]>,
+  size = HAND_SIZE,
+): Map<string, Tile[]> {
   const hands = new Map<string, Tile[]>();
   for (const pid of players) {
-    const queues = shuffle(players.filter((p) => p !== pid)).map((p) => ({ by: p, q: shuffle(words.get(p) || []) })).filter((x) => x.q.length);
+    const queues = shuffle(players.filter((p) => p !== pid))
+      .map((p) => ({ by: p, q: shuffle(words.get(p) || []) }))
+      .filter((x) => x.q.length);
     const seen = new Set<string>();
     const picked: { text: string; by: string | null }[] = [];
     let punct = 0;
@@ -94,13 +153,17 @@ export function dealHands(players: string[], words: Map<string, string[]>, size 
     }
     // something to end a sentence with
     if (!picked.some((t) => /^[.!?]$/.test(t.text))) picked.push({ text: '!', by: null });
-    hands.set(pid, shuffle(picked).map((t, i) => ({ id: `h${i}`, ...t })));
+    hands.set(
+      pid,
+      shuffle(picked).map((t, i) => ({ id: `h${i}`, ...t })),
+    );
   }
   return hands;
 }
 
 /** The words of the question as tiles (q0, q1 …). */
-export const questionTiles = (q: string): Tile[] => tokenize(q).map((text, i) => ({ id: `q${i}`, text, by: null }));
+export const questionTiles = (q: string): Tile[] =>
+  tokenize(q).map((text, i) => ({ id: `q${i}`, text, by: null }));
 
 /** Tile ids → words. null when an id is unknown, used twice, or there are too many / none. */
 export function buildAnswer(ids: unknown, hand: Tile[], qTiles: Tile[]): Word[] | null {
@@ -118,7 +181,9 @@ export function buildAnswer(ids: unknown, hand: Tile[], qTiles: Tile[]): Word[] 
 }
 
 /** The different players whose words are in an answer (not the builder). */
-export const authorsOf = (words: Word[], builder: string) => [...new Set(words.map((w) => w.by).filter((b): b is string => !!b && b !== builder))];
+export const authorsOf = (words: Word[], builder: string) => [
+  ...new Set(words.map((w) => w.by).filter((b): b is string => !!b && b !== builder)),
+];
 
 /** How many authors an answer needs for the MIX bonus: 3 – or all others with only 3 players. */
 export const mixNeeded = (players: number) => Math.max(2, Math.min(3, players - 1));
@@ -138,9 +203,16 @@ export interface DuelScore {
  * Scores a duel (or, with `final`, the final round where everybody answered). answers: pid → words
  * (null = none), votes: voter → pid voted for. Exported for tests.
  */
-export function scoreDuel(authors: string[], answers: Record<string, Word[] | null | undefined>, votes: Map<string, string>, { mult = 1, need = 3, final = false } = {}): DuelScore {
+export function scoreDuel(
+  authors: string[],
+  answers: Record<string, Word[] | null | undefined>,
+  votes: Map<string, string>,
+  { mult = 1, need = 3, final = false } = {},
+): DuelScore {
   const points: Record<string, number> = Object.fromEntries(authors.map((p) => [p, 0]));
-  const add = (p: string, n: number) => { points[p] = (points[p] || 0) + n; };
+  const add = (p: string, n: number) => {
+    points[p] = (points[p] || 0) + n;
+  };
   const answered = authors.filter((p) => answers[p]?.length);
   const count: Record<string, number> = Object.fromEntries(authors.map((p) => [p, 0]));
   for (const v of votes.values()) if (v in count && answers[v]?.length) count[v]++;
@@ -171,14 +243,20 @@ export function scoreDuel(authors: string[], answers: Record<string, Word[] | nu
     }
   }
   // the players whose words made the winning answer get a share
-  const suppliers = winner && !forfeit ? authorsOf(answers[winner]!, winner).map((pid) => ({ pid, points: POINTS.supplier * mult })) : [];
+  const suppliers =
+    winner && !forfeit
+      ? authorsOf(answers[winner]!, winner).map((pid) => ({ pid, points: POINTS.supplier * mult }))
+      : [];
   for (const s of suppliers) add(s.pid, s.points);
   return { points, winner, sweep, forfeit, mix, suppliers };
 }
 
 /** Every player gets two items, every item two players: item i → players i and i+1. */
 export function pairUp<P>(players: string[], items: P[]): { item: P; authors: string[] }[] {
-  return players.map((_, i) => ({ item: items[i], authors: [players[i], players[(i + 1) % players.length]] }));
+  return players.map((_, i) => ({
+    item: items[i],
+    authors: [players[i], players[(i + 1) % players.length]],
+  }));
 }
 
 // ------------------------------------------------------------------ game
@@ -227,10 +305,16 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     this.questions = pickFresh<Line>(sets, needQ, ctx.content(), { field: 'questions' });
     if (this.questions.length < needQ) throw gameError('salad.errors.noQuestions');
     const needIce = n * this.totalRounds;
-    this.icebreakers = pickFresh<Line>(loadIcebreakerSets(ctx.config.icebreakerDir).filter((x) => !(ctx.sfw && x.nsfw)), needIce, ctx.content('salad-ice'), { field: 'icebreakers' });
+    this.icebreakers = pickFresh<Line>(
+      loadIcebreakerSets(ctx.config.icebreakerDir).filter((x) => !(ctx.sfw && x.nsfw)),
+      needIce,
+      ctx.content('salad-ice'),
+      { field: 'icebreakers' },
+    );
     // few icebreakers: reuse them (other players, other answers)
     if (!this.icebreakers.length) throw gameError('salad.errors.noQuestions');
-    while (this.icebreakers.length < needIce) this.icebreakers.push(...this.icebreakers.slice(0, needIce - this.icebreakers.length));
+    while (this.icebreakers.length < needIce)
+      this.icebreakers.push(...this.icebreakers.slice(0, needIce - this.icebreakers.length));
   }
 
   usedQ: string[] = [];
@@ -239,7 +323,13 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
   override start() {
     this.initScores();
     this.phase = 'intro';
-    const info = { rounds: this.s.rounds, finalRound: this.s.finalRound, points: POINTS, minWords: MIN_WORDS, mixAuthors: this.need };
+    const info = {
+      rounds: this.s.rounds,
+      finalRound: this.s.finalRound,
+      points: POINTS,
+      minWords: MIN_WORDS,
+      mixAuthors: this.need,
+    };
     this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, ...info });
     this.ctx.allPlayers(() => ({ screen: 'intro', key: 'intro', ...info }));
     this.ctx.audience({ screen: 'intro', key: 'intro', ...info });
@@ -271,20 +361,33 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
   }
 
   iceTodo(pid: string) {
-    return this.ice.map((d, i) => ({ i, d })).filter(({ i, d }) => d.authors.includes(pid) && this.sentences[i][pid] === undefined);
+    return this.ice
+      .map((d, i) => ({ i, d }))
+      .filter(({ i, d }) => d.authors.includes(pid) && this.sentences[i][pid] === undefined);
   }
 
   broadcastWrite() {
     const parts = this.ctx.participants();
     const key = `w${this.round}`;
-    this.ctx.host({ screen: 'write', ...this.base(key), endsAt: this.endsAt, players: parts, done: parts.filter((p) => !this.iceTodo(p).length) });
+    this.ctx.host({
+      screen: 'write',
+      ...this.base(key),
+      endsAt: this.endsAt,
+      players: parts,
+      done: parts.filter((p) => !this.iceTodo(p).length),
+    });
     this.ctx.allPlayers((pid) => {
       const todo = this.iceTodo(pid);
       const count = this.ice.filter((d) => d.authors.includes(pid)).length;
       return {
-        screen: 'write', ...this.base(key), endsAt: this.endsAt, max: MAX_SENTENCE, minWords: MIN_WORDS,
+        screen: 'write',
+        ...this.base(key),
+        endsAt: this.endsAt,
+        max: MAX_SENTENCE,
+        minWords: MIN_WORDS,
         current: todo[0] ? { i: todo[0].i, prompt: todo[0].d.item.text } : null,
-        count, answered: count - todo.length,
+        count,
+        answered: count - todo.length,
       };
     });
     this.ctx.audience({ screen: 'wait', key });
@@ -303,7 +406,8 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     this.ctx.stat(pid, 'sentences');
     if (!this.iceTodo(pid).length) this.ctx.hostEvent({ e: 'done', pid });
     this.broadcastWrite();
-    if (this.ctx.onlineParticipants().every((p) => !this.iceTodo(p).length)) this.after(900, () => this.startBuild());
+    if (this.ctx.onlineParticipants().every((p) => !this.iceTodo(p).length))
+      this.after(900, () => this.startBuild());
   }
 
   // ------------------------------------------------------------------ build
@@ -312,11 +416,21 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     if (this.phase !== 'write') return;
     this.phase = 'build';
     const words = new Map<string, string[]>();
-    for (const s of this.sentences) for (const [pid, text] of Object.entries(s)) words.set(pid, [...(words.get(pid) || []), ...tokenize(text)]);
+    for (const s of this.sentences)
+      for (const [pid, text] of Object.entries(s))
+        words.set(pid, [...(words.get(pid) || []), ...tokenize(text)]);
     this.hands = dealHands(this.players, words);
-    const pick = (q: Picked<Line>) => { this.usedQ.push(q.key); return { question: q, qTiles: questionTiles(q.text) }; };
-    if (this.isFinal) this.duels = [{ ...pick(this.questions.shift()!), authors: [...this.players] }];
-    else this.duels = pairUp(this.players, this.questions.splice(0, this.players.length)).map((d) => ({ ...pick(d.item), authors: d.authors }));
+    const pick = (q: Picked<Line>) => {
+      this.usedQ.push(q.key);
+      return { question: q, qTiles: questionTiles(q.text) };
+    };
+    if (this.isFinal)
+      this.duels = [{ ...pick(this.questions.shift()!), authors: [...this.players] }];
+    else
+      this.duels = pairUp(this.players, this.questions.splice(0, this.players.length)).map((d) => ({
+        ...pick(d.item),
+        authors: d.authors,
+      }));
     this.answers = this.duels.map(() => ({}));
     this.endsAt = Date.now() + this.s.buildTime * 1000;
     this.broadcastBuild();
@@ -324,23 +438,37 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
   }
 
   todo(pid: string) {
-    return this.duels.map((d, i) => ({ i, d })).filter(({ i, d }) => d.authors.includes(pid) && this.answers[i][pid] === undefined);
+    return this.duels
+      .map((d, i) => ({ i, d }))
+      .filter(({ i, d }) => d.authors.includes(pid) && this.answers[i][pid] === undefined);
   }
 
   broadcastBuild() {
     const parts = this.ctx.participants();
     const key = `b${this.round}`;
     const words = [...this.hands.values()].reduce((n, h) => n + h.length, 0);
-    this.ctx.host({ screen: 'build', ...this.base(key), endsAt: this.endsAt, players: parts, done: parts.filter((p) => !this.todo(p).length), words });
+    this.ctx.host({
+      screen: 'build',
+      ...this.base(key),
+      endsAt: this.endsAt,
+      players: parts,
+      done: parts.filter((p) => !this.todo(p).length),
+      words,
+    });
     this.ctx.allPlayers((pid) => {
       const todo = this.todo(pid);
       const count = this.duels.filter((d) => d.authors.includes(pid)).length;
       const cur = todo[0];
       return {
-        screen: 'build', ...this.base(key), endsAt: this.endsAt, maxTiles: MAX_TILES, mixAuthors: this.need,
+        screen: 'build',
+        ...this.base(key),
+        endsAt: this.endsAt,
+        maxTiles: MAX_TILES,
+        mixAuthors: this.need,
         hand: this.hands.get(pid) || [],
         current: cur ? { i: cur.i, question: cur.d.question.text, qTiles: cur.d.qTiles } : null,
-        count, answered: count - todo.length,
+        count,
+        answered: count - todo.length,
       };
     });
     this.ctx.audience({ screen: 'wait', key });
@@ -356,7 +484,8 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     this.ctx.stat(pid, 'answers');
     if (!this.todo(pid).length) this.ctx.hostEvent({ e: 'done', pid });
     this.broadcastBuild();
-    if (this.ctx.onlineParticipants().every((p) => !this.todo(p).length)) this.after(900, () => this.startVotes());
+    if (this.ctx.onlineParticipants().every((p) => !this.todo(p).length))
+      this.after(900, () => this.startVotes());
   }
 
   onPlayer(pid: string, msg: SaladMsg) {
@@ -397,23 +526,46 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
   }
 
   optionView(): VoteOption[] {
-    return this.options.map((o, id) => ({ id, text: this.censored.has(id) || !o.words ? null : joinWords(o.words.map((w) => w.text)), censored: this.censored.has(id) }));
+    return this.options.map((o, id) => ({
+      id,
+      text: this.censored.has(id) || !o.words ? null : joinWords(o.words.map((w) => w.text)),
+      censored: this.censored.has(id),
+    }));
   }
 
   voteBase() {
     const d = this.duels[this.duelNo];
-    return { screen: 'vote' as const, ...this.base(`v${this.round}-${this.duelNo}`), duel: this.duelNo + 1, duels: this.duels.length, question: d.question.text, endsAt: this.endsAt };
+    return {
+      screen: 'vote' as const,
+      ...this.base(`v${this.round}-${this.duelNo}`),
+      duel: this.duelNo + 1,
+      duels: this.duels.length,
+      question: d.question.text,
+      endsAt: this.endsAt,
+    };
   }
 
   hostVoteView() {
-    return { ...this.voteBase(), options: this.optionView(), voters: this.voters(), done: [...this.votes.keys()], audience: this.audVotes.size };
+    return {
+      ...this.voteBase(),
+      options: this.optionView(),
+      voters: this.voters(),
+      done: [...this.votes.keys()],
+      audience: this.audVotes.size,
+    };
   }
 
   broadcastVote() {
     const base = this.voteBase();
     const voters = this.voters();
     this.ctx.host(this.hostVoteView());
-    this.ctx.allPlayers((pid) => ({ ...base, options: this.optionView(), mine: this.options.findIndex((o) => o.pid === pid), canVote: voters.includes(pid), vote: this.votes.get(pid) ?? null }));
+    this.ctx.allPlayers((pid) => ({
+      ...base,
+      options: this.optionView(),
+      mine: this.options.findIndex((o) => o.pid === pid),
+      canVote: voters.includes(pid),
+      vote: this.votes.get(pid) ?? null,
+    }));
     this.ctx.audience({ ...base, options: this.optionView(), mine: -1, canVote: true, vote: null });
   }
 
@@ -432,7 +584,8 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     this.votes.set(pid, id);
     this.ctx.hostEvent({ e: 'vote', pid });
     this.broadcastVote();
-    if (this.voters().every((p) => !this.ctx.isOnline(p) || this.votes.has(p))) this.after(800, () => this.result());
+    if (this.voters().every((p) => !this.ctx.isOnline(p) || this.votes.has(p)))
+      this.after(800, () => this.result());
   }
 
   onAudience(pid: string, msg: SaladMsg) {
@@ -445,7 +598,8 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
       const id = Number(msg.id);
       if (!this.options[id] || this.censored.has(id)) return undefined;
       this.censored.add(id);
-      for (const m of [this.votes, this.audVotes]) for (const [p, v] of m) if (v === id) m.delete(p);
+      for (const m of [this.votes, this.audVotes])
+        for (const [p, v] of m) if (v === id) m.delete(p);
       this.broadcastVote();
     }
     return undefined;
@@ -459,9 +613,19 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     this.stopTimer();
     const { ctx } = this;
     const d = this.duels[this.duelNo];
-    const votes = new Map([...this.votes].filter(([, id]) => !this.censored.has(id)).map(([v, id]) => [v, this.options[id].pid]));
-    const answers = Object.fromEntries(this.options.map((o, id) => [o.pid, this.censored.has(id) ? null : o.words]));
-    const res = scoreDuel(d.authors, answers, votes, { mult: this.isFinal ? 1 : this.round, need: this.need, final: this.isFinal });
+    const votes = new Map(
+      [...this.votes]
+        .filter(([, id]) => !this.censored.has(id))
+        .map(([v, id]) => [v, this.options[id].pid]),
+    );
+    const answers = Object.fromEntries(
+      this.options.map((o, id) => [o.pid, this.censored.has(id) ? null : o.words]),
+    );
+    const res = scoreDuel(d.authors, answers, votes, {
+      mult: this.isFinal ? 1 : this.round,
+      need: this.need,
+      final: this.isFinal,
+    });
     for (const [pid, n] of Object.entries(res.points)) if (n) this.addScore(pid, n);
     if (res.sweep) {
       ctx.unlock(res.sweep, 'volltreffer');
@@ -479,18 +643,24 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
       if (n === 3) ctx.unlock(s.pid, 'ghostwriter');
     }
     const view: SaladResult = {
-      screen: 'result', ...this.base(`r${this.round}-${this.duelNo}`),
+      screen: 'result',
+      ...this.base(`r${this.round}-${this.duelNo}`),
       question: d.question.text,
-      options: this.options.map((o, id) => {
-        const words = this.censored.has(id) ? [] : o.words || [];
-        return {
-          pid: o.pid, words, text: words.length ? joinWords(words.map((w) => w.text)) : null, censored: this.censored.has(id),
-          voters: [...votes].filter(([, p]) => p === o.pid).map(([v]) => v),
-          audience: [...this.audVotes.values()].filter((x) => x === id).length,
-          points: res.points[o.pid] || 0,
-          mix: res.mix.includes(o.pid),
-        };
-      }).sort((a, b) => b.voters.length - a.voters.length || b.points - a.points),
+      options: this.options
+        .map((o, id) => {
+          const words = this.censored.has(id) ? [] : o.words || [];
+          return {
+            pid: o.pid,
+            words,
+            text: words.length ? joinWords(words.map((w) => w.text)) : null,
+            censored: this.censored.has(id),
+            voters: [...votes].filter(([, p]) => p === o.pid).map(([v]) => v),
+            audience: [...this.audVotes.values()].filter((x) => x === id).length,
+            points: res.points[o.pid] || 0,
+            mix: res.mix.includes(o.pid),
+          };
+        })
+        .sort((a, b) => b.voters.length - a.voters.length || b.points - a.points),
       suppliers: res.suppliers,
       sweep: res.sweep,
       forfeit: res.forfeit,
@@ -506,7 +676,11 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
       facts: {
         frage: d.question.text,
         finale: this.isFinal || undefined,
-        antworten: view.options.map((o) => ({ name: this.pname(o.pid), text: o.text, stimmen: o.voters.length })),
+        antworten: view.options.map((o) => ({
+          name: this.pname(o.pid),
+          text: o.text,
+          stimmen: o.voters.length,
+        })),
       },
       weight: res.sweep ? 0.9 : 0.6,
       stale: () => this.duelNo !== duel,
@@ -519,7 +693,12 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
     const last = this.round >= this.totalRounds;
     this.ctx.host({ screen: 'scores', key: `s${this.round}`, standings, last });
     const by = new Map(standings.map((r) => [r.pid, r]));
-    this.ctx.allPlayers((pid) => ({ screen: 'scores', key: `s${this.round}`, ...(by.get(pid) || {}), players: standings.length }));
+    this.ctx.allPlayers((pid) => ({
+      screen: 'scores',
+      key: `s${this.round}`,
+      ...(by.get(pid) || {}),
+      players: standings.length,
+    }));
     this.ctx.audience({ screen: 'wait', key: `s${this.round}` });
     this.after(SCORES_MS, () => this.nextRound());
     this.modStandings(this.round, this.totalRounds);
@@ -539,11 +718,22 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
 
   report() {
     // while writing: the icebreakers of the round; afterwards the question(s) on screen
-    const all = this.phase === 'write' ? this.ice.map((x) => x.item) : this.duels[this.duelNo] ? [this.duels[this.duelNo].question] : this.duels.map((x) => x.question);
+    const all =
+      this.phase === 'write'
+        ? this.ice.map((x) => x.item)
+        : this.duels[this.duelNo]
+          ? [this.duels[this.duelNo].question]
+          : this.duels.map((x) => x.question);
     if (!all.length) return null;
     const lines = all.filter((p) => !p.setCustom);
     if (!lines.length) return { set: all[0].setTitle, custom: true, lines: [] };
-    return { set: lines[0].setTitle, lines: lines.map((p, i): [string, string] => [lines.length > 1 ? `Frage ${i + 1}` : 'Frage', p.text]) as ContentReport['lines'] };
+    return {
+      set: lines[0].setTitle,
+      lines: lines.map((p, i): [string, string] => [
+        lines.length > 1 ? `Frage ${i + 1}` : 'Frage',
+        p.text,
+      ]) as ContentReport['lines'],
+    };
   }
 
   onJoin() {
@@ -552,9 +742,18 @@ class Salad extends RoundGame<SaladTypes, SaladSettings> {
   }
 
   onLeave() {
-    if (this.phase === 'write' && this.ctx.onlineParticipants().every((p) => !this.iceTodo(p).length)) this.after(900, () => this.startBuild());
-    if (this.phase === 'build' && this.ctx.onlineParticipants().every((p) => !this.todo(p).length)) this.after(900, () => this.startVotes());
-    if (this.phase === 'vote' && this.voters().every((p) => !this.ctx.isOnline(p) || this.votes.has(p))) this.after(800, () => this.result());
+    if (
+      this.phase === 'write' &&
+      this.ctx.onlineParticipants().every((p) => !this.iceTodo(p).length)
+    )
+      this.after(900, () => this.startBuild());
+    if (this.phase === 'build' && this.ctx.onlineParticipants().every((p) => !this.todo(p).length))
+      this.after(900, () => this.startVotes());
+    if (
+      this.phase === 'vote' &&
+      this.voters().every((p) => !this.ctx.isOnline(p) || this.votes.has(p))
+    )
+      this.after(800, () => this.result());
   }
 }
 
@@ -562,7 +761,11 @@ const salad: GameDef<SaladSettings, SaladTypes> = {
   id: 'salad',
   order: 170,
   demo: { rounds: 1, writeTime: 30, buildTime: 45, voteTime: 10, finalRound: false },
-  moderator: { talk: 0.5, about: 'Wortsalat: Die Spieler beantworten Eisbrecher-Fragen, die Sätze werden in Wort-Schnipsel zerlegt; aus den Schnipseln der anderen bauen alle Antworten auf neue Fragen, je zwei Antworten treten gegeneinander an und alle stimmen ab.' },
+  moderator: {
+    talk: 0.5,
+    about:
+      'Wortsalat: Die Spieler beantworten Eisbrecher-Fragen, die Sätze werden in Wort-Schnipsel zerlegt; aus den Schnipseln der anderen bauen alle Antworten auf neue Fragen, je zwei Antworten treten gegeneinander an und alle stimmen ab.',
+  },
   contentDirs: (config) => [QUESTIONS_DIR, config.saladDir],
   icon: '🥗',
   minPlayers: 3,

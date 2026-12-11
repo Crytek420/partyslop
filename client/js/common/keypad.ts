@@ -20,7 +20,16 @@ export interface NumberPad {
 }
 
 /** Big pixel number keypad for phones. */
-export function numberPad({ unit = '', sendLabel = 'OK', onSubmit, maxLen = 14, allowNeg = true, allowDec = true, grouping = true, vibrate = () => {} }: NumberPadOptions): NumberPad {
+export function numberPad({
+  unit = '',
+  sendLabel = 'OK',
+  onSubmit,
+  maxLen = 14,
+  allowNeg = true,
+  allowDec = true,
+  grouping = true,
+  vibrate = () => {},
+}: NumberPadOptions): NumberPad {
   let input = '';
   let negative = false;
   const valEl = h('span.val');
@@ -36,7 +45,7 @@ export function numberPad({ unit = '', sendLabel = 'OK', onSubmit, maxLen = 14, 
   const pretty = () => {
     if (!input) return '';
     const [int, dec] = input.split(',');
-    const intFmt = grouping ? fmt(Number(int || '0')) : (int || '0');
+    const intFmt = grouping ? fmt(Number(int || '0')) : int || '0';
     return `${negative ? '−' : ''}${intFmt}${dec !== undefined ? `,${dec}` : ''}`;
   };
   const press = (k: string) => {
@@ -53,20 +62,51 @@ export function numberPad({ unit = '', sendLabel = 'OK', onSubmit, maxLen = 14, 
   function draw() {
     valEl.textContent = pretty();
     clear(keypad);
-    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', allowNeg ? '±' : '', '0', allowDec ? ',' : '⌫'];
+    const keys = [
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '7',
+      '8',
+      '9',
+      allowNeg ? '±' : '',
+      '0',
+      allowDec ? ',' : '⌫',
+    ];
     for (const k of keys) {
       if (!k) {
         keypad.append(h('div'));
         continue;
       }
-      keypad.append(h(`button.btn${k === '±' || k === ',' || k === '⌫' ? '.fn' : ''}`, { onclick: () => press(k) }, k));
+      keypad.append(
+        h(
+          `button.btn${k === '±' || k === ',' || k === '⌫' ? '.fn' : ''}`,
+          { onclick: () => press(k) },
+          k,
+        ),
+      );
     }
-    if (allowDec) keypad.append(h('button.btn.fn', { onclick: () => press('⌫'), style: { gridColumn: '1 / 2' } }, '⌫'));
-    keypad.append(h('button.btn.send', {
-      onclick: () => { const v = value(); if (v !== null) onSubmit(v); },
-      disabled: value() === null,
-      style: { gridColumn: allowDec ? '2 / 4' : '1 / 4' },
-    }, sendLabel));
+    if (allowDec)
+      keypad.append(
+        h('button.btn.fn', { onclick: () => press('⌫'), style: { gridColumn: '1 / 2' } }, '⌫'),
+      );
+    keypad.append(
+      h(
+        'button.btn.send',
+        {
+          onclick: () => {
+            const v = value();
+            if (v !== null) onSubmit(v);
+          },
+          disabled: value() === null,
+          style: { gridColumn: allowDec ? '2 / 4' : '1 / 4' },
+        },
+        sendLabel,
+      ),
+    );
   }
   draw();
   return {

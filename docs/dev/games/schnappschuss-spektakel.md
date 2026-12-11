@@ -9,19 +9,19 @@ on the phones). `pausable: false`, `needs: ['motion']`.
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/snapshot.ts`](../../../shared/games/snapshot.ts) | **the world**: sizes, `buildMap(seed)`, `heightAt`, movement `step()`, line of sight, `photo()`, scoring, pickups, contract (`TickRow`, `PhotoInfo` …) – shared by server, TV and phones |
-| [`server/games/snapshot/index.ts`](../../../server/games/snapshot/index.ts) | `Snapshot`: the simulation loop, pickups, items, photos, slideshow |
-| [`server/games/snapshot/grenade.ts`](../../../server/games/snapshot/grenade.ts) | grenade ballistics (Worms-like arcs, bounces off ground, walls, roofs, trunks) |
-| [`shared/controller.ts`](../../../shared/controller.ts) + [`client/js/common/controller/`](../../../client/js/common/controller/) | the game pad: `<pp-joystick>`, `<pp-button>`, `<pp-tilt>`, `PadState` |
-| [`client/games/snapshot/scene.ts`](../../../client/games/snapshot/scene.ts) | TV: the map from above (PixiJS, 960×640 = 8 px/m, scaled up pixelated) |
-| [`client/games/snapshot/ground.ts`](../../../client/games/snapshot/ground.ts) | the ground texture (heights, hill shading, contours, paths, water, gardens, shadows) – TV map and 3D terrain |
-| [`client/games/snapshot/world3d.ts`](../../../client/games/snapshot/world3d.ts) | the 3D forest (PixiJS 3D) |
-| [`client/games/snapshot/phone3d.ts`](../../../client/games/snapshot/phone3d.ts) | phone view: behind the own avatar, first person while zooming; predicts the own player |
-| [`client/games/snapshot/photo3d.ts`](../../../client/games/snapshot/photo3d.ts) | renders a photo from the photographer's camera (offscreen 448×252) for the slideshow |
-| [`client/games/snapshot/icons.ts`](../../../client/games/snapshot/icons.ts) | 12×12 pixel icons of the pickups |
-| [`client/games/snapshot/dev3d.ts`](../../../client/games/snapshot/dev3d.ts) | dev scenes for `scripts/scene3d.ts` (not used by the game) |
+| File                                                                                                                              |                                                                                                                                                                                          |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/snapshot.ts`](../../../shared/games/snapshot.ts)                                                                   | **the world**: sizes, `buildMap(seed)`, `heightAt`, movement `step()`, line of sight, `photo()`, scoring, pickups, contract (`TickRow`, `PhotoInfo` …) – shared by server, TV and phones |
+| [`server/games/snapshot/index.ts`](../../../server/games/snapshot/index.ts)                                                       | `Snapshot`: the simulation loop, pickups, items, photos, slideshow                                                                                                                       |
+| [`server/games/snapshot/grenade.ts`](../../../server/games/snapshot/grenade.ts)                                                   | grenade ballistics (Worms-like arcs, bounces off ground, walls, roofs, trunks)                                                                                                           |
+| [`shared/controller.ts`](../../../shared/controller.ts) + [`client/js/common/controller/`](../../../client/js/common/controller/) | the game pad: `<pp-joystick>`, `<pp-button>`, `<pp-tilt>`, `PadState`                                                                                                                    |
+| [`client/games/snapshot/scene.ts`](../../../client/games/snapshot/scene.ts)                                                       | TV: the map from above (PixiJS, 960×640 = 8 px/m, scaled up pixelated)                                                                                                                   |
+| [`client/games/snapshot/ground.ts`](../../../client/games/snapshot/ground.ts)                                                     | the ground texture (heights, hill shading, contours, paths, water, gardens, shadows) – TV map and 3D terrain                                                                             |
+| [`client/games/snapshot/world3d.ts`](../../../client/games/snapshot/world3d.ts)                                                   | the 3D forest (PixiJS 3D)                                                                                                                                                                |
+| [`client/games/snapshot/phone3d.ts`](../../../client/games/snapshot/phone3d.ts)                                                   | phone view: behind the own avatar, first person while zooming; predicts the own player                                                                                                   |
+| [`client/games/snapshot/photo3d.ts`](../../../client/games/snapshot/photo3d.ts)                                                   | renders a photo from the photographer's camera (offscreen 448×252) for the slideshow                                                                                                     |
+| [`client/games/snapshot/icons.ts`](../../../client/games/snapshot/icons.ts)                                                       | 12×12 pixel icons of the pickups                                                                                                                                                         |
+| [`client/games/snapshot/dev3d.ts`](../../../client/games/snapshot/dev3d.ts)                                                       | dev scenes for `scripts/scene3d.ts` (not used by the game)                                                                                                                               |
 
 ## A deterministic world
 

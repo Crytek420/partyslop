@@ -13,19 +13,29 @@ type View = QuipPlayerView | QuipAudienceView;
 /** The view data of one screen. */
 type V<S extends View['screen']> = Extract<View, { screen: S }>;
 
-
 useCss('/games/quip/quip.css');
 
 const LETTERS = 'ABCDEFGHIJKLMNOP';
 
 /** Phone of "Pointen Duell" (also used by the audience). */
 export function mount(root: HTMLElement, api: Api) {
-  return screenRouter<View, Api, Ev>(root, api, { intro, write, vote, result, scores }, { fallback: (r) => playerMessage(r, api.t(api.audience ? 'quip.player.audienceWait' : 'common.wait')) });
+  return screenRouter<View, Api, Ev>(
+    root,
+    api,
+    { intro, write, vote, result, scores },
+    {
+      fallback: (r) =>
+        playerMessage(r, api.t(api.audience ? 'quip.player.audienceWait' : 'common.wait')),
+    },
+  );
 }
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { game: 'quip', rules: [1, 2, 3].map((n) => t(`quip.intro.rule${n}`)) });
+  return playerIntro(root, api, {
+    game: 'quip',
+    rules: [1, 2, 3].map((n) => t(`quip.intro.rule${n}`)),
+  });
 }
 
 function write(root: HTMLElement, d: V<'write'>, api: Api) {
@@ -37,19 +47,33 @@ function write(root: HTMLElement, d: V<'write'>, api: Api) {
   let shown: number | 'done' | null = null;
   const draw = (x: V<'write'>) => {
     bar.set(x.endsAt);
-    clear(top).append(h('span', x.final ? t('quip.final') : t('common.round', { n: x.round, total: x.rounds })),
-      x.current ? h('span', t('quip.player.promptOf', { n: x.answered + 1, total: x.count })) : h('span'));
+    clear(top).append(
+      h('span', x.final ? t('quip.final') : t('common.round', { n: x.round, total: x.rounds })),
+      x.current
+        ? h('span', t('quip.player.promptOf', { n: x.answered + 1, total: x.count }))
+        : h('span'),
+    );
     api.attention(x.current ? { key: x.key, endsAt: x.endsAt } : null);
     const sig = x.current ? x.current.i : 'done';
     if (sig === shown) return;
     shown = sig;
     clear(body);
     if (!x.current) {
-      body.append(h('div.p-center', h('div.qp-big', '✔'), h('div.muted.blink', t('quip.player.allDone'))));
+      body.append(
+        h('div.p-center', h('div.qp-big', '✔'), h('div.muted.blink', t('quip.player.allDone'))),
+      );
       return;
     }
     const i = x.current.i;
-    const entry = textEntry({ placeholder: t('quip.player.placeholder'), max: x.max, multiline: true, sendLabel: t('quip.player.send'), vibrate, deadline: x.endsAt, onSubmit: (text) => api.send({ a: 'answer', i, text }) });
+    const entry = textEntry({
+      placeholder: t('quip.player.placeholder'),
+      max: x.max,
+      multiline: true,
+      sendLabel: t('quip.player.send'),
+      vibrate,
+      deadline: x.endsAt,
+      onSubmit: (text) => api.send({ a: 'answer', i, text }),
+    });
     body.append(promptEl(x.current.prompt, null, 'qpp-prompt'), entry.el);
     entry.focus();
   };
@@ -77,15 +101,34 @@ function vote(root: HTMLElement, d: V<'vote'>, api: Api) {
     list.append(h('div.lbl', t(x.final ? 'quip.player.pickFinal' : 'quip.player.pick')));
     x.options.forEach((o, i) => {
       if (o.text == null && !o.censored) return;
-      list.append(h(`button.card.choice${mine === o.id ? '.on' : ''}`, {
-        disabled: o.censored || x.mine === i || mine != null,
-        onclick: () => { mine = o.id; vibrate(20); api.send({ a: 'vote', id: o.id }); draw(x); },
-      }, h('span.ck', LETTERS[i]), h('span.grow', o.censored ? t('quip.censored') : o.text), x.mine === i ? h('span.chip', t('quip.player.mine')) : null));
+      list.append(
+        h(
+          `button.card.choice${mine === o.id ? '.on' : ''}`,
+          {
+            disabled: o.censored || x.mine === i || mine != null,
+            onclick: () => {
+              mine = o.id;
+              vibrate(20);
+              api.send({ a: 'vote', id: o.id });
+              draw(x);
+            },
+          },
+          h('span.ck', LETTERS[i]),
+          h('span.grow', o.censored ? t('quip.censored') : o.text),
+          x.mine === i ? h('span.chip', t('quip.player.mine')) : null,
+        ),
+      );
     });
     status.textContent = mine != null ? t('quip.player.voted') : '';
   };
   draw(d);
-  return { update: draw, onEvent(e: Ev) { if (e.e === 'voted') mine = e.id; }, destroy: () => bar.stop() };
+  return {
+    update: draw,
+    onEvent(e: Ev) {
+      if (e.e === 'voted') mine = e.id;
+    },
+    destroy: () => bar.stop(),
+  };
 }
 
 function result(root: HTMLElement, d: V<'result'>, api: Api) {
@@ -94,18 +137,28 @@ function result(root: HTMLElement, d: V<'result'>, api: Api) {
   const mine = 'mine' in d ? d.mine : null;
   if (mine) vibrate([50, 30, 50]);
   const best = d.options[0];
-  root.append(h('div.p-center.qpp',
-    mine != null && !api.audience ? h(`div.qp-points.pop-in${mine ? '' : '.zero'}`, `+${mine}`) : null,
-    promptEl(d.prompt, best?.text || null, 'qpp-prompt'),
-    d.sweep ? h('div.qp-big', t('quip.pointe')) : null));
+  root.append(
+    h(
+      'div.p-center.qpp',
+      mine != null && !api.audience
+        ? h(`div.qp-points.pop-in${mine ? '' : '.zero'}`, `+${mine}`)
+        : null,
+      promptEl(d.prompt, best?.text || null, 'qpp-prompt'),
+      d.sweep ? h('div.qp-big', t('quip.pointe')) : null,
+    ),
+  );
   return {};
 }
 
 function scores(root: HTMLElement, d: V<'scores'>, api: Api) {
   const { t } = api;
-  root.append(h('div.p-center',
-    d.rank ? h('div.qp-big', t('quiz.player.rank', { rank: d.rank, total: d.players })) : null,
-    h('div.title', t('quiz.player.total', { n: d.score ?? 0 })),
-    h('div.muted.blink', t('common.wait'))));
+  root.append(
+    h(
+      'div.p-center',
+      d.rank ? h('div.qp-big', t('quiz.player.rank', { rank: d.rank, total: d.players })) : null,
+      h('div.title', t('quiz.player.total', { n: d.score ?? 0 })),
+      h('div.muted.blink', t('common.wait')),
+    ),
+  );
   return {};
 }

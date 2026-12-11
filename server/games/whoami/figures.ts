@@ -56,67 +56,88 @@ export function parseFigureFile(text: string, fallbackTitle = 'Figuren'): Figure
   let cur: Figure | null = null as Figure | null;
   const close = () => {
     if (!cur) return;
-    if (cur.hints.length < 2) errors.push({ line: cur.line, msg: `"${cur.name}": mindestens 2 Hinweise nötig` });
+    if (cur.hints.length < 2)
+      errors.push({ line: cur.line, msg: `"${cur.name}": mindestens 2 Hinweise nötig` });
     else figures.push(cur);
     cur = null;
   };
-  String(text).replace(/^﻿/, '').split(/\r?\n/).forEach((raw, i) => {
-    const line = raw.trim();
-    if (!line || line.startsWith('#')) return;
-    let m = line.match(/^@([\wäöü]+)\s*:\s*(.*)$/i);
-    if (m && !cur) {
-      meta[m[1].toLowerCase()] = m[2].trim();
-      return;
-    }
-    if (line.startsWith('=')) {
-      close();
-      const name = line.slice(1).trim();
-      if (!name) errors.push({ line: i + 1, msg: 'Name fehlt' });
-      else cur = { name, aliases: [], hints: [], wiki: null, image: null, crop: null, surname: true, line: i + 1 };
-      return;
-    }
-    if (!cur) {
-      errors.push({ line: i + 1, msg: 'Zeile gehört zu keiner Figur (fehlt "= Name"?)' });
-      return;
-    }
-    if (line.startsWith('-')) {
-      const hint = line.slice(1).trim();
-      if (hint) cur.hints.push(hint);
-      return;
-    }
-    m = line.match(/^([\wäöü]+)\s*:\s*(.*)$/i);
-    if (!m) {
-      errors.push({ line: i + 1, msg: `Unbekannte Zeile bei "${cur.name}"` });
-      return;
-    }
-    const [, key, value] = m;
-    switch (key.toLowerCase()) {
-      case 'auch':
-      case 'alias':
-        cur.aliases.push(...value.split(',').map((s) => s.trim()).filter(Boolean));
-        break;
-      case 'wiki':
-        cur.wiki = value;
-        break;
-      case 'bild':
-      case 'image':
-        if (/^(keins|kein|none|-)$/i.test(value)) cur.noImage = true;
-        else cur.image = value;
-        break;
-      case 'ausschnitt':
-      case 'crop': {
-        const n = value.split(/[\s,;]+/).map(Number);
-        if (n.length === 3 && n.every((x) => Number.isFinite(x) && x >= 0 && x <= 1)) cur.crop = n;
-        else errors.push({ line: i + 1, msg: 'ausschnitt: drei Zahlen zwischen 0 und 1 erwartet' });
-        break;
+  String(text)
+    .replace(/^﻿/, '')
+    .split(/\r?\n/)
+    .forEach((raw, i) => {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) return;
+      let m = line.match(/^@([\wäöü]+)\s*:\s*(.*)$/i);
+      if (m && !cur) {
+        meta[m[1].toLowerCase()] = m[2].trim();
+        return;
       }
-      case 'nachname':
-        cur.surname = !/^(nein|no|false|0)$/i.test(value);
-        break;
-      default:
-        errors.push({ line: i + 1, msg: `Unbekanntes Feld "${key}"` });
-    }
-  });
+      if (line.startsWith('=')) {
+        close();
+        const name = line.slice(1).trim();
+        if (!name) errors.push({ line: i + 1, msg: 'Name fehlt' });
+        else
+          cur = {
+            name,
+            aliases: [],
+            hints: [],
+            wiki: null,
+            image: null,
+            crop: null,
+            surname: true,
+            line: i + 1,
+          };
+        return;
+      }
+      if (!cur) {
+        errors.push({ line: i + 1, msg: 'Zeile gehört zu keiner Figur (fehlt "= Name"?)' });
+        return;
+      }
+      if (line.startsWith('-')) {
+        const hint = line.slice(1).trim();
+        if (hint) cur.hints.push(hint);
+        return;
+      }
+      m = line.match(/^([\wäöü]+)\s*:\s*(.*)$/i);
+      if (!m) {
+        errors.push({ line: i + 1, msg: `Unbekannte Zeile bei "${cur.name}"` });
+        return;
+      }
+      const [, key, value] = m;
+      switch (key.toLowerCase()) {
+        case 'auch':
+        case 'alias':
+          cur.aliases.push(
+            ...value
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean),
+          );
+          break;
+        case 'wiki':
+          cur.wiki = value;
+          break;
+        case 'bild':
+        case 'image':
+          if (/^(keins|kein|none|-)$/i.test(value)) cur.noImage = true;
+          else cur.image = value;
+          break;
+        case 'ausschnitt':
+        case 'crop': {
+          const n = value.split(/[\s,;]+/).map(Number);
+          if (n.length === 3 && n.every((x) => Number.isFinite(x) && x >= 0 && x <= 1))
+            cur.crop = n;
+          else
+            errors.push({ line: i + 1, msg: 'ausschnitt: drei Zahlen zwischen 0 und 1 erwartet' });
+          break;
+        }
+        case 'nachname':
+          cur.surname = !/^(nein|no|false|0)$/i.test(value);
+          break;
+        default:
+          errors.push({ line: i + 1, msg: `Unbekanntes Feld "${key}"` });
+      }
+    });
   close();
   return {
     title: meta.titel || meta.title || fallbackTitle,
@@ -129,19 +150,25 @@ export function parseFigureFile(text: string, fallbackTitle = 'Figuren'): Figure
   };
 }
 
-export const figureKey = (f: Pick<Figure, 'name'>) => crypto.createHash('sha1').update(f.name).digest('hex').slice(0, 12);
+export const figureKey = (f: Pick<Figure, 'name'>) =>
+  crypto.createHash('sha1').update(f.name).digest('hex').slice(0, 12);
 
-export const loadFigureSets = (builtinDir: string, customDir: string | null) => loadTextSets(builtinDir, customDir, parseFigureFile, {
-  field: 'figures',
-  tag: 'whoami',
-  onItem: (f: Figure, file: string) => {
-    f.key = figureKey(f);
-    f.dir = path.dirname(file);
-  },
-});
+export const loadFigureSets = (builtinDir: string, customDir: string | null) =>
+  loadTextSets(builtinDir, customDir, parseFigureFile, {
+    field: 'figures',
+    tag: 'whoami',
+    onItem: (f: Figure, file: string) => {
+      f.key = figureKey(f);
+      f.dir = path.dirname(file);
+    },
+  });
 
 /** Picks `count` figures, preferring ones that were not played recently. */
-export const pickFigures = (sets: FigureFile[], count: number, recent: string[] | ContentTrack = []) => pickFresh<Figure>(sets, count, recent, { field: 'figures', key: figureKey });
+export const pickFigures = (
+  sets: FigureFile[],
+  count: number,
+  recent: string[] | ContentTrack = [],
+) => pickFresh<Figure>(sets, count, recent, { field: 'figures', key: figureKey });
 
 // --------------------------------------------------------------- answers
 
@@ -177,7 +204,12 @@ export function matchesFigure(guess: unknown, fig: AnswerOf): boolean {
     if (similarity(g, v) >= threshold) return true;
     // "angela dorothea merkel" for "angela merkel": every word of the answer is in the guess
     const vw = words(v);
-    if (vw.length >= 2 && gw.length <= vw.length + 2 && vw.every((w) => gw.some((x) => similarity(x, w) >= (w.length <= 4 ? 1 : 0.8)))) return true;
+    if (
+      vw.length >= 2 &&
+      gw.length <= vw.length + 2 &&
+      vw.every((w) => gw.some((x) => similarity(x, w) >= (w.length <= 4 ? 1 : 0.8)))
+    )
+      return true;
   }
   return false;
 }

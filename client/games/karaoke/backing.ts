@@ -92,10 +92,16 @@ export class Backing {
   async prepare() {
     const a = this.el;
     if (!a) return;
-    if (a.readyState < 1) await new Promise((r) => { a.addEventListener('loadedmetadata', r, { once: true }); a.addEventListener('error', r, { once: true }); });
+    if (a.readyState < 1)
+      await new Promise((r) => {
+        a.addEventListener('loadedmetadata', r, { once: true });
+        a.addEventListener('error', r, { once: true });
+      });
     try {
       a.currentTime = this.song.from / 1000;
-    } catch { /* not seekable yet */ }
+    } catch {
+      /* not seekable yet */
+    }
   }
 
   /** Starts the music so that `song.from` plays at server time `startAt`. */
@@ -111,9 +117,17 @@ export class Backing {
         // late (slow loading): jump to where the song should be
         const late = serverNow() - startAt;
         if (late > 150) a.currentTime = (this.song.from + late) / 1000;
-        a.play().then(() => { this.started = true; }).catch((e) => {
-          if ((e as Error)?.name === 'NotAllowedError') this.onBlocked?.(() => { audio.unlock(); a.play().catch(() => {}); });
-        });
+        a.play()
+          .then(() => {
+            this.started = true;
+          })
+          .catch((e) => {
+            if ((e as Error)?.name === 'NotAllowedError')
+              this.onBlocked?.(() => {
+                audio.unlock();
+                a.play().catch(() => {});
+              });
+          });
       };
       this.timer = setTimeout(go, Math.max(0, wait));
       return;
@@ -132,17 +146,35 @@ export class Backing {
     const t0 = c.currentTime + Math.max(0, (startAt - serverNow()) / 1000);
     const at = (ms: number) => t0 + (ms - this.song.from) / 1000;
     const guide = 0.09 * (1 - this.vocals * 0.6);
-    const notes = this.parts.flat().flatMap((l) => l.n).filter((n) => n.t >= this.song.from);
+    const notes = this.parts
+      .flat()
+      .flatMap((l) => l.n)
+      .filter((n) => n.t >= this.song.from);
     const seen = new Set<number>();
     for (const n of notes) {
       const t = at(n.t);
       if (t < c.currentTime) continue;
       const dur = Math.max(0.08, n.d / 1000);
-      audio.tone({ freq: midiToHz(n.p + 12), t, dur, wave: 'triangle', vol: guide, bus: out, vibrato: dur > 0.4 });
+      audio.tone({
+        freq: midiToHz(n.p + 12),
+        t,
+        dur,
+        wave: 'triangle',
+        vol: guide,
+        bus: out,
+        vibrato: dur > 0.4,
+      });
       // one bass note per onset (duets: not twice)
       if (seen.has(n.t)) continue;
       seen.add(n.t);
-      audio.tone({ freq: midiToHz(36 + (((n.p % 12) + 12) % 12)), t, dur: Math.min(dur, 0.35), wave: audio.pulse25, vol: 0.07, bus: out });
+      audio.tone({
+        freq: midiToHz(36 + (((n.p % 12) + 12) % 12)),
+        t,
+        dur: Math.min(dur, 0.35),
+        wave: audio.pulse25,
+        vol: 0.07,
+        bus: out,
+      });
     }
     // a soft count-in on the lead-in
     const first = notes[0]?.t ?? this.song.from;
@@ -170,7 +202,10 @@ export class Backing {
     }
     if (this.el) {
       const a = this.el;
-      setTimeout(() => { a.pause(); a.remove(); }, 800);
+      setTimeout(() => {
+        a.pause();
+        a.remove();
+      }, 800);
     }
   }
 }

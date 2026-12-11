@@ -34,13 +34,24 @@ export function suitUrl(suit: string, color = suit === 'H' || suit === 'D' ? RED
   c.height = 7;
   const ctx = c.getContext('2d')!;
   ctx.fillStyle = color;
-  (SUIT_PIX[suit] || SUIT_PIX.J).forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '#') ctx.fillRect(x, y, 1, 1); }));
+  (SUIT_PIX[suit] || SUIT_PIX.J).forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      if (ch === '#') ctx.fillRect(x, y, 1, 1);
+    }),
+  );
   const url = c.toDataURL();
   suitCache.set(key, url);
   return url;
 }
 
-export const suitImg = (suit: string, size = 16, cls = '') => h(`img.px.suit${cls ? `.${cls}` : ''}`, { src: suitUrl(suit), width: size, height: size, alt: SUIT_NAME[suit] || suit, draggable: 'false' });
+export const suitImg = (suit: string, size = 16, cls = '') =>
+  h(`img.px.suit${cls ? `.${cls}` : ''}`, {
+    src: suitUrl(suit),
+    width: size,
+    height: size,
+    alt: SUIT_NAME[suit] || suit,
+    draggable: 'false',
+  });
 
 /**
  * One card. Options: faceDown, cls (extra classes, e.g. 'selected'), w (CSS width), onclick.
@@ -55,15 +66,21 @@ export interface CardOptions {
   title?: string;
 }
 
-export function cardEl(card: Card | null, { faceDown = false, cls = '', w = null, onclick = null, title = '' }: CardOptions = {}): HTMLDivElement {
+export function cardEl(
+  card: Card | null,
+  { faceDown = false, cls = '', w = null, onclick = null, title = '' }: CardOptions = {},
+): HTMLDivElement {
   const style: Record<string, string> = w ? { '--cw': w } : {};
   if (faceDown || !card) return h(`div.pcard.back${cls ? `.${cls}` : ''}`, { style, onclick });
   const s = suitOf(card);
   const label = rankLabel(card);
-  return h(`div.pcard${isRed(card) ? '.red' : ''}${cls ? `.${cls}` : ''}`, { style, onclick, title, 'data-card': card },
+  return h(
+    `div.pcard${isRed(card) ? '.red' : ''}${cls ? `.${cls}` : ''}`,
+    { style, onclick, title, 'data-card': card },
     h('div.pc-corner', h('span', label), suitImg(s, 10)),
     h('img.px.pc-suit', { src: suitUrl(s), alt: '', draggable: 'false' }),
-    h('div.pc-corner.bottom', h('span', label), suitImg(s, 10)));
+    h('div.pc-corner.bottom', h('span', label), suitImg(s, 10)),
+  );
 }
 
 /**
@@ -79,20 +96,35 @@ export interface HandOptions {
   cls?: string;
 }
 
-export function handEl(cards: Card[], { selected = new Set(), dim = new Set(), onTap = null, w = null, cls = '' }: HandOptions = {}): HTMLDivElement {
-  const el = h(`div.phand${cls ? `.${cls}` : ''}`, { style: { '--n': String(cards.length), ...(w ? { '--cw': w } : {}) } });
+export function handEl(
+  cards: Card[],
+  { selected = new Set(), dim = new Set(), onTap = null, w = null, cls = '' }: HandOptions = {},
+): HTMLDivElement {
+  const el = h(`div.phand${cls ? `.${cls}` : ''}`, {
+    style: { '--n': String(cards.length), ...(w ? { '--cw': w } : {}) },
+  });
   for (const c of cards) {
     // cards that are being dragged (or were just dropped and wait for the server) stay hidden
-    const k = [selected.has(c) ? 'selected' : '', dim.has(c) ? 'dim' : '', lifted.has(c) ? 'lifted' : ''].filter(Boolean).join('.');
+    const k = [
+      selected.has(c) ? 'selected' : '',
+      dim.has(c) ? 'dim' : '',
+      lifted.has(c) ? 'lifted' : '',
+    ]
+      .filter(Boolean)
+      .join('.');
     el.append(cardEl(c, { cls: k, onclick: onTap ? () => onTap(c) : null }));
   }
   return el;
 }
 
 /** A face-down pile with a count. */
-export function pileEl(count: number, { label = null, w = null }: { label?: string | null; w?: string | null } = {}): HTMLDivElement {
+export function pileEl(
+  count: number,
+  { label = null, w = null }: { label?: string | null; w?: string | null } = {},
+): HTMLDivElement {
   const el = h('div.ppile', { style: w ? { '--cw': w } : {} });
-  for (let i = 0; i < Math.min(4, Math.ceil(count / 6)); i++) el.append(cardEl(null, { faceDown: true, cls: 'stacked' }));
+  for (let i = 0; i < Math.min(4, Math.ceil(count / 6)); i++)
+    el.append(cardEl(null, { faceDown: true, cls: 'stacked' }));
   if (!count) el.append(h('div.pcard.empty'));
   el.append(h('div.ppile-n', label ?? String(count)));
   return el;
@@ -188,7 +220,14 @@ interface Press {
  * update, the controller is created once per screen on a stable root; call refresh() after redraws.
  */
 export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
-  const { from = '.phand .pcard[data-card]', canDrag = () => true, group = (c: Card) => [c], accepts, onDrop, vibrate = () => {} } = opts;
+  const {
+    from = '.phand .pcard[data-card]',
+    canDrag = () => true,
+    group = (c: Card) => [c],
+    accepts,
+    onDrop,
+    vibrate = () => {},
+  } = opts;
   let press: Press | null = null;
   let noClickUntil = 0;
   let pendingTimer: ReturnType<typeof setTimeout> | undefined;
@@ -202,8 +241,14 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
   /** The innermost zone under the card's center that takes the cards. */
   function zoneAt(d: Dragging): [HTMLElement | null, DropVerdict] {
     const [x, y] = topLeft(d);
-    let el = document.elementFromPoint(x + d.w / 2, y + d.hgt / 2)?.closest<HTMLElement>('[data-drop]') ?? null;
-    for (; el && root.contains(el); el = el.parentElement?.closest<HTMLElement>('[data-drop]') ?? null) {
+    let el =
+      document.elementFromPoint(x + d.w / 2, y + d.hgt / 2)?.closest<HTMLElement>('[data-drop]') ??
+      null;
+    for (
+      ;
+      el && root.contains(el);
+      el = el.parentElement?.closest<HTMLElement>('[data-drop]') ?? null
+    ) {
       const v = accepts(el.dataset.drop!, d.cards);
       if (v) return [el, v];
     }
@@ -220,9 +265,13 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
       const v = accepts(z.dataset.drop!, d.cards);
       z.classList.toggle('drop-ok', v === true);
       z.classList.toggle('drop-warn', v === 'warn');
-      z.classList.toggle('drop-hover', z === d.zone || (!!d.zone && z.dataset.drop === d.zone.dataset.drop));
+      z.classList.toggle(
+        'drop-hover',
+        z === d.zone || (!!d.zone && z.dataset.drop === d.zone.dataset.drop),
+      );
     }
-    for (const c of root.querySelectorAll<HTMLElement>(from)) c.classList.toggle('lifted', lifted.has(c.dataset.card!));
+    for (const c of root.querySelectorAll<HTMLElement>(from))
+      c.classList.toggle('lifted', lifted.has(c.dataset.card!));
   }
 
   function start() {
@@ -231,10 +280,23 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
     const cards = [p.card, ...group(p.card).filter((c) => c !== p.card)];
     const r = p.el.getBoundingClientRect();
     const w = `${p.el.offsetWidth}px`;
-    const ghost = h('div.pdrag', { style: { '--cw': w } }, cards.map((c, i) => cardEl(c, { cls: i ? 'pdrag-more' : '', w })));
+    const ghost = h(
+      'div.pdrag',
+      { style: { '--cw': w } },
+      cards.map((c, i) => cardEl(c, { cls: i ? 'pdrag-more' : '', w })),
+    );
     p.drag = {
-      cards, ghost, gx: p.x0 - r.left, gy: p.y0 - r.top + (p.touch ? LIFT_PX : 0), w: r.width, hgt: r.height,
-      x: p.x0, y: p.y0, tilt: 0, zone: null, verdict: false,
+      cards,
+      ghost,
+      gx: p.x0 - r.left,
+      gy: p.y0 - r.top + (p.touch ? LIFT_PX : 0),
+      w: r.width,
+      hgt: r.height,
+      x: p.x0,
+      y: p.y0,
+      tilt: 0,
+      zone: null,
+      verdict: false,
     };
     clearTimeout(pendingTimer);
     lifted.clear();
@@ -265,7 +327,8 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
   function settle(ghost: HTMLElement, to: DOMRect | null, fade: boolean) {
     ghost.classList.add('settle');
     if (to) {
-      const s = to.width / ((ghost.firstElementChild as HTMLElement | null)?.offsetWidth || to.width);
+      const s =
+        to.width / ((ghost.firstElementChild as HTMLElement | null)?.offsetWidth || to.width);
       ghost.style.transform = `translate(${to.left}px, ${to.top}px) scale(${s.toFixed(3)})`;
     }
     if (fade || !to) ghost.style.opacity = '0';
@@ -290,14 +353,28 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
       // land on the zone's first card (e.g. the attack card that gets beaten), else its center
       const card = zone.matches('.pcard') ? zone : zone.querySelector('.pcard');
       const zr = (card ?? zone).getBoundingClientRect();
-      settle(d.ghost, card
-        ? new DOMRect(zr.left + zr.width * 0.15, zr.top + zr.height * 0.15, zr.width, zr.height)
-        : new DOMRect(zr.left + (zr.width - d.w) / 2, zr.top + (zr.height - d.hgt) / 2, d.w, d.hgt), true);
+      settle(
+        d.ghost,
+        card
+          ? new DOMRect(zr.left + zr.width * 0.15, zr.top + zr.height * 0.15, zr.width, zr.height)
+          : new DOMRect(
+              zr.left + (zr.width - d.w) / 2,
+              zr.top + (zr.height - d.hgt) / 2,
+              d.w,
+              d.hgt,
+            ),
+        true,
+      );
       vibrate(15);
-      pendingTimer = setTimeout(() => { lifted.clear(); mark(); }, PENDING_MS);
+      pendingTimer = setTimeout(() => {
+        lifted.clear();
+        mark();
+      }, PENDING_MS);
     } else {
       for (const c of d.cards) lifted.delete(c);
-      const back = [...root.querySelectorAll<HTMLElement>(from)].find((c) => c.dataset.card === p.card);
+      const back = [...root.querySelectorAll<HTMLElement>(from)].find(
+        (c) => c.dataset.card === p.card,
+      );
       settle(d.ghost, back?.getBoundingClientRect() ?? null, false);
     }
     mark();
@@ -310,9 +387,21 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
     if (!el || !root.contains(el) || !canDrag(el.dataset.card!)) return;
     const touch = e.pointerType !== 'mouse';
     if (!touch) e.preventDefault(); // no text selection
-    press = { id: e.pointerId, card: el.dataset.card!, el, touch, x0: e.clientX, y0: e.clientY, timer: undefined, drag: null };
+    press = {
+      id: e.pointerId,
+      card: el.dataset.card!,
+      el,
+      touch,
+      x0: e.clientX,
+      y0: e.clientY,
+      timer: undefined,
+      drag: null,
+    };
     // holding the card picks it up, too (then it can be dragged in any direction)
-    if (touch) press.timer = setTimeout(() => { if (press && !press.drag) start(); }, HOLD_MS);
+    if (touch)
+      press.timer = setTimeout(() => {
+        if (press && !press.drag) start();
+      }, HOLD_MS);
     addEventListener('pointermove', onMove);
     addEventListener('pointerup', onUp);
     addEventListener('pointercancel', onCancel);
@@ -331,11 +420,19 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
     }
     move(e.clientX, e.clientY);
   }
-  const onUp = (e: PointerEvent) => { if (press?.id === e.pointerId) finish(true); };
-  const onCancel = (e: PointerEvent) => { if (press?.id === e.pointerId) finish(false); };
-  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') finish(false); };
+  const onUp = (e: PointerEvent) => {
+    if (press?.id === e.pointerId) finish(true);
+  };
+  const onCancel = (e: PointerEvent) => {
+    if (press?.id === e.pointerId) finish(false);
+  };
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') finish(false);
+  };
   // registered up front and non-passive, so it can stop the page from scrolling during a drag
-  const onTouchMove = (e: TouchEvent) => { if (press?.drag && e.cancelable) e.preventDefault(); };
+  const onTouchMove = (e: TouchEvent) => {
+    if (press?.drag && e.cancelable) e.preventDefault();
+  };
   // the click that follows a drag must not tap anything
   const onClick = (e: MouseEvent) => {
     if (Date.now() < noClickUntil) {
@@ -344,7 +441,9 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
     }
   };
   // long press on Android opens a context menu
-  const onMenu = (e: Event) => { if ((e.target as Element).closest?.(from)) e.preventDefault(); };
+  const onMenu = (e: Event) => {
+    if ((e.target as Element).closest?.(from)) e.preventDefault();
+  };
 
   root.addEventListener('pointerdown', onDown);
   root.addEventListener('touchmove', onTouchMove, { passive: false });
@@ -352,7 +451,9 @@ export function cardDrag(root: HTMLElement, opts: DragOptions): CardDrag {
   addEventListener('click', onClick, true);
 
   return {
-    get dragging() { return !!press?.drag; },
+    get dragging() {
+      return !!press?.drag;
+    },
     refresh: mark,
     cancel: () => finish(false),
     destroy() {

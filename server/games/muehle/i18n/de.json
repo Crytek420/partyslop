@@ -75,9 +75,18 @@
     "taken": "Steine geschlagen"
   },
   "ach": {
-    "zwickmuehle": { "name": "Zwickmühle", "desc": "Dreimal hintereinander beim Ziehen eine Mühle geschlossen." },
-    "flawless": { "name": "Ohne Kratzer", "desc": "Eine Partie gewonnen, ohne einen Stein zu verlieren." },
-    "blockade": { "name": "Eingemauert", "desc": "Gewonnen, weil der Gegner nicht mehr ziehen konnte." },
+    "zwickmuehle": {
+      "name": "Zwickmühle",
+      "desc": "Dreimal hintereinander beim Ziehen eine Mühle geschlossen."
+    },
+    "flawless": {
+      "name": "Ohne Kratzer",
+      "desc": "Eine Partie gewonnen, ohne einen Stein zu verlieren."
+    },
+    "blockade": {
+      "name": "Eingemauert",
+      "desc": "Gewonnen, weil der Gegner nicht mehr ziehen konnte."
+    },
     "three_legs": { "name": "Auf drei Beinen", "desc": "Mit nur noch drei Steinen gewonnen." }
   }
 }

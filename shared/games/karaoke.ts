@@ -97,14 +97,14 @@ export type KaraokeHostView =
   | KIntro
   | (TurnInfo & { screen: 'ready'; endsAt: number; sitOut: string | null })
   | (TurnInfo & {
-    screen: 'sing';
-    /** server time at which the audio is at `song.from` */
-    startAt: number;
-    /** notes per part (only the lines of this turn) */
-    parts: KLine[][];
-    /** vocal reduction 0…1 */
-    vocals: number;
-  })
+      screen: 'sing';
+      /** server time at which the audio is at `song.from` */
+      startAt: number;
+      /** notes per part (only the lines of this turn) */
+      parts: KLine[][];
+      /** vocal reduction 0…1 */
+      vocals: number;
+    })
   | (TurnInfo & { screen: 'rate'; endsAt: number; voted: number; voters: number })
   | (TurnInfo & { screen: 'result'; results: TurnResult[]; scores: Standing[]; last: boolean });
 
@@ -112,11 +112,31 @@ export type KaraokePlayerView =
   | KIntro
   | (TurnInfo & { screen: 'ready'; role: 'singer'; part: number; ready: boolean; usesMic: boolean })
   | (TurnInfo & { screen: 'ready'; role: 'wait'; sitOut: boolean })
-  | (TurnInfo & { screen: 'sing'; role: 'singer'; part: number; startAt: number; lines: KLine[]; mic: boolean; difficulty: KaraokeDifficulty })
+  | (TurnInfo & {
+      screen: 'sing';
+      role: 'singer';
+      part: number;
+      startAt: number;
+      lines: KLine[];
+      mic: boolean;
+      difficulty: KaraokeDifficulty;
+    })
   | (TurnInfo & { screen: 'sing'; role: 'listen' })
-  | (TurnInfo & { screen: 'rate'; role: 'rater'; endsAt: number; stars: number | null; weight: number })
+  | (TurnInfo & {
+      screen: 'rate';
+      role: 'rater';
+      endsAt: number;
+      stars: number | null;
+      weight: number;
+    })
   | (TurnInfo & { screen: 'rate'; role: 'wait'; endsAt: number })
-  | (TurnInfo & { screen: 'result'; results: TurnResult[]; scores: Standing[]; last: boolean; mine: number | null });
+  | (TurnInfo & {
+      screen: 'result';
+      results: TurnResult[];
+      scores: Standing[];
+      last: boolean;
+      mine: number | null;
+    });
 
 /** Pitch frames: flat pairs [song ms, MIDI × 10 (0 = silent)]. */
 export type PitchFrames = number[];

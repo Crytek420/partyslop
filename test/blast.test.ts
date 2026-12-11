@@ -3,8 +3,28 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  buildArena, cross, decodeTiles, encodeTiles, isPillarSpot, itemCode, rng, spawns, spiral,
-  BASIC_KIT, BTN_A, BTN_B, CRATE, FLAME_MS, FLOOR, FUSE_MS, LAYOUTS, PILLAR, SUDDEN_FILL_MS, TICK_MS, type Kit, type Layout,
+  buildArena,
+  cross,
+  decodeTiles,
+  encodeTiles,
+  isPillarSpot,
+  itemCode,
+  rng,
+  spawns,
+  spiral,
+  BASIC_KIT,
+  BTN_A,
+  BTN_B,
+  CRATE,
+  FLAME_MS,
+  FLOOR,
+  FUSE_MS,
+  LAYOUTS,
+  PILLAR,
+  SUDDEN_FILL_MS,
+  TICK_MS,
+  type Kit,
+  type Layout,
 } from '../shared/games/blast.ts';
 import { Arena, type ArenaEvent } from '../server/games/blast/arena.ts';
 import { botPad, type BotState } from '../server/games/blast/bot.ts';
@@ -14,10 +34,29 @@ import { startServer, setupTable, sleep, type Msg, type TestServer } from './hel
 const DT = TICK_MS / 1000;
 
 /** An arena without crates (only pillars), players on the given tiles. */
-function arena(at: [number, number][], { layout = 'small' as Layout, kit = {} as Partial<Kit>, items = [] as string[], ghosts = true, teams = null as (number | null)[] | null, endsAt = 1e15, suddenAt = 1e15 } = {}) {
+function arena(
+  at: [number, number][],
+  {
+    layout = 'small' as Layout,
+    kit = {} as Partial<Kit>,
+    items = [] as string[],
+    ghosts = true,
+    teams = null as (number | null)[] | null,
+    endsAt = 1e15,
+    suddenAt = 1e15,
+  } = {},
+) {
   const pids = at.map((_, i) => `p${i}`);
   const a = new Arena({
-    id: 0, layout, seed: 1, pids, kit: { ...BASIC_KIT, ...kit }, items: items as never, ghosts, endsAt, suddenAt,
+    id: 0,
+    layout,
+    seed: 1,
+    pids,
+    kit: { ...BASIC_KIT, ...kit },
+    items: items as never,
+    ghosts,
+    endsAt,
+    suddenAt,
     teamOf: teams ? (pid) => teams[pids.indexOf(pid)] : undefined,
   });
   for (let i = 0; i < a.tiles.length; i++) if (a.tiles[i] === CRATE) a.tiles[i] = FLOOR;
@@ -49,16 +88,31 @@ test('blast: arenas are the same for the same seed, pillars where they belong, s
     assert.notDeepEqual(buildArena(43, layout).tiles, m1.tiles);
     const { w, h } = LAYOUTS[layout];
     assert.equal(m1.tiles.length, w * h);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) assert.equal(m1.tiles[y * w + x] === PILLAR, isPillarSpot(x, y, w, h), `${layout} ${x},${y}`);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++)
+        assert.equal(
+          m1.tiles[y * w + x] === PILLAR,
+          isPillarSpot(x, y, w, h),
+          `${layout} ${x},${y}`,
+        );
     const crates = m1.tiles.filter((t) => t === CRATE).length;
     assert.ok(crates > w * h * 0.25, `${layout}: plenty of crates (${crates})`);
     for (const [x, y] of spawns(layout)) {
       assert.equal(m1.tiles[y * w + x], FLOOR, `${layout}: spawn ${x},${y} free`);
       // at least one free neighbour to get away from the first bomb
-      const free = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => m1.tiles[(y + dy) * w + x + dx] === FLOOR);
+      const free = [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ].filter(([dx, dy]) => m1.tiles[(y + dy) * w + x + dx] === FLOOR);
       assert.ok(free.length >= 1, `${layout}: room next to ${x},${y}`);
     }
-    assert.equal(new Set(spawns(layout).map(([x, y]) => `${x},${y}`)).size, 8, 'eight different spawns');
+    assert.equal(
+      new Set(spawns(layout).map(([x, y]) => `${x},${y}`)).size,
+      8,
+      'eight different spawns',
+    );
   }
   const t = buildArena(7, 'wide').tiles;
   assert.deepEqual(decodeTiles(encodeTiles(t)), t);
@@ -75,23 +129,35 @@ test('blast: the walls of sudden death cover every free tile once, from the outs
     // the first wall is in the corner, the last one in the middle
     assert.equal(s[0], w + 1);
     const last = s[s.length - 1];
-    const lx = last % w, ly = Math.floor(last / w);
-    assert.ok(Math.abs(ly - (h - 1) / 2) < 1.5 && lx > 2 && lx < w - 3, `${layout}: ends on the middle row (${lx},${ly})`);
+    const lx = last % w,
+      ly = Math.floor(last / w);
+    assert.ok(
+      Math.abs(ly - (h - 1) / 2) < 1.5 && lx > 2 && lx < w - 3,
+      `${layout}: ends on the middle row (${lx},${ly})`,
+    );
   }
 });
 
 test('blast: a flame cross stops at pillars, burns the first crate (or all with the drill)', () => {
-  const w = 7, h = 7;
+  const w = 7,
+    h = 7;
   const tiles = new Uint8Array(w * h);
   tiles[3 * w + 5] = CRATE;
   tiles[3 * w + 6] = CRATE;
   tiles[1 * w + 3] = PILLAR;
-  const stop = (pierce: boolean) => (i: number) => (tiles[i] === PILLAR ? 'stop' : tiles[i] === CRATE ? (pierce ? 'pass' : 'hit') : 'pass') as 'stop' | 'hit' | 'pass';
+  const stop = (pierce: boolean) => (i: number) =>
+    (tiles[i] === PILLAR ? 'stop' : tiles[i] === CRATE ? (pierce ? 'pass' : 'hit') : 'pass') as
+      | 'stop'
+      | 'hit'
+      | 'pass';
   const set = (pierce: boolean) => new Set(cross(w, h, 3, 3, 3, stop(pierce)).map(([i]) => i));
   const c = set(false);
   assert.ok(c.has(3 * w + 3) && c.has(3 * w + 4) && c.has(3 * w + 5));
   assert.ok(!c.has(3 * w + 6), 'stopped by the first crate');
-  assert.ok(c.has(2 * w + 3) && !c.has(1 * w + 3) && !c.has(0 * w + 3), 'stopped before the pillar');
+  assert.ok(
+    c.has(2 * w + 3) && !c.has(1 * w + 3) && !c.has(0 * w + 3),
+    'stopped before the pillar',
+  );
   assert.ok(c.has(6 * w + 3), 'down to range 3');
   assert.ok(set(true).has(3 * w + 6), 'the drill goes on');
 });
@@ -143,7 +209,14 @@ test('blast: tile by tile – a nudge walks one tile, turning back, holding goes
 
 test('blast: bombs – walk off the own bomb, never back on, it goes off in a cross', () => {
   // r stands two tiles below the bomb, q four tiles to the right
-  const a = arena([[1, 1], [5, 1], [1, 3]], { kit: { range: 2 } });
+  const a = arena(
+    [
+      [1, 1],
+      [5, 1],
+      [1, 3],
+    ],
+    { kit: { range: 2 } },
+  );
   const [p, q, r] = a.players;
   const all: ArenaEvent[] = [];
   let now = 0;
@@ -182,14 +255,50 @@ test('blast: bombs – walk off the own bomb, never back on, it goes off in a cr
 });
 
 test('blast: crates burn, leave floor or an item; chains set off each other at once', () => {
-  const a = arena([[1, 1], [9, 9]], { kit: { range: 3, bombs: 3 }, items: ['bomb'] });
+  const a = arena(
+    [
+      [1, 1],
+      [9, 9],
+    ],
+    { kit: { range: 3, bombs: 3 }, items: ['bomb'] },
+  );
   a.rnd = () => 0; // every crate drops (the first item)
   const w = a.w;
   a.tiles[1 * w + 4] = CRATE;
   a.bombs.push(
-    { id: 1, owner: 'p1', x: 5, y: 3, range: 2, pierce: false, explodeAt: 1e12, inside: new Set(), slide: -1 },
-    { id: 2, owner: 'p1', x: 5, y: 5, range: 2, pierce: false, explodeAt: 1e12, inside: new Set(), slide: -1 },
-    { id: 3, owner: 'p0', x: 3, y: 3, range: 3, pierce: false, explodeAt: 100, inside: new Set(), slide: -1 },
+    {
+      id: 1,
+      owner: 'p1',
+      x: 5,
+      y: 3,
+      range: 2,
+      pierce: false,
+      explodeAt: 1e12,
+      inside: new Set(),
+      slide: -1,
+    },
+    {
+      id: 2,
+      owner: 'p1',
+      x: 5,
+      y: 5,
+      range: 2,
+      pierce: false,
+      explodeAt: 1e12,
+      inside: new Set(),
+      slide: -1,
+    },
+    {
+      id: 3,
+      owner: 'p0',
+      x: 3,
+      y: 3,
+      range: 3,
+      pierce: false,
+      explodeAt: 100,
+      inside: new Set(),
+      slide: -1,
+    },
   );
   const { ev } = run(a, 0, 200);
   assert.equal(a.bombs.length, 0, 'all three went off');
@@ -198,7 +307,17 @@ test('blast: crates burn, leave floor or an item; chains set off each other at o
   // the crate at (4,1) is not in the cross of (3,3) – it stands
   assert.equal(a.tiles[1 * w + 4], CRATE);
   a.tiles[3 * w + 1] = CRATE;
-  a.bombs.push({ id: 4, owner: 'p0', x: 3, y: 3, range: 3, pierce: false, explodeAt: 300, inside: new Set(), slide: -1 });
+  a.bombs.push({
+    id: 4,
+    owner: 'p0',
+    x: 3,
+    y: 3,
+    range: 3,
+    pierce: false,
+    explodeAt: 300,
+    inside: new Set(),
+    slide: -1,
+  });
   run(a, 200, 150);
   assert.equal(a.tiles[3 * w + 1], CRATE, 'still a crate while it burns');
   run(a, 350, FLAME_MS + 100);
@@ -206,7 +325,13 @@ test('blast: crates burn, leave floor or an item; chains set off each other at o
 });
 
 test('blast: items – pick up, bubble saves once, boots kick bombs, detonator', () => {
-  const a = arena([[1, 1], [9, 1]], { kit: { bombs: 2 } });
+  const a = arena(
+    [
+      [1, 1],
+      [9, 1],
+    ],
+    { kit: { bombs: 2 } },
+  );
   const [p, q] = a.players;
   const w = a.w;
   a.tiles[1 * w + 2] = itemCode('range');
@@ -222,14 +347,34 @@ test('blast: items – pick up, bubble saves once, boots kick bombs, detonator',
   a.pad('p0', 0, 0, 0);
   const tx = Math.round(p.x);
   p.x = tx;
-  a.bombs.push({ id: 9, owner: 'p1', x: tx + 1, y: 1, range: 1, pierce: false, explodeAt: now + 10, inside: new Set(), slide: -1 });
+  a.bombs.push({
+    id: 9,
+    owner: 'p1',
+    x: tx + 1,
+    y: 1,
+    range: 1,
+    pierce: false,
+    explodeAt: now + 10,
+    inside: new Set(),
+    slide: -1,
+  });
   ({ now, ev } = run(a, now, 100));
   assert.ok(p.alive && !p.kit.bubble && p.popped);
   assert.ok(ev.some((e) => e.e === 'pop'));
   ({ now } = run(a, now, FLAME_MS + 100));
   // boots: walk against a bomb → it slides until the next obstacle (q at x = 9)
   q.x = 11;
-  a.bombs.push({ id: 10, owner: 'p1', x: tx + 1, y: 1, range: 1, pierce: false, explodeAt: now + 5000, inside: new Set(), slide: -1 });
+  a.bombs.push({
+    id: 10,
+    owner: 'p1',
+    x: tx + 1,
+    y: 1,
+    range: 1,
+    pierce: false,
+    explodeAt: now + 5000,
+    inside: new Set(),
+    slide: -1,
+  });
   a.pad('p0', 1, 0, 0);
   ({ now } = run(a, now, 800));
   const b = a.bombs.find((x) => x.id === 10)!;
@@ -237,7 +382,8 @@ test('blast: items – pick up, bubble saves once, boots kick bombs, detonator',
   assert.equal(b.x, 10, `stopped in front of q (${b.x})`);
   // the detonator: B sets off the own bomb at once
   a.pad('p0', 0, 0, 0);
-  p.x = 1; p.y = 3;
+  p.x = 1;
+  p.y = 3;
   a.pad('p0', 0, 0, BTN_A);
   ({ now } = run(a, now, TICK_MS));
   a.pad('p0', 0, 0, 0);
@@ -251,17 +397,26 @@ test('blast: items – pick up, bubble saves once, boots kick bombs, detonator',
 });
 
 test('blast: ghosts float over everything and drop one gift; the last one standing wins', () => {
-  const a = arena([[1, 1], [9, 1], [1, 9]], { items: ['range'] });
+  const a = arena(
+    [
+      [1, 1],
+      [9, 1],
+      [1, 9],
+    ],
+    { items: ['range'] },
+  );
   const [p, q, r] = a.players;
   const ev: ArenaEvent[] = [];
   a.out(q, 'p0', 'flame', ev);
   assert.ok(q.ghost && !q.alive);
-  q.x = 9; q.y = 1;
+  q.x = 9;
+  q.y = 1;
   a.pad('p1', 0, 1, 0);
   run(a, 0, 500);
   assert.ok(q.y > 2.5, 'floats through the pillars');
   a.pad('p1', 0, 0, 0);
-  q.x = 9; q.y = 3;
+  q.x = 9;
+  q.y = 3;
   a.pad('p1', 0, 0, BTN_A);
   let { now, ev: ev2 } = run(a, 1000, TICK_MS);
   assert.ok(ev2.some((e) => e.e === 'gift'));
@@ -278,7 +433,15 @@ test('blast: ghosts float over everything and drop one gift; the last one standi
 });
 
 test('blast: teams win together; time up → the survivors share the win', () => {
-  const a = arena([[1, 1], [9, 1], [1, 9], [9, 9]], { teams: [0, 1, 0, 1] });
+  const a = arena(
+    [
+      [1, 1],
+      [9, 1],
+      [1, 9],
+      [9, 9],
+    ],
+    { teams: [0, 1, 0, 1] },
+  );
   const ev: ArenaEvent[] = [];
   a.out(a.players[1], 'p0', 'flame', ev);
   a.out(a.players[2], 'p0', 'flame', ev);
@@ -290,7 +453,14 @@ test('blast: teams win together; time up → the survivors share the win', () =>
   assert.ok(a.over);
   assert.deepEqual([...a.winners].sort(), ['p0', 'p2'], 'the whole team wins');
 
-  const b = arena([[1, 1], [9, 1], [1, 9]], { endsAt: 1000 });
+  const b = arena(
+    [
+      [1, 1],
+      [9, 1],
+      [1, 9],
+    ],
+    { endsAt: 1000 },
+  );
   b.out(b.players[2], null, 'sleep', []);
   run(b, 900, 200);
   assert.ok(b.over);
@@ -299,7 +469,13 @@ test('blast: teams win together; time up → the survivors share the win', () =>
 });
 
 test('blast: sudden death walls close in and crush whoever stands there', () => {
-  const a = arena([[1, 1], [9, 5]], { suddenAt: 0 });
+  const a = arena(
+    [
+      [1, 1],
+      [9, 5],
+    ],
+    { suddenAt: 0 },
+  );
   const { ev } = run(a, 0, 400);
   assert.ok(ev.some((e) => e.e === 'sudden'));
   assert.equal(a.tiles[a.w + 1], PILLAR, 'the first wall is in the corner');
@@ -314,10 +490,21 @@ test('blast: sudden death walls close in and crush whoever stands there', () => 
 });
 
 test('blast: the bot runs from its own bomb', () => {
-  const a = arena([[1, 1], [9, 9]]);
+  const a = arena([
+    [1, 1],
+    [9, 9],
+  ]);
   const w = a.w;
   a.tiles[1 * w + 4] = CRATE;
-  const state = (): BotState => ({ w: a.w, h: a.h, tiles: a.tiles, order: a.order, rows: a.rows(0), bombs: a.bombRows(0), flames: a.flameRows() });
+  const state = (): BotState => ({
+    w: a.w,
+    h: a.h,
+    tiles: a.tiles,
+    order: a.order,
+    rows: a.rows(0),
+    bombs: a.bombRows(0),
+    flames: a.flameRows(),
+  });
   let now = 0;
   let bombs = 0;
   const rnd = rng(5);
@@ -345,7 +532,20 @@ describe('blast over the network', () => {
 
   test('blast: one arena – views, ticks, pads, a bomb', { timeout: 30_000 }, async () => {
     const { host, room, phones } = await setupTable(srv, ['Ada', 'Bo']);
-    host.send({ t: 'start', gameId: 'blast', settings: { rounds: 1, roundTime: 90, arenas: 'auto', mix: 'ladder', final: false, items: ['bomb'], startKit: 'basic', ghosts: true } });
+    host.send({
+      t: 'start',
+      gameId: 'blast',
+      settings: {
+        rounds: 1,
+        roundTime: 90,
+        arenas: 'auto',
+        mix: 'ladder',
+        final: false,
+        items: ['bomb'],
+        startKit: 'basic',
+        ghosts: true,
+      },
+    });
     const intro = await host.game('intro');
     assert.equal(intro.arenas, 1);
     host.send({ t: 'next' });
@@ -364,7 +564,11 @@ describe('blast over the network', () => {
     await sleep(Math.max(0, pv.goAt - Date.now()) + 100);
     me.ws.send({ t: 'game', a: 'pad', x: 'nonsense', b: 1 });
     me.ws.send({ t: 'game', a: 'pad', x: 0, y: 0, p: 0, b: 0 });
-    const withBomb = await host.event((e: Msg) => e.e === 'tick' && e.t[0].b.length === 1, 3000, 'a bomb');
+    const withBomb = await host.event(
+      (e: Msg) => e.e === 'tick' && e.t[0].b.length === 1,
+      3000,
+      'a bomb',
+    );
     assert.equal(withBomb.t[0].b[0][3], 2, 'range 2');
     // the ping meter: every ping is answered at once
     me.ws.send({ t: 'ping', n: 7 });
@@ -387,42 +591,67 @@ describe('blast over the network', () => {
     for (const p of phones) p.ws.close();
   });
 
-  test('blast: 10 bots play a round in two arenas, the ladder moves them', { timeout: 150_000 }, async () => {
-    const names = Array.from({ length: 10 }, (_, i) => `Bot${i}`);
-    const { host, phones } = await setupTable(srv, names);
-    const brains = phones.map((p) => createBotBrain({ send: (m: BotMsg) => p.ws.send({ t: 'game', ...m }), speed: 0.3 }));
-    phones.forEach((p, i) => p.ws.ws.on('message', (d) => brains[i].onMessage(JSON.parse(String(d)))));
-    // what happens on the TV (counted on the side: `wait` consumes messages)
-    const seen = { boom: 0, out: 0, pickup: 0 };
-    host.ws.on('message', (d) => {
-      const m = JSON.parse(String(d));
-      if (m.t === 'gameEvent' && m.data.e in seen) seen[m.data.e as keyof typeof seen]++;
-    });
-    host.send({ t: 'start', gameId: 'blast', settings: { rounds: 2, roundTime: 90, arenas: 'auto', mix: 'ladder', final: false, items: ['bomb', 'range', 'mystery'], startKit: 'loaded', ghosts: true } });
-    const intro = await host.game('intro');
-    assert.equal(intro.arenas, 2);
-    host.send({ t: 'next' });
-    const play = await host.game('play');
-    assert.equal(play.arenas.length, 2);
-    assert.deepEqual(play.arenas.map((a: Msg) => a.order.length), [5, 5]);
-    assert.ok(play.arenas.every((a: Msg) => a.layout === 'square'));
-    const brk = await host.game('break', () => true, 110_000);
-    assert.equal(brk.results.length, 10);
-    assert.ok(seen.boom >= 10, `the bots dropped bombs (${seen.boom} explosions)`);
-    assert.ok(seen.out >= 2, `and blew each other up (${seen.out} out)`);
-    // every arena has its winner(s) on place 1
-    for (const a of [0, 1]) assert.ok(brk.results.some((r: Msg) => r.arena === a && r.place === 1));
-    assert.equal(brk.up.length, 2);
-    assert.equal(brk.down.length, 2);
-    host.send({ t: 'next' });
-    const play2 = await host.game('play', () => true, 10_000);
-    assert.equal(play2.round, 2);
-    for (const pid of brk.up) assert.ok(play2.arenas[0].order.includes(pid), 'moved up to A');
-    for (const pid of brk.down) assert.ok(play2.arenas[1].order.includes(pid), 'moved down to B');
-    host.send({ t: 'abort' });
-    await sleep(300);
-    for (const b of brains) b.stop();
-    host.close();
-    for (const p of phones) p.ws.close();
-  });
+  test(
+    'blast: 10 bots play a round in two arenas, the ladder moves them',
+    { timeout: 150_000 },
+    async () => {
+      const names = Array.from({ length: 10 }, (_, i) => `Bot${i}`);
+      const { host, phones } = await setupTable(srv, names);
+      const brains = phones.map((p) =>
+        createBotBrain({ send: (m: BotMsg) => p.ws.send({ t: 'game', ...m }), speed: 0.3 }),
+      );
+      phones.forEach((p, i) =>
+        p.ws.ws.on('message', (d) => brains[i].onMessage(JSON.parse(String(d)))),
+      );
+      // what happens on the TV (counted on the side: `wait` consumes messages)
+      const seen = { boom: 0, out: 0, pickup: 0 };
+      host.ws.on('message', (d) => {
+        const m = JSON.parse(String(d));
+        if (m.t === 'gameEvent' && m.data.e in seen) seen[m.data.e as keyof typeof seen]++;
+      });
+      host.send({
+        t: 'start',
+        gameId: 'blast',
+        settings: {
+          rounds: 2,
+          roundTime: 90,
+          arenas: 'auto',
+          mix: 'ladder',
+          final: false,
+          items: ['bomb', 'range', 'mystery'],
+          startKit: 'loaded',
+          ghosts: true,
+        },
+      });
+      const intro = await host.game('intro');
+      assert.equal(intro.arenas, 2);
+      host.send({ t: 'next' });
+      const play = await host.game('play');
+      assert.equal(play.arenas.length, 2);
+      assert.deepEqual(
+        play.arenas.map((a: Msg) => a.order.length),
+        [5, 5],
+      );
+      assert.ok(play.arenas.every((a: Msg) => a.layout === 'square'));
+      const brk = await host.game('break', () => true, 110_000);
+      assert.equal(brk.results.length, 10);
+      assert.ok(seen.boom >= 10, `the bots dropped bombs (${seen.boom} explosions)`);
+      assert.ok(seen.out >= 2, `and blew each other up (${seen.out} out)`);
+      // every arena has its winner(s) on place 1
+      for (const a of [0, 1])
+        assert.ok(brk.results.some((r: Msg) => r.arena === a && r.place === 1));
+      assert.equal(brk.up.length, 2);
+      assert.equal(brk.down.length, 2);
+      host.send({ t: 'next' });
+      const play2 = await host.game('play', () => true, 10_000);
+      assert.equal(play2.round, 2);
+      for (const pid of brk.up) assert.ok(play2.arenas[0].order.includes(pid), 'moved up to A');
+      for (const pid of brk.down) assert.ok(play2.arenas[1].order.includes(pid), 'moved down to B');
+      host.send({ t: 'abort' });
+      await sleep(300);
+      for (const b of brains) b.stop();
+      host.close();
+      for (const p of phones) p.ws.close();
+    },
+  );
 });

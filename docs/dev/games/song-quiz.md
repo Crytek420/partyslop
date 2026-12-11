@@ -5,13 +5,13 @@ Game id `songs` · [Player docs](../../games/song-quiz.md) · general module con
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/songs.ts`](../../../shared/games/songs.ts) | contract: `SongHostView` (`intro`, `listen`, `reveal`), `SongPlayerView` (`place`, `year`, `reveal` …), `SongSource`, `SongCard` |
-| [`server/games/songs/index.ts`](../../../server/games/songs/index.ts) | `SongQuiz`, `slotCorrect`, `yearPoints` |
-| [`server/games/songs/match.ts`](../../../server/games/songs/match.ts) | forgiving title/artist matching |
-| [`server/music.ts`](../../../server/music.ts) | `MusicLibrary` (`ctx.music`): song lists, yt-dlp downloads, `library.json` |
-| [`client/games/songs/`](../../../client/games/songs/) | `host.ts`, `player.ts` (timeline / year input), `song-player.ts` (audio file or YouTube embed) |
+| File                                                                  |                                                                                                                                  |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/songs.ts`](../../../shared/games/songs.ts)             | contract: `SongHostView` (`intro`, `listen`, `reveal`), `SongPlayerView` (`place`, `year`, `reveal` …), `SongSource`, `SongCard` |
+| [`server/games/songs/index.ts`](../../../server/games/songs/index.ts) | `SongQuiz`, `slotCorrect`, `yearPoints`                                                                                          |
+| [`server/games/songs/match.ts`](../../../server/games/songs/match.ts) | forgiving title/artist matching                                                                                                  |
+| [`server/music.ts`](../../../server/music.ts)                         | `MusicLibrary` (`ctx.music`): song lists, yt-dlp downloads, `library.json`                                                       |
+| [`client/games/songs/`](../../../client/games/songs/)                 | `host.ts`, `player.ts` (timeline / year input), `song-player.ts` (audio file or YouTube embed)                                   |
 
 ## The music library
 
@@ -43,7 +43,7 @@ intro (14 s) → listen (clipTime) ─(all done)→ reveal (9 s) → listen … 
 - `slotCorrect(timeline, slot, year)` – a slot is correct if the year fits between its neighbours
   (equal years count on either side).
 - `yearPoints(diff)`: 5 / 3 / 2 / 1 / 0 for 0 / ≤1 / ≤3 / ≤5 / more years.
-- Coins: start 2, max 5, +1 for title *and* artist right.
+- Coins: start 2, max 5, +1 for title _and_ artist right.
 - Timeline mode ends as soon as somebody has `target` cards (`winners()`); the final score is
   `cards × 10 + coins`, so coins break ties.
 - `matches()` normalises case, accents and punctuation, accepts bracket parts and long enough

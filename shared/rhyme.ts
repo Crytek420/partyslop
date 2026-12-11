@@ -14,16 +14,34 @@ const VOWEL_GROUP = /eu|ei|au|[aeiouöü]/g;
 
 /** The last word of a line (letters only), lower case; '' if there is none. */
 export function lastWord(line: string): string {
-  const words = String(line || '').toLowerCase().match(/\p{L}+/gu);
+  const words = String(line || '')
+    .toLowerCase()
+    .match(/\p{L}+/gu);
   return words ? words[words.length - 1] : '';
 }
 
 /** The spelling folded towards how it sounds. */
 export function sound(word: string): string {
   let w = word.toLowerCase();
-  w = w.replace(/ß/g, 'ss').replace(/äu/g, 'eu').replace(/ä/g, 'e').replace(/ai/g, 'ei').replace(/ay/g, 'ei').replace(/ey/g, 'ei')
-    .replace(/ie/g, 'i').replace(/ph/g, 'f').replace(/^th/, 't').replace(/qu/g, 'kw').replace(/ck/g, 'k').replace(/tz/g, 'z')
-    .replace(/dt/g, 't').replace(/v/g, 'f').replace(/y/g, 'i').replace(/[éèê]/g, 'e').replace(/[àâá]/g, 'a').replace(/[ôó]/g, 'o');
+  w = w
+    .replace(/ß/g, 'ss')
+    .replace(/äu/g, 'eu')
+    .replace(/ä/g, 'e')
+    .replace(/ai/g, 'ei')
+    .replace(/ay/g, 'ei')
+    .replace(/ey/g, 'ei')
+    .replace(/ie/g, 'i')
+    .replace(/ph/g, 'f')
+    .replace(/^th/, 't')
+    .replace(/qu/g, 'kw')
+    .replace(/ck/g, 'k')
+    .replace(/tz/g, 'z')
+    .replace(/dt/g, 't')
+    .replace(/v/g, 'f')
+    .replace(/y/g, 'i')
+    .replace(/[éèê]/g, 'e')
+    .replace(/[àâá]/g, 'a')
+    .replace(/[ôó]/g, 'o');
   // lengthening h and doubled vowels
   w = w.replace(/([aeiouöü])h(?![aeiouöü])/g, '$1').replace(/([aeou])\1/g, '$1');
   // doubled consonants
@@ -40,7 +58,8 @@ export function rhymeKey(word: string): string {
   if (!groups.length) return w;
   let g = groups[groups.length - 1];
   // unstressed ending (-e, -en, -er, -el, -em, -es, -ern, -eln …): the rhyme starts a vowel earlier
-  if (groups.length > 1 && /^e(n|r|l|m|s|rn|ln|ns|nt|rt|lt|st)?$/.test(w.slice(g.index))) g = groups[groups.length - 2];
+  if (groups.length > 1 && /^e(n|r|l|m|s|rn|ln|ns|nt|rt|lt|st)?$/.test(w.slice(g.index)))
+    g = groups[groups.length - 2];
   return w.slice(g.index);
 }
 

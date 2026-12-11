@@ -100,13 +100,31 @@
     "biggestPot": "Größter Pott"
   },
   "ach": {
-    "bluff": { "name": "Pokerface", "desc": "Einen Pott ohne Showdown gewonnen, obwohl jemand anderes besser geschätzt hatte." },
-    "all_in_win": { "name": "Alles oder nichts", "desc": "All-in gegangen und den Showdown gewonnen." },
+    "bluff": {
+      "name": "Pokerface",
+      "desc": "Einen Pott ohne Showdown gewonnen, obwohl jemand anderes besser geschätzt hatte."
+    },
+    "all_in_win": {
+      "name": "Alles oder nichts",
+      "desc": "All-in gegangen und den Showdown gewonnen."
+    },
     "bullseye": { "name": "Volltreffer am Tisch", "desc": "Im Showdown exakt richtig geschätzt." },
-    "big_pot": { "name": "Großer Fisch", "desc": "Einen Pott mit mindestens der Hälfte aller Chips gewonnen." },
-    "poker_champ": { "name": "Chipleader", "desc": "Quiz Poker gegen mindestens 2 Gegner gewonnen." },
-    "comeback": { "name": "Comeback", "desc": "Gewonnen, nachdem du nur noch 20 % deiner Startchips hattest." },
-    "folded_winner": { "name": "Zu früh gefreut", "desc": "Ausgestiegen, obwohl deine Schätzung die beste gewesen wäre." },
+    "big_pot": {
+      "name": "Großer Fisch",
+      "desc": "Einen Pott mit mindestens der Hälfte aller Chips gewonnen."
+    },
+    "poker_champ": {
+      "name": "Chipleader",
+      "desc": "Quiz Poker gegen mindestens 2 Gegner gewonnen."
+    },
+    "comeback": {
+      "name": "Comeback",
+      "desc": "Gewonnen, nachdem du nur noch 20 % deiner Startchips hattest."
+    },
+    "folded_winner": {
+      "name": "Zu früh gefreut",
+      "desc": "Ausgestiegen, obwohl deine Schätzung die beste gewesen wäre."
+    },
     "busted": { "name": "Pleitegeier", "desc": "Als Erstes vom Tisch geflogen." }
   },
   "errors": {

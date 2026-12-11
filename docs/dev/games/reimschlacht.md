@@ -5,13 +5,13 @@ Game id `rap` · [Player docs](../../games/reimschlacht.md) · general module co
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/rap.ts`](../../../shared/games/rap.ts) | contract: `Bar` (setup line + punchline), `Verse`, `VerseTiming`, views `intro`, `words`, `write`, `prep`, `battle`, `vote`, `result`, `scores`; `BPM` (90), `BAR_MS`; grammar: `Gender`, `inflect`, `splitArticle`, `guessGender` |
-| [`shared/rhyme.ts`](../../../shared/rhyme.ts) | the German rhyme check (`rhymes`, `rhymeKey`, `sound`) – the phone uses it live, the server for scoring |
-| [`server/games/rap/index.ts`](../../../server/games/rap/index.ts) | `Rap`, `parseTopicFile`, `pairUp`, `scoreBattle` |
-| [`server/games/rap/mp3.ts`](../../../server/games/rap/mp3.ts) | MP3 duration from the frame headers (to time the verse to the rapped voice) |
-| [`client/games/rap/`](../../../client/games/rap/) | `host.ts` (stage, beat, word-by-word text), `player.ts`, `fixtures.ts` (TV preview) |
+| File                                                              |                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/rap.ts`](../../../shared/games/rap.ts)             | contract: `Bar` (setup line + punchline), `Verse`, `VerseTiming`, views `intro`, `words`, `write`, `prep`, `battle`, `vote`, `result`, `scores`; `BPM` (90), `BAR_MS`; grammar: `Gender`, `inflect`, `splitArticle`, `guessGender` |
+| [`shared/rhyme.ts`](../../../shared/rhyme.ts)                     | the German rhyme check (`rhymes`, `rhymeKey`, `sound`) – the phone uses it live, the server for scoring                                                                                                                            |
+| [`server/games/rap/index.ts`](../../../server/games/rap/index.ts) | `Rap`, `parseTopicFile`, `pairUp`, `scoreBattle`                                                                                                                                                                                   |
+| [`server/games/rap/mp3.ts`](../../../server/games/rap/mp3.ts)     | MP3 duration from the frame headers (to time the verse to the rapped voice)                                                                                                                                                        |
+| [`client/games/rap/`](../../../client/games/rap/)                 | `host.ts` (stage, beat, word-by-word text), `player.ts`, `fixtures.ts` (TV preview)                                                                                                                                                |
 
 ## Flow
 
@@ -22,7 +22,7 @@ intro → [round: words (wordTime) → write (writeTime) → prep (voices) → b
 1. **Pairing** – `pairUp()` pairs the players, the last battle has three with an odd number. Each
    battle gets a topic from the battle files.
 2. **words** – every rapper answers the slots of their own verse (setting `words: 'self'`, the
-   default) or of their *opponent's* (`words: 'opponent'`) – `{ a: 'word', g? }`, `MAX_WORD`. In a
+   default) or of their _opponent's_ (`words: 'opponent'`) – `{ a: 'word', g? }`, `MAX_WORD`. In a
    gendered slot `g` is the gender of the word (see [Grammar](#grammar)). Missing words are replaced
    by one of the slot's examples.
 3. **write** – every rapper writes the punchline under each setup line, which now ends in the
@@ -34,7 +34,7 @@ intro → [round: words (wordTime) → write (writeTime) → prep (voices) → b
    that as a cue to shout "Reimt!" after the punchlines) and forbids ad-libs, and `RAP_BANNED`
    (passed as `banned` to `speak` → `readVerbatim`) rejects a take with such a word that isn't in
    the lines; a rejected take is tried once more, then the verse has no voice.
-5. **battle** – `VerseTiming`: verse *i* starts at `verses[i].at`, two intro bars, then one line per
+5. **battle** – `VerseTiming`: verse _i_ starts at `verses[i].at`, two intro bars, then one line per
    bar of the 90 BPM beat – or as long as the rapped voice takes. After "Weiter" or a late timer the
    remaining verses are moved to now. Missing punchlines become `STUTTER`. Phones throw 🔥/🍅
    (`MAX_REACTS` per phone and verse).
@@ -49,10 +49,10 @@ per vote, `win` 100, `sweep` 200 (MIC DROP – all votes); a rapper without a ve
 
 ## Grammar
 
-German articles and adjectives follow the gender of the noun, so a fixed "ich hab den größten ___"
+German articles and adjectives follow the gender of the noun, so a fixed "ich hab den größten \_\_\_"
 breaks with "Zange". The setup lines of the battle files carry the forms as
 `{männlich|weiblich|sächlich|Mehrzahl}` groups (the file is split at `|`, `parseTopicFile` splits
-again outside `{ }`); a slot with a group is *gendered* and its examples carry an article
+again outside `{ }`); a slot with a group is _gendered_ and its examples carry an article
 (`der Hammer`, `die Socken (Mz.)` → `Example { word, g }`).
 
 - `inflect(line, g)` fills the groups (an empty form leaves no double space).

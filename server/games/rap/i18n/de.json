@@ -84,9 +84,15 @@
   },
   "ach": {
     "micdrop": { "name": "Mic Drop", "desc": "Alle Stimmen eines Battles bekommen (mind. 2)." },
-    "reimmaschine": { "name": "Reimmaschine", "desc": "In einem Battle reimt sich jede deiner Punchlines." },
+    "reimmaschine": {
+      "name": "Reimmaschine",
+      "desc": "In einem Battle reimt sich jede deiner Punchlines."
+    },
     "hitze": { "name": "Zu heiß", "desc": "15 Mal Feuer für eine einzige Strophe bekommen." },
-    "champion": { "name": "Mic-Champion", "desc": "Reimschlacht gegen mindestens 2 Gegner allein gewonnen." },
+    "champion": {
+      "name": "Mic-Champion",
+      "desc": "Reimschlacht gegen mindestens 2 Gegner allein gewonnen."
+    },
     "stotterer": { "name": "Äh… ähm…", "desc": "Eine ganze Strophe lang nur gestottert." }
   },
   "errors": {

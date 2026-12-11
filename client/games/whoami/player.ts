@@ -11,7 +11,6 @@ type View = WhoAmIPlayerView;
 /** The view data of one screen. */
 type V<S extends View['screen']> = Extract<View, { screen: S }>;
 
-
 useCss('/games/whoami/whoami.css');
 
 /** Phone controller for "Wer bin ich?". */
@@ -21,10 +20,20 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  root.append(h('div.p-center.wap',
-    api.avatarEl({ color: '#7b6cc0' }, { scale: 4, hd: 4, head: 'mystery' }),
-    h('div.qp-big', t('whoami.player.getReady')),
-    h('div.panel', h('ol.qp-rules', [1, 2, 3, 4].map((n) => h('li', t(`whoami.intro.rule${n}`)))))));
+  root.append(
+    h(
+      'div.p-center.wap',
+      api.avatarEl({ color: '#7b6cc0' }, { scale: 4, hd: 4, head: 'mystery' }),
+      h('div.qp-big', t('whoami.player.getReady')),
+      h(
+        'div.panel',
+        h(
+          'ol.qp-rules',
+          [1, 2, 3, 4].map((n) => h('li', t(`whoami.intro.rule${n}`))),
+        ),
+      ),
+    ),
+  );
   return {};
 }
 
@@ -40,7 +49,8 @@ function miniBoard(mask: (string | null)[]) {
     if (ch === ' ') {
       el.append(word);
       word = h('div.wap-word');
-    } else if (ch === null || /[\p{L}\p{N}]/u.test(ch)) word.append(h(`div.wap-tile${ch === null ? '.covered' : ''}`, ch ?? ''));
+    } else if (ch === null || /[\p{L}\p{N}]/u.test(ch))
+      word.append(h(`div.wap-tile${ch === null ? '.covered' : ''}`, ch ?? ''));
     else word.append(h('div.wap-punct', ch));
   }
   el.append(word);
@@ -54,7 +64,14 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   const bar = h('div.wap-timer', fill);
   const hintsEl = h('div.wap-hints');
   const boardBox = h('div');
-  const input = h('input.input.wap-input', { placeholder: t('whoami.player.placeholder'), autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', maxlength: '60', enterkeyhint: 'send' });
+  const input = h('input.input.wap-input', {
+    placeholder: t('whoami.player.placeholder'),
+    autocomplete: 'off',
+    autocapitalize: 'words',
+    spellcheck: 'false',
+    maxlength: '60',
+    enterkeyhint: 'send',
+  });
   const btn = h('button.btn.yellow.wap-send', t('whoami.player.send'));
   const status = h('div.wap-status');
   const mineEl = h('div.wap-mine');
@@ -92,15 +109,29 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     const letters = x.phase === 'letters';
     clear(top).append(
       h('span', t('whoami.figure', { n: x.figure, total: x.figures })),
-      h('span', letters ? t('whoami.lastRound') : t('whoami.hintOf', { n: x.step, total: x.hintCount })),
-      h('span.wap-worth', x.points === 1 ? t('whoami.worth1') : t('whoami.worth', { n: x.points })));
+      h(
+        'span',
+        letters ? t('whoami.lastRound') : t('whoami.hintOf', { n: x.step, total: x.hintCount }),
+      ),
+      h('span.wap-worth', x.points === 1 ? t('whoami.worth1') : t('whoami.worth', { n: x.points })),
+    );
     if (x.endsAt !== endsAt) {
       endsAt = x.endsAt;
       total = Math.max(1, (endsAt || 0) - api.serverNow());
     }
     // newest hint first and highlighted
     clear(hintsEl);
-    [...x.hints].reverse().forEach((hint, i) => hintsEl.append(h(`div.wap-hint${i === 0 && !letters ? '.latest' : ''}`, h('b', `${x.hints.length - i}. `), hint)));
+    [...x.hints]
+      .reverse()
+      .forEach((hint, i) =>
+        hintsEl.append(
+          h(
+            `div.wap-hint${i === 0 && !letters ? '.latest' : ''}`,
+            h('b', `${x.hints.length - i}. `),
+            hint,
+          ),
+        ),
+      );
     clear(boardBox);
     if (letters && x.mask) boardBox.append(miniBoard(x.mask));
 
@@ -119,7 +150,10 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     if (x.solved && !solvedEl.dataset.done) {
       solvedEl.dataset.done = '1';
       vibrate([60, 30, 60]);
-      clear(solvedEl).append(h('b', x.solved.order === 0 ? t('whoami.player.firstOf') : t('whoami.player.solved')), t('whoami.player.solvedWait', { n: x.solved.points }));
+      clear(solvedEl).append(
+        h('b', x.solved.order === 0 ? t('whoami.player.firstOf') : t('whoami.player.solved')),
+        t('whoami.player.solvedWait', { n: x.solved.points }),
+      );
     }
     const last = x.mine[x.mine.length - 1];
     if (x.solved) {
@@ -134,7 +168,12 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     }
     clear(mineEl);
     if (x.mine.length) {
-      mineEl.append(h('div.wap-mine-title', t('whoami.player.yourGuesses')), ...x.mine.map((g) => h(`div.wap-mine-item${g.ok ? '.ok' : ''}`, `${g.ok ? '✔' : '✘'} ${g.text}`)));
+      mineEl.append(
+        h('div.wap-mine-title', t('whoami.player.yourGuesses')),
+        ...x.mine.map((g) =>
+          h(`div.wap-mine-item${g.ok ? '.ok' : ''}`, `${g.ok ? '✔' : '✘'} ${g.text}`),
+        ),
+      );
     }
   }
   draw(d);
@@ -145,12 +184,28 @@ function reveal(root: HTMLElement, d: V<'reveal'>, api: Api) {
   const { t, avatarEl, vibrate } = api;
   if (d.won) vibrate([80, 40, 80, 40, 200]);
   const winner = d.winner ? api.player(d.winner) : null;
-  root.append(h('div.p-center.wap-reveal',
-    d.won ? h('div.result-title.pop-in', d.first ? t('whoami.player.firstOf') : t('whoami.player.correct')) : null,
-    avatarEl({ color: d.color, avatar: d.face }, { pose: d.won ? 'happy' : 'idle', scale: 5, hd: 4 }),
-    h('div.wap-name', d.name),
-    d.won ? h('div.big', t('whoami.player.youWon', { n: d.points }))
-      : h('div.muted', winner ? t('whoami.player.othersToo', { n: d.solvers }) : t('whoami.player.nobody')),
-    d.figures > 1 ? h('div.muted', t('whoami.player.score', { n: d.score })) : null));
+  root.append(
+    h(
+      'div.p-center.wap-reveal',
+      d.won
+        ? h(
+            'div.result-title.pop-in',
+            d.first ? t('whoami.player.firstOf') : t('whoami.player.correct'),
+          )
+        : null,
+      avatarEl(
+        { color: d.color, avatar: d.face },
+        { pose: d.won ? 'happy' : 'idle', scale: 5, hd: 4 },
+      ),
+      h('div.wap-name', d.name),
+      d.won
+        ? h('div.big', t('whoami.player.youWon', { n: d.points }))
+        : h(
+            'div.muted',
+            winner ? t('whoami.player.othersToo', { n: d.solvers }) : t('whoami.player.nobody'),
+          ),
+      d.figures > 1 ? h('div.muted', t('whoami.player.score', { n: d.score })) : null,
+    ),
+  );
   return {};
 }

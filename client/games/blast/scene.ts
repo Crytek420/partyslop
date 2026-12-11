@@ -4,14 +4,49 @@
  * drawn one tick behind, interpolated between the last two ticks, so the movement stays smooth.
  * With two arenas there are two stages side by side.
  */
-import { Application, Container, Graphics, Rectangle, Sprite, Texture, TextureSource } from '/vendor/pixi.mjs';
 import {
-  decodeTiles, itemOf, CRATE, F_ALIVE, F_BUBBLE, F_CURSE, F_GHOST, F_GRACE, F_MOVING, ITEMS, PILLAR, TICK_MS,
-  type ArenaTick, type ItemKind, type PlayerRow,
+  Application,
+  Container,
+  Graphics,
+  Rectangle,
+  Sprite,
+  Texture,
+  TextureSource,
+} from '/vendor/pixi.mjs';
+import {
+  decodeTiles,
+  itemOf,
+  CRATE,
+  F_ALIVE,
+  F_BUBBLE,
+  F_CURSE,
+  F_GHOST,
+  F_GRACE,
+  F_MOVING,
+  ITEMS,
+  PILLAR,
+  TICK_MS,
+  type ArenaTick,
+  type ItemKind,
+  type PlayerRow,
 } from '/shared/games/blast.js';
 import {
-  bombCanvas, crateCanvas, flameCanvas, floorCanvas, itemCanvas, paintBomber, pillarCanvas,
-  BOMBER_FRAMES, BOMBER_H, BOMBER_W, POSE_DROP, POSE_STAND, POSE_STEP_A, POSE_STEP_B, T, THEMES,
+  bombCanvas,
+  crateCanvas,
+  flameCanvas,
+  floorCanvas,
+  itemCanvas,
+  paintBomber,
+  pillarCanvas,
+  BOMBER_FRAMES,
+  BOMBER_H,
+  BOMBER_W,
+  POSE_DROP,
+  POSE_STAND,
+  POSE_STEP_A,
+  POSE_STEP_B,
+  T,
+  THEMES,
 } from './sprites.js';
 
 export interface Look {
@@ -72,7 +107,11 @@ export class BlastStage {
   bombers: Bomber[] = [];
   particles: Particle[] = [];
   tex = {} as {
-    pillar: Texture; crate: Texture; items: Map<ItemKind, Texture>; bomb: Texture[]; flame: Record<'c' | 'h' | 'v', Texture[]>;
+    pillar: Texture;
+    crate: Texture;
+    items: Map<ItemKind, Texture>;
+    bomb: Texture[];
+    flame: Record<'c' | 'h' | 'v', Texture[]>;
   };
   tickAt = 0;
   shake = 0;
@@ -84,21 +123,40 @@ export class BlastStage {
   /** the textures this stage made (destroyed with it – never Texture.EMPTY, the stages share it) */
   owned: Texture[] = [];
 
-  constructor(parent: HTMLElement, { w, h, tiles, theme, looks }: { w: number; h: number; tiles: string; theme: number; looks: Look[] }) {
+  constructor(
+    parent: HTMLElement,
+    {
+      w,
+      h,
+      tiles,
+      theme,
+      looks,
+    }: { w: number; h: number; tiles: string; theme: number; looks: Look[] },
+  ) {
     this.w = w;
     this.h = h;
     this.tiles = decodeTiles(tiles);
     this.theme = theme;
     TextureSource.defaultOptions.scaleMode = 'nearest';
-    this.ready = this.app.init({ width: w * T, height: h * T, background: 0x111111, antialias: false, resolution: 1, roundPixels: true, preference: 'webgl' }).then(() => {
-      if (this.destroyed) return;
-      const cv = this.app.canvas;
-      cv.classList.add('bl-canvas');
-      parent.append(cv);
-      this.build(looks);
-      for (const t of this.pending.splice(0)) this.push(t);
-      this.app.ticker.add((tk) => this.frame(tk.deltaMS / 1000));
-    });
+    this.ready = this.app
+      .init({
+        width: w * T,
+        height: h * T,
+        background: 0x111111,
+        antialias: false,
+        resolution: 1,
+        roundPixels: true,
+        preference: 'webgl',
+      })
+      .then(() => {
+        if (this.destroyed) return;
+        const cv = this.app.canvas;
+        cv.classList.add('bl-canvas');
+        parent.append(cv);
+        this.build(looks);
+        for (const t of this.pending.splice(0)) this.push(t);
+        this.app.ticker.add((tk) => this.frame(tk.deltaMS / 1000));
+      });
   }
 
   build(looks: Look[]) {
@@ -108,8 +166,17 @@ export class BlastStage {
       pillar: Texture.from(pillarCanvas(th)),
       crate: Texture.from(crateCanvas()),
       items: new Map(ITEMS.map((k) => [k, Texture.from(itemCanvas(k))])),
-      bomb: [bombCanvas(false, false), bombCanvas(true, false), bombCanvas(false, true), bombCanvas(true, true)].map((c) => Texture.from(c)),
-      flame: { c: [0, 1].map((f) => Texture.from(flameCanvas('c', f))), h: [0, 1].map((f) => Texture.from(flameCanvas('h', f))), v: [0, 1].map((f) => Texture.from(flameCanvas('v', f))) },
+      bomb: [
+        bombCanvas(false, false),
+        bombCanvas(true, false),
+        bombCanvas(false, true),
+        bombCanvas(true, true),
+      ].map((c) => Texture.from(c)),
+      flame: {
+        c: [0, 1].map((f) => Texture.from(flameCanvas('c', f))),
+        h: [0, 1].map((f) => Texture.from(flameCanvas('h', f))),
+        v: [0, 1].map((f) => Texture.from(flameCanvas('v', f))),
+      },
     };
     for (let y = 0; y < this.h; y++) {
       for (let x = 0; x < this.w; x++) {
@@ -123,7 +190,16 @@ export class BlastStage {
       }
     }
     for (let i = 0; i < this.tiles.length; i++) this.drawTile(i);
-    this.owned.push(...floors, this.tex.pillar, this.tex.crate, ...this.tex.items.values(), ...this.tex.bomb, ...this.tex.flame.c, ...this.tex.flame.h, ...this.tex.flame.v);
+    this.owned.push(
+      ...floors,
+      this.tex.pillar,
+      this.tex.crate,
+      ...this.tex.items.values(),
+      ...this.tex.bomb,
+      ...this.tex.flame.c,
+      ...this.tex.flame.h,
+      ...this.tex.flame.v,
+    );
     this.world.addChild(this.floorL, this.tileL, this.flameL, this.bombL, this.playerL, this.fx);
     this.app.stage.addChild(this.world);
     this.bombers = looks.map((look) => this.makeBomber(look));
@@ -135,17 +211,42 @@ export class BlastStage {
     const sheet = document.createElement('canvas');
     paintBomber(sheet, look.color, look.face);
     const base = Texture.from(sheet);
-    const frames = [0, 1].map((row) => Array.from({ length: BOMBER_FRAMES }, (_, pose) =>
-      new Texture({ source: base.source, frame: new Rectangle(pose * BOMBER_W, row * BOMBER_H, BOMBER_W, BOMBER_H) })));
+    const frames = [0, 1].map((row) =>
+      Array.from(
+        { length: BOMBER_FRAMES },
+        (_, pose) =>
+          new Texture({
+            source: base.source,
+            frame: new Rectangle(pose * BOMBER_W, row * BOMBER_H, BOMBER_W, BOMBER_H),
+          }),
+      ),
+    );
     // the frames share the sheet: destroying the base frees it once
     this.owned.push(base);
     const sprite = new Sprite(frames[0][POSE_STAND]);
     sprite.anchor.set(0.5, 1);
     const ring = new Graphics().ellipse(0, 0, 7, 3).fill({ color: hex(look.color), alpha: 0.85 });
-    const bubble = new Graphics().circle(0, -10, 11).stroke({ color: 0xbfffff, width: 1, alpha: 0.9 }).circle(0, -10, 11).fill({ color: 0x80ffff, alpha: 0.15 });
+    const bubble = new Graphics()
+      .circle(0, -10, 11)
+      .stroke({ color: 0xbfffff, width: 1, alpha: 0.9 })
+      .circle(0, -10, 11)
+      .fill({ color: 0x80ffff, alpha: 0.15 });
     bubble.visible = false;
     this.playerL.addChild(ring, sprite, bubble);
-    return { look, sprite, sheet, base, frames, dropUntil: 0, ring, bubble, prev: [-10, -10], cur: [-10, -10], flags: F_ALIVE, dir: 0 };
+    return {
+      look,
+      sprite,
+      sheet,
+      base,
+      frames,
+      dropUntil: 0,
+      ring,
+      bubble,
+      prev: [-10, -10],
+      cur: [-10, -10],
+      flags: F_ALIVE,
+      dir: 0,
+    };
   }
 
   repaint() {
@@ -161,7 +262,14 @@ export class BlastStage {
     if (!s) return;
     const code = this.tiles[i];
     const item = itemOf(code);
-    s.texture = code === PILLAR ? this.tex.pillar : code === CRATE ? this.tex.crate : item ? this.tex.items.get(item)! : Texture.EMPTY;
+    s.texture =
+      code === PILLAR
+        ? this.tex.pillar
+        : code === CRATE
+          ? this.tex.crate
+          : item
+            ? this.tex.items.get(item)!
+            : Texture.EMPTY;
   }
 
   setTiles(str: string) {
@@ -203,7 +311,12 @@ export class BlastStage {
         s = new Sprite(this.tex.bomb[0]);
         s.anchor.set(0.5);
         // a new bomb: whoever stands on its tile just dropped it (arms down)
-        const dropper = this.bombers.find((b) => b.flags & F_ALIVE && Math.round(b.cur[0]) === Math.round(x / 100) && Math.round(b.cur[1]) === Math.round(y / 100));
+        const dropper = this.bombers.find(
+          (b) =>
+            b.flags & F_ALIVE &&
+            Math.round(b.cur[0]) === Math.round(x / 100) &&
+            Math.round(b.cur[1]) === Math.round(y / 100),
+        );
         if (dropper) dropper.dropUntil = this.clock + 0.3;
         this.bombL.addChild(s);
         this.bombSprites.set(id, s);
@@ -243,7 +356,16 @@ export class BlastStage {
       const a = Math.random() * Math.PI * 2;
       const v = speed * (0.3 + Math.random());
       const life = 0.3 + Math.random() * 0.4;
-      this.particles.push({ x: x * T + T / 2, y: y * T + T / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life, max: life, color: colors[i % colors.length], size });
+      this.particles.push({
+        x: x * T + T / 2,
+        y: y * T + T / 2,
+        vx: Math.cos(a) * v,
+        vy: Math.sin(a) * v,
+        life,
+        max: life,
+        color: colors[i % colors.length],
+        size,
+      });
     }
   }
 
@@ -303,7 +425,12 @@ export class BlastStage {
       // the pose: dropping a bomb, walking (legs and arms swing, 8 steps a second), or standing
       const walking = !!(b.flags & F_MOVING) && alive;
       const step = Math.floor(this.clock * 8 + b.look.pid.length) % 4;
-      const pose = this.clock < b.dropUntil ? POSE_DROP : walking ? [POSE_STEP_A, POSE_STAND, POSE_STEP_B, POSE_STAND][step] : POSE_STAND;
+      const pose =
+        this.clock < b.dropUntil
+          ? POSE_DROP
+          : walking
+            ? [POSE_STEP_A, POSE_STAND, POSE_STEP_B, POSE_STAND][step]
+            : POSE_STAND;
       b.sprite.texture = b.frames[b.dir === 2 ? 1 : 0][pose];
       b.sprite.alpha = ghost ? 0.45 : 1;
       b.sprite.tint = b.flags & F_CURSE && blink ? 0xff80ff : 0xffffff;
@@ -352,12 +479,17 @@ export class BlastStage {
       p.y += p.vy * dt;
       p.vx *= 0.9;
       p.vy *= 0.9;
-      this.fx.rect(Math.round(p.x), Math.round(p.y), p.size, p.size).fill({ color: p.color, alpha: Math.min(1, (p.life / p.max) * 1.5) });
+      this.fx
+        .rect(Math.round(p.x), Math.round(p.y), p.size, p.size)
+        .fill({ color: p.color, alpha: Math.min(1, (p.life / p.max) * 1.5) });
       return true;
     });
     // shake
     if (this.shake > 0) {
-      this.world.position.set(Math.round((Math.random() - 0.5) * this.shake), Math.round((Math.random() - 0.5) * this.shake));
+      this.world.position.set(
+        Math.round((Math.random() - 0.5) * this.shake),
+        Math.round((Math.random() - 0.5) * this.shake),
+      );
       this.shake = Math.max(0, this.shake - dt * 18);
     } else this.world.position.set(0, 0);
   }

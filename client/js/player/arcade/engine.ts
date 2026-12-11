@@ -58,7 +58,11 @@ export function runGame(game: MiniGame, onScore: (n: number) => void): Stage {
   };
   canvas.addEventListener('pointerdown', (e) => {
     e.preventDefault();
-    try { canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      /* ignore */
+    }
     game.down?.(...pos(e), e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => game.move?.(...pos(e), e.pointerId));
@@ -112,7 +116,13 @@ export function runGame(game: MiniGame, onScore: (n: number) => void): Stage {
 export const font = (px = 8) => `${px}px PressStart, monospace`;
 
 /** Centered pixel text with a hard drop shadow. */
-export function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, { size = 8, color = '#f4f0ff', shadow = '#0d0820' } = {}) {
+export function text(
+  ctx: CanvasRenderingContext2D,
+  s: string,
+  x: number,
+  y: number,
+  { size = 8, color = '#f4f0ff', shadow = '#0d0820' } = {},
+) {
   ctx.font = font(size);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -123,7 +133,13 @@ export function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: num
 }
 
 /** Long text broken into lines that fit the canvas. */
-export function textBlock(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, opts: { size?: number; color?: string; width?: number } = {}) {
+export function textBlock(
+  ctx: CanvasRenderingContext2D,
+  s: string,
+  x: number,
+  y: number,
+  opts: { size?: number; color?: string; width?: number } = {},
+) {
   const size = opts.size ?? 8;
   ctx.font = font(size);
   const lines: string[] = [];
@@ -139,7 +155,13 @@ export function textBlock(ctx: CanvasRenderingContext2D, s: string, x: number, y
   lines.forEach((l, i) => text(ctx, l, x, y + (i - (lines.length - 1) / 2) * (size + 4), opts));
 }
 
-export function disc(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) {
+export function disc(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+  color: string,
+) {
   ctx.fillStyle = color;
   ctx.beginPath();
   ctx.arc(Math.round(x), Math.round(y), r, 0, Math.PI * 2);

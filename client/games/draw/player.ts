@@ -19,22 +19,35 @@ type DrawerTurn = Extract<Turn, { role: 'drawer' }>;
 /** guessers and the audience watch the same screen */
 type WatcherTurn = Exclude<Turn, { role: 'drawer' }>;
 
-
 useCss('/games/draw/draw.css');
 
 /** Phone of "Kritzeln": drawing pad for the drawer, live view + guessing for everybody else. */
 export function mount(root: HTMLElement, api: Api) {
-  return screenRouter<View, Api, Ev>(root, api, { intro, turn, end }, { fallback: (r) => playerMessage(r, api.t('common.wait')) });
+  return screenRouter<View, Api, Ev>(
+    root,
+    api,
+    { intro, turn, end },
+    { fallback: (r) => playerMessage(r, api.t('common.wait')) },
+  );
 }
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  return playerIntro(root, api, { game: 'draw', rules: [1, 2, 3].map((n) => t(`draw.intro.rule${n}`)) });
+  return playerIntro(root, api, {
+    game: 'draw',
+    rules: [1, 2, 3].map((n) => t(`draw.intro.rule${n}`)),
+  });
 }
 
 function miniMask(mask: (string | null)[]) {
   const el = h('div.drp-mask');
-  for (const ch of mask) el.append(h(`span${ch === ' ' ? '.sp' : ch === null ? '.hid' : ''}`, ch === null ? '_' : ch === ' ' ? ' ' : ch));
+  for (const ch of mask)
+    el.append(
+      h(
+        `span${ch === ' ' ? '.sp' : ch === null ? '.hid' : ''}`,
+        ch === null ? '_' : ch === ' ' ? ' ' : ch,
+      ),
+    );
   return el;
 }
 
@@ -63,21 +76,42 @@ function drawerTurn(root: HTMLElement, d: DrawerTurn, api: Api) {
   function draw(x: DrawerTurn) {
     bar.set(x.endsAt);
     // 📳 buzz when it's your turn to draw (choosing the word) and again shortly before the time is up
-    api.attention(x.phase === 'choose'
-      ? { key: `${x.key}:choose`, endsAt: x.endsAt, turn: true }
-      : { key: `${x.key}:draw`, endsAt: x.endsAt });
+    api.attention(
+      x.phase === 'choose'
+        ? { key: `${x.key}:choose`, endsAt: x.endsAt, turn: true }
+        : { key: `${x.key}:draw`, endsAt: x.endsAt },
+    );
     clear(top).append(h('span', t('common.round', { n: x.round, total: x.rounds })));
     if (x.phase !== phase) {
       phase = x.phase;
       clear(body);
       if (x.phase === 'choose') {
-        body.append(h('div.qp-big', t('draw.player.chooseWord')),
-          h('div.choices', (x.choices || []).map((c) => h('button.card.choice.drp-choice', {
-            onclick: () => { vibrate(20); api.send({ a: 'choose', key: c.key }); },
-          }, emojiImg('🖍️', 20), h('span.grow', c.word)))));
+        body.append(
+          h('div.qp-big', t('draw.player.chooseWord')),
+          h(
+            'div.choices',
+            (x.choices || []).map((c) =>
+              h(
+                'button.card.choice.drp-choice',
+                {
+                  onclick: () => {
+                    vibrate(20);
+                    api.send({ a: 'choose', key: c.key });
+                  },
+                },
+                emojiImg('🖍️', 20),
+                h('span.grow', c.word),
+              ),
+            ),
+          ),
+        );
       } else {
         pad = drawPad({ onOp: (op) => queue.push(op), t, emojiImg, vibrate });
-        body.append(h('div.drp-head', h('span.muted', t('draw.player.yourWord')), wordEl), pad.el, countEl);
+        body.append(
+          h('div.drp-head', h('span.muted', t('draw.player.yourWord')), wordEl),
+          pad.el,
+          countEl,
+        );
       }
     }
     wordEl.textContent = x.word || '';
@@ -104,9 +138,18 @@ function guesserTurn(root: HTMLElement, d: WatcherTurn, api: Api) {
   const board = new DrawBoard({ cls: 'draw-canvas.drp-view' });
   const status = h('div.drp-status');
   const feed = h('div.drp-feed');
-  const entry = textEntry({ placeholder: t('draw.player.placeholder'), max: 40, sendLabel: t('draw.player.send'), vibrate, autocapitalize: 'words', onSubmit: (text) => api.send({ a: 'guess', text }) });
+  const entry = textEntry({
+    placeholder: t('draw.player.placeholder'),
+    max: 40,
+    sendLabel: t('draw.player.send'),
+    vibrate,
+    autocapitalize: 'words',
+    onSubmit: (text) => api.send({ a: 'guess', text }),
+  });
   const waitEl = h('div.p-center.drp-wait');
-  root.append(h('div.g-col.drp', top, bar.el, maskBox, board.canvas, waitEl, status, entry.el, feed));
+  root.append(
+    h('div.g-col.drp', top, bar.el, maskBox, board.canvas, waitEl, status, entry.el, feed),
+  );
   api.send({ a: 'sync' });
 
   function draw(x: WatcherTurn) {
@@ -115,13 +158,20 @@ function guesserTurn(root: HTMLElement, d: WatcherTurn, api: Api) {
     // the audience view has no own result
     const solved = 'solved' in x ? x.solved : null;
     const word = 'word' in x ? x.word : null;
-    clear(top).append(h('span', t('common.round', { n: x.round, total: x.rounds })), h('span', api.audience ? t('common.audience') : t('draw.drawing', { name: drawer.name })));
+    clear(top).append(
+      h('span', t('common.round', { n: x.round, total: x.rounds })),
+      h('span', api.audience ? t('common.audience') : t('draw.drawing', { name: drawer.name })),
+    );
     clear(maskBox);
     if (x.mask) maskBox.append(miniMask(solved && word ? [...word] : x.mask));
     const choosing = x.phase === 'choose';
     board.canvas.classList.toggle('hidden', choosing);
     clear(waitEl);
-    if (choosing) waitEl.append(faceEl(drawer, 64), h('div.blink', t('draw.player.isChoosing', { name: drawer.name })));
+    if (choosing)
+      waitEl.append(
+        faceEl(drawer, 64),
+        h('div.blink', t('draw.player.isChoosing', { name: drawer.name })),
+      );
     entry.el.classList.toggle('hidden', choosing || !!solved);
     // 📳 not guessed yet: buzz shortly before the time is up
     api.attention(choosing || solved ? null : { key: `${x.key}:guess`, endsAt: x.endsAt });
@@ -135,7 +185,14 @@ function guesserTurn(root: HTMLElement, d: WatcherTurn, api: Api) {
     clear(feed);
     for (const f of x.feed.slice(-5)) {
       const p = api.player(f.pid);
-      feed.append(h(`div${f.ok ? '.ok' : ''}`, f.audience ? emojiImg('👀', 16) : faceEl(p, 16), h('b', ` ${p.name}: `), f.ok ? t('draw.guessedIt') : f.text));
+      feed.append(
+        h(
+          `div${f.ok ? '.ok' : ''}`,
+          f.audience ? emojiImg('👀', 16) : faceEl(p, 16),
+          h('b', ` ${p.name}: `),
+          f.ok ? t('draw.guessedIt') : f.text,
+        ),
+      );
     }
   }
   draw(d);
@@ -158,21 +215,32 @@ function end(root: HTMLElement, d: V<'end'>, api: Api) {
   const { t, emojiImg, vibrate } = api;
   // VIPs can keep the picture (saved as PNG on the server, e.g. on the NAS)
   const status = h('div.muted.drp-saved');
-  const saveBtn = api.me()?.vip && d.word
-    ? h('button.btn.cyan.drp-save', {
-      onclick: () => {
-        vibrate(15);
-        saveBtn!.disabled = true;
-        status.textContent = t('common.loading');
-        api.send({ a: 'save' });
-      },
-    }, emojiImg('🖼️', 18), t('draw.player.save'))
-    : null;
-  root.append(h('div.p-center',
-    h('div.muted', t('draw.wordWas')),
-    h('div.qp-big', d.word || '–'),
-    'mine' in d ? h(`div.qp-points.pop-in${d.mine ? '' : '.zero'}`, `+${d.mine || 0}`) : null,
-    saveBtn, saveBtn ? status : null));
+  const saveBtn =
+    api.me()?.vip && d.word
+      ? h(
+          'button.btn.cyan.drp-save',
+          {
+            onclick: () => {
+              vibrate(15);
+              saveBtn!.disabled = true;
+              status.textContent = t('common.loading');
+              api.send({ a: 'save' });
+            },
+          },
+          emojiImg('🖼️', 18),
+          t('draw.player.save'),
+        )
+      : null;
+  root.append(
+    h(
+      'div.p-center',
+      h('div.muted', t('draw.wordWas')),
+      h('div.qp-big', d.word || '–'),
+      'mine' in d ? h(`div.qp-points.pop-in${d.mine ? '' : '.zero'}`, `+${d.mine || 0}`) : null,
+      saveBtn,
+      saveBtn ? status : null,
+    ),
+  );
   return {
     onEvent(e: Ev) {
       if (e.e === 'saved') status.textContent = t('draw.player.saved', { file: e.file });

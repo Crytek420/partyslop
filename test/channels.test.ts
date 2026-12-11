@@ -7,12 +7,28 @@ import { startServer, openHost, type Msg } from './helpers.ts';
 // The games out of beta. Listed instead of the beta ones on purpose: a new game starts in beta and
 // so doesn't touch this file (no conflicts between parallel game branches) – only taking a game
 // out of beta adds it here.
-const STABLE = ['quiz', 'poker', 'songs', 'whoami', 'bluff', 'price', 'draw', 'taboo', 'geo', 'durak', 'quip', 'memory', 'salad', 'rap'];
+const STABLE = [
+  'quiz',
+  'poker',
+  'songs',
+  'whoami',
+  'bluff',
+  'price',
+  'draw',
+  'taboo',
+  'geo',
+  'durak',
+  'quip',
+  'memory',
+  'salad',
+  'rap',
+];
 const BETA = [...allGames.keys()].filter((id) => !STABLE.includes(id));
 
 test('every game outside STABLE is flagged beta – new games start in beta', () => {
   for (const id of STABLE) assert.ok(allGames.has(id), `${id} (in STABLE) exists`);
-  for (const g of allGames.values()) assert.equal(!!g.beta, !STABLE.includes(g.id), `${g.id}: beta flag`);
+  for (const g of allGames.values())
+    assert.equal(!!g.beta, !STABLE.includes(g.id), `${g.id}: beta flag`);
 });
 
 test('enabledGames leaves out beta games unless they are on', () => {
@@ -34,12 +50,25 @@ async function lobbyGames(env: Record<string, string>) {
   }
 }
 
-test('stable channel: no beta games in the lobby, BETA_GAMES=1 brings them back with the badge flag', { timeout: 30_000 }, async () => {
-  const stable = await lobbyGames({ RELEASE_CHANNEL: 'stable' });
-  assert.ok(stable.length > 0);
-  assert.ok(stable.every((g) => !g.beta && !BETA.includes(g.id)), 'stable lobby has no beta games');
+test(
+  'stable channel: no beta games in the lobby, BETA_GAMES=1 brings them back with the badge flag',
+  { timeout: 30_000 },
+  async () => {
+    const stable = await lobbyGames({ RELEASE_CHANNEL: 'stable' });
+    assert.ok(stable.length > 0);
+    assert.ok(
+      stable.every((g) => !g.beta && !BETA.includes(g.id)),
+      'stable lobby has no beta games',
+    );
 
-  const optIn = await lobbyGames({ RELEASE_CHANNEL: 'stable', BETA_GAMES: '1' });
-  assert.deepEqual(optIn.filter((g) => g.beta).map((g) => g.id).sort(), [...BETA].sort());
-  assert.ok(optIn.find((g) => g.id === 'quiz')?.beta === false);
-});
+    const optIn = await lobbyGames({ RELEASE_CHANNEL: 'stable', BETA_GAMES: '1' });
+    assert.deepEqual(
+      optIn
+        .filter((g) => g.beta)
+        .map((g) => g.id)
+        .sort(),
+      [...BETA].sort(),
+    );
+    assert.ok(optIn.find((g) => g.id === 'quiz')?.beta === false);
+  },
+);

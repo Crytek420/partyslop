@@ -6,7 +6,15 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { buildCard, countComponents, escapeMd, joinLink, tvLink, type LobbySnapshot, type SnapPlayer } from '../server/discord/card.ts';
+import {
+  buildCard,
+  countComponents,
+  escapeMd,
+  joinLink,
+  tvLink,
+  type LobbySnapshot,
+  type SnapPlayer,
+} from '../server/discord/card.ts';
 import { renderRoster, rosterSize, imageName, woffToSfnt, TILE } from '../server/discord/roster.ts';
 import { LobbyPoster, type DiscordTransport, type OutMessage } from '../server/discord/bot.ts';
 import { clientIdFromToken, inviteUrl, statusText } from '../server/discord/index.ts';
@@ -15,10 +23,24 @@ import { Room } from '../server/room.ts';
 import { startServer, adminReq, openHost, type TestServer } from './helpers.ts';
 import type { Deps, DiscordState } from '../server/types.ts';
 
-const t = (key: string, params: Record<string, string | number> = {}) => `${key}${Object.entries(params).map(([k, v]) => ` ${k}=${v}`).join('')}`;
+const t = (key: string, params: Record<string, string | number> = {}) =>
+  `${key}${Object.entries(params)
+    .map(([k, v]) => ` ${k}=${v}`)
+    .join('')}`;
 
 function player(i: number, extra: Partial<SnapPlayer> = {}): SnapPlayer {
-  return { id: `p${i}`, name: `Spieler ${i}`, color: '#3b5dc9', avatar: null, avatarV: 0, online: true, playing: false, watching: false, bot: false, ...extra };
+  return {
+    id: `p${i}`,
+    name: `Spieler ${i}`,
+    color: '#3b5dc9',
+    avatar: null,
+    avatarV: 0,
+    online: true,
+    playing: false,
+    watching: false,
+    bot: false,
+    ...extra,
+  };
 }
 
 function snap(extra: Partial<LobbySnapshot> = {}): LobbySnapshot {
@@ -29,7 +51,14 @@ function snap(extra: Partial<LobbySnapshot> = {}): LobbySnapshot {
     phase: 'lobby',
     host: 'Anna',
     createdAt: 1_700_000_000_000,
-    game: { id: 'quiz', icon: '🔢', name: 'Schätzomat', tagline: 'Schätzen!', minPlayers: 1, maxPlayers: 24 },
+    game: {
+      id: 'quiz',
+      icon: '🔢',
+      name: 'Schätzomat',
+      tagline: 'Schätzen!',
+      minPlayers: 1,
+      maxPlayers: 24,
+    },
     players: [player(1), player(2)],
     ...extra,
   };
@@ -43,14 +72,23 @@ const texts = (c: unknown): string => JSON.stringify(c);
 test('card: join link button, game line, ≤ 40 components even with 24 players', () => {
   const s = snap({ players: Array.from({ length: 24 }, (_, i) => player(i)) });
   const card = buildCard(s, t);
-  assert.ok(countComponents(card.components) <= 40, `components: ${countComponents(card.components)}`);
+  assert.ok(
+    countComponents(card.components) <= 40,
+    `components: ${countComponents(card.components)}`,
+  );
   assert.equal(card.flags, 1 << 15);
   assert.equal(joinLink(s), 'https://party.example.com/join/ABCDE');
   const json = texts(card.components);
-  assert.match(json, /"style":5,"label":"discord\.join","emoji":\{"name":"🎮"\},"url":"https:\/\/party\.example\.com\/join\/ABCDE"/);
+  assert.match(
+    json,
+    /"style":5,"label":"discord\.join","emoji":\{"name":"🎮"\},"url":"https:\/\/party\.example\.com\/join\/ABCDE"/,
+  );
   assert.match(json, /discord\.join"/);
   assert.equal(tvLink(s), 'https://party.example.com/tv/ABCDE');
-  assert.match(json, /"style":5,"label":"discord\.watch","emoji":\{"name":"📺"\},"url":"https:\/\/party\.example\.com\/tv\/ABCDE"/);
+  assert.match(
+    json,
+    /"style":5,"label":"discord\.watch","emoji":\{"name":"📺"\},"url":"https:\/\/party\.example\.com\/tv\/ABCDE"/,
+  );
   assert.match(json, /attachment:\/\/roster\.png/);
   assert.match(json, /discord\.selected game=\*\*Schätzomat\*\*/);
   assert.match(json, /discord\.players n=24/);
@@ -68,13 +106,18 @@ test('card: running game changes label and line, empty lobby has no picture', ()
 });
 
 test('card: offline players only while they play, watchers and bots marked, markdown escaped', () => {
-  const card = buildCard(snap({ players: [
-    player(1, { name: '*Bold*_x' }),
-    player(2, { online: false }),
-    player(3, { online: false, playing: true }),
-    player(4, { watching: true }),
-    player(5, { bot: true }),
-  ] }), t);
+  const card = buildCard(
+    snap({
+      players: [
+        player(1, { name: '*Bold*_x' }),
+        player(2, { online: false }),
+        player(3, { online: false, playing: true }),
+        player(4, { watching: true }),
+        player(5, { bot: true }),
+      ],
+    }),
+    t,
+  );
   const json = texts(card.components);
   assert.match(json, /\\\\\*Bold\\\\\*\\\\_x/);
   assert.doesNotMatch(json, /Spieler 2/);
@@ -98,9 +141,16 @@ test('roster: size grows with the players, selfies and color tiles render', asyn
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-roster-'));
   try {
     const selfie = path.join(dir, 'p0.png');
-    await sharp({ create: { width: 128, height: 128, channels: 3, background: '#ff0000' } }).png().toFile(selfie);
+    await sharp({ create: { width: 128, height: 128, channels: 3, background: '#ff0000' } })
+      .png()
+      .toFile(selfie);
     for (const n of [1, 6, 7, 24]) {
-      const players = Array.from({ length: n }, (_, i) => player(i, i === 0 ? { avatar: selfie, avatarV: 1 } : { online: i % 5 !== 3, playing: true }));
+      const players = Array.from({ length: n }, (_, i) =>
+        player(
+          i,
+          i === 0 ? { avatar: selfie, avatarV: 1 } : { online: i % 5 !== 3, playing: true },
+        ),
+      );
       const png = await renderRoster(players);
       const meta = await sharp(png).metadata();
       const size = rosterSize(n);
@@ -111,7 +161,10 @@ test('roster: size grows with the players, selfies and color tiles render', asyn
     // the selfie is used – or not, with DISCORD_AVATARS=0
     const pixel = async (avatars: boolean) => {
       const png = await renderRoster([player(0, { avatar: selfie, avatarV: 1 })], { avatars });
-      const { data } = await sharp(png).extract({ left: 16 + TILE / 2, top: 16 + TILE / 2, width: 1, height: 1 }).raw().toBuffer({ resolveWithObject: true });
+      const { data } = await sharp(png)
+        .extract({ left: 16 + TILE / 2, top: 16 + TILE / 2, width: 1, height: 1 })
+        .raw()
+        .toBuffer({ resolveWithObject: true });
       return [...data.subarray(0, 3)];
     };
     assert.deepEqual(await pixel(true), [255, 0, 0]);
@@ -125,7 +178,9 @@ test('roster: names keep Latin-1 only and are shortened; WOFF unpacks to a TrueT
   assert.equal(imageName('Jürgen 😂'), 'Jürgen');
   assert.equal(imageName('😂'), '?');
   assert.equal(imageName('Maximilian-Alexander'), 'Maximilian-.');
-  const woff = fs.readFileSync(path.resolve('node_modules/@fontsource/vt323/files/vt323-latin-400-normal.woff'));
+  const woff = fs.readFileSync(
+    path.resolve('node_modules/@fontsource/vt323/files/vt323-latin-400-normal.woff'),
+  );
   const ttf = woffToSfnt(woff);
   assert.equal(ttf.readUInt32BE(0), 0x00010000);
   assert.throws(() => woffToSfnt(Buffer.from('nope')));
@@ -136,7 +191,10 @@ test('invite link and application id from the token', () => {
   assert.equal(clientIdFromToken(`${Buffer.from(id).toString('base64')}.xyz.abc`), id);
   assert.equal(clientIdFromToken('garbage'), '');
   const url = inviteUrl(id);
-  assert.match(url, /^https:\/\/discord\.com\/oauth2\/authorize\?client_id=123456789012345678&scope=bot%20applications\.commands&permissions=\d+$/);
+  assert.match(
+    url,
+    /^https:\/\/discord\.com\/oauth2\/authorize\?client_id=123456789012345678&scope=bot%20applications\.commands&permissions=\d+$/,
+  );
 });
 
 // ------------------------------------------------------------------ sync rules
@@ -181,20 +239,35 @@ function setup(opts: { state?: DiscordState; graceMs?: number } = {}) {
   const state: DiscordState = opts.state ?? { channels: {}, messages: {} };
   let renders = 0;
   let saves = 0;
-  const poster = new LobbyPoster(state, {
-    codes: () => [...lobbies.keys()],
-    snapshot: (code) => lobbies.get(code) ?? null,
-  }, {
-    t,
-    throttleMs: 20,
-    coalesceMs: 5,
-    graceMs: opts.graceMs ?? 60_000,
-    render: async () => { renders++; return Buffer.from('png'); },
-    save: () => { saves++; },
-    log: () => {},
-  });
+  const poster = new LobbyPoster(
+    state,
+    {
+      codes: () => [...lobbies.keys()],
+      snapshot: (code) => lobbies.get(code) ?? null,
+    },
+    {
+      t,
+      throttleMs: 20,
+      coalesceMs: 5,
+      graceMs: opts.graceMs ?? 60_000,
+      render: async () => {
+        renders++;
+        return Buffer.from('png');
+      },
+      save: () => {
+        saves++;
+      },
+      log: () => {},
+    },
+  );
   const tr = new FakeTransport();
-  const chan = (name: string) => ({ guildId: 'g1', guildName: 'Gilde', channelName: name, addedBy: 'mod', addedAt: 1 });
+  const chan = (name: string) => ({
+    guildId: 'g1',
+    guildName: 'Gilde',
+    channelName: name,
+    addedBy: 'mod',
+    addedAt: 1,
+  });
   return { lobbies, state, poster, tr, chan, renders: () => renders, saves: () => saves };
 }
 
@@ -336,7 +409,9 @@ test('sync: lost channel is unsubscribed, a deleted card is posted again', async
 
 test('sync: after a restart cards are adopted by reopened lobbies, the others go after the grace time', async () => {
   const state: DiscordState = {
-    channels: { c1: { guildId: 'g', guildName: 'G', channelName: 'lobbys', addedBy: 'mod', addedAt: 1 } },
+    channels: {
+      c1: { guildId: 'g', guildName: 'G', channelName: 'lobbys', addedBy: 'mod', addedAt: 1 },
+    },
     messages: { ABCDE: { c1: 'old1' }, FGHIJ: { c1: 'old2' } },
   };
   const { lobbies, poster, tr } = setup({ state, graceMs: 40 });
@@ -393,11 +468,21 @@ test('Room.discordSnapshot: players, selfie file, address, hidden flag', () => {
   assert.equal(s.joinBase, null, 'no TV, no PUBLIC_URL');
   assert.equal(s.hidden, true);
   assert.equal(s.host, 'Anna');
-  assert.deepEqual(s.game, { id: 'quiz', icon: '🔢', name: 'quiz.name', tagline: 'quiz.tagline', minPlayers: 1, maxPlayers: 24 });
-  assert.deepEqual(s.players.map((p) => [p.id, p.avatar, p.avatarV, p.online, p.playing]), [
-    ['a', '/data/avatars/a.png', 3, true, false],
-    ['b', null, 0, false, true],
-  ]);
+  assert.deepEqual(s.game, {
+    id: 'quiz',
+    icon: '🔢',
+    name: 'quiz.name',
+    tagline: 'quiz.tagline',
+    minPlayers: 1,
+    maxPlayers: 24,
+  });
+  assert.deepEqual(
+    s.players.map((p) => [p.id, p.avatar, p.avatarV, p.online, p.playing]),
+    [
+      ['a', '/data/avatars/a.png', 3, true, false],
+      ['b', null, 0, false, true],
+    ],
+  );
   (deps.config as { publicUrl: string }).publicUrl = 'https://party.example.com';
   s = room.discordSnapshot();
   assert.equal(s.joinBase, 'https://party.example.com');
@@ -408,7 +493,10 @@ test('Room.discordSnapshot: players, selfie file, address, hidden flag', () => {
 let off: TestServer;
 let noToken: TestServer;
 before(async () => {
-  [off, noToken] = await Promise.all([startServer(), startServer({ env: { DISCORD: '1', DISCORD_TOKEN: '' } })]);
+  [off, noToken] = await Promise.all([
+    startServer(),
+    startServer({ env: { DISCORD: '1', DISCORD_TOKEN: '' } }),
+  ]);
 });
 after(async () => {
   await Promise.all([off?.stop(), noToken?.stop()]);
@@ -417,14 +505,21 @@ after(async () => {
 test('server: bot off → no Discord status; switched on without token → error, games still work', async () => {
   const a = await adminReq(off, 'GET', '/api/admin/overview');
   assert.equal(a.json.discord, null);
-  assert.equal((await adminReq(off, 'POST', '/api/admin/discord/unsubscribe', { channelId: 'x' })).status, 404);
+  assert.equal(
+    (await adminReq(off, 'POST', '/api/admin/discord/unsubscribe', { channelId: 'x' })).status,
+    404,
+  );
 
   const b = await adminReq(noToken, 'GET', '/api/admin/overview');
   assert.equal(b.json.discord.state, 'error');
   assert.equal(b.json.discord.publicUrlMissing, true);
   assert.deepEqual(b.json.discord.channels, []);
   assert.match(noToken.logs(), /DISCORD_TOKEN fehlt/);
-  assert.equal((await adminReq(noToken, 'POST', '/api/admin/discord/unsubscribe', { channelId: 'x' })).json.error, 'not_found');
+  assert.equal(
+    (await adminReq(noToken, 'POST', '/api/admin/discord/unsubscribe', { channelId: 'x' })).json
+      .error,
+    'not_found',
+  );
 
   // the lobby works; the "Auf Discord" switch only shows while the bot is online
   const host = await openHost(noToken);
@@ -459,8 +554,14 @@ test('PUBLIC_URL without scheme gets https://, invalid links never reach a Disco
 
 test('status: the bot shows the image version – release, PR branch or beta commit', () => {
   const sha = '0123456789abcdef';
-  assert.equal(statusText(appVersion({ APP_VERSION: '0.4.0', GIT_SHA: sha, RELEASE_CHANNEL: 'stable' })), 'v0.4.0');
-  assert.equal(statusText(appVersion({ IMAGE_TAG: 'feat-xyz', GIT_SHA: sha, RELEASE_CHANNEL: 'beta' })), 'feat-xyz');
+  assert.equal(
+    statusText(appVersion({ APP_VERSION: '0.4.0', GIT_SHA: sha, RELEASE_CHANNEL: 'stable' })),
+    'v0.4.0',
+  );
+  assert.equal(
+    statusText(appVersion({ IMAGE_TAG: 'feat-xyz', GIT_SHA: sha, RELEASE_CHANNEL: 'beta' })),
+    'feat-xyz',
+  );
   assert.equal(statusText(appVersion({ GIT_SHA: sha, RELEASE_CHANNEL: 'beta' })), 'beta-0123456');
   assert.match(statusText(appVersion({})), /^v\d+\.\d+\.\d+-dev$/);
 });

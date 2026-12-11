@@ -70,7 +70,11 @@
     }
   ],
   "inputs": [
-    { "id": "lobbyCode", "type": "promptString", "description": "Lobby code (the TV's address: /ABCDE)" },
+    {
+      "id": "lobbyCode",
+      "type": "promptString",
+      "description": "Lobby code (the TV's address: /ABCDE)"
+    },
     { "id": "botCount", "type": "promptString", "description": "Number of bots", "default": "3" }
   ]
 }

@@ -77,7 +77,8 @@ export class Store {
     delete this.data.profiles[id];
     if (this.data.contentTracking) delete this.data.contentTracking[id];
     for (const d of Object.values(this.data.devices)) if (d.profileId === id) d.profileId = null;
-    for (const [h, s] of Object.entries(this.data.hostSessions)) if (s.profileId === id) delete this.data.hostSessions[h];
+    for (const [h, s] of Object.entries(this.data.hostSessions))
+      if (s.profileId === id) delete this.data.hostSessions[h];
     this.save();
   }
 

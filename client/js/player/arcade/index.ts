@@ -27,7 +27,11 @@ export interface Arcade {
   nudge(): void;
 }
 
-export function createArcade({ call, onAchievement, vibrate }: {
+export function createArcade({
+  call,
+  onAchievement,
+  vibrate,
+}: {
   call: ApiCall;
   onAchievement: (ach: AchievementInfo) => void;
   vibrate: (p: number | number[]) => void;
@@ -56,7 +60,11 @@ export function createArcade({ call, onAchievement, vibrate }: {
   }
 
   function topBar(...center: Node[]) {
-    return h('div.arcade-bar', ...center, h('button.btn.ghost.small', { onclick: close, 'aria-label': t('common.close') }, '✕'));
+    return h(
+      'div.arcade-bar',
+      ...center,
+      h('button.btn.ghost.small', { onclick: close, 'aria-label': t('common.close') }, '✕'),
+    );
   }
 
   function showMenu() {
@@ -65,24 +73,40 @@ export function createArcade({ call, onAchievement, vibrate }: {
     stage = null;
     const list = h('div.arcade-list');
     for (const g of GAMES) {
-      list.append(h('button.card.arcade-game', { onclick: () => play(g) },
-        emojiImg(g.icon, 40),
-        h('div.grow',
-          h('div.arcade-gname', t(`arcade.${g.id}.name`)),
-          h('div.muted', t(`arcade.${g.id}.tagline`)),
-          best[g.id] ? h('div.arcade-best', emojiImg('🏆', 14), ` ${t('arcade.record', { n: fmt(best[g.id]) })}`) : null)));
+      list.append(
+        h(
+          'button.card.arcade-game',
+          { onclick: () => play(g) },
+          emojiImg(g.icon, 40),
+          h(
+            'div.grow',
+            h('div.arcade-gname', t(`arcade.${g.id}.name`)),
+            h('div.muted', t(`arcade.${g.id}.tagline`)),
+            best[g.id]
+              ? h(
+                  'div.arcade-best',
+                  emojiImg('🏆', 14),
+                  ` ${t('arcade.record', { n: fmt(best[g.id]) })}`,
+                )
+              : null,
+          ),
+        ),
+      );
     }
     clear(root).append(
       topBar(h('h2.grow', emojiImg('🕹️', 22), ` ${t('arcade.name')}`)),
       h('div.arcade-menu', h('div.muted', t('arcade.hint')), list),
-      nudgeBar());
+      nudgeBar(),
+    );
   }
 
   function play(g: (typeof GAMES)[number]) {
     if (!root) return;
     const scoreEl = h('div.arcade-score', '0');
     const bestEl = h('div.arcade-rec');
-    const showBest = () => { bestEl.textContent = t('arcade.record', { n: fmt(best[g.id] || 0) }); };
+    const showBest = () => {
+      bestEl.textContent = t('arcade.record', { n: fmt(best[g.id] || 0) });
+    };
     showBest();
     const hooks: ArcadeHooks = {
       best: () => best[g.id] || 0,
@@ -100,20 +124,30 @@ export function createArcade({ call, onAchievement, vibrate }: {
       },
     };
     stage?.destroy();
-    stage = runGame(g.make(hooks), (n) => { scoreEl.textContent = fmt(n); });
+    stage = runGame(g.make(hooks), (n) => {
+      scoreEl.textContent = fmt(n);
+    });
     clear(root).append(
-      h('div.arcade-bar',
+      h(
+        'div.arcade-bar',
         h('button.btn.ghost.small', { onclick: showMenu, 'aria-label': t('common.back') }, '◀'),
         h('div.grow.arcade-title', emojiImg(g.icon, 18), ` ${t(`arcade.${g.id}.name`)}`),
         h('div.arcade-scores', scoreEl, bestEl),
-        h('button.btn.ghost.small', { onclick: close, 'aria-label': t('common.close') }, '✕')),
+        h('button.btn.ghost.small', { onclick: close, 'aria-label': t('common.close') }, '✕'),
+      ),
       stage.el,
-      nudgeBar());
+      nudgeBar(),
+    );
   }
 
   let nudged = false;
   function nudgeBar() {
-    return h(`button.btn.block.yellow.arcade-nudge${nudged ? '' : '.hidden'}`, { onclick: close }, emojiImg('🎉', 18), ` ${t('arcade.gameWaiting')} ${t('arcade.toGame')} ▶`);
+    return h(
+      `button.btn.block.yellow.arcade-nudge${nudged ? '' : '.hidden'}`,
+      { onclick: close },
+      emojiImg('🎉', 18),
+      ` ${t('arcade.gameWaiting')} ${t('arcade.toGame')} ▶`,
+    );
   }
 
   return {

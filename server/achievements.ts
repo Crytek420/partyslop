@@ -30,18 +30,25 @@ export const CORE_ACHIEVEMENTS: (GameAchievement & { earned: (p: Profile) => boo
 ];
 
 /** Keys of the core achievements a profile has earned by its stats but not unlocked yet. */
-export const missingCoreAchievements = (p: Profile) => CORE_ACHIEVEMENTS.filter((a) => a.earned(p) && !p.achievements[`core:${a.id}`]).map((a) => `core:${a.id}`);
+export const missingCoreAchievements = (p: Profile) =>
+  CORE_ACHIEVEMENTS.filter((a) => a.earned(p) && !p.achievements[`core:${a.id}`]).map(
+    (a) => `core:${a.id}`,
+  );
 
-export function buildRegistry(games: Map<string, GameDef>, t: Translate): Map<string, AchievementDef> {
+export function buildRegistry(
+  games: Map<string, GameDef>,
+  t: Translate,
+): Map<string, AchievementDef> {
   const reg = new Map<string, AchievementDef>();
-  const add = (ns: string, a: GameAchievement, prefix: string) => reg.set(`${ns}:${a.id}`, {
-    key: `${ns}:${a.id}`,
-    game: ns,
-    icon: a.icon,
-    secret: !!a.secret,
-    name: t(`${prefix}.ach.${a.id}.name`),
-    desc: t(`${prefix}.ach.${a.id}.desc`),
-  });
+  const add = (ns: string, a: GameAchievement, prefix: string) =>
+    reg.set(`${ns}:${a.id}`, {
+      key: `${ns}:${a.id}`,
+      game: ns,
+      icon: a.icon,
+      secret: !!a.secret,
+      name: t(`${prefix}.ach.${a.id}.name`),
+      desc: t(`${prefix}.ach.${a.id}.desc`),
+    });
   for (const a of CORE_ACHIEVEMENTS) add('core', a, 'core');
   for (const g of games.values()) for (const a of g.achievements || []) add(g.id, a, g.id);
   for (const a of ARCADE_ACHIEVEMENTS) add('arcade', a, 'arcade');

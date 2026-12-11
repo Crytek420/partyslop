@@ -39,7 +39,12 @@ export function findPoints(ms: number, totalMs: number): number {
 /** A position in the picture: 0..1 of its width and height. */
 export type XY = [number, number];
 /** A box in the picture, as fractions like XY. */
-export interface FBox { x: number; y: number; w: number; h: number }
+export interface FBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
 /** The picture of the round. */
 export interface SceneInfo {
@@ -50,9 +55,17 @@ export interface SceneInfo {
 }
 
 /** The search gets easier: a circle (fractions; r of the width) the wanted person is in. */
-export interface Hint { x: number; y: number; r: number }
+export interface Hint {
+  x: number;
+  y: number;
+  r: number;
+}
 
-export interface Found { pid: string; ms: number; points: number }
+export interface Found {
+  pid: string;
+  ms: number;
+  points: number;
+}
 
 export interface WimmelResult {
   pid: string;
@@ -64,8 +77,18 @@ export interface WimmelResult {
   pins: XY[];
 }
 
-interface Round { key: string; round: number; rounds: number }
-interface Intro { screen: 'intro'; key: string; rounds: number; time: number; difficulty: Difficulty }
+interface Round {
+  key: string;
+  round: number;
+  rounds: number;
+}
+interface Intro {
+  screen: 'intro';
+  key: string;
+  rounds: number;
+  time: number;
+  difficulty: Difficulty;
+}
 type Wanted = Round & { screen: 'wanted'; look: Look; map: MapId; endsAt: number };
 type Scores = { screen: 'scores'; key: string };
 
@@ -73,10 +96,23 @@ export type WimmelHostView =
   | (Intro & { endsAt: number })
   | Wanted
   | (Round & {
-      screen: 'search'; scene: SceneInfo; look: Look; endsAt: number; hint: Hint | null;
-      players: string[]; found: Found[]; misses: Record<string, number>; out: string[];
+      screen: 'search';
+      scene: SceneInfo;
+      look: Look;
+      endsAt: number;
+      hint: Hint | null;
+      players: string[];
+      found: Found[];
+      misses: Record<string, number>;
+      out: string[];
     })
-  | (Round & { screen: 'reveal'; scene: SceneInfo; look: Look; target: FBox; results: WimmelResult[] })
+  | (Round & {
+      screen: 'reveal';
+      scene: SceneInfo;
+      look: Look;
+      target: FBox;
+      results: WimmelResult[];
+    })
   | (Scores & { standings: (Standing & { delta: number })[]; last: boolean });
 
 export type WimmelPlayerView =
@@ -84,7 +120,11 @@ export type WimmelPlayerView =
   | { screen: 'wait'; key: string }
   | Wanted
   | (Round & {
-      screen: 'search'; scene: SceneInfo; look: Look; endsAt: number; hint: Hint | null;
+      screen: 'search';
+      scene: SceneInfo;
+      look: Look;
+      endsAt: number;
+      hint: Hint | null;
       /** my wrong guesses */
       misses: XY[];
       /** server time until which my phone is frozen (0: not frozen) */
@@ -94,7 +134,13 @@ export type WimmelPlayerView =
       /** I'm out of guesses this round */
       out: boolean;
     })
-  | (Round & { screen: 'reveal'; scene: SceneInfo; look: Look; target: FBox; mine: WimmelResult | null })
+  | (Round & {
+      screen: 'reveal';
+      scene: SceneInfo;
+      look: Look;
+      target: FBox;
+      mine: WimmelResult | null;
+    })
   | (Scores & Partial<Standing> & { delta?: number; players: number });
 
 export type WimmelTypes = {

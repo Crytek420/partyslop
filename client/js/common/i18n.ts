@@ -15,13 +15,20 @@ export async function loadI18n() {
 
 /** Translate key with {param} interpolation. Falls back to the key itself. */
 export function t(key: string, params: TParams = {}): string {
-  const s = key.split('.').reduce<string | Dict | undefined>((o, k) => (o == null || typeof o === 'string' ? undefined : o[k]), dict);
+  const s = key
+    .split('.')
+    .reduce<
+      string | Dict | undefined
+    >((o, k) => (o == null || typeof o === 'string' ? undefined : o[k]), dict);
   if (typeof s !== 'string') return key;
   return s.replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? `{${k}}`));
 }
 
-export const fmt = (n: number | null | undefined) => (n == null || Number.isNaN(n) ? '–' : nf.format(n));
+export const fmt = (n: number | null | undefined) =>
+  n == null || Number.isNaN(n) ? '–' : nf.format(n);
 /** Formats a quiz answer/guess; years are shown without thousands separator ("1989", not "1.989"). */
-export const fmtAnswer = (n: number | null | undefined, year?: boolean) => (year && n != null && !Number.isNaN(n) ? String(n) : fmt(n));
+export const fmtAnswer = (n: number | null | undefined, year?: boolean) =>
+  year && n != null && !Number.isNaN(n) ? String(n) : fmt(n);
 export const locale = () => (typeof dict._locale === 'string' ? dict._locale : 'de-DE');
-export const points = (n: number) => (Math.abs(n) === 1 ? t('common.point') : t('common.points', { n: fmt(n) }));
+export const points = (n: number) =>
+  Math.abs(n) === 1 ? t('common.point') : t('common.points', { n: fmt(n) });

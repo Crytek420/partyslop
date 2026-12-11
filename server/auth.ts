@@ -44,7 +44,10 @@ export const LOCK_RULES = {
 } satisfies Record<string, LockRule>;
 
 /** Answers to failed attempts take a moment – scripts get slow, people don't notice. */
-export const failDelay = () => (process.env.AUTH_FAIL_DELAY === '0' ? Promise.resolve() : new Promise((r) => setTimeout(r, 300 + Math.random() * 400)));
+export const failDelay = () =>
+  process.env.AUTH_FAIL_DELAY === '0'
+    ? Promise.resolve()
+    : new Promise((r) => setTimeout(r, 300 + Math.random() * 400));
 
 export class Auth {
   store: Store;
@@ -57,7 +60,8 @@ export class Auth {
     this.config = config;
     setInterval(() => {
       const now = Date.now();
-      for (const [k, f] of this.failures) if (f.reset < now && f.until < now) this.failures.delete(k);
+      for (const [k, f] of this.failures)
+        if (f.reset < now && f.until < now) this.failures.delete(k);
     }, MIN).unref();
   }
 
@@ -100,7 +104,12 @@ export class Auth {
    */
   issue(req: IncomingMessage, room: string | null = null): string {
     const tok = randomId(32);
-    this.store.data.devices[sha256(tok)] = { profileId: null, room, createdAt: Date.now(), lastSeen: Date.now() };
+    this.store.data.devices[sha256(tok)] = {
+      profileId: null,
+      room,
+      createdAt: Date.now(),
+      lastSeen: Date.now(),
+    };
     this.store.save();
     const secure = isHttps(req, this.config.trustProxy) ? '; Secure' : '';
     return `${COOKIE}=${tok}; Path=/; Max-Age=${400 * 86400}; HttpOnly; SameSite=Lax${secure}`;
@@ -117,18 +126,31 @@ export class Auth {
     if (tok) {
       const hash = sha256(tok);
       const rec = this.store.data.hostSessions[hash];
-      if (rec && Date.now() - rec.createdAt < HOST_MAX_AGE * 1000 && this.store.profile(rec.profileId)?.vip) return { hash, rec };
+      if (
+        rec &&
+        Date.now() - rec.createdAt < HOST_MAX_AGE * 1000 &&
+        this.store.profile(rec.profileId)?.vip
+      )
+        return { hash, rec };
     }
     const dev = this.device(req);
     const pid = dev?.rec.profileId;
-    if (pid && this.store.profile(pid)?.vip) return { hash: null, rec: { profileId: pid, createdAt: dev.rec.createdAt, lastSeen: Date.now() } };
+    if (pid && this.store.profile(pid)?.vip)
+      return {
+        hash: null,
+        rec: { profileId: pid, createdAt: dev.rec.createdAt, lastSeen: Date.now() },
+      };
     return null;
   }
 
   /** Starts a host session for a VIP profile; returns the Set-Cookie header value. */
   issueHost(req: IncomingMessage, profileId: string): string {
     const tok = randomId(32);
-    this.store.data.hostSessions[sha256(tok)] = { profileId, createdAt: Date.now(), lastSeen: Date.now() };
+    this.store.data.hostSessions[sha256(tok)] = {
+      profileId,
+      createdAt: Date.now(),
+      lastSeen: Date.now(),
+    };
     this.store.save();
     const secure = isHttps(req, this.config.trustProxy) ? '; Secure' : '';
     return `${HOST_COOKIE}=${tok}; Path=/; Max-Age=${HOST_MAX_AGE}; HttpOnly; SameSite=Lax${secure}`;
@@ -146,7 +168,8 @@ export class Auth {
 
   /** A profile lost its VIP status (or was deleted): it can't host any more. */
   revokeHostSessions(profileId: string) {
-    for (const [h, s] of Object.entries(this.store.data.hostSessions)) if (s.profileId === profileId) delete this.store.data.hostSessions[h];
+    for (const [h, s] of Object.entries(this.store.data.hostSessions))
+      if (s.profileId === profileId) delete this.store.data.hostSessions[h];
     this.store.save();
   }
 
@@ -157,7 +180,8 @@ export class Auth {
 
   /** Signs out every device of one lobby. */
   revokeRoom(code: string) {
-    for (const [h, d] of Object.entries(this.store.data.devices)) if (d.room === code) delete this.store.data.devices[h];
+    for (const [h, d] of Object.entries(this.store.data.devices))
+      if (d.room === code) delete this.store.data.devices[h];
     this.store.save();
   }
 
@@ -174,7 +198,8 @@ export class Auth {
   }
 
   revokeProfile(profileId: string) {
-    for (const [h, d] of Object.entries(this.store.data.devices)) if (d.profileId === profileId) delete this.store.data.devices[h];
+    for (const [h, d] of Object.entries(this.store.data.devices))
+      if (d.profileId === profileId) delete this.store.data.devices[h];
     this.store.save();
   }
 }

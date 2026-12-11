@@ -23,7 +23,16 @@ export interface QuizGuess {
 }
 
 export type QuizHostView =
-  | { screen: 'intro'; key: string; ns: string; icon: string; rounds: number; answerTime: number; endsAt: number; points: QuizPoints }
+  | {
+      screen: 'intro';
+      key: string;
+      ns: string;
+      icon: string;
+      rounds: number;
+      answerTime: number;
+      endsAt: number;
+      points: QuizPoints;
+    }
   | {
       screen: 'question';
       key: string;
@@ -52,14 +61,48 @@ export type QuizHostView =
       guesses: QuizGuess[];
       missing: string[];
     }
-  | { screen: 'scores'; key: string; round: number; rounds: number; standings: (Standing & { delta: number })[]; last: boolean };
+  | {
+      screen: 'scores';
+      key: string;
+      round: number;
+      rounds: number;
+      standings: (Standing & { delta: number })[];
+      last: boolean;
+    };
 
 export type QuizPlayerView =
   | { screen: 'intro'; key: string; ns: string; icon: string; rounds: number; points: QuizPoints }
-  | { screen: 'question'; key: string; round: number; rounds: number; text: string; unit: string; year?: boolean; endsAt: number; submitted: boolean; value: number | null }
+  | {
+      screen: 'question';
+      key: string;
+      round: number;
+      rounds: number;
+      text: string;
+      unit: string;
+      year?: boolean;
+      endsAt: number;
+      submitted: boolean;
+      value: number | null;
+    }
   | { screen: 'wait'; key: string }
-  | { screen: 'reveal'; key: string; correct: number; unit: string; year?: boolean; mine: Omit<QuizGuess, 'pid'> | null; total: number }
-  | { screen: 'scores'; key: string; rank: number | null; score: number; delta: number; players: number; last: boolean };
+  | {
+      screen: 'reveal';
+      key: string;
+      correct: number;
+      unit: string;
+      year?: boolean;
+      mine: Omit<QuizGuess, 'pid'> | null;
+      total: number;
+    }
+  | {
+      screen: 'scores';
+      key: string;
+      rank: number | null;
+      score: number;
+      delta: number;
+      players: number;
+      last: boolean;
+    };
 
 export type QuizTypes = {
   host: QuizHostView;

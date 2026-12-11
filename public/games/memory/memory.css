@@ -1,42 +1,147 @@
 /* ============================================================ Pärchenjagd */
 /* board (TV + phone): fills the free space, cards keep a 4:5 shape */
-.mm-board-wrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; container-type: size; }
-.mm-board {
-  display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: calc(var(--px) * 2);
-  width: min(100cqw, 100cqh * var(--cols) / (var(--rows) * 1.25) * .94);
+.mm-board-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
 }
-.mm-card { aspect-ratio: 4 / 5; position: relative; box-shadow: 0 0 0 var(--px) var(--line); }
-.mm-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.mm-face img { width: 72%; height: auto; }
+.mm-board {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: calc(var(--px) * 2);
+  width: min(100cqw, 100cqh * var(--cols) / (var(--rows) * 1.25) * 0.94);
+}
+.mm-card {
+  aspect-ratio: 4 / 5;
+  position: relative;
+  box-shadow: 0 0 0 var(--px) var(--line);
+}
+.mm-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mm-face img {
+  width: 72%;
+  height: auto;
+}
 .mm-card.down {
   background: var(--panel2);
-  background-image: repeating-linear-gradient(45deg, var(--panel3) 0 calc(var(--px) * 2), transparent calc(var(--px) * 2) calc(var(--px) * 4));
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--panel3) 0 calc(var(--px) * 2),
+    transparent calc(var(--px) * 2) calc(var(--px) * 4)
+  );
 }
-.mm-card.down .mm-face::after { content: '?'; font-family: var(--title); color: var(--muted); font-size: 1.4em; opacity: .7; }
-.mm-card.up { background: #f4ecff; animation: mm-flip .25s steps(4); }
-.mm-card.gone { background: var(--panel); box-shadow: 0 0 0 var(--px) var(--by, var(--line)); animation: mm-flip .25s steps(4); }
-.mm-card.gone img { opacity: .55; }
-.mm-board.active .mm-card.down { cursor: pointer; box-shadow: 0 0 0 var(--px) var(--yellow); }
-.mm-board.active .mm-card.down:active { transform: scale(.92); }
-@keyframes mm-flip { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.mm-card.down .mm-face::after {
+  content: '?';
+  font-family: var(--title);
+  color: var(--muted);
+  font-size: 1.4em;
+  opacity: 0.7;
+}
+.mm-card.up {
+  background: #f4ecff;
+  animation: mm-flip 0.25s steps(4);
+}
+.mm-card.gone {
+  background: var(--panel);
+  box-shadow: 0 0 0 var(--px) var(--by, var(--line));
+  animation: mm-flip 0.25s steps(4);
+}
+.mm-card.gone img {
+  opacity: 0.55;
+}
+.mm-board.active .mm-card.down {
+  cursor: pointer;
+  box-shadow: 0 0 0 var(--px) var(--yellow);
+}
+.mm-board.active .mm-card.down:active {
+  transform: scale(0.92);
+}
+@keyframes mm-flip {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
 
 /* TV */
-.memory { gap: 1.5vh; }
-.memory .mm-top .g-teams { padding-right: 20vw; flex-wrap: wrap; }
-.mm-players .g-team { padding: .6vh .8vw; gap: .5vw; }
-.mm-players .tscore { font-size: 1.2rem; }
-.mm-banner { display: flex; align-items: center; justify-content: center; gap: 1vw; min-height: 6vh; font-family: var(--title); font-size: 1.4rem; text-shadow: 4px 4px 0 var(--line); }
-.mm-streak { color: var(--yellow); font-size: 1rem; }
-.mm-miss { color: var(--red); }
-.mm-done { color: var(--green); }
-.memory .mm-board-wrap { padding: 0 2vw 1vh; }
+.memory {
+  gap: 1.5vh;
+}
+.memory .mm-top .g-teams {
+  padding-right: 20vw;
+  flex-wrap: wrap;
+}
+.mm-players .g-team {
+  padding: 0.6vh 0.8vw;
+  gap: 0.5vw;
+}
+.mm-players .tscore {
+  font-size: 1.2rem;
+}
+.mm-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1vw;
+  min-height: 6vh;
+  font-family: var(--title);
+  font-size: 1.4rem;
+  text-shadow: 4px 4px 0 var(--line);
+}
+.mm-streak {
+  color: var(--yellow);
+  font-size: 1rem;
+}
+.mm-miss {
+  color: var(--red);
+}
+.mm-done {
+  color: var(--green);
+}
+.memory .mm-board-wrap {
+  padding: 0 2vw 1vh;
+}
 
 /* phone: sideways only (landscapeOnly) – one slim row, then the same grid as the TV */
-.mmp { gap: 6px; }
-.mmp-top { align-items: center; }
-.mmp-team, .mmp-pairs { flex: 1; display: flex; }
-.mmp-pairs { justify-content: flex-end; }
-.mmp-status { font-family: var(--title); font-size: 11px; text-align: center; min-height: 1.4em; color: var(--muted); white-space: nowrap; }
-.mmp-status.on { color: var(--yellow); animation: blink 1s steps(2) infinite; }
-.mmp .mm-board { gap: 6px; }
-.mmp .mm-card.down .mm-face::after { font-size: 12px; }
+.mmp {
+  gap: 6px;
+}
+.mmp-top {
+  align-items: center;
+}
+.mmp-team,
+.mmp-pairs {
+  flex: 1;
+  display: flex;
+}
+.mmp-pairs {
+  justify-content: flex-end;
+}
+.mmp-status {
+  font-family: var(--title);
+  font-size: 11px;
+  text-align: center;
+  min-height: 1.4em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.mmp-status.on {
+  color: var(--yellow);
+  animation: blink 1s steps(2) infinite;
+}
+.mmp .mm-board {
+  gap: 6px;
+}
+.mmp .mm-card.down .mm-face::after {
+  font-size: 12px;
+}

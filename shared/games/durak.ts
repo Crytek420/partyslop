@@ -90,7 +90,10 @@ interface Intro {
   players: number;
 }
 
-export type DurakHostView = (Intro & { endsAt: number }) | (DurakTable & { screen: 'table'; log: DurakEvent[] }) | DurakEnd;
+export type DurakHostView =
+  | (Intro & { endsAt: number })
+  | (DurakTable & { screen: 'table'; log: DurakEvent[] })
+  | DurakEnd;
 
 export type DurakPlayerView =
   | (Intro & { hand: Card[] })

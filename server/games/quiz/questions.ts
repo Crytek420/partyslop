@@ -26,7 +26,10 @@ export type QuestionFile = LineFile<Question> & { questions: Question[] };
  * exactly three digits are thousands separators ("1.000" = 1000), otherwise a dot is decimal.
  */
 export function parseNumber(str: unknown): number {
-  let s = String(str ?? '').trim().replace(/[\s_'’]/g, '').replace(/[−–]/g, '-');
+  let s = String(str ?? '')
+    .trim()
+    .replace(/[\s_'’]/g, '')
+    .replace(/[−–]/g, '-');
   if (!/^[-+]?(\d|[.,]\d)[\d.,]*$/.test(s)) return NaN;
   if (s.includes(',')) {
     if (s.split(',').length > 2) return NaN;
@@ -64,12 +67,18 @@ export function parseQuestionFile(text: string, fallbackTitle = 'Fragen'): Quest
 }
 
 /** Loads all question sets: built-in ones and custom ones from the mounted directory. */
-export const loadSets = (builtinDir: string, customDir: string | null) => loadTextSets(builtinDir, customDir, parseQuestionFile, { field: 'questions', tag: 'quiz' });
+export const loadSets = (builtinDir: string, customDir: string | null) =>
+  loadTextSets(builtinDir, customDir, parseQuestionFile, { field: 'questions', tag: 'quiz' });
 
-export const questionKey = (q: Pick<Question, 'q'>) => crypto.createHash('sha1').update(q.q).digest('hex').slice(0, 12);
+export const questionKey = (q: Pick<Question, 'q'>) =>
+  crypto.createHash('sha1').update(q.q).digest('hex').slice(0, 12);
 
 /**
  * Picks `count` questions from the given sets. Questions that were asked recently are only used
  * when everything else is exhausted.
  */
-export const pickQuestions = <Q extends Pick<Question, 'q'>>(sets: { title: string; icon: string; questions: Q[] }[], count: number, recent: string[] | ContentTrack = []) => pickFresh<Q>(sets, count, recent, { field: 'questions', key: questionKey });
+export const pickQuestions = <Q extends Pick<Question, 'q'>>(
+  sets: { title: string; icon: string; questions: Q[] }[],
+  count: number,
+  recent: string[] | ContentTrack = [],
+) => pickFresh<Q>(sets, count, recent, { field: 'questions', key: questionKey });

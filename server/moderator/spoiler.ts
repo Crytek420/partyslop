@@ -24,7 +24,8 @@ export function leaksSecret(text: string, secrets: readonly string[] = []): bool
         if (tok === w) return true;
         if (w.length < 4) continue;
         // inflections and compounds: "Giraffen", "Giraffenhals", "Babygiraffe"
-        if (tok.includes(w) || (tok.length >= 4 && w.includes(tok) && tok.length >= w.length - 2)) return true;
+        if (tok.includes(w) || (tok.length >= 4 && w.includes(tok) && tok.length >= w.length - 2))
+          return true;
         if (sameAnswer(tok, w, 0.8)) return true;
       }
     }
@@ -45,7 +46,10 @@ export function cleanComment(raw: string): string {
     .replace(/\s+/g, ' ')
     .trim();
   // "Moderator: …" prefixes and surrounding quotes
-  s = s.replace(/^(moderator|kommentar|antwort)\s*:\s*/i, '').replace(/^["„“'»«]+|["“”'»«]+$/g, '').trim();
+  s = s
+    .replace(/^(moderator|kommentar|antwort)\s*:\s*/i, '')
+    .replace(/^["„“'»«]+|["“”'»«]+$/g, '')
+    .trim();
   if (s.length > MAX_LEN) {
     const cut = s.slice(0, MAX_LEN);
     const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));

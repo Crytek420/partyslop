@@ -46,11 +46,44 @@ function lobbyLike(bpm: number, melody: number[][], transpose = 0): Song {
       const st = s % 16;
       const ch = LOBBY_CHORDS[bar % 4];
       const tr = transpose;
-      if (st % 4 === 0) a.tone({ freq: midi(ch.root - 12 + tr), t, dur: d * 2.5, wave: 'triangle', vol: 0.32, bus: a.musicBus });
-      if (st % 4 === 2) a.tone({ freq: midi(ch.root + tr), t, dur: d * 1.5, wave: 'triangle', vol: 0.25, bus: a.musicBus });
-      if (st % 2 === 0) a.tone({ freq: midi(ch.notes[(st / 2) % 3] + 12 + tr), t, dur: d * 0.9, wave: a.pulse12, vol: 0.045, bus: a.musicBus });
+      if (st % 4 === 0)
+        a.tone({
+          freq: midi(ch.root - 12 + tr),
+          t,
+          dur: d * 2.5,
+          wave: 'triangle',
+          vol: 0.32,
+          bus: a.musicBus,
+        });
+      if (st % 4 === 2)
+        a.tone({
+          freq: midi(ch.root + tr),
+          t,
+          dur: d * 1.5,
+          wave: 'triangle',
+          vol: 0.25,
+          bus: a.musicBus,
+        });
+      if (st % 2 === 0)
+        a.tone({
+          freq: midi(ch.notes[(st / 2) % 3] + 12 + tr),
+          t,
+          dur: d * 0.9,
+          wave: a.pulse12,
+          vol: 0.045,
+          bus: a.musicBus,
+        });
       const mel = melody[bar % melody.length][st];
-      if (mel) a.tone({ freq: midi(mel + tr), t, dur: d * 1.8, wave: a.pulse25, vol: 0.08, bus: a.musicBus, vibrato: true });
+      if (mel)
+        a.tone({
+          freq: midi(mel + tr),
+          t,
+          dur: d * 1.8,
+          wave: a.pulse25,
+          vol: 0.08,
+          bus: a.musicBus,
+          vibrato: true,
+        });
       if (st % 8 === 0) a.kick(t, 0.5);
       if (st % 8 === 4) a.noise({ t, dur: 0.08, vol: 0.12, hp: 1800, bus: a.musicBus });
       if (st % 2 === 1) a.noise({ t, dur: 0.025, vol: 0.05, hp: 7000, bus: a.musicBus });
@@ -78,19 +111,48 @@ const tension: Song = {
     // bass on 8ths
     if (st % 2 === 0) {
       const oct = st % 4 === 2 ? 0 : -12;
-      a.tone({ freq: midi(ch.root + oct + tr), t, dur: d * 1.6, wave: 'triangle', vol: 0.34, bus: a.musicBus });
+      a.tone({
+        freq: midi(ch.root + oct + tr),
+        t,
+        dur: d * 1.6,
+        wave: 'triangle',
+        vol: 0.34,
+        bus: a.musicBus,
+      });
     }
     if (i >= 0.2 && st % 4 === 2) a.noise({ t, dur: 0.03, vol: 0.06, hp: 7000, bus: a.musicBus });
     if (i >= 0.4) {
-      a.tone({ freq: midi(ch.notes[st % 3] + 12 + tr), t, dur: d * 0.8, wave: a.pulse12, vol: 0.035, bus: a.musicBus });
+      a.tone({
+        freq: midi(ch.notes[st % 3] + 12 + tr),
+        t,
+        dur: d * 0.8,
+        wave: a.pulse12,
+        vol: 0.035,
+        bus: a.musicBus,
+      });
       if (st % 8 === 4) a.noise({ t, dur: 0.09, vol: 0.13, hp: 1500, bus: a.musicBus });
     }
     if (i >= 0.65) {
       if (st % 2 === 1) a.noise({ t, dur: 0.02, vol: 0.05, hp: 8000, bus: a.musicBus });
-      if ([0, 3, 6, 10, 12].includes(st)) a.tone({ freq: midi(ch.notes[2] + 24 + tr), t, dur: d * 0.9, wave: a.pulse25, vol: 0.05, bus: a.musicBus });
+      if ([0, 3, 6, 10, 12].includes(st))
+        a.tone({
+          freq: midi(ch.notes[2] + 24 + tr),
+          t,
+          dur: d * 0.9,
+          wave: a.pulse25,
+          vol: 0.05,
+          bus: a.musicBus,
+        });
     }
     if (i >= 0.85 && st % 4 === 0) {
-      a.tone({ freq: midi((st % 8 === 0 ? 88 : 87) + tr), t, dur: d * 1.2, wave: 'square', vol: 0.035, bus: a.musicBus });
+      a.tone({
+        freq: midi((st % 8 === 0 ? 88 : 87) + tr),
+        t,
+        dur: d * 1.2,
+        wave: 'square',
+        vol: 0.035,
+        bus: a.musicBus,
+      });
     }
   },
 };
@@ -100,8 +162,17 @@ const thinking: Song = {
   step(a, s, t, i, d) {
     const st = s % 32;
     const notes = [69, 72, 76, 72, 71, 74, 77, 74];
-    if (st % 4 === 0) a.tone({ freq: midi(notes[(st / 4) % 8] - 12), t, dur: d * 3, wave: a.pulse12, vol: 0.05, bus: a.musicBus });
-    if (st % 8 === 0) a.tone({ freq: midi(45), t, dur: d * 6, wave: 'triangle', vol: 0.25, bus: a.musicBus });
+    if (st % 4 === 0)
+      a.tone({
+        freq: midi(notes[(st / 4) % 8] - 12),
+        t,
+        dur: d * 3,
+        wave: a.pulse12,
+        vol: 0.05,
+        bus: a.musicBus,
+      });
+    if (st % 8 === 0)
+      a.tone({ freq: midi(45), t, dur: d * 6, wave: 'triangle', vol: 0.25, bus: a.musicBus });
     if (st % 8 === 6) a.noise({ t, dur: 0.02, vol: 0.04, hp: 8000, bus: a.musicBus });
   },
 };
@@ -119,16 +190,47 @@ const casino: Song = {
     const bar = Math.floor(s / 16) % 4;
     const st = s % 16;
     const ch = CASINO_CHORDS[bar];
-    if (st % 4 === 0) a.tone({ freq: midi(ch.walk[st / 4] - 12), t, dur: d * 3.2, wave: 'triangle', vol: 0.3, bus: a.musicBus });
+    if (st % 4 === 0)
+      a.tone({
+        freq: midi(ch.walk[st / 4] - 12),
+        t,
+        dur: d * 3.2,
+        wave: 'triangle',
+        vol: 0.3,
+        bus: a.musicBus,
+      });
     // swung stabs on the "and" of 2 and 4
-    if (st === 6 || st === 14) for (const n of ch.notes) a.tone({ freq: midi(n), t: t + d * 0.33, dur: d * 1.2, wave: a.pulse12, vol: 0.025, bus: a.musicBus });
+    if (st === 6 || st === 14)
+      for (const n of ch.notes)
+        a.tone({
+          freq: midi(n),
+          t: t + d * 0.33,
+          dur: d * 1.2,
+          wave: a.pulse12,
+          vol: 0.025,
+          bus: a.musicBus,
+        });
     if (st % 4 === 0) a.noise({ t, dur: 0.05, vol: 0.035, hp: 6000, bus: a.musicBus });
-    if (st % 4 === 3) a.noise({ t: t + d * 0.33, dur: 0.03, vol: 0.025, hp: 8000, bus: a.musicBus });
+    if (st % 4 === 3)
+      a.noise({ t: t + d * 0.33, dur: 0.03, vol: 0.025, hp: 8000, bus: a.musicBus });
     if (st === 4 || st === 12) a.noise({ t, dur: 0.12, vol: 0.05, hp: 2500, bus: a.musicBus });
     // lazy melody every other loop
-    const mel = [[76, 0, 0, 74, 0, 0, 72, 0, 0, 0, 69, 0, 0, 0, 0, 0], [0, 0, 77, 0, 76, 0, 74, 0, 0, 0, 0, 0, 72, 0, 0, 0],
-      [71, 0, 0, 72, 0, 0, 74, 0, 77, 0, 0, 0, 76, 0, 74, 0], [72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]][bar][st];
-    if (mel && Math.floor(s / 64) % 2 === 1) a.tone({ freq: midi(mel), t: t + (st % 2 ? d * 0.33 : 0), dur: d * 2.5, wave: a.pulse25, vol: 0.05, bus: a.musicBus, vibrato: true });
+    const mel = [
+      [76, 0, 0, 74, 0, 0, 72, 0, 0, 0, 69, 0, 0, 0, 0, 0],
+      [0, 0, 77, 0, 76, 0, 74, 0, 0, 0, 0, 0, 72, 0, 0, 0],
+      [71, 0, 0, 72, 0, 0, 74, 0, 77, 0, 0, 0, 76, 0, 74, 0],
+      [72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    ][bar][st];
+    if (mel && Math.floor(s / 64) % 2 === 1)
+      a.tone({
+        freq: midi(mel),
+        t: t + (st % 2 ? d * 0.33 : 0),
+        dur: d * 2.5,
+        wave: a.pulse25,
+        vol: 0.05,
+        bus: a.musicBus,
+        vibrato: true,
+      });
   },
 };
 
@@ -151,7 +253,17 @@ interface BandOptions {
   melodyFrom?: number;
 }
 
-function band({ bpm, chords, melody, bass = 'pump', drums = 'rock', arp = 'up', lead = 'pulse25', swing = 0, melodyFrom = 0 }: BandOptions): Song {
+function band({
+  bpm,
+  chords,
+  melody,
+  bass = 'pump',
+  drums = 'rock',
+  arp = 'up',
+  lead = 'pulse25',
+  swing = 0,
+  melodyFrom = 0,
+}: BandOptions): Song {
   return {
     bpm: () => bpm,
     step(a, s, t, i, d) {
@@ -162,17 +274,69 @@ function band({ bpm, chords, melody, bass = 'pump', drums = 'rock', arp = 'up', 
       const tt = t + sw;
       const bus = a.musicBus;
       // bass
-      if (bass === 'pump' && st % 2 === 0) a.tone({ freq: midi(ch.root - 12 + (st % 4 === 2 ? 12 : 0)), t: tt, dur: d * 1.4, wave: 'triangle', vol: 0.3, bus });
-      if (bass === 'walk' && st % 4 === 0) a.tone({ freq: midi(ch.root - 12 + [0, 4, 7, 9][st / 4]), t: tt, dur: d * 3.4, wave: 'triangle', vol: 0.3, bus });
-      if (bass === 'funk' && [0, 3, 6, 10, 11, 14].includes(st)) a.tone({ freq: midi(ch.root - 12 + (st === 10 ? 12 : st === 14 ? 7 : 0)), t: tt, dur: d * 1.1, wave: 'triangle', vol: 0.32, bus });
-      if (bass === 'long' && st % 8 === 0) a.tone({ freq: midi(ch.root - 12), t: tt, dur: d * 7, wave: 'triangle', vol: 0.26, bus });
+      if (bass === 'pump' && st % 2 === 0)
+        a.tone({
+          freq: midi(ch.root - 12 + (st % 4 === 2 ? 12 : 0)),
+          t: tt,
+          dur: d * 1.4,
+          wave: 'triangle',
+          vol: 0.3,
+          bus,
+        });
+      if (bass === 'walk' && st % 4 === 0)
+        a.tone({
+          freq: midi(ch.root - 12 + [0, 4, 7, 9][st / 4]),
+          t: tt,
+          dur: d * 3.4,
+          wave: 'triangle',
+          vol: 0.3,
+          bus,
+        });
+      if (bass === 'funk' && [0, 3, 6, 10, 11, 14].includes(st))
+        a.tone({
+          freq: midi(ch.root - 12 + (st === 10 ? 12 : st === 14 ? 7 : 0)),
+          t: tt,
+          dur: d * 1.1,
+          wave: 'triangle',
+          vol: 0.32,
+          bus,
+        });
+      if (bass === 'long' && st % 8 === 0)
+        a.tone({ freq: midi(ch.root - 12), t: tt, dur: d * 7, wave: 'triangle', vol: 0.26, bus });
       // arpeggio
-      if (arp === 'up' && st % 2 === 0) a.tone({ freq: midi(ch.notes[(st / 2) % ch.notes.length] + 12), t: tt, dur: d * 0.9, wave: a.pulse12, vol: 0.04, bus });
-      if (arp === 'fast') a.tone({ freq: midi(ch.notes[st % ch.notes.length] + 12), t: tt, dur: d * 0.8, wave: a.pulse12, vol: 0.03, bus });
-      if (arp === 'stab' && (st === 4 || st === 12)) for (const n of ch.notes) a.tone({ freq: midi(n), t: tt, dur: d * 1.5, wave: a.pulse12, vol: 0.022, bus });
+      if (arp === 'up' && st % 2 === 0)
+        a.tone({
+          freq: midi(ch.notes[(st / 2) % ch.notes.length] + 12),
+          t: tt,
+          dur: d * 0.9,
+          wave: a.pulse12,
+          vol: 0.04,
+          bus,
+        });
+      if (arp === 'fast')
+        a.tone({
+          freq: midi(ch.notes[st % ch.notes.length] + 12),
+          t: tt,
+          dur: d * 0.8,
+          wave: a.pulse12,
+          vol: 0.03,
+          bus,
+        });
+      if (arp === 'stab' && (st === 4 || st === 12))
+        for (const n of ch.notes)
+          a.tone({ freq: midi(n), t: tt, dur: d * 1.5, wave: a.pulse12, vol: 0.022, bus });
       // melody (optionally only from a later loop on, so the track builds up)
       const mel = s >= melodyFrom * 16 ? melody[bar % melody.length][st] : 0;
-      if (mel) a.tone({ freq: midi(mel), t: tt, dur: d * 1.7, wave: lead === 'square' ? 'square' : a.pulse25, vol: lead === 'square' ? 0.045 : 0.075, bus, vibrato: true });
+      if (mel)
+        a.tone({
+          freq: midi(mel),
+          t: tt,
+          dur: d * 1.7,
+          wave: lead === 'square' ? 'square' : a.pulse25,
+          vol: lead === 'square' ? 0.045 : 0.075,
+          bus,
+          vibrato: true,
+        });
       // drums
       if (drums === 'rock') {
         if (st % 8 === 0) a.kick(t, 0.5);
@@ -204,7 +368,10 @@ const sunny = band({
     [74, 0, 77, 0, 81, 0, 84, 0, 81, 0, 77, 0, 74, 0, 77, 0],
     [74, 0, 72, 0, 70, 0, 72, 0, 74, 0, 0, 0, 0, 0, 0, 0],
   ],
-  bass: 'pump', drums: 'four', arp: 'up', melodyFrom: 4,
+  bass: 'pump',
+  drums: 'four',
+  arp: 'up',
+  melodyFrom: 4,
 });
 
 const groove = band({
@@ -216,7 +383,11 @@ const groove = band({
     [76, 0, 0, 74, 0, 72, 0, 0, 71, 0, 72, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 72, 0, 74, 0, 76, 0, 79, 0, 76, 0, 74, 0],
   ],
-  bass: 'funk', drums: 'shuffle', arp: 'stab', swing: 0.3, melodyFrom: 2,
+  bass: 'funk',
+  drums: 'shuffle',
+  arp: 'stab',
+  swing: 0.3,
+  melodyFrom: 2,
 });
 
 const chase = band({
@@ -228,24 +399,45 @@ const chase = band({
     [78, 0, 81, 0, 86, 0, 81, 0, 78, 0, 81, 0, 86, 0, 88, 0],
     [87, 0, 86, 0, 83, 0, 78, 0, 75, 0, 0, 0, 71, 0, 75, 0],
   ],
-  bass: 'pump', drums: 'rock', arp: 'fast', lead: 'square', melodyFrom: 2,
+  bass: 'pump',
+  drums: 'rock',
+  arp: 'fast',
+  lead: 'square',
+  melodyFrom: 2,
 });
 
 const dreamy = band({
   bpm: 84,
-  chords: [C(41, 57, 60, 64, 67), C(40, 55, 59, 62, 67), C(38, 57, 60, 65, 69), C(36, 55, 59, 64, 67)], // Fmaj7 Em7 Dm9 Cmaj7
+  chords: [
+    C(41, 57, 60, 64, 67),
+    C(40, 55, 59, 62, 67),
+    C(38, 57, 60, 65, 69),
+    C(36, 55, 59, 64, 67),
+  ], // Fmaj7 Em7 Dm9 Cmaj7
   melody: [
     [0, 0, 0, 0, 81, 0, 0, 0, 79, 0, 0, 0, 76, 0, 0, 0],
     [0, 0, 0, 0, 74, 0, 0, 0, 76, 0, 79, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 77, 0, 0, 0, 76, 0, 0, 0, 74, 0, 72, 0],
     [0, 0, 0, 0, 71, 0, 0, 0, 72, 0, 0, 0, 0, 0, 0, 0],
   ],
-  bass: 'long', drums: 'soft', arp: 'fast', melodyFrom: 4,
+  bass: 'long',
+  drums: 'soft',
+  arp: 'fast',
+  melodyFrom: 4,
 });
 
 const boogie = band({
   bpm: 132,
-  chords: [C(43, 59, 62, 65), C(43, 59, 62, 65), C(48, 60, 64, 70), C(43, 59, 62, 65), C(50, 62, 66, 72), C(48, 60, 64, 70), C(43, 59, 62, 65), C(50, 62, 66, 72)], // G7 G7 C7 G7 D7 C7 G7 D7
+  chords: [
+    C(43, 59, 62, 65),
+    C(43, 59, 62, 65),
+    C(48, 60, 64, 70),
+    C(43, 59, 62, 65),
+    C(50, 62, 66, 72),
+    C(48, 60, 64, 70),
+    C(43, 59, 62, 65),
+    C(50, 62, 66, 72),
+  ], // G7 G7 C7 G7 D7 C7 G7 D7
   melody: [
     [79, 0, 0, 82, 0, 83, 0, 0, 86, 0, 0, 0, 83, 0, 79, 0],
     [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -256,7 +448,11 @@ const boogie = band({
     [79, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     [74, 0, 78, 0, 81, 0, 84, 0, 86, 0, 0, 0, 0, 0, 0, 0],
   ],
-  bass: 'walk', drums: 'shuffle', arp: 'stab', swing: 0.33, melodyFrom: 8,
+  bass: 'walk',
+  drums: 'shuffle',
+  arp: 'stab',
+  swing: 0.33,
+  melodyFrom: 8,
 });
 
 // two more calm background variants (for answering/guessing)
@@ -264,7 +460,9 @@ const ponder = band({
   bpm: 96,
   chords: [C(45, 57, 60, 64), C(41, 57, 60, 65), C(43, 55, 59, 62), C(40, 56, 59, 64)], // Am F G E
   melody: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
-  bass: 'long', drums: 'soft', arp: 'up',
+  bass: 'long',
+  drums: 'soft',
+  arp: 'up',
 });
 const tiptoe = band({
   bpm: 108,
@@ -275,7 +473,11 @@ const tiptoe = band({
     [0, 0, 74, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 0, 0, 0],
     [0, 0, 71, 0, 0, 0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0],
   ],
-  bass: 'walk', drums: 'soft', arp: 'stab', lead: 'square', melodyFrom: 4,
+  bass: 'walk',
+  drums: 'soft',
+  arp: 'stab',
+  lead: 'square',
+  melodyFrom: 4,
 });
 
 // ------------------------------------------------- boom bap (Reimschlacht)
@@ -302,15 +504,25 @@ function boomBap({ bpm, chords, sample, kicks = [0, 7, 10], swing = 0.22 }: Beat
       const tt = t + (st % 2 ? d * swing : 0);
       if (kicks.includes(st)) {
         a.kick(t, 0.6);
-        a.tone({ freq: midi(ch.root - 12), t, dur: d * (st === 0 ? 3.5 : 1.8), wave: 'triangle', vol: 0.36, bus });
+        a.tone({
+          freq: midi(ch.root - 12),
+          t,
+          dur: d * (st === 0 ? 3.5 : 1.8),
+          wave: 'triangle',
+          vol: 0.36,
+          bus,
+        });
       }
       // snare on 2 and 4: noise burst plus a short body
       if (st === 4 || st === 12) {
         a.noise({ t, dur: 0.14, vol: 0.17, hp: 1400, bus });
         a.tone({ freq: 190, slide: 140, t, dur: 0.06, vol: 0.12, wave: 'triangle', bus });
       }
-      if (st % 2 === 0 || st === 15) a.noise({ t: tt, dur: 0.02, vol: st % 4 === 2 ? 0.06 : 0.035, hp: 8000, bus });
-      if (st === 0) for (const n of ch.notes) a.tone({ freq: midi(n), t, dur: d * 6, wave: a.pulse12, vol: 0.02, bus });
+      if (st % 2 === 0 || st === 15)
+        a.noise({ t: tt, dur: 0.02, vol: st % 4 === 2 ? 0.06 : 0.035, hp: 8000, bus });
+      if (st === 0)
+        for (const n of ch.notes)
+          a.tone({ freq: midi(n), t, dur: d * 6, wave: a.pulse12, vol: 0.02, bus });
       const n = sample[bar % sample.length][st];
       if (n) a.tone({ freq: midi(n), t: tt, dur: d * 1.6, wave: a.pulse25, vol: 0.05, bus });
     },
@@ -459,7 +671,9 @@ export class Chip {
   /** Subscribes to track changes; returns the unsubscribe function. */
   onTrackChange(fn: () => void) {
     this.trackListeners.add(fn);
-    return () => { this.trackListeners.delete(fn); };
+    return () => {
+      this.trackListeners.delete(fn);
+    };
   }
 
   private emitTrack() {
@@ -473,7 +687,9 @@ export class Chip {
   /** Must be called from a user gesture. */
   unlock() {
     if (!this.ctx) {
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      const AC =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AC) return;
       this.ctx = new AC();
       const c = this.ctx;
@@ -537,7 +753,16 @@ export class Chip {
     return this.ctx!.createPeriodicWave(real, imag);
   }
 
-  tone({ freq, t, dur, wave = 'square', vol = 0.2, slide = null, bus = null, vibrato = false }: ToneOptions) {
+  tone({
+    freq,
+    t,
+    dur,
+    wave = 'square',
+    vol = 0.2,
+    slide = null,
+    bus = null,
+    vibrato = false,
+  }: ToneOptions) {
     const c = this.ctx;
     if (!c) return;
     t = t ?? c.currentTime;
@@ -577,7 +802,10 @@ export class Chip {
     const g = c.createGain();
     g.gain.setValueAtTime(vol, t);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(f).connect(g).connect(bus || this.sfxBus);
+    src
+      .connect(f)
+      .connect(g)
+      .connect(bus || this.sfxBus);
     src.start(t, Math.random() * 0.5);
     src.stop(t + dur + 0.02);
   }
@@ -663,7 +891,11 @@ export class Chip {
     const c = this.ctx;
     if (!c || !this.music) return;
     this.musicBus.gain.cancelScheduledValues(c.currentTime);
-    this.musicBus.gain.setTargetAtTime(on ? this.musicVol * level : this.musicVol, c.currentTime, 0.15);
+    this.musicBus.gain.setTargetAtTime(
+      on ? this.musicVol * level : this.musicVol,
+      c.currentTime,
+      0.15,
+    );
   }
 
   /** Plays speech (MP3 or WAV of the AI moderator) past the chiptune filter; the music ducks. Resolves when done. */
@@ -671,7 +903,13 @@ export class Chip {
     const c = this.ctx;
     if (!c || c.state !== 'running') {
       // audio not unlocked yet: try a plain <audio> (may be blocked by autoplay rules)
-      const el = new Audio(URL.createObjectURL(new Blob([mp3], { type: new TextDecoder().decode(mp3.slice(0, 4)) === 'RIFF' ? 'audio/wav' : 'audio/mpeg' })));
+      const el = new Audio(
+        URL.createObjectURL(
+          new Blob([mp3], {
+            type: new TextDecoder().decode(mp3.slice(0, 4)) === 'RIFF' ? 'audio/wav' : 'audio/mpeg',
+          }),
+        ),
+      );
       await new Promise<void>((res) => {
         el.onended = () => res();
         el.onerror = () => res();
@@ -703,26 +941,72 @@ export class Chip {
 
   // ---------------------------------------------------------------- sfx
 
-  seq(notes: number[], { step = 0.07, wave = 'square', vol = 0.15, dur = null }: { step?: number; wave?: OscillatorType | 'pulse'; vol?: number; dur?: number | null } = {}) {
+  seq(
+    notes: number[],
+    {
+      step = 0.07,
+      wave = 'square',
+      vol = 0.15,
+      dur = null,
+    }: { step?: number; wave?: OscillatorType | 'pulse'; vol?: number; dur?: number | null } = {},
+  ) {
     if (!this.ctx) return;
     const t0 = this.ctx.currentTime + 0.01;
-    notes.forEach((n, i) => n && this.tone({ freq: midi(n), t: t0 + i * step, dur: dur || step * 1.2, wave: wave === 'pulse' ? this.pulse25 : wave, vol }));
+    notes.forEach(
+      (n, i) =>
+        n &&
+        this.tone({
+          freq: midi(n),
+          t: t0 + i * step,
+          dur: dur || step * 1.2,
+          wave: wave === 'pulse' ? this.pulse25 : wave,
+          vol,
+        }),
+    );
   }
 
-  blip() { this.seq([84], { step: 0.05, vol: 0.08 }); }
-  click() { this.seq([79], { step: 0.03, vol: 0.06 }); }
-  join() { this.seq([72, 76, 79, 84], { step: 0.06, wave: 'pulse', vol: 0.14 }); }
-  submit() { if (this.ctx) this.tone({ freq: 660, slide: 1320, dur: 0.1, vol: 0.1, wave: this.pulse25 }); }
-  tick(urgent = false) { if (this.ctx) this.tone({ freq: urgent ? 1760 : 1320, dur: 0.035, vol: urgent ? 0.09 : 0.05, wave: 'square' }); }
-  ding() { this.seq([88, 93], { step: 0.09, wave: 'pulse', vol: 0.14, dur: 0.4 }); }
-  coin() { this.seq([83, 88], { step: 0.07, vol: 0.12, dur: 0.25 }); }
-  achievement() { this.seq([72, 76, 79, 84, 88, 91, 96], { step: 0.045, wave: 'pulse', vol: 0.11 }); }
+  blip() {
+    this.seq([84], { step: 0.05, vol: 0.08 });
+  }
+  click() {
+    this.seq([79], { step: 0.03, vol: 0.06 });
+  }
+  join() {
+    this.seq([72, 76, 79, 84], { step: 0.06, wave: 'pulse', vol: 0.14 });
+  }
+  submit() {
+    if (this.ctx) this.tone({ freq: 660, slide: 1320, dur: 0.1, vol: 0.1, wave: this.pulse25 });
+  }
+  tick(urgent = false) {
+    if (this.ctx)
+      this.tone({
+        freq: urgent ? 1760 : 1320,
+        dur: 0.035,
+        vol: urgent ? 0.09 : 0.05,
+        wave: 'square',
+      });
+  }
+  ding() {
+    this.seq([88, 93], { step: 0.09, wave: 'pulse', vol: 0.14, dur: 0.4 });
+  }
+  coin() {
+    this.seq([83, 88], { step: 0.07, vol: 0.12, dur: 0.25 });
+  }
+  achievement() {
+    this.seq([72, 76, 79, 84, 88, 91, 96], { step: 0.045, wave: 'pulse', vol: 0.11 });
+  }
 
   pop() {
     const now = performance.now();
     if (!this.ctx || now - this.lastPop < 70) return;
     this.lastPop = now;
-    this.tone({ freq: 900 + Math.random() * 600, slide: 1800 + Math.random() * 400, dur: 0.06, vol: 0.035, wave: this.pulse12 });
+    this.tone({
+      freq: 900 + Math.random() * 600,
+      slide: 1800 + Math.random() * 400,
+      dur: 0.06,
+      vol: 0.035,
+      wave: this.pulse12,
+    });
   }
 
   buzzer() {
@@ -734,7 +1018,8 @@ export class Chip {
   drumroll(sec = 1.6) {
     if (!this.ctx) return;
     const t0 = this.ctx.currentTime;
-    for (let x = 0; x < sec; x += 0.045) this.noise({ t: t0 + x, dur: 0.04, vol: 0.04 + 0.14 * (x / sec), hp: 900 });
+    for (let x = 0; x < sec; x += 0.045)
+      this.noise({ t: t0 + x, dur: 0.04, vol: 0.04 + 0.14 * (x / sec), hp: 900 });
     this.noise({ t: t0 + sec, dur: 0.7, vol: 0.22, hp: 4000 });
     this.kick(t0 + sec, 0.7);
   }
@@ -742,9 +1027,26 @@ export class Chip {
   fanfare() {
     if (!this.ctx) return;
     const t0 = this.ctx.currentTime + 0.02;
-    const notes = [[67, 0], [67, 0.12], [67, 0.24], [72, 0.36], [0, 0], [76, 0.72], [79, 0.96]];
-    for (const [n, at] of notes) if (n) this.tone({ freq: midi(n), t: t0 + at, dur: 0.22, wave: this.pulse25, vol: 0.15 });
-    for (const n of [72, 76, 79, 84]) this.tone({ freq: midi(n), t: t0 + 1.2, dur: 1.4, wave: n === 84 ? this.pulse25 : 'square', vol: 0.07, vibrato: true });
+    const notes = [
+      [67, 0],
+      [67, 0.12],
+      [67, 0.24],
+      [72, 0.36],
+      [0, 0],
+      [76, 0.72],
+      [79, 0.96],
+    ];
+    for (const [n, at] of notes)
+      if (n) this.tone({ freq: midi(n), t: t0 + at, dur: 0.22, wave: this.pulse25, vol: 0.15 });
+    for (const n of [72, 76, 79, 84])
+      this.tone({
+        freq: midi(n),
+        t: t0 + 1.2,
+        dur: 1.4,
+        wave: n === 84 ? this.pulse25 : 'square',
+        vol: 0.07,
+        vibrato: true,
+      });
     this.tone({ freq: midi(48), t: t0 + 1.2, dur: 1.4, wave: 'triangle', vol: 0.35 });
     this.noise({ t: t0 + 1.2, dur: 1, vol: 0.15, hp: 5000 });
   }
@@ -752,8 +1054,18 @@ export class Chip {
   sad() {
     if (!this.ctx) return;
     const t0 = this.ctx.currentTime + 0.02;
-    [67, 66, 65].forEach((n, i) => this.tone({ freq: midi(n), t: t0 + i * 0.42, dur: 0.38, wave: this.pulse25, vol: 0.12 }));
-    this.tone({ freq: midi(64), slide: midi(62), t: t0 + 1.26, dur: 1.1, wave: this.pulse25, vol: 0.12, vibrato: true });
+    [67, 66, 65].forEach((n, i) =>
+      this.tone({ freq: midi(n), t: t0 + i * 0.42, dur: 0.38, wave: this.pulse25, vol: 0.12 }),
+    );
+    this.tone({
+      freq: midi(64),
+      slide: midi(62),
+      t: t0 + 1.26,
+      dur: 1.1,
+      wave: this.pulse25,
+      vol: 0.12,
+      vibrato: true,
+    });
   }
 
   chips(n = 3) {
@@ -772,20 +1084,33 @@ export class Chip {
    */
   cashIn(amount: number, unit = 1): number {
     if (!this.ctx) return 0;
-    const sec = Math.max(0.7, Math.min(4.5, 0.6 + Math.log2(Math.max(1, amount / Math.max(1, unit))) * 0.45));
+    const sec = Math.max(
+      0.7,
+      Math.min(4.5, 0.6 + Math.log2(Math.max(1, amount / Math.max(1, unit))) * 0.45),
+    );
     const t0 = this.ctx.currentTime + 0.02;
     let t = 0;
     while (t < sec) {
       const p = t / sec;
       // density: ramps up quickly, stays, then trickles out
-      const gap = 0.018 + 0.09 * (p < 0.15 ? 1 - p / 0.15 : p > 0.8 ? (p - 0.8) / 0.2 : 0) + Math.random() * 0.025;
+      const gap =
+        0.018 +
+        0.09 * (p < 0.15 ? 1 - p / 0.15 : p > 0.8 ? (p - 0.8) / 0.2 : 0) +
+        Math.random() * 0.025;
       const at = t0 + t;
       const pitch = 2000 + Math.random() * 1600 - p * 400;
       // a coin: short bright ping + metallic click, sometimes a second bounce
-      this.tone({ freq: pitch, t: at, dur: 0.045, vol: 0.035 + Math.random() * 0.02, wave: 'square' });
+      this.tone({
+        freq: pitch,
+        t: at,
+        dur: 0.045,
+        vol: 0.035 + Math.random() * 0.02,
+        wave: 'square',
+      });
       this.tone({ freq: pitch * 1.5, t: at + 0.004, dur: 0.03, vol: 0.015, wave: 'triangle' });
       this.noise({ t: at, dur: 0.02, vol: 0.04, hp: 6000 });
-      if (Math.random() < 0.35) this.tone({ freq: pitch * 0.94, t: at + 0.05, dur: 0.025, vol: 0.018, wave: 'square' });
+      if (Math.random() < 0.35)
+        this.tone({ freq: pitch * 0.94, t: at + 0.05, dur: 0.025, vol: 0.018, wave: 'square' });
       // the pile rustles underneath
       if (Math.random() < 0.3) this.noise({ t: at, dur: 0.06, vol: 0.025, hp: 3000, lp: 9000 });
       t += gap;
@@ -799,7 +1124,9 @@ export class Chip {
   knock() {
     if (!this.ctx) return;
     const t0 = this.ctx.currentTime;
-    [0, 0.12].forEach((d) => this.tone({ freq: 180, slide: 90, t: t0 + d, dur: 0.07, vol: 0.3, wave: 'triangle' }));
+    [0, 0.12].forEach((d) =>
+      this.tone({ freq: 180, slide: 90, t: t0 + d, dur: 0.07, vol: 0.3, wave: 'triangle' }),
+    );
   }
 
   flip() {
@@ -811,7 +1138,14 @@ export class Chip {
   alarm() {
     if (!this.ctx) return;
     const t0 = this.ctx.currentTime;
-    for (let i = 0; i < 4; i++) this.tone({ freq: i % 2 ? 660 : 880, t: t0 + i * 0.12, dur: 0.11, vol: 0.09, wave: 'square' });
+    for (let i = 0; i < 4; i++)
+      this.tone({
+        freq: i % 2 ? 660 : 880,
+        t: t0 + i * 0.12,
+        dur: 0.11,
+        vol: 0.09,
+        wave: 'square',
+      });
   }
 
   whoosh() {

@@ -49,8 +49,14 @@
   },
   "ach": {
     "pointe": { "name": "Pointe!", "desc": "Alle Stimmen eines Duells bekommen (mind. 2)." },
-    "jinx": { "name": "Doppelt gemoppelt", "desc": "Exakt dieselbe Antwort wie dein Gegner geschrieben." },
-    "comedian": { "name": "Stand-up-Legende", "desc": "Pointen Duell gegen mindestens 2 Gegner allein gewonnen." }
+    "jinx": {
+      "name": "Doppelt gemoppelt",
+      "desc": "Exakt dieselbe Antwort wie dein Gegner geschrieben."
+    },
+    "comedian": {
+      "name": "Stand-up-Legende",
+      "desc": "Pointen Duell gegen mindestens 2 Gegner allein gewonnen."
+    }
   },
   "errors": {
     "noPrompts": "Zu wenige Sätze für so viele Spieler. Wähle mehr Satzsammlungen."

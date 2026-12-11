@@ -63,7 +63,12 @@ export interface SetSource {
 export type Parsed = Omit<SetMeta, 'meta'> & { errors: ParseError[] };
 
 /** An entry picked by pickFresh: plus its key and the set it came from. */
-export type Picked<T> = T & { key: string; setTitle: string; setIcon: string; /** from a custom (mounted) set */ setCustom: boolean };
+export type Picked<T> = T & {
+  key: string;
+  setTitle: string;
+  setIcon: string;
+  /** from a custom (mounted) set */ setCustom: boolean;
+};
 
 /**
  * Shared loader for the text content files of the games (questions, figures, songs, words, …).
@@ -85,7 +90,8 @@ export function listTxt(dir: string | null | undefined): string[] {
   return out.sort();
 }
 
-export const contentKey = (s: unknown) => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 12);
+export const contentKey = (s: unknown) =>
+  crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 12);
 
 /** "ja", "yes", "true", "1" … (metadata flags) */
 export const isYes = (v: unknown) => /^(ja|j|yes|y|true|1|an|on|x)$/i.test(String(v ?? '').trim());
@@ -107,22 +113,32 @@ export function setMeta(meta: Meta, fallbackTitle: string): SetMeta {
  * returns an item, or a string (error message), or null (skip silently).
  * Returns { title, description, icon, order, meta, items, errors }.
  */
-export function parseLineFile<T>(text: string, fallbackTitle: string, parseLine: (parts: string[], meta: Meta) => T | string | null): LineFile<T> {
+export function parseLineFile<T>(
+  text: string,
+  fallbackTitle: string,
+  parseLine: (parts: string[], meta: Meta) => T | string | null,
+): LineFile<T> {
   const meta: Meta = {};
   const items: T[] = [];
   const errors: ParseError[] = [];
-  String(text).replace(/^﻿/, '').split(/\r?\n/).forEach((raw, i) => {
-    const line = raw.trim();
-    if (!line || line.startsWith('#')) return;
-    const m = line.match(/^@([\wäöü]+)\s*:\s*(.*)$/i);
-    if (m) {
-      meta[m[1].toLowerCase()] = m[2].trim();
-      return;
-    }
-    const r = parseLine(line.split('|').map((s) => s.trim()), meta);
-    if (typeof r === 'string') errors.push({ line: i + 1, msg: r });
-    else if (r) items.push(r);
-  });
+  String(text)
+    .replace(/^﻿/, '')
+    .split(/\r?\n/)
+    .forEach((raw, i) => {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) return;
+      const m = line.match(/^@([\wäöü]+)\s*:\s*(.*)$/i);
+      if (m) {
+        meta[m[1].toLowerCase()] = m[2].trim();
+        return;
+      }
+      const r = parseLine(
+        line.split('|').map((s) => s.trim()),
+        meta,
+      );
+      if (typeof r === 'string') errors.push({ line: i + 1, msg: r });
+      else if (r) items.push(r);
+    });
   return { ...setMeta(meta, fallbackTitle), items, errors };
 }
 
@@ -134,26 +150,45 @@ export function loadTextSets<S extends Parsed>(
   builtinDir: string,
   customDir: string | null,
   parse: (text: string, fallbackTitle: string, file: string) => S,
-  { field = 'items', tag = 'content', onItem = null }: { field?: string; tag?: string; onItem?: ((item: any, file: string) => void) | null } = {},
+  {
+    field = 'items',
+    tag = 'content',
+    onItem = null,
+  }: { field?: string; tag?: string; onItem?: ((item: any, file: string) => void) | null } = {},
 ): (S & SetSource)[] {
   const sets: (S & SetSource)[] = [];
-  for (const [dir, custom] of [[builtinDir, false], [customDir, true]] as const) {
+  for (const [dir, custom] of [
+    [builtinDir, false],
+    [customDir, true],
+  ] as const) {
     if (!dir) continue;
     for (const file of listTxt(dir)) {
       const rel = path.relative(dir, file).replace(/\.txt$/i, '');
       try {
-        const parsed = parse(fs.readFileSync(file, 'utf8'), path.basename(rel).replace(/[_-]+/g, ' '), file);
+        const parsed = parse(
+          fs.readFileSync(file, 'utf8'),
+          path.basename(rel).replace(/[_-]+/g, ' '),
+          file,
+        );
         const entries = (parsed as Record<string, any>)[field] as unknown[];
         if (!entries.length && !parsed.errors.length) continue;
         if (onItem) for (const it of entries) onItem(it, file);
         sets.push({ id: `${custom ? 'custom' : 'builtin'}/${rel}`, custom, file, ...parsed });
-        if (parsed.errors.length) console.warn(`[${tag}] ${file}: ${parsed.errors.map((e) => `Zeile ${e.line}: ${e.msg}`).join('; ')}`);
+        if (parsed.errors.length)
+          console.warn(
+            `[${tag}] ${file}: ${parsed.errors.map((e) => `Zeile ${e.line}: ${e.msg}`).join('; ')}`,
+          );
       } catch (e) {
         console.warn(`[${tag}] Konnte ${file} nicht lesen: ${(e as Error).message}`);
       }
     }
   }
-  return sets.sort((a, b) => (Number(a.custom) - Number(b.custom)) || (a.order - b.order) || a.title.localeCompare(b.title, config.lang));
+  return sets.sort(
+    (a, b) =>
+      Number(a.custom) - Number(b.custom) ||
+      a.order - b.order ||
+      a.title.localeCompare(b.title, config.lang),
+  );
 }
 
 /**
@@ -166,34 +201,57 @@ export function pickFresh<T extends object>(
   sets: ({ title: string; icon: string; custom?: boolean } & Record<string, any>)[],
   count: number,
   recent: string[] | ContentTrack = [],
-  { field = 'items', key = (it: T) => contentKey(JSON.stringify(it)), exclude }: { field?: string; key?: (it: T) => string; exclude?: Set<string> } = {},
+  {
+    field = 'items',
+    key = (it: T) => contentKey(JSON.stringify(it)),
+    exclude,
+  }: { field?: string; key?: (it: T) => string; exclude?: Set<string> } = {},
 ): Picked<T>[] {
   const seen = new Set<string>();
   const pool: Picked<T>[] = [];
   for (const s of sets) {
-    for (const it of (s as Record<string, any>)[field] as (T & { key?: string; setTitle?: string; setIcon?: string; setCustom?: boolean })[]) {
+    for (const it of (s as Record<string, any>)[field] as (T & {
+      key?: string;
+      setTitle?: string;
+      setIcon?: string;
+      setCustom?: boolean;
+    })[]) {
       const k = it.key || key(it);
       if (seen.has(k)) continue;
       seen.add(k);
       // entries that are picked again (e.g. reshuffled cards) keep where they came from
-      pool.push({ ...it, key: k, setTitle: s.title || it.setTitle || '', setIcon: s.icon || it.setIcon || '', setCustom: s.custom ?? it.setCustom ?? false });
+      pool.push({
+        ...it,
+        key: k,
+        setTitle: s.title || it.setTitle || '',
+        setIcon: s.icon || it.setIcon || '',
+        setCustom: s.custom ?? it.setCustom ?? false,
+      });
     }
   }
   const avail = exclude ? pool.filter((it) => !exclude.has(it.key)) : pool;
   if (recent instanceof ContentTrack) {
     recent.addPool(seen);
-    return [...shuffle(avail.filter((it) => !recent.isUsed(it.key))), ...shuffle(avail.filter((it) => recent.isUsed(it.key)))].slice(0, count);
+    return [
+      ...shuffle(avail.filter((it) => !recent.isUsed(it.key))),
+      ...shuffle(avail.filter((it) => recent.isUsed(it.key))),
+    ].slice(0, count);
   }
   const recentIdx = new Map(recent.map((k, i) => [k, i]));
   const fresh = shuffle(avail.filter((it) => !recentIdx.has(it.key)));
-  const old = avail.filter((it) => recentIdx.has(it.key)).sort((a, b) => recentIdx.get(a.key)! - recentIdx.get(b.key)!);
+  const old = avail
+    .filter((it) => recentIdx.has(it.key))
+    .sort((a, b) => recentIdx.get(a.key)! - recentIdx.get(b.key)!);
   return [...fresh, ...old].slice(0, count);
 }
 
 /** Orders items for a tracked game: unused first, then used ones – both shuffled. */
 export function freshFirst<T extends { key: string }>(items: T[], track: ContentTrack): T[] {
   track.addPool(items.map((x) => x.key));
-  return [...shuffle(items.filter((x) => !track.isUsed(x.key))), ...shuffle(items.filter((x) => track.isUsed(x.key)))];
+  return [
+    ...shuffle(items.filter((x) => !track.isUsed(x.key))),
+    ...shuffle(items.filter((x) => track.isUsed(x.key))),
+  ];
 }
 
 /** Remembers the used keys (most recent last) in the persistent game data. */
@@ -203,7 +261,10 @@ export function rememberUsed(data: { recent?: string[] }, keys: string[], max = 
 }
 
 /** One set as an option of a "sets" multi-select (adult sets are marked: SFW lobbies drop them, see Room.sfwSchema). */
-export function setOption(s: Parsed & SetSource & { nsfw?: boolean }, count: number): SettingOption {
+export function setOption(
+  s: Parsed & SetSource & { nsfw?: boolean },
+  count: number,
+): SettingOption {
   return {
     value: s.id,
     label: s.title,
@@ -217,7 +278,10 @@ export function setOption(s: Parsed & SetSource & { nsfw?: boolean }, count: num
 }
 
 /** The usual "sets" multi-select setting. */
-export function setsField(sets: (Parsed & SetSource & Record<string, any>)[], { field = 'items', key = 'sets', all = false } = {}): SchemaField {
+export function setsField(
+  sets: (Parsed & SetSource & Record<string, any>)[],
+  { field = 'items', key = 'sets', all = false } = {},
+): SchemaField {
   return {
     key,
     type: 'multi',
@@ -235,6 +299,9 @@ export function gameError(i18nKey: string, msg = i18nKey): Error & { i18nKey: st
  * A content game without any content in the configured language and no custom content: "not
  * translated yet" (greyed out in the lobby, can't be started). Games without content never are.
  */
-export function isUntranslated(g: { contentDirs?(cfg: typeof config): (string | null | undefined)[] }, cfg: typeof config | undefined = config): boolean {
+export function isUntranslated(
+  g: { contentDirs?(cfg: typeof config): (string | null | undefined)[] },
+  cfg: typeof config | undefined = config,
+): boolean {
   return !!g.contentDirs && !!cfg && !hasContent(g.contentDirs(cfg));
 }

@@ -1,7 +1,17 @@
 import path from 'node:path';
 import sharp from 'sharp';
 import { RoundGame } from '../base.ts';
-import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import {
+  builtinDir,
+  loadTextSets,
+  parseLineFile,
+  pickFresh,
+  setsField,
+  gameError,
+  contentKey,
+  type LineFile,
+  type Picked,
+} from '../../content.ts';
 import { REGIONS, projection, distanceKm, geoPoints, mapInfo, type Projection } from '../../geo.ts';
 import { WikiImageCache } from '../../wikiimg.ts';
 import type { Config } from '../../config.ts';
@@ -40,18 +50,25 @@ export function parsePlaceFile(text: string, fallbackTitle = 'Orte'): PlaceFile 
     const lat = Number(String(la).replace(',', '.'));
     const lon = Number(String(lo).replace(',', '.'));
     if (!name) return 'Ort fehlt';
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return `Koordinaten "${la} | ${lo}" ungültig`;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180)
+      return `Koordinaten "${la} | ${lo}" ungültig`;
     const region = isRegion(meta.karte) ? meta.karte : 'world';
     const reg = REGIONS[region];
-    if (lat < reg.lat[0] || lat > reg.lat[1] || lon < reg.lon[0] || lon > reg.lon[1]) return `${name} liegt nicht auf der Karte "${region}"`;
+    if (lat < reg.lat[0] || lat > reg.lat[1] || lon < reg.lon[0] || lon > reg.lon[1])
+      return `${name} liegt nicht auf der Karte "${region}"`;
     return { name, lat, lon, info, wiki, region, key: contentKey(`${name}|${lat}|${lon}`) };
   });
   return { ...r, region: isRegion(r.meta.karte) ? r.meta.karte : 'world', places: r.items };
 }
 
-export const loadPlaceSets = (customDir: string | null) => loadTextSets(BUILTIN_DIR, customDir, parsePlaceFile, {
-  field: 'places', tag: 'kartenraten', onItem: (it: Place, file: string) => { it.dir = path.dirname(file); },
-});
+export const loadPlaceSets = (customDir: string | null) =>
+  loadTextSets(BUILTIN_DIR, customDir, parsePlaceFile, {
+    field: 'places',
+    tag: 'kartenraten',
+    onItem: (it: Place, file: string) => {
+      it.dir = path.dirname(file);
+    },
+  });
 
 let photoCache: WikiImageCache<Place> | null = null;
 function photos(config: Config): WikiImageCache<Place> {
@@ -64,8 +81,12 @@ function photos(config: Config): WikiImageCache<Place> {
       tag: 'kartenraten',
       key: (p) => ['photo', p.wiki || p.name],
       // a small pixel photo: fits the look and hides most text on signs
-      render: (buf, p, out) => sharp(buf, { limitInputPixels: 80e6 }).rotate().resize(200, 150, { fit: 'cover' })
-        .png({ palette: true, colors: 64, dither: 0.8 }).toFile(out),
+      render: (buf, p, out) =>
+        sharp(buf, { limitInputPixels: 80e6 })
+          .rotate()
+          .resize(200, 150, { fit: 'cover' })
+          .png({ palette: true, colors: 64, dither: 0.8 })
+          .toFile(out),
     });
   }
   return photoCache;
@@ -99,7 +120,11 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     if (!this.places.length) throw gameError('geo.errors.noPlaces');
     this.rounds = this.places.length;
     const regions = [...new Set(this.places.map((p) => p.region))];
-    this.mapsReady = Promise.all(regions.map(async (r) => { this.maps[r] = await mapInfo(ctx.config.dataDir, r); }));
+    this.mapsReady = Promise.all(
+      regions.map(async (r) => {
+        this.maps[r] = await mapInfo(ctx.config.dataDir, r);
+      }),
+    );
     if (s.mode === 'photo') {
       const cache = photos(ctx.config);
       this.photos = cache;
@@ -140,14 +165,28 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     // in photo mode the name stays secret until the reveal (when there is a photo)
     const hidden = !!this.photo;
     return {
-      key: `q${this.round}`, round: this.round, rounds: this.rounds, map: this.map,
-      name: hidden ? null : this.place.name, photo: this.photo, endsAt: this.endsAt,
+      key: `q${this.round}`,
+      round: this.round,
+      rounds: this.rounds,
+      map: this.map,
+      name: hidden ? null : this.place.name,
+      photo: this.photo,
+      endsAt: this.endsAt,
     };
   }
 
   broadcast() {
-    this.ctx.host({ screen: 'guess', ...this.base(), done: [...this.guesses.keys()], players: this.ctx.participants() });
-    this.ctx.allPlayers((pid) => ({ screen: 'guess', ...this.base(), pin: this.guesses.get(pid)?.xy || null }));
+    this.ctx.host({
+      screen: 'guess',
+      ...this.base(),
+      done: [...this.guesses.keys()],
+      players: this.ctx.participants(),
+    });
+    this.ctx.allPlayers((pid) => ({
+      screen: 'guess',
+      ...this.base(),
+      pin: this.guesses.get(pid)?.xy || null,
+    }));
   }
 
   onPlayer(pid: string, msg: GeoTypes['playerMsg']) {
@@ -159,7 +198,8 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     this.guesses.set(pid, { xy: [x, y], lat, lon, at: Date.now() - this.startedAt });
     this.ctx.hostEvent({ e: 'done', pid });
     this.broadcast();
-    if (this.ctx.onlineParticipants().every((p) => this.guesses.has(p))) this.after(800, () => this.reveal());
+    if (this.ctx.onlineParticipants().every((p) => this.guesses.has(p)))
+      this.after(800, () => this.reveal());
   }
 
   reveal() {
@@ -167,10 +207,12 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     this.phase = 'reveal';
     const { ctx, place } = this;
     const scoreKm = REGIONS[place.region].scoreKm;
-    const results = [...this.guesses].map(([pid, g]) => {
-      const km = distanceKm(place.lat, place.lon, g.lat, g.lon);
-      return { pid, xy: g.xy, km: Math.round(km * 10) / 10, points: geoPoints(km, scoreKm) };
-    }).sort((a, b) => a.km - b.km);
+    const results = [...this.guesses]
+      .map(([pid, g]) => {
+        const km = distanceKm(place.lat, place.lon, g.lat, g.lon);
+        return { pid, xy: g.xy, km: Math.round(km * 10) / 10, points: geoPoints(km, scoreKm) };
+      })
+      .sort((a, b) => a.km - b.km);
     for (const r of results) {
       this.addScore(r.pid, r.points);
       ctx.stat(r.pid, 'guesses');
@@ -181,13 +223,29 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     }
     const target = this.proj.toXY(place.lon, place.lat);
     const view: GeoTypes['host'] = {
-      screen: 'reveal', key: `r${this.round}`, round: this.round, rounds: this.rounds, map: this.map,
-      name: place.name, info: place.info, photo: this.photo, target, results,
+      screen: 'reveal',
+      key: `r${this.round}`,
+      round: this.round,
+      rounds: this.rounds,
+      map: this.map,
+      name: place.name,
+      info: place.info,
+      photo: this.photo,
+      target,
+      results,
       missing: ctx.participants().filter((p) => !this.guesses.has(p)),
     };
     ctx.host(view);
     const by = new Map(results.map((r) => [r.pid, r]));
-    ctx.allPlayers((pid) => ({ screen: 'reveal', key: `r${this.round}`, name: place.name, info: place.info, map: this.map, target, mine: by.get(pid) || null }));
+    ctx.allPlayers((pid) => ({
+      screen: 'reveal',
+      key: `r${this.round}`,
+      name: place.name,
+      info: place.info,
+      map: this.map,
+      target,
+      mine: by.get(pid) || null,
+    }));
     const round = this.round;
     const name = (pid: string) => ctx.profile(pid)?.name || '?';
     ctx.moderate({
@@ -204,15 +262,27 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
       weight: 0.9,
       stale: () => this.round !== round,
     });
-    this.after(REVEAL_MS + results.length * 400, () => this.scoresView(Object.fromEntries(results.map((r) => [r.pid, r.points]))));
+    this.after(REVEAL_MS + results.length * 400, () =>
+      this.scoresView(Object.fromEntries(results.map((r) => [r.pid, r.points]))),
+    );
   }
 
   scoresView(deltas: Record<string, number>) {
     this.phase = 'scores';
     const standings = this.standings().map((r) => ({ ...r, delta: deltas[r.pid] || 0 }));
-    this.ctx.host({ screen: 'scores', key: `s${this.round}`, standings, last: this.round >= this.rounds });
+    this.ctx.host({
+      screen: 'scores',
+      key: `s${this.round}`,
+      standings,
+      last: this.round >= this.rounds,
+    });
     const by = new Map(standings.map((r) => [r.pid, r]));
-    this.ctx.allPlayers((pid) => ({ screen: 'scores', key: `s${this.round}`, ...(by.get(pid) || {}), players: standings.length }));
+    this.ctx.allPlayers((pid) => ({
+      screen: 'scores',
+      key: `s${this.round}`,
+      ...(by.get(pid) || {}),
+      players: standings.length,
+    }));
     this.after(SCORES_MS, () => this.question());
   }
 
@@ -222,7 +292,8 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
     const standings = this.standings();
     const winners = standings.filter((r) => r.rank === 1 && r.score > 0);
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'globetrotter');
-    if (this.rounds >= 5) for (const [pid, n] of this.good) if (n === this.rounds) ctx.unlock(pid, 'cartographer');
+    if (this.rounds >= 5)
+      for (const [pid, n] of this.good) if (n === this.rounds) ctx.unlock(pid, 'cartographer');
     ctx.content().markUsed(this.places.map((p) => p.key));
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
@@ -231,7 +302,16 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
   report() {
     const p = this.place;
     if (!p) return null;
-    return { set: p.setTitle, custom: p.setCustom, lines: [['Ort', p.name], ['Koordinaten', `${p.lat}, ${p.lon}`], ['Karte', p.region], ['Info', p.info]] as ContentReport['lines'] };
+    return {
+      set: p.setTitle,
+      custom: p.setCustom,
+      lines: [
+        ['Ort', p.name],
+        ['Koordinaten', `${p.lat}, ${p.lon}`],
+        ['Karte', p.region],
+        ['Info', p.info],
+      ] as ContentReport['lines'],
+    };
   }
 
   onJoin(pid: string) {
@@ -244,7 +324,8 @@ class Geo extends RoundGame<GeoTypes, GeoSettings> {
   onLeave() {
     if (this.phase === 'guess') {
       const online = this.ctx.onlineParticipants();
-      if (online.length && online.every((p) => this.guesses.has(p))) this.after(800, () => this.reveal());
+      if (online.length && online.every((p) => this.guesses.has(p)))
+        this.after(800, () => this.reveal());
     }
   }
 }
@@ -253,7 +334,11 @@ const geo: GameDef<GeoSettings, GeoTypes> = {
   id: 'geo',
   order: 90,
   demo: { rounds: 3, guessTime: 10, mode: 'name' },
-  moderator: { talk: 0.85, about: 'Kartenraten: Ein Ort wird genannt (oder als Foto gezeigt), alle setzen einen Pin auf der Karte. Je näher, desto mehr Punkte.' },
+  moderator: {
+    talk: 0.85,
+    about:
+      'Kartenraten: Ein Ort wird genannt (oder als Foto gezeigt), alle setzen einen Pin auf der Karte. Je näher, desto mehr Punkte.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.placesDir],
   icon: '🗺️',
   minPlayers: 1,

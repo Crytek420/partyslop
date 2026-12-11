@@ -22,7 +22,12 @@ export function mount(root: HTMLElement, api: Api) {
 function rules(api: Api, mode: V<'intro'>['mode']) {
   const { t } = api;
   return mode === 'teams'
-    ? [t('memory.intro.rule1'), t('memory.intro.rule2'), t('memory.intro.rule3teams'), t('memory.intro.rule4teams')]
+    ? [
+        t('memory.intro.rule1'),
+        t('memory.intro.rule2'),
+        t('memory.intro.rule3teams'),
+        t('memory.intro.rule4teams'),
+      ]
     : [t('memory.intro.rule1'), t('memory.intro.rule2'), t('memory.intro.rule3ffa')];
 }
 
@@ -39,17 +44,29 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
 
 /** Free-for-all scoreboard: every player's face with their pairs. */
 function playersBar(api: Api, players: PlayerScore[], active: string | null) {
-  return h('div.g-teams.mm-players', players.map((p) => {
-    const pl = api.player(p.pid);
-    return h(`div.g-team${p.pid === active ? '.active' : ''}`, { style: { '--team': pl.color } },
-      api.faceEl(pl, 26), h('div.tname', pl.name), h('div.tscore', String(p.score)));
-  }));
+  return h(
+    'div.g-teams.mm-players',
+    players.map((p) => {
+      const pl = api.player(p.pid);
+      return h(
+        `div.g-team${p.pid === active ? '.active' : ''}`,
+        { style: { '--team': pl.color } },
+        api.faceEl(pl, 26),
+        h('div.tname', pl.name),
+        h('div.tscore', String(p.score)),
+      );
+    }),
+  );
 }
 
 function board(root: HTMLElement, d: V<'board'>, api: Api) {
   const { t, audio } = api;
   audio.stopMusic();
-  const bar = timerBar({ onSecond: (s) => { if (s <= 5 && s > 0) audio.tick(s <= 2); } });
+  const bar = timerBar({
+    onSecond: (s) => {
+      if (s <= 5 && s > 0) audio.tick(s <= 2);
+    },
+  });
   const top = h('div.mm-top');
   const banner = h('div.mm-banner');
   const grid = memoryBoard(api, d.cards.length, { size: 64 });
@@ -57,14 +74,24 @@ function board(root: HTMLElement, d: V<'board'>, api: Api) {
   let lastTurn = '';
   let missing = false;
   function draw(x: V<'board'>) {
-    clear(top).append(x.mode === 'teams' ? teamsBar(api, x.teams, { active: x.turnTeam }) : playersBar(api, x.players, x.turnPid));
+    clear(top).append(
+      x.mode === 'teams'
+        ? teamsBar(api, x.teams, { active: x.turnTeam })
+        : playersBar(api, x.players, x.turnPid),
+    );
     grid.update(x.cards, x.teams);
     bar.set(x.endsAt || null);
     const team = x.teams.find((tm) => tm.id === x.turnTeam);
-    const who = x.mode === 'teams' ? t('memory.turnTeam', { team: team?.name || '' }) : x.turnPid ? t('memory.turn', { name: api.player(x.turnPid).name }) : '';
+    const who =
+      x.mode === 'teams'
+        ? t('memory.turnTeam', { team: team?.name || '' })
+        : x.turnPid
+          ? t('memory.turn', { name: api.player(x.turnPid).name })
+          : '';
     const turn = `${x.turnPid}|${x.turnTeam}`;
     clear(banner);
-    banner.style.color = (x.mode === 'teams' ? team?.color : x.turnPid ? api.player(x.turnPid).color : '') || '';
+    banner.style.color =
+      (x.mode === 'teams' ? team?.color : x.turnPid ? api.player(x.turnPid).color : '') || '';
     if (x.done) banner.append(h('span.mm-done', t('memory.allFound')));
     else if (missing) banner.append(h('span.mm-miss', t('memory.miss')));
     else {

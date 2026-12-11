@@ -5,7 +5,17 @@
  * speed. 60 seconds per run, six shells – tap the reload button at the bottom.
  */
 import { t } from '../../common/i18n.js';
-import { W, H, clamp, disc, rand, text, textBlock, type ArcadeHooks, type MiniGame } from './engine.js';
+import {
+  W,
+  H,
+  clamp,
+  disc,
+  rand,
+  text,
+  textBlock,
+  type ArcadeHooks,
+  type MiniGame,
+} from './engine.js';
 
 /** seconds per run */
 const TIME = 60;
@@ -70,7 +80,11 @@ function sprite(look: Look, frame: number): HTMLCanvasElement {
   const rows = frame ? SPRITE_UP : SPRITE_DOWN;
   const pal = PALETTES[look];
   const each = (fn: (x: number, y: number, ch: string) => void) =>
-    rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') fn(x, y, ch); }));
+    rows.forEach((row, y) =>
+      [...row].forEach((ch, x) => {
+        if (ch !== '.') fn(x, y, ch);
+      }),
+    );
   // outline: every filled pixel, shifted in all four directions
   ctx.fillStyle = pal.o;
   each((x, y) => {
@@ -93,12 +107,31 @@ const DEPTHS: Depth[] = [
 ];
 
 type Chicken = {
-  x: number; y: number; baseY: number; vx: number; scale: number; points: number; look: Look;
-  wave: number; amp: number; freq: number; flap: number;
+  x: number;
+  y: number;
+  baseY: number;
+  vx: number;
+  scale: number;
+  points: number;
+  look: Look;
+  wave: number;
+  amp: number;
+  freq: number;
+  flap: number;
   /** shot: tumbling down */
-  hit: boolean; vy: number; spin: number;
+  hit: boolean;
+  vy: number;
+  spin: number;
 };
-type Feather = { x: number; y: number; vx: number; vy: number; sway: number; life: number; color: string };
+type Feather = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  sway: number;
+  life: number;
+  color: string;
+};
 type Popup = { x: number; y: number; text: string; color: string; t: number };
 
 export function chickens(hooks: ArcadeHooks): MiniGame {
@@ -120,7 +153,11 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
   let flock: Chicken[] = [];
   let feathers: Feather[] = [];
   let popups: Popup[] = [];
-  const stars = Array.from({ length: 36 }, () => ({ x: Math.floor(rand(0, W)), y: Math.floor(rand(0, 150)), tw: rand(0, 6) }));
+  const stars = Array.from({ length: 36 }, () => ({
+    x: Math.floor(rand(0, W)),
+    y: Math.floor(rand(0, 150)),
+    tw: rand(0, 6),
+  }));
   let clock = 0;
 
   function reset() {
@@ -149,10 +186,20 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
     const w = SW * d.scale;
     const y = rand(...d.y);
     flock.push({
-      x: dir > 0 ? -w : W, y, baseY: y, vx: speed * dir, scale: d.scale,
-      points: gold ? GOLD_POINTS : d.points, look: gold ? 'gold' : Math.random() < 0.3 ? 'brown' : 'white',
-      wave: rand(0, Math.PI * 2), amp: gold ? rand(2, 5) : rand(3, 14), freq: rand(1.5, 3.2), flap: rand(0, 1),
-      hit: false, vy: 0, spin: 0,
+      x: dir > 0 ? -w : W,
+      y,
+      baseY: y,
+      vx: speed * dir,
+      scale: d.scale,
+      points: gold ? GOLD_POINTS : d.points,
+      look: gold ? 'gold' : Math.random() < 0.3 ? 'brown' : 'white',
+      wave: rand(0, Math.PI * 2),
+      amp: gold ? rand(2, 5) : rand(3, 14),
+      freq: rand(1.5, 3.2),
+      flap: rand(0, 1),
+      hit: false,
+      vy: 0,
+      spin: 0,
     });
     // far ones are drawn first
     flock.sort((a, b) => a.scale - b.scale);
@@ -170,7 +217,13 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
     if (reloading > 0) return;
     if (shells === 0) {
       // empty: only a click – and a hint at the shells
-      popups.push({ x: W / 2, y: AMMO_Y - 14, text: t('arcade.chickens.reload'), color: '#ff4057', t: 0.6 });
+      popups.push({
+        x: W / 2,
+        y: AMMO_Y - 14,
+        text: t('arcade.chickens.reload'),
+        color: '#ff4057',
+        t: 0.6,
+      });
       return;
     }
     shells--;
@@ -186,7 +239,13 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
       if (c.hit) continue;
       const w = SW * c.scale;
       const h = SH * c.scale;
-      if (x < c.x - TOLERANCE || x > c.x + w + TOLERANCE || y < c.y - TOLERANCE || y > c.y + h + TOLERANCE) continue;
+      if (
+        x < c.x - TOLERANCE ||
+        x > c.x + w + TOLERANCE ||
+        y < c.y - TOLERANCE ||
+        y > c.y + h + TOLERANCE
+      )
+        continue;
       c.hit = true;
       c.vy = -40;
       c.spin = c.vx > 0 ? 1 : -1;
@@ -194,12 +253,23 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
       downed++;
       score += c.points;
       const gold = c.look === 'gold';
-      popups.push({ x: c.x + w / 2, y: c.y, text: `+${c.points}`, color: gold ? '#ffd23f' : c.scale === 1 ? '#3ee0d0' : '#f4f0ff', t: 0.8 });
+      popups.push({
+        x: c.x + w / 2,
+        y: c.y,
+        text: `+${c.points}`,
+        color: gold ? '#ffd23f' : c.scale === 1 ? '#3ee0d0' : '#f4f0ff',
+        t: 0.8,
+      });
       const colors = [PALETTES[c.look].w, PALETTES[c.look].g, gold ? '#fff3b0' : '#f4f0ff'];
       for (let k = 0; k < 6 + c.scale * 3; k++) {
         feathers.push({
-          x: c.x + w / 2 + rand(-w / 3, w / 3), y: c.y + h / 2 + rand(-h / 3, h / 3),
-          vx: rand(-50, 50), vy: rand(-70, 10), sway: rand(0, Math.PI * 2), life: rand(0.8, 1.6), color: colors[k % colors.length],
+          x: c.x + w / 2 + rand(-w / 3, w / 3),
+          y: c.y + h / 2 + rand(-h / 3, h / 3),
+          vx: rand(-50, 50),
+          vy: rand(-70, 10),
+          sway: rand(0, Math.PI * 2),
+          life: rand(0.8, 1.6),
+          color: colors[k % colors.length],
         });
       }
     }
@@ -271,8 +341,12 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
         // the golden one leaves a trail of sparkles
         if (c.look === 'gold' && Math.random() < dt * 40) {
           feathers.push({
-            x: c.x + (c.vx > 0 ? 0 : SW * c.scale), y: c.y + rand(2, SH * c.scale - 2),
-            vx: -c.vx * 0.05, vy: rand(-10, 10), sway: rand(0, Math.PI * 2), life: rand(0.3, 0.6),
+            x: c.x + (c.vx > 0 ? 0 : SW * c.scale),
+            y: c.y + rand(2, SH * c.scale - 2),
+            vx: -c.vx * 0.05,
+            vy: rand(-10, 10),
+            sway: rand(0, Math.PI * 2),
+            life: rand(0.3, 0.6),
             color: Math.random() < 0.5 ? '#ffd23f' : '#fff3b0',
           });
         }
@@ -309,12 +383,19 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
         ctx.strokeStyle = `rgba(255, 210, 63, ${k})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(Math.round(shot.x) + 0.5, Math.round(shot.y) + 0.5, 3 + (1 - k) * 6, 0, Math.PI * 2);
+        ctx.arc(
+          Math.round(shot.x) + 0.5,
+          Math.round(shot.y) + 0.5,
+          3 + (1 - k) * 6,
+          0,
+          Math.PI * 2,
+        );
         ctx.stroke();
         disc(ctx, shot.x, shot.y, 1, '#fff3b0');
       }
       // popups stay on the screen, also for chickens shot right at the edge
-      for (const p of popups) text(ctx, p.text, clamp(p.x, 22, W - 22), p.y, { size: 8, color: p.color });
+      for (const p of popups)
+        text(ctx, p.text, clamp(p.x, 22, W - 22), p.y, { size: 8, color: p.color });
       drawHud(ctx);
 
       if (state === 'ready') {
@@ -322,7 +403,8 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
         ctx.fillRect(0, 96, W, 120);
         text(ctx, t('arcade.chickens.name'), W / 2, 116, { size: 12, color: '#ffd23f' });
         textBlock(ctx, t('arcade.chickens.help'), W / 2, 156, { size: 8 });
-        if (Math.floor(clock * 2) % 2 === 0) text(ctx, `▶ ${t('arcade.chickens.start')}`, W / 2, 198, { size: 8, color: '#3ee0d0' });
+        if (Math.floor(clock * 2) % 2 === 0)
+          text(ctx, `▶ ${t('arcade.chickens.start')}`, W / 2, 198, { size: 8, color: '#3ee0d0' });
       }
       if (state === 'over') {
         ctx.fillStyle = 'rgba(13, 8, 32, .75)';
@@ -447,7 +529,11 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
     ctx.fillRect(6, 6, W - 12, 6);
     ctx.fillStyle = left < 0.2 ? '#ff4057' : '#3ee0d0';
     ctx.fillRect(7, 7, Math.round((W - 14) * left), 4);
-    if (state === 'play') text(ctx, String(Math.ceil(time)), W / 2, 22, { size: 8, color: time < 10 ? '#ff4057' : '#f4f0ff' });
+    if (state === 'play')
+      text(ctx, String(Math.ceil(time)), W / 2, 22, {
+        size: 8,
+        color: time < 10 ? '#ff4057' : '#f4f0ff',
+      });
 
     // shells at the bottom (tap to reload)
     ctx.fillStyle = 'rgba(13, 8, 32, .55)';
@@ -490,6 +576,9 @@ export function chickens(hooks: ArcadeHooks): MiniGame {
       ctx.fillStyle = '#ffd23f';
       ctx.fillRect(x + 2, y + h - 5, Math.round((w - 4) * (1 - reloading / RELOAD)), 3);
     }
-    text(ctx, t('arcade.chickens.reloadShort'), x + w / 2, y + h / 2 - 1, { size: 8, color: '#fff3b0' });
+    text(ctx, t('arcade.chickens.reloadShort'), x + w / 2, y + h / 2 - 1, {
+      size: 8,
+      color: '#fff3b0',
+    });
   }
 }

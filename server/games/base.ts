@@ -76,7 +76,14 @@ export class RoundGame<G = {}, S = Settings> implements GameInstance<G> {
     this.ctx.moderate({
       kind: 'standings',
       what: `Zwischenstand nach Runde ${round} von ${rounds}. Nur kurz: eine Auffälligkeit (Führung, Aufholjagd, Schlusslicht).`,
-      facts: { stand: st.map((r) => ({ platz: r.rank, name: this.pname(r.pid), punkte: r.score, dieseRunde: deltas?.[r.pid] })) },
+      facts: {
+        stand: st.map((r) => ({
+          platz: r.rank,
+          name: this.pname(r.pid),
+          punkte: r.score,
+          dieseRunde: deltas?.[r.pid],
+        })),
+      },
       weight: 0.3,
       stale: () => this.phase !== phase,
     });

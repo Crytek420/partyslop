@@ -1,10 +1,29 @@
 import { RoundGame, rankScores } from '../base.ts';
-import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import {
+  builtinDir,
+  loadTextSets,
+  parseLineFile,
+  pickFresh,
+  setsField,
+  gameError,
+  contentKey,
+  type LineFile,
+  type Picked,
+} from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { RankingInput, Team } from '../../../shared/protocol.ts';
 import type {
-  CardResult, TabooCard, TabooHostView, TabooPlayerView, TabooResult, TabooSettings, TabooSummary, TabooTurn, TabooTypes, TeamScore,
+  CardResult,
+  TabooCard,
+  TabooHostView,
+  TabooPlayerView,
+  TabooResult,
+  TabooSettings,
+  TabooSummary,
+  TabooTurn,
+  TabooTypes,
+  TeamScore,
 } from '../../../shared/games/taboo.ts';
 
 const BUILTIN_DIR = builtinDir('wortverbot');
@@ -14,10 +33,16 @@ const SUMMARY_MS = 8_000;
 const BUZZ_COOLDOWN_MS = 1_500;
 
 /** Card file: Begriff | verbotenes Wort, verbotenes Wort, … */
-export function parseTabooFile(text: string, fallbackTitle = 'Karten'): LineFile<TabooCard> & { cards: TabooCard[] } {
+export function parseTabooFile(
+  text: string,
+  fallbackTitle = 'Karten',
+): LineFile<TabooCard> & { cards: TabooCard[] } {
   const r = parseLineFile(text, fallbackTitle, (parts): TabooCard | string | null => {
     const [term, banned = ''] = parts;
-    const words = banned.split(',').map((s) => s.trim()).filter(Boolean);
+    const words = banned
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
     if (!term) return null;
     if (words.length < 3) return 'mindestens 3 verbotene Wörter nötig';
     return { term, banned: words.slice(0, 6), key: contentKey(term.toLowerCase()) };
@@ -25,7 +50,8 @@ export function parseTabooFile(text: string, fallbackTitle = 'Karten'): LineFile
   return { ...r, cards: r.items };
 }
 
-export const loadTabooSets = (customDir: string | null) => loadTextSets(BUILTIN_DIR, customDir, parseTabooFile, { field: 'cards', tag: 'wortverbot' });
+export const loadTabooSets = (customDir: string | null) =>
+  loadTextSets(BUILTIN_DIR, customDir, parseTabooFile, { field: 'cards', tag: 'wortverbot' });
 
 /**
  * "Wortverbot": team game. The explainer sees a term and the words they must not say and
@@ -65,14 +91,32 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     this.initScores();
     this.totalTurns = this.teams.length * this.s.rounds;
     this.phase = 'intro';
-    const info = { rounds: this.s.rounds, turnTime: this.s.turnTime, skipPenalty: this.s.skipPenalty, teams: this.teamInfo() };
+    const info = {
+      rounds: this.s.rounds,
+      turnTime: this.s.turnTime,
+      skipPenalty: this.s.skipPenalty,
+      teams: this.teamInfo(),
+    };
     this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, ...info });
-    this.ctx.allPlayers((pid) => ({ screen: 'intro', key: 'intro', ...info, myTeam: this.ctx.teamOf(pid) }));
+    this.ctx.allPlayers((pid) => ({
+      screen: 'intro',
+      key: 'intro',
+      ...info,
+      myTeam: this.ctx.teamOf(pid),
+    }));
     this.after(INTRO_MS, () => this.nextTurn());
   }
 
   teamInfo(): TeamScore[] {
-    return this.ctx.teams().map((tm) => ({ id: tm.id, name: tm.name, color: tm.color, members: tm.members, score: this.teamScore.get(tm.id) || 0 }));
+    return this.ctx
+      .teams()
+      .map((tm) => ({
+        id: tm.id,
+        name: tm.name,
+        color: tm.color,
+        members: tm.members,
+        score: this.teamScore.get(tm.id) || 0,
+      }));
   }
 
   // ------------------------------------------------------------------ turns
@@ -120,7 +164,9 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     if (!this.deck.length) {
       // all cards used: shuffle the used ones back in
       const cards = this.used.map((k) => this.byKey.get(k)).filter((c) => c !== undefined);
-      this.deck = pickFresh<TabooCard>([{ title: '', icon: '', cards }], 400, [], { field: 'cards' });
+      this.deck = pickFresh<TabooCard>([{ title: '', icon: '', cards }], 400, [], {
+        field: 'cards',
+      });
     }
     this.card = this.deck.shift()!;
     this.byKey.set(this.card.key, this.card);
@@ -130,7 +176,8 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
   /** ok | skip | buzz */
   resolve(res: TabooResult, by: string | null = null) {
     if (this.phase !== 'play' || !this.card) return;
-    const delta = res === 'ok' ? 1 : res === 'buzz' || (res === 'skip' && this.s.skipPenalty) ? -1 : 0;
+    const delta =
+      res === 'ok' ? 1 : res === 'buzz' || (res === 'skip' && this.s.skipPenalty) ? -1 : 0;
     this.teamScore.set(this.team.id, (this.teamScore.get(this.team.id) || 0) + delta);
     this.results.push({ term: this.card.term, res, by });
     this.ctx.hostEvent({ e: res, by });
@@ -160,9 +207,19 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
 
   playerView(pid: string): TabooPlayerView {
     const b = { screen: 'turn' as const, ...this.base(), myTeam: this.ctx.teamOf(pid) };
-    const role = pid === this.explainer ? 'explainer' : this.ctx.teamOf(pid) === this.team.id ? 'guesser' : 'watcher';
+    const role =
+      pid === this.explainer
+        ? 'explainer'
+        : this.ctx.teamOf(pid) === this.team.id
+          ? 'guesser'
+          : 'watcher';
     const card = this.phase === 'play' && role !== 'guesser' ? this.card : null;
-    return { ...b, role, card: card ? { term: card.term, banned: card.banned, key: card.key } : null, results: role === 'guesser' ? [] : this.results.slice(-3) };
+    return {
+      ...b,
+      role,
+      card: card ? { term: card.term, banned: card.banned, key: card.key } : null,
+      results: role === 'guesser' ? [] : this.results.slice(-3),
+    };
   }
 
   broadcast() {
@@ -173,9 +230,15 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
   onPlayer(pid: string, msg: TabooTypes['playerMsg']) {
     if (pid === this.explainer) {
       if (msg.a === 'go') return this.go();
-      if (msg.a === 'ok' || msg.a === 'skip') return msg.key === this.card?.key ? this.resolve(msg.a) : undefined;
+      if (msg.a === 'ok' || msg.a === 'skip')
+        return msg.key === this.card?.key ? this.resolve(msg.a) : undefined;
     }
-    if (msg.a === 'buzz' && this.phase === 'play' && this.ctx.teamOf(pid) !== this.team.id && msg.key === this.card?.key) {
+    if (
+      msg.a === 'buzz' &&
+      this.phase === 'play' &&
+      this.ctx.teamOf(pid) !== this.team.id &&
+      msg.key === this.card?.key
+    ) {
       // several watchers buzz at once → one penalty
       if (Date.now() - this.lastBuzz < BUZZ_COOLDOWN_MS) return undefined;
       this.lastBuzz = Date.now();
@@ -196,7 +259,16 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     if (ok >= 5) ctx.unlock(this.explainer, 'talker');
     if (ok >= 4 && this.results.every((r) => r.res === 'ok')) ctx.unlock(this.explainer, 'clean');
     // the card that was on the table when the time ran out is shown too
-    const view: TabooSummary = { screen: 'summary', key: `s${this.turnNo}`, team: this.team.id, explainer: this.explainer, results: this.results, open: this.card?.term || null, teams: this.teamInfo(), last: this.turnNo >= this.totalTurns };
+    const view: TabooSummary = {
+      screen: 'summary',
+      key: `s${this.turnNo}`,
+      team: this.team.id,
+      explainer: this.explainer,
+      results: this.results,
+      open: this.card?.term || null,
+      teams: this.teamInfo(),
+      last: this.turnNo >= this.totalTurns,
+    };
     ctx.host(view);
     ctx.allPlayers(() => view);
     ctx.hostEvent({ e: 'end' });
@@ -206,7 +278,12 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     ctx.moderate({
       kind: 'summary',
       what: `Die Runde von ${this.pname(this.explainer)} (Team ${this.team.name}) ist vorbei. Kommentiere das Highlight kurz.`,
-      facts: { erraten: terms('ok'), verbotenesWortGesagt: terms('buzz'), uebersprungen: terms('skip'), stand: this.teamInfo() },
+      facts: {
+        erraten: terms('ok'),
+        verbotenesWortGesagt: terms('buzz'),
+        uebersprungen: terms('skip'),
+        stand: this.teamInfo(),
+      },
       weight: 0.85,
       stale: () => this.turnNo !== turn || this.phase !== 'summary',
     });
@@ -218,12 +295,16 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
     const teams = this.teamInfo();
     const ranked = rankScores(teams.map((tm) => ({ pid: tm.id, score: tm.score })));
     const best = ranked.filter((r) => r.rank === 1);
-    if (best.length === 1) for (const pid of teams.find((tm) => tm.id === best[0].pid)!.members) ctx.unlock(pid, 'team_win');
+    if (best.length === 1)
+      for (const pid of teams.find((tm) => tm.id === best[0].pid)!.members)
+        ctx.unlock(pid, 'team_win');
     ctx.content().markUsed(this.used);
     ctx.save();
     // every player gets the score of their team
     const ranking: RankingInput[] = [];
-    for (const tm of teams) for (const pid of tm.members) ranking.push({ id: pid, score: tm.score, label: `${tm.name}: ${tm.score}` });
+    for (const tm of teams)
+      for (const pid of tm.members)
+        ranking.push({ id: pid, score: tm.score, label: `${tm.name}: ${tm.score}` });
     ctx.finish(ranking, { teams: teams.map((tm) => ({ id: tm.id, score: tm.score })) });
   }
 
@@ -237,7 +318,14 @@ class Taboo extends RoundGame<TabooTypes, TabooSettings> {
   report() {
     const c = this.card;
     if (!c) return null;
-    return { set: c.setTitle, custom: c.setCustom, lines: [['Begriff', c.term], ['Verboten', c.banned.join(', ')]] as ContentReport['lines'] };
+    return {
+      set: c.setTitle,
+      custom: c.setCustom,
+      lines: [
+        ['Begriff', c.term],
+        ['Verboten', c.banned.join(', ')],
+      ] as ContentReport['lines'],
+    };
   }
 
   onJoin(pid: string) {
@@ -256,7 +344,11 @@ const taboo: GameDef<TabooSettings, TabooTypes> = {
   id: 'taboo',
   order: 80,
   demo: { rounds: 1, turnTime: 30, skipPenalty: false },
-  moderator: { talk: 0.4, about: 'Wortverbot: Ein Spieler erklärt Begriffe, ohne die verbotenen Wörter zu sagen; sein Team rät.' },
+  moderator: {
+    talk: 0.4,
+    about:
+      'Wortverbot: Ein Spieler erklärt Begriffe, ohne die verbotenen Wörter zu sagen; sein Team rät.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.tabooDir],
   icon: '🤐',
   minPlayers: 4,

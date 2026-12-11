@@ -8,10 +8,24 @@ import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
 import type { RankingInput } from '../../../shared/protocol.ts';
 import type {
-  ActionLog, HandResult, PokerAction, PokerHostView, PokerPhase, PokerPlayerView, PokerSettings, PokerTypes, SeatView,
+  ActionLog,
+  HandResult,
+  PokerAction,
+  PokerHostView,
+  PokerPhase,
+  PokerPlayerView,
+  PokerSettings,
+  PokerTypes,
+  SeatView,
 } from '../../../shared/games/poker.ts';
 
-const ACTIONS: readonly string[] = ['fold', 'check', 'call', 'raise', 'allin'] satisfies PokerAction[];
+const ACTIONS: readonly string[] = [
+  'fold',
+  'check',
+  'call',
+  'raise',
+  'allin',
+] satisfies PokerAction[];
 
 const BUILTIN_DIR = builtinDir('questions');
 const nf = { format: (n: number) => new Intl.NumberFormat(locale()).format(n) };
@@ -45,7 +59,9 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
 
   constructor(ctx: QuizPoker['ctx'], s: PokerSettings) {
     super(ctx, s);
-    const sets = loadSets(BUILTIN_DIR, ctx.config.questionsDir).filter((x) => s.sets.includes(x.id));
+    const sets = loadSets(BUILTIN_DIR, ctx.config.questionsDir).filter((x) =>
+      s.sets.includes(x.id),
+    );
     // enough questions for every hand plus some spare
     this.questions = pickQuestions(sets, s.maxHands + 5, ctx.content('quiz'));
     if (this.questions.length < 1) throw gameError('poker.errors.noQuestions', 'no questions');
@@ -53,7 +69,6 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
   }
 
   // ------------------------------------------------------------------ helpers
-
 
   override skip() {
     if (this.phase === 'bet') return; // never skip a player's decision
@@ -63,7 +78,11 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
   override start() {
     const pids = this.ctx.participants();
     const bb = this.s.bigBlind;
-    this.table = new PokerTable(pids, { startChips: this.s.startChips, smallBlind: Math.max(1, Math.floor(bb / 2)), bigBlind: bb });
+    this.table = new PokerTable(pids, {
+      startChips: this.s.startChips,
+      smallBlind: Math.max(1, Math.floor(bb / 2)),
+      bigBlind: bb,
+    });
     for (const pid of pids) this.minChips.set(pid, this.s.startChips);
     this.phase = 'intro';
     this.introEndsAt = Date.now() + INTRO_MS;
@@ -75,7 +94,12 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
 
   nextHand(): void {
     const { table, s } = this;
-    if (table.handNo >= s.maxHands || table.alive().length < 2 || this.qIdx >= this.questions.length) return this.finish();
+    if (
+      table.handNo >= s.maxHands ||
+      table.alive().length < 2 ||
+      this.qIdx >= this.questions.length
+    )
+      return this.finish();
     if (s.blindEvery > 0 && table.handNo > 0 && table.handNo % s.blindEvery === 0) {
       const bb = roundBlind(table.bb * 1.5);
       table.setBlinds(Math.max(1, Math.floor(bb / 2)), bb);
@@ -83,7 +107,10 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
     }
     table.startHand();
     for (const seat of table.alive()) {
-      this.minChips.set(seat.pid, Math.min(this.minChips.get(seat.pid) ?? Infinity, seat.handStartChips ?? seat.chips));
+      this.minChips.set(
+        seat.pid,
+        Math.min(this.minChips.get(seat.pid) ?? Infinity, seat.handStartChips ?? seat.chips),
+      );
       this.ctx.stat(seat.pid, 'handsPlayed');
     }
     this.q = this.questions[this.qIdx++];
@@ -140,7 +167,12 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       return;
     }
     const seat = this.table.seat(pid)!;
-    this.log = { pid, action: seat.allIn && action !== 'fold' ? 'allin' : action, amount: seat.bet, auto };
+    this.log = {
+      pid,
+      action: seat.allIn && action !== 'fold' ? 'allin' : action,
+      amount: seat.bet,
+      auto,
+    };
     this.ctx.hostEvent({ e: 'action', pid, action: this.log.action, amount: seat.bet });
     if (res.result === 'win') return this.noShowdown();
     if (res.result === 'street') return this.afterStreet(true);
@@ -163,7 +195,9 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
     for (const s of table.seats) s.bet = 0;
     this.pushViews();
     this.ctx.hostEvent({ e: 'hint', n: this.revealed });
-    this.after(runout ? RUNOUT_PAUSE_MS : STREET_PAUSE_MS, () => this.startStreet(table.street + 1));
+    this.after(runout ? RUNOUT_PAUSE_MS : STREET_PAUSE_MS, () =>
+      this.startStreet(table.street + 1),
+    );
   }
 
   showdown() {
@@ -176,7 +210,8 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
     const pots = table.settle(q.a);
     const won = new Map<string, number>();
     for (const p of pots) {
-      for (const w of p.winners) won.set(w, (won.get(w) || 0) + Math.floor(p.amount / p.winners.length));
+      for (const w of p.winners)
+        won.set(w, (won.get(w) || 0) + Math.floor(p.amount / p.winners.length));
     }
     for (const s of contenders) {
       if (s.guess === q.a) ctx.unlock(s.pid, 'bullseye');
@@ -185,14 +220,16 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       ctx.stat(pid, 'handsWon');
       if (allIn.has(pid)) ctx.unlock(pid, 'all_in_win');
       if (amount >= totalChips / 2) ctx.unlock(pid, 'big_pot');
-      if (amount > ctx.getStat(pid, 'biggestPot')) ctx.stat(pid, 'biggestPot', amount - ctx.getStat(pid, 'biggestPot'));
+      if (amount > ctx.getStat(pid, 'biggestPot'))
+        ctx.stat(pid, 'biggestPot', amount - ctx.getStat(pid, 'biggestPot'));
     }
     // folded although their guess would have been the best of all
     const guesses = table.seats.filter((s) => s.inHand && s.guess != null);
     const off = (s: Seat) => Math.abs((s.guess ?? NaN) - q.a);
     const best = Math.min(...guesses.map(off));
     const bestWinner = [...won.keys()].some((pid) => off(table.seat(pid)!) === best);
-    for (const s of guesses) if (s.folded && off(s) === best && !bestWinner) ctx.unlock(s.pid, 'folded_winner');
+    for (const s of guesses)
+      if (s.folded && off(s) === best && !bestWinner) ctx.unlock(s.pid, 'folded_winner');
 
     this.result = { showdown: true, pots, won: Object.fromEntries(won) };
     this.pushViews();
@@ -204,7 +241,11 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       facts: {
         frage: q.q,
         antwort: q.a,
-        tipps: contenders.map((s) => ({ name: this.pname(s.pid), tipp: s.guess, allIn: s.allIn || undefined })),
+        tipps: contenders.map((s) => ({
+          name: this.pname(s.pid),
+          tipp: s.guess,
+          allIn: s.allIn || undefined,
+        })),
         gewinner: [...won].map(([pid, chips]) => ({ name: this.pname(pid), chips })),
       },
       weight: 0.85,
@@ -221,7 +262,8 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
     const pots = table.settle(null);
     const amount = pots[0].amount;
     ctx.stat(winner.pid, 'handsWon');
-    if (amount > ctx.getStat(winner.pid, 'biggestPot')) ctx.stat(winner.pid, 'biggestPot', amount - ctx.getStat(winner.pid, 'biggestPot'));
+    if (amount > ctx.getStat(winner.pid, 'biggestPot'))
+      ctx.stat(winner.pid, 'biggestPot', amount - ctx.getStat(winner.pid, 'biggestPot'));
     if (amount >= totalChips / 2) ctx.unlock(winner.pid, 'big_pot');
     // a bluff: the winner's guess was not the best of everyone who guessed
     const guesses = table.seats.filter((s) => s.inHand && s.guess != null);
@@ -257,7 +299,9 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       this.ctx.moderate({
         kind: 'busted',
         what: `${busted.map((s) => this.pname(s.pid)).join(' und ')} ${busted.length > 1 ? 'sind' : 'ist'} pleite und raus aus dem Spiel.`,
-        facts: { nochDabei: this.table.alive().map((s) => ({ name: this.pname(s.pid), chips: s.chips })) },
+        facts: {
+          nochDabei: this.table.alive().map((s) => ({ name: this.pname(s.pid), chips: s.chips })),
+        },
         weight: 0.75,
       });
     }
@@ -268,25 +312,38 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
     const { table, ctx } = this;
     this.phase = 'done';
     const alive = table.alive().sort((a, b) => b.chips - a.chips);
-    const out = table.seats.filter((s) => s.out).sort((a, b) => (b.outHand ?? 0) - (a.outHand ?? 0));
+    const out = table.seats
+      .filter((s) => s.out)
+      .sort((a, b) => (b.outHand ?? 0) - (a.outHand ?? 0));
     const ranking: RankingInput[] = [];
     let rank = 0;
     let last: number | null = null;
     alive.forEach((s, i) => {
       if (s.chips !== last) rank = i + 1;
       last = s.chips;
-      ranking.push({ id: s.pid, score: s.chips, rank, label: ctx.t('poker.chipsLabel', { n: nf.format(s.chips) }) });
+      ranking.push({
+        id: s.pid,
+        score: s.chips,
+        rank,
+        label: ctx.t('poker.chipsLabel', { n: nf.format(s.chips) }),
+      });
     });
     let lastHand: number | null = null;
     out.forEach((s, i) => {
       if (s.outHand !== lastHand) rank = alive.length + i + 1;
       lastHand = s.outHand;
-      ranking.push({ id: s.pid, score: 0, rank, label: ctx.t('poker.outLabel', { n: s.outHand ?? 0 }) });
+      ranking.push({
+        id: s.pid,
+        score: 0,
+        rank,
+        label: ctx.t('poker.outLabel', { n: s.outHand ?? 0 }),
+      });
     });
     const winners = ranking.filter((r) => r.rank === 1);
     if (winners.length === 1 && table.seats.length >= 3) {
       ctx.unlock(winners[0].id, 'poker_champ');
-      if ((this.minChips.get(winners[0].id) ?? Infinity) <= this.s.startChips * 0.2) ctx.unlock(winners[0].id, 'comeback');
+      if ((this.minChips.get(winners[0].id) ?? Infinity) <= this.s.startChips * 0.2)
+        ctx.unlock(winners[0].id, 'comeback');
     }
     ctx.content('quiz').markUsed(this.questions.slice(0, this.qIdx).map((q) => q.key));
     ctx.save();
@@ -304,7 +361,9 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       seat.guess = v;
       this.ctx.hostEvent({ e: 'guessed', pid });
       this.pushViews();
-      const waiting = this.table.seats.filter((s) => s.inHand && s.guess == null && this.ctx.isOnline(s.pid));
+      const waiting = this.table.seats.filter(
+        (s) => s.inHand && s.guess == null && this.ctx.isOnline(s.pid),
+      );
       if (!waiting.length) this.after(900, () => this.endGuess());
     } else if (msg.a === 'act' && this.phase === 'bet') {
       if (!ACTIONS.includes(msg.action)) return;
@@ -314,7 +373,17 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
 
   report() {
     if (!this.q) return null;
-    return { set: this.q.setTitle, custom: this.q.setCustom, lines: [['Frage', this.q.q], ['Antwort', `${this.q.a} ${this.q.unit}`.trim()], ['Hinweis 1', this.hints[0]], ['Hinweis 2', this.hints[1]], ['Info', this.q.info]] as ContentReport['lines'] };
+    return {
+      set: this.q.setTitle,
+      custom: this.q.setCustom,
+      lines: [
+        ['Frage', this.q.q],
+        ['Antwort', `${this.q.a} ${this.q.unit}`.trim()],
+        ['Hinweis 1', this.hints[0]],
+        ['Hinweis 2', this.hints[1]],
+        ['Info', this.q.info],
+      ] as ContentReport['lines'],
+    };
   }
 
   onJoin(pid: string) {
@@ -329,7 +398,9 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
 
   onLeave(pid: string) {
     if (this.phase === 'guess') {
-      const waiting = this.table.seats.filter((s) => s.inHand && s.guess == null && this.ctx.isOnline(s.pid));
+      const waiting = this.table.seats.filter(
+        (s) => s.inHand && s.guess == null && this.ctx.isOnline(s.pid),
+      );
       if (!waiting.length) this.after(900, () => this.endGuess());
     } else if (this.phase === 'bet' && this.table.seats[this.table.toAct]?.pid === pid) {
       this.after(OFFLINE_ACTION_MS, () => this.autoAct(pid));
@@ -368,7 +439,13 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
   hostView(): PokerHostView {
     const { table, q } = this;
     if (this.phase === 'intro') {
-      return { screen: 'intro', key: 'intro', endsAt: this.introEndsAt, s: this.s, players: table.seats.length };
+      return {
+        screen: 'intro',
+        key: 'intro',
+        endsAt: this.introEndsAt,
+        s: this.s,
+        players: table.seats.length,
+      };
     }
     const toAct = table.seats[table.toAct];
     return {
@@ -378,9 +455,17 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       maxHands: this.s.maxHands,
       sb: table.sb,
       bb: table.bb,
-      nextBlindsIn: this.s.blindEvery > 0 ? this.s.blindEvery - (table.handNo % this.s.blindEvery || this.s.blindEvery) + 1 : null,
+      nextBlindsIn:
+        this.s.blindEvery > 0
+          ? this.s.blindEvery - (table.handNo % this.s.blindEvery || this.s.blindEvery) + 1
+          : null,
       phase: this.phase,
-      question: { text: q.q, unit: q.unit, year: q.year, set: { title: q.setTitle, icon: q.setIcon } },
+      question: {
+        text: q.q,
+        unit: q.unit,
+        year: q.year,
+        set: { title: q.setTitle, icon: q.setIcon },
+      },
       hints: this.hints.slice(0, Math.min(this.revealed, 2)),
       answer: this.phase === 'showdown' || this.phase === 'win' ? q.a : null,
       info: this.phase === 'showdown' || this.phase === 'win' ? q.info : null,
@@ -396,7 +481,8 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
   playerView(pid: string, error: string | null = null): PokerPlayerView {
     const { table, q } = this;
     const seat = table.seat(pid)!;
-    if (this.phase === 'intro') return { screen: 'intro', key: 'intro', startChips: this.s.startChips };
+    if (this.phase === 'intro')
+      return { screen: 'intro', key: 'intro', startChips: this.s.startChips };
     const base = {
       hand: table.handNo,
       chips: seat.chips,
@@ -417,7 +503,15 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
     }
     if (this.phase === 'showdown' || this.phase === 'win') {
       const won = this.result?.won?.[pid] || 0;
-      return { ...base, screen: 'result', key: `r${table.handNo}`, answer: q.a, won, showdown: !!this.result?.showdown, chips: seat.chips };
+      return {
+        ...base,
+        screen: 'result',
+        key: `r${table.handNo}`,
+        answer: q.a,
+        won,
+        showdown: !!this.result?.showdown,
+        chips: seat.chips,
+      };
     }
     const toAct = table.seats[table.toAct];
     const myTurn = this.phase === 'bet' && toAct?.pid === pid;
@@ -426,7 +520,7 @@ class QuizPoker extends RoundGame<PokerTypes, PokerSettings> {
       screen: 'bet',
       key: `b${table.handNo}`,
       myTurn,
-      turnPid: this.phase === 'bet' ? toAct?.pid ?? null : null,
+      turnPid: this.phase === 'bet' ? (toAct?.pid ?? null) : null,
       endsAt: this.phase === 'bet' ? this.turnEndsAt : null,
       options: myTurn ? table.options(pid) : null,
       bb: table.bb,
@@ -440,7 +534,10 @@ const poker: GameDef<PokerSettings, PokerTypes> = {
   id: 'poker',
   order: 20,
   demo: { startChips: 1000, bigBlind: 100, blindEvery: 1, guessTime: 10, actionTime: 5 },
-  moderator: { talk: 0.3, about: 'Quiz-Poker: Schätzfragen, auf deren Antworten wie beim Poker gesetzt wird.' },
+  moderator: {
+    talk: 0.3,
+    about: 'Quiz-Poker: Schätzfragen, auf deren Antworten wie beim Poker gesetzt wird.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.questionsDir],
   icon: '🃏',
   minPlayers: 2,

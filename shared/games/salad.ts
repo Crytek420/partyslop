@@ -102,7 +102,12 @@ interface Build extends Base {
 }
 
 /** A phone's vote screen (the audience gets the same with mine = -1). */
-type PlayerVote = SaladVote & { options: VoteOption[]; mine: number; canVote: boolean; vote: number | null };
+type PlayerVote = SaladVote & {
+  options: VoteOption[];
+  mine: number;
+  canVote: boolean;
+  vote: number | null;
+};
 
 export type SaladHostView =
   | (Intro & { endsAt: number })
@@ -114,13 +119,23 @@ export type SaladHostView =
 
 export type SaladPlayerView =
   | Intro
-  | (Write & { max: number; minWords: number; current: { i: number; prompt: string } | null; count: number; answered: number })
+  | (Write & {
+      max: number;
+      minWords: number;
+      current: { i: number; prompt: string } | null;
+      count: number;
+      answered: number;
+    })
   | (Build & {
       maxTiles: number;
       mixAuthors: number;
       /** the tiles dealt to this player (words of the others' icebreakers) */
       hand: Tile[];
-      current: { i: number; question: string; /** the words of the question, usable as tiles */ qTiles: Tile[] } | null;
+      current: {
+        i: number;
+        question: string;
+        /** the words of the question, usable as tiles */ qTiles: Tile[];
+      } | null;
       count: number;
       answered: number;
     })
@@ -136,7 +151,10 @@ export type SaladTypes = {
   audience: SaladAudienceView;
   hostEvent: { e: 'done' | 'vote'; pid: string };
   playerEvent: { e: 'voted'; id: number } | { e: 'short'; minWords: number };
-  playerMsg: { a: 'write'; i: number; text: string } | { a: 'answer'; i: number; tiles: string[] } | { a: 'vote'; id: number };
+  playerMsg:
+    | { a: 'write'; i: number; text: string }
+    | { a: 'answer'; i: number; tiles: string[] }
+    | { a: 'vote'; id: number };
   hostMsg: { a: 'censor'; id: number };
 };
 

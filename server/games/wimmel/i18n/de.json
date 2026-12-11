@@ -49,13 +49,34 @@
     "glasses": "Brille",
     "scarf": "Schal ({color})"
   },
-  "hat": { "cap": "Basecap", "beanie": "Mütze", "bobble": "Bommelmütze", "top": "Zylinder", "straw": "Strohhut" },
+  "hat": {
+    "cap": "Basecap",
+    "beanie": "Mütze",
+    "bobble": "Bommelmütze",
+    "top": "Zylinder",
+    "straw": "Strohhut"
+  },
   "bottom": { "pants": "Hose", "shorts": "Shorts", "skirt": "Rock" },
   "style": { "short": "kurz", "long": "lang", "bun": "Dutt", "bald": "Glatze" },
   "color": {
-    "red": "rot", "orange": "orange", "yellow": "gelb", "green": "grün", "blue": "hellblau", "navy": "dunkelblau",
-    "purple": "lila", "pink": "rosa", "white": "weiß", "black": "schwarz", "brown": "braun", "teal": "türkis",
-    "denim": "Jeans", "grey": "grau", "beige": "beige", "olive": "oliv", "darkbrown": "dunkelbraun", "blond": "blond"
+    "red": "rot",
+    "orange": "orange",
+    "yellow": "gelb",
+    "green": "grün",
+    "blue": "hellblau",
+    "navy": "dunkelblau",
+    "purple": "lila",
+    "pink": "rosa",
+    "white": "weiß",
+    "black": "schwarz",
+    "brown": "braun",
+    "teal": "türkis",
+    "denim": "Jeans",
+    "grey": "grau",
+    "beige": "beige",
+    "olive": "oliv",
+    "darkbrown": "dunkelbraun",
+    "blond": "blond"
   },
   "player": {
     "tap": "Tippe auf die Person, die du gefunden hast.",
@@ -79,8 +100,14 @@
   "ach": {
     "eagle": { "name": "Adlerauge", "desc": "Die gesuchte Person in unter 5 Sekunden gefunden." },
     "nose": { "name": "Spürnase", "desc": "In einem Spiel dreimal als Schnellste·r gefunden." },
-    "flawless": { "name": "Lupenrein", "desc": "In jeder Runde gefunden, ohne einen einzigen Fehlversuch (mind. 3 Runden)." },
+    "flawless": {
+      "name": "Lupenrein",
+      "desc": "In jeder Runde gefunden, ohne einen einzigen Fehlversuch (mind. 3 Runden)."
+    },
     "blind": { "name": "Tomaten auf den Augen", "desc": "Dreimal danebengetippt in einer Runde." },
-    "detective": { "name": "Meisterdetektiv", "desc": "Wimmelbild gegen mindestens 2 andere allein gewonnen." }
+    "detective": {
+      "name": "Meisterdetektiv",
+      "desc": "Wimmelbild gegen mindestens 2 andere allein gewonnen."
+    }
   }
 }

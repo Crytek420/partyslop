@@ -46,7 +46,13 @@ export type PickupKind = (typeof PICKUPS)[number];
 /** A player has at most one status – while it lasts no other status can start. */
 export const STATUSES = ['speed', 'cloak', 'tiny', 'slip', 'trap'] as const;
 export type Status = (typeof STATUSES)[number];
-export const STATUS_MS: Record<Status, number> = { speed: 10_000, cloak: 10_000, tiny: 30_000, slip: 2_500, trap: 5_000 };
+export const STATUS_MS: Record<Status, number> = {
+  speed: 10_000,
+  cloak: 10_000,
+  tiny: 30_000,
+  slip: 2_500,
+  trap: 5_000,
+};
 /** walking speed factors */
 export const SPEED_BOOST = 1.75;
 export const TINY_SPEED = 0.6;
@@ -67,8 +73,19 @@ export const GRENADE_MAX_CHARGE_MS = 1000;
 
 /** Where pickups lie (each spot gets a new random pickup some time after it was taken). */
 export const PICKUP_SPOTS: [number, number][] = [
-  [60, 31], [60, 12], [60, 69], [8, 40], [112, 40], [30, 8], [82, 64], [26, 66],
-  [96, 30], [24, 30], [40, 52], [76, 24], [90, 52],
+  [60, 31],
+  [60, 12],
+  [60, 69],
+  [8, 40],
+  [112, 40],
+  [30, 8],
+  [82, 64],
+  [26, 66],
+  [96, 30],
+  [24, 30],
+  [40, 52],
+  [76, 24],
+  [90, 52],
 ];
 
 /** Codes on the wire (0 = none). */
@@ -124,7 +141,14 @@ export function noise(x: number, y: number, cell: number, seed: number): number 
 }
 
 /** Distance from a point to a segment. */
-export function segDist(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+export function segDist(
+  px: number,
+  py: number,
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+): number {
   const dx = bx - ax;
   const dy = by - ay;
   const l2 = dx * dx + dy * dy;
@@ -134,7 +158,8 @@ export function segDist(px: number, py: number, ax: number, ay: number, bx: numb
 
 const polyDist = (x: number, y: number, pts: number[][]) => {
   let best = Infinity;
-  for (let i = 1; i < pts.length; i++) best = Math.min(best, segDist(x, y, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]));
+  for (let i = 1; i < pts.length; i++)
+    best = Math.min(best, segDist(x, y, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]));
   return best;
 };
 
@@ -188,7 +213,13 @@ export interface SnapMap {
 
 export const MANSION = { x: 60, y: 40, w: 18, h: 12 };
 const PLATEAU_H = 5.2;
-export const CREEK: number[][] = [[46, -2], [43, 10], [37, 22], [33, 33], [32, 40]];
+export const CREEK: number[][] = [
+  [46, -2],
+  [43, 10],
+  [37, 22],
+  [33, 33],
+  [32, 40],
+];
 export const POND = { x: 31, y: 44, r: 4.6 };
 const CELL = 4;
 const GW = Math.ceil(MAP_W / CELL);
@@ -204,12 +235,29 @@ export const SHACKS: { x: number; y: number; w: number; h: number }[] = [
   { x: 82, y: 9, w: 5, h: 4 },
 ];
 
-const SPAWNS: [number, number][] = [[60, 4], [60, 76], [5, 40], [115, 40], [9, 6], [111, 74], [9, 74], [111, 6]];
+const SPAWNS: [number, number][] = [
+  [60, 4],
+  [60, 76],
+  [5, 40],
+  [115, 40],
+  [9, 6],
+  [111, 74],
+  [9, 74],
+  [111, 6],
+];
 
 /** The hills (gaussians: x, y, radius, height). */
 const HILLS: [number, number, number, number][] = [
-  [16, 12, 15, 7.5], [100, 15, 13, 6.5], [100, 64, 15, 8.5], [60, 76, 11, 4],
-  [4, 36, 11, 5], [116, 42, 11, 5.5], [82, 26, 8, 3], [36, 64, 9, 4.5], [18, 68, 10, -2.5], [80, 58, 7, 2.5],
+  [16, 12, 15, 7.5],
+  [100, 15, 13, 6.5],
+  [100, 64, 15, 8.5],
+  [60, 76, 11, 4],
+  [4, 36, 11, 5],
+  [116, 42, 11, 5.5],
+  [82, 26, 8, 3],
+  [36, 64, 9, 4.5],
+  [18, 68, 10, -2.5],
+  [80, 58, 7, 2.5],
 ];
 
 /** Height of the ground (m) – rolling hills, a valley along the creek, the mansion on its plateau. */
@@ -233,13 +281,34 @@ export function heightAt(x: number, y: number, seed = 0): number {
   return h;
 }
 
-const box = (kind: RectKind, x0: number, y0: number, x1: number, y1: number, h: number): Rect => ({ kind, x0: Math.min(x0, x1), y0: Math.min(y0, y1), x1: Math.max(x0, x1), y1: Math.max(y0, y1), h });
+const box = (kind: RectKind, x0: number, y0: number, x1: number, y1: number, h: number): Rect => ({
+  kind,
+  x0: Math.min(x0, x1),
+  y0: Math.min(y0, y1),
+  x1: Math.max(x0, x1),
+  y1: Math.max(y0, y1),
+  h,
+});
 
 /** A hedge or fence around a rectangle with gaps (side → gap centre along that side, or null = closed, 'open' = no wall). */
-function enclosure(out: Rect[], kind: 'hedge' | 'fence', x0: number, y0: number, x1: number, y1: number, gaps: Record<'n' | 's' | 'w' | 'e', number | null | 'open'>, gap = 3) {
+function enclosure(
+  out: Rect[],
+  kind: 'hedge' | 'fence',
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  gaps: Record<'n' | 's' | 'w' | 'e', number | null | 'open'>,
+  gap = 3,
+) {
   const t = kind === 'hedge' ? 0.9 : 0.3;
   const h = kind === 'hedge' ? 1.35 : 1.0;
-  const side = (g: number | null | 'open', a0: number, a1: number, make: (s: number, e: number) => Rect) => {
+  const side = (
+    g: number | null | 'open',
+    a0: number,
+    a1: number,
+    make: (s: number, e: number) => Rect,
+  ) => {
     if (g === 'open') return;
     if (g === null) return void out.push(make(a0, a1));
     if (g - gap / 2 > a0) out.push(make(a0, g - gap / 2));
@@ -257,7 +326,10 @@ export function buildMap(seed: number): SnapMap {
   const circles: Circle[] = [];
   const patches: Patch[] = [];
   const M = MANSION;
-  const mx0 = M.x - M.w / 2, my0 = M.y - M.h / 2, mx1 = M.x + M.w / 2, my1 = M.y + M.h / 2;
+  const mx0 = M.x - M.w / 2,
+    my0 = M.y - M.h / 2,
+    mx1 = M.x + M.w / 2,
+    my1 = M.y + M.h / 2;
 
   // the mansion: main house and two side wings
   rects.push(box('mansion', mx0, my0, mx1, my1, 10));
@@ -285,22 +357,74 @@ export function buildMap(seed: number): SnapMap {
   for (const s of SHACKS) {
     rects.push(box('shack', s.x - s.w / 2, s.y - s.h / 2, s.x + s.w / 2, s.y + s.h / 2, 3.6));
     const gx = s.x < M.x ? s.x + s.w / 2 + 0.6 : s.x - s.w / 2 - 6.6;
-    enclosure(rects, 'fence', gx, s.y - 2.5, gx + 6, s.y + 2.5, { n: null, s: gx + 3, w: s.x < M.x ? 'open' : null, e: s.x < M.x ? null : 'open' }, 2);
+    enclosure(
+      rects,
+      'fence',
+      gx,
+      s.y - 2.5,
+      gx + 6,
+      s.y + 2.5,
+      { n: null, s: gx + 3, w: s.x < M.x ? 'open' : null, e: s.x < M.x ? null : 'open' },
+      2,
+    );
     patches.push({ kind: 'beds', x0: gx + 0.6, y0: s.y - 1.9, x1: gx + 5.4, y1: s.y + 1.9 });
   }
 
   // paths from the mansion to the shacks and out of the forest
   const paths: number[][][] = [
-    [[M.x, my1 + 4], [M.x, MAP_H]],
-    [[M.x, my0], [M.x, 28.5], [M.x, 17], [M.x, 0]],
-    [[mx0 - 3, M.y], [46, M.y], [36, 35], [24, 30], [17, 13]],
-    [[mx1 + 3, M.y], [74, M.y], [86, M.y], [96, 30], [103, 14]],
-    [[M.x, 66], [42, 70], [26, 66], [15, 64]],
-    [[M.x, 66], [80, 66], [104, 65]],
-    [[M.x, 10], [82, 9], [103, 14]],
-    [[0, 40], [24, 30]],
-    [[86, M.y], [MAP_W, 40]],
-    [[M.x, 10], [30, 8], [17, 13]],
+    [
+      [M.x, my1 + 4],
+      [M.x, MAP_H],
+    ],
+    [
+      [M.x, my0],
+      [M.x, 28.5],
+      [M.x, 17],
+      [M.x, 0],
+    ],
+    [
+      [mx0 - 3, M.y],
+      [46, M.y],
+      [36, 35],
+      [24, 30],
+      [17, 13],
+    ],
+    [
+      [mx1 + 3, M.y],
+      [74, M.y],
+      [86, M.y],
+      [96, 30],
+      [103, 14],
+    ],
+    [
+      [M.x, 66],
+      [42, 70],
+      [26, 66],
+      [15, 64],
+    ],
+    [
+      [M.x, 66],
+      [80, 66],
+      [104, 65],
+    ],
+    [
+      [M.x, 10],
+      [82, 9],
+      [103, 14],
+    ],
+    [
+      [0, 40],
+      [24, 30],
+    ],
+    [
+      [86, M.y],
+      [MAP_W, 40],
+    ],
+    [
+      [M.x, 10],
+      [30, 8],
+      [17, 13],
+    ],
   ];
 
   // the forest: firs on a jittered grid, thinned by noise into thickets and clearings – the
@@ -310,10 +434,14 @@ export function buildMap(seed: number): SnapMap {
     if (x < 1 || y < 1 || x > MAP_W - 1 || y > MAP_H - 1) return true;
     if (Math.hypot((x - M.x) / 22, (y - M.y) / 17) < 1) return true;
     for (const p of paths) if (polyDist(x, y, p) < 2.6) return true;
-    if (polyDist(x, y, CREEK) < 1.8 || Math.hypot(x - POND.x, y - POND.y) < POND.r + 1.6) return true;
-    for (const b of rects) if (x > b.x0 - 2 && x < b.x1 + 2 && y > b.y0 - 2 && y < b.y1 + 2) return true;
+    if (polyDist(x, y, CREEK) < 1.8 || Math.hypot(x - POND.x, y - POND.y) < POND.r + 1.6)
+      return true;
+    for (const b of rects)
+      if (x > b.x0 - 2 && x < b.x1 + 2 && y > b.y0 - 2 && y < b.y1 + 2) return true;
     // no firs in the flower beds
-    for (const p of patches) if (p.kind !== 'lawn' && x > p.x0 - 1.5 && x < p.x1 + 1.5 && y > p.y0 - 1.5 && y < p.y1 + 1.5) return true;
+    for (const p of patches)
+      if (p.kind !== 'lawn' && x > p.x0 - 1.5 && x < p.x1 + 1.5 && y > p.y0 - 1.5 && y < p.y1 + 1.5)
+        return true;
     for (const [sx, sy] of SPAWNS) if (Math.hypot(x - sx, y - sy) < 3.5) return true;
     for (const [sx, sy] of PICKUP_SPOTS) if (Math.hypot(x - sx, y - sy) < 2.5) return true;
     return false;
@@ -337,9 +465,19 @@ export function buildMap(seed: number): SnapMap {
     const kind = r() < 0.5 ? 'rock' : 'log';
     const len = 3 + r() * 2.5;
     const across = r() < 0.5;
-    if (keepOut(x, y) || circles.some((c) => Math.hypot(c.x - x, c.y - y) < (kind === 'log' ? len / 2 + 1 : 2))) continue;
-    if (kind === 'rock') circles.push({ kind: 'rock', x, y, r: 0.9, rv: 0.9, h: 1.2, v: Math.floor(r() * 3) });
-    else rects.push(across ? box('log', x - len / 2, y - 0.35, x + len / 2, y + 0.35, 0.7) : box('log', x - 0.35, y - len / 2, x + 0.35, y + len / 2, 0.7));
+    if (
+      keepOut(x, y) ||
+      circles.some((c) => Math.hypot(c.x - x, c.y - y) < (kind === 'log' ? len / 2 + 1 : 2))
+    )
+      continue;
+    if (kind === 'rock')
+      circles.push({ kind: 'rock', x, y, r: 0.9, rv: 0.9, h: 1.2, v: Math.floor(r() * 3) });
+    else
+      rects.push(
+        across
+          ? box('log', x - len / 2, y - 0.35, x + len / 2, y + 0.35, 0.7)
+          : box('log', x - 0.35, y - len / 2, x + 0.35, y + len / 2, 0.7),
+      );
   }
   circles.push({ kind: 'pond', x: POND.x, y: POND.y, r: POND.r, rv: 0, h: 0, v: 0 });
 
@@ -360,7 +498,8 @@ function near(map: SnapMap, x: number, y: number, R: number): Circle[] {
   const out = new Set<Circle>();
   for (let cy = Math.floor((y - R) / CELL); cy <= Math.floor((y + R) / CELL); cy++) {
     for (let cx = Math.floor((x - R) / CELL); cx <= Math.floor((x + R) / CELL); cx++) {
-      if (cx >= 0 && cy >= 0 && cx < GW && cy < GH) for (const c of map.grid[cy * GW + cx]) out.add(c);
+      if (cx >= 0 && cy >= 0 && cx < GW && cy < GH)
+        for (const c of map.grid[cy * GW + cx]) out.add(c);
     }
   }
   return [...out];
@@ -405,7 +544,10 @@ export function collide(map: SnapMap, p: { x: number; y: number }) {
       p.y = c.y + (dy / d) * R;
     }
     for (const b of map.rects) {
-      const x0 = b.x0 - PLAYER_R, x1 = b.x1 + PLAYER_R, y0 = b.y0 - PLAYER_R, y1 = b.y1 + PLAYER_R;
+      const x0 = b.x0 - PLAYER_R,
+        x1 = b.x1 + PLAYER_R,
+        y0 = b.y0 - PLAYER_R,
+        y1 = b.y1 + PLAYER_R;
       if (p.x <= x0 || p.x >= x1 || p.y <= y0 || p.y >= y1) continue;
       // out on the nearest side
       const out = [p.x - x0, x1 - p.x, p.y - y0, y1 - p.y];
@@ -424,7 +566,13 @@ export function collide(map: SnapMap, p: { x: number; y: number }) {
  * One step of a player: the stick turns the camera towards its direction and walks (a light push
  * only turns – for aiming); uphill is slower, downhill a bit faster, the creek slows down.
  */
-export function step(map: SnapMap, m: Mover, stick: { x: number; y: number; p: number }, dt: number, speed = 1) {
+export function step(
+  map: SnapMap,
+  m: Mover,
+  stick: { x: number; y: number; p: number },
+  dt: number,
+  speed = 1,
+) {
   m.pitch = clamp(stick.p, -45, 45);
   const mag = Math.min(1, Math.hypot(stick.x, stick.y));
   m.moving = false;
@@ -455,7 +603,15 @@ export function step(map: SnapMap, m: Mover, stick: { x: number; y: number; p: n
  * Is the line from a (height za above sea level) to b (zb) free? Blocked by the ground, by tree
  * crowns, buildings and hedges that reach higher than the line where it crosses them.
  */
-export function lineOfSight(map: SnapMap, ax: number, ay: number, za: number, bx: number, by: number, zb: number): boolean {
+export function lineOfSight(
+  map: SnapMap,
+  ax: number,
+  ay: number,
+  za: number,
+  bx: number,
+  by: number,
+  zb: number,
+): boolean {
   const len = Math.hypot(bx - ax, by - ay);
   if (len < 1e-6) return true;
   const n = Math.ceil(len / 0.5);
@@ -482,11 +638,14 @@ export function lineOfSight(map: SnapMap, ax: number, ay: number, za: number, bx
   }
   // blocks: slab test, compared with the height of the line inside the block
   for (const b of map.rects) {
-    let t0 = 0, t1 = 1;
-    const dx = bx - ax, dy = by - ay;
+    let t0 = 0,
+      t1 = 1;
+    const dx = bx - ax,
+      dy = by - ay;
     const slab = (p: number, d: number, lo: number, hi: number) => {
       if (Math.abs(d) < 1e-9) return p > lo && p < hi;
-      let u0 = (lo - p) / d, u1 = (hi - p) / d;
+      let u0 = (lo - p) / d,
+        u1 = (hi - p) / d;
       if (u0 > u1) [u0, u1] = [u1, u0];
       t0 = Math.max(t0, u0);
       t1 = Math.min(t1, u1);
@@ -566,7 +725,12 @@ export interface Caught {
  * Everybody the camera of `m` catches right now. A photo is kept when at least one player on it
  * has not been photographed before; only those players score.
  */
-export function photo(map: SnapMap, m: Mover, others: Target[], album: Set<string>): { caught: Caught[]; kept: boolean } {
+export function photo(
+  map: SnapMap,
+  m: Mover,
+  others: Target[],
+  album: Set<string>,
+): { caught: Caught[]; kept: boolean } {
   const caught: Caught[] = [];
   for (const t of others) {
     const s = sight(map, m, t, 1);
@@ -574,7 +738,14 @@ export function photo(map: SnapMap, m: Mover, others: Target[], album: Set<strin
     const counted = !album.has(t.pid);
     const dist = distLevel(s.dist, m.zoom ?? 1, t.scale ?? 1);
     const aim = aimLevel(s.hx, s.vy);
-    caught.push({ pid: t.pid, front: s.front, dist, aim, counted, pts: counted ? POINTS.base + POINTS.level * (dist + aim) : 0 });
+    caught.push({
+      pid: t.pid,
+      front: s.front,
+      dist,
+      aim,
+      counted,
+      pts: counted ? POINTS.base + POINTS.level * (dist + aim) : 0,
+    });
   }
   return { caught, kept: caught.some((c) => c.counted) };
 }
@@ -596,7 +767,18 @@ export interface SnapSettings {
  * A player on the field (tick), in `order`: [x, y, yaw, pitch, moving 0/1, flash ready 0/1,
  * zoom ×10, status code, item code, dazzled 0/1].
  */
-export type TickRow = [number, number, number, number, number, number, number, number, number, number];
+export type TickRow = [
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+];
 
 /** A grenade in flight: [id, x, y, height above the ground]. */
 export type GrenadeRow = [number, number, number, number];
@@ -636,7 +818,14 @@ export interface Hazard {
 }
 
 export type SnapHostView =
-  | { screen: 'intro'; key: string; endsAt: number; duration: number; cooldown: number; pickups: PickupKind[] }
+  | {
+      screen: 'intro';
+      key: string;
+      endsAt: number;
+      duration: number;
+      cooldown: number;
+      pickups: PickupKind[];
+    }
   | {
       screen: 'field';
       key: string;
@@ -695,7 +884,18 @@ export type SnapPlayerView =
       hazards: Hazard[];
       done: boolean;
     }
-  | { screen: 'show'; key: string; owner: string; idx: number; count: number; caught: Caught[]; pts: number; paused: string | null; final: boolean; total: number };
+  | {
+      screen: 'show';
+      key: string;
+      owner: string;
+      idx: number;
+      count: number;
+      caught: Caught[];
+      pts: number;
+      paused: string | null;
+      final: boolean;
+      total: number;
+    };
 
 export type SnapMsg =
   | PadMsg
@@ -721,7 +921,13 @@ export function viewRows(map: SnapMap, m: Mover, others: Target[]): ViewRow[] {
   for (const t of others) {
     const s = sight(map, m, t, 1.6);
     if (!s || !s.clear || Math.abs(s.vy) > 3) continue;
-    out.push([t.pid, Math.round(s.hx * 100) / 100, Math.round(s.vy * 100) / 100, Math.round(s.dist), s.front ? 1 : 0]);
+    out.push([
+      t.pid,
+      Math.round(s.hx * 100) / 100,
+      Math.round(s.vy * 100) / 100,
+      Math.round(s.dist),
+      s.front ? 1 : 0,
+    ]);
   }
   return out;
 }

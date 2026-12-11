@@ -8,11 +8,11 @@ from word tiles instead of typed.
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/salad.ts`](../../../shared/games/salad.ts) | contract: `Tile` (`by` = author, `null` for question/reserve words), `Word`, views `intro`, `write`, `build`, `vote`, `result`, `scores` |
-| [`server/games/salad/index.ts`](../../../server/games/salad/index.ts) | `Salad`, `tokenize`, `dealHands`, `questionTiles`, `scoreDuel`, `mixNeeded` |
-| [`client/games/salad/`](../../../client/games/salad/) | `host.ts`, `player.ts` (tile board: tap tiles into the answer, reorder) |
+| File                                                                  |                                                                                                                                          |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/salad.ts`](../../../shared/games/salad.ts)             | contract: `Tile` (`by` = author, `null` for question/reserve words), `Word`, views `intro`, `write`, `build`, `vote`, `result`, `scores` |
+| [`server/games/salad/index.ts`](../../../server/games/salad/index.ts) | `Salad`, `tokenize`, `dealHands`, `questionTiles`, `scoreDuel`, `mixNeeded`                                                              |
+| [`client/games/salad/`](../../../client/games/salad/)                 | `host.ts`, `player.ts` (tile board: tap tiles into the answer, reorder)                                                                  |
 
 ## Flow
 

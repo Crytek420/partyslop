@@ -2,37 +2,37 @@
 
 > Sing against each other – the phone is your microphone!
 
-| Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 2–12 | – | rates along | ✘ (real time) |
+| Players | Teams | Audience    | Pause         |
+| ------- | ----- | ----------- | ------------- |
+| 2–12    | –     | rates along | ✘ (real time) |
 
 Needs the phones' **microphone** – browsers only allow it on secure pages, see
 [HTTPS](../../README.md#https-microphone--motion-sensors). Without HTTPS the game still works with
-*Bewertung: Nur Publikum*.
+_Bewertung: Nur Publikum_.
 
 ## How to play
 
 The TV shows scrolling notes (classic karaoke-game style) and the lyrics with a syllable wipe; the phone
 listens to its singer.
 
-| Mode | |
-|------|-|
-| **Bühne frei** | everybody sings solo in turn, the others rate with 1–5 stars |
-| **Duett** | pairs sing together, partners change every round; with an odd number one player is the jury chair and counts double |
-| **Battle** | everybody sings the same song at once – only the notes count |
+| Mode           |                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Bühne frei** | everybody sings solo in turn, the others rate with 1–5 stars                                                        |
+| **Duett**      | pairs sing together, partners change every round; with an odd number one player is the jury chair and counts double |
+| **Battle**     | everybody sings the same song at once – only the notes count                                                        |
 
 Duets prefer real duet songs; solo songs are split (lines alternate, the last line is sung
 together). Lines both partners sang well earn harmony points.
 
 ## Scoring
 
-Scored by pitch and/or by the audience (*Bewertung*: *Töne + Publikum* = 50/50, *Nur Töne*,
-*Nur Publikum*).
+Scored by pitch and/or by the audience (_Bewertung_: _Töne + Publikum_ = 50/50, _Nur Töne_,
+_Nur Publikum_).
 
 Every phone detects the pitch of its singer ~40 times per second (McLeod pitch method on the
 phone – nothing but the note goes over the network). The server compares it with the notes
 **octave independently** – men and women can sing everything – with a tolerance of ±1.6 / 1 /
-0.6 semitones (*Leicht / Mittel / Schwer*):
+0.6 semitones (_Leicht / Mittel / Schwer_):
 
 - 9 000 points for the notes, by how long they were hit (golden notes double, freestyle notes
   don't count, rap notes only need a voice)
@@ -48,15 +48,15 @@ vocals.
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Modus | Bühne frei | Bühne frei / Duett / Battle |
-| Bewertung | Töne + Publikum | Töne + Publikum / Nur Töne (Mikro) / Nur Publikum (ohne Mikro) |
-| Schwierigkeit | Mittel | Leicht / Mittel / Schwer |
-| Länge | Ausschnitt (~75 s) | Ausschnitt / Ganzer Song |
-| Runden | 1 | 1–5 |
-| Originalgesang leiser | 80 % | 0–100 % |
-| Songs | all | song lists |
+| Setting               | Default            | Range                                                          |
+| --------------------- | ------------------ | -------------------------------------------------------------- |
+| Modus                 | Bühne frei         | Bühne frei / Duett / Battle                                    |
+| Bewertung             | Töne + Publikum    | Töne + Publikum / Nur Töne (Mikro) / Nur Publikum (ohne Mikro) |
+| Schwierigkeit         | Mittel             | Leicht / Mittel / Schwer                                       |
+| Länge                 | Ausschnitt (~75 s) | Ausschnitt / Ganzer Song                                       |
+| Runden                | 1                  | 1–5                                                            |
+| Originalgesang leiser | 80 %               | 0–100 %                                                        |
+| Songs                 | all                | song lists                                                     |
 
 ## Songs (`/content/karaoke/`)
 

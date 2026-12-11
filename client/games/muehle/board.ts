@@ -62,7 +62,10 @@ function linesEl(): SVGSVGElement {
  * A Mühle board: lines, the 24 points with their pieces, the last move, the mill just closed and
  * (on the phone) the points that can be tapped. Square; sized by the parent (--mh-size).
  */
-export function boardEl(b: MuehleBoard, { can = new Set(), selected = null, onTap = null, clock = null }: BoardOptions = {}): HTMLElement {
+export function boardEl(
+  b: MuehleBoard,
+  { can = new Set(), selected = null, onTap = null, clock = null }: BoardOptions = {},
+): HTMLElement {
   const el = h(`div.mh-board${b.result ? '.over' : ''}`, linesEl());
   const mill = new Set(b.mill);
   const ago = clock ? clock(b) : { drop: 0, removed: 0 };

@@ -61,7 +61,13 @@
     "good": "Good",
     "meh": "Off"
   },
-  "ranks": { "r0": "Grumbler", "r1": "Shower singer", "r2": "Talent", "r3": "Star", "r4": "Superstar" },
+  "ranks": {
+    "r0": "Grumbler",
+    "r1": "Shower singer",
+    "r2": "Talent",
+    "r3": "Star",
+    "r4": "Superstar"
+  },
   "turnOf": "Round {round} · Song {turn} of {turns}",
   "nextUp": "On stage next:",
   "part": "Voice {n}",

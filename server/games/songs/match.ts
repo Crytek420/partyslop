@@ -2,7 +2,11 @@
 import { similarity } from '../../text.ts';
 
 export function norm(s: unknown, keepParens = false): string {
-  let x = String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
+  let x = String(s || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/ß/g, 'ss');
   if (!keepParens) x = x.replace(/\(.*?\)|\[.*?\]/g, ' ');
   return x
     .replace(/\s(feat|ft|featuring)\.?\s.*$/, ' ')
@@ -19,7 +23,10 @@ export { similarity };
 function variants(target: string, isArtist: boolean): string[] {
   const out = new Set([norm(target), norm(target, true)]);
   if (isArtist) {
-    for (const part of String(target).split(/,|&|\bund\b|\band\b|\bx\b|\bfeat\.?|\bft\.?|\bfeaturing\b|\bvs\.?/i)) out.add(norm(part));
+    for (const part of String(target).split(
+      /,|&|\bund\b|\band\b|\bx\b|\bfeat\.?|\bft\.?|\bfeaturing\b|\bvs\.?/i,
+    ))
+      out.add(norm(part));
   } else {
     // "(I Can't Get No) Satisfaction" → also accept the bracket text alone
     for (const m of String(target).matchAll(/\((.*?)\)/g)) out.add(norm(m[1]));

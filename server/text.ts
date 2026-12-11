@@ -5,40 +5,94 @@
 
 // Deliberately short lists of clearly offensive words (German + English). Masked, not rejected.
 // Stems match inside words ("Oberarschloch"), the others only as whole words ("Heilbronn" is fine).
-const BAD_STEMS = ['arschloch', 'wichser', 'fotze', 'hurensohn', 'missgeburt', 'nigger', 'schwuchtel', 'faggot', 'fuck', 'ficken'];
+const BAD_STEMS = [
+  'arschloch',
+  'wichser',
+  'fotze',
+  'hurensohn',
+  'missgeburt',
+  'nigger',
+  'schwuchtel',
+  'faggot',
+  'fuck',
+  'ficken',
+];
 const BAD_WORDS = [
-  'arschgeige', 'hure', 'huren', 'schlampe', 'spast', 'spasti', 'mongo', 'neger', 'nigga', 'kanake', 'cunt', 'bitch',
-  'whore', 'retard', 'nazi', 'hitler', 'heil', 'fick', 'fickt', 'pisser', 'drecksau', 'vollidiot',
+  'arschgeige',
+  'hure',
+  'huren',
+  'schlampe',
+  'spast',
+  'spasti',
+  'mongo',
+  'neger',
+  'nigga',
+  'kanake',
+  'cunt',
+  'bitch',
+  'whore',
+  'retard',
+  'nazi',
+  'hitler',
+  'heil',
+  'fick',
+  'fickt',
+  'pisser',
+  'drecksau',
+  'vollidiot',
 ];
 
 /** Lowercase, no accents, ß→ss, leetspeak folded – used for matching only. */
 export function fold(s: unknown): string {
-  return String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
-    .replace(/ß/g, 'ss').replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/\$/g, 's').replace(/@/g, 'a');
+  return String(s ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/ß/g, 'ss')
+    .replace(/0/g, 'o')
+    .replace(/1/g, 'i')
+    .replace(/3/g, 'e')
+    .replace(/4/g, 'a')
+    .replace(/5/g, 's')
+    .replace(/\$/g, 's')
+    .replace(/@/g, 'a');
 }
 
 const BAD_RE = new RegExp(`(${BAD_STEMS.join('|')})|^(${BAD_WORDS.join('|')})$`, 'i');
 
 export function isProfane(s: unknown): boolean {
-  return String(s ?? '').split(/[^\p{L}\p{N}@$]+/u).some((w) => BAD_RE.test(fold(w)));
+  return String(s ?? '')
+    .split(/[^\p{L}\p{N}@$]+/u)
+    .some((w) => BAD_RE.test(fold(w)));
 }
 
 /** Masks offensive words with ★. */
 export function maskProfanity(s: unknown): string {
-  return String(s ?? '').replace(/[\p{L}\p{N}@$]+/gu, (w) => (BAD_RE.test(fold(w)) ? '★'.repeat(Math.min(6, [...w].length)) : w));
+  return String(s ?? '').replace(/[\p{L}\p{N}@$]+/gu, (w) =>
+    BAD_RE.test(fold(w)) ? '★'.repeat(Math.min(6, [...w].length)) : w,
+  );
 }
 
 /** Single line, no control characters, collapsed whitespace, max `max` characters. */
 export function cleanText(s: unknown, max = 80): string {
-  return [...String(s ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f<>]/g, ' ').replace(/\s+/g, ' ').trim()]
-    .slice(0, max).join('').trim();
+  return [
+    ...String(s ?? '')
+      .normalize('NFC')
+      .replace(/[\u0000-\u001f\u007f-\u009f<>]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim(),
+  ]
+    .slice(0, max)
+    .join('')
+    .trim();
 }
 
 /**
  * Cleaned player text (what games should store and show). Offensive words are only masked when
  * `censor` is set – games pass `ctx.sfw`: SFW lobbies are filtered, 18+ lobbies are not.
  */
-export const playerText = (s: unknown, max = 80, censor = true): string => (censor ? maskProfanity(cleanText(s, max)) : cleanText(s, max));
+export const playerText = (s: unknown, max = 80, censor = true): string =>
+  censor ? maskProfanity(cleanText(s, max)) : cleanText(s, max);
 
 /** Normalized form for comparisons: folded, punctuation removed, articles dropped. */
 export function norm(s: unknown): string {
@@ -58,7 +112,8 @@ export function similarity(a: string, b: string): number {
   let prev = Array.from({ length: n + 1 }, (_, j) => j);
   for (let i = 1; i <= m; i++) {
     const cur: number[] = [i];
-    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    for (let j = 1; j <= n; j++)
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     prev = cur;
   }
   return 1 - prev[n] / Math.max(m, n);

@@ -17,15 +17,26 @@ const SIZE = 96;
  * a plain head.
  */
 export class FaceCache extends WikiImageCache<FaceItem> {
-  constructor({ dataDir, faceLookup = true }: { dataDir: string; faceLookup?: boolean }, fetchImpl = globalThis.fetch) {
-    super({
-      dir: path.join(dataDir, 'cache', 'faces'),
-      urlBase: '/media/faces',
-      lookup: faceLookup,
-      tag: 'whoami',
-      render: (buf, fig, out) => crop(buf, fig.crop, out),
-      key: (fig) => [fig.image || '', fig.wiki || '', fig.image ? '' : fig.name, fig.crop || null],
-    }, fetchImpl);
+  constructor(
+    { dataDir, faceLookup = true }: { dataDir: string; faceLookup?: boolean },
+    fetchImpl = globalThis.fetch,
+  ) {
+    super(
+      {
+        dir: path.join(dataDir, 'cache', 'faces'),
+        urlBase: '/media/faces',
+        lookup: faceLookup,
+        tag: 'whoami',
+        render: (buf, fig, out) => crop(buf, fig.crop, out),
+        key: (fig) => [
+          fig.image || '',
+          fig.wiki || '',
+          fig.image ? '' : fig.name,
+          fig.crop || null,
+        ],
+      },
+      fetchImpl,
+    );
   }
 }
 

@@ -17,7 +17,11 @@ export interface Board {
 const ASPECT = 2.1;
 
 /** The card grid (TV and phone). Card elements are kept between updates so flips can animate. */
-export function memoryBoard(api: BaseApi, n: number, { size, onFlip = null }: { size: number; onFlip?: ((i: number) => void) | null }): Board {
+export function memoryBoard(
+  api: BaseApi,
+  n: number,
+  { size, onFlip = null }: { size: number; onFlip?: ((i: number) => void) | null },
+): Board {
   const cols = Math.max(2, Math.min(n, Math.ceil(Math.sqrt(n * ASPECT))));
   const rows = Math.ceil(n / cols);
   const el = h('div.mm-board', { style: { '--cols': String(cols), '--rows': String(rows) } });
@@ -45,7 +49,10 @@ export function memoryBoard(api: BaseApi, n: number, { size, onFlip = null }: { 
         if (card.sym) face.append(api.rawEmojiImg(card.sym, size));
         // found pairs carry the color of the finder's team (or the finder)
         const team = card.by ? teams.find((tm) => tm.members.includes(card.by!)) : null;
-        c.style.setProperty('--by', team?.color || (card.by ? api.player(card.by).color || '' : ''));
+        c.style.setProperty(
+          '--by',
+          team?.color || (card.by ? api.player(card.by).color || '' : ''),
+        );
       });
     },
     setActive(on) {

@@ -25,26 +25,65 @@ const verbose = process.argv.includes('-v');
 
 interface Check {
   game: string;
-  sets: { title: string; file: string; errors: { line: number; msg: string }[]; [k: string]: any }[];
+  sets: {
+    title: string;
+    file: string;
+    errors: { line: number; msg: string }[];
+    [k: string]: any;
+  }[];
   field: string;
   label: (it: any) => string;
 }
 
-const norm = (s: string) => s.toLocaleLowerCase('de').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const norm = (s: string) =>
+  s
+    .toLocaleLowerCase('de')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
 
 const checks: Check[] = [
-  { game: 'Schätzomat / Quiz Poker', sets: loadSets(builtinDir('questions'), null), field: 'questions', label: (q) => q.q },
-  { game: 'Preisfieber', sets: loadSets(builtinDir('preisfieber'), null), field: 'questions', label: (q) => q.q },
+  {
+    game: 'Schätzomat / Quiz Poker',
+    sets: loadSets(builtinDir('questions'), null),
+    field: 'questions',
+    label: (q) => q.q,
+  },
+  {
+    game: 'Preisfieber',
+    sets: loadSets(builtinDir('preisfieber'), null),
+    field: 'questions',
+    label: (q) => q.q,
+  },
   { game: 'Lügenbaron', sets: loadBluffSets(null), field: 'questions', label: (q) => q.q },
   { game: 'Kritzeln', sets: loadWordSets(null), field: 'words', label: (w) => w.word },
   { game: 'Wortverbot', sets: loadTabooSets(null), field: 'cards', label: (c) => c.term },
   { game: 'Pointen-Duell', sets: loadPromptSets(null), field: 'prompts', label: (p) => p.prompt },
-  { game: 'Wortsalat (Fragen)', sets: loadQuestionSets(null), field: 'questions', label: (q) => q.text },
-  { game: 'Wortsalat (Eisbrecher)', sets: loadIcebreakerSets(null), field: 'icebreakers', label: (q) => q.text },
+  {
+    game: 'Wortsalat (Fragen)',
+    sets: loadQuestionSets(null),
+    field: 'questions',
+    label: (q) => q.text,
+  },
+  {
+    game: 'Wortsalat (Eisbrecher)',
+    sets: loadIcebreakerSets(null),
+    field: 'icebreakers',
+    label: (q) => q.text,
+  },
   { game: 'Reimschlacht', sets: loadTopicSets(null), field: 'topics', label: (t) => t.topic },
   { game: 'Kartenraten', sets: loadPlaceSets(null), field: 'places', label: (p) => p.name },
-  { game: 'Wer bin ich?', sets: loadFigureSets(builtinDir('figures'), null), field: 'figures', label: (f) => f.name },
-  { game: 'Songquiz', sets: loadTextSets(BUILTIN_SONGS_DIR, null, parseSongFile, { field: 'songs', tag: 'songs' }), field: 'songs', label: (s) => `${s.artist} – ${s.title}` },
+  {
+    game: 'Wer bin ich?',
+    sets: loadFigureSets(builtinDir('figures'), null),
+    field: 'figures',
+    label: (f) => f.name,
+  },
+  {
+    game: 'Songquiz',
+    sets: loadTextSets(BUILTIN_SONGS_DIR, null, parseSongFile, { field: 'songs', tag: 'songs' }),
+    field: 'songs',
+    label: (s) => `${s.artist} – ${s.title}`,
+  },
 ];
 
 let bad = 0;
@@ -56,9 +95,31 @@ for (const s of checks[0].sets) {
     console.log(`  ✗ ${path.basename(s.file)}: nur ${s.questions.length} Fragen (mindestens 10)`);
   }
   for (const q of s.questions) {
-    const nums = (q.hints || []).flatMap((h: string) => (h.match(/\d[\d.,]*/g) || []).map((x) => parseNumber(x.replace(/[.,]$/, ''))));
-    const WORDS: Record<string, number> = { zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50, hundert: 100, tausend: 1000 };
-    for (const h of q.hints || []) for (const w of h.toLocaleLowerCase('de').split(/[^\p{L}]+/u)) if (w in WORDS) nums.push(WORDS[w]);
+    const nums = (q.hints || []).flatMap((h: string) =>
+      (h.match(/\d[\d.,]*/g) || []).map((x) => parseNumber(x.replace(/[.,]$/, ''))),
+    );
+    const WORDS: Record<string, number> = {
+      zwei: 2,
+      drei: 3,
+      vier: 4,
+      fünf: 5,
+      sechs: 6,
+      sieben: 7,
+      acht: 8,
+      neun: 9,
+      zehn: 10,
+      elf: 11,
+      zwölf: 12,
+      zwanzig: 20,
+      dreißig: 30,
+      vierzig: 40,
+      fünfzig: 50,
+      hundert: 100,
+      tausend: 1000,
+    };
+    for (const h of q.hints || [])
+      for (const w of h.toLocaleLowerCase('de').split(/[^\p{L}]+/u))
+        if (w in WORDS) nums.push(WORDS[w]);
     // leftovers from drafting, e.g. "Wie viele … nein: In welchem Jahr …"
     if (/…\s*nein\b|\bnein:|\?.*\?/i.test(q.q.replace(/„[^“]*“/g, ''))) {
       bad++;
@@ -66,21 +127,70 @@ for (const s of checks[0].sets) {
     }
     if (q.hints?.length !== 2 || nums.includes(q.a)) {
       bad++;
-      console.log(`  ✗ ${path.basename(s.file)}: Hinweise fehlen oder verraten die Antwort – ${q.q}`);
+      console.log(
+        `  ✗ ${path.basename(s.file)}: Hinweise fehlen oder verraten die Antwort – ${q.q}`,
+      );
     }
   }
 }
 // near duplicates among the questions (same important words) – only a warning, with -s
 if (process.argv.includes('-s')) {
-  const STOP = new Set(['wie', 'viele', 'viel', 'ungefähr', 'welchem', 'jahr', 'eine', 'einer', 'einem', 'einen', 'der', 'die', 'das', 'den', 'dem', 'des', 'hat', 'ist', 'war', 'wurde', 'mit', 'von', 'auf', 'für', 'und', 'oder', 'stand', 'insgesamt', 'pro']);
-  const words = (q: string) => new Set(norm(q).split(' ').filter((w) => w.length > 2 && !STOP.has(w)));
-  const all = checks.slice(0, 2).flatMap((c) => c.sets.flatMap((s) => (s[c.field] as any[]).map((it) => ({ q: c.label(it) as string, a: it.a, f: path.basename(s.file), w: words(c.label(it)) }))));
+  const STOP = new Set([
+    'wie',
+    'viele',
+    'viel',
+    'ungefähr',
+    'welchem',
+    'jahr',
+    'eine',
+    'einer',
+    'einem',
+    'einen',
+    'der',
+    'die',
+    'das',
+    'den',
+    'dem',
+    'des',
+    'hat',
+    'ist',
+    'war',
+    'wurde',
+    'mit',
+    'von',
+    'auf',
+    'für',
+    'und',
+    'oder',
+    'stand',
+    'insgesamt',
+    'pro',
+  ]);
+  const words = (q: string) =>
+    new Set(
+      norm(q)
+        .split(' ')
+        .filter((w) => w.length > 2 && !STOP.has(w)),
+    );
+  const all = checks
+    .slice(0, 2)
+    .flatMap((c) =>
+      c.sets.flatMap((s) =>
+        (s[c.field] as any[]).map((it) => ({
+          q: c.label(it) as string,
+          a: it.a,
+          f: path.basename(s.file),
+          w: words(c.label(it)),
+        })),
+      ),
+    );
   for (let i = 0; i < all.length; i++) {
     for (let j = i + 1; j < all.length; j++) {
       const [x, y] = [all[i], all[j]];
       const inter = [...x.w].filter((w) => y.w.has(w)).length;
       const sim = inter / Math.max(1, Math.min(x.w.size, y.w.size));
-      if (Math.min(x.w.size, y.w.size) >= 3 && sim >= 0.75 && (sim === 1 || x.a === y.a)) console.log(`  ~ ähnlich: "${x.q}" (${x.f}) ↔ "${y.q}" (${y.f})`);
+      if (Math.min(x.w.size, y.w.size) >= 3 && sim >= 0.75 && (sim === 1 || x.a === y.a))
+        console.log(`  ~ ähnlich: "${x.q}" (${x.f}) ↔ "${y.q}" (${y.f})`);
     }
   }
 }
@@ -96,9 +206,13 @@ for (const s of checks.find((c) => c.field === 'figures')!.sets) {
   }
 }
 // "Wer bin ich?": warn when a hint contains the name or an accepted alias (with -s)
-for (const s of process.argv.includes('-s') ? checks.find((c) => c.field === 'figures')!.sets : []) {
+for (const s of process.argv.includes('-s')
+  ? checks.find((c) => c.field === 'figures')!.sets
+  : []) {
   for (const f of s.figures) {
-    const names = [f.name, ...f.aliases].map((n: string) => norm(n)).filter((n: string) => n.length >= 4);
+    const names = [f.name, ...f.aliases]
+      .map((n: string) => norm(n))
+      .filter((n: string) => n.length >= 4);
     for (const h of f.hints) {
       const text = ` ${norm(h)} `;
       const hit = names.find((n: string) => text.includes(` ${n} `));

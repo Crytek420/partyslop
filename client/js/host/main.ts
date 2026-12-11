@@ -2,13 +2,36 @@ import { h, clear, toast } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
 import { audio } from '../common/audio.js';
-import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, emoteImg, crownEl, chipStack, reactAvatars, refreshChangedPlayers, type Pose } from '../common/pixel.js';
+import {
+  avatarEl,
+  faceEl,
+  emojiImg,
+  rawEmojiImg,
+  iconText,
+  gameIcon,
+  emoteImg,
+  crownEl,
+  chipStack,
+  reactAvatars,
+  refreshChangedPlayers,
+  type Pose,
+} from '../common/pixel.js';
 import { mountLobby } from './lobby.js';
 import { createModerator } from './moderator.js';
 import { mountPodium, mountStats } from './results.js';
 import { confirmBtn, trackName } from '../common/ui.js';
 import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
-import type { AchievementMsg, Emote, HostRoomMsg, HostToServer, HostView, RoomPlayer, SchemaField, ServerToHost, Settings } from '/shared/protocol.js';
+import type {
+  AchievementMsg,
+  Emote,
+  HostRoomMsg,
+  HostToServer,
+  HostView,
+  RoomPlayer,
+  SchemaField,
+  ServerToHost,
+  Settings,
+} from '/shared/protocol.js';
 import { tvBuddy, wordmark } from '../common/brand.js';
 
 /** A mounted TV screen: the lobby, a game, the podium … (every hook is optional). */
@@ -34,7 +57,8 @@ const state = {
   connected: false,
   closed: false,
   // every lobby has its own address (/host/ABCDE) – a reload returns to it
-  code: (location.pathname.match(/^\/(?:host|tv)\/([A-Za-z]{5})$/)?.[1] || '').toUpperCase() || null,
+  code:
+    (location.pathname.match(/^\/(?:host|tv)\/([A-Za-z]{5})$/)?.[1] || '').toUpperCase() || null,
 };
 /**
  * /tv/ABCDE: the read-only TV view – players watch the TV picture on their own screen (instead of
@@ -49,9 +73,15 @@ if (!state.code) location.replace(viewer ? '/' : '/?host');
 
 // the TV view needs the lobby code entered on this device (like a phone, without a profile)
 if (viewer && state.code) {
-  const me = await fetch('/api/me').then((r) => r.json()).catch(() => null) as { authed?: boolean; room?: string } | null;
+  const me = (await fetch('/api/me')
+    .then((r) => r.json())
+    .catch(() => null)) as { authed?: boolean; room?: string } | null;
   if (!me?.authed || me.room !== state.code) {
-    const r = await fetch('/api/auth', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: state.code }) }).catch(() => null);
+    const r = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: state.code }),
+    }).catch(() => null);
     if (!r?.ok) state.closed = true;
   }
 }
@@ -59,7 +89,11 @@ if (viewer && state.code) {
 const ws = connect<ServerToHost, HostToServer>(onMessage, {
   path: viewer ? '/ws/tv' : '/ws/host',
   query: () => (state.code ? `room=${state.code}` : ''),
-  onOpen: () => { state.connected = true; musicReported = ''; reportMusic(true); },
+  onOpen: () => {
+    state.connected = true;
+    musicReported = '';
+    reportMusic(true);
+  },
   onClose: () => {
     if (state.connected) toast(t('common.reconnecting'), { cls: 'err', ms: 2000 });
     state.connected = false;
@@ -78,10 +112,23 @@ function showForeign() {
   state.closed = true;
   current.inst?.destroy?.();
   current = { key: 'closed', inst: {} };
-  clear(app).append(h('div.screen.center-screen.closed-screen',
-    wordmark('logo'),
-    h('h2', t('lobby.notYours')),
-    h('button.btn.big.yellow', { onclick: () => { location.href = '/?host'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
+  clear(app).append(
+    h(
+      'div.screen.center-screen.closed-screen',
+      wordmark('logo'),
+      h('h2', t('lobby.notYours')),
+      h(
+        'button.btn.big.yellow',
+        {
+          onclick: () => {
+            location.href = '/?host';
+          },
+        },
+        emojiImg('🎉', 28),
+        t('lobby.openNew'),
+      ),
+    ),
+  );
 }
 
 /** The lobby was closed (here or from a VIP phone): offer a new one. */
@@ -90,13 +137,30 @@ function showClosed() {
   current.inst?.destroy?.();
   current = { key: 'closed', inst: {} };
   audio.fadeOutMusic(0.5);
-  try { sessionStorage.removeItem('pp_started'); } catch { /* ignore */ }
-  clear(app).append(h('div.screen.center-screen.closed-screen',
-    wordmark('logo'),
-    h('h2', t('lobby.closed')),
-    viewer
-      ? h('a.btn.big.yellow.viewer-exit', { href: '/' }, emojiImg('📱', 28), t('viewer.toStart'))
-      : h('button.btn.big.yellow', { onclick: () => { location.href = '/?host'; } }, emojiImg('🎉', 28), t('lobby.openNew'))));
+  try {
+    sessionStorage.removeItem('pp_started');
+  } catch {
+    /* ignore */
+  }
+  clear(app).append(
+    h(
+      'div.screen.center-screen.closed-screen',
+      wordmark('logo'),
+      h('h2', t('lobby.closed')),
+      viewer
+        ? h('a.btn.big.yellow.viewer-exit', { href: '/' }, emojiImg('📱', 28), t('viewer.toStart'))
+        : h(
+            'button.btn.big.yellow',
+            {
+              onclick: () => {
+                location.href = '/?host';
+              },
+            },
+            emojiImg('🎉', 28),
+            t('lobby.openNew'),
+          ),
+    ),
+  );
 }
 if (state.closed) showClosed();
 
@@ -120,8 +184,12 @@ document.addEventListener('visibilitychange', heartbeat);
 /** API handed to screens and game modules */
 const api: HostApi = {
   // the TV view sends nothing (the server would drop it anyway) – but Kritzeln needs its canvas
-  send: (msg) => { if (!viewer) ws.send(msg); },
-  game: (msg) => { if (!viewer || (msg as { a?: string }).a === 'sync') ws.send({ t: 'game', ...msg }); },
+  send: (msg) => {
+    if (!viewer) ws.send(msg);
+  },
+  game: (msg) => {
+    if (!viewer || (msg as { a?: string }).a === 'sync') ws.send({ t: 'game', ...msg });
+  },
   player: (pid) => state.players.get(pid) || unknownPlayer(pid),
   players: () => [...state.players.values()],
   room: () => state.room,
@@ -143,9 +211,23 @@ const api: HostApi = {
 
 // ------------------------------------------------------------- top bar
 
-const sfxBtn = h('button.btn.ghost.icon', { title: t('lobby.muteSfx'), onclick: () => { audio.unlock(); audio.setSfxMuted(!audio.sfxMuted); updateMute(); } });
+const sfxBtn = h('button.btn.ghost.icon', {
+  title: t('lobby.muteSfx'),
+  onclick: () => {
+    audio.unlock();
+    audio.setSfxMuted(!audio.sfxMuted);
+    updateMute();
+  },
+});
 // the music button opens a small popover: current track, mute switch and volume slider
-const musicBtn = h('button.btn.ghost.icon.music-btn', { 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: () => { audio.unlock(); toggleMusicPop(); } });
+const musicBtn = h('button.btn.ghost.icon.music-btn', {
+  'aria-haspopup': 'true',
+  'aria-expanded': 'false',
+  onclick: () => {
+    audio.unlock();
+    toggleMusicPop();
+  },
+});
 const musicMuteBtn = h('button.btn.ghost.icon.small', {
   onclick: () => {
     audio.unlock();
@@ -153,22 +235,34 @@ const musicMuteBtn = h('button.btn.ghost.icon.small', {
     if (audio.musicMuted && audio.musicLevel === 0) audio.setMusicLevel(0.5);
     audio.setMusicMuted(!audio.musicMuted);
     updateMute();
-  }
+  },
 });
 const musicSlider = h('input.music-slider', {
-  type: 'range', min: '0', max: '100', step: '10', 'aria-label': t('music.volume'), oninput: () => {
+  type: 'range',
+  min: '0',
+  max: '100',
+  step: '10',
+  'aria-label': t('music.volume'),
+  oninput: () => {
     audio.unlock();
     const v = Number(musicSlider.value);
     audio.setMusicLevel(v / 100);
     if (audio.musicMuted !== (v === 0)) audio.setMusicMuted(v === 0);
     updateMute();
-  }
+  },
 }) as HTMLInputElement;
 const musicPct = h('span.music-pct');
 const musicTrack = h('span.music-track-name');
-const musicPop = h('div.panel.music-pop.hidden', { role: 'dialog', 'aria-label': t('music.title') },
-  h('div.music-pop-track', emojiImg('🎶', 18), h('div', h('div.music-pop-label', t('music.nowPlaying')), musicTrack)),
-  h('div.music-pop-row', musicMuteBtn, musicSlider, musicPct));
+const musicPop = h(
+  'div.panel.music-pop.hidden',
+  { role: 'dialog', 'aria-label': t('music.title') },
+  h(
+    'div.music-pop-track',
+    emojiImg('🎶', 18),
+    h('div', h('div.music-pop-label', t('music.nowPlaying')), musicTrack),
+  ),
+  h('div.music-pop-row', musicMuteBtn, musicSlider, musicPct),
+);
 const musicWrap = h('div.music-wrap', musicBtn, musicPop);
 
 function updateTrack() {
@@ -182,14 +276,21 @@ let musicReportTimer: ReturnType<typeof setTimeout> | null = null;
 function reportMusic(now = false) {
   if (viewer) return;
   if (musicReportTimer) clearTimeout(musicReportTimer);
-  musicReportTimer = setTimeout(() => {
-    musicReportTimer = null;
-    const music = { vol: audio.musicMuted ? 0 : Math.round(audio.musicLevel * 100), muted: audio.musicMuted, track: audio.currentTrack };
-    const s = JSON.stringify(music);
-    if (s === musicReported) return;
-    musicReported = s;
-    ws.send({ t: 'audio', music });
-  }, now ? 0 : 150);
+  musicReportTimer = setTimeout(
+    () => {
+      musicReportTimer = null;
+      const music = {
+        vol: audio.musicMuted ? 0 : Math.round(audio.musicLevel * 100),
+        muted: audio.musicMuted,
+        track: audio.currentTrack,
+      };
+      const s = JSON.stringify(music);
+      if (s === musicReported) return;
+      musicReported = s;
+      ws.send({ t: 'audio', music });
+    },
+    now ? 0 : 150,
+  );
 }
 audio.onTrackChange(updateTrack);
 updateTrack();
@@ -200,8 +301,12 @@ function toggleMusicPop(open = musicPop.classList.contains('hidden')) {
   if (open) updateTrack();
 }
 // a click anywhere else or Escape closes it
-document.addEventListener('pointerdown', (e) => { if (!musicWrap.contains(e.target as Node)) toggleMusicPop(false); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMusicPop(false); });
+document.addEventListener('pointerdown', (e) => {
+  if (!musicWrap.contains(e.target as Node)) toggleMusicPop(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') toggleMusicPop(false);
+});
 
 function updateMute() {
   clear(sfxBtn).append(emojiImg(audio.sfxMuted ? '🔇' : '🔊', 28));
@@ -218,15 +323,26 @@ function updateMute() {
   sfxBtn.title = t(audio.sfxMuted ? 'lobby.sfxOff' : 'lobby.muteSfx');
 }
 updateMute();
-const skipBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: 'next' }) }, ...iconText(t('game.skip')));
+const skipBtn = h(
+  'button.btn.ghost.small',
+  { onclick: () => ws.send({ t: 'next' }) },
+  ...iconText(t('game.skip')),
+);
 const abortBtn = confirmBtn('btn.red.small', t('game.abort'), () => ws.send({ t: 'abort' }));
 // pause: the game's timers stand still, the phones wait (real-time games can't be paused)
-const pauseBtn = h('button.btn.ghost.small', { onclick: () => ws.send({ t: state.room?.paused ? 'resume' : 'pause' }) });
+const pauseBtn = h('button.btn.ghost.small', {
+  onclick: () => ws.send({ t: state.room?.paused ? 'resume' : 'pause' }),
+});
 skipBtn.classList.add('hidden');
 abortBtn.classList.add('hidden');
 pauseBtn.classList.add('hidden');
 const topbar = viewer
-  ? h('div.topbar', h('span.chip.viewer-chip', emojiImg('📺', 18), t('viewer.badge')), musicWrap, sfxBtn)
+  ? h(
+      'div.topbar',
+      h('span.chip.viewer-chip', emojiImg('📺', 18), t('viewer.badge')),
+      musicWrap,
+      sfxBtn,
+    )
   : h('div.topbar', pauseBtn, skipBtn, abortBtn, musicWrap, sfxBtn);
 document.body.append(topbar);
 
@@ -275,7 +391,11 @@ async function render() {
       mountScreen('lobby', (el) => mountLobby(el, api)).update?.(room);
       audio.playMusic('menu');
     } else {
-      mountScreen('loading', (el) => { el.classList.add('center-screen'); el.append(h('h2.blink', t('common.loading'))); return {}; });
+      mountScreen('loading', (el) => {
+        el.classList.add('center-screen');
+        el.append(h('h2.blink', t('common.loading')));
+        return {};
+      });
     }
     return;
   }
@@ -283,7 +403,11 @@ async function render() {
   if (paused) {
     mountScreen('paused', (el) => {
       el.classList.add('center-screen', 'paused-screen');
-      el.append(emojiImg('☕', 120), h('h1', t('game.paused')), h('div.muted', t('game.pausedHint')));
+      el.append(
+        emojiImg('☕', 120),
+        h('h1', t('game.paused')),
+        h('div.muted', t('game.pausedHint')),
+      );
       return {};
     });
     return;
@@ -298,20 +422,30 @@ async function render() {
   } else if (v.screen === 'stats') {
     mountScreen('stats', (el) => mountStats(el, api, v));
   } else {
-    mountScreen('loading', (el) => { el.classList.add('center-screen'); el.append(h('h2.blink', t('common.loading'))); return {}; });
+    mountScreen('loading', (el) => {
+      el.classList.add('center-screen');
+      el.append(h('h2.blink', t('common.loading')));
+      return {};
+    });
   }
 }
 
 function mountStart(el: HTMLElement): HostScreen {
   el.classList.add('start-screen');
   const demo: { color: string; pose: Pose }[] = [
-    { color: '#ff4f9a', pose: 'happy' }, { color: '#3ee0d0', pose: 'proud' },
-    { color: '#ffd23f', pose: 'idle' }, { color: '#6fdc4a', pose: 'disappointed' }, { color: '#4a8cff', pose: 'sad' },
+    { color: '#ff4f9a', pose: 'happy' },
+    { color: '#3ee0d0', pose: 'proud' },
+    { color: '#ffd23f', pose: 'idle' },
+    { color: '#6fdc4a', pose: 'disappointed' },
+    { color: '#4a8cff', pose: 'sad' },
   ];
   const tv = tvBuddy();
   el.append(
     wordmark('logo', tv.el),
-    h('div.avatars-row', demo.map((d) => avatarEl(d, { pose: d.pose, scale: 5 }))),
+    h(
+      'div.avatars-row',
+      demo.map((d) => avatarEl(d, { pose: d.pose, scale: 5 })),
+    ),
     h('div.press.blink', t('start.press')),
     h('div.muted', t('start.hint')),
   );
@@ -324,17 +458,31 @@ function mountStart(el: HTMLElement): HostScreen {
   };
   el.addEventListener('click', go);
   window.addEventListener('keydown', go);
-  return { destroy: () => { window.removeEventListener('keydown', go); tv.destroy(); } };
+  return {
+    destroy: () => {
+      window.removeEventListener('keydown', go);
+      tv.destroy();
+    },
+  };
 }
 
 function markStarted() {
   state.started = true;
-  try { sessionStorage.setItem('pp_started', '1'); } catch { /* private mode */ }
+  try {
+    sessionStorage.setItem('pp_started', '1');
+  } catch {
+    /* private mode */
+  }
 }
 
 // A TV browser may never get a click: the VIP remote wakes the screen up, and the first key press
 // or click at any time unlocks sound (browsers only allow audio after a user gesture).
-const soundHint = h('button.btn.yellow.small.sound-hint.hidden', { onclick: () => audio.unlock() }, emojiImg('🔇', 20), t('remote.pressForSound'));
+const soundHint = h(
+  'button.btn.yellow.small.sound-hint.hidden',
+  { onclick: () => audio.unlock() },
+  emojiImg('🔇', 20),
+  t('remote.pressForSound'),
+);
 document.body.append(soundHint);
 const unlockAudio = () => {
   audio.unlock();
@@ -352,7 +500,11 @@ function wake() {
 }
 
 // A reload of the same tab, a running game or a lobby that already has players: no start screen.
-try { if (sessionStorage.getItem('pp_started') === '1') state.started = true; } catch { /* ignore */ }
+try {
+  if (sessionStorage.getItem('pp_started') === '1') state.started = true;
+} catch {
+  /* ignore */
+}
 if (state.started) soundHint.classList.remove('hidden');
 
 /** The VIP's remote sets the music volume (0–100); zero mutes. */
@@ -450,9 +602,13 @@ function spawnEmote({ id, pid }: { id: string; pid: string }) {
     return;
   }
   if (emoteLayer.childElementCount > 80) return;
-  const el = h('div.emote-fly', {
-    style: { left: `${3 + Math.random() * 90}vw`, '--dur': `${3 + Math.random() * 1.4}s` },
-  }, h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64)));
+  const el = h(
+    'div.emote-fly',
+    {
+      style: { left: `${3 + Math.random() * 90}vw`, '--dur': `${3 + Math.random() * 1.4}s` },
+    },
+    h('div.emote-sway', { style: { animationDelay: `${-Math.random()}s` } }, emoteImg(e, 64)),
+  );
   el.addEventListener('animationend', () => el.remove());
   emoteLayer.append(el);
   if (state.started) audio.pop();
@@ -466,10 +622,12 @@ function spawnEmote({ id, pid }: { id: string; pid: string }) {
 const achLayer = document.getElementById('ach-layer')!;
 function showAchievement({ pid, ach }: AchievementMsg) {
   const p = api.player(pid || '');
-  const el = h('div.ach-toast.panel',
+  const el = h(
+    'div.ach-toast.panel',
     faceEl(p, 44, '', 'idle', { react: false }),
     emojiImg(ach.icon, 44),
-    h('div', h('div.ach-name', ach.name), h('div.who', `${p.name}${ach.first ? '' : ' (×)'}`)));
+    h('div', h('div.ach-name', ach.name), h('div.who', `${p.name}${ach.first ? '' : ' (×)'}`)),
+  );
   achLayer.append(el);
   if (state.started) audio.achievement();
   setTimeout(() => el.classList.add('out'), 4200);

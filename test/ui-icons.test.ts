@@ -15,7 +15,11 @@ test('ui icons: every icon has art, and the committed SVGs are up to date', () =
   for (const [name, svg] of icons) {
     const file = path.join(ROOT, 'public/img/icons', `${name}.svg`);
     assert.ok(fs.existsSync(file), `missing ${name}.svg – run node scripts/ui-icons.ts`);
-    assert.equal(fs.readFileSync(file, 'utf8'), svg, `${name}.svg is stale – run node scripts/ui-icons.ts`);
+    assert.equal(
+      fs.readFileSync(file, 'utf8'),
+      svg,
+      `${name}.svg is stale – run node scripts/ui-icons.ts`,
+    );
   }
 });
 
@@ -36,12 +40,18 @@ test('ui icons: emoji are found with or without variation selector, others stay 
   assert.equal(uiIconFor('👨‍🍳'), 'chef');
   assert.equal(uiIconFor('🦄'), null);
   // emotes go through rawEmojiImg; their faces have no icons, so a reaction is never mistaken for UI
-  for (const e of ['😂', '🤣', '😮', '😱', '🤔', '😍', '😭', '😡']) assert.ok(e in DEFAULT_EMOJI_EMOTIONS && uiIconFor(e) === null, e);
+  for (const e of ['😂', '🤣', '😮', '😱', '🤔', '😍', '😭', '😡'])
+    assert.ok(e in DEFAULT_EMOJI_EMOTIONS && uiIconFor(e) === null, e);
 });
 
 test('ui icons: running text is split around the emoji that have icons', () => {
   assert.deepEqual(splitIcons('🏆 Final'), [{ icon: 'trophy', emoji: '🏆' }, ' Final']);
   assert.deepEqual(splitIcons('⏸ Pause'), [{ icon: 'pause', emoji: '⏸' }, ' Pause']);
   assert.deepEqual(splitIcons('won 🦄!'), ['won 🦄!']);
-  assert.deepEqual(splitIcons('a ⚠️ b 🎉'), ['a ', { icon: 'warning', emoji: '⚠️' }, ' b ', { icon: 'party', emoji: '🎉' }]);
+  assert.deepEqual(splitIcons('a ⚠️ b 🎉'), [
+    'a ',
+    { icon: 'warning', emoji: '⚠️' },
+    ' b ',
+    { icon: 'party', emoji: '🎉' },
+  ]);
 });

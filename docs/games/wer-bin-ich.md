@@ -3,15 +3,15 @@
 > One hint after the other – who guesses the mystery figure first?
 
 | Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 1–24 | – | – | ✔ |
+| ------- | ----- | -------- | ----- |
+| 1–24    | –     | –        | ✔    |
 
 ## How to play
 
 A mystery figure (pop culture, music, film, politics, fiction, sports legends …) is described
 hint by hint while a question-mark avatar waits on the TV.
 
-- Hints come from hard to easy, one every *Zeit pro Hinweis* seconds. Each player has **one guess
+- Hints come from hard to easy, one every _Zeit pro Hinweis_ seconds. Each player has **one guess
   per hint**. A correct guess is hidden from the others (the TV only shows "hat's erraten") and
   the round goes on. When everybody still guessing has used their try, the next hint comes right
   away.
@@ -24,20 +24,20 @@ Small typos, the surname alone (5+ letters) and aliases count.
 
 ## Scoring
 
-| | Points |
-|-|--------|
-| Correct at hint *n* of *h* hints | *h* − *n* + 2 (6 for the first of 5 hints) |
-| Correct in the letter round | 1 |
-| Speed bonus for the first three correct players | +3 / +2 / +1 |
+|                                                 | Points                                     |
+| ----------------------------------------------- | ------------------------------------------ |
+| Correct at hint _n_ of _h_ hints                | _h_ − _n_ + 2 (6 for the first of 5 hints) |
+| Correct in the letter round                     | 1                                          |
+| Speed bonus for the first three correct players | +3 / +2 / +1                               |
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Figuren | 1 | 1–20 |
-| Zeit pro Hinweis | 15 s | 5–60 s |
-| Zeit pro Buchstabe | 3 s | 1–10 s |
-| Kategorien | all | built-in and own figure sets |
+| Setting            | Default | Range                        |
+| ------------------ | ------- | ---------------------------- |
+| Figuren            | 1       | 1–20                         |
+| Zeit pro Hinweis   | 15 s    | 5–60 s                       |
+| Zeit pro Buchstabe | 3 s     | 1–10 s                       |
+| Kategorien         | all     | built-in and own figure sets |
 
 ## Own figures (`/figures`)
 

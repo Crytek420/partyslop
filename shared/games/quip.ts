@@ -43,7 +43,14 @@ export interface QuipResult {
   rounds: number;
   final: boolean;
   prompt: string;
-  options: { pid: string; text: string | null; censored: boolean; voters: string[]; audience: number; points: number }[];
+  options: {
+    pid: string;
+    text: string | null;
+    censored: boolean;
+    voters: string[];
+    audience: number;
+    points: number;
+  }[];
   sweep: string | null;
   jinx: boolean;
   forfeit: boolean;
@@ -67,7 +74,12 @@ interface Write {
 }
 
 /** A phone's vote screen (the audience gets the same with mine = -1). */
-type PlayerVote = QuipVote & { options: VoteOption[]; mine: number; canVote: boolean; vote: number | null };
+type PlayerVote = QuipVote & {
+  options: VoteOption[];
+  mine: number;
+  canVote: boolean;
+  vote: number | null;
+};
 
 export type QuipHostView =
   | (Intro & { endsAt: number })
@@ -78,7 +90,12 @@ export type QuipHostView =
 
 export type QuipPlayerView =
   | Intro
-  | (Write & { max: number; current: { i: number; prompt: string } | null; count: number; answered: number })
+  | (Write & {
+      max: number;
+      current: { i: number; prompt: string } | null;
+      count: number;
+      answered: number;
+    })
   | PlayerVote
   | (QuipResult & { mine: number | null })
   | { screen: 'scores'; key: string; pid?: string; score?: number; rank?: number; players: number };

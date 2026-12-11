@@ -7,13 +7,13 @@ No-limit hold'em without cards: the "hand" is a numeric guess, the hints are the
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/poker.ts`](../../../shared/games/poker.ts) | contract: `PokerHostView` (`intro`, `table`), `PokerPlayerView`, `BetOptions`, `SeatView`, `PokerPhase` |
-| [`server/games/poker/engine.ts`](../../../server/games/poker/engine.ts) | `PokerTable`: pure betting engine, no I/O |
-| [`server/games/poker/hints.ts`](../../../server/games/poker/hints.ts) | automatic hints (`hintsFor`, `autoHints`, `answerBounds`) |
-| [`server/games/poker/index.ts`](../../../server/games/poker/index.ts) | `QuizPoker`: timers, views, achievements |
-| [`client/games/poker/`](../../../client/games/poker/) | `host.ts` (table), `player.ts` (estimate + bet controls), `fixtures.ts` (TV preview) |
+| File                                                                    |                                                                                                         |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [`shared/games/poker.ts`](../../../shared/games/poker.ts)               | contract: `PokerHostView` (`intro`, `table`), `PokerPlayerView`, `BetOptions`, `SeatView`, `PokerPhase` |
+| [`server/games/poker/engine.ts`](../../../server/games/poker/engine.ts) | `PokerTable`: pure betting engine, no I/O                                                               |
+| [`server/games/poker/hints.ts`](../../../server/games/poker/hints.ts)   | automatic hints (`hintsFor`, `autoHints`, `answerBounds`)                                               |
+| [`server/games/poker/index.ts`](../../../server/games/poker/index.ts)   | `QuizPoker`: timers, views, achievements                                                                |
+| [`client/games/poker/`](../../../client/games/poker/)                   | `host.ts` (table), `player.ts` (estimate + bet controls), `fixtures.ts` (TV preview)                    |
 
 ## Separation of concerns
 

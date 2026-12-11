@@ -4,7 +4,15 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
-import { sendJson, readJson, readBody, clientIp, cleanName, PALETTE, type HttpError } from './util.ts';
+import {
+  sendJson,
+  readJson,
+  readBody,
+  clientIp,
+  cleanName,
+  PALETTE,
+  type HttpError,
+} from './util.ts';
 import { createAdminApp } from './admin.ts';
 import { verifyPin, hashPin, PIN_RE, LOCK_RULES, failDelay } from './auth.ts';
 import { isBuild, isFaceEmotion, glassesYOf } from '../shared/items.ts';
@@ -68,7 +76,8 @@ function serveFile(res: ServerResponse, file: string, cache = 'no-cache'): boole
 function previewGames(): string[] {
   const dir = path.join(WEB, 'client', 'games');
   try {
-    return fs.readdirSync(dir, { withFileTypes: true })
+    return fs
+      .readdirSync(dir, { withFileTypes: true })
       .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'fixtures.js')))
       .map((e) => e.name)
       .sort();
@@ -93,7 +102,10 @@ function serveStatic(res: ServerResponse, pathname: string): boolean {
   if (rel.startsWith('/vendor/pixi3d/')) {
     // PixiJS 3D: the core loads its WebGL/WebGPU backend from the same folder
     const name = rel.slice('/vendor/pixi3d/'.length);
-    return /^pixijs-3d(-[a-z]+)?\.min\.mjs$/.test(name) && serveFile(res, path.join(PIXI3D, name), 'public, max-age=604800');
+    return (
+      /^pixijs-3d(-[a-z]+)?\.min\.mjs$/.test(name) &&
+      serveFile(res, path.join(PIXI3D, name), 'public, max-age=604800')
+    );
   }
   if (rel.startsWith('/vendor/')) {
     const file = VENDOR[rel.slice('/vendor/'.length)];
@@ -102,7 +114,8 @@ function serveStatic(res: ServerResponse, pathname: string): boolean {
   if (rel.startsWith('/fonts/')) {
     const name = path.basename(rel);
     if (!/^[\w.-]+\.woff2?$/.test(name)) return false;
-    for (const dir of FONT_DIRS) if (serveFile(res, path.join(dir, name), 'public, max-age=604800')) return true;
+    for (const dir of FONT_DIRS)
+      if (serveFile(res, path.join(dir, name), 'public, max-age=604800')) return true;
     return false;
   }
   for (const root of STATIC_ROOTS) {
@@ -143,8 +156,10 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
       const p = url.pathname;
       const ip = clientIp(req, config.trustProxy);
       if (req.method === 'GET' || req.method === 'HEAD') {
-        if (p === '/' || p === '/index.html' || JOIN_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, 'player.html'));
-        if (HOST_PATH.test(p) || TV_PATH.test(p)) return void serveFile(res, path.join(PUBLIC, 'host.html'));
+        if (p === '/' || p === '/index.html' || JOIN_PATH.test(p))
+          return void serveFile(res, path.join(PUBLIC, 'player.html'));
+        if (HOST_PATH.test(p) || TV_PATH.test(p))
+          return void serveFile(res, path.join(PUBLIC, 'host.html'));
         const old = p.match(OLD_LOBBY_PATH);
         if (old) {
           res.writeHead(302, { Location: `/join/${old[1].toUpperCase()}` });
@@ -155,8 +170,12 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
         if (p === '/healthz') return sendJson(res, 200, { ok: true });
         // songs, karaoke audio and the QR code only for host screens (a VIP's host login) and the
         // TV views of devices that joined an open lobby (/tv/<CODE>)
-        const hostMedia = p.startsWith('/media/songs/') || p.startsWith('/media/karaoke/') || p === '/api/host/qr.svg';
-        if (hostMedia && !auth.hostSession(req) && !inOpenLobby(req)) return sendJson(res, 401, { error: 'host_login' });
+        const hostMedia =
+          p.startsWith('/media/songs/') ||
+          p.startsWith('/media/karaoke/') ||
+          p === '/api/host/qr.svg';
+        if (hostMedia && !auth.hostSession(req) && !inOpenLobby(req))
+          return sendJson(res, 401, { error: 'host_login' });
         if (p.startsWith('/media/songs/')) {
           if (deps.music?.serve(req, res, p)) return;
           return notFound(res);
@@ -171,7 +190,12 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
         }
         if (p === '/api/host/qr.svg') {
           const target = String(url.searchParams.get('url') || '').slice(0, 500);
-          const svg = await QRCode.toString(target, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#140c1c', light: '#ffffff' } });
+          const svg = await QRCode.toString(target, {
+            type: 'svg',
+            margin: 1,
+            errorCorrectionLevel: 'M',
+            color: { dark: '#140c1c', light: '#ffffff' },
+          });
           res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'no-store' });
           res.end(svg);
           return;
@@ -186,7 +210,8 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
     } catch (e) {
       const err = e as HttpError;
       if (!err.status) console.error(e);
-      if (!res.headersSent) sendJson(res, err.status || 500, { error: err.status ? err.message : 'server_error' });
+      if (!res.headersSent)
+        sendJson(res, err.status || 500, { error: err.status ? err.message : 'server_error' });
       else res.end();
     }
   };
@@ -197,14 +222,23 @@ export function createApp(role: 'player' | 'host', deps: Deps) {
  * and opening a lobby. The host login is separate from the player login of the device, so a VIP
  * can host on the TV and play on their phone at the same time.
  */
-async function hostApi(req: IncomingMessage, res: ServerResponse, p: string, deps: Deps, ip: string) {
+async function hostApi(
+  req: IncomingMessage,
+  res: ServerResponse,
+  p: string,
+  deps: Deps,
+  ip: string,
+) {
   const { auth, store } = deps;
   const rooms = deps.rooms!;
   const m = req.method;
   const session = auth.hostSession(req);
 
   if (p === '/api/host/vips' && m === 'GET') {
-    const vips = store.profiles().filter((x) => x.vip).map((x) => rooms.publicProfile(x));
+    const vips = store
+      .profiles()
+      .filter((x) => x.vip)
+      .map((x) => rooms.publicProfile(x));
     return sendJson(res, 200, { vips, current: session?.rec.profileId ?? null });
   }
 
@@ -232,7 +266,8 @@ async function hostApi(req: IncomingMessage, res: ServerResponse, p: string, dep
     return sendJson(res, 200, { profile }, { 'Set-Cookie': auth.issueHost(req, target.id) });
   }
 
-  if (p === '/api/host/logout' && m === 'POST') return sendJson(res, 200, { ok: true }, { 'Set-Cookie': auth.endHost(req) });
+  if (p === '/api/host/logout' && m === 'POST')
+    return sendJson(res, 200, { ok: true }, { 'Set-Cookie': auth.endHost(req) });
 
   if (!session) return sendJson(res, 401, { error: 'host_login' });
 
@@ -244,7 +279,14 @@ async function hostApi(req: IncomingMessage, res: ServerResponse, p: string, dep
   return sendJson(res, 404, { error: 'not_found' });
 }
 
-async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, deps: Deps, ip: string, query = new URLSearchParams()) {
+async function playerApi(
+  req: IncomingMessage,
+  res: ServerResponse,
+  p: string,
+  deps: Deps,
+  ip: string,
+  query = new URLSearchParams(),
+) {
   const { auth, store, media } = deps;
   const rooms = deps.rooms!;
   const shop = deps.shop!;
@@ -276,7 +318,9 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     const wait = Math.max(auth.lockedFor(`code-m:${ip}`), auth.lockedFor(`code-h:${ip}`));
     if (wait) return sendJson(res, 429, { error: 'too_many', retry: Math.ceil(wait / 1000) });
     const body = await readJson(req);
-    const code = String(body.code || '').toUpperCase().replace(/[^A-Z]/g, '');
+    const code = String(body.code || '')
+      .toUpperCase()
+      .replace(/[^A-Z]/g, '');
     const lobby = code && rooms.get(code);
     if (!lobby) {
       // only wrong codes count (a whole party behind one IP can join)
@@ -290,13 +334,19 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
       if (dev.rec.room !== lobby.code && dev.rec.profileId) {
         rooms.disconnectProfile(dev.rec.profileId, 4002, 'other_lobby');
         // a guest profile stays behind in its own lobby
-        if (store.profile(dev.rec.profileId)?.guest && !lobby.guests.has(dev.rec.profileId)) dev.rec.profileId = null;
+        if (store.profile(dev.rec.profileId)?.guest && !lobby.guests.has(dev.rec.profileId))
+          dev.rec.profileId = null;
       }
       dev.rec.room = lobby.code;
       store.save();
       return sendJson(res, 200, { ok: true, room: lobby.code });
     }
-    return sendJson(res, 200, { ok: true, room: lobby.code }, { 'Set-Cookie': auth.issue(req, lobby.code) });
+    return sendJson(
+      res,
+      200,
+      { ok: true, room: lobby.code },
+      { 'Set-Cookie': auth.issue(req, lobby.code) },
+    );
   }
 
   if (!dev) return sendJson(res, 401, { error: 'unauthorized' });
@@ -310,11 +360,12 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     return !!other && other.id !== self;
   };
 
-
   if (p === '/api/profiles/free' && m === 'GET') {
     // VIP profiles are listed too (with their ⭐) – taking one needs the PIN
     // plus the guests of this lobby that nobody uses right now (a guest who switched away can come back)
-    const guests = [...(lobby?.guests || [])].map((id) => store.profile(id)).filter((x): x is NonNullable<typeof x> => !!x);
+    const guests = [...(lobby?.guests || [])]
+      .map((id) => store.profile(id))
+      .filter((x): x is NonNullable<typeof x> => !!x);
     const list = [...store.profiles(), ...guests]
       .filter((x) => !room.isOnline(x.id) && x.id !== prof?.id)
       .map((x) => room.publicProfile(x));
@@ -353,7 +404,8 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     const body = await readJson(req);
     const target = store.profile(String(body.id || ''));
     // guests can only be taken back in their own lobby
-    if (!target || (target.guest && !lobby?.guests.has(target.id))) return sendJson(res, 404, { error: 'not_found' });
+    if (!target || (target.guest && !lobby?.guests.has(target.id)))
+      return sendJson(res, 404, { error: 'not_found' });
     // VIP profiles can only be taken with their PIN (POST /api/profile/vip)
     if (target.vip) return sendJson(res, 403, { error: 'vip' });
     if (room.isOnline(target.id)) return sendJson(res, 409, { error: 'taken' });
@@ -451,7 +503,8 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     return sendJson(res, 200, { profile: room.publicProfile(prof) });
   }
 
-  if (p === '/api/profile/details' && m === 'GET') return sendJson(res, 200, room.profileDetails(prof));
+  if (p === '/api/profile/details' && m === 'GET')
+    return sendJson(res, 200, room.profileDetails(prof));
 
   // ------------------------------------------------------------ arcade (minigames on the phone)
   if (p === '/api/arcade' && m === 'GET') return sendJson(res, 200, { best: arcadeBest(prof) });
@@ -461,7 +514,8 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
     const game = arcadeGame(body.game);
     const score = Number(body.score);
     if (!game) return sendJson(res, 404, { error: 'not_found' });
-    if (!Number.isInteger(score) || score < 0 || score > game.max) return sendJson(res, 400, { error: 'bad_score' });
+    if (!Number.isInteger(score) || score < 0 || score > game.max)
+      return sendJson(res, 400, { error: 'bad_score' });
     const r = recordArcade(prof, game, score);
     if (r.record || r.achKey) store.save();
     const ach = r.achKey ? room.profiles.achInfo(r.achKey) : null;
@@ -488,7 +542,12 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
 
   if (p === '/api/profile/equip' && m === 'POST') {
     const body = await readJson(req);
-    const err = shop.equip(prof, String(body.slot || ''), body.id === null || body.id === undefined ? null : String(body.id), sfw);
+    const err = shop.equip(
+      prof,
+      String(body.slot || ''),
+      body.id === null || body.id === undefined ? null : String(body.id),
+      sfw,
+    );
     if (err) return sendJson(res, err === 'locked' ? 403 : 400, { error: err });
     store.save();
     room.profileChanged(prof.id);
@@ -497,7 +556,10 @@ async function playerApi(req: IncomingMessage, res: ServerResponse, p: string, d
 
   if (p === '/api/profile/title' && m === 'POST') {
     const body = await readJson(req);
-    const err = shop.setTitle(prof, body.key === null || body.key === undefined ? null : String(body.key));
+    const err = shop.setTitle(
+      prof,
+      body.key === null || body.key === undefined ? null : String(body.key),
+    );
     if (err) return sendJson(res, 403, { error: err });
     store.save();
     room.profileChanged(prof.id);

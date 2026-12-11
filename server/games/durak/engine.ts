@@ -13,7 +13,9 @@ interface Pair {
 }
 
 /** The result of a move: the events, or why it isn't allowed. */
-export type MoveResult = { ok: true; ev: DurakEvent[]; error?: undefined } | { ok: false; error: string; ev?: undefined };
+export type MoveResult =
+  | { ok: true; ev: DurakEvent[]; error?: undefined }
+  | { ok: false; error: string; ev?: undefined };
 
 export const HAND_SIZE = 6;
 
@@ -63,7 +65,14 @@ export class DurakEngine {
   /** max attack cards in this bout */
   limit = 0;
 
-  constructor(seats: string[], { deck, cheating = false, schieben = false }: { deck: Card[]; cheating?: boolean; schieben?: boolean }) {
+  constructor(
+    seats: string[],
+    {
+      deck,
+      cheating = false,
+      schieben = false,
+    }: { deck: Card[]; cheating?: boolean; schieben?: boolean },
+  ) {
     this.seats = [...seats];
     this.cheating = cheating;
     this.schieben = schieben;
@@ -71,12 +80,17 @@ export class DurakEngine {
     this.trumpCard = this.deck[this.deck.length - 1];
     this.trump = suitOf(this.trumpCard);
     this.hands = new Map(this.seats.map((p) => [p, [] as Card[]]));
-    for (let i = 0; i < HAND_SIZE; i++) for (const p of this.seats) if (this.deck.length) this.hand(p).push(this.deck.shift()!);
+    for (let i = 0; i < HAND_SIZE; i++)
+      for (const p of this.seats) if (this.deck.length) this.hand(p).push(this.deck.shift()!);
     // the lowest trump starts
     let first = this.seats[0];
     let low = 99;
     for (const p of this.seats) {
-      for (const c of this.hand(p)) if (suitOf(c) === this.trump && rankOf(c) < low) { low = rankOf(c); first = p; }
+      for (const c of this.hand(p))
+        if (suitOf(c) === this.trump && rankOf(c) < low) {
+          low = rankOf(c);
+          first = p;
+        }
     }
     this.startBout(first);
   }
@@ -145,7 +159,8 @@ export class DurakEngine {
    * all attack cards share one rank, and the next player can hold all cards on the table.
    */
   transferCards(p: string): Card[] {
-    if (!this.schieben || this.over || p !== this.defender || this.taking || !this.table.length) return [];
+    if (!this.schieben || this.over || p !== this.defender || this.taking || !this.table.length)
+      return [];
     if (this.table.some((t) => t.d)) return [];
     const rank = rankOf(this.table[0].a);
     if (this.table.some((t) => rankOf(t.a) !== rank)) return [];
@@ -178,7 +193,8 @@ export class DurakEngine {
     if (!Array.isArray(cards) || !cards.length) return fail('no_cards');
     if (p === this.defender || this.isOut(p)) return fail('not_attacker');
     if (!this.table.length && p !== this.attacker) return fail('not_your_turn');
-    if (new Set(cards).size !== cards.length || !cards.every((c) => this.hand(p).includes(c))) return fail('not_in_hand');
+    if (new Set(cards).size !== cards.length || !cards.every((c) => this.hand(p).includes(c)))
+      return fail('not_in_hand');
     const room = this.limit - this.table.length;
     const coverRoom = this.taking ? Infinity : this.hand(this.defender).length - this.open().length;
     if (cards.length > Math.min(room, coverRoom)) return fail('table_full');
@@ -327,11 +343,13 @@ export class DurakEngine {
       next = this.defender;
     }
     const away = this.cheats.close();
-    if (away.length) ev.push({ e: 'got_away', cheats: away.map((c) => ({ pid: c.pid, info: c.info })) });
+    if (away.length)
+      ev.push({ e: 'got_away', cheats: away.map((c) => ({ pid: c.pid, info: c.info })) });
     this.table = [];
     // refill: attacker first, the others clockwise, the defender last
     const order = [this.attacker];
-    for (let q = this.nextActive(this.attacker); q !== this.attacker; q = this.nextActive(q)) if (q !== this.defender) order.push(q);
+    for (let q = this.nextActive(this.attacker); q !== this.attacker; q = this.nextActive(q))
+      if (q !== this.defender) order.push(q);
     order.push(this.defender);
     for (const p of order) {
       const h = this.hand(p);

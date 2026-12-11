@@ -5,13 +5,13 @@ Game id `geo` · [Player docs](../../games/kartenraten.md) · general module con
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/geo.ts`](../../../shared/games/geo.ts) | contract: `GeoHostView`, `GeoPlayerView`, `MapInfo`, `XY` (map position as 0…1 of width/height), `RegionId` |
-| [`server/games/geo/index.ts`](../../../server/games/geo/index.ts) | `Geo`, `parsePlaceFile`, photo cache |
-| [`server/geo.ts`](../../../server/geo.ts) | `REGIONS`, pixel map rendering from Natural Earth (`world-atlas` topojson), projection, distances, `geoPoints` |
-| [`server/wikiimg.ts`](../../../server/wikiimg.ts) | `WikiImageCache` – cached Wikipedia pictures (shared with Wer bin ich?) |
-| [`client/games/geo/`](../../../client/games/geo/) | `host.ts`, `player.ts`, `map.ts` (pixel map with pins) |
+| File                                                              |                                                                                                                |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/geo.ts`](../../../shared/games/geo.ts)             | contract: `GeoHostView`, `GeoPlayerView`, `MapInfo`, `XY` (map position as 0…1 of width/height), `RegionId`    |
+| [`server/games/geo/index.ts`](../../../server/games/geo/index.ts) | `Geo`, `parsePlaceFile`, photo cache                                                                           |
+| [`server/geo.ts`](../../../server/geo.ts)                         | `REGIONS`, pixel map rendering from Natural Earth (`world-atlas` topojson), projection, distances, `geoPoints` |
+| [`server/wikiimg.ts`](../../../server/wikiimg.ts)                 | `WikiImageCache` – cached Wikipedia pictures (shared with Wer bin ich?)                                        |
+| [`client/games/geo/`](../../../client/games/geo/)                 | `host.ts`, `player.ts`, `map.ts` (pixel map with pins)                                                         |
 
 ## Maps
 

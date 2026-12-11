@@ -2,9 +2,9 @@
 
 > Swing your phone like a ball – strike!
 
-| Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 1–8 | – | – | ✘ (real time) |
+| Players | Teams | Audience | Pause         |
+| ------- | ----- | -------- | ------------- |
+| 1–8     | –     | –        | ✘ (real time) |
 
 Needs the phones' **motion sensors** – browsers only deliver them on secure pages, see
 [HTTPS](../../README.md#https-microphone--motion-sensors).
@@ -42,11 +42,11 @@ only the right order gives a level swing axis – and keeps a better fit for the
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Frames | 5 | 1–10 |
-| Zeit pro Wurf | 40 s | 15–90 s |
-| Trainingsmodus | off | |
+| Setting        | Default | Range   |
+| -------------- | ------- | ------- |
+| Frames         | 5       | 1–10    |
+| Zeit pro Wurf  | 40 s    | 15–90 s |
+| Trainingsmodus | off     |         |
 
 **Trainingsmodus:** every throw gets a target, the phones save their raw sensor data per throw
 (in `/data/bowling-training/`) and the players tell how it went. The admin page lists the throws

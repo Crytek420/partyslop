@@ -5,15 +5,24 @@ import assert from 'node:assert/strict';
 import { startServer, openHost, newDevice, req, Client, type TestServer } from './helpers.ts';
 
 let srv: TestServer;
-before(async () => { srv = await startServer(); });
-after(async () => { await srv?.stop(); });
+before(async () => {
+  srv = await startServer();
+});
+after(async () => {
+  await srv?.stop();
+});
 
-const tv = (cookie: string | undefined, code: string) => new Client(`ws://127.0.0.1:${srv.PP}/ws/tv?room=${code}`, cookie);
+const tv = (cookie: string | undefined, code: string) =>
+  new Client(`ws://127.0.0.1:${srv.PP}/ws/tv?room=${code}`, cookie);
 
 test('TV view: gets the TV messages, everything it sends is ignored', async () => {
   const host = await openHost(srv);
   const room = await host.wait((m) => m.t === 'room');
-  assert.equal((await req('GET', `${srv.P}/tv/${room.code}`)).status, 200, 'the page is the TV page');
+  assert.equal(
+    (await req('GET', `${srv.P}/tv/${room.code}`)).status,
+    200,
+    'the page is the TV page',
+  );
 
   const cookie = await newDevice(srv, room.code);
   const view = tv(cookie, room.code);
@@ -23,7 +32,8 @@ test('TV view: gets the TV messages, everything it sends is ignored', async () =
   await view.wait((m) => m.t === 'view');
 
   // no control: these would close the lobby, add bots, start a game …
-  for (const msg of [{ t: 'addBot' }, { t: 'newCode' }, { t: 'start' }, { t: 'closeLobby' }]) view.send(msg);
+  for (const msg of [{ t: 'addBot' }, { t: 'newCode' }, { t: 'start' }, { t: 'closeLobby' }])
+    view.send(msg);
   await new Promise((res) => setTimeout(res, 300));
   host.send({ t: 'settings', gameId: room.selectedGame });
   await host.wait((m) => m.t === 'settings');

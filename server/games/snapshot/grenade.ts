@@ -3,7 +3,13 @@
  * the ground (along its slope), walls, roofs and tree trunks, loses energy with every bounce and
  * explodes when the fuse runs out.
  */
-import { heightAt, GRENADE_FUSE, MAP_H, MAP_W, type SnapMap } from '../../../shared/games/snapshot.ts';
+import {
+  heightAt,
+  GRENADE_FUSE,
+  MAP_H,
+  MAP_W,
+  type SnapMap,
+} from '../../../shared/games/snapshot.ts';
 
 const G = 9.81;
 /** bounciness of the ground / walls, rolling friction per bounce */
@@ -30,14 +36,25 @@ export interface Grenade {
  * The launch of a throw: in the camera direction (yaw), the elevation follows the camera pitch
  * (tilt the phone up to lob it), power 0 … 1 is how long the button was held.
  */
-export function launch(map: SnapMap, id: number, owner: string, x: number, y: number, yaw: number, pitch: number, power: number, now: number): Grenade {
+export function launch(
+  map: SnapMap,
+  id: number,
+  owner: string,
+  x: number,
+  y: number,
+  yaw: number,
+  pitch: number,
+  power: number,
+  now: number,
+): Grenade {
   const p = Math.max(0, Math.min(1, power));
   const speed = 7 + 11 * p;
   const elev = (Math.max(8, Math.min(70, 32 + pitch * 0.9)) * Math.PI) / 180;
   const dir = (yaw * Math.PI) / 180;
   const h = Math.cos(elev) * speed;
   return {
-    id, owner,
+    id,
+    owner,
     x: x + Math.cos(dir) * 0.6,
     y: y + Math.sin(dir) * 0.6,
     z: heightAt(x, y, map.seed) + 1.5,
@@ -53,7 +70,8 @@ export function launch(map: SnapMap, id: number, owner: string, x: number, y: nu
 export function fly(map: SnapMap, g: Grenade, dt: number) {
   const h = dt / SUB;
   for (let i = 0; i < SUB; i++) {
-    const px = g.x, py = g.y;
+    const px = g.x,
+      py = g.y;
     g.vz -= G * h;
     g.x += g.vx * h;
     g.y += g.vy * h;
@@ -98,11 +116,13 @@ export function fly(map: SnapMap, g: Grenade, dt: number) {
     // tree trunks
     for (const c of map.circles) {
       if (c.kind !== 'tree' && c.kind !== 'rock' && c.kind !== 'well') continue;
-      const dx = g.x - c.x, dy = g.y - c.y;
+      const dx = g.x - c.x,
+        dy = g.y - c.y;
       const d = Math.hypot(dx, dy);
       const r = c.r + R;
       if (d >= r || g.z > heightAt(c.x, c.y, map.seed) + c.h) continue;
-      const nx = d > 1e-6 ? dx / d : 1, ny = d > 1e-6 ? dy / d : 0;
+      const nx = d > 1e-6 ? dx / d : 1,
+        ny = d > 1e-6 ? dy / d : 0;
       const vn = g.vx * nx + g.vy * ny;
       if (vn < 0) {
         g.vx -= (1 + BOUNCE) * vn * nx;
@@ -121,7 +141,9 @@ export function fly(map: SnapMap, g: Grenade, dt: number) {
       const gx = (heightAt(g.x + e, g.y, map.seed) - heightAt(g.x - e, g.y, map.seed)) / (2 * e);
       const gy = (heightAt(g.x, g.y + e, map.seed) - heightAt(g.x, g.y - e, map.seed)) / (2 * e);
       const len = Math.hypot(gx, gy, 1);
-      const nx = -gx / len, ny = -gy / len, nz = 1 / len;
+      const nx = -gx / len,
+        ny = -gy / len,
+        nz = 1 / len;
       const vn = g.vx * nx + g.vy * ny + g.vz * nz;
       if (vn < 0) {
         g.vx -= (1 + BOUNCE) * vn * nx;

@@ -8,17 +8,17 @@ The throw is **measured on the phone, simulated on the server and replayed on th
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/bowling.ts`](../../../shared/games/bowling.ts) | lane geometry (real sizes in metres), pin positions, splits, 10-pin scoring, contract |
-| [`shared/bowling-swing.ts`](../../../shared/bowling-swing.ts) | the swing model: motion sensor samples → start point, backswing, release, direction, speed, spin; the swing → lane mapping (also the TV's aiming line) |
-| [`server/games/bowling/index.ts`](../../../server/games/bowling/index.ts) | `Bowling`: turn order, frames, throws, views |
-| [`server/games/bowling/sim.ts`](../../../server/games/bowling/sim.ts) | the physics: top-down 2D ball + 10 pins |
-| [`server/games/bowling/training.ts`](../../../server/games/bowling/training.ts) | training mode: one JSON file per throw in `<DATA_DIR>/bowling-training/`, export for the admin page |
-| [`client/js/common/motion.ts`](../../../client/js/common/motion.ts) | sensor probe (`caps`), iOS permission |
-| [`client/games/bowling/player.ts`](../../../client/games/bowling/player.ts) | the phone: red circle, live swing, swipe fallback, training labels |
-| [`client/games/bowling/scene.ts`](../../../client/games/bowling/scene.ts) | the TV stage (PixiJS, 480×270 scaled up pixelated): aim view behind the avatar, run-up, ball cam |
-| [`client/games/bowling/effects.ts`](../../../client/games/bowling/effects.ts) | the 10 pixel celebrations, each a step function `(t) => alive` |
+| File                                                                            |                                                                                                                                                        |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`shared/games/bowling.ts`](../../../shared/games/bowling.ts)                   | lane geometry (real sizes in metres), pin positions, splits, 10-pin scoring, contract                                                                  |
+| [`shared/bowling-swing.ts`](../../../shared/bowling-swing.ts)                   | the swing model: motion sensor samples → start point, backswing, release, direction, speed, spin; the swing → lane mapping (also the TV's aiming line) |
+| [`server/games/bowling/index.ts`](../../../server/games/bowling/index.ts)       | `Bowling`: turn order, frames, throws, views                                                                                                           |
+| [`server/games/bowling/sim.ts`](../../../server/games/bowling/sim.ts)           | the physics: top-down 2D ball + 10 pins                                                                                                                |
+| [`server/games/bowling/training.ts`](../../../server/games/bowling/training.ts) | training mode: one JSON file per throw in `<DATA_DIR>/bowling-training/`, export for the admin page                                                    |
+| [`client/js/common/motion.ts`](../../../client/js/common/motion.ts)             | sensor probe (`caps`), iOS permission                                                                                                                  |
+| [`client/games/bowling/player.ts`](../../../client/games/bowling/player.ts)     | the phone: red circle, live swing, swipe fallback, training labels                                                                                     |
+| [`client/games/bowling/scene.ts`](../../../client/games/bowling/scene.ts)       | the TV stage (PixiJS, 480×270 scaled up pixelated): aim view behind the avatar, run-up, ball cam                                                       |
+| [`client/games/bowling/effects.ts`](../../../client/games/bowling/effects.ts)   | the 10 pixel celebrations, each a step function `(t) => alive`                                                                                         |
 
 ## The throw
 
@@ -29,7 +29,7 @@ The throw is **measured on the phone, simulated on the server and replayed on th
    aiming line. Browsers disagree on the `rotationRate` axis order; the phone keeps the order that
    gives a level swing axis.
 2. **Server** – `throwFor(pid, throw)` maps the swing to a launch and calls `simulate(launch,
-   standing)`: 240 Hz steps, the ball skids on the oiled front and hooks after `HOOK_FROM` (7 m),
+standing)`: 240 Hz steps, the ball skids on the oiled front and hooks after `HOOK_FROM` (7 m),
    gutters, elastic ball/pin and pin/pin impulses, pins fall when hit hard enough and slide as lying
    pins, kickbacks and the pit. A little randomness – a real pin never stands exactly on its spot.
    The result (pins down, kind of roll) is decided here; **the server keeps the score**, nobody has

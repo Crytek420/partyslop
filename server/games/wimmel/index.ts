@@ -4,11 +4,30 @@ import crypto from 'node:crypto';
 import sharp from 'sharp';
 import { RoundGame } from '../base.ts';
 import { wimmelBot } from './bot.ts';
-import { generateScene, hitsWanted, DIFFICULTIES, SCENE_W, SCENE_H, type Scene } from '../../../shared/wimmel/scene.ts';
+import {
+  generateScene,
+  hitsWanted,
+  DIFFICULTIES,
+  SCENE_W,
+  SCENE_H,
+  type Scene,
+} from '../../../shared/wimmel/scene.ts';
 import { MAPS, MAP_IDS, isMapId } from '../../../shared/wimmel/maps.ts';
 import {
-  FIRST_BONUS, FREEZE_MS, HIT_MARGIN, MAX_MISSES, findPoints,
-  type FBox, type Found, type Hint, type MapId, type SceneInfo, type WimmelResult, type WimmelSettings, type WimmelTypes, type XY,
+  FIRST_BONUS,
+  FREEZE_MS,
+  HIT_MARGIN,
+  MAX_MISSES,
+  findPoints,
+  type FBox,
+  type Found,
+  type Hint,
+  type MapId,
+  type SceneInfo,
+  type WimmelResult,
+  type WimmelSettings,
+  type WimmelTypes,
+  type XY,
 } from '../../../shared/games/wimmel.ts';
 import type { GameDef } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
@@ -25,7 +44,9 @@ export async function writeScene(dir: string, scene: Scene): Promise<string> {
   fs.mkdirSync(dir, { recursive: true });
   const id = `w${crypto.randomBytes(9).toString('hex')}`;
   const file = path.join(dir, `${id}.png`);
-  await sharp(Buffer.from(scene.raster.data.buffer), { raw: { width: SCENE_W, height: SCENE_H, channels: 4 } })
+  await sharp(Buffer.from(scene.raster.data.buffer), {
+    raw: { width: SCENE_W, height: SCENE_H, channels: 4 },
+  })
     .png({ compressionLevel: 9 })
     .toFile(`${file}.tmp`);
   fs.renameSync(`${file}.tmp`, file);
@@ -91,7 +112,10 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
       const scene = generateScene(p.map, p.seed, this.s.difficulty);
       const id = await writeScene(this.dir, scene);
       this.files.push(path.join(this.dir, `${id}.png`));
-      return { scene, info: { map: p.map, url: `/media/wimmel/${id}.png`, width: SCENE_W, height: SCENE_H } };
+      return {
+        scene,
+        info: { map: p.map, url: `/media/wimmel/${id}.png`, width: SCENE_W, height: SCENE_H },
+      };
     })();
     job.catch(() => {});
     p.scene = job;
@@ -117,7 +141,15 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
     this.info = info;
     this.prepare(this.round);
     this.phase = 'wanted';
-    const view = { screen: 'wanted' as const, key: `w${this.round}`, round: this.round, rounds: this.rounds, look: scene.wanted.look, map: p.map, endsAt: Date.now() + WANTED_MS };
+    const view = {
+      screen: 'wanted' as const,
+      key: `w${this.round}`,
+      round: this.round,
+      rounds: this.rounds,
+      look: scene.wanted.look,
+      map: p.map,
+      endsAt: Date.now() + WANTED_MS,
+    };
     this.ctx.host(view);
     this.ctx.allPlayers(() => view);
     this.ctx.moderate({
@@ -132,7 +164,9 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
 
   search() {
     this.phase = 'search';
-    this.searchers = new Map(this.ctx.participants().map((pid) => [pid, { misses: [], frozenUntil: 0, found: null }]));
+    this.searchers = new Map(
+      this.ctx.participants().map((pid) => [pid, { misses: [], frozenUntil: 0, found: null }]),
+    );
     this.found = [];
     this.hint = null;
     this.startedAt = Date.now();
@@ -162,13 +196,22 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
       r,
     };
     // the clamping must not push the person out of the circle
-    if (Math.hypot(this.hint.x - cx, (this.hint.y - cy) / aspect) > r * 0.9) this.hint = { x: cx, y: cy, r };
+    if (Math.hypot(this.hint.x - cx, (this.hint.y - cy) / aspect) > r * 0.9)
+      this.hint = { x: cx, y: cy, r };
     this.ctx.hostEvent({ e: 'hint' });
     this.broadcast();
   }
 
   base() {
-    return { key: `q${this.round}`, round: this.round, rounds: this.rounds, scene: this.info, look: this.scene.wanted.look, endsAt: this.endsAt, hint: this.hint };
+    return {
+      key: `q${this.round}`,
+      round: this.round,
+      rounds: this.rounds,
+      scene: this.info,
+      look: this.scene.wanted.look,
+      endsAt: this.endsAt,
+      hint: this.hint,
+    };
   }
 
   broadcast() {
@@ -178,12 +221,23 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
       if (s.misses.length) misses[pid] = s.misses.length;
       if (!s.found && s.misses.length >= MAX_MISSES) out.push(pid);
     }
-    this.ctx.host({ screen: 'search', ...this.base(), players: [...this.searchers.keys()], found: this.found, misses, out });
+    this.ctx.host({
+      screen: 'search',
+      ...this.base(),
+      players: [...this.searchers.keys()],
+      found: this.found,
+      misses,
+      out,
+    });
     this.ctx.allPlayers((pid) => {
       const s = this.searchers.get(pid);
       return {
-        screen: 'search', ...this.base(), misses: s?.misses || [], frozenUntil: s?.frozenUntil || 0,
-        found: s?.found || null, out: !!s && !s.found && s.misses.length >= MAX_MISSES,
+        screen: 'search',
+        ...this.base(),
+        misses: s?.misses || [],
+        frozenUntil: s?.frozenUntil || 0,
+        found: s?.found || null,
+        out: !!s && !s.found && s.misses.length >= MAX_MISSES,
       };
     });
   }
@@ -220,7 +274,14 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
   checkAllDone() {
     if (this.phase !== 'search') return;
     const online = this.ctx.onlineParticipants();
-    if (online.length && online.every((p) => { const s = this.searchers.get(p); return !s || this.done(s); })) this.after(1200, () => this.reveal());
+    if (
+      online.length &&
+      online.every((p) => {
+        const s = this.searchers.get(p);
+        return !s || this.done(s);
+      })
+    )
+      this.after(1200, () => this.reveal());
   }
 
   reveal() {
@@ -229,10 +290,15 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
     const { ctx } = this;
     const b = this.scene.wanted.box;
     const target: FBox = { x: b.x / SCENE_W, y: b.y / SCENE_H, w: b.w / SCENE_W, h: b.h / SCENE_H };
-    const results: WimmelResult[] = [...this.searchers].map(([pid, s]) => ({
-      pid, ms: s.found?.ms ?? null, points: s.found?.points ?? 0, misses: s.misses.length,
-      pins: s.found ? [...s.misses, s.found.at] : s.misses,
-    })).sort((a, z) => (a.ms ?? Infinity) - (z.ms ?? Infinity) || a.misses - z.misses);
+    const results: WimmelResult[] = [...this.searchers]
+      .map(([pid, s]) => ({
+        pid,
+        ms: s.found?.ms ?? null,
+        points: s.found?.points ?? 0,
+        misses: s.misses.length,
+        pins: s.found ? [...s.misses, s.found.at] : s.misses,
+      }))
+      .sort((a, z) => (a.ms ?? Infinity) - (z.ms ?? Infinity) || a.misses - z.misses);
     for (const r of results) {
       this.addScore(r.pid, r.points);
       if (r.misses) this.missesTotal.set(r.pid, (this.missesTotal.get(r.pid) || 0) + r.misses);
@@ -244,8 +310,16 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
       this.foundRounds.set(r.pid, (this.foundRounds.get(r.pid) || 0) + 1);
       if (r.ms <= EAGLE_MS) ctx.unlock(r.pid, 'eagle');
     }
-    if (this.found[0]) this.firstRounds.set(this.found[0].pid, (this.firstRounds.get(this.found[0].pid) || 0) + 1);
-    const base = { key: `r${this.round}`, round: this.round, rounds: this.rounds, scene: this.info, look: this.scene.wanted.look, target };
+    if (this.found[0])
+      this.firstRounds.set(this.found[0].pid, (this.firstRounds.get(this.found[0].pid) || 0) + 1);
+    const base = {
+      key: `r${this.round}`,
+      round: this.round,
+      rounds: this.rounds,
+      scene: this.info,
+      look: this.scene.wanted.look,
+      target,
+    };
     ctx.host({ screen: 'reveal', ...base, results });
     const by = new Map(results.map((r) => [r.pid, r]));
     ctx.allPlayers((pid) => ({ screen: 'reveal', ...base, mine: by.get(pid) || null }));
@@ -257,14 +331,22 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
         ? 'Die gesuchte Person im Wimmelbild wird aufgedeckt. Lobe den schnellsten Finder oder zieh jemanden mit vielen Fehlversuchen auf.'
         : 'Die gesuchte Person im Wimmelbild wird aufgedeckt – niemand hat sie gefunden.',
       facts: {
-        gefunden: finders.map((r) => ({ name: this.pname(r.pid), sekunden: Math.round((r.ms ?? 0) / 100) / 10, punkte: r.points })),
-        fehlversuche: results.filter((r) => r.misses).map((r) => ({ name: this.pname(r.pid), anzahl: r.misses })),
+        gefunden: finders.map((r) => ({
+          name: this.pname(r.pid),
+          sekunden: Math.round((r.ms ?? 0) / 100) / 10,
+          punkte: r.points,
+        })),
+        fehlversuche: results
+          .filter((r) => r.misses)
+          .map((r) => ({ name: this.pname(r.pid), anzahl: r.misses })),
         nichtGefunden: results.filter((r) => r.ms === null).map((r) => this.pname(r.pid)),
       },
       weight: 0.9,
       stale: () => this.round !== round,
     });
-    this.after(REVEAL_MS + Math.min(results.length, 8) * 300, () => this.scoresView(Object.fromEntries(results.map((r) => [r.pid, r.points]))));
+    this.after(REVEAL_MS + Math.min(results.length, 8) * 300, () =>
+      this.scoresView(Object.fromEntries(results.map((r) => [r.pid, r.points]))),
+    );
   }
 
   scoresView(deltas: Record<string, number>) {
@@ -273,7 +355,12 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
     const last = this.round >= this.rounds;
     this.ctx.host({ screen: 'scores', key: `s${this.round}`, standings, last });
     const by = new Map(standings.map((r) => [r.pid, r]));
-    this.ctx.allPlayers((pid) => ({ screen: 'scores', key: `s${this.round}`, ...(by.get(pid) || {}), players: standings.length }));
+    this.ctx.allPlayers((pid) => ({
+      screen: 'scores',
+      key: `s${this.round}`,
+      ...(by.get(pid) || {}),
+      players: standings.length,
+    }));
     if (!last) this.modStandings(this.round, this.rounds, deltas);
     this.after(SCORES_MS, () => this.wanted());
   }
@@ -286,7 +373,8 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'detective');
     if (this.rounds >= 3) {
       for (const [pid, n] of this.firstRounds) if (n >= 3) ctx.unlock(pid, 'nose');
-      for (const [pid, n] of this.foundRounds) if (n === this.rounds && !this.missesTotal.get(pid)) ctx.unlock(pid, 'flawless');
+      for (const [pid, n] of this.foundRounds)
+        if (n === this.rounds && !this.missesTotal.get(pid)) ctx.unlock(pid, 'flawless');
     }
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
     this.cleanup();
@@ -295,7 +383,15 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
   report() {
     const p = this.plan[this.round - 1];
     if (!p || !this.scene) return null;
-    return { set: 'Wimmelbild', custom: false, lines: [['Karte', p.map], ['Seed', String(p.seed)], ['Gesucht', JSON.stringify(this.scene.wanted.look)]] as ContentReport['lines'] };
+    return {
+      set: 'Wimmelbild',
+      custom: false,
+      lines: [
+        ['Karte', p.map],
+        ['Seed', String(p.seed)],
+        ['Gesucht', JSON.stringify(this.scene.wanted.look)],
+      ] as ContentReport['lines'],
+    };
   }
 
   onJoin(pid: string) {
@@ -313,7 +409,8 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
 
   override onReconnect(pid: string) {
     if (this.phase === 'search') this.broadcast();
-    else if (!this.searchers.has(pid)) this.ctx.player(pid, { screen: 'wait', key: `j${this.round}` });
+    else if (!this.searchers.has(pid))
+      this.ctx.player(pid, { screen: 'wait', key: `j${this.round}` });
   }
 
   cleanup() {
@@ -324,7 +421,11 @@ class Wimmel extends RoundGame<WimmelTypes, WimmelSettings> {
   override dispose() {
     super.dispose();
     // late pictures (a round prepared ahead) are removed once written
-    for (const p of this.plan) p.scene?.then(() => this.cleanup(), () => {});
+    for (const p of this.plan)
+      p.scene?.then(
+        () => this.cleanup(),
+        () => {},
+      );
     this.cleanup();
   }
 }
@@ -336,7 +437,9 @@ function sweep(dir: string) {
     const old = Date.now() - 6 * 3600_000;
     for (const n of names) {
       const f = path.join(dir, n);
-      fs.stat(f, (e, st) => { if (!e && st.mtimeMs < old) fs.rm(f, { force: true }, () => {}); });
+      fs.stat(f, (e, st) => {
+        if (!e && st.mtimeMs < old) fs.rm(f, { force: true }, () => {});
+      });
     }
   });
 }
@@ -349,7 +452,11 @@ const wimmel: GameDef<WimmelSettings, WimmelTypes> = {
   minPlayers: 1,
   maxPlayers: 24,
   demo: { rounds: 2, searchTime: 20, difficulty: 'easy', maps: [...MAP_IDS], hints: true },
-  moderator: { talk: 0.7, about: 'Wimmelbild: Auf einem riesigen Pixel-Wimmelbild wird eine Person gesucht. Alle suchen auf dem Handy, zoomen und tippen sie an. Je schneller, desto mehr Punkte, Fehlversuche frieren das Handy kurz ein.' },
+  moderator: {
+    talk: 0.7,
+    about:
+      'Wimmelbild: Auf einem riesigen Pixel-Wimmelbild wird eine Person gesucht. Alle suchen auf dem Handy, zoomen und tippen sie an. Je schneller, desto mehr Punkte, Fehlversuche frieren das Handy kurz ein.',
+  },
   achievements: [
     { id: 'eagle', icon: '🦅' },
     { id: 'nose', icon: '👃' },
@@ -366,8 +473,26 @@ const wimmel: GameDef<WimmelSettings, WimmelTypes> = {
     return [
       { key: 'rounds', type: 'number', min: 1, max: 15, step: 1, default: 5 },
       { key: 'searchTime', type: 'number', min: 20, max: 180, step: 10, default: 60, unit: 's' },
-      { key: 'difficulty', type: 'select', default: 'medium', options: DIFFICULTIES.map((d) => ({ value: d, label: t(`wimmel.difficulty.${d}`), icon: { easy: '🙂', medium: '😐', hard: '😵' }[d] })) },
-      { key: 'maps', type: 'multi', default: [...MAP_IDS], options: MAP_IDS.map((id) => ({ value: id, label: t(`wimmel.maps.${id}`), icon: MAPS[id].icon })) },
+      {
+        key: 'difficulty',
+        type: 'select',
+        default: 'medium',
+        options: DIFFICULTIES.map((d) => ({
+          value: d,
+          label: t(`wimmel.difficulty.${d}`),
+          icon: { easy: '🙂', medium: '😐', hard: '😵' }[d],
+        })),
+      },
+      {
+        key: 'maps',
+        type: 'multi',
+        default: [...MAP_IDS],
+        options: MAP_IDS.map((id) => ({
+          value: id,
+          label: t(`wimmel.maps.${id}`),
+          icon: MAPS[id].icon,
+        })),
+      },
       { key: 'hints', type: 'bool', default: true },
     ];
   },

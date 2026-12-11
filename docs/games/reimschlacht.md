@@ -2,9 +2,9 @@
 
 > Rap battles: fill the gap, rhyme the punchline, win the crowd.
 
-| Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 3–10 | – | votes along | ✔ |
+| Players | Teams | Audience    | Pause |
+| ------- | ----- | ----------- | ----- |
+| 3–10    | –     | votes along | ✔    |
 
 ## How to play
 
@@ -13,7 +13,7 @@ battle has three rappers.
 
 1. **Words:** you fill the gaps at the end of the two setup lines of your verse, answering small
    questions ("Ein Getränk") – pick words you can rhyme on. With the setting **Reimwörter: Vom
-   Gegner** you fill your *opponent's* lines instead – pick mean ones. Where the line depends on the
+   Gegner** you fill your _opponent's_ lines instead – pick mean ones. Where the line depends on the
    gender of the word ("den größten Hammer" / "die größte Zange"), the phone asks for
    der/die/das/Mehrzahl – guessed from the word (or an article typed in front), changeable with one
    tap – and shows the finished line. The examples from the battle file stand in when nobody
@@ -30,27 +30,27 @@ battle has three rappers.
 
 ## Scoring
 
-| | Points |
-|-|--------|
-| Per punchline that rhymes | 50 |
-| Per vote | 100 |
-| Winning the battle | +100 |
-| All votes (**MIC DROP**) | +200 |
+|                           | Points |
+| ------------------------- | ------ |
+| Per punchline that rhymes | 50     |
+| Per vote                  | 100    |
+| Winning the battle        | +100   |
+| All votes (**MIC DROP**)  | +200   |
 
 Everything is multiplied by the round number. The rhyme check is forgiving: "Hammer/Jammer",
 "Zange/lange", "Bär/schwer" and "König/wenig" rhyme, a word never rhymes with itself.
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Runden | 2 | 1–3 |
-| Reimwörter | Selbst aussuchen | Selbst aussuchen / Vom Gegner |
-| Zeit für die Reimwörter | 40 s | 20–90 s |
-| Zeit für die Punchlines | 90 s | 45–180 s |
-| Zeit zum Abstimmen | 20 s | 10–60 s |
-| Der Fernseher rappt (KI-Stimme) | on | only with an OpenAI key on the server |
-| Battle-Sammlungen | all | built-in and own sets |
+| Setting                         | Default          | Range                                 |
+| ------------------------------- | ---------------- | ------------------------------------- |
+| Runden                          | 2                | 1–3                                   |
+| Reimwörter                      | Selbst aussuchen | Selbst aussuchen / Vom Gegner         |
+| Zeit für die Reimwörter         | 40 s             | 20–90 s                               |
+| Zeit für die Punchlines         | 90 s             | 45–180 s                              |
+| Zeit zum Abstimmen              | 20 s             | 10–60 s                               |
+| Der Fernseher rappt (KI-Stimme) | on               | only with an OpenAI key on the server |
+| Battle-Sammlungen               | all              | built-in and own sets                 |
 
 ## Own battles (`/content/reimschlacht/`)
 
@@ -60,7 +60,7 @@ the line (punctuation may follow).
 
 Words before the gap that depend on the gender of the word come as
 `{männlich|weiblich|sächlich|Mehrzahl}` – exactly four forms, a form may be empty ("du bist nur
-`{ein|eine|ein|}` ___"). In such a line every example carries its article: `der Hammer`,
+`{ein|eine|ein|}` \_\_\_"). In such a line every example carries its article: `der Hammer`,
 `die Zange`, `das Brot`, plural `die Socken (Mz.)`. Lines without `{…}` take plain examples.
 
 ```

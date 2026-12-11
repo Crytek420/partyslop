@@ -34,7 +34,9 @@ export function createModerator(opts: { enabled: () => boolean; subtitles: () =>
     if (!synth) return new Promise<void>((r) => setTimeout(r, 1500 + msg.text.length * 60));
     const u = new SpeechSynthesisUtterance(msg.text);
     u.lang = locale();
-    const voice = synth.getVoices().find((v) => v.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
+    const voice = synth
+      .getVoices()
+      .find((v) => v.lang.toLowerCase().startsWith(u.lang.slice(0, 2).toLowerCase()));
     if (voice) u.voice = voice;
     const v = BROWSER_VOICE[msg.mood] || BROWSER_VOICE.zynisch;
     u.rate = v.rate;
@@ -43,7 +45,10 @@ export function createModerator(opts: { enabled: () => boolean; subtitles: () =>
     await new Promise<void>((res) => {
       // some browsers never fire onend: give up after a generous estimate
       const t = setTimeout(res, 4000 + msg.text.length * 120);
-      u.onend = u.onerror = () => { clearTimeout(t); res(); };
+      u.onend = u.onerror = () => {
+        clearTimeout(t);
+        res();
+      };
       synth.speak(u);
     });
     audio.duck(false);

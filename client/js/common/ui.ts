@@ -25,7 +25,11 @@ export interface SubScreen<D, E> {
 
 /** One factory per screen name; each gets the view data of its screen. */
 export type Screens<D extends View, A, E = unknown> = {
-  [S in D['screen']]?: (root: HTMLElement, data: Extract<D, { screen: S }>, api: A) => SubScreen<Extract<D, { screen: S }>, E> | void;
+  [S in D['screen']]?: (
+    root: HTMLElement,
+    data: Extract<D, { screen: S }>,
+    api: A,
+  ) => SubScreen<Extract<D, { screen: S }>, E> | void;
 };
 
 export interface RouterOptions<D, A, E> {
@@ -39,7 +43,8 @@ export interface RouterOptions<D, A, E> {
 
 /** Loads a game stylesheet once. */
 export function useCss(href: string) {
-  if (!document.querySelector(`link[href="${href}"]`)) document.head.append(h('link', { rel: 'stylesheet', href }));
+  if (!document.querySelector(`link[href="${href}"]`))
+    document.head.append(h('link', { rel: 'stylesheet', href }));
 }
 
 /**
@@ -64,7 +69,9 @@ export function screenRouter<D extends View, A, E = unknown>(
       sub?.destroy?.();
       clear(root);
       if (cls) root.className = `screen ${cls}`;
-      const f = (screens[data.screen as D['screen']] || fallback) as ((root: HTMLElement, data: D, api: A) => SubScreen<D, E> | void) | null;
+      const f = (screens[data.screen as D['screen']] || fallback) as
+        | ((root: HTMLElement, data: D, api: A) => SubScreen<D, E> | void)
+        | null;
       if (!f) {
         sub = null;
         return;
@@ -95,28 +102,54 @@ export function betaBadge(beta: boolean | undefined): HTMLElement | null {
  */
 export function favButton(on: boolean, toggle: () => void): HTMLElement {
   const label = t(on ? 'common.unfavorite' : 'common.favorite');
-  return h(`span.fav-btn${on ? '.on' : ''}`, {
-    role: 'button', tabindex: '0', title: label, 'aria-label': label, 'aria-pressed': String(on),
-    onclick: (e: Event) => { e.stopPropagation(); toggle(); },
-    onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); } },
-  }, emojiImg('❤️', 18));
+  return h(
+    `span.fav-btn${on ? '.on' : ''}`,
+    {
+      role: 'button',
+      tabindex: '0',
+      title: label,
+      'aria-label': label,
+      'aria-pressed': String(on),
+      onclick: (e: Event) => {
+        e.stopPropagation();
+        toggle();
+      },
+      onkeydown: (e: KeyboardEvent) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          e.stopPropagation();
+          toggle();
+        }
+      },
+    },
+    emojiImg('❤️', 18),
+  );
 }
 
 /** A button that asks "Sicher?" before doing something destructive. */
 export function confirmBtn(cls: string, label: string, fn: () => void): HTMLButtonElement {
-  const b = h(`button.${cls}`, {
-    onclick: () => {
-      if (b.dataset.sure) {
-        fn();
-        b.textContent = label;
-        delete b.dataset.sure;
-        return;
-      }
-      b.dataset.sure = '1';
-      b.textContent = t('common.sure');
-      setTimeout(() => { if (b.dataset.sure) { delete b.dataset.sure; b.textContent = label; } }, 3000);
+  const b = h(
+    `button.${cls}`,
+    {
+      onclick: () => {
+        if (b.dataset.sure) {
+          fn();
+          b.textContent = label;
+          delete b.dataset.sure;
+          return;
+        }
+        b.dataset.sure = '1';
+        b.textContent = t('common.sure');
+        setTimeout(() => {
+          if (b.dataset.sure) {
+            delete b.dataset.sure;
+            b.textContent = label;
+          }
+        }, 3000);
+      },
     },
-  }, label);
+    label,
+  );
   return b;
 }
 
@@ -131,7 +164,17 @@ export interface TimerBar {
   stop(): void;
 }
 
-export function timerBar({ cls = 'tbar', onSecond = null, onEnd = null, label = false }: { cls?: string; onSecond?: ((sec: number) => void) | null; onEnd?: (() => void) | null; label?: boolean } = {}): TimerBar {
+export function timerBar({
+  cls = 'tbar',
+  onSecond = null,
+  onEnd = null,
+  label = false,
+}: {
+  cls?: string;
+  onSecond?: ((sec: number) => void) | null;
+  onEnd?: (() => void) | null;
+  label?: boolean;
+} = {}): TimerBar {
   const fill = h('div.tbar-fill');
   const text = label ? h('div.tbar-label') : null;
   const el = h(`div.${cls}`, h('div.tbar-track', fill), text);
@@ -176,17 +219,37 @@ export function timerBar({ cls = 'tbar', onSecond = null, onEnd = null, label = 
 }
 
 /** TV intro: logo, tagline, rules sliding in, info chip and a progress bar until `endsAt`. */
-export function hostIntro(root: HTMLElement, api: HostApi<any>, { game, logo = null, rules, info, endsAt, music = 'thinking' }: { game: string; logo?: Child; rules: Child[]; info?: Child; endsAt: number; music?: string }) {
+export function hostIntro(
+  root: HTMLElement,
+  api: HostApi<any>,
+  {
+    game,
+    logo = null,
+    rules,
+    info,
+    endsAt,
+    music = 'thinking',
+  }: { game: string; logo?: Child; rules: Child[]; info?: Child; endsAt: number; music?: string },
+) {
   api.audio.playMusic(music);
   const bar = h('div.intro-bar-fill');
-  root.append(h('div.intro.center-screen.g-intro',
-    h('div.g-logo', logo || gameIcon(game, 72), h('h1', t(`${game}.name`))),
-    h('div.muted.tagline', t(`${game}.tagline`)),
-    h('div.panel.rules',
-      h('h2', t('common.howTo')),
-      h('ol', rules.map((r, i) => h('li.slide-up', { style: { animationDelay: `${i * 0.6}s` } }, r)))),
-    info ? h('div.chip.info', info) : null,
-    h('div.intro-bar', bar)));
+  root.append(
+    h(
+      'div.intro.center-screen.g-intro',
+      h('div.g-logo', logo || gameIcon(game, 72), h('h1', t(`${game}.name`))),
+      h('div.muted.tagline', t(`${game}.tagline`)),
+      h(
+        'div.panel.rules',
+        h('h2', t('common.howTo')),
+        h(
+          'ol',
+          rules.map((r, i) => h('li.slide-up', { style: { animationDelay: `${i * 0.6}s` } }, r)),
+        ),
+      ),
+      info ? h('div.chip.info', info) : null,
+      h('div.intro-bar', bar),
+    ),
+  );
   const total = Math.max(1, endsAt - serverNow());
   let raf = 0;
   const loop = () => {
@@ -202,19 +265,44 @@ export function hostIntro(root: HTMLElement, api: HostApi<any>, { game, logo = n
  * Phone intro: the game's icon, "get ready" and the rules. `landscape`: the play screens of this
  * game are landscapeOnly – the intro tells the players beforehand.
  */
-export function playerIntro(root: HTMLElement, api: unknown, { game, rules, title = t('common.getReady'), landscape = false }: { game: string; rules: Child[]; title?: string; landscape?: boolean }) {
-  root.append(h('div.p-center.g-pintro',
-    gameIcon(game, 80),
-    h('div.qp-big', title),
-    h('div.panel', h('ol.qp-rules', rules.map((r) => h('li', r)))),
-    h('div.muted', t('common.watchScreen')),
-    landscape ? landscapeHint() : null));
+export function playerIntro(
+  root: HTMLElement,
+  api: unknown,
+  {
+    game,
+    rules,
+    title = t('common.getReady'),
+    landscape = false,
+  }: { game: string; rules: Child[]; title?: string; landscape?: boolean },
+) {
+  root.append(
+    h(
+      'div.p-center.g-pintro',
+      gameIcon(game, 80),
+      h('div.qp-big', title),
+      h(
+        'div.panel',
+        h(
+          'ol.qp-rules',
+          rules.map((r) => h('li', r)),
+        ),
+      ),
+      h('div.muted', t('common.watchScreen')),
+      landscape ? landscapeHint() : null,
+    ),
+  );
   return {};
 }
 
 /** Simple centered phone message. */
-export function playerMessage(root: HTMLElement, text: string, { icon = null, blink = true }: { icon?: string | null; blink?: boolean } = {}) {
-  root.append(h('div.p-center', icon ? emojiImg(icon, 72) : null, h(`div.big${blink ? '.blink' : ''}`, text)));
+export function playerMessage(
+  root: HTMLElement,
+  text: string,
+  { icon = null, blink = true }: { icon?: string | null; blink?: boolean } = {},
+) {
+  root.append(
+    h('div.p-center', icon ? emojiImg(icon, 72) : null, h(`div.big${blink ? '.blink' : ''}`, text)),
+  );
   return {};
 }
 
@@ -232,30 +320,68 @@ export function rankScores<T extends { score: number }>(entries: T[]): (T & { ra
 }
 
 /** TV standings with bars: standings = [{ pid, score, rank, delta? }] */
-export function standingsBoard(api: BaseApi, standings: (Standing & { delta?: number })[], { title = t('common.standings'), label = (s: number) => points(s) }: { title?: string; label?: (score: number) => string } = {}): HTMLElement {
+export function standingsBoard(
+  api: BaseApi,
+  standings: (Standing & { delta?: number })[],
+  {
+    title = t('common.standings'),
+    label = (s: number) => points(s),
+  }: { title?: string; label?: (score: number) => string } = {},
+): HTMLElement {
   const max = Math.max(1, ...standings.map((s) => s.score));
   const compact = standings.length > 8;
   const list = h(`div.g-standings${standings.length > 12 ? '.cols2' : ''}`);
   standings.forEach((s, i) => {
     const p = api.player(s.pid);
     const fill = h('div.bar-fill', { style: { width: '0%', background: p.color } });
-    list.append(h(`div.g-stand-row.slide-up${compact ? '.compact' : ''}`, { style: { animationDelay: `${i * 0.08}s` } },
-      h('div.place', `${s.rank}.`),
-      faceEl(p, compact ? 28 : 40),
-      h('div.sname', p.name),
-      h('div.bar', fill),
-      h('div.sc', label(s.score)),
-      h('div.delta', s.delta ? `+${s.delta}` : '')));
-    setTimeout(() => { fill.style.width = `${(Math.max(0, s.score) / max) * 100}%`; }, 200 + i * 80);
+    list.append(
+      h(
+        `div.g-stand-row.slide-up${compact ? '.compact' : ''}`,
+        { style: { animationDelay: `${i * 0.08}s` } },
+        h('div.place', `${s.rank}.`),
+        faceEl(p, compact ? 28 : 40),
+        h('div.sname', p.name),
+        h('div.bar', fill),
+        h('div.sc', label(s.score)),
+        h('div.delta', s.delta ? `+${s.delta}` : ''),
+      ),
+    );
+    setTimeout(
+      () => {
+        fill.style.width = `${(Math.max(0, s.score) / max) * 100}%`;
+      },
+      200 + i * 80,
+    );
   });
   return h('div.g-standings-wrap', h('h2.g-standings-title', title), list);
 }
 
 /** Team scoreboard for team games: teams = [{ id, name, color, members, score }] */
-export function teamsBar(api: BaseApi, teams: { id: number; name: string; color: string; members: string[]; score: number }[], { active = null, faces = true }: { active?: number | null; faces?: boolean } = {}): HTMLElement {
-  return h('div.g-teams', teams.map((tm) => h(`div.g-team${tm.id === active ? '.active' : ''}`, { style: { '--team': tm.color } },
-    h('div', h('div.tname', tm.name), faces ? h('div.row', tm.members.map((pid) => faceEl(api.player(pid), 22))) : null),
-    h('div.tscore', String(tm.score)))));
+export function teamsBar(
+  api: BaseApi,
+  teams: { id: number; name: string; color: string; members: string[]; score: number }[],
+  { active = null, faces = true }: { active?: number | null; faces?: boolean } = {},
+): HTMLElement {
+  return h(
+    'div.g-teams',
+    teams.map((tm) =>
+      h(
+        `div.g-team${tm.id === active ? '.active' : ''}`,
+        { style: { '--team': tm.color } },
+        h(
+          'div',
+          h('div.tname', tm.name),
+          faces
+            ? h(
+                'div.row',
+                tm.members.map((pid) => faceEl(api.player(pid), 22)),
+              )
+            : null,
+        ),
+        h('div.tscore', String(tm.score)),
+      ),
+    ),
+  );
 }
 
 /** Row of player faces that light up once they are done (answered, voted, …). */
@@ -263,7 +389,14 @@ export function doneFaces(api: BaseApi, pids: string[], done: Set<string>): HTML
   const el = h('div.g-faces');
   for (const pid of pids) {
     const p = api.player(pid);
-    el.append(h(`div.g-face${done.has(pid) ? '.done' : ''}`, faceEl(p, 40), h('div.n', p.name), done.has(pid) ? h('div.tick', '✔') : null));
+    el.append(
+      h(
+        `div.g-face${done.has(pid) ? '.done' : ''}`,
+        faceEl(p, 40),
+        h('div.n', p.name),
+        done.has(pid) ? h('div.tick', '✔') : null,
+      ),
+    );
   }
   return el;
 }
@@ -272,5 +405,7 @@ export function doneFaces(api: BaseApi, pids: string[], done: Set<string>): HTML
 export function trackName(key: string | null | undefined): string {
   if (!key) return t('music.nothing');
   const name = t(`music.tracks.${key}`);
-  return name === `music.tracks.${key}` ? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase()) : name;
+  return name === `music.tracks.${key}`
+    ? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase())
+    : name;
 }

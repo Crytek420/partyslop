@@ -2,9 +2,9 @@
 
 > The card game Durak (36 cards, throw-in variant): whoever holds cards last is the Dummkopf.
 
-| Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 2–6 | – | late joiners watch | ✔ |
+| Players | Teams | Audience           | Pause |
+| ------- | ----- | ------------------ | ----- |
+| 2–6     | –     | late joiners watch | ✔    |
 
 ## How to play
 
@@ -26,26 +26,26 @@ Dummkopf gets a clown hat on the end screen and on the podium.
 
 ### Schieben (pushing on)
 
-With *Schieben erlaubt*, a defender who hasn't beaten anything yet may lay a card of the same rank
+With _Schieben erlaubt_, a defender who hasn't beaten anything yet may lay a card of the same rank
 as the attack cards: the cards stay on the table, the defender becomes the attacker and the next
 player has to defend all of them (only if that player holds enough cards). Example: A attacks B
 with a 7, B adds a 7 – now B attacks C with both 7s. On the phone, drag the card onto the free
-table or tap *Schieben*.
+table or tap _Schieben_.
 
 ### Schummeln (cheating)
 
-With *Schummeln erlaubt*, illegal cards are accepted – but recorded. Everybody else can call
+With _Schummeln erlaubt_, illegal cards are accepted – but recorded. Everybody else can call
 **"Schummel!"** until the bout ends. A caught cheat is undone and the cheater draws a penalty
 card; a false accusation costs the accuser a penalty card. Cheats that got away are shown at the
 end of the bout.
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Schieben erlaubt | off | |
-| Schummeln erlaubt | off | |
-| Zeit pro Zug | 30 s | 10–90 s |
+| Setting           | Default | Range   |
+| ----------------- | ------- | ------- |
+| Schieben erlaubt  | off     |         |
+| Schummeln erlaubt | off     |         |
+| Zeit pro Zug      | 30 s    | 10–90 s |
 
 ---
 

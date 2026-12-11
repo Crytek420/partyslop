@@ -2,9 +2,9 @@
 
 > Explain the term – but not with these words!
 
-| Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 4–24 | 2–4 teams, at least 2 players each | – | ✔ |
+| Players | Teams                              | Audience | Pause |
+| ------- | ---------------------------------- | -------- | ----- |
+| 4–24    | 2–4 teams, at least 2 players each | –        | ✔    |
 
 ## How to play
 
@@ -22,24 +22,24 @@ The TV only shows terms that are done, so the explaining team can watch it too.
 
 ## Scoring
 
-| | Points (for the team) |
-|-|--------|
-| Guessed term | +1 |
-| Buzzed | −1 |
-| Skipped (with *Überspringen kostet 1 Punkt*) | −1 |
+|                                              | Points (for the team) |
+| -------------------------------------------- | --------------------- |
+| Guessed term                                 | +1                    |
+| Buzzed                                       | −1                    |
+| Skipped (with _Überspringen kostet 1 Punkt_) | −1                    |
 
 Every player gets their team's score at the end.
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Runden pro Team | 2 | 1–6 |
-| Zeit pro Zug | 60 s | 30–120 s |
-| Überspringen kostet 1 Punkt | off | |
-| Kartenstapel | all | built-in and own decks |
+| Setting                     | Default | Range                  |
+| --------------------------- | ------- | ---------------------- |
+| Runden pro Team             | 2       | 1–6                    |
+| Zeit pro Zug                | 60 s    | 30–120 s               |
+| Überspringen kostet 1 Punkt | off     |                        |
+| Kartenstapel                | all     | built-in and own decks |
 
-The built-in *Ab 18* sets are hidden in [SFW lobbies](../features.md#18-and-sfw-lobbies); mark own 18+ files with `@nsfw: ja`.
+The built-in _Ab 18_ sets are hidden in [SFW lobbies](../features.md#18-and-sfw-lobbies); mark own 18+ files with `@nsfw: ja`.
 
 ## Own cards (`/content/wortverbot/`)
 

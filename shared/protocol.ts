@@ -126,7 +126,13 @@ export interface AdminDiscord {
   /** without PUBLIC_URL the join button leads to the TV's (LAN) address */
   publicUrlMissing: boolean;
   guilds: { id: string; name: string }[];
-  channels: { id: string; guildName: string; channelName: string; addedBy: string; addedAt: number }[];
+  channels: {
+    id: string;
+    guildName: string;
+    channelName: string;
+    addedBy: string;
+    addedAt: number;
+  }[];
 }
 
 /** What the AI moderator used (one day, a period or in total). */
@@ -175,7 +181,13 @@ export interface AdminModerator {
   enabled: boolean;
   /** MODERATOR=0 although there is a key */
   switchedOff: boolean;
-  apis: { id: 'anthropic' | 'openai'; name: string; configured: boolean; keyHint: string | null; usedFor: ('text' | 'voice')[] }[];
+  apis: {
+    id: 'anthropic' | 'openai';
+    name: string;
+    configured: boolean;
+    keyHint: string | null;
+    usedFor: ('text' | 'voice')[];
+  }[];
   provider: string | null;
   model: string | null;
   effort: string | null;
@@ -347,7 +359,15 @@ export interface SettingOption {
 }
 
 export type SchemaField =
-  | { key: string; type: 'number'; min: number; max: number; step?: number; default: number; unit?: string }
+  | {
+      key: string;
+      type: 'number';
+      min: number;
+      max: number;
+      step?: number;
+      default: number;
+      unit?: string;
+    }
   | { key: string; type: 'multi'; options: SettingOption[]; default: string[] }
   | { key: string; type: 'select'; options: SettingOption[]; default: string }
   | { key: string; type: 'bool'; default: boolean }
@@ -409,7 +429,13 @@ export interface GameView<D = unknown> {
 export type HostView =
   | { screen: 'loading' }
   | GameView
-  | { screen: 'podium'; gameId: string; ranking: RankEntry[]; noWinner: boolean; teams: TeamResult[] | null }
+  | {
+      screen: 'podium';
+      gameId: string;
+      ranking: RankEntry[];
+      noWinner: boolean;
+      teams: TeamResult[] | null;
+    }
   | { screen: 'stats'; cards: StatsCard[] };
 
 export type PlayerView =
@@ -545,11 +571,21 @@ export interface PlayerRoomMsg {
   /** the running game is paused by the host */
   paused: boolean;
   /** VIP phones: what the TV lobby shows (remote control) */
-  vip?: { code: string; games: GameInfo[]; canAgain: boolean; canReport: boolean; discord?: { hidden: boolean }; newProfiles: boolean; pausable: boolean; sfw: boolean; sfwLocked: boolean;
+  vip?: {
+    code: string;
+    games: GameInfo[];
+    canAgain: boolean;
+    canReport: boolean;
+    discord?: { hidden: boolean };
+    newProfiles: boolean;
+    pausable: boolean;
+    sfw: boolean;
+    sfwLocked: boolean;
     /** only the lobby owner's phone: the AI moderator settings (same as the TV's 🎙️ modal) */
     moderator?: ModeratorInfo;
     /** the TV's background music (once the TV reported it) */
-    music?: MusicState };
+    music?: MusicState;
+  };
 }
 
 /** The TV's background music as the remote shows it. */
@@ -607,7 +643,12 @@ export type ReportResult = {
   set?: string;
 };
 
-export type SettingsMsg = { t: 'settings'; gameId: string; schema: SchemaField[]; values: Settings | null };
+export type SettingsMsg = {
+  t: 'settings';
+  gameId: string;
+  schema: SchemaField[];
+  values: Settings | null;
+};
 
 export type ServerToPlayer = Stamped<
   | PlayerRoomMsg
@@ -632,7 +673,17 @@ export type HostToServer =
   | { t: 'settings'; gameId: string }
   | { t: 'select'; gameId: string }
   | { t: 'start'; gameId: string; settings?: Settings }
-  | { t: 'again' | 'next' | 'lobby' | 'abort' | 'newCode' | 'closeLobby' | 'revokeAll' | 'shuffleTeams' }
+  | {
+      t:
+        | 'again'
+        | 'next'
+        | 'lobby'
+        | 'abort'
+        | 'newCode'
+        | 'closeLobby'
+        | 'revokeAll'
+        | 'shuffleTeams';
+    }
   /** freeze the running game (timers, input) / let it go on */
   | { t: 'pause' | 'resume' }
   | { t: 'kick'; id: string }
@@ -667,7 +718,10 @@ export type PlayerToServer =
   | { t: 'watch'; on: boolean }
   /** the phone's sensors (sent after connecting and when they change) */
   | { t: 'caps'; motion: MotionState }
-  | { t: 'vip'; cmd: HostToServer | { t: 'music' | 'sfx' } | { t: 'musicVol'; vol: number } | ReportRequest }
+  | {
+      t: 'vip';
+      cmd: HostToServer | { t: 'music' | 'sfx' } | { t: 'musicVol'; vol: number } | ReportRequest;
+    }
   | GameMsg;
 
 // ------------------------------------------------------------------ shop

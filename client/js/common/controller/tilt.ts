@@ -141,7 +141,9 @@ export class PpTilt extends HTMLElement {
   nudge(d: number) {
     if (this.#mode === 'manual' || this.#mode === 'wait') {
       if (this.#mode === 'wait') this.#setMode('manual');
-      this.#range.value = String(Math.max(-this.max, Math.min(this.max, Number(this.#range.value) + d)));
+      this.#range.value = String(
+        Math.max(-this.max, Math.min(this.max, Number(this.#range.value) + d)),
+      );
       this.#onRange();
     } else {
       this.#offset = Math.max(-this.max, Math.min(this.max, this.#offset + d));
@@ -175,9 +177,12 @@ export class PpTilt extends HTMLElement {
     if (s === 'ask') this.#setMode('ask');
     else {
       // phones without a gyroscope may still have the accelerometer: give it a moment
-      this.#fallback = setTimeout(() => {
-        if (this.#mode !== 'sensor') this.#setMode('manual');
-      }, s === 'ok' ? 1500 : 600);
+      this.#fallback = setTimeout(
+        () => {
+          if (this.#mode !== 'sensor') this.#setMode('manual');
+        },
+        s === 'ok' ? 1500 : 600,
+      );
     }
   }
 
@@ -200,7 +205,10 @@ export class PpTilt extends HTMLElement {
     const g = Math.hypot(a.x, a.y, a.z);
     // a desktop may send zeros; gravity must show
     if (g < 3 || g > 30) return;
-    const angle = screen.orientation?.angle ?? Number((window as unknown as { orientation?: number }).orientation) ?? 0;
+    const angle =
+      screen.orientation?.angle ??
+      Number((window as unknown as { orientation?: number }).orientation) ??
+      0;
     const lean = leanOf(a.x, a.y, a.z, angle || 0);
     // low-pass: hands shake, steps bump
     if (this.#lean === null) this.#lean = lean;
@@ -246,7 +254,10 @@ export class PpTilt extends HTMLElement {
 
   #update() {
     if (this.#mode !== 'sensor' || this.#lean === null || this.#neutral === null) return;
-    const p = Math.max(-this.max, Math.min(this.max, tiltPitch(this.#lean, this.#neutral, this.max) + this.#offset));
+    const p = Math.max(
+      -this.max,
+      Math.min(this.max, tiltPitch(this.#lean, this.#neutral, this.max) + this.#offset),
+    );
     this.#setPitch(p);
   }
 

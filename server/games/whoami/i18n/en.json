@@ -68,9 +68,15 @@
   "ach": {
     "mind_reader": { "name": "Mind reader", "desc": "Guessed a figure after the very first clue." },
     "quick": { "name": "Quick study", "desc": "Guessed right within 3 seconds of a new clue." },
-    "last_second": { "name": "At the last second", "desc": "Guessed right when at most 2 letters were missing." },
+    "last_second": {
+      "name": "At the last second",
+      "desc": "Guessed right when at most 2 letters were missing."
+    },
     "detective": { "name": "Master detective", "desc": "Guessed three figures in one game." },
-    "whoami_champ": { "name": "Celebrity expert", "desc": "Won “Who Am I?” against at least 2 opponents." },
+    "whoami_champ": {
+      "name": "Celebrity expert",
+      "desc": "Won “Who Am I?” against at least 2 opponents."
+    },
     "wild_guess": { "name": "Shot in the dark", "desc": "Guessed wrong four times on one figure." }
   },
   "errors": {

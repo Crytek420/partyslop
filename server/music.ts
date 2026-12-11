@@ -59,8 +59,16 @@ interface RunResult {
 export const BUILTIN_SONGS_DIR = builtinDir('songs');
 export const AUDIO_EXT = /\.(mp3|m4a|mp4|aac|ogg|oga|opus|webm|wav|flac)$/i;
 const MIME: Record<string, string> = {
-  '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.mp4': 'audio/mp4', '.aac': 'audio/aac', '.ogg': 'audio/ogg', '.oga': 'audio/ogg',
-  '.opus': 'audio/ogg', '.webm': 'audio/webm', '.wav': 'audio/wav', '.flac': 'audio/flac',
+  '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.mp4': 'audio/mp4',
+  '.aac': 'audio/aac',
+  '.ogg': 'audio/ogg',
+  '.oga': 'audio/ogg',
+  '.opus': 'audio/ogg',
+  '.webm': 'audio/webm',
+  '.wav': 'audio/wav',
+  '.flac': 'audio/flac',
 };
 
 /**
@@ -74,23 +82,35 @@ export function parseSongFile(text: string, fallbackTitle = 'Songs'): SongList {
   const meta: Record<string, string> = {};
   const songs: Song[] = [];
   const errors: ParseError[] = [];
-  String(text).replace(/^﻿/, '').split(/\r?\n/).forEach((raw, i) => {
-    const line = raw.trim();
-    if (!line || line.startsWith('#')) return;
-    const m = line.match(/^@([\wäöü]+)\s*:\s*(.*)$/i);
-    if (m) {
-      meta[m[1].toLowerCase()] = m[2].trim();
-      return;
-    }
-    const [artist = '', title = '', yearStr = '', source = '', start = ''] = line.split('|').map((x) => x.trim());
-    const year = Number(yearStr);
-    if (!artist || !title) errors.push({ line: i + 1, msg: 'Interpret oder Titel fehlt' });
-    else if (!Number.isInteger(year) || year < 1000 || year > 2100) errors.push({ line: i + 1, msg: `Jahr "${yearStr}" ungültig` });
-    else {
-      const fields = { artist, title, year, source: source || null, start: start !== '' && Number.isFinite(Number(start)) ? Number(start) : null };
-      songs.push({ ...fields, key: songKey(fields) });
-    }
-  });
+  String(text)
+    .replace(/^﻿/, '')
+    .split(/\r?\n/)
+    .forEach((raw, i) => {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) return;
+      const m = line.match(/^@([\wäöü]+)\s*:\s*(.*)$/i);
+      if (m) {
+        meta[m[1].toLowerCase()] = m[2].trim();
+        return;
+      }
+      const [artist = '', title = '', yearStr = '', source = '', start = ''] = line
+        .split('|')
+        .map((x) => x.trim());
+      const year = Number(yearStr);
+      if (!artist || !title) errors.push({ line: i + 1, msg: 'Interpret oder Titel fehlt' });
+      else if (!Number.isInteger(year) || year < 1000 || year > 2100)
+        errors.push({ line: i + 1, msg: `Jahr "${yearStr}" ungültig` });
+      else {
+        const fields = {
+          artist,
+          title,
+          year,
+          source: source || null,
+          start: start !== '' && Number.isFinite(Number(start)) ? Number(start) : null,
+        };
+        songs.push({ ...fields, key: songKey(fields) });
+      }
+    });
   return {
     title: meta.titel || meta.title || fallbackTitle,
     description: meta.beschreibung || meta.description || '',
@@ -102,21 +122,32 @@ export function parseSongFile(text: string, fallbackTitle = 'Songs'): SongList {
 }
 
 export function songKey(s: Pick<Song, 'artist' | 'title' | 'source'>): string {
-  return crypto.createHash('sha1').update(`${s.artist.toLowerCase()}|${s.title.toLowerCase()}|${s.source || ''}`).digest('hex').slice(0, 16);
+  return crypto
+    .createHash('sha1')
+    .update(`${s.artist.toLowerCase()}|${s.title.toLowerCase()}|${s.source || ''}`)
+    .digest('hex')
+    .slice(0, 16);
 }
 
 export function youtubeId(source: string | null | undefined): string | null {
   if (!source) return null;
   if (/^[\w-]{11}$/.test(source)) return source;
-  const m = source.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|music\.youtube\.com\/watch\?v=)([\w-]{11})/);
+  const m = source.match(
+    /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|music\.youtube\.com\/watch\?v=)([\w-]{11})/,
+  );
   return m ? m[1] : null;
 }
-
 
 function run(cmd: string, args: string[], timeout = 240_000): Promise<RunResult> {
   return new Promise((resolve) => {
     execFile(cmd, args, { timeout, maxBuffer: 8 * 1024 * 1024 }, (err, stdout, stderr) => {
-      resolve({ ok: !err, code: err?.code, stdout: String(stdout || ''), stderr: String(stderr || ''), err });
+      resolve({
+        ok: !err,
+        code: err?.code,
+        stdout: String(stdout || ''),
+        stderr: String(stderr || ''),
+        err,
+      });
     });
   });
 }
@@ -155,7 +186,8 @@ export class MusicLibrary {
       console.warn(`[music] ${(e as Error).message}`);
     }
     // downloads that were interrupted by a restart start over
-    for (const e of Object.values(this.db)) if (e.status === 'downloading' || e.status === 'resolving') e.status = 'pending';
+    for (const e of Object.values(this.db))
+      if (e.status === 'downloading' || e.status === 'resolving') e.status = 'pending';
   }
 
   get mode() {
@@ -166,15 +198,20 @@ export class MusicLibrary {
     const { ytdlp, ytdlpUpdate } = this.config;
     if (ytdlpUpdate) {
       const u = await run(ytdlp, ['-U'], 120_000);
-      console.log(`[music] yt-dlp Update: ${(u.stdout || u.stderr).trim().split('\n').pop() || 'n/a'}`);
+      console.log(
+        `[music] yt-dlp Update: ${(u.stdout || u.stderr).trim().split('\n').pop() || 'n/a'}`,
+      );
     }
     const v = await run(ytdlp, ['--version'], 20_000);
     this.version = v.ok ? v.stdout.trim() : null;
     if (this.version) {
       const help = await run(ytdlp, ['--help'], 20_000);
       // newer yt-dlp versions need a JavaScript runtime for YouTube – node is already there
-      if (help.stdout.includes('--js-runtimes')) this.jsRuntimeArgs = ['--js-runtimes', `node:${process.execPath}`];
-      console.log(`[music] yt-dlp ${this.version} (Modus: ${this.mode}${this.cookiesFile() ? ', mit YouTube-Cookies' : ''})`);
+      if (help.stdout.includes('--js-runtimes'))
+        this.jsRuntimeArgs = ['--js-runtimes', `node:${process.execPath}`];
+      console.log(
+        `[music] yt-dlp ${this.version} (Modus: ${this.mode}${this.cookiesFile() ? ', mit YouTube-Cookies' : ''})`,
+      );
     } else {
       console.warn('[music] yt-dlp nicht gefunden – nur lokale Audiodateien sind abspielbar.');
     }
@@ -201,7 +238,10 @@ export class MusicLibrary {
   // ---------------------------------------------------------------- lists
 
   loadLists() {
-    return loadTextSets(BUILTIN_SONGS_DIR, this.config.songsDir, parseSongFile, { field: 'songs', tag: 'music' });
+    return loadTextSets(BUILTIN_SONGS_DIR, this.config.songsDir, parseSongFile, {
+      field: 'songs',
+      tag: 'music',
+    });
   }
 
   allSongs(): Song[] {
@@ -232,12 +272,23 @@ export class MusicLibrary {
   /** Where the host can play this song from, or null. */
   playable(song: Song): Playable | null {
     const local = this.localFile(song);
-    if (local) return { type: 'file', url: `/media/songs/${encodeURIComponent(path.relative(this.dir, local))}`, duration: null };
+    if (local)
+      return {
+        type: 'file',
+        url: `/media/songs/${encodeURIComponent(path.relative(this.dir, local))}`,
+        duration: null,
+      };
     const e = this.entry(song);
     const fileOk = e?.file && fs.existsSync(path.join(this.dir, e.file));
     const id = e?.videoId || youtubeId(song.source);
-    if (this.mode !== 'stream' && fileOk && e?.file) return { type: 'file', url: `/media/songs/${encodeURIComponent(e.file)}`, duration: e.duration || null };
-    if (this.mode !== 'download' && id) return { type: 'youtube', videoId: id, duration: e?.duration || null };
+    if (this.mode !== 'stream' && fileOk && e?.file)
+      return {
+        type: 'file',
+        url: `/media/songs/${encodeURIComponent(e.file)}`,
+        duration: e.duration || null,
+      };
+    if (this.mode !== 'download' && id)
+      return { type: 'youtube', videoId: id, duration: e?.duration || null };
     return null;
   }
 
@@ -298,7 +349,7 @@ export class MusicLibrary {
       if (this.queued.has(s.key) || this.localFile(s)) continue;
       const st = this.status(s);
       const e = this.entry(s);
-      if (this.mode === 'stream' ? (e?.videoId || youtubeId(s.source)) : st === 'ready') continue;
+      if (this.mode === 'stream' ? e?.videoId || youtubeId(s.source) : st === 'ready') continue;
       if (st === 'error' && (e?.attempts ?? 0) >= 2) continue;
       this.queued.add(s.key);
       this.queue.push(s);
@@ -338,9 +389,26 @@ export class MusicLibrary {
     e.attempts = (e.attempts || 0) + 1;
     if (this.mode === 'stream') {
       e.status = 'resolving';
-      const r = await run(this.config.ytdlp, [...this.baseArgs(), '--skip-download', '--print', '%(id)s\t%(duration)s\t%(title)s', this.target(song)], 90_000);
+      const r = await run(
+        this.config.ytdlp,
+        [
+          ...this.baseArgs(),
+          '--skip-download',
+          '--print',
+          '%(id)s\t%(duration)s\t%(title)s',
+          this.target(song),
+        ],
+        90_000,
+      );
       const [id, dur, ytTitle] = (r.stdout.trim().split('\n').pop() || '').split('\t');
-      if (r.ok && /^[\w-]{11}$/.test(id)) Object.assign(e, { videoId: id, duration: Number(dur) || null, ytTitle, status: 'resolved', error: null });
+      if (r.ok && /^[\w-]{11}$/.test(id))
+        Object.assign(e, {
+          videoId: id,
+          duration: Number(dur) || null,
+          ytTitle,
+          status: 'resolved',
+          error: null,
+        });
       else Object.assign(e, { status: 'error', error: this.errorText(r) });
       return;
     }
@@ -350,17 +418,30 @@ export class MusicLibrary {
     const r = await run(this.config.ytdlp, [
       ...this.baseArgs(),
       '--no-simulate',
-      '-f', 'bestaudio[ext=m4a]/bestaudio[ext=webm]/bestaudio/best',
-      '--max-filesize', '60M',
-      '--match-filter', 'duration < 1500',
-      '-o', out,
-      '--print', 'after_move:%(id)s\t%(duration)s\t%(title)s\t%(filepath)s',
+      '-f',
+      'bestaudio[ext=m4a]/bestaudio[ext=webm]/bestaudio/best',
+      '--max-filesize',
+      '60M',
+      '--match-filter',
+      'duration < 1500',
+      '-o',
+      out,
+      '--print',
+      'after_move:%(id)s\t%(duration)s\t%(title)s\t%(filepath)s',
       this.target(song),
     ]);
     const line = r.stdout.trim().split('\n').pop() || '';
     const [id, dur, ytTitle, filepath] = line.split('\t');
     if (r.ok && filepath && fs.existsSync(filepath)) {
-      Object.assign(e, { videoId: id, duration: Number(dur) || null, ytTitle, file: path.basename(filepath), status: 'ready', error: null, at: Date.now() });
+      Object.assign(e, {
+        videoId: id,
+        duration: Number(dur) || null,
+        ytTitle,
+        file: path.basename(filepath),
+        status: 'ready',
+        error: null,
+        at: Date.now(),
+      });
       console.log(`[music] ✓ ${song.artist} – ${song.title} (${ytTitle})`);
     } else {
       // remember the id anyway so 'auto' mode can stream
@@ -371,7 +452,10 @@ export class MusicLibrary {
   }
 
   errorText(r: RunResult): string {
-    const lines = `${r.stderr}\n${r.err?.killed ? 'Zeitüberschreitung' : ''}`.trim().split('\n').filter((l) => /error|zeit/i.test(l));
+    const lines = `${r.stderr}\n${r.err?.killed ? 'Zeitüberschreitung' : ''}`
+      .trim()
+      .split('\n')
+      .filter((l) => /error|zeit/i.test(l));
     return (lines.pop() || r.stderr.trim().split('\n').pop() || 'unbekannter Fehler').slice(0, 300);
   }
 
@@ -386,7 +470,8 @@ export class MusicLibrary {
       return false;
     }
     const file = path.resolve(this.dir, rel);
-    if (!file.startsWith(this.dir + path.sep) || !AUDIO_EXT.test(file) || !fs.existsSync(file)) return false;
+    if (!file.startsWith(this.dir + path.sep) || !AUDIO_EXT.test(file) || !fs.existsSync(file))
+      return false;
     sendAudio(req, res, file);
     return true;
   }
@@ -408,10 +493,21 @@ export function sendAudio(req: IncomingMessage, res: ServerResponse, file: strin
         res.end();
         return;
       }
-      res.writeHead(206, { 'Content-Type': type, 'Content-Length': end - start + 1, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
+      res.writeHead(206, {
+        'Content-Type': type,
+        'Content-Length': end - start + 1,
+        'Content-Range': `bytes ${start}-${end}/${size}`,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'no-cache',
+      });
       fs.createReadStream(file, { start, end }).pipe(res);
     } else {
-      res.writeHead(200, { 'Content-Type': type, 'Content-Length': size, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' });
+      res.writeHead(200, {
+        'Content-Type': type,
+        'Content-Length': size,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'no-cache',
+      });
       fs.createReadStream(file).pipe(res);
     }
   }

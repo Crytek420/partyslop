@@ -7,7 +7,12 @@
  * not at all, rap only needs a voice). 9 000 points for the notes, 1 000 for well sung lines.
  */
 import { pitchDistance } from '../../../shared/pitch.ts';
-import type { KaraokeDifficulty, KLine, LineRating, PitchFrames } from '../../../shared/games/karaoke.ts';
+import type {
+  KaraokeDifficulty,
+  KLine,
+  LineRating,
+  PitchFrames,
+} from '../../../shared/games/karaoke.ts';
 
 export const TOLERANCE: Record<KaraokeDifficulty, number> = { easy: 1.6, medium: 1.0, hard: 0.6 };
 export const MAX_SCORE = 10_000;
@@ -61,7 +66,13 @@ function noteHit(note: KLine['n'][number], f: PitchFrames, tol: number, offset: 
 const weight = (k: string, d: number) => (k === 'f' ? 0 : k === 'g' || k === 'R' ? 2 * d : d);
 
 /** Scores a singer's frames against their lines; `until`: only lines that ended before (live). */
-export function scoreTrack(lines: KLine[], f: PitchFrames, tol: number, offset = 0, until = Infinity): TrackScore {
+export function scoreTrack(
+  lines: KLine[],
+  f: PitchFrames,
+  tol: number,
+  offset = 0,
+  until = Infinity,
+): TrackScore {
   let total = 0;
   let sum = 0;
   const perLine: (number | null)[] = [];
@@ -121,7 +132,10 @@ export function rateLine(frac: number): LineRating {
  * Duet pairs for each round (circle method): partners change every round; with an odd number of
  * players one sits out per round (the jury chair) and over the rounds everyone sits out once.
  */
-export function duetRounds(pids: string[], rounds: number): { pairs: [string, string][]; sitOut: string | null }[] {
+export function duetRounds(
+  pids: string[],
+  rounds: number,
+): { pairs: [string, string][]; sitOut: string | null }[] {
   const list: (string | null)[] = [...pids];
   if (list.length % 2) list.push(null);
   const m = list.length;

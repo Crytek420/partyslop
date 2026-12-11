@@ -1,11 +1,32 @@
 // UI icons, part 2: games (reactions, items, status), wardrobe slots and the arcade.
-import { draw, paste, disk, face, eyes, layer, seg, ring, rect, put, at, ellipse, vline, hline } from './kit.ts';
+import {
+  draw,
+  paste,
+  disk,
+  face,
+  eyes,
+  layer,
+  seg,
+  ring,
+  rect,
+  put,
+  at,
+  ellipse,
+  vline,
+  hline,
+} from './kit.ts';
 
 const ROWS = (...rows: string[]) => rows;
 
 export const PLAY: Record<string, string[]> = {
-  'dot-on': draw((g) => { disk(g, 8, 8, 5, 'g', 'G'); rect(g, 5, 5, 2, 1, 'w'); put(g, 5, 6, 'w'); }),
-  'dot-off': draw((g) => { disk(g, 8, 8, 5, 'w', 'm'); }),
+  'dot-on': draw((g) => {
+    disk(g, 8, 8, 5, 'g', 'G');
+    rect(g, 5, 5, 2, 1, 'w');
+    put(g, 5, 6, 'w');
+  }),
+  'dot-off': draw((g) => {
+    disk(g, 8, 8, 5, 'w', 'm');
+  }),
 
   flag: ROWS(
     '................',
@@ -27,12 +48,20 @@ export const PLAY: Record<string, string[]> = {
   ),
 
   bug: draw((g) => {
-    put(g, 5, 1, 'D'); put(g, 10, 1, 'D');
+    put(g, 5, 1, 'D');
+    put(g, 10, 1, 'D');
     disk(g, 8, 4, 2.6, 'D');
     layer(g, (t) => {
       disk(t, 8, 9.5, 5.3, 'r', 'R');
-      vline(t, 7, 5, 14, 'k'); vline(t, 8, 5, 14, 'k');
-      for (const [x, y] of [[4, 8], [11, 8], [5, 11], [10, 11]]) rect(t, x, y, 1, 1, 'k');
+      vline(t, 7, 5, 14, 'k');
+      vline(t, 8, 5, 14, 'k');
+      for (const [x, y] of [
+        [4, 8],
+        [11, 8],
+        [5, 11],
+        [10, 11],
+      ])
+        rect(t, x, y, 1, 1, 'k');
       put(t, 4, 6, 'w');
     });
   }),
@@ -40,7 +69,14 @@ export const PLAY: Record<string, string[]> = {
   memo: draw((g) => {
     rect(g, 2, 1, 10, 14, 'w');
     rect(g, 2, 14, 10, 1, 'm');
-    for (const [y, w] of [[3, 7], [5, 6], [7, 7], [9, 5], [11, 6]]) hline(g, 3, 3 + w - 1, y, 'M');
+    for (const [y, w] of [
+      [3, 7],
+      [5, 6],
+      [7, 7],
+      [9, 5],
+      [11, 6],
+    ])
+      hline(g, 3, 3 + w - 1, y, 'M');
     layer(g, (t) => {
       seg(t, 14, 2, 8, 8, 1.6, (x, y, tt) => (tt < 0.15 ? 'p' : tt > 0.85 ? 's' : 'y'));
       put(t, 7, 9, 'k');
@@ -49,14 +85,11 @@ export const PLAY: Record<string, string[]> = {
 
   octopus: draw((g) => {
     ellipse(g, 8, 6.5, 5.5, 4.8, 'p');
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (at(g, x, y) === 'p' && x + y > 15) put(g, x, y, 'P');
-    paste(g, 1, 10, [
-      '.pppppppppppp.',
-      'pp.pp.pp.pp.pp',
-      'p..p..pp..p..p',
-      '.pp..p....p.pp',
-    ]);
-    rect(g, 5, 6, 1, 2, 'k'); rect(g, 10, 6, 1, 2, 'k');
+    for (let y = 0; y < 16; y++)
+      for (let x = 0; x < 16; x++) if (at(g, x, y) === 'p' && x + y > 15) put(g, x, y, 'P');
+    paste(g, 1, 10, ['.pppppppppppp.', 'pp.pp.pp.pp.pp', 'p..p..pp..p..p', '.pp..p....p.pp']);
+    rect(g, 5, 6, 1, 2, 'k');
+    rect(g, 10, 6, 1, 2, 'k');
     put(g, 4, 3, 'w');
   }),
 
@@ -80,14 +113,15 @@ export const PLAY: Record<string, string[]> = {
   ),
 
   crayon: draw((g) => {
-    for (let y = 0; y < 16; y++) for (let x = 2; x <= 13; x++) {
-      const d = x + y - 15;
-      if (x === 2 && d !== 0) continue;
-      if (Math.abs(d) > 1) continue;
-      if (x <= 4) put(g, x, y, d > 0 ? 'P' : 'p');
-      else if (x >= 7 && x <= 10) put(g, x, y, d > 0 ? 'm' : 'w');
-      else put(g, x, y, d > 0 ? 'P' : 'p');
-    }
+    for (let y = 0; y < 16; y++)
+      for (let x = 2; x <= 13; x++) {
+        const d = x + y - 15;
+        if (x === 2 && d !== 0) continue;
+        if (Math.abs(d) > 1) continue;
+        if (x <= 4) put(g, x, y, d > 0 ? 'P' : 'p');
+        else if (x >= 7 && x <= 10) put(g, x, y, d > 0 ? 'm' : 'w');
+        else put(g, x, y, d > 0 ? 'P' : 'p');
+      }
   }),
 
   gift: ROWS(
@@ -169,12 +203,14 @@ export const PLAY: Record<string, string[]> = {
   forbidden: draw((g) => {
     ring(g, 8, 8, 6.5, 2, 'r');
     seg(g, 3.5, 3.5, 11.5, 11.5, 1.8, 'r');
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (at(g, x, y) === 'r' && x + y > 17) put(g, x, y, 'R');
+    for (let y = 0; y < 16; y++)
+      for (let x = 0; x < 16; x++) if (at(g, x, y) === 'r' && x + y > 17) put(g, x, y, 'R');
   }),
 
   bulb: draw((g) => {
     disk(g, 8, 6, 4.6, 'y', 'Y');
-    put(g, 6, 4, 'w'); put(g, 5, 5, 'w');
+    put(g, 6, 4, 'w');
+    put(g, 5, 5, 'w');
     rect(g, 6, 10, 4, 1, 'Y');
     rect(g, 6, 11, 4, 1, 'm');
     rect(g, 6, 12, 4, 1, 'M');
@@ -217,7 +253,9 @@ export const PLAY: Record<string, string[]> = {
     ]);
     layer(g, (t) => {
       disk(t, 11, 10.5, 3.6, 'b', 'B');
-      put(t, 10, 9, 'k'); put(t, 12, 9, 'k'); put(t, 11, 11, 'k');
+      put(t, 10, 9, 'k');
+      put(t, 12, 9, 'k');
+      put(t, 11, 11, 'k');
     });
   }),
 
@@ -243,7 +281,8 @@ export const PLAY: Record<string, string[]> = {
   shush: draw((g) => {
     disk(g, 8, 7.5, 6, 'y', 'Y');
     eyes(g, 5);
-    hline(g, 5, 6, 10, 'k'); hline(g, 9, 10, 10, 'k');
+    hline(g, 5, 6, 10, 'k');
+    hline(g, 9, 10, 10, 'k');
     layer(g, (t) => {
       rect(t, 7, 8, 2, 5, 's');
       rect(t, 6, 12, 4, 3, 's');
@@ -278,7 +317,11 @@ export const PLAY: Record<string, string[]> = {
     disk(g, 7.5, 8.5, 1.4, 'w');
     layer(g, (t) => {
       seg(t, 7, 8, 12, 3, 1, 'd');
-      put(t, 13, 1, 'c'); put(t, 13, 2, 'c'); put(t, 14, 2, 'c'); put(t, 12, 1, 'c'); put(t, 14, 3, 'c');
+      put(t, 13, 1, 'c');
+      put(t, 13, 2, 'c');
+      put(t, 14, 2, 'c');
+      put(t, 12, 1, 'c');
+      put(t, 14, 3, 'c');
     });
   }),
 
@@ -347,7 +390,8 @@ export const PLAY: Record<string, string[]> = {
     put(g, 2, 13, 'k');
     layer(g, (t) => {
       ellipse(t, 10, 6.5, 4.2, 3.6, 's');
-      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (at(t, x, y) === 's' && x + y > 18) put(t, x, y, 'S');
+      for (let y = 0; y < 16; y++)
+        for (let x = 0; x < 16; x++) if (at(t, x, y) === 's' && x + y > 18) put(t, x, y, 'S');
       hline(t, 8, 12, 4, 'S');
     });
   }),
@@ -373,7 +417,8 @@ export const PLAY: Record<string, string[]> = {
 
   tomato: draw((g) => {
     disk(g, 8, 9, 5.8, 'r', 'R');
-    put(g, 5, 7, 'w'); put(g, 5, 8, 'w');
+    put(g, 5, 7, 'w');
+    put(g, 5, 8, 'w');
     paste(g, 5, 2, ['...g..', '.gggg.', 'gg..gg']);
   }),
 
@@ -438,14 +483,16 @@ export const PLAY: Record<string, string[]> = {
     seg(g, 10, 10, 13, 13, 2.2, 'n');
     ring(g, 6.5, 6.5, 5, 1.4, 'm');
     ellipse(g, 6.5, 6.5, 3.6, 3.6, 'l');
-    put(g, 4, 5, 'w'); put(g, 5, 4, 'w');
+    put(g, 4, 5, 'w');
+    put(g, 5, 4, 'w');
   }),
 
   coin: draw((g) => {
     disk(g, 8, 8, 6.5, 'y', 'Y');
     ring(g, 8, 8, 4.6, 1, 'Y');
     rect(g, 7, 5, 2, 6, 'Y');
-    put(g, 4, 4, 'w'); put(g, 3, 5, 'w');
+    put(g, 4, 4, 'w');
+    put(g, 3, 5, 'w');
   }),
 
   ghost: ROWS(
@@ -507,10 +554,20 @@ export const PLAY: Record<string, string[]> = {
 
   bomb: draw((g) => {
     disk(g, 7, 9.5, 5, 'd', 'D');
-    put(g, 4, 7, 'M'); put(g, 5, 6, 'M'); put(g, 4, 8, 'M');
+    put(g, 4, 7, 'M');
+    put(g, 5, 6, 'M');
+    put(g, 4, 8, 'M');
     rect(g, 8, 3, 3, 2, 'M');
-    put(g, 11, 2, 'n'); put(g, 12, 1, 'n');
-    for (const [x, y] of [[13, 0], [14, 1], [13, 1], [12, 0], [14, 0]]) put(g, x, y, '^');
+    put(g, 11, 2, 'n');
+    put(g, 12, 1, 'n');
+    for (const [x, y] of [
+      [13, 0],
+      [14, 1],
+      [13, 1],
+      [12, 0],
+      [14, 0],
+    ])
+      put(g, x, y, '^');
   }),
 
   // ---------------------------------------------------------------- wardrobe slots
@@ -669,12 +726,13 @@ export const PLAY: Record<string, string[]> = {
   // ---------------------------------------------------------------- arcade
   basketball: draw((g) => {
     disk(g, 8, 8, 6.5, 'o', 'O');
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-      if (at(g, x, y) === '.') continue;
-      const l = Math.abs(Math.hypot(x + 0.5 + 1.5, y + 0.5 - 8) - 7) < 0.55;
-      const r = Math.abs(Math.hypot(x + 0.5 - 17.5, y + 0.5 - 8) - 7) < 0.55;
-      if (x === 7 || y === 7 || l || r) put(g, x, y, 'N');
-    }
+    for (let y = 0; y < 16; y++)
+      for (let x = 0; x < 16; x++) {
+        if (at(g, x, y) === '.') continue;
+        const l = Math.abs(Math.hypot(x + 0.5 + 1.5, y + 0.5 - 8) - 7) < 0.55;
+        const r = Math.abs(Math.hypot(x + 0.5 - 17.5, y + 0.5 - 8) - 7) < 0.55;
+        if (x === 7 || y === 7 || l || r) put(g, x, y, 'N');
+      }
   }),
 
   frog: ROWS(

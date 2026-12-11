@@ -8,11 +8,11 @@ engine**. It has no contract and no screens of its own.
 
 ## Files
 
-| File | |
-|------|-|
-| [`server/games/price/index.ts`](../../../server/games/price/index.ts) | `VARIANT` + the `GameDef` (~50 lines) |
-| [`server/games/price/i18n/de.json`](../../../server/games/price/i18n/de.json) | name, texts, achievements |
-| [`client/games/price/`](../../../client/games/price/) | `host.ts` / `player.ts` re-export the quiz screens |
+| File                                                                          |                                                    |
+| ----------------------------------------------------------------------------- | -------------------------------------------------- |
+| [`server/games/price/index.ts`](../../../server/games/price/index.ts)         | `VARIANT` + the `GameDef` (~50 lines)              |
+| [`server/games/price/i18n/de.json`](../../../server/games/price/i18n/de.json) | name, texts, achievements                          |
+| [`client/games/price/`](../../../client/games/price/)                         | `host.ts` / `player.ts` re-export the quiz screens |
 
 ## How it reuses the quiz
 

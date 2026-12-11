@@ -3,7 +3,13 @@ import { shuffledDeck, suitOf } from '../../cards.ts';
 import { shuffle } from '../../util.ts';
 import { DurakEngine, type MoveResult } from './engine.ts';
 import type { GameDef } from '../../types.ts';
-import type { DurakEvent, DurakSeat, DurakSettings, DurakTable, DurakTypes } from '../../../shared/games/durak.ts';
+import type {
+  DurakEvent,
+  DurakSeat,
+  DurakSettings,
+  DurakTable,
+  DurakTypes,
+} from '../../../shared/games/durak.ts';
 
 const INTRO_MS = 14_000;
 const CLOSE_MS = 1_400;
@@ -23,15 +29,29 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
   constructor(ctx: Durak['ctx'], s: DurakSettings) {
     super(ctx, s);
     this.seats = shuffle(ctx.participants());
-    this.g = new DurakEngine(this.seats, { deck: shuffledDeck({ minRank: 6 }), cheating: s.cheating, schieben: !!s.schieben });
+    this.g = new DurakEngine(this.seats, {
+      deck: shuffledDeck({ minRank: 6 }),
+      cheating: s.cheating,
+      schieben: !!s.schieben,
+    });
     this.stats = new Map(this.seats.map((p) => [p, { away: 0, caught: 0, beatenInBout: 0 }]));
   }
 
   override start() {
     this.phase = 'intro';
-    const info = { cheating: this.s.cheating, schieben: !!this.s.schieben, trumpCard: this.g.trumpCard, players: this.seats.length };
+    const info = {
+      cheating: this.s.cheating,
+      schieben: !!this.s.schieben,
+      trumpCard: this.g.trumpCard,
+      players: this.seats.length,
+    };
     this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, ...info });
-    this.ctx.allPlayers((pid) => ({ screen: 'intro', key: 'intro', ...info, hand: this.g.sorted(pid) }));
+    this.ctx.allPlayers((pid) => ({
+      screen: 'intro',
+      key: 'intro',
+      ...info,
+      hand: this.g.sorted(pid),
+    }));
     this.after(INTRO_MS, () => {
       this.phase = 'play';
       this.ctx.hostEvent({ e: 'bout', attacker: this.g.attacker, defender: this.g.defender });
@@ -106,7 +126,12 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
         ctx.stat(c.pid, 'cheats');
         if (st.away === 3) ctx.unlock(c.pid, 'card_shark');
       }
-    } else if (ev.e === 'out' && this.g.out.length === 1 && this.seats.length >= 3 && ev.pids.length === 1) {
+    } else if (
+      ev.e === 'out' &&
+      this.g.out.length === 1 &&
+      this.seats.length >= 3 &&
+      ev.pids.length === 1
+    ) {
       ctx.unlock(ev.pids[0], 'first_out');
     }
   }
@@ -114,12 +139,38 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
   /** The AI moderator: cheats, big pickups, players who are out. */
   modEvent(ev: DurakEvent) {
     const stale = () => this.phase !== 'play';
-    const say = (kind: string, what: string, weight: number) => this.ctx.moderate({ kind, what, weight, stale });
-    if (ev.e === 'caught') say('caught', `${this.pname(ev.by)} hat ${this.pname(ev.pid)} beim Schummeln erwischt – Strafkarten!`, 0.8);
-    else if (ev.e === 'got_away') say('cheat', `${ev.cheats.map((c) => this.pname(c.pid)).join(' und ')} hat geschummelt und ist damit durchgekommen.`, 0.5);
-    else if (ev.e === 'transfer' && this.g.table.length >= 3) say('transfer', `${this.pname(ev.pid)} schiebt ${this.g.table.length} Karten weiter an ${this.pname(ev.to)}.`, 0.4);
-    else if (ev.e === 'took' && ev.n >= 4) say('took', `${this.pname(ev.pid)} konnte nicht abwehren und muss ${ev.n} Karten aufnehmen.`, 0.45);
-    else if (ev.e === 'out') say('out', `${ev.pids.map((p) => this.pname(p)).join(' und ')} ${ev.pids.length > 1 ? 'haben' : 'hat'} keine Karten mehr und ${ev.pids.length > 1 ? 'sind' : 'ist'} raus – in Sicherheit.`, 0.5);
+    const say = (kind: string, what: string, weight: number) =>
+      this.ctx.moderate({ kind, what, weight, stale });
+    if (ev.e === 'caught')
+      say(
+        'caught',
+        `${this.pname(ev.by)} hat ${this.pname(ev.pid)} beim Schummeln erwischt – Strafkarten!`,
+        0.8,
+      );
+    else if (ev.e === 'got_away')
+      say(
+        'cheat',
+        `${ev.cheats.map((c) => this.pname(c.pid)).join(' und ')} hat geschummelt und ist damit durchgekommen.`,
+        0.5,
+      );
+    else if (ev.e === 'transfer' && this.g.table.length >= 3)
+      say(
+        'transfer',
+        `${this.pname(ev.pid)} schiebt ${this.g.table.length} Karten weiter an ${this.pname(ev.to)}.`,
+        0.4,
+      );
+    else if (ev.e === 'took' && ev.n >= 4)
+      say(
+        'took',
+        `${this.pname(ev.pid)} konnte nicht abwehren und muss ${ev.n} Karten aufnehmen.`,
+        0.45,
+      );
+    else if (ev.e === 'out')
+      say(
+        'out',
+        `${ev.pids.map((p) => this.pname(p)).join(' und ')} ${ev.pids.length > 1 ? 'haben' : 'hat'} keine Karten mehr und ${ev.pids.length > 1 ? 'sind' : 'ist'} raus – in Sicherheit.`,
+        0.5,
+      );
   }
 
   // ------------------------------------------------------------------ views
@@ -132,7 +183,7 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
       n: g.hand(pid).length,
       role: pid === g.attacker ? 'attacker' : pid === g.defender ? 'defender' : null,
       passed: g.passed.has(pid),
-      out: g.isOut(pid) ? rank.get(pid) ?? null : null,
+      out: g.isOut(pid) ? (rank.get(pid) ?? null) : null,
       online: this.ctx.isOnline(pid),
     }));
   }
@@ -186,13 +237,26 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
     const g = this.g;
     let r: MoveResult;
     switch (msg.a) {
-      case 'attack': r = g.attack(pid, Array.isArray(msg.cards) ? msg.cards.map(String).slice(0, 6) : []); break;
-      case 'defend': r = g.defend(pid, Number(msg.i), String(msg.card)); break;
-      case 'transfer': r = g.transfer(pid, String(msg.card)); break;
-      case 'take': r = g.take(pid); break;
-      case 'pass': r = g.pass(pid); break;
-      case 'accuse': r = g.accuse(pid); break;
-      default: return;
+      case 'attack':
+        r = g.attack(pid, Array.isArray(msg.cards) ? msg.cards.map(String).slice(0, 6) : []);
+        break;
+      case 'defend':
+        r = g.defend(pid, Number(msg.i), String(msg.card));
+        break;
+      case 'transfer':
+        r = g.transfer(pid, String(msg.card));
+        break;
+      case 'take':
+        r = g.take(pid);
+        break;
+      case 'pass':
+        r = g.pass(pid);
+        break;
+      case 'accuse':
+        r = g.accuse(pid);
+        break;
+      default:
+        return;
     }
     if (this.apply(pid, r)) this.step();
   }
@@ -217,7 +281,13 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
     }
     const ranking = g.ranking();
     const n = this.seats.length;
-    const view: DurakTypes['host'] & { screen: 'end' } = { screen: 'end', key: 'end', durak: g.durak, ranking, hand: g.durak ? g.sorted(g.durak) : [] };
+    const view: DurakTypes['host'] & { screen: 'end' } = {
+      screen: 'end',
+      key: 'end',
+      durak: g.durak,
+      ranking,
+      hand: g.durak ? g.sorted(g.durak) : [],
+    };
     if (g.durak) {
       ctx.moderate({
         kind: 'durak',
@@ -228,13 +298,20 @@ class Durak extends RoundGame<DurakTypes, DurakSettings> {
     }
     ctx.host(view);
     ctx.allPlayers(() => view);
-    this.after(END_MS, () => ctx.finish(ranking.map((r) => ({
-      id: r.pid,
-      rank: r.rank,
-      score: n - r.rank,
-      label: r.pid === g.durak ? ctx.t('durak.label.durak') : ctx.t('durak.label.out', { n: r.rank }),
-      ...(r.pid === g.durak ? { hat: 'clown' as const } : {}),
-    }))));
+    this.after(END_MS, () =>
+      ctx.finish(
+        ranking.map((r) => ({
+          id: r.pid,
+          rank: r.rank,
+          score: n - r.rank,
+          label:
+            r.pid === g.durak
+              ? ctx.t('durak.label.durak')
+              : ctx.t('durak.label.out', { n: r.rank }),
+          ...(r.pid === g.durak ? { hat: 'clown' as const } : {}),
+        })),
+      ),
+    );
   }
 }
 
@@ -242,7 +319,11 @@ const durak: GameDef<DurakSettings, DurakTypes> = {
   id: 'durak',
   order: 100,
   demo: { cheating: true, schieben: true, actionTime: 10 },
-  moderator: { talk: 0.25, about: 'Dummkopf (Durak): Russisches Kartenspiel – wer zum Schluss noch Karten auf der Hand hat, ist der Dummkopf.' },
+  moderator: {
+    talk: 0.25,
+    about:
+      'Dummkopf (Durak): Russisches Kartenspiel – wer zum Schluss noch Karten auf der Hand hat, ist der Dummkopf.',
+  },
   icon: '🤡',
   minPlayers: 2,
   maxPlayers: 6,
@@ -268,4 +349,3 @@ const durak: GameDef<DurakSettings, DurakTypes> = {
   },
 };
 export default durak;
-

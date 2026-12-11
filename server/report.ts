@@ -29,27 +29,41 @@ const TEMPLATES: Record<ReportKind, { tag: string; label: string; ask: string[] 
   ui: {
     tag: 'Darstellung',
     label: 'darstellung',
-    ask: ['### Was sieht falsch aus?', '<!-- z. B. Text abgeschnitten, Knopf verdeckt, falsche Farbe … Ein Screenshot hilft sehr. -->'],
+    ask: [
+      '### Was sieht falsch aus?',
+      '<!-- z. B. Text abgeschnitten, Knopf verdeckt, falsche Farbe … Ein Screenshot hilft sehr. -->',
+    ],
   },
   bug: {
     tag: 'Fehler',
     label: 'fehler',
     ask: [
-      '### Was ist passiert?', '<!-- Was hast du gemacht, was ist dann passiert? -->', '',
-      '### Was hätte passieren sollen?', '',
+      '### Was ist passiert?',
+      '<!-- Was hast du gemacht, was ist dann passiert? -->',
+      '',
+      '### Was hätte passieren sollen?',
+      '',
     ],
   },
   content: {
     tag: 'Inhalt',
     label: 'inhalt',
-    ask: ['### Was ist falsch?', '<!-- z. B. Antwort falsch, Frage verrät die Lösung, Tippfehler, veraltet … -->'],
+    ask: [
+      '### Was ist falsch?',
+      '<!-- z. B. Antwort falsch, Frage verrät die Lösung, Tippfehler, veraltet … -->',
+    ],
   },
 };
 
 const MAX_FIELD = 600;
 const clip = (s: string) => (s.length > MAX_FIELD ? `${s.slice(0, MAX_FIELD)}…` : s);
 /** Keeps game content and device info from breaking the markdown of the issue. */
-const md = (s: unknown) => clip(String(s ?? '').replace(/\s+/g, ' ').trim()).replace(/([*_`<>#|\\])/g, '\\$1');
+const md = (s: unknown) =>
+  clip(
+    String(s ?? '')
+      .replace(/\s+/g, ' ')
+      .trim(),
+  ).replace(/([*_`<>#|\\])/g, '\\$1');
 
 /**
  * URL of a prefilled GitHub issue (repo = https://github.com/<owner>/<repo>). `where` is the
@@ -67,6 +81,8 @@ export function issueUrl(repo: string, kind: ReportKind, where: string, r: Conte
     ...tpl.ask,
     '',
     '',
-  ].filter((l) => l !== null).join('\n');
+  ]
+    .filter((l) => l !== null)
+    .join('\n');
   return `${repo}/issues/new?${new URLSearchParams({ title, body, labels: tpl.label })}`;
 }

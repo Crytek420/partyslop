@@ -44,7 +44,24 @@ export class Highway {
   tol: number;
 
   /** parts: lines per part; lanes: which parts get a lane (top to bottom) */
-  constructor(parts: KLine[][], { lanes = [0], colors = ['#3ee8d0', '#ff5fa2'], past = 1600, ahead = 4200, tol = 1, cls = 'kh-canvas' }: { lanes?: number[]; colors?: string[]; past?: number; ahead?: number; tol?: number; cls?: string } = {}) {
+  constructor(
+    parts: KLine[][],
+    {
+      lanes = [0],
+      colors = ['#3ee8d0', '#ff5fa2'],
+      past = 1600,
+      ahead = 4200,
+      tol = 1,
+      cls = 'kh-canvas',
+    }: {
+      lanes?: number[];
+      colors?: string[];
+      past?: number;
+      ahead?: number;
+      tol?: number;
+      cls?: string;
+    } = {},
+  ) {
     this.canvas = h(`canvas.${cls}`);
     this.g = this.canvas.getContext('2d')!;
     this.colors = colors;
@@ -90,7 +107,8 @@ export class Highway {
       const color = this.colors[lane.part] || this.colors[0];
       // lane background lines (every 2 semitones)
       g.fillStyle = 'rgba(255,255,255,0.05)';
-      for (let p = Math.ceil(lane.lo); p <= lane.hi; p += 2) g.fillRect(0, Math.round(y(p)), W, Math.max(1, dpr));
+      for (let p = Math.ceil(lane.lo); p <= lane.hi; p += 2)
+        g.fillRect(0, Math.round(y(p)), W, Math.max(1, dpr));
       // notes
       const from = noteIndex(lane.notes, now - this.past);
       for (let i = from; i < lane.notes.length; i++) {
@@ -137,9 +155,14 @@ export class Highway {
           if (!m) continue;
           const ni = noteIndex(lane.notes, t);
           const note = lane.notes[ni] && lane.notes[ni].t <= t ? lane.notes[ni] : null;
-          const ref = note ? note.p : (lane.notes[Math.min(ni, lane.notes.length - 1)]?.p ?? (lane.lo + lane.hi) / 2);
+          const ref = note
+            ? note.p
+            : (lane.notes[Math.min(ni, lane.notes.length - 1)]?.p ?? (lane.lo + lane.hi) / 2);
           const p = foldToOctave(m, ref);
-          const hit = note && note.k !== 'f' && (note.k === 'r' || note.k === 'R' || pitchDistance(m, note.p) <= this.tol);
+          const hit =
+            note &&
+            note.k !== 'f' &&
+            (note.k === 'r' || note.k === 'R' || pitchDistance(m, note.p) <= this.tol);
           g.fillStyle = tr.color;
           g.globalAlpha = hit ? 1 : 0.45;
           const s = hit ? noteH * 0.7 : noteH * 0.4;

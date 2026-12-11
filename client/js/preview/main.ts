@@ -2,7 +2,16 @@ import { h, clear } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { serverNow } from '../common/ws.js';
 import { audio } from '../common/audio.js';
-import { avatarEl, faceEl, emojiImg, rawEmojiImg, iconText, gameIcon, crownEl, chipStack } from '../common/pixel.js';
+import {
+  avatarEl,
+  faceEl,
+  emojiImg,
+  rawEmojiImg,
+  iconText,
+  gameIcon,
+  crownEl,
+  chipStack,
+} from '../common/pixel.js';
 import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
 import { fakePlayers, type Fixture, type Fixtures, type PreviewCtx } from './fixture.js';
 import type { RoomPlayer } from '/shared/protocol.js';
@@ -32,13 +41,18 @@ declare global {
   interface Window {
     __previewErrors: string[];
     /** index mode: game → fixture ids with their default and allowed player counts */
-    __previewGames?: Record<string, { id: string; title: string; players: number; min: number; max: number }[]>;
+    __previewGames?: Record<
+      string,
+      { id: string; title: string; players: number; min: number; max: number }[]
+    >;
   }
 }
 
 window.__previewErrors = [];
 window.addEventListener('error', (e) => window.__previewErrors.push(String(e.message)));
-window.addEventListener('unhandledrejection', (e) => window.__previewErrors.push(String(e.reason?.stack || e.reason)));
+window.addEventListener('unhandledrejection', (e) =>
+  window.__previewErrors.push(String(e.reason?.stack || e.reason)),
+);
 
 await loadI18n();
 
@@ -68,21 +82,48 @@ const api: HostApi = {
   chipStack,
 };
 
-const loadFixtures = async (id: string): Promise<Fixtures<any>> => (await import(`/games/${id}/fixtures.js`)).fixtures;
-const range = (f: Fixture<unknown>) => ({ players: f.players ?? 4, min: f.min ?? 1, max: f.max ?? 8 });
+const loadFixtures = async (id: string): Promise<Fixtures<any>> =>
+  (await import(`/games/${id}/fixtures.js`)).fixtures;
+const range = (f: Fixture<unknown>) => ({
+  players: f.players ?? 4,
+  min: f.min ?? 1,
+  max: f.max ?? 8,
+});
 
 async function index() {
   const games: NonNullable<Window['__previewGames']> = {};
-  const screen = h('div.screen.preview-index', h('h1', 'TV preview'),
-    h('div.muted', 'Sample data instead of a running game. Add fixtures in client/games/<id>/fixtures.ts.'));
+  const screen = h(
+    'div.screen.preview-index',
+    h('h1', 'TV preview'),
+    h(
+      'div.muted',
+      'Sample data instead of a running game. Add fixtures in client/games/<id>/fixtures.ts.',
+    ),
+  );
   for (const id of await previewGames()) {
     const fx = await loadFixtures(id);
     games[id] = Object.entries(fx).map(([fid, f]) => ({ id: fid, title: f.title, ...range(f) }));
-    screen.append(h('h2', t(`${id}.name`)), h('ul', games[id].map((f) => {
-      const url = (n?: number) => `?game=${id}&fixture=${f.id}${n ? `&players=${n}` : ''}`;
-      const counts = [...new Set([f.min, 3, 6, f.max])].filter((n) => n >= f.min && n <= f.max && n !== f.players).sort((a, b) => a - b);
-      return h('li', h('a', { href: url() }, f.id), ` – ${f.title}`, h('span.counts', counts.map((n) => h('a', { href: url(n) }, `${n}P`))));
-    })));
+    screen.append(
+      h('h2', t(`${id}.name`)),
+      h(
+        'ul',
+        games[id].map((f) => {
+          const url = (n?: number) => `?game=${id}&fixture=${f.id}${n ? `&players=${n}` : ''}`;
+          const counts = [...new Set([f.min, 3, 6, f.max])]
+            .filter((n) => n >= f.min && n <= f.max && n !== f.players)
+            .sort((a, b) => a - b);
+          return h(
+            'li',
+            h('a', { href: url() }, f.id),
+            ` – ${f.title}`,
+            h(
+              'span.counts',
+              counts.map((n) => h('a', { href: url(n) }, `${n}P`)),
+            ),
+          );
+        }),
+      ),
+    );
   }
   app.append(screen);
   window.__previewGames = games;
@@ -99,9 +140,15 @@ async function show(gameId: string) {
   const ctx: PreviewCtx = { players, now: Date.now() };
   document.title = `${gameId} · ${fid} · ${n}P – Preview`;
   // the TV's top bar (Weiter / Abbrechen / sound) – game headers leave room for it
-  document.body.append(h('div.topbar',
-    h('button.btn.ghost.small', ...iconText(t('game.skip'))), h('button.btn.red.small', t('game.abort')),
-    h('button.btn.ghost.icon.music-btn', emojiImg('🎵', 28)), h('button.btn.ghost.icon', emojiImg('🔊', 28))));
+  document.body.append(
+    h(
+      'div.topbar',
+      h('button.btn.ghost.small', ...iconText(t('game.skip'))),
+      h('button.btn.red.small', t('game.abort')),
+      h('button.btn.ghost.icon.music-btn', emojiImg('🎵', 28)),
+      h('button.btn.ghost.icon', emojiImg('🔊', 28)),
+    ),
+  );
   const mod: HostModule = await import(`/games/${gameId}/host.js`);
   const el = h('div.screen');
   app.append(el);
@@ -116,10 +163,11 @@ async function show(gameId: string) {
   for (const { pid, emote } of f.emotes?.(ctx) || []) screen.onEmote?.(pid, emote);
 }
 
-const frames = (n: number) => new Promise<void>((r) => {
-  const next = (k: number) => (k ? requestAnimationFrame(() => next(k - 1)) : r());
-  next(n);
-});
+const frames = (n: number) =>
+  new Promise<void>((r) => {
+    const next = (k: number) => (k ? requestAnimationFrame(() => next(k - 1)) : r());
+    next(n);
+  });
 
 /**
  * Waits until the screen has settled: no scripted animation (flying chips …) has run for
@@ -131,7 +179,14 @@ async function settle(quietMs = 600, maxMs = 6000) {
   let busyAt = start;
   while (performance.now() - start < maxMs) {
     await new Promise((r) => setTimeout(r, 100));
-    const busy = document.getAnimations().some((a) => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition) && a.playState === 'running');
+    const busy = document
+      .getAnimations()
+      .some(
+        (a) =>
+          !(a instanceof CSSAnimation) &&
+          !(a instanceof CSSTransition) &&
+          a.playState === 'running',
+      );
     if (busy) busyAt = performance.now();
     else if (performance.now() - busyAt >= quietMs) return;
   }

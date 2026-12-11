@@ -59,22 +59,42 @@ export const CRATE = 2;
 /** tile codes from here on are items lying on the floor: ITEM0 + index in ITEMS */
 export const ITEM0 = 3;
 
-export const ITEMS = ['bomb', 'range', 'speed', 'boots', 'fuse', 'pierce', 'bubble', 'mystery'] as const;
+export const ITEMS = [
+  'bomb',
+  'range',
+  'speed',
+  'boots',
+  'fuse',
+  'pierce',
+  'bubble',
+  'mystery',
+] as const;
 export type ItemKind = (typeof ITEMS)[number];
 /** how often each item comes out of a crate (relative) */
-export const ITEM_WEIGHT: Record<ItemKind, number> = { bomb: 6, range: 6, speed: 4, boots: 2, fuse: 2, pierce: 1.5, bubble: 1.5, mystery: 2 };
+export const ITEM_WEIGHT: Record<ItemKind, number> = {
+  bomb: 6,
+  range: 6,
+  speed: 4,
+  boots: 2,
+  fuse: 2,
+  pierce: 1.5,
+  bubble: 1.5,
+  mystery: 2,
+};
 
 export const CURSES = ['reverse', 'short', 'leaky', 'turbo', 'slow'] as const;
 export type Curse = (typeof CURSES)[number];
 
 export const itemCode = (k: ItemKind) => ITEM0 + ITEMS.indexOf(k);
-export const itemOf = (code: number): ItemKind | null => (code >= ITEM0 ? ITEMS[code - ITEM0] ?? null : null);
+export const itemOf = (code: number): ItemKind | null =>
+  code >= ITEM0 ? (ITEMS[code - ITEM0] ?? null) : null;
 export const isItem = (code: number) => code >= ITEM0;
 /** a player may stand there (floor or an item) */
 export const walkable = (code: number) => code === FLOOR || code >= ITEM0;
 
 /** tiles ⇄ string (one character per tile) */
-export const encodeTiles = (t: ArrayLike<number>) => String.fromCharCode(...Array.from(t, (c) => 48 + c));
+export const encodeTiles = (t: ArrayLike<number>) =>
+  String.fromCharCode(...Array.from(t, (c) => 48 + c));
 export const decodeTiles = (s: string) => Uint8Array.from(s, (ch) => ch.charCodeAt(0) - 48);
 
 // ------------------------------------------------------------------ layouts
@@ -90,14 +110,29 @@ export const LAYOUTS: Record<Layout, { w: number; h: number }> = {
 };
 
 /** directions: 0 down, 1 left, 2 up, 3 right */
-export const DIRS: [number, number][] = [[0, 1], [-1, 0], [0, -1], [1, 0]];
+export const DIRS: [number, number][] = [
+  [0, 1],
+  [-1, 0],
+  [0, -1],
+  [1, 0],
+];
 export const dirOf = (dx: number, dy: number) => (dy > 0 ? 0 : dx < 0 ? 1 : dy < 0 ? 2 : 3);
 
 /** The 8 spawn tiles, in the order they are given out (the first two are far apart). */
 export function spawns(layout: Layout): [number, number][] {
   const { w, h } = LAYOUTS[layout];
-  const mx = Math.floor(w / 2), my = Math.floor(h / 2);
-  return [[1, 1], [w - 2, h - 2], [w - 2, 1], [1, h - 2], [mx, 1], [mx, h - 2], [1, my], [w - 2, my]];
+  const mx = Math.floor(w / 2),
+    my = Math.floor(h / 2);
+  return [
+    [1, 1],
+    [w - 2, h - 2],
+    [w - 2, 1],
+    [1, h - 2],
+    [mx, 1],
+    [mx, h - 2],
+    [1, my],
+    [w - 2, my],
+  ];
 }
 
 /** mulberry32: a small seeded random (integer maths only, the same everywhere) */
@@ -121,7 +156,8 @@ export interface ArenaMap {
 }
 
 /** pillars on the border and on every tile with both coordinates even */
-export const isPillarSpot = (x: number, y: number, w: number, h: number) => x === 0 || y === 0 || x === w - 1 || y === h - 1 || (x % 2 === 0 && y % 2 === 0);
+export const isPillarSpot = (x: number, y: number, w: number, h: number) =>
+  x === 0 || y === 0 || x === w - 1 || y === h - 1 || (x % 2 === 0 && y % 2 === 0);
 
 /** Builds an arena from a seed: pillars, ~70 % crates, free room around every spawn. */
 export function buildArena(seed: number, layout: Layout, density = 0.7): ArenaMap {
@@ -133,7 +169,8 @@ export function buildArena(seed: number, layout: Layout, density = 0.7): ArenaMa
     keep.add(sy * w + sx);
     for (const [dx, dy] of DIRS) {
       for (let k = 1; k <= 2; k++) {
-        const x = sx + dx * k, y = sy + dy * k;
+        const x = sx + dx * k,
+          y = sy + dy * k;
         if (isPillarSpot(x, y, w, h)) break;
         keep.add(y * w + x);
       }
@@ -156,7 +193,10 @@ export function buildArena(seed: number, layout: Layout, density = 0.7): ArenaMa
  */
 export function spiral(w: number, h: number): number[] {
   const out: number[] = [];
-  let x0 = 1, y0 = 1, x1 = w - 2, y1 = h - 2;
+  let x0 = 1,
+    y0 = 1,
+    x1 = w - 2,
+    y1 = h - 2;
   const add = (x: number, y: number) => {
     if (!isPillarSpot(x, y, w, h)) out.push(y * w + x);
   };
@@ -165,7 +205,10 @@ export function spiral(w: number, h: number): number[] {
     for (let y = y0 + 1; y <= y1; y++) add(x1, y);
     if (y0 < y1) for (let x = x1 - 1; x >= x0; x--) add(x, y1);
     if (x0 < x1) for (let y = y1 - 1; y > y0; y--) add(x0, y);
-    x0++; y0++; x1--; y1--;
+    x0++;
+    y0++;
+    x1--;
+    y1--;
   }
   return out;
 }
@@ -177,11 +220,19 @@ export type FlameStop = 'pass' | 'hit' | 'stop';
  * The tiles a bomb at (x, y) with `range` sets on fire: [index, shape] with shape 4 = centre,
  * 1 = horizontal arm, 2 = vertical arm. `stop(i)` says what the flame does on tile i.
  */
-export function cross(w: number, h: number, x: number, y: number, range: number, stop: (i: number) => FlameStop): [number, number][] {
+export function cross(
+  w: number,
+  h: number,
+  x: number,
+  y: number,
+  range: number,
+  stop: (i: number) => FlameStop,
+): [number, number][] {
   const out: [number, number][] = [[y * w + x, 4]];
   for (const [dx, dy] of DIRS) {
     for (let k = 1; k <= range; k++) {
-      const tx = x + dx * k, ty = y + dy * k;
+      const tx = x + dx * k,
+        ty = y + dy * k;
       if (tx < 0 || ty < 0 || tx >= w || ty >= h) break;
       const i = ty * w + tx;
       const s = stop(i);
@@ -234,8 +285,24 @@ export interface Kit {
   bubble: boolean;
 }
 
-export const BASIC_KIT: Kit = { bombs: 1, range: 2, speed: 0, boots: false, fuse: false, pierce: false, bubble: false };
-export const LOADED_KIT: Kit = { bombs: 3, range: 3, speed: 1, boots: true, fuse: false, pierce: false, bubble: false };
+export const BASIC_KIT: Kit = {
+  bombs: 1,
+  range: 2,
+  speed: 0,
+  boots: false,
+  fuse: false,
+  pierce: false,
+  bubble: false,
+};
+export const LOADED_KIT: Kit = {
+  bombs: 3,
+  range: 3,
+  speed: 1,
+  boots: true,
+  fuse: false,
+  pierce: false,
+  bubble: false,
+};
 
 export type Mix = 'ladder' | 'shuffle' | 'fixed';
 export type ArenaMode = 'auto' | 'one' | 'two';
@@ -287,7 +354,18 @@ export interface RoundResult {
 }
 
 export type BlastHostView =
-  | { screen: 'intro'; key: string; endsAt: number; rounds: number; arenas: number; items: ItemKind[]; teams: boolean; mix: Mix; final: boolean; ghosts: boolean }
+  | {
+      screen: 'intro';
+      key: string;
+      endsAt: number;
+      rounds: number;
+      arenas: number;
+      items: ItemKind[];
+      teams: boolean;
+      mix: Mix;
+      final: boolean;
+      ghosts: boolean;
+    }
   | {
       screen: 'play';
       key: string;
@@ -354,7 +432,17 @@ export type BlastPlayerView =
       by: string | null;
     }
   | { screen: 'watch'; key: string; round: number; rounds: number; reason: 'late' | 'final' }
-  | { screen: 'break'; key: string; place: number | null; pts: number; total: number; rank: number; move: 'up' | 'down' | null; next: 'round' | 'final' | 'end'; finalist: boolean };
+  | {
+      screen: 'break';
+      key: string;
+      place: number | null;
+      pts: number;
+      total: number;
+      rank: number;
+      move: 'up' | 'down' | null;
+      next: 'round' | 'final' | 'end';
+      finalist: boolean;
+    };
 
 export type BlastMsg = PadMsg;
 

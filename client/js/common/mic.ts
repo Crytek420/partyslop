@@ -47,7 +47,11 @@ class Mic {
       node.port.onmessage = (e: MessageEvent<Float32Array>) => {
         const f = detectPitch(e.data, ctx.sampleRate);
         const midi = f.hz && f.clarity >= MIN_CLARITY ? hzToMidi(f.hz) : null;
-        const frame: MicFrame = { ...f, midi, at: performance.now() - windowMs / 2 - (ctx.baseLatency || 0) * 1000 };
+        const frame: MicFrame = {
+          ...f,
+          midi,
+          at: performance.now() - windowMs / 2 - (ctx.baseLatency || 0) * 1000,
+        };
         for (const l of this.listeners) l(frame);
       };
       // keep the graph running without making noise

@@ -52,11 +52,23 @@
     "lies": "Lügen erfunden"
   },
   "ach": {
-    "pinocchio": { "name": "Pinocchio", "desc": "Alle anderen (mind. 2) sind auf deine Lüge hereingefallen." },
-    "detector": { "name": "Lügendetektor", "desc": "In jeder Runde die Wahrheit gefunden (mind. 3 Runden)." },
+    "pinocchio": {
+      "name": "Pinocchio",
+      "desc": "Alle anderen (mind. 2) sind auf deine Lüge hereingefallen."
+    },
+    "detector": {
+      "name": "Lügendetektor",
+      "desc": "In jeder Runde die Wahrheit gefunden (mind. 3 Runden)."
+    },
     "honest": { "name": "Ehrliche Haut", "desc": "Aus Versehen die Wahrheit als Lüge eingetippt." },
-    "gullible": { "name": "Leichtgläubig", "desc": "In einem Spiel dreimal auf eine Lüge hereingefallen." },
-    "baron": { "name": "Baron von Münchhausen", "desc": "Lügenbaron gegen mindestens 2 Gegner allein gewonnen." }
+    "gullible": {
+      "name": "Leichtgläubig",
+      "desc": "In einem Spiel dreimal auf eine Lüge hereingefallen."
+    },
+    "baron": {
+      "name": "Baron von Münchhausen",
+      "desc": "Lügenbaron gegen mindestens 2 Gegner allein gewonnen."
+    }
   },
   "errors": {
     "noQuestions": "Keine Fragen gefunden. Wähle mindestens eine Kategorie."

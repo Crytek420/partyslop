@@ -28,7 +28,11 @@
     "cookies": "With a YouTube account.",
     "noYtdlp": "yt-dlp not found – only local audio files can be played.",
     "badge": "playable / total",
-    "modes": { "download": "Download", "stream": "Streaming", "auto": "Download + streaming fallback" }
+    "modes": {
+      "download": "Download",
+      "stream": "Streaming",
+      "auto": "Download + streaming fallback"
+    }
   },
   "intro": {
     "title": "How to play",
@@ -91,7 +95,10 @@
     "named": "Songs recognized"
   },
   "ach": {
-    "name_that_tune": { "name": "Human Shazam", "desc": "Recognized both title and artist of a song." },
+    "name_that_tune": {
+      "name": "Human Shazam",
+      "desc": "Recognized both title and artist of a song."
+    },
     "perfect_year": { "name": "Time traveler", "desc": "Hit the release year exactly." },
     "streak5": { "name": "In the groove", "desc": "Placed five songs in a row correctly." },
     "oldie": { "name": "Oldies expert", "desc": "Placed a song from before 1970 correctly." },

@@ -2,7 +2,14 @@ import { RoundGame, rankScores } from '../base.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { RankingInput, Team } from '../../../shared/protocol.ts';
 import type {
-  MemoryBoard, MemoryCard, MemoryMode, MemoryPlayerView, MemorySettings, MemoryTypes, PlayerScore, TeamScore,
+  MemoryBoard,
+  MemoryCard,
+  MemoryMode,
+  MemoryPlayerView,
+  MemorySettings,
+  MemoryTypes,
+  PlayerScore,
+  TeamScore,
 } from '../../../shared/games/memory.ts';
 
 const INTRO_MS = 12_000;
@@ -12,8 +19,44 @@ const END_MS = 3_500;
 
 /** Card faces: distinct shapes and colors, still readable as tiny pixel emojis. */
 export const SYMBOLS = [
-  '🍎', '🍌', '🍇', '🍉', '🍓', '🥕', '🌽', '🍄', '🌵', '🌻', '🌈', '⭐', '🌙', '🔥', '💧', '❄️', '⚡', '🐸', '🐷', '🐙',
-  '🦊', '🐧', '🐝', '🐞', '🦋', '🐢', '🐳', '🎈', '🎁', '🔔', '🚀', '🚗', '⚽', '🎲', '👑', '💎', '🍕', '🍩',
+  '🍎',
+  '🍌',
+  '🍇',
+  '🍉',
+  '🍓',
+  '🥕',
+  '🌽',
+  '🍄',
+  '🌵',
+  '🌻',
+  '🌈',
+  '⭐',
+  '🌙',
+  '🔥',
+  '💧',
+  '❄️',
+  '⚡',
+  '🐸',
+  '🐷',
+  '🐙',
+  '🦊',
+  '🐧',
+  '🐝',
+  '🐞',
+  '🦋',
+  '🐢',
+  '🐳',
+  '🎈',
+  '🎁',
+  '🔔',
+  '🚀',
+  '🚗',
+  '⚽',
+  '🎲',
+  '👑',
+  '💎',
+  '🍕',
+  '🍩',
 ];
 export const MIN_PAIRS = 4;
 export const MAX_PAIRS = 30;
@@ -75,9 +118,20 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
     for (const tm of this.teams) this.teamScore.set(tm.id, 0);
     this.order = shuffle(this.ctx.participants());
     this.phase = 'intro';
-    const info = { mode: this.mode, pairs: this.syms.length / 2, turnTime: this.s.turnTime, teams: this.teamInfo(), players: this.playerScores() };
+    const info = {
+      mode: this.mode,
+      pairs: this.syms.length / 2,
+      turnTime: this.s.turnTime,
+      teams: this.teamInfo(),
+      players: this.playerScores(),
+    };
     this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, ...info });
-    this.ctx.allPlayers((pid) => ({ screen: 'intro', key: 'intro', ...info, myTeam: this.ctx.teamOf(pid) }));
+    this.ctx.allPlayers((pid) => ({
+      screen: 'intro',
+      key: 'intro',
+      ...info,
+      myTeam: this.ctx.teamOf(pid),
+    }));
     this.after(INTRO_MS, () => {
       this.phase = 'play';
       this.nextTurn();
@@ -104,14 +158,18 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
     if (this.mode === 'teams') {
       this.teams = this.ctx.teams();
       const ids = this.teams.map((tm) => tm.id);
-      let idx = this.turnTeam === null ? Math.floor(Math.random() * ids.length) : ids.indexOf(this.turnTeam) + 1;
+      let idx =
+        this.turnTeam === null
+          ? Math.floor(Math.random() * ids.length)
+          : ids.indexOf(this.turnTeam) + 1;
       // skip teams without anybody online
       for (let k = 0; k < ids.length; k++, idx++) {
         const tm = this.teams[idx % ids.length];
         if (tm.members.some((p) => this.ctx.isOnline(p))) break;
       }
       this.turnTeam = ids[idx % ids.length] ?? null;
-      for (const pid of this.teams.find((tm) => tm.id === this.turnTeam)?.members || []) this.ctx.playerEvent(pid, { e: 'yourTurn' });
+      for (const pid of this.teams.find((tm) => tm.id === this.turnTeam)?.members || [])
+        this.ctx.playerEvent(pid, { e: 'yourTurn' });
     } else {
       for (let k = 0; k < this.order.length; k++) {
         this.turnIdx = (this.turnIdx + 1) % this.order.length;
@@ -142,7 +200,8 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
   }
 
   mayFlip(pid: string): boolean {
-    if (this.mode === 'teams') return this.turnTeam !== null && this.ctx.teamOf(pid) === this.turnTeam;
+    if (this.mode === 'teams')
+      return this.turnTeam !== null && this.ctx.teamOf(pid) === this.turnTeam;
     return pid === this.turnPid;
   }
 
@@ -162,8 +221,17 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
     const [a, b] = this.open;
     if (this.syms[a] === this.syms[b]) return this.match(pid, a, b, fresh && this.firstFresh);
     // a miss although the partner of the first card had been turned over before: forgotten
-    const forgot = this.cards.some((c, j) => c === 'down' && j !== a && j !== b && this.syms[j] === this.syms[a] && this.seen.has(j));
-    if (forgot) this.ctx.moderate({ kind: 'forgot', what: `${this.pname(pid)} hat danebengegriffen, obwohl die passende Karte vorhin schon offen lag.`, weight: 0.35, stale: () => this.phase !== 'play' });
+    const forgot = this.cards.some(
+      (c, j) =>
+        c === 'down' && j !== a && j !== b && this.syms[j] === this.syms[a] && this.seen.has(j),
+    );
+    if (forgot)
+      this.ctx.moderate({
+        kind: 'forgot',
+        what: `${this.pname(pid)} hat danebengegriffen, obwohl die passende Karte vorhin schon offen lag.`,
+        weight: 0.35,
+        stale: () => this.phase !== 'play',
+      });
     // a miss: show both cards for a moment, then the next one is at turn
     this.locked = true;
     this.endsAt = 0;
@@ -185,17 +253,32 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
     this.open = [];
     this.streak++;
     this.addScore(pid, 1);
-    if (this.mode === 'teams' && this.turnTeam !== null) this.teamScore.set(this.turnTeam, (this.teamScore.get(this.turnTeam) || 0) + 1);
+    if (this.mode === 'teams' && this.turnTeam !== null)
+      this.teamScore.set(this.turnTeam, (this.teamScore.get(this.turnTeam) || 0) + 1);
     ctx.stat(pid, 'pairs');
     if (lucky) ctx.unlock(pid, 'lucky');
     if (this.streak === 3) {
-      if (this.mode === 'teams') for (const m of this.teams.find((tm) => tm.id === this.turnTeam)?.members || []) ctx.unlock(m, 'streak');
+      if (this.mode === 'teams')
+        for (const m of this.teams.find((tm) => tm.id === this.turnTeam)?.members || [])
+          ctx.unlock(m, 'streak');
       else ctx.unlock(pid, 'streak');
     }
     ctx.hostEvent({ e: 'match', by: pid });
     const stale = () => this.phase !== 'play';
-    if (this.streak >= 3) ctx.moderate({ kind: 'streak', what: `${this.pname(pid)} hat schon ${this.streak} Paare am Stück gefunden.`, weight: 0.6, stale });
-    else if (lucky) ctx.moderate({ kind: 'lucky', what: `${this.pname(pid)} findet ein Paar mit zwei Karten, die noch nie offen lagen – pures Glück.`, weight: 0.5, stale });
+    if (this.streak >= 3)
+      ctx.moderate({
+        kind: 'streak',
+        what: `${this.pname(pid)} hat schon ${this.streak} Paare am Stück gefunden.`,
+        weight: 0.6,
+        stale,
+      });
+    else if (lucky)
+      ctx.moderate({
+        kind: 'lucky',
+        what: `${this.pname(pid)} findet ein Paar mit zwei Karten, die noch nie offen lagen – pures Glück.`,
+        weight: 0.5,
+        stale,
+      });
     if (this.cards.every((c) => c === 'gone')) return this.gameOver();
     // found a pair → same player / team goes again
     this.armTimer();
@@ -219,7 +302,9 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
       key: 'board',
       mode: this.mode,
       pairs: this.syms.length / 2,
-      cards: this.cards.map((state, i) => (state === 'down' ? { state, sym: null } : { state, sym: this.syms[i], by: this.foundBy[i] })),
+      cards: this.cards.map((state, i) =>
+        state === 'down' ? { state, sym: null } : { state, sym: this.syms[i], by: this.foundBy[i] },
+      ),
       teams: this.teamInfo(),
       players: this.playerScores(),
       turnPid: this.mode === 'ffa' ? this.turnPid : null,
@@ -231,7 +316,11 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
   }
 
   playerView(pid: string, b = this.board()): MemoryPlayerView {
-    return { ...b, myTurn: this.phase === 'play' && !this.locked && this.mayFlip(pid), myTeam: this.ctx.teamOf(pid) };
+    return {
+      ...b,
+      myTurn: this.phase === 'play' && !this.locked && this.mayFlip(pid),
+      myTeam: this.ctx.teamOf(pid),
+    };
   }
 
   broadcast() {
@@ -256,12 +345,22 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
       const teams = this.teamInfo();
       const ranked = rankScores(teams.map((tm) => ({ pid: tm.id, score: tm.score })));
       const best = ranked.filter((r) => r.rank === 1);
-      if (best.length === 1) for (const pid of teams.find((tm) => tm.id === best[0].pid)!.members) ctx.unlock(pid, 'team_win');
+      if (best.length === 1)
+        for (const pid of teams.find((tm) => tm.id === best[0].pid)!.members)
+          ctx.unlock(pid, 'team_win');
       const ranking: RankingInput[] = [];
-      for (const tm of teams) for (const pid of tm.members) ranking.push({ id: pid, score: tm.score, label: `${tm.name}: ${tm.score}` });
+      for (const tm of teams)
+        for (const pid of tm.members)
+          ranking.push({ id: pid, score: tm.score, label: `${tm.name}: ${tm.score}` });
       return ctx.finish(ranking, { teams: teams.map((tm) => ({ id: tm.id, score: tm.score })) });
     }
-    ctx.finish(this.standings().map((s) => ({ id: s.pid, score: s.score, label: ctx.t('memory.pairsLabel', { n: s.score }) })));
+    ctx.finish(
+      this.standings().map((s) => ({
+        id: s.pid,
+        score: s.score,
+        label: ctx.t('memory.pairsLabel', { n: s.score }),
+      })),
+    );
   }
 
   onJoin(pid: string) {
@@ -276,9 +375,12 @@ class Memory extends RoundGame<MemoryTypes, MemorySettings> {
 
   onLeave(pid: string) {
     if (this.phase !== 'play' || this.locked) return;
-    const gone = this.mode === 'teams'
-      ? !(this.teams.find((tm) => tm.id === this.turnTeam)?.members || []).some((p) => p !== pid && this.ctx.isOnline(p))
-      : pid === this.turnPid;
+    const gone =
+      this.mode === 'teams'
+        ? !(this.teams.find((tm) => tm.id === this.turnTeam)?.members || []).some(
+            (p) => p !== pid && this.ctx.isOnline(p),
+          )
+        : pid === this.turnPid;
     if (gone) this.timeout();
   }
 }
@@ -287,7 +389,10 @@ const memory: GameDef<MemorySettings, MemoryTypes> = {
   id: 'memory',
   order: 140,
   demo: { pairs: 8, turnTime: 15 },
-  moderator: { talk: 0.25, about: 'Pärchenjagd: Karten umdrehen und Paare finden – wer sich am meisten merkt, gewinnt.' },
+  moderator: {
+    talk: 0.25,
+    about: 'Pärchenjagd: Karten umdrehen und Paare finden – wer sich am meisten merkt, gewinnt.',
+  },
   icon: '🃏',
   minPlayers: 1,
   maxPlayers: 16,

@@ -42,7 +42,10 @@
   },
   "ach": {
     "talker": { "name": "Plaudertasche", "desc": "In einem Zug mindestens 5 Begriffe erklärt." },
-    "clean": { "name": "Weste weiß", "desc": "Mind. 4 Begriffe in einem Zug, ohne Überspringen und ohne Buzzer." },
+    "clean": {
+      "name": "Weste weiß",
+      "desc": "Mind. 4 Begriffe in einem Zug, ohne Überspringen und ohne Buzzer."
+    },
     "referee": { "name": "Schiedsrichter", "desc": "In einem Spiel dreimal gebuzzert." },
     "team_win": { "name": "Teamplayer", "desc": "Mit deinem Team Wortverbot gewonnen." }
   },

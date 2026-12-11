@@ -8,11 +8,19 @@ import { heightAt, MAP_W, MAP_H, POND, type SnapMap } from '/shared/games/snapsh
 const Q = 4;
 
 export const hex = (s: string) => parseInt(s.replace('#', '').padEnd(6, '0').slice(0, 6), 16);
-export const rgb = (n: number): [number, number, number] => [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+export const rgb = (n: number): [number, number, number] => [
+  (n >> 16) & 255,
+  (n >> 8) & 255,
+  n & 255,
+];
 export const mix = (a: number, b: number, t: number) => {
   const [r1, g1, b1] = rgb(a);
   const [r2, g2, b2] = rgb(b);
-  return (Math.round(r1 + (r2 - r1) * t) << 16) | (Math.round(g1 + (g2 - g1) * t) << 8) | Math.round(b1 + (b2 - b1) * t);
+  return (
+    (Math.round(r1 + (r2 - r1) * t) << 16) |
+    (Math.round(g1 + (g2 - g1) * t) << 8) |
+    Math.round(b1 + (b2 - b1) * t)
+  );
 };
 export const css = (n: number, a = 1) => `rgba(${rgb(n).join(',')},${a})`;
 
@@ -27,10 +35,12 @@ export function groundCanvas(map: SnapMap): HTMLCanvasElement {
   c.height = hgt;
   const g = c.getContext('2d')!;
   const hs = new Float32Array((w + 1) * (hgt + 1));
-  for (let y = 0; y <= hgt; y++) for (let x = 0; x <= w; x++) hs[y * (w + 1) + x] = heightAt(x / Q, y / Q, map.seed);
+  for (let y = 0; y <= hgt; y++)
+    for (let x = 0; x <= w; x++) hs[y * (w + 1) + x] = heightAt(x / Q, y / Q, map.seed);
   const img = g.createImageData(w, hgt);
   const d = img.data;
-  const low = 0x1d3a24, high = 0x5b8a3c;
+  const low = 0x1d3a24,
+    high = 0x5b8a3c;
   let seed = map.seed | 1;
   const rnd = () => {
     seed = (Math.imul(seed, 1103515245) + 12345) | 0;
@@ -46,7 +56,9 @@ export function groundCanvas(map: SnapMap): HTMLCanvasElement {
       const ny = (h0 - hy) * Q;
       const lit = Math.max(0.55, Math.min(1.35, 1 + (-nx - ny) * 0.22));
       const col = mix(low, high, Math.max(0, Math.min(1, (h0 + 2.5) / 11)));
-      const contour = Math.floor(h0 / 1.25) !== Math.floor(hx / 1.25) || Math.floor(h0 / 1.25) !== Math.floor(hy / 1.25);
+      const contour =
+        Math.floor(h0 / 1.25) !== Math.floor(hx / 1.25) ||
+        Math.floor(h0 / 1.25) !== Math.floor(hy / 1.25);
       let [r, gg, b] = rgb(col);
       const k = lit * (contour ? 0.78 : 1) * (0.95 + rnd() * 0.1);
       r = Math.min(255, r * k);
@@ -64,7 +76,8 @@ export function groundCanvas(map: SnapMap): HTMLCanvasElement {
 
   // gardens and the lawn (on top, a bit see-through so the shading stays)
   for (const p of map.patches) {
-    const pw = p.x1 - p.x0, ph = p.y1 - p.y0;
+    const pw = p.x1 - p.x0,
+      ph = p.y1 - p.y0;
     if (p.kind === 'lawn') {
       g.fillStyle = css(0x6fae4c, 0.45);
       g.beginPath();
@@ -100,7 +113,11 @@ export function groundCanvas(map: SnapMap): HTMLCanvasElement {
   // paths: a dark edge, then the dirt
   g.lineCap = 'round';
   g.lineJoin = 'round';
-  for (const [wid, col] of [[2.6, css(0x4a3520, 0.8)], [2.0, css(0x8b6b45, 0.95)], [0.6, css(0xa88458, 0.6)]] as const) {
+  for (const [wid, col] of [
+    [2.6, css(0x4a3520, 0.8)],
+    [2.0, css(0x8b6b45, 0.95)],
+    [0.6, css(0xa88458, 0.6)],
+  ] as const) {
     g.strokeStyle = col;
     g.lineWidth = wid;
     for (const p of map.paths) {
@@ -110,7 +127,11 @@ export function groundCanvas(map: SnapMap): HTMLCanvasElement {
     }
   }
   // the creek and the pond
-  for (const [wid, col] of [[1.8, css(0x1d4a6e)], [1.2, css(0x3a7bbf)], [0.4, css(0x8fd0f0, 0.8)]] as const) {
+  for (const [wid, col] of [
+    [1.8, css(0x1d4a6e)],
+    [1.2, css(0x3a7bbf)],
+    [0.4, css(0x8fd0f0, 0.8)],
+  ] as const) {
     g.strokeStyle = col;
     g.lineWidth = wid;
     g.beginPath();
@@ -130,7 +151,12 @@ export function groundCanvas(map: SnapMap): HTMLCanvasElement {
   g.fillRect(POND.x + 0.5, POND.y + 1, 2, 0.3);
   // water lilies
   g.fillStyle = css(0x5fae4c);
-  for (const [lx, ly] of [[-1.8, 1.2], [1.6, -1.6], [0.4, 2.4]]) g.fillRect(POND.x + lx, POND.y + ly, 0.7, 0.6);
+  for (const [lx, ly] of [
+    [-1.8, 1.2],
+    [1.6, -1.6],
+    [0.4, 2.4],
+  ])
+    g.fillRect(POND.x + lx, POND.y + ly, 0.7, 0.6);
 
   // shadows of the trees (the forest floor gets darker in the thickets)
   for (const cc of map.circles) {

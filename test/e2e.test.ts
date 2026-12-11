@@ -6,7 +6,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { loadSets } from '../server/games/quiz/questions.ts';
-import { ROOT, startServer, Client, req, openHost, hostCookie, newDevice as newDev, setupTable as setupTab, type Msg, type TestServer } from './helpers.ts';
+import {
+  ROOT,
+  startServer,
+  Client,
+  req,
+  openHost,
+  hostCookie,
+  newDevice as newDev,
+  setupTable as setupTab,
+  type Msg,
+  type TestServer,
+} from './helpers.ts';
 
 let srv: TestServer;
 let P: string;
@@ -16,8 +27,11 @@ let HP: number;
 let tmp: string;
 const logs = () => srv.logs();
 
-const answers = new Map(loadSets(path.join(ROOT, 'content/de/questions'), path.join(ROOT, 'mounts/questions'))
-  .flatMap((s) => s.questions.map((q) => [q.q, q.a])));
+const answers = new Map(
+  loadSets(path.join(ROOT, 'content/de/questions'), path.join(ROOT, 'mounts/questions')).flatMap(
+    (s) => s.questions.map((q) => [q.q, q.a]),
+  ),
+);
 
 const SONGS = [
   { artist: 'Alpha', title: 'Erster Song', year: 1965, file: 'a.wav' },
@@ -34,26 +48,53 @@ const SONGS = [
 function wav(sec: number) {
   const n = Math.floor(8000 * sec);
   const b = Buffer.alloc(44 + n);
-  b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVE', 8); b.write('fmt ', 12);
-  b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24);
-  b.writeUInt32LE(8000, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(n, 40);
+  b.write('RIFF', 0);
+  b.writeUInt32LE(36 + n, 4);
+  b.write('WAVE', 8);
+  b.write('fmt ', 12);
+  b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20);
+  b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(8000, 24);
+  b.writeUInt32LE(8000, 28);
+  b.writeUInt16LE(1, 32);
+  b.writeUInt16LE(8, 34);
+  b.write('data', 36);
+  b.writeUInt32LE(n, 40);
   for (let i = 0; i < n; i++) b[44 + i] = (i >> 4) & 1 ? 160 : 96;
   return b;
 }
 
-const png = (color: string) => sharp({ create: { width: 300, height: 200, channels: 4, background: color } }).png().toBuffer();
+const png = (color: string) =>
+  sharp({ create: { width: 300, height: 200, channels: 4, background: color } })
+    .png()
+    .toBuffer();
 
 before(async () => {
   srv = await startServer({
     async prepare(dir) {
       tmp = dir;
       // "Wer bin ich?": one figure with a local picture, one without
-      fs.writeFileSync(path.join(tmp, 'figures', 'gesicht.png'), await sharp({ create: { width: 200, height: 300, channels: 3, background: '#3366ff' } }).png().toBuffer());
-      fs.writeFileSync(path.join(tmp, 'figures', 'a.txt'), '@titel: Testfiguren A\n= Zorro Testmann\nauch: Zorro\nbild: gesicht.png\n- Hinweis eins\n- Hinweis zwei\n- Hinweis drei\n');
-      fs.writeFileSync(path.join(tmp, 'figures', 'b.txt'), '@titel: Testfiguren B\n= Ida Ix\nbild: keins\n- Erster Hinweis\n- Zweiter Hinweis\n');
+      fs.writeFileSync(
+        path.join(tmp, 'figures', 'gesicht.png'),
+        await sharp({ create: { width: 200, height: 300, channels: 3, background: '#3366ff' } })
+          .png()
+          .toBuffer(),
+      );
+      fs.writeFileSync(
+        path.join(tmp, 'figures', 'a.txt'),
+        '@titel: Testfiguren A\n= Zorro Testmann\nauch: Zorro\nbild: gesicht.png\n- Hinweis eins\n- Hinweis zwei\n- Hinweis drei\n',
+      );
+      fs.writeFileSync(
+        path.join(tmp, 'figures', 'b.txt'),
+        '@titel: Testfiguren B\n= Ida Ix\nbild: keins\n- Erster Hinweis\n- Zweiter Hinweis\n',
+      );
       // a tiny song library with local WAV files (no YouTube needed in tests)
       for (const s of SONGS) fs.writeFileSync(path.join(tmp, 'music', s.file), wav(0.5));
-      fs.writeFileSync(path.join(tmp, 'songs', 'test.txt'), `@titel: Testliste\n${SONGS.map((s) => `${s.artist} | ${s.title} | ${s.year} | ${s.file}`).join('\n')}\n`);
+      fs.writeFileSync(
+        path.join(tmp, 'songs', 'test.txt'),
+        `@titel: Testliste\n${SONGS.map((s) => `${s.artist} | ${s.title} | ${s.year} | ${s.file}`).join('\n')}\n`,
+      );
       fs.writeFileSync(path.join(tmp, 'emotes', 'party parrot.png'), await png('#00ff00'));
       fs.writeFileSync(path.join(tmp, 'emotes', 'broken.png'), 'not an image');
     },
@@ -92,7 +133,11 @@ test('static files & i18n are served', async () => {
   // the QR code needs a host login
   assert.equal((await req('GET', `${P}/api/host/qr.svg?url=x`)).status, 401);
   const { cookie } = await hostCookie(srv);
-  const qr = await req('GET', `${P}/api/host/qr.svg?url=${encodeURIComponent('http://x:8080/join/ABCDE')}`, { cookie });
+  const qr = await req(
+    'GET',
+    `${P}/api/host/qr.svg?url=${encodeURIComponent('http://x:8080/join/ABCDE')}`,
+    { cookie },
+  );
   assert.match(qr.text, /<svg/);
 });
 
@@ -102,7 +147,10 @@ test('full game flow', { timeout: 60_000 }, async () => {
   const room = await host.wait((m) => m.t === 'room');
   assert.match(room.code, /^[A-Z]{5}$/);
   assert.match(room.joinUrl, new RegExp(`:${PP}$`));
-  assert.ok(room.emotes.some((e) => e.type === 'img'), 'image emote prepared');
+  assert.ok(
+    room.emotes.some((e) => e.type === 'img'),
+    'image emote prepared',
+  );
   assert.equal(room.emotes.length, 3, '2 emoji + 1 valid image (broken one skipped)');
   assert.equal(room.games[0].id, 'quiz');
 
@@ -122,34 +170,88 @@ test('full game flow', { timeout: 60_000 }, async () => {
   assert.equal(await new Client(`ws://127.0.0.1:${PP}/ws`).closed, 4002);
 
   // --- profiles
-  const p1 = (await req('POST', `${P}/api/profiles`, { cookie: c1, body: { name: '  Anna  ', color: '#3ee0d0' } })).json.profile;
+  const p1 = (
+    await req('POST', `${P}/api/profiles`, {
+      cookie: c1,
+      body: { name: '  Anna  ', color: '#3ee0d0' },
+    })
+  ).json.profile;
   assert.equal(p1.name, 'Anna');
   assert.equal(p1.color, '#3ee0d0');
-  assert.equal((await req('POST', `${P}/api/profiles`, { cookie: c2, body: { name: 'anna' } })).status, 409, 'names unique, case-insensitive');
-  assert.equal((await req('POST', `${P}/api/profiles`, { cookie: c2, body: { name: '   ' } })).status, 400);
-  const p2 = (await req('POST', `${P}/api/profiles`, { cookie: c2, body: { name: 'Ben' } })).json.profile;
-  const p3 = (await req('POST', `${P}/api/profiles`, { cookie: c3, body: { name: 'Cleo' } })).json.profile;
+  assert.equal(
+    (await req('POST', `${P}/api/profiles`, { cookie: c2, body: { name: 'anna' } })).status,
+    409,
+    'names unique, case-insensitive',
+  );
+  assert.equal(
+    (await req('POST', `${P}/api/profiles`, { cookie: c2, body: { name: '   ' } })).status,
+    400,
+  );
+  const p2 = (await req('POST', `${P}/api/profiles`, { cookie: c2, body: { name: 'Ben' } })).json
+    .profile;
+  const p3 = (await req('POST', `${P}/api/profiles`, { cookie: c3, body: { name: 'Cleo' } })).json
+    .profile;
 
   // avatar upload
-  const up = await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: await png('#ff0000') });
+  const up = await req('POST', `${P}/api/profile/image`, {
+    cookie: c1,
+    raw: true,
+    body: await png('#ff0000'),
+  });
   assert.equal(up.status, 200);
   assert.match(up.json.profile.avatar, /\/media\/avatars\/.+\.png\?v=\d+$/);
   const img = await fetch(`${P}${up.json.profile.avatar}`);
   assert.equal(img.headers.get('content-type'), 'image/png');
   const meta = await sharp(Buffer.from(await img.arrayBuffer())).metadata();
   assert.equal(meta.width, 128);
-  assert.equal((await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: Buffer.from('garbage') })).status, 400);
+  assert.equal(
+    (
+      await req('POST', `${P}/api/profile/image`, {
+        cookie: c1,
+        raw: true,
+        body: Buffer.from('garbage'),
+      })
+    ).status,
+    400,
+  );
   // replacing the picture – also after removing it – must never reuse an URL (browsers cache them)
   const seen = new Set([up.json.profile.avatar]);
-  const up2 = await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: await png('#00ff00') });
+  const up2 = await req('POST', `${P}/api/profile/image`, {
+    cookie: c1,
+    raw: true,
+    body: await png('#00ff00'),
+  });
   assert.ok(!seen.has(up2.json.profile.avatar), 'replaced picture gets a new URL');
   seen.add(up2.json.profile.avatar);
-  assert.equal((await req('DELETE', `${P}/api/profile/image`, { cookie: c1 })).json.profile.avatar, null);
-  const up3 = await req('POST', `${P}/api/profile/image`, { cookie: c1, raw: true, body: await png('#0000ff') });
+  assert.equal(
+    (await req('DELETE', `${P}/api/profile/image`, { cookie: c1 })).json.profile.avatar,
+    null,
+  );
+  const up3 = await req('POST', `${P}/api/profile/image`, {
+    cookie: c1,
+    raw: true,
+    body: await png('#0000ff'),
+  });
   assert.ok(!seen.has(up3.json.profile.avatar), 're-upload after removal gets a new URL');
-  const px = await sharp(Buffer.from(await (await fetch(`${P}${up3.json.profile.avatar}`)).arrayBuffer())).raw().toBuffer({ resolveWithObject: true });
-  assert.deepEqual([...px.data.subarray(64 * 128 * px.info.channels + 64 * px.info.channels, 64 * 128 * px.info.channels + 64 * px.info.channels + 3)], [0, 0, 255], 'serves the new picture');
-  const ren = await req('PATCH', `${P}/api/profile`, { cookie: c3, body: { name: 'Cleo<script>' } });
+  const px = await sharp(
+    Buffer.from(await (await fetch(`${P}${up3.json.profile.avatar}`)).arrayBuffer()),
+  )
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  assert.deepEqual(
+    [
+      ...px.data.subarray(
+        64 * 128 * px.info.channels + 64 * px.info.channels,
+        64 * 128 * px.info.channels + 64 * px.info.channels + 3,
+      ),
+    ],
+    [0, 0, 255],
+    'serves the new picture',
+  );
+  const ren = await req('PATCH', `${P}/api/profile`, {
+    cookie: c3,
+    body: { name: 'Cleo<script>' },
+  });
   assert.equal(ren.json.profile.name, 'Cleoscript');
 
   // --- connect phones
@@ -158,7 +260,11 @@ test('full game flow', { timeout: 60_000 }, async () => {
   const ws3 = new Client(`ws://127.0.0.1:${PP}/ws`, c3);
   await Promise.all([ws1.opened, ws2.opened, ws3.opened]);
   await ws1.view('lobby');
-  const r3 = await host.wait((m) => m.t === 'room' && m.players.filter((p) => p.online).length === 3, 3000, 'room with 3');
+  const r3 = await host.wait(
+    (m) => m.t === 'room' && m.players.filter((p) => p.online).length === 3,
+    3000,
+    'room with 3',
+  );
   assert.deepEqual(new Set(r3.players.map((p) => p.name)), new Set(['Anna', 'Ben', 'Cleoscript']));
 
   // --- emotes (with rate limit)
@@ -178,7 +284,11 @@ test('full game flow', { timeout: 60_000 }, async () => {
   const setsField = settings.schema.find((f) => f.key === 'sets');
   assert.ok(setsField.options.length >= 7);
   assert.ok(setsField.options.some((o) => o.custom));
-  host.send({ t: 'start', gameId: 'quiz', settings: { rounds: 3, answerTime: 1, sets: setsField.options.map((o) => o.value) } });
+  host.send({
+    t: 'start',
+    gameId: 'quiz',
+    settings: { rounds: 3, answerTime: 1, sets: setsField.options.map((o) => o.value) },
+  });
   const intro = await host.view('intro');
   assert.equal(intro.view.data.answerTime, 10, 'answerTime clamped to min');
   assert.equal(intro.view.data.rounds, 3);
@@ -199,7 +309,11 @@ test('full game flow', { timeout: 60_000 }, async () => {
     ws2.send({ t: 'game', a: 'answer', value: correct * 50 + 1000 });
     ws2.send({ t: 'game', a: 'answer', value: 'NaN' });
     if (round !== 2) ws3.send({ t: 'game', a: 'answer', value: correct + 2 });
-    const sub = await ws1.wait((m) => m.t === 'view' && m.view.data?.submitted === true, 3000, 'submitted');
+    const sub = await ws1.wait(
+      (m) => m.t === 'view' && m.view.data?.submitted === true,
+      3000,
+      'submitted',
+    );
     assert.equal(sub.view.data.value, round === 1 ? correct : correct + 1);
 
     if (round === 2) {
@@ -215,7 +329,11 @@ test('full game flow', { timeout: 60_000 }, async () => {
     if (round === 2) assert.deepEqual(d.missing, [p3.id]);
     else assert.equal(d.guesses.find((g) => g.pid === p3.id).points, 1);
     if (round === 1 && !perfect.done) {
-      const ach = await ws1.wait((m) => m.t === 'achievement' && m.ach.key === 'quiz:perfect_answer', 3000, 'achievement');
+      const ach = await ws1.wait(
+        (m) => m.t === 'achievement' && m.ach.key === 'quiz:perfect_answer',
+        3000,
+        'achievement',
+      );
       assert.equal(ach.ach.first, true);
       perfect.done = true;
     }
@@ -247,7 +365,10 @@ test('full game flow', { timeout: 60_000 }, async () => {
   assert.equal(st.view.cards.length, 3);
   // only the core stats and the stats of the game just played, not every game of the profile
   for (const card of st.view.cards) {
-    assert.ok(card.stats.every((l) => !l.game || l.gameId === 'quiz'), 'only quiz stats on the stats screen');
+    assert.ok(
+      card.stats.every((l) => !l.game || l.gameId === 'quiz'),
+      'only quiz stats on the stats screen',
+    );
     assert.ok(card.stats.some((l) => l.gameId === 'quiz'));
   }
 
@@ -272,12 +393,23 @@ test('full game flow', { timeout: 60_000 }, async () => {
   let free = players((await req('GET', `${P}/api/profiles/free`, { cookie: c4 })).json.profiles);
   assert.equal(free.length, 0, 'all profiles online');
   ws3.close();
-  await host.wait((m) => m.t === 'room' && m.players.filter((p) => p.online).length === 2, 3000, 'cleo offline');
+  await host.wait(
+    (m) => m.t === 'room' && m.players.filter((p) => p.online).length === 2,
+    3000,
+    'cleo offline',
+  );
   free = players((await req('GET', `${P}/api/profiles/free`, { cookie: c4 })).json.profiles);
-  assert.deepEqual(free.map((p) => p.id), [p3.id]);
+  assert.deepEqual(
+    free.map((p) => p.id),
+    [p3.id],
+  );
   const claim = await req('POST', `${P}/api/profile/claim`, { cookie: c4, body: { id: p3.id } });
   assert.equal(claim.json.profile.name, 'Cleoscript');
-  assert.equal((await req('POST', `${P}/api/profile/claim`, { cookie: c4, body: { id: p1.id } })).status, 409, 'online profile cannot be claimed');
+  assert.equal(
+    (await req('POST', `${P}/api/profile/claim`, { cookie: c4, body: { id: p1.id } })).status,
+    409,
+    'online profile cannot be claimed',
+  );
   // old device was unbound from Cleo
   assert.equal((await req('GET', `${P}/api/me`, { cookie: c3 })).json.profile, null);
 
@@ -304,11 +436,28 @@ test('quiz poker: showdown, fold-out win, side effects', { timeout: 90_000 }, as
   host.send({ t: 'settings', gameId: 'poker' });
   const settings = await host.wait((m) => m.t === 'settings' && m.gameId === 'poker');
   const sets = settings.schema.find((f) => f.key === 'sets').options.map((o) => o.value);
-  host.send({ t: 'start', gameId: 'poker', settings: { startChips: 1000, bigBlind: 50, blindEvery: 1, maxHands: 3, guessTime: 15, actionTime: 10, sets } });
+  host.send({
+    t: 'start',
+    gameId: 'poker',
+    settings: {
+      startChips: 1000,
+      bigBlind: 50,
+      blindEvery: 1,
+      maxHands: 3,
+      guessTime: 15,
+      actionTime: 10,
+      sets,
+    },
+  });
   await host.view('intro');
   host.send({ t: 'next' });
 
-  const table = (pred, label) => host.wait((m) => m.t === 'view' && m.view?.data?.screen === 'table' && pred(m.view.data), 15000, label);
+  const table = (pred, label) =>
+    host.wait(
+      (m) => m.t === 'view' && m.view?.data?.screen === 'table' && pred(m.view.data),
+      15000,
+      label,
+    );
 
   /** plays one hand; policy(phone, view) → action */
   async function playHand(handNo, guessFor, policy) {
@@ -318,7 +467,14 @@ test('quiz poker: showdown, fold-out win, side effects', { timeout: 90_000 }, as
     for (const ph of phones) ph.ws.send({ t: 'game', a: 'guess', value: guessFor(ph, answer) });
     const done = new Set();
     for (;;) {
-      const m = await table((d) => d.hand === handNo && ((d.phase === 'bet' && d.turn && !done.has(`${d.turn.pid}${d.turn.endsAt}`)) || d.phase === 'showdown' || d.phase === 'win'), 'turn or result');
+      const m = await table(
+        (d) =>
+          d.hand === handNo &&
+          ((d.phase === 'bet' && d.turn && !done.has(`${d.turn.pid}${d.turn.endsAt}`)) ||
+            d.phase === 'showdown' ||
+            d.phase === 'win'),
+        'turn or result',
+      );
       const d = m.view.data;
       if (d.phase === 'showdown' || d.phase === 'win') return { d, answer };
       done.add(`${d.turn.pid}${d.turn.endsAt}`);
@@ -328,28 +484,50 @@ test('quiz poker: showdown, fold-out win, side effects', { timeout: 90_000 }, as
   }
 
   // hand 1: everybody calls/checks down → showdown, Pia guessed exactly
-  const h1 = await playHand(1, (ph, a) => (ph.name === 'Pia' ? a : a * 3 + 7), () => ({ action: 'call' }));
+  const h1 = await playHand(
+    1,
+    (ph, a) => (ph.name === 'Pia' ? a : a * 3 + 7),
+    () => ({ action: 'call' }),
+  );
   assert.equal(h1.d.phase, 'showdown');
   assert.equal(h1.d.answer, h1.answer);
   assert.equal(h1.d.hints.length, 2);
   const pia = phones[0];
   assert.deepEqual(Object.keys(h1.d.result.won), [pia.pid]);
   assert.equal(h1.d.result.won[pia.pid], 150);
-  assert.ok(h1.d.seats.every((s) => s.guess != null), 'guesses revealed at showdown');
+  assert.ok(
+    h1.d.seats.every((s) => s.guess != null),
+    'guesses revealed at showdown',
+  );
   const total = h1.d.seats.reduce((a, s) => a + s.chips, 0);
   assert.equal(total, 3000, 'chips are conserved');
-  const ach = await pia.ws.wait((m) => m.t === 'achievement' && m.ach.key === 'poker:bullseye', 3000, 'bullseye');
+  const ach = await pia.ws.wait(
+    (m) => m.t === 'achievement' && m.ach.key === 'poker:bullseye',
+    3000,
+    'bullseye',
+  );
   assert.ok(ach);
   host.send({ t: 'next' }); // skip showdown pause
 
   // hand 2 (blinds went up): Ole raises, everybody else folds → wins without showdown
-  const h2 = await playHand(2, (ph, a) => (ph.name === 'Ole' ? a * 10 + 100 : a), (ph) => (ph.name === 'Ole' ? { action: 'raise', amount: 400 } : { action: 'fold' }));
+  const h2 = await playHand(
+    2,
+    (ph, a) => (ph.name === 'Ole' ? a * 10 + 100 : a),
+    (ph) => (ph.name === 'Ole' ? { action: 'raise', amount: 400 } : { action: 'fold' }),
+  );
   assert.equal(h2.d.phase, 'win');
   assert.equal(h2.d.bb, 80, 'blinds increased ×1.5 (rounded to 10)');
-  assert.ok(h2.d.seats.every((s) => s.guess == null), 'no guesses shown without showdown');
+  assert.ok(
+    h2.d.seats.every((s) => s.guess == null),
+    'no guesses shown without showdown',
+  );
   const ole = phones[1];
   assert.deepEqual(Object.keys(h2.d.result.won), [ole.pid]);
-  await ole.ws.wait((m) => m.t === 'achievement' && m.ach.key === 'poker:bluff', 3000, 'bluff achievement');
+  await ole.ws.wait(
+    (m) => m.t === 'achievement' && m.ach.key === 'poker:bluff',
+    3000,
+    'bluff achievement',
+  );
   host.send({ t: 'next' });
 
   // hand 3: nobody guesses, host skips the guess phase → everyone stays in, pot is split
@@ -358,7 +536,13 @@ test('quiz poker: showdown, fold-out win, side effects', { timeout: 90_000 }, as
   const done3 = new Set();
   let d3;
   for (;;) {
-    const m = await table((d) => d.hand === 3 && ((d.phase === 'bet' && d.turn && !done3.has(`${d.turn.pid}${d.turn.endsAt}`)) || d.phase === 'showdown'), 'hand 3');
+    const m = await table(
+      (d) =>
+        d.hand === 3 &&
+        ((d.phase === 'bet' && d.turn && !done3.has(`${d.turn.pid}${d.turn.endsAt}`)) ||
+          d.phase === 'showdown'),
+      'hand 3',
+    );
     d3 = m.view.data;
     if (d3.phase === 'showdown') break;
     done3.add(`${d3.turn.pid}${d3.turn.endsAt}`);
@@ -371,7 +555,10 @@ test('quiz poker: showdown, fold-out win, side effects', { timeout: 90_000 }, as
   const ranking = pod.view.ranking;
   assert.equal(ranking.length, 3);
   assert.match(ranking[0].label, /Chips/);
-  assert.equal(ranking.reduce((a, r) => a + r.score, 0), 3000);
+  assert.equal(
+    ranking.reduce((a, r) => a + r.score, 0),
+    3000,
+  );
   const det = (await req('GET', `${P}/api/profile/details`, { cookie: pia.cookie })).json;
   assert.equal(det.stats.find((l) => l.label === 'Hände gespielt').value, 3);
   host.send({ t: 'lobby' });
@@ -388,14 +575,36 @@ test('song quiz: timeline mode with local files, tokens, buying', { timeout: 90_
   const setsField = settings.schema.find((f) => f.key === 'sets');
   const custom = setsField.options.find((o) => o.custom);
   assert.equal(custom.badge, '8/8', 'local files are playable without yt-dlp');
-  assert.ok(setsField.options.filter((o) => !o.custom).every((o) => o.badge.startsWith('0/')), 'nothing downloaded');
+  assert.ok(
+    setsField.options.filter((o) => !o.custom).every((o) => o.badge.startsWith('0/')),
+    'nothing downloaded',
+  );
   // starting with only unplayable lists fails nicely
-  host.send({ t: 'start', gameId: 'songs', settings: { sets: setsField.options.filter((o) => !o.custom).map((o) => o.value) } });
+  host.send({
+    t: 'start',
+    gameId: 'songs',
+    settings: { sets: setsField.options.filter((o) => !o.custom).map((o) => o.value) },
+  });
   const err = await host.wait((m) => m.t === 'error');
   assert.equal(err.key, 'songs.errors.notEnough');
 
-  host.send({ t: 'start', gameId: 'songs', settings: { mode: 'timeline', rounds: 5, target: 3, clipTime: 10, startAt: 'start', sets: [custom.value] } });
-  const first = await host.wait((m) => m.t === 'error' || (m.t === 'view' && m.view?.data?.screen === 'intro'), 5000, 'intro or error');
+  host.send({
+    t: 'start',
+    gameId: 'songs',
+    settings: {
+      mode: 'timeline',
+      rounds: 5,
+      target: 3,
+      clipTime: 10,
+      startAt: 'start',
+      sets: [custom.value],
+    },
+  });
+  const first = await host.wait(
+    (m) => m.t === 'error' || (m.t === 'view' && m.view?.data?.screen === 'intro'),
+    5000,
+    'intro or error',
+  );
   assert.notEqual(first.t, 'error', JSON.stringify(first));
   const intro = first;
   assert.equal(intro.view.data.mode, 'timeline');
@@ -405,7 +614,11 @@ test('song quiz: timeline mode with local files, tokens, buying', { timeout: 90_
 
   const byFile = new Map(SONGS.map((s) => [s.file, s]));
   for (let round = 1; round <= 5; round++) {
-    const l = await host.wait((m) => m.t === 'view' && m.view?.data?.screen === 'listen' && m.view.data.round === round, 8000, `listen ${round}`);
+    const l = await host.wait(
+      (m) => m.t === 'view' && m.view?.data?.screen === 'listen' && m.view.data.round === round,
+      8000,
+      `listen ${round}`,
+    );
     const d = l.view.data;
     assert.equal(d.source.type, 'file');
     assert.equal(d.startAt, 0);
@@ -413,28 +626,53 @@ test('song quiz: timeline mode with local files, tokens, buying', { timeout: 90_
     if (round === 1) {
       // songs only for host screens (a VIP's host login)
       const { cookie } = await hostCookie(srv);
-      const audio = await fetch(`${P}${d.source.url}`, { headers: { Range: 'bytes=0-99', Cookie: cookie } });
+      const audio = await fetch(`${P}${d.source.url}`, {
+        headers: { Range: 'bytes=0-99', Cookie: cookie },
+      });
       assert.equal(audio.status, 206);
       assert.equal(audio.headers.get('content-type'), 'audio/wav');
       assert.equal((await audio.arrayBuffer()).byteLength, 100);
-      assert.equal((await fetch(`${P}${d.source.url}`)).status, 401, 'songs are not served to phones');
+      assert.equal(
+        (await fetch(`${P}${d.source.url}`)).status,
+        401,
+        'songs are not served to phones',
+      );
       assert.equal((await fetch(`${H}${d.source.url}`)).status, 404, 'nor on the admin port');
-      assert.equal((await fetch(`${P}/media/songs/..%2F..%2Fetc%2Fpasswd`, { headers: { Cookie: cookie } })).status, 404);
+      assert.equal(
+        (await fetch(`${P}/media/songs/..%2F..%2Fetc%2Fpasswd`, { headers: { Cookie: cookie } }))
+          .status,
+        404,
+      );
     }
     for (const [i, ph] of phones.entries()) {
-      const v = (await ph.ws.wait((m) => m.t === 'view' && m.view?.data?.screen === 'place' && m.view.data.round === round, 5000, 'place')).view.data;
+      const v = (
+        await ph.ws.wait(
+          (m) => m.t === 'view' && m.view?.data?.screen === 'place' && m.view.data.round === round,
+          5000,
+          'place',
+        )
+      ).view.data;
       const correct = v.timeline.findIndex((c) => c.year > song!.year);
       const slot = correct < 0 ? v.timeline.length : correct;
       if (i === 0) {
         // Lia knows everything and names the song (→ token)
-        ph.ws.send({ t: 'game', a: 'name', title: song!.title.toLowerCase(), artist: song!.artist });
+        ph.ws.send({
+          t: 'game',
+          a: 'name',
+          title: song!.title.toLowerCase(),
+          artist: song!.artist,
+        });
         ph.ws.send({ t: 'game', a: 'place', slot });
       } else if (i === 1) {
         // Max always places at the wrong end
         ph.ws.send({ t: 'game', a: 'place', slot: slot === 0 ? v.timeline.length : 0 });
       } else if (round === 1) {
         ph.ws.send({ t: 'game', a: 'decade' });
-        const dv = await ph.ws.wait((m) => m.t === 'view' && m.view?.data?.decade != null, 3000, 'decade');
+        const dv = await ph.ws.wait(
+          (m) => m.t === 'view' && m.view?.data?.decade != null,
+          3000,
+          'decade',
+        );
         assert.equal(dv.view.data.decade, Math.floor(song!.year / 10) * 10);
         assert.equal(dv.view.data.tokens, 1);
         ph.ws.send({ t: 'game', a: 'buy' }); // only 1 token left → ignored
@@ -443,7 +681,11 @@ test('song quiz: timeline mode with local files, tokens, buying', { timeout: 90_
         ph.ws.send({ t: 'game', a: 'place', slot });
       }
     }
-    const r = await host.wait((m) => m.t === 'view' && m.view?.data?.screen === 'reveal' && m.view.data.round === round, 8000, `reveal ${round}`);
+    const r = await host.wait(
+      (m) => m.t === 'view' && m.view?.data?.screen === 'reveal' && m.view.data.round === round,
+      8000,
+      `reveal ${round}`,
+    );
     const res = r.view.data;
     assert.equal(res.song.year, song!.year);
     const lia = res.players.find((p) => p.pid === phones[0].pid);
@@ -453,7 +695,12 @@ test('song quiz: timeline mode with local files, tokens, buying', { timeout: 90_
     assert.equal(max.result.correct, false);
     assert.equal(lia.cards, round + 1);
     if (lia.cards >= 3) {
-      assert.deepEqual(res.winners.sort(), [phones[0].pid, phones[2].pid].sort().filter((pid) => res.players.find((p) => p.pid === pid).cards >= 3));
+      assert.deepEqual(
+        res.winners.sort(),
+        [phones[0].pid, phones[2].pid]
+          .sort()
+          .filter((pid) => res.players.find((p) => p.pid === pid).cards >= 3),
+      );
       break;
     }
     host.send({ t: 'next' });
@@ -469,107 +716,150 @@ test('song quiz: timeline mode with local files, tokens, buying', { timeout: 90_
   host.close();
 });
 
-test('wer bin ich: one guess per hint, first correct guess wins, letters, no winner', { timeout: 90_000 }, async () => {
-  const { host, phones } = await setupTable(['Rea', 'Sam', 'Tom']);
-  host.send({ t: 'settings', gameId: 'whoami' });
-  const settings = await host.wait((m) => m.t === 'settings' && m.gameId === 'whoami');
-  const opts = settings.schema.find((f) => f.key === 'sets').options;
-  const setA = opts.find((o) => o.label === 'Testfiguren A');
-  const setB = opts.find((o) => o.label === 'Testfiguren B');
-  assert.ok(setA && setB && opts.some((o) => !o.custom && o.count >= 10), 'built-in and custom sets');
-  const play = (ph, pred, label) => ph.ws.wait((m) => m.t === 'view' && m.view?.data?.screen === 'play' && pred(m.view.data), 8000, label);
-  const hostPlay = (pred, label) => host.wait((m) => m.t === 'view' && m.view?.data?.screen === 'play' && pred(m.view.data), 8000, label);
+test(
+  'wer bin ich: one guess per hint, first correct guess wins, letters, no winner',
+  { timeout: 90_000 },
+  async () => {
+    const { host, phones } = await setupTable(['Rea', 'Sam', 'Tom']);
+    host.send({ t: 'settings', gameId: 'whoami' });
+    const settings = await host.wait((m) => m.t === 'settings' && m.gameId === 'whoami');
+    const opts = settings.schema.find((f) => f.key === 'sets').options;
+    const setA = opts.find((o) => o.label === 'Testfiguren A');
+    const setB = opts.find((o) => o.label === 'Testfiguren B');
+    assert.ok(
+      setA && setB && opts.some((o) => !o.custom && o.count >= 10),
+      'built-in and custom sets',
+    );
+    const play = (ph, pred, label) =>
+      ph.ws.wait(
+        (m) => m.t === 'view' && m.view?.data?.screen === 'play' && pred(m.view.data),
+        8000,
+        label,
+      );
+    const hostPlay = (pred, label) =>
+      host.wait(
+        (m) => m.t === 'view' && m.view?.data?.screen === 'play' && pred(m.view.data),
+        8000,
+        label,
+      );
 
-  // ---- game 1: Rea guesses wrong in round 1, right (alias) in round 2
-  host.send({ t: 'start', gameId: 'whoami', settings: { figures: 1, hintTime: 60, letterTime: 1, sets: [setA.value] } });
-  await host.view('intro');
-  host.send({ t: 'next' });
-  const h1 = (await hostPlay((d) => d.step === 1, 'hint 1')).view.data;
-  assert.deepEqual(h1.hints, ['Hinweis eins']);
-  assert.equal(h1.mask, null);
-  assert.equal(h1.points, 4);
-  assert.ok(!JSON.stringify(h1).includes('Zorro'), 'the answer is not sent to the host before the reveal');
-  const [rea, sam] = phones;
-  await play(rea, (d) => d.step === 1, 'rea hint 1');
-  rea.ws.send({ t: 'game', a: 'guess', text: 'Zorrino Falschmann' });
-  const tried = (await play(rea, (d) => d.tried, 'rea tried')).view.data;
-  assert.equal(tried.mine.length, 1);
-  assert.ok(!JSON.stringify(tried).includes('Testmann'), 'phones never see the answer either');
-  rea.ws.send({ t: 'game', a: 'guess', text: 'Zorro' }); // second try in the same round → ignored
-  const hw = (await hostPlay((d) => d.feed.length === 1, 'feed')).view.data;
-  assert.equal(hw.feed[0].ok, false);
-  assert.deepEqual(hw.tried, [rea.pid]);
-  host.send({ t: 'next' });
-  await play(rea, (d) => d.step === 2 && !d.tried, 'rea hint 2');
-  rea.ws.send({ t: 'game', a: 'guess', text: 'zoro' });
-  // the figure keeps running – and the answer stays secret for the others
-  const after = (await hostPlay((d) => d.solved.length === 1, 'rea solved')).view.data;
-  assert.equal(after.step, 2);
-  assert.deepEqual(after.solved, [{ pid: rea.pid, step: 2, points: 3 + 3, order: 0 }]);
-  assert.ok(!JSON.stringify(after).includes('zoro'), 'correct answers are hidden on the TV');
-  const reaView = (await play(rea, (d) => d.solved, 'rea solved view')).view.data;
-  assert.equal(reaView.solved.points, 6);
-  rea.ws.send({ t: 'game', a: 'guess', text: 'nochmal' }); // solved players can't guess anymore
-  sam.ws.send({ t: 'game', a: 'guess', text: 'Zorro Testman' });
-  const two = (await hostPlay((d) => d.solved.length === 2, 'sam solved')).view.data;
-  assert.equal(two.solved[1].points, 3 + 2, 'second correct answer: smaller speed bonus');
-  assert.equal(two.feed.length, 3);
-  // Tom never gets it: hint 3, then the letters run until the name is complete
-  const tom = phones[2];
-  host.send({ t: 'next' });
-  await play(tom, (d) => d.step === 3, 'tom hint 3');
-  host.send({ t: 'next' });
-  await play(tom, (d) => d.phase === 'letters', 'tom letters');
-  tom.ws.send({ t: 'game', a: 'guess', text: 'Zebra' }); // last try used → letters speed up
-  const rv = (await host.view('reveal', 15000)).view.data;
-  assert.equal(rv.name, 'Zorro Testmann');
-  assert.deepEqual(rv.solvers.map((r) => r.pid), [rea.pid, sam.pid]);
-  assert.equal(rv.winner, rea.pid);
-  assert.match(rv.face, /^\/media\/faces\/[0-9a-f]+\.png$/);
-  const face = await fetch(`${P}${rv.face}`);
-  assert.equal(face.status, 200);
-  assert.equal(face.headers.get('content-type'), 'image/png');
-  const pr = (await tom.ws.view('reveal')).view.data;
-  assert.equal(pr.won, false);
-  assert.equal(pr.solvers, 2);
-  host.send({ t: 'next' });
-  const pod1 = await host.view('podium', 10000);
-  assert.deepEqual(pod1.view.ranking.map((r) => r.score), [6, 5, 0]);
-  assert.equal(pod1.view.ranking[0].id, rea.pid);
-  assert.equal(pod1.view.noWinner, false);
-  host.send({ t: 'lobby' });
+    // ---- game 1: Rea guesses wrong in round 1, right (alias) in round 2
+    host.send({
+      t: 'start',
+      gameId: 'whoami',
+      settings: { figures: 1, hintTime: 60, letterTime: 1, sets: [setA.value] },
+    });
+    await host.view('intro');
+    host.send({ t: 'next' });
+    const h1 = (await hostPlay((d) => d.step === 1, 'hint 1')).view.data;
+    assert.deepEqual(h1.hints, ['Hinweis eins']);
+    assert.equal(h1.mask, null);
+    assert.equal(h1.points, 4);
+    assert.ok(
+      !JSON.stringify(h1).includes('Zorro'),
+      'the answer is not sent to the host before the reveal',
+    );
+    const [rea, sam] = phones;
+    await play(rea, (d) => d.step === 1, 'rea hint 1');
+    rea.ws.send({ t: 'game', a: 'guess', text: 'Zorrino Falschmann' });
+    const tried = (await play(rea, (d) => d.tried, 'rea tried')).view.data;
+    assert.equal(tried.mine.length, 1);
+    assert.ok(!JSON.stringify(tried).includes('Testmann'), 'phones never see the answer either');
+    rea.ws.send({ t: 'game', a: 'guess', text: 'Zorro' }); // second try in the same round → ignored
+    const hw = (await hostPlay((d) => d.feed.length === 1, 'feed')).view.data;
+    assert.equal(hw.feed[0].ok, false);
+    assert.deepEqual(hw.tried, [rea.pid]);
+    host.send({ t: 'next' });
+    await play(rea, (d) => d.step === 2 && !d.tried, 'rea hint 2');
+    rea.ws.send({ t: 'game', a: 'guess', text: 'zoro' });
+    // the figure keeps running – and the answer stays secret for the others
+    const after = (await hostPlay((d) => d.solved.length === 1, 'rea solved')).view.data;
+    assert.equal(after.step, 2);
+    assert.deepEqual(after.solved, [{ pid: rea.pid, step: 2, points: 3 + 3, order: 0 }]);
+    assert.ok(!JSON.stringify(after).includes('zoro'), 'correct answers are hidden on the TV');
+    const reaView = (await play(rea, (d) => d.solved, 'rea solved view')).view.data;
+    assert.equal(reaView.solved.points, 6);
+    rea.ws.send({ t: 'game', a: 'guess', text: 'nochmal' }); // solved players can't guess anymore
+    sam.ws.send({ t: 'game', a: 'guess', text: 'Zorro Testman' });
+    const two = (await hostPlay((d) => d.solved.length === 2, 'sam solved')).view.data;
+    assert.equal(two.solved[1].points, 3 + 2, 'second correct answer: smaller speed bonus');
+    assert.equal(two.feed.length, 3);
+    // Tom never gets it: hint 3, then the letters run until the name is complete
+    const tom = phones[2];
+    host.send({ t: 'next' });
+    await play(tom, (d) => d.step === 3, 'tom hint 3');
+    host.send({ t: 'next' });
+    await play(tom, (d) => d.phase === 'letters', 'tom letters');
+    tom.ws.send({ t: 'game', a: 'guess', text: 'Zebra' }); // last try used → letters speed up
+    const rv = (await host.view('reveal', 15000)).view.data;
+    assert.equal(rv.name, 'Zorro Testmann');
+    assert.deepEqual(
+      rv.solvers.map((r) => r.pid),
+      [rea.pid, sam.pid],
+    );
+    assert.equal(rv.winner, rea.pid);
+    assert.match(rv.face, /^\/media\/faces\/[0-9a-f]+\.png$/);
+    const face = await fetch(`${P}${rv.face}`);
+    assert.equal(face.status, 200);
+    assert.equal(face.headers.get('content-type'), 'image/png');
+    const pr = (await tom.ws.view('reveal')).view.data;
+    assert.equal(pr.won, false);
+    assert.equal(pr.solvers, 2);
+    host.send({ t: 'next' });
+    const pod1 = await host.view('podium', 10000);
+    assert.deepEqual(
+      pod1.view.ranking.map((r) => r.score),
+      [6, 5, 0],
+    );
+    assert.equal(pod1.view.ranking[0].id, rea.pid);
+    assert.equal(pod1.view.noWinner, false);
+    host.send({ t: 'lobby' });
 
-  // ---- game 2: nobody gets it – hints run out, letters pop in, nobody wins
-  host.send({ t: 'start', gameId: 'whoami', settings: { figures: 1, hintTime: 5, letterTime: 1, sets: [setB.value] } });
-  await host.view('intro');
-  host.send({ t: 'next' });
-  await hostPlay((d) => d.step === 1, 'B hint 1');
-  host.send({ t: 'next' });
-  await hostPlay((d) => d.step === 2, 'B hint 2');
-  host.send({ t: 'next' });
-  const lt = (await hostPlay((d) => d.phase === 'letters', 'letters')).view.data;
-  assert.deepEqual(lt.mask, ['I', null, null, ' ', 'I', null]);
-  assert.equal(lt.points, 1);
-  // everybody uses the last try → the remaining letters come quickly
-  for (const ph of phones) ph.ws.send({ t: 'game', a: 'guess', text: 'Irgendwer' });
-  const full = (await hostPlay((d) => d.phase === 'letters' && d.lettersLeft === 0, 'all letters')).view.data;
-  assert.deepEqual(full.mask, [...'Ida Ix']);
-  const rv2 = (await host.view('reveal', 5000)).view.data;
-  assert.equal(rv2.winner, null);
-  assert.equal(rv2.face, null);
-  const pod2 = await host.view('podium', 15000);
-  assert.equal(pod2.view.noWinner, true);
-  assert.ok(pod2.view.ranking.every((r) => r.pose === 'disappointed'));
-  // (game 1 left an older result view in the phone's buffer)
-  const res = (await phones[0].ws.wait((m) => m.t === 'view' && m.view?.screen === 'result' && m.view.noWinner, 5000, 'no-winner result')).view;
-  assert.ok(!res.earned.some((a) => a.key === 'core:first_win'));
-  host.send({ t: 'lobby' });
-  for (const ph of phones) ph.ws.close();
-  host.close();
-});
+    // ---- game 2: nobody gets it – hints run out, letters pop in, nobody wins
+    host.send({
+      t: 'start',
+      gameId: 'whoami',
+      settings: { figures: 1, hintTime: 5, letterTime: 1, sets: [setB.value] },
+    });
+    await host.view('intro');
+    host.send({ t: 'next' });
+    await hostPlay((d) => d.step === 1, 'B hint 1');
+    host.send({ t: 'next' });
+    await hostPlay((d) => d.step === 2, 'B hint 2');
+    host.send({ t: 'next' });
+    const lt = (await hostPlay((d) => d.phase === 'letters', 'letters')).view.data;
+    assert.deepEqual(lt.mask, ['I', null, null, ' ', 'I', null]);
+    assert.equal(lt.points, 1);
+    // everybody uses the last try → the remaining letters come quickly
+    for (const ph of phones) ph.ws.send({ t: 'game', a: 'guess', text: 'Irgendwer' });
+    const full = (
+      await hostPlay((d) => d.phase === 'letters' && d.lettersLeft === 0, 'all letters')
+    ).view.data;
+    assert.deepEqual(full.mask, [...'Ida Ix']);
+    const rv2 = (await host.view('reveal', 5000)).view.data;
+    assert.equal(rv2.winner, null);
+    assert.equal(rv2.face, null);
+    const pod2 = await host.view('podium', 15000);
+    assert.equal(pod2.view.noWinner, true);
+    assert.ok(pod2.view.ranking.every((r) => r.pose === 'disappointed'));
+    // (game 1 left an older result view in the phone's buffer)
+    const res = (
+      await phones[0].ws.wait(
+        (m) => m.t === 'view' && m.view?.screen === 'result' && m.view.noWinner,
+        5000,
+        'no-winner result',
+      )
+    ).view;
+    assert.ok(!res.earned.some((a) => a.key === 'core:first_win'));
+    host.send({ t: 'lobby' });
+    for (const ph of phones) ph.ws.close();
+    host.close();
+  },
+);
 
 test('auth is rate limited', async () => {
   let last;
-  for (let i = 0; i < 45 && last?.status !== 429; i++) last = await req('POST', `${P}/api/auth`, { body: { code: 'ZZZZZ' } });
+  for (let i = 0; i < 45 && last?.status !== 429; i++)
+    last = await req('POST', `${P}/api/auth`, { body: { code: 'ZZZZZ' } });
   assert.equal(last.status, 429);
 });

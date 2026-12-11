@@ -2,7 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseFigureFile, loadFigureSets, matchesFigure, nameMask, maskView, answerVariants } from '../server/games/whoami/figures.ts';
+import {
+  parseFigureFile,
+  loadFigureSets,
+  matchesFigure,
+  nameMask,
+  maskView,
+  answerVariants,
+} from '../server/games/whoami/figures.ts';
 import { pointsFor, speedBonus } from '../server/games/whoami/index.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,7 +49,8 @@ test('built-in figures are valid', () => {
       assert.ok(!names.has(f.name), `duplicate ${f.name}`);
       names.add(f.name);
       // a hint must never contain the full name
-      for (const h of f.hints) assert.ok(!h.toLowerCase().includes(f.name.toLowerCase()), `${f.name}: "${h}"`);
+      for (const h of f.hints)
+        assert.ok(!h.toLowerCase().includes(f.name.toLowerCase()), `${f.name}: "${h}"`);
       assert.ok(matchesFigure(f.name, f), f.name);
     }
   }
@@ -51,8 +59,17 @@ test('built-in figures are valid', () => {
 
 test('answer matching is forgiving but not too forgiving', () => {
   const merkel = { name: 'Angela Merkel', aliases: ['Angie'] };
-  for (const ok of ['Angela Merkel', 'angela merkl', 'Merkel', 'ANGIE', 'Angela Dorothea Merkel', 'die Merkel']) assert.ok(matchesFigure(ok, merkel), ok);
-  for (const no of ['Angela', 'Helmut Kohl', 'Merkur', 'a', '']) assert.ok(!matchesFigure(no, merkel), no);
+  for (const ok of [
+    'Angela Merkel',
+    'angela merkl',
+    'Merkel',
+    'ANGIE',
+    'Angela Dorothea Merkel',
+    'die Merkel',
+  ])
+    assert.ok(matchesFigure(ok, merkel), ok);
+  for (const no of ['Angela', 'Helmut Kohl', 'Merkur', 'a', ''])
+    assert.ok(!matchesFigure(no, merkel), no);
   const mlk = { name: 'Martin Luther King', aliases: ['MLK'], surname: false };
   assert.ok(matchesFigure('Martin Luther King', mlk));
   assert.ok(matchesFigure('mlk', mlk));
@@ -61,7 +78,11 @@ test('answer matching is forgiving but not too forgiving', () => {
   const bond = { name: 'James Bond', aliases: ['Bond', '007'] };
   assert.ok(matchesFigure('007', bond));
   assert.ok(!matchesFigure('008', bond), 'short answers must match exactly');
-  assert.deepEqual(answerVariants({ name: 'Johnny Depp', aliases: [] }), ['johnny depp'], 'short surnames are not added automatically');
+  assert.deepEqual(
+    answerVariants({ name: 'Johnny Depp', aliases: [] }),
+    ['johnny depp'],
+    'short surnames are not added automatically',
+  );
 });
 
 test('name mask shows the initials and hides the rest', () => {
@@ -69,7 +90,21 @@ test('name mask shows the initials and hides the rest', () => {
   assert.equal(hidden.length, 10);
   assert.deepEqual(maskView(chars, new Set(hidden)).join(','), 'A,,,,,, ,M,,,,,');
   const e = nameMask('Elizabeth II.');
-  assert.deepEqual(maskView(e.chars, new Set(e.hidden)), ['E', null, null, null, null, null, null, null, null, ' ', 'I', null, '.']);
+  assert.deepEqual(maskView(e.chars, new Set(e.hidden)), [
+    'E',
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    ' ',
+    'I',
+    null,
+    '.',
+  ]);
   assert.deepEqual(nameMask('Asterix').hidden.length, 6);
 });
 

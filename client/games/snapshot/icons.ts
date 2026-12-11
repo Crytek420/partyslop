@@ -2,8 +2,21 @@
 import type { PickupKind } from '/shared/games/snapshot.js';
 
 const PAL: Record<string, string> = {
-  k: '#1a1410', y: '#ffd23f', o: '#ff9f1c', w: '#ffffff', r: '#e0262f', b: '#f2d7a6', p: '#8a4fff', P: '#c49bff',
-  g: '#3a5a2a', G: '#6b8f3a', s: '#9aa0a6', d: '#4a4f55', n: '#7a5232', B: '#ffe680', c: '#3ef2ff',
+  k: '#1a1410',
+  y: '#ffd23f',
+  o: '#ff9f1c',
+  w: '#ffffff',
+  r: '#e0262f',
+  b: '#f2d7a6',
+  p: '#8a4fff',
+  P: '#c49bff',
+  g: '#3a5a2a',
+  G: '#6b8f3a',
+  s: '#9aa0a6',
+  d: '#4a4f55',
+  n: '#7a5232',
+  B: '#ffe680',
+  c: '#3ef2ff',
 };
 
 const ART: Record<PickupKind, string[]> = {
@@ -100,10 +113,12 @@ export function iconCanvas(kind: PickupKind, k = 1): HTMLCanvasElement {
   c.width = 12 * k;
   c.height = 12 * k;
   const g = c.getContext('2d')!;
-  art.forEach((row, y) => [...row].forEach((ch, x) => {
-    if (ch === '.') return;
-    g.fillStyle = PAL[ch];
-    g.fillRect(x * k, y * k, k, k);
-  }));
+  art.forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      if (ch === '.') return;
+      g.fillStyle = PAL[ch];
+      g.fillRect(x * k, y * k, k, k);
+    }),
+  );
   return c;
 }

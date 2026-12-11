@@ -1,8 +1,23 @@
 import { RoundGame } from '../base.ts';
-import { builtinDir, loadTextSets, parseLineFile, pickFresh, setsField, gameError, contentKey, type LineFile, type Picked } from '../../content.ts';
+import {
+  builtinDir,
+  loadTextSets,
+  parseLineFile,
+  pickFresh,
+  setsField,
+  gameError,
+  contentKey,
+  type LineFile,
+  type Picked,
+} from '../../content.ts';
 import type { GameDef, HostMsg } from '../../types.ts';
 import type { ContentReport } from '../../report.ts';
-import type { QuipResult, QuipSettings, QuipTypes, VoteOption } from '../../../shared/games/quip.ts';
+import type {
+  QuipResult,
+  QuipSettings,
+  QuipTypes,
+  VoteOption,
+} from '../../../shared/games/quip.ts';
 
 export interface Prompt {
   prompt: string;
@@ -36,7 +51,10 @@ const MAX_ANSWER = 60;
 export const POINTS = { vote: 100, win: 100, sweep: 200, finalVote: 300 };
 
 /** Prompt file: one sentence per line, "___" marks the gap (optional – otherwise it's a question). */
-export function parsePromptFile(text: string, fallbackTitle = 'Pointen'): LineFile<Prompt> & { prompts: Prompt[] } {
+export function parsePromptFile(
+  text: string,
+  fallbackTitle = 'Pointen',
+): LineFile<Prompt> & { prompts: Prompt[] } {
   const r = parseLineFile(text, fallbackTitle, (parts): Prompt | string | null => {
     const prompt = parts.join(' | ').trim();
     if (!prompt) return null;
@@ -46,18 +64,30 @@ export function parsePromptFile(text: string, fallbackTitle = 'Pointen'): LineFi
   return { ...r, prompts: r.items };
 }
 
-export const loadPromptSets = (customDir: string | null) => loadTextSets(BUILTIN_DIR, customDir, parsePromptFile, { field: 'prompts', tag: 'pointenduell' });
+export const loadPromptSets = (customDir: string | null) =>
+  loadTextSets(BUILTIN_DIR, customDir, parsePromptFile, { field: 'prompts', tag: 'pointenduell' });
 
 /** Every player gets two prompts, every prompt two players: prompt i → players i and i+1. */
-export function assignPrompts<P>(players: string[], prompts: P[]): { prompt: P; authors: string[] }[] {
-  return players.map((_, i) => ({ prompt: prompts[i], authors: [players[i], players[(i + 1) % players.length]] }));
+export function assignPrompts<P>(
+  players: string[],
+  prompts: P[],
+): { prompt: P; authors: string[] }[] {
+  return players.map((_, i) => ({
+    prompt: prompts[i],
+    authors: [players[i], players[(i + 1) % players.length]],
+  }));
 }
 
 /**
  * Scores a duel. answers: { [pid]: text|null }, votes: Map voter -> pid voted for.
  * Returns { points: { pid: n }, sweep: pid|null, jinx: bool, winner: pid|null }. Exported for tests.
  */
-export function scoreDuel(authors: string[], answers: Record<string, string | null | undefined>, votes: Map<string, string>, mult = 1): DuelScore {
+export function scoreDuel(
+  authors: string[],
+  answers: Record<string, string | null | undefined>,
+  votes: Map<string, string>,
+  mult = 1,
+): DuelScore {
   const [a, b] = authors;
   const points: Record<string, number> = { [a]: 0, [b]: 0 };
   const ta = answers[a];
@@ -155,21 +185,39 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
 
   /** The prompts a player still has to answer: [{ i, prompt }] */
   todo(pid: string): { i: number; prompt: string; authors: string[] }[] {
-    return this.duels.map((d, i) => ({ i, prompt: d.prompt.prompt, authors: d.authors }))
+    return this.duels
+      .map((d, i) => ({ i, prompt: d.prompt.prompt, authors: d.authors }))
       .filter((d) => d.authors.includes(pid) && this.answers[d.i][pid] === undefined);
   }
 
   myPrompts(pid: string) {
-    return this.duels.map((d, i) => ({ i, prompt: d.prompt.prompt, authors: d.authors })).filter((d) => d.authors.includes(pid));
+    return this.duels
+      .map((d, i) => ({ i, prompt: d.prompt.prompt, authors: d.authors }))
+      .filter((d) => d.authors.includes(pid));
   }
 
   broadcastWrite() {
     const done = this.ctx.participants().filter((p) => !this.todo(p).length);
-    this.ctx.host({ screen: 'write', key: `w${this.round}`, round: this.round, rounds: this.totalRounds, final: this.isFinal, endsAt: this.endsAt, players: this.ctx.participants(), done });
+    this.ctx.host({
+      screen: 'write',
+      key: `w${this.round}`,
+      round: this.round,
+      rounds: this.totalRounds,
+      final: this.isFinal,
+      endsAt: this.endsAt,
+      players: this.ctx.participants(),
+      done,
+    });
     this.ctx.allPlayers((pid) => {
       const todo = this.todo(pid);
       return {
-        screen: 'write', key: `w${this.round}`, round: this.round, rounds: this.totalRounds, final: this.isFinal, endsAt: this.endsAt, max: MAX_ANSWER,
+        screen: 'write',
+        key: `w${this.round}`,
+        round: this.round,
+        rounds: this.totalRounds,
+        final: this.isFinal,
+        endsAt: this.endsAt,
+        max: MAX_ANSWER,
         current: todo[0] ? { i: todo[0].i, prompt: todo[0].prompt } : null,
         count: this.myPrompts(pid).length,
         answered: this.myPrompts(pid).length - todo.length,
@@ -194,7 +242,8 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     this.ctx.stat(pid, 'answers');
     if (!this.todo(pid).length) this.ctx.hostEvent({ e: 'done', pid });
     this.broadcastWrite();
-    if (this.ctx.onlineParticipants().every((p) => !this.todo(p).length)) this.after(900, () => this.startVotes());
+    if (this.ctx.onlineParticipants().every((p) => !this.todo(p).length))
+      this.after(900, () => this.startVotes());
   }
 
   // ------------------------------------------------------------------- vote
@@ -241,16 +290,36 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
   }
 
   optionView(): VoteOption[] {
-    return this.options.map((o, id) => ({ id, text: this.censored.has(id) ? null : o.text, censored: this.censored.has(id) }));
+    return this.options.map((o, id) => ({
+      id,
+      text: this.censored.has(id) ? null : o.text,
+      censored: this.censored.has(id),
+    }));
   }
 
   voteBase() {
     const d = this.duels[this.duelNo];
-    return { screen: 'vote' as const, key: `v${this.round}-${this.duelNo}`, round: this.round, rounds: this.totalRounds, final: this.isFinal, duel: this.duelNo + 1, duels: this.duels.length, prompt: d.prompt.prompt, endsAt: this.endsAt };
+    return {
+      screen: 'vote' as const,
+      key: `v${this.round}-${this.duelNo}`,
+      round: this.round,
+      rounds: this.totalRounds,
+      final: this.isFinal,
+      duel: this.duelNo + 1,
+      duels: this.duels.length,
+      prompt: d.prompt.prompt,
+      endsAt: this.endsAt,
+    };
   }
 
   hostVoteView() {
-    return { ...this.voteBase(), options: this.optionView(), voters: this.voters(), done: [...this.votes.keys()], audience: this.audVotes.size };
+    return {
+      ...this.voteBase(),
+      options: this.optionView(),
+      voters: this.voters(),
+      done: [...this.votes.keys()],
+      audience: this.audVotes.size,
+    };
   }
 
   broadcastVote() {
@@ -259,7 +328,13 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     this.ctx.allPlayers((pid) => {
       const mine = this.options.findIndex((o) => o.pid === pid);
       const canVote = this.voters().includes(pid);
-      return { ...base, options: this.optionView(), mine, canVote, vote: this.votes.get(pid) ?? null };
+      return {
+        ...base,
+        options: this.optionView(),
+        mine,
+        canVote,
+        vote: this.votes.get(pid) ?? null,
+      };
     });
     this.ctx.audience({ ...base, options: this.optionView(), mine: -1, canVote: true, vote: null });
   }
@@ -298,7 +373,8 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
       const id = Number(msg.id);
       if (!this.options[id] || this.censored.has(id)) return undefined;
       this.censored.add(id);
-      for (const m of [this.votes, this.audVotes]) for (const [p, v] of m) if (v === id) m.delete(p);
+      for (const m of [this.votes, this.audVotes])
+        for (const [p, v] of m) if (v === id) m.delete(p);
       this.broadcastVote();
     }
     return undefined;
@@ -313,8 +389,14 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     const { ctx } = this;
     const d = this.duels[this.duelNo];
     // votes are counted per author; censored answers get nothing
-    const votes = new Map([...this.votes].filter(([, id]) => !this.censored.has(id)).map(([v, id]) => [v, this.options[id].pid]));
-    const answers = Object.fromEntries(this.options.map((o, id) => [o.pid, this.censored.has(id) ? null : o.text]));
+    const votes = new Map(
+      [...this.votes]
+        .filter(([, id]) => !this.censored.has(id))
+        .map(([v, id]) => [v, this.options[id].pid]),
+    );
+    const answers = Object.fromEntries(
+      this.options.map((o, id) => [o.pid, this.censored.has(id) ? null : o.text]),
+    );
     let res: DuelScore;
     if (this.isFinal) {
       const points: Record<string, number> = Object.fromEntries(d.authors.map((p) => [p, 0]));
@@ -332,14 +414,22 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     if (res.jinx) for (const p of d.authors) ctx.unlock(p, 'jinx');
     if (res.winner) ctx.stat(res.winner, 'duelsWon');
     const view: QuipResult = {
-      screen: 'result', key: `r${this.round}-${this.duelNo}`, round: this.round, rounds: this.totalRounds, final: this.isFinal,
+      screen: 'result',
+      key: `r${this.round}-${this.duelNo}`,
+      round: this.round,
+      rounds: this.totalRounds,
+      final: this.isFinal,
       prompt: d.prompt.prompt,
-      options: this.options.map((o, id) => ({
-        pid: o.pid, text: this.censored.has(id) ? null : o.text, censored: this.censored.has(id),
-        voters: [...votes].filter(([, p]) => p === o.pid).map(([v]) => v),
-        audience: [...this.audVotes.values()].filter((x) => x === id).length,
-        points: res.points[o.pid] || 0,
-      })).sort((a, b) => b.voters.length - a.voters.length),
+      options: this.options
+        .map((o, id) => ({
+          pid: o.pid,
+          text: this.censored.has(id) ? null : o.text,
+          censored: this.censored.has(id),
+          voters: [...votes].filter(([, p]) => p === o.pid).map(([v]) => v),
+          audience: [...this.audVotes.values()].filter((x) => x === id).length,
+          points: res.points[o.pid] || 0,
+        }))
+        .sort((a, b) => b.voters.length - a.voters.length),
       sweep: res.sweep || null,
       jinx: !!res.jinx,
       forfeit: !!res.forfeit,
@@ -355,7 +445,11 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
       facts: {
         vorlage: d.prompt.prompt,
         finale: this.isFinal || undefined,
-        pointen: view.options.map((o) => ({ name: this.pname(o.pid), text: o.text, stimmen: o.voters.length })),
+        pointen: view.options.map((o) => ({
+          name: this.pname(o.pid),
+          text: o.text,
+          stimmen: o.voters.length,
+        })),
       },
       weight: res.sweep || res.jinx ? 0.9 : 0.6,
       stale: () => this.duelNo !== duel,
@@ -368,7 +462,12 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     const last = this.round >= this.totalRounds;
     this.ctx.host({ screen: 'scores', key: `s${this.round}`, standings, last });
     const by = new Map(standings.map((r) => [r.pid, r]));
-    this.ctx.allPlayers((pid) => ({ screen: 'scores', key: `s${this.round}`, ...(by.get(pid) || {}), players: standings.length }));
+    this.ctx.allPlayers((pid) => ({
+      screen: 'scores',
+      key: `s${this.round}`,
+      ...(by.get(pid) || {}),
+      players: standings.length,
+    }));
     this.ctx.audience({ screen: 'wait', key: `s${this.round}` });
     this.after(SCORES_MS, () => this.nextRound());
     this.modStandings(this.round, this.totalRounds);
@@ -393,7 +492,13 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
     // own prompts are not reported; if only own prompts are on screen, say so
     const prompts = all.filter((p) => !p.setCustom);
     if (!prompts.length) return { set: all[0].setTitle, custom: true, lines: [] };
-    return { set: prompts[0].setTitle, lines: prompts.map((p, i): [string, string] => [prompts.length > 1 ? `Satz ${i + 1}` : 'Satz', p.prompt]) as ContentReport['lines'] };
+    return {
+      set: prompts[0].setTitle,
+      lines: prompts.map((p, i): [string, string] => [
+        prompts.length > 1 ? `Satz ${i + 1}` : 'Satz',
+        p.prompt,
+      ]) as ContentReport['lines'],
+    };
   }
 
   onJoin() {
@@ -402,8 +507,13 @@ class Quip extends RoundGame<QuipTypes, QuipSettings> {
   }
 
   onLeave() {
-    if (this.phase === 'write' && this.ctx.onlineParticipants().every((p) => !this.todo(p).length)) this.after(900, () => this.startVotes());
-    if (this.phase === 'vote' && this.voters().every((p) => !this.ctx.isOnline(p) || this.votes.has(p))) this.after(800, () => this.result());
+    if (this.phase === 'write' && this.ctx.onlineParticipants().every((p) => !this.todo(p).length))
+      this.after(900, () => this.startVotes());
+    if (
+      this.phase === 'vote' &&
+      this.voters().every((p) => !this.ctx.isOnline(p) || this.votes.has(p))
+    )
+      this.after(800, () => this.result());
   }
 }
 
@@ -411,7 +521,11 @@ const quip: GameDef<QuipSettings, QuipTypes> = {
   id: 'quip',
   order: 110,
   demo: { rounds: 1, writeTime: 30, voteTime: 10, finalRound: false },
-  moderator: { talk: 0.5, about: 'Pointen Duell: Je zwei Spieler schreiben eine Pointe zur selben Vorlage, alle anderen stimmen ab.' },
+  moderator: {
+    talk: 0.5,
+    about:
+      'Pointen Duell: Je zwei Spieler schreiben eine Pointe zur selben Vorlage, alle anderen stimmen ab.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.quipDir],
   icon: '🎤',
   minPlayers: 3,

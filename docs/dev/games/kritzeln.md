@@ -5,14 +5,14 @@ Game id `draw` · [Player docs](../../games/kritzeln.md) · general module contr
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/draw.ts`](../../../shared/games/draw.ts) | contract: `DrawHostView`, `DrawPlayerView` (roles `drawer` / `guesser`), `DrawAudienceView`, `DrawStream` |
-| [`shared/draw-core.ts`](../../../shared/draw-core.ts) | drawing operations (`DrawOp`, `PaintOp`), shared by phone, TV and server |
-| [`server/games/draw/index.ts`](../../../server/games/draw/index.ts) | `Draw`, word lists, `guessPoints`, `drawerPoints`, letter hints |
-| [`server/drawings.ts`](../../../server/drawings.ts) | saving a turn's picture as PNG to `/drawings` |
-| [`client/js/common/draw.ts`](../../../client/js/common/draw.ts) | the drawing pad |
-| [`client/games/draw/`](../../../client/games/draw/) | `host.ts`, `player.ts` |
+| File                                                                |                                                                                                           |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [`shared/games/draw.ts`](../../../shared/games/draw.ts)             | contract: `DrawHostView`, `DrawPlayerView` (roles `drawer` / `guesser`), `DrawAudienceView`, `DrawStream` |
+| [`shared/draw-core.ts`](../../../shared/draw-core.ts)               | drawing operations (`DrawOp`, `PaintOp`), shared by phone, TV and server                                  |
+| [`server/games/draw/index.ts`](../../../server/games/draw/index.ts) | `Draw`, word lists, `guessPoints`, `drawerPoints`, letter hints                                           |
+| [`server/drawings.ts`](../../../server/drawings.ts)                 | saving a turn's picture as PNG to `/drawings`                                                             |
+| [`client/js/common/draw.ts`](../../../client/js/common/draw.ts)     | the drawing pad                                                                                           |
+| [`client/games/draw/`](../../../client/games/draw/)                 | `host.ts`, `player.ts`                                                                                    |
 
 ## Live drawing
 

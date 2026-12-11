@@ -47,7 +47,17 @@ const SCORES_MS = 6_500;
  * Scores one round. Exported for tests.
  */
 export function scoreRound(correct: number, answers: Answer[]): ScoredGuess[] {
-  const guesses = answers.map((a): ScoredGuess => ({ ...a, diff: Math.abs(a.value - correct), place: null, exact: false, points: 0, wayOff: false, closeCall: false }));
+  const guesses = answers.map(
+    (a): ScoredGuess => ({
+      ...a,
+      diff: Math.abs(a.value - correct),
+      place: null,
+      exact: false,
+      points: 0,
+      wayOff: false,
+      closeCall: false,
+    }),
+  );
   guesses.sort((x, y) => x.diff - y.diff || x.at - y.at);
   const distinct = [...new Set(guesses.map((g) => g.diff))];
   const eps = Math.max(1e-9, Math.abs(correct) * 1e-9);
@@ -60,7 +70,12 @@ export function scoreRound(correct: number, answers: Answer[]): ScoredGuess[] {
     else if (place === 2 && guesses.length > 2) g.points += POINTS.second;
     if (g.exact) g.points += POINTS.exactBonus;
     const ratio = correct !== 0 && g.value !== 0 ? g.value / correct : null;
-    g.wayOff = ratio !== null ? (ratio >= 10 || ratio <= 0.1) : (correct !== 0 && g.value === 0 ? false : g.diff >= 1000);
+    g.wayOff =
+      ratio !== null
+        ? ratio >= 10 || ratio <= 0.1
+        : correct !== 0 && g.value === 0
+          ? false
+          : g.diff >= 1000;
     g.closeCall = !g.exact && correct !== 0 && g.diff / Math.abs(correct) <= 0.01;
   }
   return guesses;
@@ -73,10 +88,26 @@ export function scoreRound(correct: number, answers: Answer[]): ScoredGuess[] {
 export function scorePrice(correct: number, answers: Answer[]): ScoredGuess[] {
   const eps = Math.max(1e-9, Math.abs(correct) * 1e-9);
   const valid = answers.filter((a) => a.value <= correct + eps);
-  const scored = scoreRound(correct, valid).map((g) => ({ ...g, over: false, wayOff: g.value <= correct * 0.1 }));
-  const over = answers.filter((a) => a.value > correct + eps).map((a): ScoredGuess => ({
-    ...a, diff: a.value - correct, over: true, place: null, points: 0, exact: false, closeCall: false, wayOff: a.value >= correct * 10,
-  })).sort((x, y) => x.diff - y.diff);
+  const scored = scoreRound(correct, valid).map((g) => ({
+    ...g,
+    over: false,
+    wayOff: g.value <= correct * 0.1,
+  }));
+  const over = answers
+    .filter((a) => a.value > correct + eps)
+    .map(
+      (a): ScoredGuess => ({
+        ...a,
+        diff: a.value - correct,
+        over: true,
+        place: null,
+        points: 0,
+        exact: false,
+        closeCall: false,
+        wayOff: a.value >= correct * 10,
+      }),
+    )
+    .sort((x, y) => x.diff - y.diff);
   return [...scored, ...over];
 }
 
@@ -114,16 +145,30 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     for (const pid of this.ctx.participants()) this.scores.set(pid, 0);
     this.phase = 'intro';
     const endsAt = Date.now() + INTRO_MS;
-    this.ctx.host({ screen: 'intro', key: 'intro', ns: this.v.ns, icon: this.v.icon, rounds: this.rounds, answerTime: this.s.answerTime, endsAt, points: POINTS });
+    this.ctx.host({
+      screen: 'intro',
+      key: 'intro',
+      ns: this.v.ns,
+      icon: this.v.icon,
+      rounds: this.rounds,
+      answerTime: this.s.answerTime,
+      endsAt,
+      points: POINTS,
+    });
     this.ctx.allPlayers(() => this.playerIntro());
     this.after(INTRO_MS, () => this.question());
   }
 
   playerIntro(): QuizPlayerView {
-    return { screen: 'intro', key: 'intro', ns: this.v.ns, icon: this.v.icon, rounds: this.rounds, points: POINTS };
+    return {
+      screen: 'intro',
+      key: 'intro',
+      ns: this.v.ns,
+      icon: this.v.icon,
+      rounds: this.rounds,
+      points: POINTS,
+    };
   }
-
-
 
   // ------------------------------------------------------------------ question
 
@@ -141,9 +186,10 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     // the model never gets the answer here – it can only comment on the question
     this.ctx.moderate({
       kind: 'question',
-      what: this.v.ns === 'price'
-        ? `Produkt ${round} von ${this.rounds}: Alle schätzen jetzt den Preis. Kommentiere das Produkt kurz (ohne einen Preis zu schätzen oder zu verraten).`
-        : `Frage ${round} von ${this.rounds}: Alle schätzen jetzt. Kommentiere die Frage kurz (ohne eine Zahl zu schätzen oder zu verraten).`,
+      what:
+        this.v.ns === 'price'
+          ? `Produkt ${round} von ${this.rounds}: Alle schätzen jetzt den Preis. Kommentiere das Produkt kurz (ohne einen Preis zu schätzen oder zu verraten).`
+          : `Frage ${round} von ${this.rounds}: Alle schätzen jetzt. Kommentiere die Frage kurz (ohne eine Zahl zu schätzen oder zu verraten).`,
       facts: { frage: this.q.q, einheit: this.q.unit || (this.q.year ? 'Jahr' : '') },
       hidden: [String(this.q.a)],
       weight: 0.25,
@@ -198,7 +244,15 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
 
   report() {
     if (!this.q) return null;
-    return { set: this.q.setTitle, custom: this.q.setCustom, lines: [['Frage', this.q.q], ['Antwort', `${this.q.a} ${this.q.unit}`.trim()], ['Info', this.q.info]] as ContentReport['lines'] };
+    return {
+      set: this.q.setTitle,
+      custom: this.q.setCustom,
+      lines: [
+        ['Frage', this.q.q],
+        ['Antwort', `${this.q.a} ${this.q.unit}`.trim()],
+        ['Info', this.q.info],
+      ] as ContentReport['lines'],
+    };
   }
 
   onJoin(pid: string) {
@@ -208,21 +262,23 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     return true;
   }
 
-
   onLeave() {
     if (this.phase !== 'question') return;
     const online = this.ctx.onlineParticipants();
-    if (online.length && online.every((p) => this.answers.has(p))) this.after(900, () => this.reveal());
+    if (online.length && online.every((p) => this.answers.has(p)))
+      this.after(900, () => this.reveal());
   }
 
   currentPlayerView(pid: string): QuizPlayerView {
     switch (this.phase) {
-      case 'question': return this.playerQuestion(pid);
-      case 'intro': return this.playerIntro();
-      default: return { screen: 'wait', key: `w${this.round}` };
+      case 'question':
+        return this.playerQuestion(pid);
+      case 'intro':
+        return this.playerIntro();
+      default:
+        return { screen: 'wait', key: `w${this.round}` };
     }
   }
-
 
   // -------------------------------------------------------------------- reveal
 
@@ -230,7 +286,10 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     if (this.phase !== 'question') return;
     this.phase = 'reveal';
     const { ctx, q } = this;
-    const guesses = this.v.score(q.a, [...this.answers].map(([pid, a]) => ({ pid, ...a })));
+    const guesses = this.v.score(
+      q.a,
+      [...this.answers].map(([pid, a]) => ({ pid, ...a })),
+    );
     const anyAnswer = guesses.length > 0;
 
     for (const g of guesses) {
@@ -266,7 +325,15 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
       year: q.year,
       info: q.info,
       correct: q.a,
-      guesses: guesses.map(({ pid, value, diff, points, place, exact, over }) => ({ pid, value, diff, points, place, exact, over: !!over })),
+      guesses: guesses.map(({ pid, value, diff, points, place, exact, over }) => ({
+        pid,
+        value,
+        diff,
+        points,
+        place,
+        exact,
+        over: !!over,
+      })),
       missing,
     });
     const byPid = new Map(guesses.map((g) => [g.pid, g]));
@@ -278,7 +345,16 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
         correct: q.a,
         unit: q.unit,
         year: q.year,
-        mine: g ? { value: g.value, diff: g.diff, points: g.points, place: g.place, exact: g.exact, over: !!g.over } : null,
+        mine: g
+          ? {
+              value: g.value,
+              diff: g.diff,
+              points: g.points,
+              place: g.place,
+              exact: g.exact,
+              over: !!g.over,
+            }
+          : null,
         total: guesses.length,
       };
     });
@@ -295,7 +371,15 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
         frage: q.q,
         richtig: `${q.a}${q.unit ? ` ${q.unit}` : ''}`,
         info: q.info || undefined,
-        tipps: guesses.map((g) => ({ name: name(g.pid), tipp: g.value, abweichung: g.diff, platz: g.place, punkte: g.points, exakt: g.exact || undefined, zuHoch: g.over || undefined })),
+        tipps: guesses.map((g) => ({
+          name: name(g.pid),
+          tipp: g.value,
+          abweichung: g.diff,
+          platz: g.place,
+          punkte: g.points,
+          exakt: g.exact || undefined,
+          zuHoch: g.over || undefined,
+        })),
         keineAntwort: missing.map(name),
       },
       weight: 0.9,
@@ -305,20 +389,37 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     this.after(duration, () => this.showScores());
   }
 
-
   showScores() {
     this.phase = 'scores';
     const deltas = new Map<string, number>();
     // points of the round just played
-    const guesses = this.v.score(this.q.a, [...this.answers].map(([pid, a]) => ({ pid, ...a })));
+    const guesses = this.v.score(
+      this.q.a,
+      [...this.answers].map(([pid, a]) => ({ pid, ...a })),
+    );
     for (const g of guesses) deltas.set(g.pid, g.points);
     const standings = this.standings().map((r) => ({ ...r, delta: deltas.get(r.pid) || 0 }));
     const last = this.round >= this.rounds;
-    this.ctx.host({ screen: 'scores', key: `s${this.round}`, round: this.round, rounds: this.rounds, standings, last });
+    this.ctx.host({
+      screen: 'scores',
+      key: `s${this.round}`,
+      round: this.round,
+      rounds: this.rounds,
+      standings,
+      last,
+    });
     const byPid = new Map(standings.map((r) => [r.pid, r]));
     this.ctx.allPlayers((pid) => {
       const r = byPid.get(pid);
-      return { screen: 'scores', key: `s${this.round}`, rank: r?.rank ?? null, score: r?.score ?? 0, delta: r?.delta ?? 0, players: standings.length, last };
+      return {
+        screen: 'scores',
+        key: `s${this.round}`,
+        rank: r?.rank ?? null,
+        score: r?.score ?? 0,
+        delta: r?.delta ?? 0,
+        players: standings.length,
+        last,
+      };
     });
     this.after(SCORES_MS, () => this.question());
     if (!last && standings.length > 1) {
@@ -327,7 +428,14 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
       this.ctx.moderate({
         kind: 'standings',
         what: `Zwischenstand nach Runde ${round} von ${this.rounds}. Nur kurz: eine Auffälligkeit (Führung, Aufholjagd, Schlusslicht).`,
-        facts: { stand: standings.map((r) => ({ platz: r.rank, name: name(r.pid), punkte: r.score, dieseRunde: r.delta })) },
+        facts: {
+          stand: standings.map((r) => ({
+            platz: r.rank,
+            name: name(r.pid),
+            punkte: r.score,
+            dieseRunde: r.delta,
+          })),
+        },
         weight: 0.35,
         stale: () => this.round !== round || this.phase !== 'scores',
       });
@@ -341,20 +449,24 @@ export class Quiz extends RoundGame<QuizTypes, QuizSettings> {
     const winners = standings.filter((r) => r.rank === 1);
     if (standings.length >= 3 && winners.length === 1) ctx.unlock(winners[0].pid, 'quiz_master');
     if (this.rounds >= 5) {
-      for (const [pid, wins] of this.roundWins) if (wins === this.rounds) ctx.unlock(pid, 'flawless');
+      for (const [pid, wins] of this.roundWins)
+        if (wins === this.rounds) ctx.unlock(pid, 'flawless');
     }
     ctx.content().markUsed(this.questions.map((q) => q.key));
     ctx.save();
     ctx.finish(standings.map((r) => ({ id: r.pid, score: r.score })));
   }
-
 }
 
 const quiz: GameDef<QuizSettings, QuizTypes> = {
   id: 'quiz',
   order: 10,
   demo: { rounds: 3, answerTime: 10 },
-  moderator: { talk: 0.85, about: 'Schätzomat: Alle schätzen eine Zahl (Jahr, Höhe, Anzahl …), wer am nächsten dran ist, bekommt die meisten Punkte.' },
+  moderator: {
+    talk: 0.85,
+    about:
+      'Schätzomat: Alle schätzen eine Zahl (Jahr, Höhe, Anzahl …), wer am nächsten dran ist, bekommt die meisten Punkte.',
+  },
   contentDirs: (config) => [BUILTIN_DIR, config.questionsDir],
   icon: '🔢',
   minPlayers: 1,

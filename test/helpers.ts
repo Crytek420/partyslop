@@ -33,11 +33,18 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
  * Starts a server with its own temp dirs. `prepare(tmp)` may create files before the start.
  * Returns { P, H, PP, HP, tmp, logs(), stop() }.
  */
-export async function startServer({ env = {}, prepare = null }: { env?: Record<string, string>; prepare?: ((tmp: string) => unknown) | null } = {}): Promise<TestServer> {
+export async function startServer({
+  env = {},
+  prepare = null,
+}: {
+  env?: Record<string, string>;
+  prepare?: ((tmp: string) => unknown) | null;
+} = {}): Promise<TestServer> {
   const PP = 20000 + Math.floor(Math.random() * 20000);
   const HP = PP + 1;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-e2e-'));
-  for (const d of ['data', 'emotes', 'music', 'songs', 'figures', 'content']) fs.mkdirSync(path.join(tmp, d));
+  for (const d of ['data', 'emotes', 'music', 'songs', 'figures', 'content'])
+    fs.mkdirSync(path.join(tmp, d));
   if (prepare) await prepare(tmp);
   let logs = '';
   const proc = spawn(process.execPath, ['server/index.ts'], {
@@ -76,8 +83,12 @@ export async function startServer({ env = {}, prepare = null }: { env?: Record<s
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-  proc.stdout.on('data', (d) => { logs += d; });
-  proc.stderr.on('data', (d) => { logs += d; });
+  proc.stdout.on('data', (d) => {
+    logs += d;
+  });
+  proc.stderr.on('data', (d) => {
+    logs += d;
+  });
   const t0 = Date.now();
   while (!(logs.includes(`Port ${PP}`) && logs.includes(`Port ${HP}`))) {
     if (Date.now() - t0 > 15000) throw new Error(`server did not start:\n${logs}`);
@@ -124,7 +135,10 @@ export class Client {
       });
     });
     this.closed = new Promise((r) => this.ws.on('close', (code) => r(code)));
-    this.opened = new Promise((r, j) => { this.ws.on('open', r); this.ws.on('error', j); });
+    this.opened = new Promise((r, j) => {
+      this.ws.on('open', r);
+      this.ws.on('error', j);
+    });
   }
 
   /** Wait for a message (searching already received ones first, then consuming). */
@@ -136,46 +150,93 @@ export class Client {
     }
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error(`timeout waiting for ${label}`)), ms);
-      this.waiters.push({ pred, resolve: (m) => { clearTimeout(timer); this.msgs = []; resolve(m); } });
+      this.waiters.push({
+        pred,
+        resolve: (m) => {
+          clearTimeout(timer);
+          this.msgs = [];
+          resolve(m);
+        },
+      });
     });
   }
 
   view(screen: string, ms?: number): Promise<Msg> {
-    return this.wait((m) => m.t === 'view' && (m.view?.data?.screen === screen || m.view?.screen === screen), ms, `view ${screen}`);
+    return this.wait(
+      (m) => m.t === 'view' && (m.view?.data?.screen === screen || m.view?.screen === screen),
+      ms,
+      `view ${screen}`,
+    );
   }
 
   /** Wait for a game view with the given screen matching pred(data). */
   game(screen: string, pred: Pred = () => true, ms = 8000, label = screen): Promise<Msg> {
-    return this.wait((m) => m.t === 'view' && m.view?.screen === 'game' && m.view.data?.screen === screen && pred(m.view.data), ms, label).then((m) => m.view.data);
+    return this.wait(
+      (m) =>
+        m.t === 'view' &&
+        m.view?.screen === 'game' &&
+        m.view.data?.screen === screen &&
+        pred(m.view.data),
+      ms,
+      label,
+    ).then((m) => m.view.data);
   }
 
   event(pred: Pred = () => true, ms = 5000, label = 'event'): Promise<Msg> {
     return this.wait((m) => m.t === 'gameEvent' && pred(m.data), ms, label).then((m) => m.data);
   }
 
-  send(o: object) { this.ws.send(JSON.stringify(o)); }
-  close() { this.ws.close(); }
+  send(o: object) {
+    this.ws.send(JSON.stringify(o));
+  }
+  close() {
+    this.ws.close();
+  }
 }
 
-export async function req(method: string, url: string, { body, cookie, raw }: { body?: unknown; cookie?: string; raw?: boolean } = {}) {
+export async function req(
+  method: string,
+  url: string,
+  { body, cookie, raw }: { body?: unknown; cookie?: string; raw?: boolean } = {},
+) {
   const headers: Record<string, string> = {};
   if (cookie) headers.Cookie = cookie;
   if (body !== undefined && !raw) headers['Content-Type'] = 'application/json';
   if (raw) headers['Content-Type'] = 'image/png';
-  const res = await fetch(url, { method, headers, body: raw ? (body as RequestInit['body']) : body !== undefined ? JSON.stringify(body) : undefined });
+  const res = await fetch(url, {
+    method,
+    headers,
+    body: raw
+      ? (body as RequestInit['body'])
+      : body !== undefined
+        ? JSON.stringify(body)
+        : undefined,
+  });
   const text = await res.text();
   let json: Msg = null;
-  try { json = JSON.parse(text); } catch { /* not json */ }
+  try {
+    json = JSON.parse(text);
+  } catch {
+    /* not json */
+  }
   return { status: res.status, json, text, headers: res.headers };
 }
 
 /** A request to the admin API (admin port) – JSON like the admin page sends it. */
 export async function adminReq(srv: TestServer, method: string, p: string, body?: unknown) {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  const res = await fetch(`${srv.H}${p}`, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+  const res = await fetch(`${srv.H}${p}`, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
   const text = await res.text();
   let json: Msg = null;
-  try { json = JSON.parse(text); } catch { /* not json */ }
+  try {
+    json = JSON.parse(text);
+  } catch {
+    /* not json */
+  }
   return { status: res.status, json, text };
 }
 
@@ -188,10 +249,16 @@ let hostSeq = 0;
 const hostCookies = new WeakMap<TestServer, Promise<{ cookie: string; id: string }>>();
 
 /** Creates a VIP on the admin page and logs in as it for hosting; returns its pp_host cookie. */
-export async function newHost(srv: TestServer, name = `TV${++hostSeq}`, pin = '1357'): Promise<{ cookie: string; id: string }> {
+export async function newHost(
+  srv: TestServer,
+  name = `TV${++hostSeq}`,
+  pin = '1357',
+): Promise<{ cookie: string; id: string }> {
   const created = await adminReq(srv, 'POST', '/api/admin/profiles', { name, pin });
   assert.equal(created.status, 200, created.text);
-  const r = await req('POST', `${srv.P}/api/host/login`, { body: { id: created.json.profile.id, pin } });
+  const r = await req('POST', `${srv.P}/api/host/login`, {
+    body: { id: created.json.profile.id, pin },
+  });
   assert.equal(r.status, 200, r.text);
   const cookie = (r.headers.get('set-cookie') || '').split(';')[0];
   assert.match(cookie, /^pp_host=/);
@@ -206,7 +273,11 @@ export function hostCookie(srv: TestServer): Promise<{ cookie: string; id: strin
 }
 
 /** A host screen: the lobby `code` (/host/<code>) – or, without, a new lobby. */
-export async function openHost(srv: TestServer, code: string | null = null, cookie?: string): Promise<Client> {
+export async function openHost(
+  srv: TestServer,
+  code: string | null = null,
+  cookie?: string,
+): Promise<Client> {
   const c = cookie ?? (await hostCookie(srv)).cookie;
   const host = new Client(`ws://127.0.0.1:${srv.PP}/ws/host${code ? `?room=${code}` : ''}`, c);
   await host.opened;
@@ -236,19 +307,27 @@ export async function setupTable(srv: TestServer, names: string[]) {
   const phones: Phone[] = [];
   for (const name of names) {
     const cookie = await newDevice(srv, room.code);
-    const prof = (await req('POST', `${srv.P}/api/profiles`, { cookie, body: { name } })).json.profile;
+    const prof = (await req('POST', `${srv.P}/api/profiles`, { cookie, body: { name } })).json
+      .profile;
     const ws = new Client(`ws://127.0.0.1:${srv.PP}/ws`, cookie);
     await ws.opened;
     phones.push({ name, cookie, prof, ws, pid: prof.id });
   }
-  await host.wait((m) => m.t === 'room' && names.every((n) => m.players.some((p: Msg) => p.name === n && p.online)), 3000, 'all online');
+  await host.wait(
+    (m) =>
+      m.t === 'room' && names.every((n) => m.players.some((p: Msg) => p.name === n && p.online)),
+    3000,
+    'all online',
+  );
   return { host, phones, room, by: (pid: string) => phones.find((x) => x.pid === pid)! };
 }
 
 /** Requests the settings schema of a game and returns it. */
 export async function schemaOf(host: Client, gameId: string): Promise<SchemaField[] & Msg> {
   host.send({ t: 'settings', gameId });
-  return (await host.wait((m) => m.t === 'settings' && m.gameId === gameId, 5000, `settings ${gameId}`)).schema;
+  return (
+    await host.wait((m) => m.t === 'settings' && m.gameId === gameId, 5000, `settings ${gameId}`)
+  ).schema;
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

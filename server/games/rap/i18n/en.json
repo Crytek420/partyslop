@@ -84,9 +84,15 @@
   },
   "ach": {
     "micdrop": { "name": "Mic Drop", "desc": "Got all the votes of a battle (at least 2)." },
-    "reimmaschine": { "name": "Rhyme machine", "desc": "Every one of your punchlines rhymes in a battle." },
+    "reimmaschine": {
+      "name": "Rhyme machine",
+      "desc": "Every one of your punchlines rhymes in a battle."
+    },
     "hitze": { "name": "Too hot", "desc": "Got fire 15 times for a single verse." },
-    "champion": { "name": "Mic champion", "desc": "Won Rhyme Battle alone against at least 2 opponents." },
+    "champion": {
+      "name": "Mic champion",
+      "desc": "Won Rhyme Battle alone against at least 2 opponents."
+    },
     "stotterer": { "name": "Uh… um…", "desc": "Stuttered through an entire verse." }
   },
   "errors": {

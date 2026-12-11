@@ -3,8 +3,8 @@
 > Numeric estimation quiz – the closest answer wins, an exact answer gets a bonus.
 
 | Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 1–24 | – | – | ✔ |
+| ------- | ----- | -------- | ----- |
+| 1–24    | –     | –        | ✔    |
 
 ## How to play
 
@@ -18,21 +18,21 @@ Year questions (no unit, a whole number and "Jahr" in the question) are shown as
 
 ## Scoring
 
-| | Points |
-|-|--------|
-| Closest answer (ties share) | +3 |
-| Second closest (only with 3+ answers) | +1 |
-| Exact answer ("Volltreffer") | +2 bonus |
+|                                       | Points   |
+| ------------------------------------- | -------- |
+| Closest answer (ties share)           | +3       |
+| Second closest (only with 3+ answers) | +1       |
+| Exact answer ("Volltreffer")          | +2 bonus |
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Runden | 10 | 1–50 |
-| Antwortzeit | 30 s | 10–180 s |
-| Fragenkategorien | all | built-in and own question sets |
+| Setting          | Default | Range                          |
+| ---------------- | ------- | ------------------------------ |
+| Runden           | 10      | 1–50                           |
+| Antwortzeit      | 30 s    | 10–180 s                       |
+| Fragenkategorien | all     | built-in and own question sets |
 
-The built-in *Ab 18* sets are hidden in [SFW lobbies](../features.md#18-and-sfw-lobbies); mark own 18+ files with `@nsfw: ja`.
+The built-in _Ab 18_ sets are hidden in [SFW lobbies](../features.md#18-and-sfw-lobbies); mark own 18+ files with `@nsfw: ja`.
 
 Questions asked recently (by the hosting VIP) are only reused once all others have been played.
 

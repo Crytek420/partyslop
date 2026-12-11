@@ -7,7 +7,15 @@
  * - browsers only deliver the sensors on secure pages (HTTPS) → 'insecure'
  * - desktops and phones without a gyroscope → 'none'
  */
-import { motionOk, sampleOf, defaultAxisOrder, AXIS_ORDERS, type AxisOrder, type ImuSample, type MotionProbe } from '/shared/bowling-swing.js';
+import {
+  motionOk,
+  sampleOf,
+  defaultAxisOrder,
+  AXIS_ORDERS,
+  type AxisOrder,
+  type ImuSample,
+  type MotionProbe,
+} from '/shared/bowling-swing.js';
 import type { MotionState } from '/shared/protocol.js';
 
 type PermissionApi = { requestPermission?: () => Promise<'granted' | 'denied'> };
@@ -64,8 +72,29 @@ export function setAxisOrder(o: AxisOrder) {
 export function toSample(e: DeviceMotionEvent): ImuSample | null {
   const r = e.rotationRate;
   const a = e.accelerationIncludingGravity;
-  if (!r || !a || r.alpha == null || r.beta == null || r.gamma == null || a.x == null || a.y == null || a.z == null) return null;
-  return sampleOf({ t: e.timeStamp || performance.now(), alpha: r.alpha * D2R, beta: r.beta * D2R, gamma: r.gamma * D2R, ax: a.x, ay: a.y, az: a.z }, order);
+  if (
+    !r ||
+    !a ||
+    r.alpha == null ||
+    r.beta == null ||
+    r.gamma == null ||
+    a.x == null ||
+    a.y == null ||
+    a.z == null
+  )
+    return null;
+  return sampleOf(
+    {
+      t: e.timeStamp || performance.now(),
+      alpha: r.alpha * D2R,
+      beta: r.beta * D2R,
+      gamma: r.gamma * D2R,
+      ax: a.x,
+      ay: a.y,
+      az: a.z,
+    },
+    order,
+  );
 }
 
 /** Listens to the sensors; returns the function that stops it. */
@@ -78,7 +107,9 @@ export function motionStream(fn: (s: ImuSample) => void): () => void {
   return () => window.removeEventListener('devicemotion', h);
 }
 
-const needsPermission = () => typeof (window.DeviceMotionEvent as unknown as PermissionApi | undefined)?.requestPermission === 'function';
+const needsPermission = () =>
+  typeof (window.DeviceMotionEvent as unknown as PermissionApi | undefined)?.requestPermission ===
+  'function';
 
 /** Listens for `ms` and checks what arrived. */
 function listen(ms: number): Promise<MotionProbe> {
@@ -93,12 +124,20 @@ function listen(ms: number): Promise<MotionProbe> {
     });
     setTimeout(() => {
       stop();
-      const gaps = samples.slice(1).map((s, i) => s.t - samples[i].t).sort((a, b) => a - b);
+      const gaps = samples
+        .slice(1)
+        .map((s, i) => s.t - samples[i].t)
+        .sort((a, b) => a - b);
       const interval = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0;
       // gravity must show up (a laptop without sensors may send all zeros; a phone in the hand moves a bit)
       const g = samples.length ? accelSum / samples.length : 0;
       const moving = samples.some((s) => s.gx !== 0 || s.gy !== 0 || s.gz !== 0);
-      resolve({ samples: samples.length, interval, gyro: gyroAxes.every(Boolean) && moving, accel: g > 3 && g < 25 });
+      resolve({
+        samples: samples.length,
+        interval,
+        gyro: gyroAxes.every(Boolean) && moving,
+        accel: g > 3 && g < 25,
+      });
     }, ms);
   });
 }

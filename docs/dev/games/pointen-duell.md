@@ -5,11 +5,11 @@ Game id `quip` · [Player docs](../../games/pointen-duell.md) · general module 
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/quip.ts`](../../../shared/games/quip.ts) | contract: `QuipHostView` (`intro`, `write`, `vote`, `result`, `scores`), `QuipPlayerView`, `QuipAudienceView`, `VoteOption` |
-| [`server/games/quip/index.ts`](../../../server/games/quip/index.ts) | `Quip`, `parsePromptFile`, `assignPrompts`, `scoreDuel` |
-| [`client/games/quip/`](../../../client/games/quip/) | `host.ts`, `player.ts` |
+| File                                                                |                                                                                                                             |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/quip.ts`](../../../shared/games/quip.ts)             | contract: `QuipHostView` (`intro`, `write`, `vote`, `result`, `scores`), `QuipPlayerView`, `QuipAudienceView`, `VoteOption` |
+| [`server/games/quip/index.ts`](../../../server/games/quip/index.ts) | `Quip`, `parsePromptFile`, `assignPrompts`, `scoreDuel`                                                                     |
+| [`client/games/quip/`](../../../client/games/quip/)                 | `host.ts`, `player.ts`                                                                                                      |
 
 ## Flow
 
@@ -17,7 +17,7 @@ Game id `quip` · [Player docs](../../games/pointen-duell.md) · general module 
 intro → [round: write (writeTime) → duel 1: vote → result → duel 2 … → scores] × rounds → final round → finish
 ```
 
-- `assignPrompts(players, prompts)` – prompt *i* goes to players *i* and *i + 1* (in a shuffled
+- `assignPrompts(players, prompts)` – prompt _i_ goes to players _i_ and _i + 1_ (in a shuffled
   circle), so every player gets two prompts and every prompt has two authors.
 - **write**: the phone shows the player's open prompts one after the other (`todo(pid)`);
   `{ a: 'answer', i, text }` per prompt.

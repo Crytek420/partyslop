@@ -62,8 +62,20 @@ export type DrawHostView =
 export type DrawPlayerView =
   | Intro
   | { screen: 'wait'; key: string }
-  | (TurnBase & { screen: 'turn'; role: 'drawer'; choices: { key: string; word: string }[] | null; word: string | null; guessedCount: number })
-  | (TurnBase & { screen: 'turn'; role: 'guesser'; solved: { points: number } | null; word: string | null; score: number })
+  | (TurnBase & {
+      screen: 'turn';
+      role: 'drawer';
+      choices: { key: string; word: string }[] | null;
+      word: string | null;
+      guessedCount: number;
+    })
+  | (TurnBase & {
+      screen: 'turn';
+      role: 'guesser';
+      solved: { points: number } | null;
+      word: string | null;
+      score: number;
+    })
   | (TurnEnd & { mine: number });
 
 export type DrawAudienceView = Intro | (TurnBase & { screen: 'turn'; role: 'audience' }) | TurnEnd;
@@ -76,8 +88,17 @@ export type DrawTypes = {
   player: DrawPlayerView;
   audience: DrawAudienceView;
   hostEvent: DrawStream | { e: 'hint' } | { e: 'solved'; pid: string; audience: boolean };
-  playerEvent: DrawStream | { e: 'close'; text: string } | { e: 'saved'; file: string } | { e: 'saveFailed' };
+  playerEvent:
+    | DrawStream
+    | { e: 'close'; text: string }
+    | { e: 'saved'; file: string }
+    | { e: 'saveFailed' };
   /** save: VIPs keep the picture of a finished turn (PNG in DRAWINGS_DIR) */
-  playerMsg: { a: 'sync' } | { a: 'choose'; key: string } | { a: 'draw'; ops: unknown[] } | { a: 'guess'; text: string } | { a: 'save' };
+  playerMsg:
+    | { a: 'sync' }
+    | { a: 'choose'; key: string }
+    | { a: 'draw'; ops: unknown[] }
+    | { a: 'guess'; text: string }
+    | { a: 'save' };
   hostMsg: { a: 'sync' };
 };

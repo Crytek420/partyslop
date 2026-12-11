@@ -42,8 +42,14 @@
     "bullseye": { "name": "Bullseye", "desc": "A full 1,000 points in one round." },
     "navi": { "name": "Human GPS", "desc": "Found a place in Germany to within 10 km." },
     "lost": { "name": "Lost", "desc": "Miles off – probably on the wrong continent." },
-    "cartographer": { "name": "Cartographer", "desc": "At least 500 points in every round (at least 5 rounds)." },
-    "globetrotter": { "name": "Globetrotter", "desc": "Won Map Guess alone against at least 2 opponents." }
+    "cartographer": {
+      "name": "Cartographer",
+      "desc": "At least 500 points in every round (at least 5 rounds)."
+    },
+    "globetrotter": {
+      "name": "Globetrotter",
+      "desc": "Won Map Guess alone against at least 2 opponents."
+    }
   },
   "errors": {
     "noPlaces": "No places found. Pick at least one map."

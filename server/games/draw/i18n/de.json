@@ -46,8 +46,14 @@
   "ach": {
     "artist": { "name": "Liked By All", "desc": "Alle (mind. 2) haben dein Bild erraten." },
     "eagle_eye": { "name": "Adlerauge", "desc": "Ein Bild in den ersten 10 Sekunden erraten." },
-    "sniper": { "name": "Scharfschütze", "desc": "In einem Spiel dreimal als Erste(r) richtig geraten." },
-    "abstract": { "name": "Abstrakte Kunst", "desc": "Niemand (von mind. 2) hat dein Bild erraten." },
+    "sniper": {
+      "name": "Scharfschütze",
+      "desc": "In einem Spiel dreimal als Erste(r) richtig geraten."
+    },
+    "abstract": {
+      "name": "Abstrakte Kunst",
+      "desc": "Niemand (von mind. 2) hat dein Bild erraten."
+    },
     "picasso": { "name": "Picasso", "desc": "Kritzeln gegen mindestens 2 Gegner allein gewonnen." }
   },
   "errors": {

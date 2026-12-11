@@ -48,12 +48,19 @@ const explicit = (n: number, c: Buffer) => tlv(0xa0 | n, c);
 const ECDSA_SHA256 = '1.2.840.10045.4.3.2';
 
 /** A self-signed server certificate (EC P-256, SHA-256) for the given names and IP addresses. */
-export function selfSignedCert(names: string[], ips: string[], days = 3650): { key: string; cert: string } {
+export function selfSignedCert(
+  names: string[],
+  ips: string[],
+  days = 3650,
+): { key: string; cert: string } {
   const { privateKey, publicKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
   const serial = crypto.randomBytes(16);
   serial[0] &= 0x7f;
   serial[0] |= 0x01;
-  const name = seq(set(seq(oid('2.5.4.3'), utf8('partyslop'))), set(seq(oid('2.5.4.10'), utf8('partyslop (selbst signiert)'))));
+  const name = seq(
+    set(seq(oid('2.5.4.3'), utf8('partyslop'))),
+    set(seq(oid('2.5.4.10'), utf8('partyslop (selbst signiert)'))),
+  );
   const from = new Date(Date.now() - 86_400_000);
   const to = new Date(Date.now() + days * 86_400_000);
   const san = seq(
@@ -77,25 +84,44 @@ export function selfSignedCert(names: string[], ips: string[], days = 3650): { k
   );
   const sig = crypto.sign('sha256', tbs, privateKey);
   const der = seq(tbs, seq(oid(ECDSA_SHA256)), bits(sig));
-  const pem = (label: string, b: Buffer) => `-----BEGIN ${label}-----\n${b.toString('base64').match(/.{1,64}/g)!.join('\n')}\n-----END ${label}-----\n`;
-  return { key: privateKey.export({ type: 'pkcs8', format: 'pem' }) as string, cert: pem('CERTIFICATE', der) };
+  const pem = (label: string, b: Buffer) =>
+    `-----BEGIN ${label}-----\n${b
+      .toString('base64')
+      .match(/.{1,64}/g)!
+      .join('\n')}\n-----END ${label}-----\n`;
+  return {
+    key: privateKey.export({ type: 'pkcs8', format: 'pem' }) as string,
+    cert: pem('CERTIFICATE', der),
+  };
 }
 
 /** IPv4 addresses of this machine (for the certificate). */
 function localIps(): string[] {
   const out = new Set(['127.0.0.1']);
-  for (const list of Object.values(os.networkInterfaces())) for (const a of list || []) if (a.family === 'IPv4') out.add(a.address);
+  for (const list of Object.values(os.networkInterfaces()))
+    for (const a of list || []) if (a.family === 'IPv4') out.add(a.address);
   return [...out];
 }
 
 /** Key and certificate for the HTTPS server. */
-export function tlsOptions(config: Pick<Config, 'dataDir' | 'tlsCert' | 'tlsKey'>): { key: string; cert: string } {
-  if (config.tlsCert && config.tlsKey) return { key: fs.readFileSync(config.tlsKey, 'utf8'), cert: fs.readFileSync(config.tlsCert, 'utf8') };
+export function tlsOptions(config: Pick<Config, 'dataDir' | 'tlsCert' | 'tlsKey'>): {
+  key: string;
+  cert: string;
+} {
+  if (config.tlsCert && config.tlsKey)
+    return {
+      key: fs.readFileSync(config.tlsKey, 'utf8'),
+      cert: fs.readFileSync(config.tlsCert, 'utf8'),
+    };
   const dir = path.join(config.dataDir, 'tls');
   const keyFile = path.join(dir, 'key.pem');
   const certFile = path.join(dir, 'cert.pem');
-  if (fs.existsSync(keyFile) && fs.existsSync(certFile)) return { key: fs.readFileSync(keyFile, 'utf8'), cert: fs.readFileSync(certFile, 'utf8') };
-  const made = selfSignedCert(['localhost', os.hostname()].filter((n) => /^[\w.-]+$/.test(n)), localIps());
+  if (fs.existsSync(keyFile) && fs.existsSync(certFile))
+    return { key: fs.readFileSync(keyFile, 'utf8'), cert: fs.readFileSync(certFile, 'utf8') };
+  const made = selfSignedCert(
+    ['localhost', os.hostname()].filter((n) => /^[\w.-]+$/.test(n)),
+    localIps(),
+  );
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(keyFile, made.key, { mode: 0o600 });
   fs.writeFileSync(certFile, made.cert);

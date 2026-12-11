@@ -26,7 +26,11 @@ function confetti(n = 90) {
  * Podium with poses (happy / proud / disappointed / sad), a crown dropping onto the winner and
  * hats a game hands out (the Dummkopf's clown hat).
  */
-export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostView, { screen: 'podium' }>): HostScreen {
+export function mountPodium(
+  el: HTMLElement,
+  api: HostApi,
+  view: Extract<HostView, { screen: 'podium' }>,
+): HostScreen {
   const { t, audio, avatarEl, crownEl } = api;
   el.classList.add('podium-screen');
   const winnerText = h('div.winner-text');
@@ -54,10 +58,12 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
     const av = avatarEl(p, { pose: r.pose, scale, name: true });
     const blockCls = r.rank <= 3 ? `r${r.rank}` : 'rx';
     // everything beyond the first three slots is narrow (ties can put several players on rank 3)
-    const slot = h(`div.podium-slot${rest.includes(r) ? '.small' : ''}`,
+    const slot = h(
+      `div.podium-slot${rest.includes(r) ? '.small' : ''}`,
       av,
       h('div.score', r.label || api.points(r.score)),
-      h(`div.podium-block.${blockCls}`, String(r.rank)));
+      h(`div.podium-block.${blockCls}`, String(r.rank)),
+    );
     slots.set(r, { slot, av, scale });
     podium.append(slot);
   }
@@ -65,7 +71,11 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
     const strip = h('div.podium-rest');
     for (const r of below) {
       const av = avatarEl(api.player(r.id), { pose: r.pose, scale: 2, name: true });
-      const slot = h('div.podium-slot.rest-slot', av, h('div.score', `${r.rank}. · ${r.label || api.points(r.score)}`));
+      const slot = h(
+        'div.podium-slot.rest-slot',
+        av,
+        h('div.score', `${r.rank}. · ${r.label || api.points(r.score)}`),
+      );
       slots.set(r, { slot, av, scale: 2 });
       strip.append(slot);
     }
@@ -110,7 +120,10 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
       winnerText.textContent = t('podium.teamWins', { name: bestTeam[0].name });
       winnerText.style.color = bestTeam[0].color;
     } else {
-      winnerText.textContent = winners.length > 1 ? t('podium.tie') : t('podium.winner', { name: api.player(winners[0].id).name });
+      winnerText.textContent =
+        winners.length > 1
+          ? t('podium.tie')
+          : t('podium.winner', { name: api.player(winners[0].id).name });
     }
     winnerText.classList.add('pop-in');
     await sleep(500);
@@ -124,14 +137,16 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
       crown.style.top = `${(HEAD_Y - 8) * scale}px`;
       body.append(crown);
       for (let i = 0; i < 6; i++) {
-        body.append(h('div.sparkle', {
-          style: {
-            left: `${Math.random() * 100}%`,
-            top: `${-10 + Math.random() * 60}%`,
-            '--sz': `${scale * 2}px`,
-            animationDelay: `${Math.random()}s`,
-          },
-        }));
+        body.append(
+          h('div.sparkle', {
+            style: {
+              left: `${Math.random() * 100}%`,
+              top: `${-10 + Math.random() * 60}%`,
+              '--sz': `${scale * 2}px`,
+              animationDelay: `${Math.random()}s`,
+            },
+          }),
+        );
       }
     }
     confetti();
@@ -148,13 +163,42 @@ export function mountPodium(el: HTMLElement, api: HostApi, view: Extract<HostVie
 }
 
 /** Stats & achievements after a game. */
-export function mountStats(el: HTMLElement, api: HostApi, view: Extract<HostView, { screen: 'stats' }>): HostScreen {
+export function mountStats(
+  el: HTMLElement,
+  api: HostApi,
+  view: Extract<HostView, { screen: 'stats' }>,
+): HostScreen {
   const { t, emojiImg, gameIcon, faceEl, audio } = api;
   el.classList.add('stats-screen');
   const grid = h(`div.stats-grid${view.cards.length > 4 ? '.many' : ''}`);
-  el.append(h('h1', t('statsScreen.title')), grid, h('div.stats-actions',
-    h('button.btn.big.yellow', { onclick: () => { audio.blip(); api.send({ t: 'again' }); } }, emojiImg('🔁', 28), t('statsScreen.again')),
-    h('button.btn.big.ghost', { onclick: () => { audio.blip(); api.send({ t: 'lobby' }); } }, t('statsScreen.lobby'))));
+  el.append(
+    h('h1', t('statsScreen.title')),
+    grid,
+    h(
+      'div.stats-actions',
+      h(
+        'button.btn.big.yellow',
+        {
+          onclick: () => {
+            audio.blip();
+            api.send({ t: 'again' });
+          },
+        },
+        emojiImg('🔁', 28),
+        t('statsScreen.again'),
+      ),
+      h(
+        'button.btn.big.ghost',
+        {
+          onclick: () => {
+            audio.blip();
+            api.send({ t: 'lobby' });
+          },
+        },
+        t('statsScreen.lobby'),
+      ),
+    ),
+  );
 
   view.cards.forEach((c, i) => {
     const p = api.player(c.id);
@@ -163,21 +207,51 @@ export function mountStats(el: HTMLElement, api: HostApi, view: Extract<HostView
     for (const l of c.stats) {
       if (l.game && l.game !== lastGame) {
         lastGame = l.game;
-        lines.append(h('div', { style: { gridColumn: '1 / -1', color: 'var(--cyan)', marginTop: '.5vh' } }, l.gameId ? gameIcon(l.gameId, 20, l.icon) : emojiImg(l.icon || '', 20), ` ${l.game}`));
+        lines.append(
+          h(
+            'div',
+            { style: { gridColumn: '1 / -1', color: 'var(--cyan)', marginTop: '.5vh' } },
+            l.gameId ? gameIcon(l.gameId, 20, l.icon) : emojiImg(l.icon || '', 20),
+            ` ${l.game}`,
+          ),
+        );
       }
       lines.append(h('div', l.label), h('div.v', api.fmt(l.value)));
     }
-    const earned = h('div.earned', h('h4', c.earned.length ? t('statsScreen.newAch') : t('statsScreen.noAch')));
+    const earned = h(
+      'div.earned',
+      h('h4', c.earned.length ? t('statsScreen.newAch') : t('statsScreen.noAch')),
+    );
     for (const a of c.earned) {
-      earned.append(h('div.ach',
-        emojiImg(a.icon, 30),
-        h('div.grow', h('div.ach-name', a.name, (a.count ?? 0) > 1 ? ` ×${a.count}` : ''), h('div.ach-desc', a.desc)),
-        a.first ? h('span.badge-new', t('statsScreen.new')) : null));
+      earned.append(
+        h(
+          'div.ach',
+          emojiImg(a.icon, 30),
+          h(
+            'div.grow',
+            h('div.ach-name', a.name, (a.count ?? 0) > 1 ? ` ×${a.count}` : ''),
+            h('div.ach-desc', a.desc),
+          ),
+          a.first ? h('span.badge-new', t('statsScreen.new')) : null,
+        ),
+      );
     }
-    grid.append(h('div.panel.stat-card.slide-up', { style: { animationDelay: `${i * 0.12}s` } },
-      h('div.head', h('div.rank', `#${c.rank}`), faceEl(p, 48), h('div.name', p.name), h('div.pts', c.label || api.points(c.score)), c.gold ? h('div.gold', emojiImg('🪙', 22), `+${c.gold}`) : null),
-      lines,
-      earned));
+    grid.append(
+      h(
+        'div.panel.stat-card.slide-up',
+        { style: { animationDelay: `${i * 0.12}s` } },
+        h(
+          'div.head',
+          h('div.rank', `#${c.rank}`),
+          faceEl(p, 48),
+          h('div.name', p.name),
+          h('div.pts', c.label || api.points(c.score)),
+          c.gold ? h('div.gold', emojiImg('🪙', 22), `+${c.gold}`) : null,
+        ),
+        lines,
+        earned,
+      ),
+    );
   });
   return {};
 }

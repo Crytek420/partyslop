@@ -16,11 +16,25 @@ export interface Theme {
 }
 
 export const THEMES: Theme[] = [
-  { floor: ['#d9b77a', '#cfab6c'], grout: '#b89358', pillar: ['#6b6460', '#8f8780', '#3a3430'], frame: '#ffd23f' },
-  { floor: ['#8fa3b8', '#8497ad'], grout: '#6f8297', pillar: ['#3e4c5e', '#5a6c82', '#26303c'], frame: '#c7d3e0' },
+  {
+    floor: ['#d9b77a', '#cfab6c'],
+    grout: '#b89358',
+    pillar: ['#6b6460', '#8f8780', '#3a3430'],
+    frame: '#ffd23f',
+  },
+  {
+    floor: ['#8fa3b8', '#8497ad'],
+    grout: '#6f8297',
+    pillar: ['#3e4c5e', '#5a6c82', '#26303c'],
+    frame: '#c7d3e0',
+  },
 ];
 
-export function canvasOf(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): HTMLCanvasElement {
+export function canvasOf(
+  w: number,
+  h: number,
+  draw: (c: CanvasRenderingContext2D) => void,
+): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -78,37 +92,73 @@ export function crateCanvas(): HTMLCanvasElement {
 
 /** The icon of an item: a little coloured plate with a pixel symbol. */
 export function itemCanvas(kind: ItemKind, scale = 1): HTMLCanvasElement {
-  const bg: Record<ItemKind, string> = { bomb: '#3a3a5a', range: '#c0381c', speed: '#1c7ac0', boots: '#7a4a1c', fuse: '#4a4a4a', pierce: '#8a1cc0', bubble: '#1ca0a0', mystery: '#c01c8a' };
+  const bg: Record<ItemKind, string> = {
+    bomb: '#3a3a5a',
+    range: '#c0381c',
+    speed: '#1c7ac0',
+    boots: '#7a4a1c',
+    fuse: '#4a4a4a',
+    pierce: '#8a1cc0',
+    bubble: '#1ca0a0',
+    mystery: '#c01c8a',
+  };
   return canvasOf(T * scale, T * scale, (c) => {
     c.scale(scale, scale);
     px(c, '#1a1020', 1, 1, 14, 14);
     px(c, bg[kind], 2, 2, 12, 12);
     px(c, 'rgba(255,255,255,.35)', 2, 2, 12, 1);
-    const w = '#ffffff', y = '#ffd23f', k = '#111111';
+    const w = '#ffffff',
+      y = '#ffd23f',
+      k = '#111111';
     switch (kind) {
       case 'bomb':
-        px(c, k, 5, 6, 6, 6); px(c, k, 6, 5, 4, 8); px(c, w, 6, 7, 1, 1); px(c, y, 10, 4, 1, 2); px(c, '#ff8a3d', 11, 3, 1, 1);
+        px(c, k, 5, 6, 6, 6);
+        px(c, k, 6, 5, 4, 8);
+        px(c, w, 6, 7, 1, 1);
+        px(c, y, 10, 4, 1, 2);
+        px(c, '#ff8a3d', 11, 3, 1, 1);
         break;
       case 'range':
-        px(c, y, 7, 3, 2, 10); px(c, y, 3, 7, 10, 2); px(c, w, 7, 7, 2, 2);
+        px(c, y, 7, 3, 2, 10);
+        px(c, y, 3, 7, 10, 2);
+        px(c, w, 7, 7, 2, 2);
         break;
       case 'speed':
-        px(c, y, 8, 3, 2, 3); px(c, y, 6, 6, 4, 2); px(c, y, 7, 8, 2, 2); px(c, y, 6, 10, 2, 3);
+        px(c, y, 8, 3, 2, 3);
+        px(c, y, 6, 6, 4, 2);
+        px(c, y, 7, 8, 2, 2);
+        px(c, y, 6, 10, 2, 3);
         break;
       case 'boots':
-        px(c, '#e8d0a0', 5, 4, 3, 7); px(c, '#e8d0a0', 5, 10, 7, 3); px(c, k, 5, 12, 7, 1);
+        px(c, '#e8d0a0', 5, 4, 3, 7);
+        px(c, '#e8d0a0', 5, 10, 7, 3);
+        px(c, k, 5, 12, 7, 1);
         break;
       case 'fuse':
-        px(c, '#c0c0c0', 5, 4, 6, 9); px(c, '#ff4040', 7, 6, 2, 2); px(c, k, 6, 10, 4, 1); px(c, '#c0c0c0', 7, 2, 2, 2);
+        px(c, '#c0c0c0', 5, 4, 6, 9);
+        px(c, '#ff4040', 7, 6, 2, 2);
+        px(c, k, 6, 10, 4, 1);
+        px(c, '#c0c0c0', 7, 2, 2, 2);
         break;
       case 'pierce':
-        px(c, w, 3, 7, 8, 2); px(c, w, 10, 6, 1, 4); px(c, w, 11, 7, 1, 2); px(c, y, 3, 6, 1, 4);
+        px(c, w, 3, 7, 8, 2);
+        px(c, w, 10, 6, 1, 4);
+        px(c, w, 11, 7, 1, 2);
+        px(c, y, 3, 6, 1, 4);
         break;
       case 'bubble':
-        px(c, '#bff', 5, 4, 6, 8); px(c, '#bff', 4, 5, 8, 6); px(c, bg.bubble, 6, 5, 4, 6); px(c, bg.bubble, 5, 6, 6, 4); px(c, w, 6, 6, 1, 1);
+        px(c, '#bff', 5, 4, 6, 8);
+        px(c, '#bff', 4, 5, 8, 6);
+        px(c, bg.bubble, 6, 5, 4, 6);
+        px(c, bg.bubble, 5, 6, 6, 4);
+        px(c, w, 6, 6, 1, 1);
         break;
       case 'mystery':
-        px(c, w, 6, 4, 4, 1); px(c, w, 10, 5, 1, 2); px(c, w, 8, 7, 2, 1); px(c, w, 8, 8, 1, 2); px(c, w, 8, 11, 1, 1);
+        px(c, w, 6, 4, 4, 1);
+        px(c, w, 10, 5, 1, 2);
+        px(c, w, 8, 7, 2, 1);
+        px(c, w, 8, 8, 1, 2);
+        px(c, w, 8, 11, 1, 1);
         break;
     }
   });
@@ -135,7 +185,9 @@ export function bombCanvas(lit: boolean, hot: boolean): HTMLCanvasElement {
 /** Flames: the centre of the cross, or an arm (horizontal / vertical). */
 export function flameCanvas(kind: 'c' | 'h' | 'v', f: number): HTMLCanvasElement {
   return canvasOf(T, T, (c) => {
-    const outer = f ? '#ff5a1c' : '#ff7a2c', mid = '#ffb02c', core = '#fff2a0';
+    const outer = f ? '#ff5a1c' : '#ff7a2c',
+      mid = '#ffb02c',
+      core = '#fff2a0';
     if (kind === 'c') {
       px(c, outer, 1, 1, 14, 14);
       px(c, mid, 3, 3, 10, 10);
@@ -165,7 +217,10 @@ export const BOMBER_FRAMES = 4;
 /** A darker shade of a #rrggbb colour (arms in the shadow of the body). */
 const darker = (c: string, k = 0.72) => {
   const n = parseInt(c.replace('#', '').slice(0, 6), 16) || 0;
-  const f = (v: number) => Math.round(v * k).toString(16).padStart(2, '0');
+  const f = (v: number) =>
+    Math.round(v * k)
+      .toString(16)
+      .padStart(2, '0');
   return `#${f(n >> 16)}${f((n >> 8) & 255)}${f(n & 255)}`;
 };
 
@@ -186,8 +241,10 @@ export function paintBomber(c: HTMLCanvasElement, color: string, face: HTMLCanva
   for (let row = 0; row < 2; row++) {
     const back = row === 1;
     for (let pose = 0; pose < BOMBER_FRAMES; pose++) {
-      const ox = pose * BOMBER_W, oy = row * BOMBER_H;
-      const r = (color2: string, x: number, y: number, w = 1, h = 1) => px(g, color2, ox + x, oy + y, w, h);
+      const ox = pose * BOMBER_W,
+        oy = row * BOMBER_H;
+      const r = (color2: string, x: number, y: number, w = 1, h = 1) =>
+        px(g, color2, ox + x, oy + y, w, h);
       // walking: one foot forward (up a pixel, a bit out), the body bobs up a pixel
       const walk = pose === POSE_STEP_A || pose === POSE_STEP_B;
       const bob = walk ? -1 : 0;

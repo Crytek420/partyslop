@@ -1,5 +1,18 @@
 // UI icons, part 1: the interface itself (buttons, headings, badges, toasts).
-import { draw, paste, disk, layer, seg, ring, rect, put, at, ellipse, vline, hline } from './kit.ts';
+import {
+  draw,
+  paste,
+  disk,
+  layer,
+  seg,
+  ring,
+  rect,
+  put,
+  at,
+  ellipse,
+  vline,
+  hline,
+} from './kit.ts';
 
 const ROWS = (...rows: string[]) => rows;
 
@@ -231,8 +244,10 @@ export const CHROME: Record<string, string[]> = {
   ),
 
   pause: draw((g) => {
-    rect(g, 3, 2, 4, 12, 'w'); rect(g, 6, 2, 1, 12, 'm');
-    rect(g, 9, 2, 4, 12, 'w'); rect(g, 12, 2, 1, 12, 'm');
+    rect(g, 3, 2, 4, 12, 'w');
+    rect(g, 6, 2, 1, 12, 'm');
+    rect(g, 9, 2, 4, 12, 'w');
+    rect(g, 12, 2, 1, 12, 'm');
   }),
 
   skip: ROWS(
@@ -286,10 +301,12 @@ export const CHROME: Record<string, string[]> = {
 
   shuffle: draw((g) => {
     seg(g, 2, 3, 12, 12, 1.6, 'C');
-    hline(g, 9, 13, 13, 'C'); vline(g, 13, 9, 13, 'C');
+    hline(g, 9, 13, 13, 'C');
+    vline(g, 13, 9, 13, 'C');
     layer(g, (t) => {
       seg(t, 2, 12, 12, 3, 1.6, 'c');
-      hline(t, 9, 13, 2, 'c'); vline(t, 13, 2, 6, 'c');
+      hline(t, 9, 13, 2, 'c');
+      vline(t, 13, 2, 6, 'c');
     });
   }),
 
@@ -353,7 +370,9 @@ export const CHROME: Record<string, string[]> = {
   plus: draw((g) => {
     rect(g, 6, 2, 4, 12, 'g');
     rect(g, 2, 6, 12, 4, 'g');
-    rect(g, 2, 9, 12, 1, 'G'); rect(g, 9, 2, 1, 12, 'G'); rect(g, 6, 13, 4, 1, 'G');
+    rect(g, 2, 9, 12, 1, 'G');
+    rect(g, 9, 2, 1, 12, 'G');
+    rect(g, 6, 13, 4, 1, 'G');
   }),
 
   new: draw((g) => {
@@ -371,22 +390,19 @@ export const CHROME: Record<string, string[]> = {
   adult: draw((g) => {
     disk(g, 8, 8, 6.5, 'w', 'm');
     ring(g, 8, 8, 6.5, 1.7, 'r');
-    paste(g, 4, 5, [
-      '.k..kkk',
-      'kk..k.k',
-      '.k..kkk',
-      '.k..k.k',
-      'kkk.kkk',
-    ]);
+    paste(g, 4, 5, ['.k..kkk', 'kk..k.k', '.k..kkk', '.k..k.k', 'kkk.kkk']);
   }),
 
   teddy: draw((g) => {
-    disk(g, 3.5, 4, 2.4, 'n'); disk(g, 12.5, 4, 2.4, 'n');
-    put(g, 3, 4, 'N'); put(g, 12, 4, 'N');
+    disk(g, 3.5, 4, 2.4, 'n');
+    disk(g, 12.5, 4, 2.4, 'n');
+    put(g, 3, 4, 'N');
+    put(g, 12, 4, 'N');
     disk(g, 8, 9, 5.8, 'n', 'N');
     ellipse(g, 8, 11.5, 2.6, 2, 's');
     rect(g, 7, 10, 2, 1, 'k');
-    put(g, 5, 7, 'k'); put(g, 10, 7, 'k');
+    put(g, 5, 7, 'k');
+    put(g, 10, 7, 'k');
   }),
 
   clipboard: ROWS(
@@ -448,7 +464,16 @@ export const CHROME: Record<string, string[]> = {
 
   /** A foot mid-kick: the leg swings forward past speed lines, the toes about to hit a ball. */
   kick: draw((g) => {
-    for (const [x, y] of [[0, 6], [1, 6], [0, 9], [1, 9], [2, 9], [1, 12], [2, 12]]) put(g, x, y, '*');
+    for (const [x, y] of [
+      [0, 6],
+      [1, 6],
+      [0, 9],
+      [1, 9],
+      [2, 9],
+      [1, 12],
+      [2, 12],
+    ])
+      put(g, x, y, '*');
     seg(g, 3, 3, 6, 9, 2.6, (x, y) => (2 * x - y > 3 ? 'S' : 's'));
     rect(g, 5, 9, 4, 1, 's');
     rect(g, 4, 10, 7, 2, 's');
@@ -457,8 +482,11 @@ export const CHROME: Record<string, string[]> = {
     put(g, 11, 11, 's');
     layer(g, (t) => {
       disk(t, 13, 9.5, 2.6, 'w', 'm');
-      put(t, 13, 9, 'k'); put(t, 12, 9, 'k');
-      put(t, 14, 7, 'M'); put(t, 11, 11, 'M'); put(t, 14, 11, 'M');
+      put(t, 13, 9, 'k');
+      put(t, 12, 9, 'k');
+      put(t, 14, 7, 'M');
+      put(t, 11, 11, 'M');
+      put(t, 14, 11, 'M');
     });
   }),
 
@@ -477,24 +505,46 @@ export const CHROME: Record<string, string[]> = {
       '.....ggg....',
       '......gg....',
     ];
-    land.forEach((r, j) => [...r].forEach((ch, i) => {
-      const x = 2 + i, y = 2 + j, under = at(g, x, y);
-      if (ch === 'g' && (under === 'b' || under === 'B')) put(g, x, y, under === 'b' ? 'g' : 'G');
-    }));
+    land.forEach((r, j) =>
+      [...r].forEach((ch, i) => {
+        const x = 2 + i,
+          y = 2 + j,
+          under = at(g, x, y);
+        if (ch === 'g' && (under === 'b' || under === 'B')) put(g, x, y, under === 'b' ? 'g' : 'G');
+      }),
+    );
   }),
 
   party: draw((g) => {
     // cone from the bottom left, opening to the upper right
     const inCone = (x: number, y: number) => {
-      const px = x + 0.5, py = y + 0.5;
-      const ax = 2, ay = 14, bx = 5, by = 5, cx = 11, cy = 11;
+      const px = x + 0.5,
+        py = y + 0.5;
+      const ax = 2,
+        ay = 14,
+        bx = 5,
+        by = 5,
+        cx = 11,
+        cy = 11;
       const s = (bx - ax) * (py - ay) - (by - ay) * (px - ax);
       const t = (cx - bx) * (py - by) - (cy - by) * (px - bx);
       const u = (ax - cx) * (py - cy) - (ay - cy) * (px - cx);
       return (s >= 0 && t >= 0 && u >= 0) || (s <= 0 && t <= 0 && u <= 0);
     };
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (inCone(x, y)) put(g, x, y, (x - y + 30) % 4 < 2 ? 'y' : 'p');
-    for (const [x, y, ch] of [[9, 2, '^'], [12, 1, '~'], [13, 5, '*'], [11, 4, '~'], [14, 8, '^'], [7, 1, '*'], [10, 7, '^'], [13, 11, '~'], [5, 2, '^']] as const) put(g, x, y, ch);
+    for (let y = 0; y < 16; y++)
+      for (let x = 0; x < 16; x++) if (inCone(x, y)) put(g, x, y, (x - y + 30) % 4 < 2 ? 'y' : 'p');
+    for (const [x, y, ch] of [
+      [9, 2, '^'],
+      [12, 1, '~'],
+      [13, 5, '*'],
+      [11, 4, '~'],
+      [14, 8, '^'],
+      [7, 1, '*'],
+      [10, 7, '^'],
+      [13, 11, '~'],
+      [5, 2, '^'],
+    ] as const)
+      put(g, x, y, ch);
   }),
 
   coffee: ROWS(
@@ -700,7 +750,16 @@ export const CHROME: Record<string, string[]> = {
     disk(g, 8, 9.5, 3.8, 'd');
     disk(g, 8, 9.5, 2.4, 'b', 'B');
     put(g, 7, 8, 'w');
-    for (const [x, y] of [[12, 0], [11, 1], [12, 1], [13, 1], [12, 2], [14, 3], [10, 3]]) put(g, x, y, '^');
+    for (const [x, y] of [
+      [12, 0],
+      [11, 1],
+      [12, 1],
+      [13, 1],
+      [12, 2],
+      [14, 3],
+      [10, 3],
+    ])
+      put(g, x, y, '^');
   }),
 
   folder: ROWS(
@@ -779,4 +838,3 @@ export const CHROME: Record<string, string[]> = {
     '................',
   ),
 };
-

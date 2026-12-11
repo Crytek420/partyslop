@@ -5,14 +5,14 @@ Game id `durak` · [Player docs](../../games/dummkopf.md) · general module cont
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/durak.ts`](../../../shared/games/durak.ts) | contract + `beats(a, d, trump)` (used by the server *and* the phone to highlight legal cards), `DurakEvent`, `CheatInfo` |
-| [`server/games/durak/engine.ts`](../../../server/games/durak/engine.ts) | `DurakEngine`: the rules – pure state, no timers, no I/O |
-| [`server/games/durak/index.ts`](../../../server/games/durak/index.ts) | `Durak`: timers, views, achievements |
-| [`server/cards.ts`](../../../server/cards.ts) | decks, hands and cheat tracking shared by card games |
-| [`client/js/common/cards.ts`](../../../client/js/common/cards.ts) | card rendering, hands, piles, touch drag & drop |
-| [`client/games/durak/`](../../../client/games/durak/) | `host.ts` (seats with reacting heads, table, log), `player.ts` (hand), `fixtures.ts` (TV preview) |
+| File                                                                    |                                                                                                                          |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`shared/games/durak.ts`](../../../shared/games/durak.ts)               | contract + `beats(a, d, trump)` (used by the server _and_ the phone to highlight legal cards), `DurakEvent`, `CheatInfo` |
+| [`server/games/durak/engine.ts`](../../../server/games/durak/engine.ts) | `DurakEngine`: the rules – pure state, no timers, no I/O                                                                 |
+| [`server/games/durak/index.ts`](../../../server/games/durak/index.ts)   | `Durak`: timers, views, achievements                                                                                     |
+| [`server/cards.ts`](../../../server/cards.ts)                           | decks, hands and cheat tracking shared by card games                                                                     |
+| [`client/js/common/cards.ts`](../../../client/js/common/cards.ts)       | card rendering, hands, piles, touch drag & drop                                                                          |
+| [`client/games/durak/`](../../../client/games/durak/)                   | `host.ts` (seats with reacting heads, table, log), `player.ts` (hand), `fixtures.ts` (TV preview)                        |
 
 Cards are strings `"<rank><suit>"` (`"10H"`, `"14S"` = Ass).
 

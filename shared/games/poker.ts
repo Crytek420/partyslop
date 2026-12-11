@@ -59,7 +59,16 @@ export interface SeatView {
   turn: boolean;
 }
 
-export type PokerPhase = 'init' | 'intro' | 'guess' | 'bet' | 'runout' | 'reveal' | 'showdown' | 'win' | 'done';
+export type PokerPhase =
+  | 'init'
+  | 'intro'
+  | 'guess'
+  | 'bet'
+  | 'runout'
+  | 'reveal'
+  | 'showdown'
+  | 'win'
+  | 'done';
 
 /** The last action at the table. */
 export interface ActionLog {
@@ -81,7 +90,12 @@ export type PokerHostView =
       bb: number;
       nextBlindsIn: number | null;
       phase: PokerPhase;
-      question: { text: string; unit: string; year?: boolean; set: { title: string; icon: string } };
+      question: {
+        text: string;
+        unit: string;
+        year?: boolean;
+        set: { title: string; icon: string };
+      };
       hints: string[];
       answer: number | null;
       info: string | null;
@@ -115,7 +129,13 @@ export type PokerPlayerView =
   | { screen: 'out'; key: string; outHand: number | null }
   | { screen: 'wait'; key: string }
   | (PokerHandInfo & { screen: 'guess'; key: string; endsAt: number })
-  | (PokerHandInfo & { screen: 'result'; key: string; answer: number; won: number; showdown: boolean })
+  | (PokerHandInfo & {
+      screen: 'result';
+      key: string;
+      answer: number;
+      won: number;
+      showdown: boolean;
+    })
   | (PokerHandInfo & {
       screen: 'bet';
       key: string;
@@ -136,7 +156,9 @@ export type PokerHostEvent =
   | { e: 'busted'; pid: string }
   | { e: 'guessed'; pid: string };
 
-export type PokerMsg = { a: 'guess'; value: number } | { a: 'act'; action: PokerAction; amount?: number };
+export type PokerMsg =
+  | { a: 'guess'; value: number }
+  | { a: 'act'; action: PokerAction; amount?: number };
 
 export type PokerTypes = {
   host: PokerHostView;

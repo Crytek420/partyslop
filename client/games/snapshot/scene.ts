@@ -5,8 +5,31 @@
  * its foot point. The players are not shown – the TV only tells what happens (photos, explosions,
  * traps, pickups); everybody plays on their phone.
  */
-import { Application, Container, Graphics, Sprite, Text, Texture, TextureSource } from '/vendor/pixi.mjs';
-import { buildMap, heightAt, BOOSTS, GRENADE_BLAST, MAP_W, MAP_H, POND, PICKUP_SPOTS, type Circle, type Pickup, type PickupKind, type Rect, type SnapMap, type PhotoInfo } from '/shared/games/snapshot.js';
+import {
+  Application,
+  Container,
+  Graphics,
+  Sprite,
+  Text,
+  Texture,
+  TextureSource,
+} from '/vendor/pixi.mjs';
+import {
+  buildMap,
+  heightAt,
+  BOOSTS,
+  GRENADE_BLAST,
+  MAP_W,
+  MAP_H,
+  POND,
+  PICKUP_SPOTS,
+  type Circle,
+  type Pickup,
+  type PickupKind,
+  type Rect,
+  type SnapMap,
+  type PhotoInfo,
+} from '/shared/games/snapshot.js';
 import { iconCanvas } from './icons.js';
 import { groundCanvas, hex, mix, css } from './ground.js';
 
@@ -20,10 +43,13 @@ export const H = MAP_H * PX;
 /** upright things: how many screen pixels one metre of height takes */
 const ZS = PX * 0.55;
 
-
 // ------------------------------------------------------------------ things that stand
 
-function canvasOf(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): HTMLCanvasElement {
+function canvasOf(
+  w: number,
+  h: number,
+  draw: (c: CanvasRenderingContext2D) => void,
+): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -33,7 +59,8 @@ function canvasOf(w: number, h: number, draw: (c: CanvasRenderingContext2D) => v
 
 /** A Black Forest fir (3 looks): stacked tiers of needles, a bit of light on the left. */
 export function firCanvas(v: number): HTMLCanvasElement {
-  const w = 22, h = 40;
+  const w = 22,
+    h = 40;
   const dark = [0x0c2717, 0x10301c, 0x0e2a20][v];
   const mid = [0x15402a, 0x1a4a28, 0x174535][v];
   const lite = [0x2a6a3c, 0x2f7536, 0x2a6a50][v];
@@ -70,8 +97,10 @@ export function firCanvas(v: number): HTMLCanvasElement {
 
 /** A Black Forest farmhouse block: a huge hipped roof, white walls with dark beams, red shutters. */
 function drawMansion(g: Graphics, b: Rect, main: boolean) {
-  const x = b.x0 * PX, w = (b.x1 - b.x0) * PX;
-  const yBack = b.y0 * PX, yFront = b.y1 * PX;
+  const x = b.x0 * PX,
+    w = (b.x1 - b.x0) * PX;
+  const yBack = b.y0 * PX,
+    yFront = b.y1 * PX;
   const wall = (main ? 3.6 : 3) * ZS * 1.6;
   const roofH = (main ? 6 : 4) * ZS;
   const top = yBack - roofH;
@@ -102,12 +131,34 @@ function drawMansion(g: Graphics, b: Rect, main: boolean) {
   }
   // the roof: the hip seen from above, slanting down to the walls, with an overhang
   const o = 6;
-  const roof = 0x5a2a1c, roofLit = 0x7a3a26, roofDark = 0x3e1c12;
-  g.poly([x - o, yFront - wall + 2, x + w + o, yFront - wall + 2, x + w - w * 0.22, top, x + w * 0.22, top]).fill(roof);
+  const roof = 0x5a2a1c,
+    roofLit = 0x7a3a26,
+    roofDark = 0x3e1c12;
+  g.poly([
+    x - o,
+    yFront - wall + 2,
+    x + w + o,
+    yFront - wall + 2,
+    x + w - w * 0.22,
+    top,
+    x + w * 0.22,
+    top,
+  ]).fill(roof);
   // the far side and the ridge
-  g.poly([x + w * 0.22, top, x + w - w * 0.22, top, x + w - w * 0.3, top - 4, x + w * 0.3, top - 4]).fill(roofDark);
+  g.poly([
+    x + w * 0.22,
+    top,
+    x + w - w * 0.22,
+    top,
+    x + w - w * 0.3,
+    top - 4,
+    x + w * 0.3,
+    top - 4,
+  ]).fill(roofDark);
   g.poly([x - o, yFront - wall + 2, x + w * 0.22, top, x + w * 0.22, top + 4]).fill(roofLit);
-  g.poly([x + w + o, yFront - wall + 2, x + w - w * 0.22, top, x + w - w * 0.22, top + 4]).fill(roofDark);
+  g.poly([x + w + o, yFront - wall + 2, x + w - w * 0.22, top, x + w - w * 0.22, top + 4]).fill(
+    roofDark,
+  );
   // shingle rows
   for (let ry = top + 4; ry < yFront - wall; ry += 4) {
     const t = (ry - top) / (yFront - wall - top);
@@ -120,13 +171,22 @@ function drawMansion(g: Graphics, b: Rect, main: boolean) {
     g.rect(x + w * 0.7 - 1, top - 11, 8, 2).fill(0x555555);
     g.rect(x + w / 2 - 7, yFront - wall - 14, 14, 10).fill(0xeee4cc);
     g.rect(x + w / 2 - 4, yFront - wall - 12, 8, 6).fill(0x23395a);
-    g.poly([x + w / 2 - 9, yFront - wall - 14, x + w / 2 + 9, yFront - wall - 14, x + w / 2, yFront - wall - 21]).fill(roofLit);
+    g.poly([
+      x + w / 2 - 9,
+      yFront - wall - 14,
+      x + w / 2 + 9,
+      yFront - wall - 14,
+      x + w / 2,
+      yFront - wall - 21,
+    ]).fill(roofLit);
   }
 }
 
 function drawShack(g: Graphics, b: Rect) {
-  const x = b.x0 * PX, w = (b.x1 - b.x0) * PX;
-  const yBack = b.y0 * PX, yFront = b.y1 * PX;
+  const x = b.x0 * PX,
+    w = (b.x1 - b.x0) * PX;
+  const yBack = b.y0 * PX,
+    yFront = b.y1 * PX;
   const wall = 2.4 * ZS * 1.6;
   const top = yBack - 2.4 * ZS;
   g.rect(x, yFront - wall, w, wall).fill(0x7a5232);
@@ -135,29 +195,53 @@ function drawShack(g: Graphics, b: Rect) {
   g.rect(x + 4, yFront - wall + 4, 6, 5).fill(0x23395a);
   g.rect(x + 5, yFront - wall + 5, 2, 2).fill(0x8fc8ff);
   // the roof (saddle, ridge across)
-  g.poly([x - 3, yFront - wall + 1, x + w + 3, yFront - wall + 1, x + w + 3, top + (yFront - wall - top) * 0.45, x - 3, top + (yFront - wall - top) * 0.45]).fill(0x4a3a2a);
-  g.poly([x - 3, top + (yFront - wall - top) * 0.45, x + w + 3, top + (yFront - wall - top) * 0.45, x + w + 3, top, x - 3, top]).fill(0x352819);
+  g.poly([
+    x - 3,
+    yFront - wall + 1,
+    x + w + 3,
+    yFront - wall + 1,
+    x + w + 3,
+    top + (yFront - wall - top) * 0.45,
+    x - 3,
+    top + (yFront - wall - top) * 0.45,
+  ]).fill(0x4a3a2a);
+  g.poly([
+    x - 3,
+    top + (yFront - wall - top) * 0.45,
+    x + w + 3,
+    top + (yFront - wall - top) * 0.45,
+    x + w + 3,
+    top,
+    x - 3,
+    top,
+  ]).fill(0x352819);
   g.rect(x - 3, top + (yFront - wall - top) * 0.45 - 1, w + 6, 2).fill(0x6a5236);
 }
 
 function drawHedge(g: Graphics, b: Rect) {
-  const x = b.x0 * PX, w = (b.x1 - b.x0) * PX;
-  const y0 = b.y0 * PX, y1 = b.y1 * PX;
+  const x = b.x0 * PX,
+    w = (b.x1 - b.x0) * PX;
+  const y0 = b.y0 * PX,
+    y1 = b.y1 * PX;
   const up = b.h * ZS;
   g.rect(x, y1 - up, w, up).fill(0x174520);
   g.rect(x, y0 - up, w, y1 - y0).fill(0x2a6a30);
-  for (let px = x + 1; px < x + w - 1; px += 3) g.rect(px, y0 - up + 1 + ((px / 3) % 2), 1, 1).fill(0x46904a);
+  for (let px = x + 1; px < x + w - 1; px += 3)
+    g.rect(px, y0 - up + 1 + ((px / 3) % 2), 1, 1).fill(0x46904a);
 }
 
 function drawFence(g: Graphics, b: Rect) {
-  const x = b.x0 * PX, w = (b.x1 - b.x0) * PX;
-  const y0 = b.y0 * PX, y1 = b.y1 * PX;
+  const x = b.x0 * PX,
+    w = (b.x1 - b.x0) * PX;
+  const y0 = b.y0 * PX,
+    y1 = b.y1 * PX;
   const up = b.h * ZS + 2;
   const across = w >= y1 - y0;
   if (across) {
     g.rect(x, y1 - up + 1, w, 1).fill(0xb08a5a);
     g.rect(x, y1 - up / 2, w, 1).fill(0xb08a5a);
-    for (let px = x; px <= x + w; px += 6) g.rect(Math.min(px, x + w - 1), y1 - up, 1, up).fill(0x6a4a2a);
+    for (let px = x; px <= x + w; px += 6)
+      g.rect(Math.min(px, x + w - 1), y1 - up, 1, up).fill(0x6a4a2a);
   } else {
     g.rect(x, y0 - up + 1, 1, y1 - y0).fill(0xb08a5a);
     for (let py = y0; py <= y1; py += 6) g.rect(x, Math.min(py, y1) - up, 1, up).fill(0x6a4a2a);
@@ -165,8 +249,10 @@ function drawFence(g: Graphics, b: Rect) {
 }
 
 function drawLog(g: Graphics, b: Rect) {
-  const x = b.x0 * PX, w = (b.x1 - b.x0) * PX;
-  const y0 = b.y0 * PX, y1 = b.y1 * PX;
+  const x = b.x0 * PX,
+    w = (b.x1 - b.x0) * PX;
+  const y0 = b.y0 * PX,
+    y1 = b.y1 * PX;
   g.rect(x, y0 - 3, w, y1 - y0 + 3).fill(0x5a3a22);
   g.rect(x, y0 - 3, w, 1).fill(0x7a5232);
   if (w > y1 - y0) g.rect(x + w - 3, y0 - 3, 3, y1 - y0 + 3).fill(0xc8a070);
@@ -174,7 +260,8 @@ function drawLog(g: Graphics, b: Rect) {
 }
 
 function drawRound(g: Graphics, c: Circle) {
-  const x = c.x * PX, y = c.y * PX;
+  const x = c.x * PX,
+    y = c.y * PX;
   if (c.kind === 'rock') {
     const r = c.r * PX;
     g.ellipse(x, y - 2, r, r * 0.7).fill(0x6a6e70);
@@ -222,7 +309,8 @@ export class SnapStage {
   tags = new Container();
   fxG = new Graphics();
   fx: Fx[] = [];
-  labels: { t: number; text: Text | Sprite; x: number; y: number; life: number; rise: number }[] = [];
+  labels: { t: number; text: Text | Sprite; x: number; y: number; life: number; rise: number }[] =
+    [];
   shake = 0;
   icons = new Map<PickupKind, Texture>();
   pickupSprites = new Map<number, Container>();
@@ -234,14 +322,24 @@ export class SnapStage {
     this.ground = groundCanvas(this.map);
     this.firs = [0, 1, 2].map(firCanvas);
     TextureSource.defaultOptions.scaleMode = 'nearest';
-    this.ready = this.app.init({ width: W, height: H, background: 0x0d1a10, antialias: false, resolution: 1, roundPixels: true, preference: 'webgl' }).then(() => {
-      if (this.destroyed) return;
-      const cv = this.app.canvas;
-      cv.classList.add('sn-canvas');
-      parent.append(cv);
-      this.build();
-      this.app.ticker.add((tk) => this.frame(tk.deltaMS / 1000));
-    });
+    this.ready = this.app
+      .init({
+        width: W,
+        height: H,
+        background: 0x0d1a10,
+        antialias: false,
+        resolution: 1,
+        roundPixels: true,
+        preference: 'webgl',
+      })
+      .then(() => {
+        if (this.destroyed) return;
+        const cv = this.app.canvas;
+        cv.classList.add('sn-canvas');
+        parent.append(cv);
+        this.build();
+        this.app.ticker.add((tk) => this.frame(tk.deltaMS / 1000));
+      });
   }
 
   icon(kind: PickupKind): Texture {
@@ -302,7 +400,9 @@ export class SnapStage {
       const [x, y] = PICKUP_SPOTS[spot];
       const c = new Container() as Container & { kind?: string };
       c.kind = kind;
-      const glow = new Graphics().ellipse(0, 0, 9, 4).fill({ color: BOOSTS.includes(kind as never) ? 0xffe14d : 0xff6b3d, alpha: 0.45 });
+      const glow = new Graphics()
+        .ellipse(0, 0, 9, 4)
+        .fill({ color: BOOSTS.includes(kind as never) ? 0xffe14d : 0xff6b3d, alpha: 0.45 });
       const s = new Sprite(this.icon(kind));
       s.anchor.set(0.5, 1);
       s.scale.set(1.6);
@@ -324,11 +424,16 @@ export class SnapStage {
     for (const c of p.caught) {
       const at = p.scene.find((r) => r[0] === c.pid);
       if (!at) continue;
-      const sx = at[1] * PX, sy = at[2] * PX - 18;
+      const sx = at[1] * PX,
+        sy = at[2] * PX - 18;
       this.fx.push({
         t: 0,
         draw: (g, t) => {
-          g.circle(sx, sy, 6 + t * 34).stroke({ width: 3, color: 0xffffff, alpha: Math.max(0, 1 - t / 0.5) });
+          g.circle(sx, sy, 6 + t * 34).stroke({
+            width: 3,
+            color: 0xffffff,
+            alpha: Math.max(0, 1 - t / 0.5),
+          });
           g.circle(sx, sy, 4 + t * 22).stroke({ width: 2, color, alpha: Math.max(0, 1 - t / 0.8) });
           return t < 0.8;
         },
@@ -344,7 +449,16 @@ export class SnapStage {
 
   /** A floating label above a spot. */
   label(s: string, x: number, y: number, color: number) {
-    const text = new Text({ text: s, style: { fontFamily: 'PressStart, monospace', fontSize: 12, fill: color, stroke: { color: 0x000000, width: 3 } }, resolution: 2 });
+    const text = new Text({
+      text: s,
+      style: {
+        fontFamily: 'PressStart, monospace',
+        fontSize: 12,
+        fill: color,
+        stroke: { color: 0x000000, width: 3 },
+      },
+      resolution: 2,
+    });
     text.anchor.set(0.5, 1);
     this.tags.addChild(text);
     this.labels.push({ t: 0, text, x: x * PX, y: y * PX - 40, life: 1.6, rise: 24 });
@@ -352,19 +466,34 @@ export class SnapStage {
 
   /** A grenade goes off: fireball, smoke, the world shakes; sparkles where the hit players reappear. */
   boom(x: number, y: number, respawn: [string, number, number][]) {
-    const sx = x * PX, sy = y * PX;
-    const puffs = Array.from({ length: 10 }, (_, i) => ({ a: (i / 10) * Math.PI * 2 + Math.random(), v: 20 + Math.random() * 30, r: 4 + Math.random() * 5 }));
+    const sx = x * PX,
+      sy = y * PX;
+    const puffs = Array.from({ length: 10 }, (_, i) => ({
+      a: (i / 10) * Math.PI * 2 + Math.random(),
+      v: 20 + Math.random() * 30,
+      r: 4 + Math.random() * 5,
+    }));
     this.fx.push({
       t: 0,
       draw: (g, t) => {
         const R = GRENADE_BLAST * PX;
         if (t < 0.35) {
-          g.circle(sx, sy - 4, R * (0.4 + t * 2)).fill({ color: 0xffe14d, alpha: 0.8 * (1 - t / 0.35) });
-          g.circle(sx, sy - 4, R * (0.2 + t * 1.5)).fill({ color: 0xff6b1c, alpha: 0.9 * (1 - t / 0.35) });
+          g.circle(sx, sy - 4, R * (0.4 + t * 2)).fill({
+            color: 0xffe14d,
+            alpha: 0.8 * (1 - t / 0.35),
+          });
+          g.circle(sx, sy - 4, R * (0.2 + t * 1.5)).fill({
+            color: 0xff6b1c,
+            alpha: 0.9 * (1 - t / 0.35),
+          });
         }
         for (const p of puffs) {
           const d = p.v * Math.min(t, 1.2);
-          g.circle(sx + Math.cos(p.a) * d, sy - 6 + Math.sin(p.a) * d * 0.5 - t * 14, p.r * (1 + t)).fill({ color: 0x55554f, alpha: Math.max(0, 0.6 - t * 0.4) });
+          g.circle(
+            sx + Math.cos(p.a) * d,
+            sy - 6 + Math.sin(p.a) * d * 0.5 - t * 14,
+            p.r * (1 + t),
+          ).fill({ color: 0x55554f, alpha: Math.max(0, 0.6 - t * 0.4) });
         }
         return t < 1.5;
       },
@@ -375,14 +504,18 @@ export class SnapStage {
   }
 
   sparkle(x: number, y: number) {
-    const sx = x * PX, sy = y * PX - 12;
+    const sx = x * PX,
+      sy = y * PX - 12;
     this.fx.push({
       t: 0,
       draw: (g, t) => {
         for (let i = 0; i < 8; i++) {
           const a = (i / 8) * Math.PI * 2 + t * 3;
           const d = 6 + t * 26;
-          g.rect(sx + Math.cos(a) * d - 1, sy + Math.sin(a) * d - 1, 3, 3).fill({ color: 0xffffff, alpha: Math.max(0, 1 - t) });
+          g.rect(sx + Math.cos(a) * d - 1, sy + Math.sin(a) * d - 1, 3, 3).fill({
+            color: 0xffffff,
+            alpha: Math.max(0, 1 - t),
+          });
         }
         return t < 1;
       },
@@ -392,17 +525,27 @@ export class SnapStage {
   /** Somebody stepped on a banana / into a claymore. */
   trip(kind: 'banana' | 'claymore', x: number, y: number) {
     if (kind === 'claymore') {
-      const sx = x * PX, sy = y * PX;
+      const sx = x * PX,
+        sy = y * PX;
       this.fx.push({
         t: 0,
         draw: (g, t) => {
-          g.circle(sx, sy - 6, 6 + t * 40).stroke({ width: 3, color: 0xff3b3b, alpha: Math.max(0, 1 - t / 0.6) });
+          g.circle(sx, sy - 6, 6 + t * 40).stroke({
+            width: 3,
+            color: 0xff3b3b,
+            alpha: Math.max(0, 1 - t / 0.6),
+          });
           return t < 0.6;
         },
       });
       this.shake = Math.max(this.shake, 0.2);
     }
-    this.label(kind === 'banana' ? 'RUTSCH!' : 'FALLE!', x, y, kind === 'banana' ? 0xffe14d : 0xff3b3b);
+    this.label(
+      kind === 'banana' ? 'RUTSCH!' : 'FALLE!',
+      x,
+      y,
+      kind === 'banana' ? 0xffe14d : 0xff3b3b,
+    );
   }
 
   frame(dt: number) {
@@ -430,7 +573,10 @@ export class SnapStage {
       return true;
     });
     this.shake = Math.max(0, this.shake - dt);
-    this.world.position.set(this.shake > 0 ? Math.round((Math.random() - 0.5) * 8 * this.shake) : 0, this.shake > 0 ? Math.round((Math.random() - 0.5) * 8 * this.shake) : 0);
+    this.world.position.set(
+      this.shake > 0 ? Math.round((Math.random() - 0.5) * 8 * this.shake) : 0,
+      this.shake > 0 ? Math.round((Math.random() - 0.5) * 8 * this.shake) : 0,
+    );
   }
 
   destroy() {

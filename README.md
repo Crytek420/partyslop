@@ -14,22 +14,22 @@ All features in detail: [docs/features.md](docs/features.md).
 
 ## Games
 
-| | Game | Docs |
-|-|------|------|
-| 🔢 | Schätzomat | [schaetzomat.md](docs/games/schaetzomat.md) |
-| 🃏 | Quiz Poker | [quiz-poker.md](docs/games/quiz-poker.md) |
-| 🎵 | Song Quiz | [song-quiz.md](docs/games/song-quiz.md) |
-| 🤥 | Lügenbaron | [luegenbaron.md](docs/games/luegenbaron.md) |
-| 🏷️ | Preisfieber | [preisfieber.md](docs/games/preisfieber.md) |
-| 🖍️ | Kritzeln | [kritzeln.md](docs/games/kritzeln.md) |
-| 🤐 | Wortverbot | [wortverbot.md](docs/games/wortverbot.md) |
-| 🗺️ | Kartenraten | [kartenraten.md](docs/games/kartenraten.md) |
-| 🤡 | Dummkopf | [dummkopf.md](docs/games/dummkopf.md) |
-| 🎤 | Pointen Duell | [pointen-duell.md](docs/games/pointen-duell.md) |
-| 🥗 | Wortsalat | [wortsalat.md](docs/games/wortsalat.md) |
-| 📻 | Reimschlacht | [reimschlacht.md](docs/games/reimschlacht.md) |
-| 🕵️ | Wer bin ich? | [wer-bin-ich.md](docs/games/wer-bin-ich.md) |
-| 🃏 | Pärchenjagd | [paerchenjagd.md](docs/games/paerchenjagd.md) |
+|     | Game          | Docs                                            |
+| --- | ------------- | ----------------------------------------------- |
+| 🔢  | Schätzomat    | [schaetzomat.md](docs/games/schaetzomat.md)     |
+| 🃏  | Quiz Poker    | [quiz-poker.md](docs/games/quiz-poker.md)       |
+| 🎵  | Song Quiz     | [song-quiz.md](docs/games/song-quiz.md)         |
+| 🤥  | Lügenbaron    | [luegenbaron.md](docs/games/luegenbaron.md)     |
+| 🏷️  | Preisfieber   | [preisfieber.md](docs/games/preisfieber.md)     |
+| 🖍️  | Kritzeln      | [kritzeln.md](docs/games/kritzeln.md)           |
+| 🤐  | Wortverbot    | [wortverbot.md](docs/games/wortverbot.md)       |
+| 🗺️  | Kartenraten   | [kartenraten.md](docs/games/kartenraten.md)     |
+| 🤡  | Dummkopf      | [dummkopf.md](docs/games/dummkopf.md)           |
+| 🎤  | Pointen Duell | [pointen-duell.md](docs/games/pointen-duell.md) |
+| 🥗  | Wortsalat     | [wortsalat.md](docs/games/wortsalat.md)         |
+| 📻  | Reimschlacht  | [reimschlacht.md](docs/games/reimschlacht.md)   |
+| 🕵️  | Wer bin ich?  | [wer-bin-ich.md](docs/games/wer-bin-ich.md)     |
+| 🃏  | Pärchenjagd   | [paerchenjagd.md](docs/games/paerchenjagd.md)   |
 
 More games are still being tested (beta): they are only in the `:beta` image (or with
 `BETA_GAMES=1`) and marked **BETA** in the game selection. Their pages are in
@@ -73,12 +73,11 @@ see [Development](docs/development.md#running-without-docker).
 
 ## Ports & security
 
-| Port | Purpose | Exposure |
-|------|---------|----------|
-| `8080` | The app: start page (HOST / JOIN), phones (`/join/<code>`), host screens of VIPs (`/host/<code>`), read-only TV view (`/tv/<code>`), REST + WebSocket | may be published to the internet (ideally behind a TLS reverse proxy) |
-| `8081` | Admin page: profiles (VIP on/off, delete, new VIP), open lobbies & games (end them), Discord bot, AI moderator usage, version | **LAN only** |
-| `HTTPS_PORT` (e.g. `8443`) | Optional: the player app over HTTPS, see [HTTPS](#https-microphone--motion-sensors) | like `8080` |
-
+| Port                       | Purpose                                                                                                                                               | Exposure                                                              |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `8080`                     | The app: start page (HOST / JOIN), phones (`/join/<code>`), host screens of VIPs (`/host/<code>`), read-only TV view (`/tv/<code>`), REST + WebSocket | may be published to the internet (ideally behind a TLS reverse proxy) |
+| `8081`                     | Admin page: profiles (VIP on/off, delete, new VIP), open lobbies & games (end them), Discord bot, AI moderator usage, version                         | **LAN only**                                                          |
+| `HTTPS_PORT` (e.g. `8443`) | Optional: the player app over HTTPS, see [HTTPS](#https-microphone--motion-sensors)                                                                   | like `8080`                                                           |
 
 ## HTTPS (microphone & motion sensors)
 
@@ -91,21 +90,20 @@ Browsers only give web pages the **microphone** ([Karaoke](docs/games/karaoke.md
   ("Erweitert → Weiter zu …"); or
 - use a reverse proxy with a real certificate (`PUBLIC_URL=https://…`) and `TRUST_PROXY=1`, or pass your own certificate with `TLS_CERT`/`TLS_KEY`.
 
-
 ## Environment variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `GAME_LANG` | `de` | Currently only English `en`  and German `de`  are available. See also [translations](docs/development.md#translations). |
-| `PUBLIC_URL` | – | Address phones use to reach the player port, e.g. `https://party.example.com`. Used for the QR code. If unset, it is derived from the address the host screen was opened with. |
-| `HTTPS_PORT` | `0` (off) | Serves the player app on this port over HTTPS as well; the QR code then points there. |
-| `TLS_CERT` / `TLS_KEY` | – | Own certificate + key (PEM files). Without them a self-signed certificate is created once in `/data/tls`. |
-| `TRUST_PROXY` | `0` | Set to `1` when a reverse proxy sits in front of the player port (uses `X-Forwarded-For/-Proto`, sets `Secure` cookies on HTTPS). |
-| `DISCORD_TOKEN` | - | See also: [Discord bot](docs/discord-bot.md) |
-| `DISCORD` | `0` | See also: [Discord bot](docs/discord-bot.md) |
-| `ANTHROPIC_API_KEY` | - | Used for live text commentary generation. See also: [AI moderator](docs/ai-moderator.md) |
-| `OPENAI_API_KEY` | - | Used for live voiceover of text commentary. See also: [AI moderator](docs/ai-moderator.md) |
-| `PUID` / `PGID` | `1000` / `1000` | User/group the server runs as. On start the container makes the writable mounts (`/data`, `/music`, `/drawings`) belong to them. **Unraid: `99` / `100`** (nobody:users). Don't combine with `--user`. |
+| Variable               | Default         | Description                                                                                                                                                                                            |
+| ---------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GAME_LANG`            | `de`            | Currently only English `en` and German `de` are available. See also [translations](docs/development.md#translations).                                                                                  |
+| `PUBLIC_URL`           | –               | Address phones use to reach the player port, e.g. `https://party.example.com`. Used for the QR code. If unset, it is derived from the address the host screen was opened with.                         |
+| `HTTPS_PORT`           | `0` (off)       | Serves the player app on this port over HTTPS as well; the QR code then points there.                                                                                                                  |
+| `TLS_CERT` / `TLS_KEY` | –               | Own certificate + key (PEM files). Without them a self-signed certificate is created once in `/data/tls`.                                                                                              |
+| `TRUST_PROXY`          | `0`             | Set to `1` when a reverse proxy sits in front of the player port (uses `X-Forwarded-For/-Proto`, sets `Secure` cookies on HTTPS).                                                                      |
+| `DISCORD_TOKEN`        | -               | See also: [Discord bot](docs/discord-bot.md)                                                                                                                                                           |
+| `DISCORD`              | `0`             | See also: [Discord bot](docs/discord-bot.md)                                                                                                                                                           |
+| `ANTHROPIC_API_KEY`    | -               | Used for live text commentary generation. See also: [AI moderator](docs/ai-moderator.md)                                                                                                               |
+| `OPENAI_API_KEY`       | -               | Used for live voiceover of text commentary. See also: [AI moderator](docs/ai-moderator.md)                                                                                                             |
+| `PUID` / `PGID`        | `1000` / `1000` | User/group the server runs as. On start the container makes the writable mounts (`/data`, `/music`, `/drawings`) belong to them. **Unraid: `99` / `100`** (nobody:users). Don't combine with `--user`. |
 
 All other settings (ports, timeouts, music, demo mode, limits, Discord, AI moderator, …) are
 listed in [Configuration](docs/configuration.md).
@@ -115,34 +113,33 @@ listed in [Configuration](docs/configuration.md).
 Folders mounted into the container to share content with partyslop. Everything except `/data` is
 optional. The format of each share is described in its own document:
 
-| Path | Content | Format |
-|------|---------|--------|
-| `/data` | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image and map cache, TLS certificate, Bowling training data. **Back this up.** Writable; the container fixes its owner on start (`PUID`/`PGID`). | managed by partyslop |
-| `/questions` | Your own estimation questions (Schätzomat, Quiz Poker). | [Question files](docs/shares/questions.md) |
-| `/emotes` | Custom emote images, optionally with an emotion. | [Emotes](docs/shares/emotes.md) |
-| `/music` | Downloaded songs + `library.json`, and your own audio files (Song Quiz). Writable. | [Song Quiz → Music](docs/games/song-quiz.md#music-music) |
-| `/drawings` | Kritzeln pictures saved by VIPs. Writable (e.g. a NAS share). | [Kritzeln → Saved pictures](docs/games/kritzeln.md#saved-pictures-drawings) |
-| `/songs` | Your own song lists (Song Quiz). | [Song Quiz → Song lists](docs/games/song-quiz.md#song-lists-songs) |
-| `/figures` | Your own figures for „Wer bin ich?“ (`*.txt` + pictures). | [Wer bin ich? → Own figures](docs/games/wer-bin-ich.md#own-figures-figures) |
-| `/content` | Your own content for the other games (one sub folder per game), Karaoke songs and shop items. | [Content files](docs/shares/content.md), [Karaoke songs](docs/games/karaoke.md#songs-contentkaraoke), [Shop items](docs/shares/shop-items.md) |
-| `/config` | `youtube-cookies.txt` (optional). | [Song Quiz → YouTube cookies](docs/games/song-quiz.md#youtube-cookies-config) |
+| Path         | Content                                                                                                                                                                                                                          | Format                                                                                                                                        |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/data`      | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image and map cache, TLS certificate, Bowling training data. **Back this up.** Writable; the container fixes its owner on start (`PUID`/`PGID`). | managed by partyslop                                                                                                                          |
+| `/questions` | Your own estimation questions (Schätzomat, Quiz Poker).                                                                                                                                                                          | [Question files](docs/shares/questions.md)                                                                                                    |
+| `/emotes`    | Custom emote images, optionally with an emotion.                                                                                                                                                                                 | [Emotes](docs/shares/emotes.md)                                                                                                               |
+| `/music`     | Downloaded songs + `library.json`, and your own audio files (Song Quiz). Writable.                                                                                                                                               | [Song Quiz → Music](docs/games/song-quiz.md#music-music)                                                                                      |
+| `/drawings`  | Kritzeln pictures saved by VIPs. Writable (e.g. a NAS share).                                                                                                                                                                    | [Kritzeln → Saved pictures](docs/games/kritzeln.md#saved-pictures-drawings)                                                                   |
+| `/songs`     | Your own song lists (Song Quiz).                                                                                                                                                                                                 | [Song Quiz → Song lists](docs/games/song-quiz.md#song-lists-songs)                                                                            |
+| `/figures`   | Your own figures for „Wer bin ich?“ (`*.txt` + pictures).                                                                                                                                                                        | [Wer bin ich? → Own figures](docs/games/wer-bin-ich.md#own-figures-figures)                                                                   |
+| `/content`   | Your own content for the other games (one sub folder per game), Karaoke songs and shop items.                                                                                                                                    | [Content files](docs/shares/content.md), [Karaoke songs](docs/games/karaoke.md#songs-contentkaraoke), [Shop items](docs/shares/shop-items.md) |
+| `/config`    | `youtube-cookies.txt` (optional).                                                                                                                                                                                                | [Song Quiz → YouTube cookies](docs/games/song-quiz.md#youtube-cookies-config)                                                                 |
 
 Text content is rescanned whenever the lobby is opened (or shows the game) – no restart needed.
 Images (emotes, shop items) are read on start. Examples of every share:
 [`mounts/`](mounts/).
 
-
 ## Documentation
 
-| | |
-|-|-|
-| [Configuration](docs/configuration.md) | all environment variables |
-| [Features](docs/features.md) | profiles, avatars, shop, gold, achievements, arcade, emotes, teams, audience, TV view, VIPs, 18+/SFW, demo mode, security |
-| [AI moderator](docs/ai-moderator.md) | a voice that comments on the games (Claude / OpenAI): setup, cost, privacy |
-| [Discord bot](docs/discord-bot.md) | posts open lobbies to Discord channels |
-| [Content files](docs/shares/content.md) | the common format of all text content |
-| [Development](docs/development.md) | running without Docker, debugging, tests, project layout, translations, CI |
-| [Writing a game](server/games/README.md) | the game module contract |
+|                                          |                                                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [Configuration](docs/configuration.md)   | all environment variables                                                                                                 |
+| [Features](docs/features.md)             | profiles, avatars, shop, gold, achievements, arcade, emotes, teams, audience, TV view, VIPs, 18+/SFW, demo mode, security |
+| [AI moderator](docs/ai-moderator.md)     | a voice that comments on the games (Claude / OpenAI): setup, cost, privacy                                                |
+| [Discord bot](docs/discord-bot.md)       | posts open lobbies to Discord channels                                                                                    |
+| [Content files](docs/shares/content.md)  | the common format of all text content                                                                                     |
+| [Development](docs/development.md)       | running without Docker, debugging, tests, project layout, translations, CI                                                |
+| [Writing a game](server/games/README.md) | the game module contract                                                                                                  |
 
 ## License & legal
 
@@ -168,6 +165,6 @@ optionally, from YouTube via [yt-dlp](https://github.com/yt-dlp/yt-dlp) or the Y
 downloading may breach YouTube's terms of service and, depending on your country, copyright law.
 Use it only where you are allowed to, for private use at your own party; your own audio files
 (`MUSIC_MODE=stream` or files in `/music`) avoid downloads altogether. The same goes for
-UltraStar karaoke files and their audio, which you add yourself. Pictures for *Wer bin ich?* are
+UltraStar karaoke files and their audio, which you add yourself. Pictures for _Wer bin ich?_ are
 loaded from Wikipedia/Wikimedia Commons at runtime and stay under their authors' licenses
 (`FACE_LOOKUP=0` turns this off).

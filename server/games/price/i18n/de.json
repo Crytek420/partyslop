@@ -23,9 +23,15 @@
   "ach": {
     "perfect_answer": { "name": "Preisschild-Scanner", "desc": "Einen Preis exakt erraten." },
     "close_call": { "name": "Knapp drunter", "desc": "Weniger als 1 % unter dem echten Preis." },
-    "quick_draw": { "name": "Schnäppchenjäger", "desc": "Innerhalb von 5 Sekunden getippt und trotzdem gewonnen." },
+    "quick_draw": {
+      "name": "Schnäppchenjäger",
+      "desc": "Innerhalb von 5 Sekunden getippt und trotzdem gewonnen."
+    },
     "streak": { "name": "Preisfuchs", "desc": "Drei Runden hintereinander gewonnen." },
-    "quiz_master": { "name": "Shopping-Queen", "desc": "Preisfieber gegen mindestens 2 Gegner allein gewonnen." },
+    "quiz_master": {
+      "name": "Shopping-Queen",
+      "desc": "Preisfieber gegen mindestens 2 Gegner allein gewonnen."
+    },
     "flawless": { "name": "Kassensturz", "desc": "Jede Runde gewonnen (mind. 5 Runden)." },
     "way_off": { "name": "Weltfremd", "desc": "Um mehr als den Faktor 10 danebengelegen." }
   },

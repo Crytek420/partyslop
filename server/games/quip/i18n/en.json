@@ -50,7 +50,10 @@
   "ach": {
     "pointe": { "name": "Punchline!", "desc": "Got all the votes of a duel (at least 2)." },
     "jinx": { "name": "Jinx", "desc": "Wrote exactly the same answer as your opponent." },
-    "comedian": { "name": "Stand-up legend", "desc": "Won Punchline Duel alone against at least 2 opponents." }
+    "comedian": {
+      "name": "Stand-up legend",
+      "desc": "Won Punchline Duel alone against at least 2 opponents."
+    }
   },
   "errors": {
     "noPrompts": "Too few sentences for this many players. Pick more prompt collections."

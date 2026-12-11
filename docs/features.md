@@ -51,10 +51,10 @@ game.
 Next to the profile icon on the phone: single-player minigames for waiting times – between games
 or while the others take their time.
 
-- *Korbwurf*: flick the ball into a basket that swings faster the more you score; one miss resets
+- _Korbwurf_: flick the ball into a basket that swings faster the more you score; one miss resets
   the score. Bars at the screen edges show how strong each throw was.
-- *Hüpfer*: jump from platform to platform, hold left/right to steer.
-- *Hühnerschreck*: a 60-second shooting gallery – tap the chickens flying across a night sky (the
+- _Hüpfer_: jump from platform to platform, hold left/right to steer.
+- _Hühnerschreck_: a 60-second shooting gallery – tap the chickens flying across a night sky (the
   smaller and farther, the more points; one shot downs every chicken under the crosshair, and
   every 8–15 seconds a golden one races across the screen for 5 points) with six shells; tap the
   red reload button at the bottom to reload.
@@ -77,14 +77,14 @@ Pixel fonts, pixel UI, and chiptune music/SFX synthesized live with WebAudio (no
 
 - **Teams** for team games: players pick a team color on their phone; the host changes the number
   of teams, shuffles, or clicks an avatar to move a player.
-- **Audience mode**: players can choose *Nur zuschauen* in the lobby, and everyone above a game's
+- **Audience mode**: players can choose _Nur zuschauen_ in the lobby, and everyone above a game's
   player limit (or joining a running card game) watches. Games can let the audience vote or guess
   along without points.
 
 ## TV view
 
 `/tv/<code>` shows the TV picture read-only on any device that entered the lobby code – a second
-screen in another room, or a phone that would rather watch the TV picture (*Nur zuschauen (TV-Bild)*
+screen in another room, or a phone that would rather watch the TV picture (_Nur zuschauen (TV-Bild)_
 on the profile picker; the lobby shows the link too). No controls, only its own sound toggles; a
 viewer doesn't count as the lobby's TV.
 
@@ -97,10 +97,10 @@ guesses stay manual.
 ## 18+ and SFW lobbies
 
 Lobbies are **18+ by default**: every category, every shop item, uncensored player texts and an
-[AI moderator](ai-moderator.md) that may swear. The 🔞 button in the TV lobby (or *Ab 18* on the VIP
+[AI moderator](ai-moderator.md) that may swear. The 🔞 button in the TV lobby (or _Ab 18_ on the VIP
 remote) switches a lobby to **SFW** (crossed-out 🔞):
 
-- categories marked `@nsfw: ja` (built-in *Ab 18* sets of Schätzomat/Quiz Poker, Pointen Duell,
+- categories marked `@nsfw: ja` (built-in _Ab 18_ sets of Schätzomat/Quiz Poker, Pointen Duell,
   Wortverbot, Kritzeln, Wortsalat – and your own files with that header, see
   [Content files](shares/content.md#common-format)) are hidden in the game settings; in 18+ lobbies
   they carry a red **18+** chip,
@@ -122,15 +122,15 @@ picker with a ⭐ but can only be taken with their PIN.
 1. Admin page (`:8081`) → enter a 4–8 digit PIN next to a profile → **VIP** (or create a new VIP
    with name + PIN).
 2. On the phone, that profile now has a 🎮 button: game selection, settings, start, skip, abort,
-   pause, *Nochmal*, sound on the TV, the lobby switches (*Ab 18*, Discord …) – so the TV browser
+   pause, _Nochmal_, sound on the TV, the lobby switches (_Ab 18_, Discord …) – so the TV browser
    needs no mouse.
-3. To use the VIP profile on another phone: *Profil wechseln* → tap the profile with the ⭐ →
+3. To use the VIP profile on another phone: _Profil wechseln_ → tap the profile with the ⭐ →
    enter the PIN. The PIN screens are login forms with the VIP's name as user name, so the browser
    offers to save the PIN (the lobby code is kept out of the password manager).
-4. **Change the PIN:** in the profile (tap your face) → *PIN ändern* – needs the current PIN; wrong
+4. **Change the PIN:** in the profile (tap your face) → _PIN ändern_ – needs the current PIN; wrong
    ones count like wrong logins. A forgotten PIN is reset on the admin page as before.
 5. **Report problems:** VIP phones have a 🚩 button in the header. Pick a category –
-   *Darstellung* (something looks wrong), *Fehler im Ablauf* (something does not work) or *Inhalt*
+   _Darstellung_ (something looks wrong), _Fehler im Ablauf_ (something does not work) or _Inhalt_
    (question, figure, prompt …) – and a prefilled GitHub issue opens with the context (screen, game,
    device) or the content on screen; you only describe the problem. Content reports only work for
    content shipped with partyslop; for own sets the phone says to fix the own file. `REPORT_URL`

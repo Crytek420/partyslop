@@ -11,7 +11,8 @@ export type Card = string;
 
 export const rankOf = (c: Card) => parseInt(c, 10);
 export const suitOf = (c: Card) => c.slice(-1);
-export const isCard = (c: unknown): c is Card => typeof c === 'string' && /^(?:[2-9]|1[0-4])[SHDC]$|^0J$/.test(c);
+export const isCard = (c: unknown): c is Card =>
+  typeof c === 'string' && /^(?:[2-9]|1[0-4])[SHDC]$|^0J$/.test(c);
 
 /** A full deck. Durak: { minRank: 6 } (36 cards), Skat: { minRank: 7 } (32 cards). */
 export interface DeckOptions {
@@ -22,7 +23,13 @@ export interface DeckOptions {
   jokers?: number;
 }
 
-export function createDeck({ minRank = 2, maxRank = 14, suits = SUITS, copies = 1, jokers = 0 }: DeckOptions = {}): Card[] {
+export function createDeck({
+  minRank = 2,
+  maxRank = 14,
+  suits = SUITS,
+  copies = 1,
+  jokers = 0,
+}: DeckOptions = {}): Card[] {
   const deck: Card[] = [];
   for (let k = 0; k < copies; k++) {
     for (const s of suits) for (let r = minRank; r <= maxRank; r++) deck.push(`${r}${s}`);
@@ -35,7 +42,8 @@ export const shuffledDeck = (opts?: DeckOptions) => shuffle(createDeck(opts));
 
 /** Sorts a hand by suit (trump last) and rank. */
 export function sortHand(hand: Card[], trump: string | null = null): Card[] {
-  const order = (c: Card) => (suitOf(c) === trump ? 10 : SUITS.indexOf(suitOf(c))) * 100 + rankOf(c);
+  const order = (c: Card) =>
+    (suitOf(c) === trump ? 10 : SUITS.indexOf(suitOf(c))) * 100 + rankOf(c);
   return [...hand].sort((a, b) => order(a) - order(b));
 }
 
@@ -72,8 +80,26 @@ export class CheatLog<I = unknown> {
   seq = 0;
 
   /** Records a move. `undo` is called when the cheat is caught. Returns the entry. */
-  record({ pid, legal, info = null, undo = null }: { pid: string; legal: boolean; info?: I | null; undo?: (() => void) | null }): CheatEntry<I> {
-    const e: CheatEntry<I> = { id: ++this.seq, pid, legal, info, undo, caught: false, at: Date.now() };
+  record({
+    pid,
+    legal,
+    info = null,
+    undo = null,
+  }: {
+    pid: string;
+    legal: boolean;
+    info?: I | null;
+    undo?: (() => void) | null;
+  }): CheatEntry<I> {
+    const e: CheatEntry<I> = {
+      id: ++this.seq,
+      pid,
+      legal,
+      info,
+      undo,
+      caught: false,
+      at: Date.now(),
+    };
     this.entries.push(e);
     return e;
   }
@@ -88,7 +114,9 @@ export class CheatLog<I = unknown> {
    * `target`). Returns { caught: entry } or { caught: null } for a false accusation.
    */
   accuse(accuser: string, target: string | null = null): { caught: CheatEntry<I> | null } {
-    const e = this.openCheats().find((x) => x.pid !== accuser && (target === null || x.pid === target));
+    const e = this.openCheats().find(
+      (x) => x.pid !== accuser && (target === null || x.pid === target),
+    );
     if (!e) return { caught: null };
     e.caught = true;
     e.undo?.();

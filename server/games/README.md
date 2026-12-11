@@ -25,15 +25,15 @@ podium (with poses + crown), stats screen, achievements and emotes are provided 
 Several games are often developed in parallel branches. Everything a game needs is a field of its
 `GameDef` or a file in its own folders, so two game branches never edit the same file:
 
-| What | Where |
-|---|---|
-| place in the game selection | `order` |
+| What                                                  | Where                                                                        |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------- |
+| place in the game selection                           | `order`                                                                      |
 | bot player (demo mode, lobby bots, `scripts/bots.ts`) | `bot(kit)` in `server/games/<id>/bot.ts` (see `BotKit` in `server/types.ts`) |
-| 60-second demo on the join page | `demo: { …short settings }` |
-| AI moderator: how chatty, what the game is | `moderator: { talk, about }` |
-| TV preview | `client/games/<id>/fixtures.ts` |
-| pixel-art icon | `scripts/game-icons/<id>.ts`, then `node scripts/game-icons.ts` |
-| beta | `beta: true` – new games start in beta |
+| 60-second demo on the join page                       | `demo: { …short settings }`                                                  |
+| AI moderator: how chatty, what the game is            | `moderator: { talk, about }`                                                 |
+| TV preview                                            | `client/games/<id>/fixtures.ts`                                              |
+| pixel-art icon                                        | `scripts/game-icons/<id>.ts`, then `node scripts/game-icons.ts`              |
+| beta                                                  | `beta: true` – new games start in beta                                       |
 
 Don't add the game to shared lists: the README's games table and the "N games" in
 `docs/partyslop.svg` only count released games, and `STABLE` in `test/channels.test.ts` only
@@ -55,10 +55,10 @@ export type DrawingPlayerView =
   | { screen: 'vote'; key: string; voted: boolean };
 
 export type DrawingTypes = {
-  host: DrawingHostView;          // ctx.host(…)
-  player: DrawingPlayerView;      // ctx.player(…) / ctx.allPlayers(…)
-  hostEvent: { e: 'liked'; pid: string };   // ctx.hostEvent(…)
-  playerMsg: { a: 'like'; pid: string };    // what the phone sends (onPlayer)
+  host: DrawingHostView; // ctx.host(…)
+  player: DrawingPlayerView; // ctx.player(…) / ctx.allPlayers(…)
+  hostEvent: { e: 'liked'; pid: string }; // ctx.hostEvent(…)
+  playerMsg: { a: 'like'; pid: string }; // what the phone sends (onPlayer)
   // optional: audience, playerEvent, hostMsg
 };
 ```
@@ -79,7 +79,12 @@ interface DrawingSettings {
 
 class Drawing extends RoundGame<DrawingTypes, DrawingSettings> {
   override start() {
-    this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + 10_000, rounds: this.s.rounds });
+    this.ctx.host({
+      screen: 'intro',
+      key: 'intro',
+      endsAt: Date.now() + 10_000,
+      rounds: this.s.rounds,
+    });
   }
 
   onPlayer(pid: string, msg: DrawingTypes['playerMsg']) {
@@ -89,11 +94,11 @@ class Drawing extends RoundGame<DrawingTypes, DrawingSettings> {
 
 const drawing: GameDef<DrawingSettings, DrawingTypes> = {
   id: 'drawing',
-  icon: '🎨',               // emoji, rendered as pixel art
+  icon: '🎨', // emoji, rendered as pixel art
   minPlayers: 3,
   maxPlayers: 12,
-  achievements: [{ id: 'liked_by_all', icon: '❤️' }],  // texts in i18n: ach.<id>.name/desc
-  stats: ['likes'],         // keys of profile.stats.games.<id> shown in the profile (i18n: stats.<key>)
+  achievements: [{ id: 'liked_by_all', icon: '❤️' }], // texts in i18n: ach.<id>.name/desc
+  stats: ['likes'], // keys of profile.stats.games.<id> shown in the profile (i18n: stats.<key>)
 
   // Settings shown in the lobby. Types: number {min,max,step,default,unit}, multi {options,default},
   // select {options,default}, bool {default}, info {text,warn} (display only).
@@ -119,26 +124,26 @@ erased – no `enum`, `namespace` or constructor parameter properties.
 
 ### `ctx` API (`GameCtx<DrawingTypes>`)
 
-| | |
-|-|-|
-| `ctx.host(data)` | Set the current host view (sent to all host screens, re-sent on reconnect) |
-| `ctx.player(pid, data)` / `ctx.allPlayers(pid => data)` | Set the view of one/all players |
-| `ctx.audience(data)` | Set the view of watching phones (`audience: true` in the game definition) |
-| `ctx.hostEvent(data)` | Fire-and-forget event to the host (sounds etc.) |
-| `ctx.playerEvent(pid, data)` / `ctx.broadcastEvent(data)` | Fire-and-forget events to phones |
-| `ctx.timer(ms, fn)` | Timer that is cleared automatically when the game ends; returns a cancel function |
-| `ctx.participants()` / `ctx.onlineParticipants()` / `ctx.isOnline(pid)` | Players |
-| `ctx.teams()` / `ctx.teamOf(pid)` | Teams (`teams: { min, max }` in the game definition; with `optional: true` the lobby chooses free-for-all or teams, and in free-for-all `teams()` is `[]` / `teamOf()` is `null`) |
-| `ctx.profile(pid)` | The public profile (name, color, avatar …) |
-| `ctx.unlock(pid, achId)` | Unlock an achievement (shows toasts on TV + phone) |
-| `ctx.stat(pid, key, n=1)` / `ctx.getStat(pid, key)` | Persistent per-game stats |
-| `ctx.data()` / `ctx.save()` | Persistent per-game storage, shared by all lobbies |
-| `ctx.content(ns?)` | Content tracking of the hosting VIP: pass it to `pickFresh` (unused content first) and call `.markUsed(keys)` at the end – a new cycle starts once everything was used (admin page shows progress) |
+|                                                                                   |                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx.host(data)`                                                                  | Set the current host view (sent to all host screens, re-sent on reconnect)                                                                                                                                                                                                                                                                              |
+| `ctx.player(pid, data)` / `ctx.allPlayers(pid => data)`                           | Set the view of one/all players                                                                                                                                                                                                                                                                                                                         |
+| `ctx.audience(data)`                                                              | Set the view of watching phones (`audience: true` in the game definition)                                                                                                                                                                                                                                                                               |
+| `ctx.hostEvent(data)`                                                             | Fire-and-forget event to the host (sounds etc.)                                                                                                                                                                                                                                                                                                         |
+| `ctx.playerEvent(pid, data)` / `ctx.broadcastEvent(data)`                         | Fire-and-forget events to phones                                                                                                                                                                                                                                                                                                                        |
+| `ctx.timer(ms, fn)`                                                               | Timer that is cleared automatically when the game ends; returns a cancel function                                                                                                                                                                                                                                                                       |
+| `ctx.participants()` / `ctx.onlineParticipants()` / `ctx.isOnline(pid)`           | Players                                                                                                                                                                                                                                                                                                                                                 |
+| `ctx.teams()` / `ctx.teamOf(pid)`                                                 | Teams (`teams: { min, max }` in the game definition; with `optional: true` the lobby chooses free-for-all or teams, and in free-for-all `teams()` is `[]` / `teamOf()` is `null`)                                                                                                                                                                       |
+| `ctx.profile(pid)`                                                                | The public profile (name, color, avatar …)                                                                                                                                                                                                                                                                                                              |
+| `ctx.unlock(pid, achId)`                                                          | Unlock an achievement (shows toasts on TV + phone)                                                                                                                                                                                                                                                                                                      |
+| `ctx.stat(pid, key, n=1)` / `ctx.getStat(pid, key)`                               | Persistent per-game stats                                                                                                                                                                                                                                                                                                                               |
+| `ctx.data()` / `ctx.save()`                                                       | Persistent per-game storage, shared by all lobbies                                                                                                                                                                                                                                                                                                      |
+| `ctx.content(ns?)`                                                                | Content tracking of the hosting VIP: pass it to `pickFresh` (unused content first) and call `.markUsed(keys)` at the end – a new cycle starts once everything was used (admin page shows progress)                                                                                                                                                      |
 | `ctx.moderate({ kind, what, facts?, secrets?, hidden?, weight, image?, stale? })` | Offer a moment to the AI moderator (no-op without API key): `what` in plain German, player **names** in `facts`, the still-secret solution in `secrets` (never said – also filtered from the answer), `weight` 0…1 (1 = always, queued if it is talking), `image` a lazy PNG, `stale` → stay silent once the moment has passed. See `server/moderator/` |
-| `this.pname(pid)` / `this.modStandings(round, rounds, deltas?)` | `RoundGame` helpers: a player's name for `facts`, and a low-weight comment on the standings between rounds. Don't comment while players need to listen or talk (song playing, explaining) – comment before or after. |
-| `ctx.finish([{ id, score, rank?, label? }])` | End the game → podium, stats, core achievements. Optional `rank` (e.g. elimination order) and `label` ("1.200 Chips") |
-| `ctx.music` | Song library (Song Quiz) |
-| `ctx.t(key, params)` | Server-side translation |
+| `this.pname(pid)` / `this.modStandings(round, rounds, deltas?)`                   | `RoundGame` helpers: a player's name for `facts`, and a low-weight comment on the standings between rounds. Don't comment while players need to listen or talk (song playing, explaining) – comment before or after.                                                                                                                                    |
+| `ctx.finish([{ id, score, rank?, label? }])`                                      | End the game → podium, stats, core achievements. Optional `rank` (e.g. elimination order) and `label` ("1.200 Chips")                                                                                                                                                                                                                                   |
+| `ctx.music`                                                                       | Song library (Song Quiz)                                                                                                                                                                                                                                                                                                                                |
+| `ctx.t(key, params)`                                                              | Server-side translation                                                                                                                                                                                                                                                                                                                                 |
 
 ## Frontend modules
 
@@ -240,11 +245,11 @@ with `setTimeout`.
 For action games the phone can be a game pad (Schnappschuss Spektakel uses it). The building blocks
 are native custom elements (shadow DOM, Pointer Events) that work on their own:
 
-| | |
-|-|-|
-| `<pp-joystick>` | thumb stick: appears where the thumb lands (`mode="fixed"`: stays in the middle), value x/y in −1 … 1 with a dead zone, `stick` events |
-| `<pp-button>` | action button around a native `<button>`: `press` on pointer down (no click delay), `cooldown(ms)` shows a ring that fills up again, `denied` while it runs |
-| `<pp-tilt>` | tilt of the phone from gravity (DeviceMotion), relative to how it was held at the start (`calibrate()`, double tap); iOS gets a permission button, phones without sensors a native vertical `<input type="range">`; `setMarks()` shows targets on the gauge |
+|                 |                                                                                                                                                                                                                                                             |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<pp-joystick>` | thumb stick: appears where the thumb lands (`mode="fixed"`: stays in the middle), value x/y in −1 … 1 with a dead zone, `stick` events                                                                                                                      |
+| `<pp-button>`   | action button around a native `<button>`: `press` on pointer down (no click delay), `cooldown(ms)` shows a ring that fills up again, `denied` while it runs                                                                                                 |
+| `<pp-tilt>`     | tilt of the phone from gravity (DeviceMotion), relative to how it was held at the start (`calibrate()`, double tap); iOS gets a permission button, phones without sensors a native vertical `<input type="range">`; `setMarks()` shows targets on the gauge |
 
 `new Controller({ send, stick, tilt, buttons })` collects them into one `PadState`
 (`shared/controller.ts`: `{ x, y, p, b }`) and sends it as `{ a: 'pad', … }`: at most every 50 ms

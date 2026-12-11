@@ -2,7 +2,9 @@
 export type Child = Node | string | number | boolean | null | undefined | Child[];
 
 /** Event handlers by attribute name: onclick gets a MouseEvent, oninput an Event … */
-type Handlers = { [K in keyof HTMLElementEventMap as `on${K}`]?: ((e: HTMLElementEventMap[K]) => void) | null };
+type Handlers = {
+  [K in keyof HTMLElementEventMap as `on${K}`]?: ((e: HTMLElementEventMap[K]) => void) | null;
+};
 
 /** Attributes: handlers, style (incl. --custom properties), class, html, properties and plain attributes. */
 export type Attrs = Handlers & {
@@ -13,18 +15,27 @@ export type Attrs = Handlers & {
 };
 
 /** The element type of a selector: 'canvas.x' → HTMLCanvasElement, '.panel' → HTMLDivElement. */
-type TagOf<S extends string> = S extends `${infer T}.${string}` ? T : S extends `${infer T}#${string}` ? T : S;
-export type ElementOf<S extends string> = TagOf<S> extends ''
-  ? HTMLDivElement
-  : TagOf<S> extends keyof HTMLElementTagNameMap
-    ? HTMLElementTagNameMap[TagOf<S>]
-    : HTMLElement;
+type TagOf<S extends string> = S extends `${infer T}.${string}`
+  ? T
+  : S extends `${infer T}#${string}`
+    ? T
+    : S;
+export type ElementOf<S extends string> =
+  TagOf<S> extends ''
+    ? HTMLDivElement
+    : TagOf<S> extends keyof HTMLElementTagNameMap
+      ? HTMLElementTagNameMap[TagOf<S>]
+      : HTMLElement;
 
 /**
  * Minimal hyperscript helper: h('div.panel#id', { onclick, style, ... }, children...)
  * The attributes may be left out: h('div.row', child, child).
  */
-export function h<S extends string>(sel: S, attrs?: Attrs | Child, ...children: Child[]): ElementOf<S> {
+export function h<S extends string>(
+  sel: S,
+  attrs?: Attrs | Child,
+  ...children: Child[]
+): ElementOf<S> {
   let a: Attrs = {};
   if (attrs == null || typeof attrs !== 'object' || attrs instanceof Node || Array.isArray(attrs)) {
     if (attrs != null) children.unshift(attrs as Child);
@@ -38,18 +49,19 @@ export function h<S extends string>(sel: S, attrs?: Attrs | Child, ...children: 
   }
   for (const [k, v] of Object.entries(a)) {
     if (v == null || v === false) continue;
-    if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v as EventListener);
+    if (k.startsWith('on') && typeof v === 'function')
+      el.addEventListener(k.slice(2).toLowerCase(), v as EventListener);
     else if (k === 'style' && typeof v === 'object') {
       for (const [sk, sv] of Object.entries(v)) {
         if (sv == null) continue;
         if (sk.startsWith('--')) el.style.setProperty(sk, String(sv));
         else (el.style as unknown as Record<string, string>)[sk] = String(sv);
       }
-    }
-    else if (k === 'class') el.className += ` ${v}`;
+    } else if (k === 'class') el.className += ` ${v}`;
     else if (k === 'html') el.innerHTML = String(v);
     // DOM properties (value, checked, disabled …) are set directly, everything else as attribute
-    else if (k in el && k !== 'list' && typeof v !== 'string') (el as unknown as Record<string, unknown>)[k] = v;
+    else if (k in el && k !== 'list' && typeof v !== 'string')
+      (el as unknown as Record<string, unknown>)[k] = v;
     else el.setAttribute(k, v === true ? '' : String(v));
   }
   append(el, children);
@@ -69,9 +81,18 @@ export function clear<E extends Element>(el: E): E {
   return el;
 }
 
-export const $ = <E extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<E>(sel);
+export const $ = <E extends Element = HTMLElement>(sel: string, root: ParentNode = document) =>
+  root.querySelector<E>(sel);
 
-export function toast(text: string, { icon = null, cls = '', ms = 3500, root = document.body }: { icon?: Child; cls?: string; ms?: number; root?: HTMLElement } = {}): HTMLElement {
+export function toast(
+  text: string,
+  {
+    icon = null,
+    cls = '',
+    ms = 3500,
+    root = document.body,
+  }: { icon?: Child; cls?: string; ms?: number; root?: HTMLElement } = {},
+): HTMLElement {
   let box = document.getElementById('toasts');
   if (!box) {
     box = h('div#toasts');

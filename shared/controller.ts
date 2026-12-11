@@ -45,12 +45,22 @@ export function cleanPad(raw: unknown): PadState | null {
 
 /** Rounds a pad state for the wire (two decimals for the stick, half degrees for the tilt). */
 export function packPad(s: PadState): PadState {
-  return { x: Math.round(s.x * 100) / 100, y: Math.round(s.y * 100) / 100, p: Math.round(s.p * 2) / 2, b: s.b | 0 };
+  return {
+    x: Math.round(s.x * 100) / 100,
+    y: Math.round(s.y * 100) / 100,
+    p: Math.round(s.p * 2) / 2,
+    b: s.b | 0,
+  };
 }
 
 /** Did the state change enough to be worth sending? */
 export function padChanged(a: PadState, b: PadState): boolean {
-  return a.b !== b.b || Math.abs(a.x - b.x) > 0.04 || Math.abs(a.y - b.y) > 0.04 || Math.abs(a.p - b.p) > 0.75;
+  return (
+    a.b !== b.b ||
+    Math.abs(a.x - b.x) > 0.04 ||
+    Math.abs(a.y - b.y) > 0.04 ||
+    Math.abs(a.p - b.p) > 0.75
+  );
 }
 
 /** Angle difference a − b, wrapped to −180 … 180 degrees. */

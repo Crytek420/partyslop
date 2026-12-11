@@ -34,17 +34,27 @@ export function defineControllerElements() {
 defineControllerElements();
 
 /** Creates an element of the framework with attributes and children. */
-export function joystick(attrs: Record<string, string> = {}, ...children: (Node | string)[]): PpJoystick {
+export function joystick(
+  attrs: Record<string, string> = {},
+  ...children: (Node | string)[]
+): PpJoystick {
   return make('pp-joystick', attrs, children) as PpJoystick;
 }
-export function padButton(attrs: Record<string, string> = {}, ...children: (Node | string)[]): PpButton {
+export function padButton(
+  attrs: Record<string, string> = {},
+  ...children: (Node | string)[]
+): PpButton {
   return make('pp-button', attrs, children) as PpButton;
 }
 export function tilt(attrs: Record<string, string> = {}): PpTilt {
   return make('pp-tilt', attrs, []) as PpTilt;
 }
 
-function make(tag: string, attrs: Record<string, string>, children: (Node | string)[]): HTMLElement {
+function make(
+  tag: string,
+  attrs: Record<string, string>,
+  children: (Node | string)[],
+): HTMLElement {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   el.append(...children);
@@ -87,22 +97,24 @@ export class Controller {
       el.addEventListener(type, fn);
       this.#off.push(() => el.removeEventListener(type, fn));
     };
-    if (stick) on(stick, 'stick', (e) => {
-      const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
-      this.state.x = x;
-      this.state.y = y;
-    });
+    if (stick)
+      on(stick, 'stick', (e) => {
+        const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
+        this.state.x = x;
+        this.state.y = y;
+      });
     if (tilt) {
       this.state.p = tilt.pitch;
       on(tilt, 'tilt', (e) => {
         this.state.p = (e as CustomEvent<{ pitch: number }>).detail.pitch;
       });
     }
-    for (const { el, bit } of buttons) on(el, 'hold', (e) => {
-      const held = (e as CustomEvent<boolean>).detail;
-      this.state.b = held ? this.state.b | (1 << bit) : this.state.b & ~(1 << bit);
-      this.flush();
-    });
+    for (const { el, bit } of buttons)
+      on(el, 'hold', (e) => {
+        const held = (e as CustomEvent<boolean>).detail;
+        this.state.b = held ? this.state.b | (1 << bit) : this.state.b & ~(1 << bit);
+        this.flush();
+      });
     if (keyboard) {
       on(window, 'keydown', (e) => this.#key(e as KeyboardEvent, true));
       on(window, 'keyup', (e) => this.#key(e as KeyboardEvent, false));
@@ -131,7 +143,8 @@ export class Controller {
 
   #tick() {
     const s = packPad(this.state);
-    if (padChanged(s, this.#sent) || performance.now() - this.#sentAt > (this.#o.heartbeat ?? 1000)) this.flush();
+    if (padChanged(s, this.#sent) || performance.now() - this.#sentAt > (this.#o.heartbeat ?? 1000))
+      this.flush();
   }
 
   #key(e: KeyboardEvent, down: boolean) {
@@ -147,7 +160,8 @@ export class Controller {
       return;
     }
     if (!down) {
-      for (const b of this.#o.buttons || []) if ((b.key ?? ' ') === k) b.el.dispatchEvent(new CustomEvent('hold', { detail: false }));
+      for (const b of this.#o.buttons || [])
+        if ((b.key ?? ' ') === k) b.el.dispatchEvent(new CustomEvent('hold', { detail: false }));
       return;
     }
     if (e.repeat && !['q', 'e', 'PageUp', 'PageDown'].includes(k)) return;
@@ -164,7 +178,8 @@ export class Controller {
 
   #keyStick() {
     const k = this.#keys;
-    let x = (k.has('d') || k.has('ArrowRight') ? 1 : 0) - (k.has('a') || k.has('ArrowLeft') ? 1 : 0);
+    let x =
+      (k.has('d') || k.has('ArrowRight') ? 1 : 0) - (k.has('a') || k.has('ArrowLeft') ? 1 : 0);
     let y = (k.has('s') || k.has('ArrowDown') ? 1 : 0) - (k.has('w') || k.has('ArrowUp') ? 1 : 0);
     const l = Math.hypot(x, y);
     if (l > 1) {
@@ -189,16 +204,22 @@ type WakeLockApi = { request(type: 'screen'): Promise<WakeLock> };
  * Everything is optional – browsers that say no simply keep the page as it is.
  * Returns the function that gives it all back.
  */
-export function padSession(el: HTMLElement, { landscape = true }: { landscape?: boolean } = {}): () => void {
+export function padSession(
+  el: HTMLElement,
+  { landscape = true }: { landscape?: boolean } = {},
+): () => void {
   let lock: WakeLock | null = null;
   let done = false;
   const wake = () => {
     const api = (navigator as unknown as { wakeLock?: WakeLockApi }).wakeLock;
     if (!api || document.visibilityState !== 'visible' || done) return;
-    api.request('screen').then((l) => {
-      if (done) l.release().catch(() => {});
-      else lock = l;
-    }).catch(() => {});
+    api
+      .request('screen')
+      .then((l) => {
+        if (done) l.release().catch(() => {});
+        else lock = l;
+      })
+      .catch(() => {});
   };
   wake();
   // the wake lock ends when the page is hidden – take it again when it comes back
@@ -212,7 +233,12 @@ export function padSession(el: HTMLElement, { landscape = true }: { landscape?: 
     const de = document.documentElement;
     const orient = screen.orientation as unknown as OrientationLock | undefined;
     // only phones: a desktop must not jump into full screen
-    if (!matchMedia('(pointer: coarse)').matches || !de.requestFullscreen || document.fullscreenElement) return;
+    if (
+      !matchMedia('(pointer: coarse)').matches ||
+      !de.requestFullscreen ||
+      document.fullscreenElement
+    )
+      return;
     de.requestFullscreen({ navigationUI: 'hide' })
       .then(() => orient?.lock?.('landscape'))
       .catch(() => {});

@@ -9,21 +9,21 @@ services:
     container_name: partyslop
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - '8080:8080'
       # Admin-Port nur an die LAN-IP des Servers binden (Beispiel-IP anpassen)
       # oder gar nicht weiterleiten, wenn der Router Port 8081 nicht freigibt.
-      - "192.168.1.10:8081:8081"
+      - '192.168.1.10:8081:8081'
       # HTTPS für Handys (Karaoke-Mikrofon), siehe HTTPS_PORT
-      - "8443:8443"
+      - '8443:8443'
     environment:
       # Adresse, unter der Handys den Spieler-Port erreichen (für QR-Code):
       # PUBLIC_URL: "https://party.example.com"
-      HTTPS_PORT: "8443"        # Spieler-App auch über HTTPS (selbst signiert; Karaoke-Mikrofon)
-      EMOTES: "😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀"
+      HTTPS_PORT: '8443' # Spieler-App auch über HTTPS (selbst signiert; Karaoke-Mikrofon)
+      EMOTES: '😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀'
       # HOST_ALLOW: "private"   # oder z.B. "192.168.1.0/24"
       # TRUST_PROXY: "1"        # wenn ein Reverse Proxy vor Port 8080 steht
-      MUSIC_MODE: auto          # download | stream | auto
-      YTDLP_UPDATE: "1"         # yt-dlp beim Start aktualisieren
+      MUSIC_MODE: auto # download | stream | auto
+      YTDLP_UPDATE: '1' # yt-dlp beim Start aktualisieren
       # FACE_LOOKUP: "0"        # "Wer bin ich?": keine Gesichter von Wikipedia laden
       # Discord-Bot: postet offene Lobbys in Kanäle (dort /join eingeben), siehe docs/discord-bot.md
       # DISCORD: "1"
@@ -35,13 +35,13 @@ services:
       # MODERATOR_LOBBY_SECONDS: "60"  # Sprüche in der Lobby alle n Sekunden (0 = aus)
       TZ: Europe/Berlin
     volumes:
-      - ./data:/data                         # Profile, Statistiken, Avatare
-      - ./questions:/questions:ro            # eigene Fragen (*.txt)
-      - ./emotes:/emotes:ro                  # eigene Emote-Bilder
-      - ./music:/music                       # heruntergeladene Songs (Song Quiz)
-      - /mnt/nas/partyslop/kritzeln:/drawings  # gespeicherte Kritzeln-Bilder (VIPs: „Bild speichern“)
+      - ./data:/data # Profile, Statistiken, Avatare
+      - ./questions:/questions:ro # eigene Fragen (*.txt)
+      - ./emotes:/emotes:ro # eigene Emote-Bilder
+      - ./music:/music # heruntergeladene Songs (Song Quiz)
+      - /mnt/nas/partyslop/kritzeln:/drawings # gespeicherte Kritzeln-Bilder (VIPs: „Bild speichern“)
       # Karaoke-Songs (UltraStar): ./content/karaoke/<Liste>/<Song>/song.txt + mp3
-      - ./songs:/songs:ro                    # eigene Songlisten (*.txt)
-      - ./figures:/figures:ro                # eigene Figuren für "Wer bin ich?" (*.txt + Bilder)
-      - ./content:/content:ro                # eigene Inhalte: luegenbaron/ preisfieber/ kritzeln/ wortverbot/ kartenraten/
-      - ./config:/config:ro                  # optional: youtube-cookies.txt
+      - ./songs:/songs:ro # eigene Songlisten (*.txt)
+      - ./figures:/figures:ro # eigene Figuren für "Wer bin ich?" (*.txt + Bilder)
+      - ./content:/content:ro # eigene Inhalte: luegenbaron/ preisfieber/ kritzeln/ wortverbot/ kartenraten/
+      - ./config:/config:ro # optional: youtube-cookies.txt

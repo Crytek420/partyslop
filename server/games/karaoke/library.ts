@@ -40,7 +40,10 @@ const pretty = (s: string) => s.replace(/[_-]+/g, ' ').replace(/^\w/, (c) => c.t
 
 export function loadSongSets(customDir: string | null): KaraokeSet[] {
   const sets = new Map<string, KaraokeSet>();
-  for (const [dir, custom] of [[BUILTIN_DIR, false], [customDir, true]] as const) {
+  for (const [dir, custom] of [
+    [BUILTIN_DIR, false],
+    [customDir, true],
+  ] as const) {
     if (!dir) continue;
     for (const file of listTxt(dir)) {
       let song: ParsedSong;
@@ -55,8 +58,15 @@ export function loadSongSets(customDir: string | null): KaraokeSet[] {
       const setId = `${custom ? 'custom' : 'builtin'}/${folder || '_'}`;
       if (!sets.has(setId)) {
         sets.set(setId, {
-          id: setId, custom, file: path.join(dir, folder), title: TITLES[folder] || (folder ? pretty(folder) : 'Meine Songs'),
-          description: '', icon: custom ? '🎤' : '🐥', order: 0, errors: [], songs: [],
+          id: setId,
+          custom,
+          file: path.join(dir, folder),
+          title: TITLES[folder] || (folder ? pretty(folder) : 'Meine Songs'),
+          description: '',
+          icon: custom ? '🎤' : '🐥',
+          order: 0,
+          errors: [],
+          songs: [],
         });
       }
       const set = sets.get(setId)!;
@@ -68,8 +78,13 @@ export function loadSongSets(customDir: string | null): KaraokeSet[] {
       let audioPath: string | null = null;
       if (song.audio) {
         const p = path.resolve(path.dirname(file), song.audio);
-        if (p.startsWith(path.dirname(file)) && AUDIO_EXT.test(p) && fs.existsSync(p)) audioPath = p;
-        else set.errors.push({ line: 0, msg: `${path.basename(file)}: Audiodatei „${song.audio}“ fehlt – spiele die Melodie` });
+        if (p.startsWith(path.dirname(file)) && AUDIO_EXT.test(p) && fs.existsSync(p))
+          audioPath = p;
+        else
+          set.errors.push({
+            line: 0,
+            msg: `${path.basename(file)}: Audiodatei „${song.audio}“ fehlt – spiele die Melodie`,
+          });
       }
       const key = contentKey(`${custom}:${rel}`);
       if (audioPath) audioFiles.set(key, audioPath);
@@ -77,16 +92,29 @@ export function loadSongSets(customDir: string | null): KaraokeSet[] {
     }
   }
   for (const s of sets.values()) {
-    s.songs.sort((a, b) => a.artist.localeCompare(b.artist, 'de') || a.title.localeCompare(b.title, 'de'));
-    s.description = s.songs.slice(0, 3).map((x) => x.title).join(', ') + (s.songs.length > 3 ? ' …' : '');
+    s.songs.sort(
+      (a, b) => a.artist.localeCompare(b.artist, 'de') || a.title.localeCompare(b.title, 'de'),
+    );
+    s.description =
+      s.songs
+        .slice(0, 3)
+        .map((x) => x.title)
+        .join(', ') + (s.songs.length > 3 ? ' …' : '');
   }
-  return [...sets.values()].filter((s) => s.songs.length).sort((a, b) => Number(a.custom) - Number(b.custom) || a.title.localeCompare(b.title, 'de'));
+  return [...sets.values()]
+    .filter((s) => s.songs.length)
+    .sort((a, b) => Number(a.custom) - Number(b.custom) || a.title.localeCompare(b.title, 'de'));
 }
 
-export const audioUrl = (song: KaraokeSong) => (song.audioPath ? `/media/karaoke/${song.key}` : null);
+export const audioUrl = (song: KaraokeSong) =>
+  song.audioPath ? `/media/karaoke/${song.key}` : null;
 
 /** GET /media/karaoke/<key> (host port only). */
-export function serveKaraokeAudio(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
+export function serveKaraokeAudio(
+  req: IncomingMessage,
+  res: ServerResponse,
+  pathname: string,
+): boolean {
   const file = audioFiles.get(pathname.replace(/^\/media\/karaoke\//, ''));
   if (!file || !fs.existsSync(file)) return false;
   sendAudio(req, res, file);

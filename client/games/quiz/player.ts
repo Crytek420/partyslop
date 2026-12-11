@@ -1,5 +1,5 @@
 import { h, clear } from '/js/common/dom.js';
-import { useCss, screenRouter , type Screens } from '/js/common/ui.js';
+import { useCss, screenRouter, type Screens } from '/js/common/ui.js';
 import type { GamePart } from '/shared/protocol.js';
 import type { PlayerApi } from '/js/common/api.js';
 import { fmtAnswer } from '/js/common/i18n.js';
@@ -12,7 +12,6 @@ type View = QuizPlayerView;
 /** The view data of one screen. */
 type V<S extends View['screen']> = Extract<View, { screen: S }>;
 
-
 useCss('/games/quiz/quiz.css');
 
 /** Phone controller for the Schätzomat. */
@@ -23,14 +22,26 @@ export function mount(root: HTMLElement, api: Api) {
 function intro(root: HTMLElement, data: V<'intro'>, api: Api) {
   const { t, gameIcon } = api;
   const ns = data.ns || 'quiz';
-  root.append(h('div.p-center.qp',
-    gameIcon(ns, 80, data.icon),
-    h('div.qp-big', t('quiz.player.getReady')),
-    h('div.panel', h('ol.qp-rules',
-      h('li', t(`${ns}.intro.rule1`)),
-      h('li', t(`${ns}.intro.rule3`, { closest: data.points.closest, second: data.points.second })),
-      h('li', t(`${ns}.intro.rule4`, { exact: data.points.exactBonus })))),
-    h('div.muted', t('quiz.player.watchScreen'))));
+  root.append(
+    h(
+      'div.p-center.qp',
+      gameIcon(ns, 80, data.icon),
+      h('div.qp-big', t('quiz.player.getReady')),
+      h(
+        'div.panel',
+        h(
+          'ol.qp-rules',
+          h('li', t(`${ns}.intro.rule1`)),
+          h(
+            'li',
+            t(`${ns}.intro.rule3`, { closest: data.points.closest, second: data.points.second }),
+          ),
+          h('li', t(`${ns}.intro.rule4`, { exact: data.points.exactBonus })),
+        ),
+      ),
+      h('div.muted', t('quiz.player.watchScreen')),
+    ),
+  );
   return {};
 }
 
@@ -42,7 +53,12 @@ function question(root: HTMLElement, data: V<'question'>, api: Api) {
   let negative = false;
   let submitted = data.submitted;
   const valEl = h('span.val');
-  const display = h('div.qp-display', valEl, h('span.cursor'), data.unit ? h('span.unit', data.unit) : null);
+  const display = h(
+    'div.qp-display',
+    valEl,
+    h('span.cursor'),
+    data.unit ? h('span.unit', data.unit) : null,
+  );
   const timerFill = h('div');
   const keypad = h('div.keypad');
   const wrap = h('div.qp');
@@ -56,7 +72,7 @@ function question(root: HTMLElement, data: V<'question'>, api: Api) {
   const pretty = () => {
     if (!input) return '';
     const [int, dec] = input.split(',');
-    const intFmt = data.year ? (int || '0') : fmt(Number(int || '0'));
+    const intFmt = data.year ? int || '0' : fmt(Number(int || '0'));
     return `${negative ? '−' : ''}${intFmt}${dec !== undefined ? `,${dec}` : ''}`;
   };
   const press = (k: string) => {
@@ -88,23 +104,43 @@ function question(root: HTMLElement, data: V<'question'>, api: Api) {
     wrap.append(
       h('div.qp-round', h('span', t('quiz.round', { n: data.round, total: data.rounds }))),
       h('div.qp-timer', timerFill),
-      h('div.qp-question', data.text));
+      h('div.qp-question', data.text),
+    );
     if (submitted) {
-      const shown = data.submitted && data.value != null ? fmtAnswer(data.value, data.year) : pretty();
-      wrap.append(h('div.p-center.qp-sent',
-        h('div.qp-big.pop-in', t('quiz.player.sent')),
-        h('div.panel.center', h('div.muted', t('quiz.player.yourGuess')), h('div.title', `${shown}${data.unit ? ` ${data.unit}` : ''}`)),
-        h('div.muted.blink', t('quiz.player.waitOthers'))));
+      const shown =
+        data.submitted && data.value != null ? fmtAnswer(data.value, data.year) : pretty();
+      wrap.append(
+        h(
+          'div.p-center.qp-sent',
+          h('div.qp-big.pop-in', t('quiz.player.sent')),
+          h(
+            'div.panel.center',
+            h('div.muted', t('quiz.player.yourGuess')),
+            h('div.title', `${shown}${data.unit ? ` ${data.unit}` : ''}`),
+          ),
+          h('div.muted.blink', t('quiz.player.waitOthers')),
+        ),
+      );
       return;
     }
     valEl.textContent = pretty();
     wrap.append(display);
     clear(keypad);
     for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '±', '0', ',']) {
-      keypad.append(h(`button.btn${k === '±' || k === ',' ? '.fn' : ''}`, { onclick: () => press(k) }, k));
+      keypad.append(
+        h(`button.btn${k === '±' || k === ',' ? '.fn' : ''}`, { onclick: () => press(k) }, k),
+      );
     }
-    keypad.append(h('button.btn.fn', { onclick: () => press('⌫'), style: { gridColumn: '1 / 2' } }, '⌫'));
-    keypad.append(h('button.btn.send', { onclick: send, disabled: value() === null, style: { gridColumn: '2 / 4' } }, t('quiz.player.send')));
+    keypad.append(
+      h('button.btn.fn', { onclick: () => press('⌫'), style: { gridColumn: '1 / 2' } }, '⌫'),
+    );
+    keypad.append(
+      h(
+        'button.btn.send',
+        { onclick: send, disabled: value() === null, style: { gridColumn: '2 / 4' } },
+        t('quiz.player.send'),
+      ),
+    );
     wrap.append(keypad);
   }
   draw();
@@ -114,7 +150,8 @@ function question(root: HTMLElement, data: V<'question'>, api: Api) {
   const loop = () => {
     const left = Math.max(0, data.endsAt - api.serverNow());
     timerFill.style.width = `${(left / total) * 100}%`;
-    timerFill.style.background = left / total < 0.2 ? 'var(--red)' : left / total < 0.5 ? 'var(--yellow)' : 'var(--cyan)';
+    timerFill.style.background =
+      left / total < 0.2 ? 'var(--red)' : left / total < 0.5 ? 'var(--yellow)' : 'var(--cyan)';
     // time is almost up: send the number that is typed in but not sent yet
     if (left > 0 && left < 700 && !submitted && value() !== null) send();
     if (left > 0) raf = requestAnimationFrame(loop);
@@ -142,8 +179,14 @@ function reveal(root: HTMLElement, data: V<'reveal'>, api: Api) {
   const m = data.mine;
   const box = h('div.p-center.qp');
   if (!m) {
-    box.append(h('div.qp-big', t('quiz.player.noAnswer')), h('div.panel.qp-result',
-      h('div', t('quiz.player.correct')), h('div.v', `${fmtAnswer(data.correct, data.year)}${unit}`)));
+    box.append(
+      h('div.qp-big', t('quiz.player.noAnswer')),
+      h(
+        'div.panel.qp-result',
+        h('div', t('quiz.player.correct')),
+        h('div.v', `${fmtAnswer(data.correct, data.year)}${unit}`),
+      ),
+    );
   } else {
     if (m.exact) {
       vibrate([80, 40, 80, 40, 200]);
@@ -153,11 +196,24 @@ function reveal(root: HTMLElement, data: V<'reveal'>, api: Api) {
     box.append(
       h(`div.qp-points.pop-in${m.points ? '' : '.zero'}`, `+${m.points}`),
       h('div.muted', points(m.points)),
-      h('div.panel.qp-result',
-        h('div', t('quiz.player.correct')), h('div.v', `${fmtAnswer(data.correct, data.year)}${unit}`),
-        h('div', t('quiz.player.yourAnswer')), h('div.v', `${fmtAnswer(m.value, data.year)}${unit}`),
-        h('div', ''), h('div.muted', { style: { textAlign: 'right' } }, m.exact ? '' : t(m.over ? 'quiz.over' : 'quiz.off', { n: fmt(m.diff) }))),
-      h('div.chip', m.over ? t('quiz.player.tooHigh') : t('quiz.player.placeRound', { n: m.place })));
+      h(
+        'div.panel.qp-result',
+        h('div', t('quiz.player.correct')),
+        h('div.v', `${fmtAnswer(data.correct, data.year)}${unit}`),
+        h('div', t('quiz.player.yourAnswer')),
+        h('div.v', `${fmtAnswer(m.value, data.year)}${unit}`),
+        h('div', ''),
+        h(
+          'div.muted',
+          { style: { textAlign: 'right' } },
+          m.exact ? '' : t(m.over ? 'quiz.over' : 'quiz.off', { n: fmt(m.diff) }),
+        ),
+      ),
+      h(
+        'div.chip',
+        m.over ? t('quiz.player.tooHigh') : t('quiz.player.placeRound', { n: m.place }),
+      ),
+    );
   }
   root.append(box);
   return {};
@@ -165,11 +221,17 @@ function reveal(root: HTMLElement, data: V<'reveal'>, api: Api) {
 
 function scores(root: HTMLElement, data: V<'scores'>, api: Api) {
   const { t } = api;
-  root.append(h('div.p-center.qp',
-    data.rank ? h('div.qp-big', t('quiz.player.rank', { rank: data.rank, total: data.players })) : null,
-    h('div.title', t('quiz.player.total', { n: data.score })),
-    data.delta ? h('div.qp-points.pop-in', `+${data.delta}`) : null,
-    h('div.muted.blink', t('quiz.player.wait'))));
+  root.append(
+    h(
+      'div.p-center.qp',
+      data.rank
+        ? h('div.qp-big', t('quiz.player.rank', { rank: data.rank, total: data.players }))
+        : null,
+      h('div.title', t('quiz.player.total', { n: data.score })),
+      data.delta ? h('div.qp-points.pop-in', `+${data.delta}`) : null,
+      h('div.muted.blink', t('quiz.player.wait')),
+    ),
+  );
   return {};
 }
 

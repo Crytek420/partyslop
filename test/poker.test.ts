@@ -7,7 +7,12 @@ import { fileURLToPath } from 'node:url';
 import { hintRange, hintsFor, autoHints, answerBounds } from '../server/games/poker/hints.ts';
 import { parseQuestionFile, parseNumber } from '../server/games/quiz/questions.ts';
 
-const mk = (n, chips = 1000) => new PokerTable(['a', 'b', 'c', 'd', 'e'].slice(0, n), { startChips: chips, smallBlind: 25, bigBlind: 50 });
+const mk = (n, chips = 1000) =>
+  new PokerTable(['a', 'b', 'c', 'd', 'e'].slice(0, n), {
+    startChips: chips,
+    smallBlind: 25,
+    bigBlind: 50,
+  });
 const chips = (t) => Object.fromEntries(t.seats.map((s) => [s.pid, s.chips]));
 const sum = (t) => t.seats.reduce((x, s) => x + s.chips + s.total, 0);
 
@@ -17,7 +22,9 @@ test('blinds, button and action order (3 players)', () => {
   assert.equal(t.dealer, 0);
   assert.equal(t.seats[1].bet, 25);
   assert.equal(t.seats[2].bet, 50);
-  t.seats.forEach((s, i) => { s.guess = i; });
+  t.seats.forEach((s, i) => {
+    s.guess = i;
+  });
   assert.equal(t.beginStreet(0), false);
   assert.equal(t.seats[t.toAct].pid, 'a', 'UTG = after big blind');
   assert.equal(t.act('b', 'call').ok, false, 'not your turn');
@@ -40,7 +47,9 @@ test('heads-up: dealer posts small blind and acts first preflop, last postflop',
   const t = mk(2);
   t.startHand();
   assert.equal(t.sbIdx, t.dealer);
-  t.seats.forEach((s) => { s.guess = 1; });
+  t.seats.forEach((s) => {
+    s.guess = 1;
+  });
   t.beginStreet(0);
   assert.equal(t.toAct, t.dealer);
   t.act(t.seats[t.toAct].pid, 'call');
@@ -52,12 +61,23 @@ test('heads-up: dealer posts small blind and acts first preflop, last postflop',
 test('raise rules and re-opening the action', () => {
   const t = mk(3);
   t.startHand();
-  t.seats.forEach((s) => { s.guess = 1; });
+  t.seats.forEach((s) => {
+    s.guess = 1;
+  });
   t.beginStreet(0);
   assert.equal(t.act('a', 'raise', 80).error, 'raise_too_small', 'min raise = big blind');
   assert.equal(t.act('a', 'raise', 150).result, 'next');
   assert.equal(t.minRaise, 100);
-  assert.deepEqual(t.options('b'), { toCall: 125, canCheck: false, canRaise: true, minTarget: 250, maxTarget: 1000, highest: 150, bet: 25, chips: 975 });
+  assert.deepEqual(t.options('b'), {
+    toCall: 125,
+    canCheck: false,
+    canRaise: true,
+    minTarget: 250,
+    maxTarget: 1000,
+    highest: 150,
+    bet: 25,
+    chips: 975,
+  });
   assert.equal(t.act('b', 'check').error, 'cannot_check');
   t.act('b', 'fold');
   t.act('c', 'raise', 400);
@@ -69,7 +89,9 @@ test('raise rules and re-opening the action', () => {
 test('everybody folds → last player wins without showdown', () => {
   const t = mk(3);
   t.startHand();
-  t.seats.forEach((s) => { s.guess = 1; });
+  t.seats.forEach((s) => {
+    s.guess = 1;
+  });
   t.beginStreet(0);
   t.act('a', 'fold');
   assert.equal(t.act('b', 'fold').result, 'win');
@@ -90,9 +112,15 @@ test('side pots: short all-in can only win the main pot', () => {
   t.act('b', 'raise', 600);
   assert.equal(t.act('c', 'call').result, 'street');
   const pots = t.pots();
-  assert.deepEqual(pots, [{ amount: 600, eligible: ['a', 'b', 'c'] }, { amount: 800, eligible: ['b', 'c'] }]);
+  assert.deepEqual(pots, [
+    { amount: 600, eligible: ['a', 'b', 'c'] },
+    { amount: 800, eligible: ['b', 'c'] },
+  ]);
   const res = t.settle(100);
-  assert.deepEqual(res.map((p) => p.winners), [['a'], ['b']]);
+  assert.deepEqual(
+    res.map((p) => p.winners),
+    [['a'], ['b']],
+  );
   assert.deepEqual(chips(t), { a: 600, b: 1200, c: 400 });
   assert.deepEqual(t.eliminate(), []);
 });
@@ -148,7 +176,9 @@ test('nobody guessed → nobody is folded, pot is split at showdown', () => {
 test('all-in run-out: no betting when only one player can act', () => {
   const t = mk(2);
   t.startHand();
-  t.seats.forEach((s) => { s.guess = 1; });
+  t.seats.forEach((s) => {
+    s.guess = 1;
+  });
   t.beginStreet(0);
   t.act(t.seats[t.toAct].pid, 'allin');
   assert.equal(t.act(t.seats[t.toAct].pid, 'call').result, 'street');
@@ -158,7 +188,10 @@ test('all-in run-out: no betting when only one player can act', () => {
 
 test('hint ranges contain the answer and are nested', () => {
   let seed = 1;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
   for (const a of [3, 42, 1989, 9.58, 384400, 0.5, 2200000, 0, 12]) {
     for (let k = 0; k < 30; k++) {
       const r1 = hintRange(a, 1.4, rnd, Number.isInteger(a));
@@ -178,9 +211,16 @@ test('hint ranges contain the answer and are nested', () => {
 
 test('auto hints respect natural limits (hours per day, percent)', () => {
   let seed = 7;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
   const t = (k, p) => JSON.stringify(p);
-  const panda = { q: 'Wie viele Stunden am Tag verbringt ein Großer Panda ungefähr mit Fressen?', a: 14, unit: 'Stunden' };
+  const panda = {
+    q: 'Wie viele Stunden am Tag verbringt ein Großer Panda ungefähr mit Fressen?',
+    a: 14,
+    unit: 'Stunden',
+  };
   const gurke = { q: 'Wie viel Prozent einer Salatgurke sind Wasser?', a: 96, unit: '%' };
   assert.deepEqual(answerBounds(panda), [0, 24]);
   assert.deepEqual(answerBounds(gurke), [0, 100]);
@@ -188,7 +228,9 @@ test('auto hints respect natural limits (hours per day, percent)', () => {
   for (let k = 0; k < 50; k++) {
     for (const q of [panda, gurke]) {
       const [lo0, hi0] = answerBounds(q)!;
-      const ranges = autoHints(q, t, rnd).map((h) => JSON.parse(h)).filter((h) => h.hi);
+      const ranges = autoHints(q, t, rnd)
+        .map((h) => JSON.parse(h))
+        .filter((h) => h.hi);
       for (const h of ranges) {
         const lo = parseNumber(h.lo);
         const hi = parseNumber(h.hi);

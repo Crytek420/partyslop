@@ -7,7 +7,10 @@ function tvSvg(n: number, label: string | null): SVGSVGElement {
   const el = document.createElementNS(SVG, 'svg');
   el.setAttribute('viewBox', `0 0 ${n} ${n}`);
   el.setAttribute('shape-rendering', 'crispEdges');
-  if (label) { el.setAttribute('role', 'img'); el.setAttribute('aria-label', label); } else el.setAttribute('aria-hidden', 'true');
+  if (label) {
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label', label);
+  } else el.setAttribute('aria-hidden', 'true');
   el.classList.add('tv-buddy');
   return el;
 }
@@ -19,7 +22,9 @@ function tvSvg(n: number, label: string | null): SVGSVGElement {
 export function tvBuddy(label: string | null = null): { el: SVGSVGElement; destroy: () => void } {
   const el = tvSvg(32, label);
   let t = 0;
-  const draw = () => { el.innerHTML = tvRects(tvFrame(t++)); };
+  const draw = () => {
+    el.innerHTML = tvRects(tvFrame(t++));
+  };
   draw();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const timer = still ? 0 : setInterval(draw, 1000 / TV_FPS);
@@ -43,7 +48,12 @@ export function wordmark(cls: string, tv?: SVGSVGElement): HTMLDivElement {
   icon.setAttribute('aria-hidden', 'true');
   icon.removeAttribute('role');
   icon.removeAttribute('aria-label');
-  const word = (s: string) => { const w = document.createElement('span'); w.setAttribute('aria-hidden', 'true'); w.textContent = s; return w; };
+  const word = (s: string) => {
+    const w = document.createElement('span');
+    w.setAttribute('aria-hidden', 'true');
+    w.textContent = s;
+    return w;
+  };
   el.append(word('PARTY'), icon, word('SLOP'));
   return el;
 }

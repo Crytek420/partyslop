@@ -18,7 +18,8 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
     // the read-only TV view (/tv/<CODE>): any device that entered the lobby code
     const viewing = url.pathname === '/ws/tv';
     // the admin port has no websockets (the admin page polls its overview)
-    if (role !== 'player' || (url.pathname !== '/ws' && !demo && !hosting && !viewing)) return socket.destroy();
+    if (role !== 'player' || (url.pathname !== '/ws' && !demo && !hosting && !viewing))
+      return socket.destroy();
     // Block cross-site websocket hijacking
     const origin = req.headers.origin;
     if (origin && !config.trustProxy) {
@@ -31,27 +32,35 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
     wss.handleUpgrade(req, socket, head, (client) => {
       const ws: Socket = client;
       ws.isAlive = true;
-      ws.on('pong', () => { ws.isAlive = true; });
+      ws.on('pong', () => {
+        ws.isAlive = true;
+      });
       ws.on('error', () => {});
       if (demo) {
-        deps.demos!.start(ws, String(url.searchParams.get('game') || ''), clientIp(req, config.trustProxy));
+        deps.demos!.start(
+          ws,
+          String(url.searchParams.get('game') || ''),
+          clientIp(req, config.trustProxy),
+        );
         return;
       }
       // messages are untrusted JSON: parsed here, every handler checks the fields it uses
-      const handle = <M>(fn: (msg: M) => unknown) => async (data: RawData) => {
-        let msg;
-        try {
-          msg = JSON.parse(String(data));
-        } catch {
-          return;
-        }
-        if (!msg || typeof msg !== 'object') return;
-        try {
-          await fn(msg);
-        } catch (e) {
-          console.error(`[ws:${hosting ? 'host' : 'player'}]`, e);
-        }
-      };
+      const handle =
+        <M>(fn: (msg: M) => unknown) =>
+        async (data: RawData) => {
+          let msg;
+          try {
+            msg = JSON.parse(String(data));
+          } catch {
+            return;
+          }
+          if (!msg || typeof msg !== 'object') return;
+          try {
+            await fn(msg);
+          } catch (e) {
+            console.error(`[ws:${hosting ? 'host' : 'player'}]`, e);
+          }
+        };
 
       if (hosting) {
         const session = auth.hostSession(req);
@@ -63,10 +72,13 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
         ws.hostHeader = req.headers.host;
         ws.hostPid = session.rec.profileId;
         room.addHost(ws);
-        ws.on('message', handle((msg: HostToServer) => {
-          room.hostAlive(ws);
-          return room.onHostMessage(ws, msg);
-        }));
+        ws.on(
+          'message',
+          handle((msg: HostToServer) => {
+            room.hostAlive(ws);
+            return room.onHostMessage(ws, msg);
+          }),
+        );
         ws.on('close', () => room.removeHost(ws));
         return;
       }
@@ -81,10 +93,14 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
         ws.viewer = true;
         room.addHost(ws);
         // read-only: only Kritzeln's canvas re-sync (needed to draw the picture so far) gets through
-        ws.on('message', handle((msg: HostToServer) => {
-          if (msg.t === 'game' && (msg as { a?: unknown }).a === 'sync') return room.onHostMessage(ws, msg);
-          return undefined;
-        }));
+        ws.on(
+          'message',
+          handle((msg: HostToServer) => {
+            if (msg.t === 'game' && (msg as { a?: unknown }).a === 'sync')
+              return room.onHostMessage(ws, msg);
+            return undefined;
+          }),
+        );
         ws.on('close', () => room.removeHost(ws));
         return;
       }
@@ -101,7 +117,10 @@ export function attachWs(server: Server, role: 'player' | 'host', deps: Deps): W
       // guest profiles only exist in their own lobby
       if (store.profile(pid)?.guest && !room.guests.has(pid)) return ws.close(4001, 'no_profile');
       const player = room.addPlayer(ws, pid);
-      ws.on('message', handle((msg: PlayerToServer) => room.onPlayerMessage(player, msg)));
+      ws.on(
+        'message',
+        handle((msg: PlayerToServer) => room.onPlayerMessage(player, msg)),
+      );
       ws.on('close', () => room.removePlayer(player));
     });
   });

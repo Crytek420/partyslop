@@ -49,7 +49,10 @@ export class WikiImageCache<T extends ImageItem = ImageItem> {
   pending = new Map<string, Promise<string | null>>();
   queue: Promise<unknown> = Promise.resolve();
 
-  constructor({ dir, urlBase, lookup = true, tag = 'images', render, key = null }: WikiImageOptions<T>, fetchImpl = globalThis.fetch) {
+  constructor(
+    { dir, urlBase, lookup = true, tag = 'images', render, key = null }: WikiImageOptions<T>,
+    fetchImpl = globalThis.fetch,
+  ) {
     this.dir = dir;
     this.urlBase = urlBase;
     this.lookup = lookup;
@@ -62,7 +65,11 @@ export class WikiImageCache<T extends ImageItem = ImageItem> {
 
   /** Stable id of an item's picture (depends on everything that changes the picture). */
   id(it: T): string {
-    return crypto.createHash('sha1').update(JSON.stringify(this.key(it))).digest('hex').slice(0, 16);
+    return crypto
+      .createHash('sha1')
+      .update(JSON.stringify(this.key(it)))
+      .digest('hex')
+      .slice(0, 16);
   }
 
   file(it: T): string {
@@ -83,22 +90,27 @@ export class WikiImageCache<T extends ImageItem = ImageItem> {
     if (!this.pending.has(id)) {
       const job = this.queue.then(() => this.create(it));
       this.queue = job.catch(() => {}).then(() => sleep(250));
-      this.pending.set(id, job
-        .then(() => this.url(it))
-        .catch((e: LookupError) => {
-          console.warn(`[${this.tag}] Kein Bild für ${it.name}: ${e.message}`);
-          // remember real misses for a day (not temporary errors like rate limits)
-          if (e.permanent) fs.writeFileSync(path.join(this.dir, `${id}.missing`), String(Date.now()));
-          return null;
-        })
-        .finally(() => this.pending.delete(id)));
+      this.pending.set(
+        id,
+        job
+          .then(() => this.url(it))
+          .catch((e: LookupError) => {
+            console.warn(`[${this.tag}] Kein Bild für ${it.name}: ${e.message}`);
+            // remember real misses for a day (not temporary errors like rate limits)
+            if (e.permanent)
+              fs.writeFileSync(path.join(this.dir, `${id}.missing`), String(Date.now()));
+            return null;
+          })
+          .finally(() => this.pending.delete(id)),
+      );
     }
     return this.pending.get(id)!;
   }
 
   async create(it: T) {
     const missing = path.join(this.dir, `${this.id(it)}.missing`);
-    if (fs.existsSync(missing) && Date.now() - Number(fs.readFileSync(missing, 'utf8')) < RETRY_MS) throw new Error('kürzlich nicht gefunden');
+    if (fs.existsSync(missing) && Date.now() - Number(fs.readFileSync(missing, 'utf8')) < RETRY_MS)
+      throw new Error('kürzlich nicht gefunden');
     const buf = await this.source(it);
     await this.render(buf, it, this.file(it));
     fs.rmSync(missing, { force: true });
@@ -108,19 +120,29 @@ export class WikiImageCache<T extends ImageItem = ImageItem> {
     if (it.image && !/^https?:\/\//i.test(it.image)) {
       // local file next to the content file
       const p = path.resolve(it.dir || '.', it.image);
-      if (!p.startsWith(path.resolve(it.dir || '.') + path.sep)) throw new Error('ungültiger Bildpfad');
+      if (!p.startsWith(path.resolve(it.dir || '.') + path.sep))
+        throw new Error('ungültiger Bildpfad');
       return fs.readFileSync(p);
     }
     if (!this.lookup) throw new Error('Bildsuche ist deaktiviert');
     if (it.image) return this.download(it.image);
     const [lang, title] = parseWiki(it.wiki || it.name);
-    const res = await this.request(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`, {
-      headers: { 'User-Agent': UA, Accept: 'application/json' },
-      signal: AbortSignal.timeout(10_000),
-    });
+    const res = await this.request(
+      `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`,
+      {
+        headers: { 'User-Agent': UA, Accept: 'application/json' },
+        signal: AbortSignal.timeout(10_000),
+      },
+    );
     if (!res.ok) throw httpError('Wikipedia', res.status);
-    const info = (await res.json()) as { originalimage?: { source: string; width?: number }; thumbnail?: { source: string } };
-    const src = info.originalimage?.source && (info.originalimage.width || 0) <= 1200 ? info.originalimage.source : info.thumbnail?.source;
+    const info = (await res.json()) as {
+      originalimage?: { source: string; width?: number };
+      thumbnail?: { source: string };
+    };
+    const src =
+      info.originalimage?.source && (info.originalimage.width || 0) <= 1200
+        ? info.originalimage.source
+        : info.thumbnail?.source;
     if (!src) throw Object.assign(new Error('Artikel hat kein Bild'), { permanent: true });
     // ask for a ~500px rendering instead of the default 320px thumbnail
     return this.download(src.replace(/\/(\d+)px-/, (m, w) => (Number(w) < 500 ? '/500px-' : m)));
@@ -137,7 +159,10 @@ export class WikiImageCache<T extends ImageItem = ImageItem> {
   }
 
   async download(url: string): Promise<Buffer> {
-    const res = await this.request(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15_000) });
+    const res = await this.request(url, {
+      headers: { 'User-Agent': UA },
+      signal: AbortSignal.timeout(15_000),
+    });
     if (!res.ok) throw httpError('Download', res.status);
     const buf = Buffer.from(await res.arrayBuffer());
     if (buf.length > 15e6) throw new Error('Bild zu groß');

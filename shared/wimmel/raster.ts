@@ -59,7 +59,8 @@ export class Raster {
 
   /** A translucent rectangle (shadows). */
   shade(x: number, y: number, w: number, h: number, c: Color, a: number) {
-    for (let yy = Math.floor(y); yy < y + h; yy++) for (let xx = Math.floor(x); xx < x + w; xx++) this.blend(xx, yy, c, a);
+    for (let yy = Math.floor(y); yy < y + h; yy++)
+      for (let xx = Math.floor(x); xx < x + w; xx++) this.blend(xx, yy, c, a);
   }
 
   /** Filled ellipse around (cx, cy), pixel centres inside. */
@@ -79,12 +80,26 @@ export class Raster {
   /** A line `t` pixels thick. */
   line(x0: number, y0: number, x1: number, y1: number, c: Color, t = 1) {
     const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
-    for (let i = 0; i <= n; i++) this.rect(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n), t, t, c);
+    for (let i = 0; i <= n; i++)
+      this.rect(
+        Math.round(x0 + ((x1 - x0) * i) / n),
+        Math.round(y0 + ((y1 - y0) * i) / n),
+        t,
+        t,
+        c,
+      );
   }
 
   /** Filled triangle (roofs, flags, tents). */
   tri(ax: number, ay: number, bx: number, by: number, cx: number, cy: number, c: Color) {
-    this.poly([[ax, ay], [bx, by], [cx, cy]], c);
+    this.poly(
+      [
+        [ax, ay],
+        [bx, by],
+        [cx, cy],
+      ],
+      c,
+    );
   }
 
   /** Filled polygon (even-odd, pixel centres). */
@@ -95,10 +110,12 @@ export class Raster {
       const xs: number[] = [];
       pts.forEach(([ax, ay], i) => {
         const [bx, by] = pts[(i + 1) % pts.length];
-        if ((ay <= cy && by > cy) || (by <= cy && ay > cy)) xs.push(ax + ((cy - ay) / (by - ay)) * (bx - ax));
+        if ((ay <= cy && by > cy) || (by <= cy && ay > cy))
+          xs.push(ax + ((cy - ay) / (by - ay)) * (bx - ax));
       });
       xs.sort((a, b) => a - b);
-      for (let i = 0; i + 1 < xs.length; i += 2) for (let x = Math.ceil(xs[i] - 0.5); x + 0.5 <= xs[i + 1]; x++) this.px(x, y, c);
+      for (let i = 0; i + 1 < xs.length; i += 2)
+        for (let x = Math.ceil(xs[i] - 0.5); x + 0.5 <= xs[i + 1]; x++) this.px(x, y, c);
     }
   }
 
@@ -106,7 +123,20 @@ export class Raster {
    * Copies the non-transparent pixels of `src` to (x, y). `flip` mirrors it left ↔ right, `rotate`
    * turns it a quarter clockwise, `clip` only paints inside that box (people in windows).
    */
-  blit(src: Raster, x: number, y: number, { flip = false, rotate = false, clip }: { flip?: boolean; rotate?: boolean; clip?: { x: number; y: number; w: number; h: number } } = {}) {
+  blit(
+    src: Raster,
+    x: number,
+    y: number,
+    {
+      flip = false,
+      rotate = false,
+      clip,
+    }: {
+      flip?: boolean;
+      rotate?: boolean;
+      clip?: { x: number; y: number; w: number; h: number };
+    } = {},
+  ) {
     const s = src.data;
     for (let sy = 0; sy < src.h; sy++) {
       for (let sx = 0; sx < src.w; sx++) {
@@ -116,7 +146,14 @@ export class Raster {
         // rotate: a quarter turn clockwise (lying people: the head ends up on the right)
         const dx = rotate ? src.h - 1 - sy : fx;
         const dy = rotate ? fx : sy;
-        if (clip && (x + dx < clip.x || y + dy < clip.y || x + dx >= clip.x + clip.w || y + dy >= clip.y + clip.h)) continue;
+        if (
+          clip &&
+          (x + dx < clip.x ||
+            y + dy < clip.y ||
+            x + dx >= clip.x + clip.w ||
+            y + dy >= clip.y + clip.h)
+        )
+          continue;
         if (s[i + 3] === 255) this.px(x + dx, y + dy, (s[i] << 16) | (s[i + 1] << 8) | s[i + 2]);
         else this.blend(x + dx, y + dy, (s[i] << 16) | (s[i + 1] << 8) | s[i + 2], s[i + 3] / 255);
       }
@@ -127,7 +164,9 @@ export class Raster {
   get(x: number, y: number): number {
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return -1;
     const i = (y * this.w + x) * 4;
-    return this.data[i + 3] ? (this.data[i] << 16) | (this.data[i + 1] << 8) | this.data[i + 2] : -1;
+    return this.data[i + 3]
+      ? (this.data[i] << 16) | (this.data[i + 1] << 8) | this.data[i + 2]
+      : -1;
   }
 }
 
@@ -168,6 +207,7 @@ export function hashSeed(s: string): number {
 
 /** Lighter (f > 0) or darker (f < 0) version of a colour. */
 export function tint(c: Color, f: number): Color {
-  const ch = (v: number) => Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))));
+  const ch = (v: number) =>
+    Math.max(0, Math.min(255, Math.round(f > 0 ? v + (255 - v) * f : v * (1 + f))));
   return (ch(c >> 16) << 16) | (ch((c >> 8) & 255) << 8) | ch(c & 255);
 }

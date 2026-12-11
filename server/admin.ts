@@ -2,7 +2,15 @@ import path from 'node:path';
 import { exportTraining, listTraining } from './games/bowling/training.ts';
 import { fileURLToPath } from 'node:url';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { sendJson, readJson, clientIp, hostAllowed, cleanName, PALETTE, type HttpError } from './util.ts';
+import {
+  sendJson,
+  readJson,
+  clientIp,
+  hostAllowed,
+  cleanName,
+  PALETTE,
+  type HttpError,
+} from './util.ts';
 import { PIN_RE } from './auth.ts';
 import type { Deps } from './types.ts';
 import type { AdminModerator, AdminOverview } from '../shared/protocol.ts';
@@ -43,8 +51,12 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
 
   /** The AI moderator panel (also without key: then it explains how to switch it on). */
   function moderatorAdmin(): AdminModerator {
-    const svc = deps.moderator ?? new ModeratorService(config.moderator, store, { llm: null, tts: null });
-    return svc.admin({ game: (id) => i18n.t(`${id}.name`), vip: (id) => store.profile(id)?.name || '?' });
+    const svc =
+      deps.moderator ?? new ModeratorService(config.moderator, store, { llm: null, tts: null });
+    return svc.admin({
+      game: (id) => i18n.t(`${id}.name`),
+      vip: (id) => store.profile(id)?.name || '?',
+    });
   }
 
   async function api(req: IncomingMessage, res: ServerResponse, p: string) {
@@ -61,7 +73,8 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
       return sendJson(res, 200, overview);
     }
     // Bowling training data (training mode): the list and everything as one JSON file
-    if (p === '/api/admin/bowling-training' && m === 'GET') return sendJson(res, 200, { throws: listTraining(config.dataDir) });
+    if (p === '/api/admin/bowling-training' && m === 'GET')
+      return sendJson(res, 200, { throws: listTraining(config.dataDir) });
     if (p === '/api/admin/bowling-training/export' && m === 'GET') {
       const body = exportTraining(config.dataDir);
       res.writeHead(200, {
@@ -81,7 +94,10 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
       if (!name) return sendJson(res, 400, { error: 'name_empty' });
       if (store.findByName(name)) return sendJson(res, 409, { error: 'name_taken' });
       if (!PIN_RE.test(String(body.pin ?? ''))) return sendJson(res, 400, { error: 'bad_pin' });
-      const created = store.createProfile({ name, color: PALETTE[Math.floor(Math.random() * PALETTE.length)] });
+      const created = store.createProfile({
+        name,
+        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+      });
       if (config.startGold > 0) created.gold = config.startGold;
       rooms.setVip(created.id, String(body.pin));
       return sendJson(res, 200, { profile: rooms.publicProfile(created) });
@@ -89,7 +105,10 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
 
     if (p === '/api/admin/vip' && m === 'POST') {
       const body = await readJson(req);
-      const r = rooms.setVip(String(body.id || ''), body.pin === null ? null : String(body.pin ?? ''));
+      const r = rooms.setVip(
+        String(body.id || ''),
+        body.pin === null ? null : String(body.pin ?? ''),
+      );
       if (r !== 'ok') return sendJson(res, r === 'not_found' ? 404 : 400, { error: r });
       return sendJson(res, 200, { ok: true });
     }
@@ -97,7 +116,8 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
     // limit a VIP's lobbies to SFW (no 18+ switch in their lobby)
     if (p === '/api/admin/sfw' && m === 'POST') {
       const body = await readJson(req);
-      if (!rooms.setSfwOnly(String(body.id || ''), !!body.on)) return sendJson(res, 404, { error: 'not_found' });
+      if (!rooms.setSfwOnly(String(body.id || ''), !!body.on))
+        return sendJson(res, 404, { error: 'not_found' });
       return sendJson(res, 200, { ok: true });
     }
 
@@ -125,7 +145,8 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
     if (p === '/api/admin/discord/unsubscribe' && m === 'POST') {
       const body = await readJson(req);
       if (!deps.discord) return sendJson(res, 404, { error: 'discord_off' });
-      if (!deps.discord.unsubscribe(String(body.channelId || ''))) return sendJson(res, 404, { error: 'not_found' });
+      if (!deps.discord.unsubscribe(String(body.channelId || '')))
+        return sendJson(res, 404, { error: 'not_found' });
       return sendJson(res, 200, { ok: true });
     }
 
@@ -151,11 +172,16 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
       }
       if (p.startsWith('/api/admin/')) return await api(req, res, p);
       if (req.method === 'GET' || req.method === 'HEAD') {
-        if (p === '/' || p === '/index.html') return void serveFile(res, path.join(PUBLIC, 'admin.html'));
+        if (p === '/' || p === '/index.html')
+          return void serveFile(res, path.join(PUBLIC, 'admin.html'));
         if (p === '/i18n.json') return sendJson(res, 200, i18n.bundle());
         if (p === '/healthz') return sendJson(res, 200, { ok: true });
         // avatars etc. for the profile list
-        if (p.startsWith('/media/') && !p.startsWith('/media/songs/') && !p.startsWith('/media/karaoke/')) {
+        if (
+          p.startsWith('/media/') &&
+          !p.startsWith('/media/songs/') &&
+          !p.startsWith('/media/karaoke/')
+        ) {
           if (deps.media.serve(res, p)) return;
           return notFound(res);
         }
@@ -165,7 +191,8 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
     } catch (e) {
       const err = e as HttpError;
       if (!err.status) console.error(e);
-      if (!res.headersSent) sendJson(res, err.status || 500, { error: err.status ? err.message : 'server_error' });
+      if (!res.headersSent)
+        sendJson(res, err.status || 500, { error: err.status ? err.message : 'server_error' });
       else res.end();
     }
   };

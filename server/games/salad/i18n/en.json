@@ -66,9 +66,18 @@
   },
   "ach": {
     "volltreffer": { "name": "Clean sweep", "desc": "Got all the votes of a duel (at least 2)." },
-    "salatbar": { "name": "Salad bar", "desc": "Built an answer from words of at least 4 players." },
-    "ghostwriter": { "name": "Ghostwriter", "desc": "Your words were in three winning answers in one game." },
-    "chefkoch": { "name": "Head chef", "desc": "Won Word Salad alone against at least 2 opponents." }
+    "salatbar": {
+      "name": "Salad bar",
+      "desc": "Built an answer from words of at least 4 players."
+    },
+    "ghostwriter": {
+      "name": "Ghostwriter",
+      "desc": "Your words were in three winning answers in one game."
+    },
+    "chefkoch": {
+      "name": "Head chef",
+      "desc": "Won Word Salad alone against at least 2 opponents."
+    }
   },
   "errors": {
     "noQuestions": "Too few questions for this many players. Pick more question collections."

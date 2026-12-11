@@ -7,14 +7,24 @@ import type { PlayerSocket, Profile } from './types.ts';
 /** At most this many bots per lobby. */
 export const MAX_BOTS = 8;
 const NAMES = ['Bit', 'Byte', 'Pixel', 'Chip', 'Robo', 'Servo', 'Turbo', 'Gizmo'];
-const COLORS = ['#3ee0d0', '#ff4f9a', '#ffd23f', '#b36bff', '#6fdc4a', '#4a8cff', '#ff9a3c', '#e05050'];
+const COLORS = [
+  '#3ee0d0',
+  '#ff4f9a',
+  '#ffd23f',
+  '#b36bff',
+  '#6fdc4a',
+  '#4a8cff',
+  '#ff9a3c',
+  '#e05050',
+];
 
 /** A random outfit from the built-in shop items (bots and demo players show off the shop). */
 export function randomOutfit(): Partial<Record<Slot, string>> {
   const equip: Partial<Record<Slot, string>> = {};
   for (const slot of SLOTS) {
     const items = BUILTIN_ITEMS.filter((it) => it.slot === slot);
-    if (items.length && Math.random() < 0.6) equip[slot] = items[Math.floor(Math.random() * items.length)].id;
+    if (items.length && Math.random() < 0.6)
+      equip[slot] = items[Math.floor(Math.random() * items.length)].id;
   }
   return equip;
 }
@@ -76,7 +86,10 @@ export class LobbyBots {
       send: (raw: string) => ref.brain?.onMessage(JSON.parse(raw)),
       close: () => this.remove(id),
     } as unknown as PlayerSocket;
-    const brain = createBotBrain({ texts: this.room.d.i18n.list, send: (o) => this.room.onPlayerMessage(sock, { t: 'game', ...o }) });
+    const brain = createBotBrain({
+      texts: this.room.d.i18n.list,
+      send: (o) => this.room.onPlayerMessage(sock, { t: 'game', ...o }),
+    });
     ref.brain = brain;
     this.bots.set(id, { sock, brain });
     this.room.addPlayer(sock, id);

@@ -10,10 +10,19 @@ import { slotCorrect, yearPoints } from '../server/games/songs/index.ts';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('parseSongFile reads songs, sources and errors', () => {
-  const s = parseSongFile('@titel: X\n@icon: 📼\nQueen | Bohemian Rhapsody | 1975\nA | B | 1999 | https://youtu.be/dQw4w9WgXcQ | 42\nC | D | 1999 | lied.mp3\nKaputt | | 1990\nE | F | neun\n');
+  const s = parseSongFile(
+    '@titel: X\n@icon: 📼\nQueen | Bohemian Rhapsody | 1975\nA | B | 1999 | https://youtu.be/dQw4w9WgXcQ | 42\nC | D | 1999 | lied.mp3\nKaputt | | 1990\nE | F | neun\n',
+  );
   assert.equal(s.title, 'X');
   assert.equal(s.songs.length, 3);
-  assert.deepEqual(s.songs[0], { artist: 'Queen', title: 'Bohemian Rhapsody', year: 1975, source: null, start: null, key: s.songs[0].key });
+  assert.deepEqual(s.songs[0], {
+    artist: 'Queen',
+    title: 'Bohemian Rhapsody',
+    year: 1975,
+    source: null,
+    start: null,
+    key: s.songs[0].key,
+  });
   assert.equal(s.songs[1].start, 42);
   assert.equal(s.songs[2].source, 'lied.mp3');
   assert.equal(s.errors.length, 2);
@@ -22,7 +31,11 @@ test('parseSongFile reads songs, sources and errors', () => {
 
 test('built-in song lists are valid and unique', () => {
   // only what the song lists need (no custom folder)
-  const lib = new MusicLibrary({ musicDir: path.join(ROOT, 'mounts/music'), songsDir: null, musicMode: 'auto' } as unknown as Config);
+  const lib = new MusicLibrary({
+    musicDir: path.join(ROOT, 'mounts/music'),
+    songsDir: null,
+    musicMode: 'auto',
+  } as unknown as Config);
   const lists = lib.loadLists();
   assert.ok(lists.length >= 2);
   const all = lists.flatMap((l) => l.songs);

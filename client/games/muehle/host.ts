@@ -23,10 +23,23 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const rules = [1, 2, 3, 4].map((n) => t(`muehle.intro.rule${n}`));
   if (d.flying) rules.push(t('muehle.intro.flying'));
   const r = hostIntro(root, api, { game: 'muehle', endsAt: d.endsAt, rules, info: null });
-  const vs = (pid: string, side: Side) => h(`div.mh-vs-p.${side ? 'black' : 'white'}`, faceEl(api.player(pid), 36), h('span', api.player(pid).name));
-  root.querySelector('.g-intro .rules')?.after(h('div.mh-pairs',
-    d.pairs.map(([w, b]) => h('div.panel.mh-pair.slide-up', vs(w, 0), h('span.mh-vs', 'vs'), vs(b, 1))),
-    d.bench.map((pid) => h('div.chip.mh-bench', t('muehle.intro.bench', { name: api.player(pid).name })))));
+  const vs = (pid: string, side: Side) =>
+    h(
+      `div.mh-vs-p.${side ? 'black' : 'white'}`,
+      faceEl(api.player(pid), 36),
+      h('span', api.player(pid).name),
+    );
+  root.querySelector('.g-intro .rules')?.after(
+    h(
+      'div.mh-pairs',
+      d.pairs.map(([w, b]) =>
+        h('div.panel.mh-pair.slide-up', vs(w, 0), h('span.mh-vs', 'vs'), vs(b, 1)),
+      ),
+      d.bench.map((pid) =>
+        h('div.chip.mh-bench', t('muehle.intro.bench', { name: api.player(pid).name })),
+      ),
+    ),
+  );
   return r;
 }
 
@@ -48,7 +61,8 @@ export function resultText(api: BaseApi, b: MuehleBoard): { head: string; reason
 }
 
 /** The number of stones a side has lost. */
-export const lost = (b: MuehleBoard, s: Side) => 9 - b.hand[s] - b.cells.filter((c) => c === s).length;
+export const lost = (b: MuehleBoard, s: Side) =>
+  9 - b.hand[s] - b.cells.filter((c) => c === s).length;
 
 function play(root: HTMLElement, d: V<'play'>, api: Api) {
   const { t, audio, faceEl } = api;
@@ -61,7 +75,11 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   // one panel per board, rebuilt on every update (cheap: 24 points)
   const clock = moveClock();
   const panels = d.boards.map(() => {
-    const bar = timerBar({ onSecond: (s) => { if (s <= 5 && s > 0) audio.tick(s <= 3); } });
+    const bar = timerBar({
+      onSecond: (s) => {
+        if (s <= 5 && s > 0) audio.tick(s <= 3);
+      },
+    });
     const left = h('div.mh-side');
     const right = h('div.mh-side');
     const center = h('div.mh-center');
@@ -76,7 +94,11 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     const toMove = !b.result && b.turn === s;
     const won = b.result?.winner === s;
     return [
-      h(`div.mh-face${toMove ? '.turn' : ''}`, faceEl(p, n > 2 ? 44 : 64), won ? h('div.mh-crown', api.emojiImg('👑', 28)) : null),
+      h(
+        `div.mh-face${toMove ? '.turn' : ''}`,
+        faceEl(p, n > 2 ? 44 : 64),
+        won ? h('div.mh-crown', api.emojiImg('👑', 28)) : null,
+      ),
       h('div.mh-name', p.name),
       h(`div.mh-color.${s ? 'black' : 'white'}`, t(`muehle.side.${s}`)),
       handEl(b.hand[s], s),
@@ -87,8 +109,20 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   function draw(x: V<'play'>) {
     const running = x.boards.filter((b) => !b.result).length;
     append(clear(head), [
-      h('div.mh-running', x.done ? t('muehle.allDone') : n > 1 ? t('muehle.running', { n: running, total: n }) : ''),
-      x.bench.length ? h('div.mh-benchline', t('muehle.benchList'), x.bench.map((pid) => h('span.mh-benchp', faceEl(api.player(pid), 24), api.player(pid).name))) : null]);
+      h(
+        'div.mh-running',
+        x.done ? t('muehle.allDone') : n > 1 ? t('muehle.running', { n: running, total: n }) : '',
+      ),
+      x.bench.length
+        ? h(
+            'div.mh-benchline',
+            t('muehle.benchList'),
+            x.bench.map((pid) =>
+              h('span.mh-benchp', faceEl(api.player(pid), 24), api.player(pid).name),
+            ),
+          )
+        : null,
+    ]);
     x.boards.forEach((b, i) => {
       const P = panels[i];
       if (!P) return;
@@ -101,8 +135,16 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       clear(P.status);
       if (res) P.status.append(h('div.mh-result.pop-in', res.head), h('div.muted', res.reason));
       else {
-        P.status.append(h(`div.mh-turn${b.removing ? '.removing' : ''}`, api.player(b.pids[b.turn]).name, ' ', phaseText(api, b)));
-        if (b.quiet >= QUIET_LIMIT - 10) P.status.append(h('div.muted', t('muehle.quiet', { n: b.quiet, max: QUIET_LIMIT })));
+        P.status.append(
+          h(
+            `div.mh-turn${b.removing ? '.removing' : ''}`,
+            api.player(b.pids[b.turn]).name,
+            ' ',
+            phaseText(api, b),
+          ),
+        );
+        if (b.quiet >= QUIET_LIMIT - 10)
+          P.status.append(h('div.muted', t('muehle.quiet', { n: b.quiet, max: QUIET_LIMIT })));
       }
       P.bar.set(b.result ? null : b.endsAt);
     });

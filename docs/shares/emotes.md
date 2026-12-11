@@ -16,10 +16,10 @@ TV (lobby, podium, game screens) – one reaction at a time. Emotes without an e
 
 Emotions: `happy`, `laughing`, `proud`, `thinking`, `surprised`, `angry`, `sad`, `disappointed`.
 
-| Emote | How to set the emotion |
-|-------|------------------------|
+| Emote | How to set the emotion                                                                                              |
+| ----- | ------------------------------------------------------------------------------------------------------------------- |
 | Image | a sub folder named after the emotion (`/emotes/laughing/lol.png`) or a suffix in the file name (`lol@laughing.png`) |
-| Emoji | in `EMOTES`: `😎=proud`, `🔥=none`; common emojis like 😂 🤔 😡 😢 have defaults |
+| Emoji | in `EMOTES`: `😎=proud`, `🔥=none`; common emojis like 😂 🤔 😡 😢 have defaults                                    |
 
 Example: `EMOTES="😂,❤️,🔥=none,😎=proud,👏,😮"`.
 

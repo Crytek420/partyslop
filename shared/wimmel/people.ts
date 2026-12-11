@@ -7,14 +7,35 @@ import { Raster, tint, type Color, type Rnd } from './raster.ts';
 
 export const SKIN: readonly Color[] = [0xf6d0b1, 0xe8b48a, 0xc98b5e, 0x8d5a3b, 0x5b3a26];
 export const CLOTH = {
-  red: 0xe8323c, orange: 0xff8a1a, yellow: 0xffd23f, green: 0x3ddc84, blue: 0x29adff, navy: 0x3346a8,
-  purple: 0xa259ff, pink: 0xff6fb0, white: 0xf4f0ff, black: 0x2b2b38, brown: 0x8a5a33, teal: 0x14a394,
+  red: 0xe8323c,
+  orange: 0xff8a1a,
+  yellow: 0xffd23f,
+  green: 0x3ddc84,
+  blue: 0x29adff,
+  navy: 0x3346a8,
+  purple: 0xa259ff,
+  pink: 0xff6fb0,
+  white: 0xf4f0ff,
+  black: 0x2b2b38,
+  brown: 0x8a5a33,
+  teal: 0x14a394,
 } as const satisfies Record<string, Color>;
 export const PANTS = {
-  black: 0x2b2b38, denim: 0x3a4a8c, brown: 0x7a4b2a, grey: 0x6a6a78, beige: 0xd9c89a, olive: 0x56703a, red: 0xb5222b,
+  black: 0x2b2b38,
+  denim: 0x3a4a8c,
+  brown: 0x7a4b2a,
+  grey: 0x6a6a78,
+  beige: 0xd9c89a,
+  olive: 0x56703a,
+  red: 0xb5222b,
 } as const satisfies Record<string, Color>;
 export const HAIR = {
-  black: 0x1a1414, darkbrown: 0x3b2416, brown: 0x7a4520, blond: 0xe0b048, red: 0xc0442b, grey: 0xb8b8c0,
+  black: 0x1a1414,
+  darkbrown: 0x3b2416,
+  brown: 0x7a4520,
+  blond: 0xe0b048,
+  red: 0xc0442b,
+  grey: 0xb8b8c0,
 } as const satisfies Record<string, Color>;
 
 export type Cloth = keyof typeof CLOTH;
@@ -46,16 +67,65 @@ export interface Look {
 export type Season = 'summer' | 'mild' | 'winter';
 
 export const POSES = [
-  'stand', 'walk', 'wave', 'cheer', 'dance', 'disco', 'hips', 'point', 'phone', 'carry', 'balloon', 'jump',
-  'lean', 'sit', 'sitGround', 'lie', 'swim', 'window',
+  'stand',
+  'walk',
+  'wave',
+  'cheer',
+  'dance',
+  'disco',
+  'hips',
+  'point',
+  'phone',
+  'carry',
+  'balloon',
+  'jump',
+  'lean',
+  'sit',
+  'sitGround',
+  'lie',
+  'swim',
+  'window',
 ] as const;
 export type Pose = (typeof POSES)[number];
 /** Poses that show the whole outfit – the wanted person and the look-alikes use only these. */
-export const FULL_POSES: readonly Pose[] = ['stand', 'walk', 'wave', 'cheer', 'dance', 'disco', 'hips', 'point', 'phone', 'carry', 'balloon', 'jump', 'lean', 'sit'];
+export const FULL_POSES: readonly Pose[] = [
+  'stand',
+  'walk',
+  'wave',
+  'cheer',
+  'dance',
+  'disco',
+  'hips',
+  'point',
+  'phone',
+  'carry',
+  'balloon',
+  'jump',
+  'lean',
+  'sit',
+];
 /** What people out and about do (weighted by repetition). */
 export const FREE_POSES: readonly Pose[] = [
-  'stand', 'stand', 'stand', 'walk', 'walk', 'walk', 'walk', 'wave', 'cheer', 'dance', 'disco', 'hips', 'point',
-  'phone', 'phone', 'carry', 'carry', 'balloon', 'jump', 'sitGround',
+  'stand',
+  'stand',
+  'stand',
+  'walk',
+  'walk',
+  'walk',
+  'walk',
+  'wave',
+  'cheer',
+  'dance',
+  'disco',
+  'hips',
+  'point',
+  'phone',
+  'phone',
+  'carry',
+  'carry',
+  'balloon',
+  'jump',
+  'sitGround',
 ];
 
 export const SPRITE_W = 9;
@@ -70,11 +140,24 @@ const DARK = 0x1a1033;
 type Arm = 'down' | 'up' | 'wave' | 'out' | 'hip' | 'diag' | 'phone' | 'carry' | 'balloon';
 type Legs = 'stand' | 'walk' | 'dance' | 'cross' | 'sit' | 'ground';
 const BODY: Record<Pose, [Arm | 'crossed', Arm | 'crossed', Legs]> = {
-  stand: ['down', 'down', 'stand'], walk: ['down', 'down', 'walk'], wave: ['down', 'wave', 'stand'], cheer: ['up', 'up', 'stand'],
-  dance: ['diag', 'diag', 'dance'], disco: ['hip', 'diag', 'dance'], hips: ['hip', 'hip', 'stand'], point: ['down', 'out', 'stand'],
-  phone: ['down', 'phone', 'stand'], carry: ['down', 'carry', 'walk'], balloon: ['down', 'balloon', 'stand'], jump: ['up', 'up', 'stand'],
-  lean: ['crossed', 'crossed', 'cross'], sit: ['down', 'down', 'sit'], sitGround: ['down', 'down', 'ground'],
-  lie: ['down', 'down', 'stand'], swim: ['down', 'down', 'stand'], window: ['down', 'wave', 'stand'],
+  stand: ['down', 'down', 'stand'],
+  walk: ['down', 'down', 'walk'],
+  wave: ['down', 'wave', 'stand'],
+  cheer: ['up', 'up', 'stand'],
+  dance: ['diag', 'diag', 'dance'],
+  disco: ['hip', 'diag', 'dance'],
+  hips: ['hip', 'hip', 'stand'],
+  point: ['down', 'out', 'stand'],
+  phone: ['down', 'phone', 'stand'],
+  carry: ['down', 'carry', 'walk'],
+  balloon: ['down', 'balloon', 'stand'],
+  jump: ['up', 'up', 'stand'],
+  lean: ['crossed', 'crossed', 'cross'],
+  sit: ['down', 'down', 'sit'],
+  sitGround: ['down', 'down', 'ground'],
+  lie: ['down', 'down', 'stand'],
+  swim: ['down', 'down', 'stand'],
+  window: ['down', 'wave', 'stand'],
 };
 
 /**
@@ -100,7 +183,9 @@ export function personSprite(L: Look, pose: Pose, acc: Color = 0xff4f9a): Raster
 
   // ---- legs (rows 12–17)
   const legC = (row: number) => (L.bottom === 'pants' || row <= 13 ? bot : skin);
-  const leg = (x: number, top: number, len: number) => { for (let r = top; r < top + len; r++) R(x, r + jump, 2, 1, legC(r)); };
+  const leg = (x: number, top: number, len: number) => {
+    for (let r = top; r < top + len; r++) R(x, r + jump, 2, 1, legC(r));
+  };
   if (legs === 'stand' || legs === 'dance' || legs === 'cross') {
     leg(2, 12, 4);
     R(2, 16 + jump, 2, 1, SHOE);
@@ -154,19 +239,46 @@ export function personSprite(L: Look, pose: Pose, acc: Color = 0xff4f9a): Raster
     const X = (x: number) => (side > 0 ? x : 8 - x);
     const A = (x: number, y: number, h: number, c: Color) => R(X(x), y + u, 1, h, c);
     switch (kind) {
-      case 'down': A(7, 8, 3, shirt); A(7, 11, 1, skin); break;
-      case 'up': A(7, 5, 3, shirt); A(7, 4, 1, skin); break;
-      case 'wave': A(7, 8, 1, shirt); A(8, 5, 3, shirt); A(8, 4, 1, skin); break;
-      case 'diag': A(7, 8, 1, shirt); A(8, 6, 2, shirt); A(8, 5, 1, skin); break;
-      case 'out': A(7, 8, 1, shirt); A(8, 8, 1, skin); break;
-      case 'hip': A(7, 8, 2, shirt); A(6, 10, 1, skin); break;
-      case 'phone': A(7, 8, 2, shirt); A(7, 7, 1, skin); A(7, 6, 1, 0x202030); break;
+      case 'down':
+        A(7, 8, 3, shirt);
+        A(7, 11, 1, skin);
+        break;
+      case 'up':
+        A(7, 5, 3, shirt);
+        A(7, 4, 1, skin);
+        break;
+      case 'wave':
+        A(7, 8, 1, shirt);
+        A(8, 5, 3, shirt);
+        A(8, 4, 1, skin);
+        break;
+      case 'diag':
+        A(7, 8, 1, shirt);
+        A(8, 6, 2, shirt);
+        A(8, 5, 1, skin);
+        break;
+      case 'out':
+        A(7, 8, 1, shirt);
+        A(8, 8, 1, skin);
+        break;
+      case 'hip':
+        A(7, 8, 2, shirt);
+        A(6, 10, 1, skin);
+        break;
+      case 'phone':
+        A(7, 8, 2, shirt);
+        A(7, 7, 1, skin);
+        A(7, 6, 1, 0x202030);
+        break;
       case 'carry':
-        A(7, 8, 3, shirt); A(7, 11, 1, skin);
-        R(X(side > 0 ? 7 : 8), 12 + u, 2, 3, acc); A(8, 11, 1, tint(acc, -0.35));
+        A(7, 8, 3, shirt);
+        A(7, 11, 1, skin);
+        R(X(side > 0 ? 7 : 8), 12 + u, 2, 3, acc);
+        A(8, 11, 1, tint(acc, -0.35));
         break;
       case 'balloon':
-        A(7, 8, 1, shirt); A(8, 8, 1, skin);
+        A(7, 8, 1, shirt);
+        A(8, 8, 1, skin);
         for (let y = 3; y < 8; y++) A(8, y, 1, 0xd8d8e0);
         R(X(side > 0 ? 7 : 8), -1 + u, 2, 4, acc);
         break;
@@ -207,22 +319,46 @@ export function personSprite(L: Look, pose: Pose, acc: Color = 0xff4f9a): Raster
   }
   const hc = CLOTH[L.hatC];
   switch (L.hat) {
-    case 'cap': R(3, 2 + u, 3, 1, hc); R(2, 3 + u, 5, 1, hc); R(1, 4 + u, 7, 1, tint(hc, -0.3)); break;
-    case 'beanie': R(3, 1 + u, 3, 1, hc); R(2, 2 + u, 5, 2, hc); R(2, 4 + u, 5, 1, tint(hc, -0.3)); break;
-    case 'bobble': P(4, 0 + u, 0xf4f0ff); R(3, 1 + u, 3, 1, hc); R(2, 2 + u, 5, 2, hc); R(2, 4 + u, 5, 1, 0xf4f0ff); break;
-    case 'top': R(3, -1 + u, 3, 4, hc); R(3, 2 + u, 3, 1, tint(hc, 0.45)); R(1, 3 + u, 7, 1, hc); break;
-    case 'straw': R(3, 2 + u, 3, 1, hc); R(0, 3 + u, 9, 1, tint(hc, -0.15)); break;
-    case 'none': break;
+    case 'cap':
+      R(3, 2 + u, 3, 1, hc);
+      R(2, 3 + u, 5, 1, hc);
+      R(1, 4 + u, 7, 1, tint(hc, -0.3));
+      break;
+    case 'beanie':
+      R(3, 1 + u, 3, 1, hc);
+      R(2, 2 + u, 5, 2, hc);
+      R(2, 4 + u, 5, 1, tint(hc, -0.3));
+      break;
+    case 'bobble':
+      P(4, 0 + u, 0xf4f0ff);
+      R(3, 1 + u, 3, 1, hc);
+      R(2, 2 + u, 5, 2, hc);
+      R(2, 4 + u, 5, 1, 0xf4f0ff);
+      break;
+    case 'top':
+      R(3, -1 + u, 3, 4, hc);
+      R(3, 2 + u, 3, 1, tint(hc, 0.45));
+      R(1, 3 + u, 7, 1, hc);
+      break;
+    case 'straw':
+      R(3, 2 + u, 3, 1, hc);
+      R(0, 3 + u, 9, 1, tint(hc, -0.15));
+      break;
+    case 'none':
+      break;
   }
 
   if (pose === 'swim') {
     // only head and shoulders above the water
-    for (let y = 10; y < SPRITE_H; y++) for (let x = 0; x < SPRITE_W; x++) s.data[(y * SPRITE_W + x) * 4 + 3] = 0;
+    for (let y = 10; y < SPRITE_H; y++)
+      for (let x = 0; x < SPRITE_W; x++) s.data[(y * SPRITE_W + x) * 4 + 3] = 0;
     s.rect(1, 10, 7, 1, 0xbfe8ff);
     s.px(0, 10, 0x8fd0ff);
     s.px(8, 10, 0x8fd0ff);
   }
-  if (pose === 'window') for (let y = 13; y < SPRITE_H; y++) for (let x = 0; x < SPRITE_W; x++) s.data[(y * SPRITE_W + x) * 4 + 3] = 0;
+  if (pose === 'window')
+    for (let y = 13; y < SPRITE_H; y++)
+      for (let x = 0; x < SPRITE_W; x++) s.data[(y * SPRITE_W + x) * 4 + 3] = 0;
   return s;
 }
 
@@ -230,23 +366,42 @@ export function personSprite(L: Look, pose: Pose, acc: Color = 0xff4f9a): Raster
  * Paints a person with the feet at (fx, fy). Lying people are turned a quarter (head right, about
  * 20×9 pixels around the anchor); `clip` keeps them inside a window.
  */
-export function drawPerson(r: Raster, fx: number, fy: number, L: Look, pose: Pose, { flip = false, acc, clip }: { flip?: boolean; acc?: Color; clip?: Box } = {}) {
+export function drawPerson(
+  r: Raster,
+  fx: number,
+  fy: number,
+  L: Look,
+  pose: Pose,
+  { flip = false, acc, clip }: { flip?: boolean; acc?: Color; clip?: Box } = {},
+) {
   const s = personSprite(L, pose, acc);
   if (pose === 'lie') return r.blit(s, fx - 10, fy - 6, { flip, rotate: true });
   r.blit(s, fx - FOOT_X, fy - FOOT_Y, { flip, clip });
 }
 
-export interface Box { x: number; y: number; w: number; h: number }
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
 /** The box a person covers in the scene (the shadow left out) – the wanted person's hit box. */
 export function personBox(fx: number, fy: number, L: Look, pose: Pose): Box {
   if (pose === 'lie') return { x: fx - 10, y: fy - 6, w: SPRITE_H, h: SPRITE_W };
   const s = personSprite(L, pose);
-  let x0 = 99, y0 = 99, x1 = -1, y1 = -1;
-  for (let y = 0; y < SPRITE_H - 1; y++) for (let x = 0; x < SPRITE_W; x++) {
-    if (s.data[(y * SPRITE_W + x) * 4 + 3] !== 255) continue;
-    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-  }
+  let x0 = 99,
+    y0 = 99,
+    x1 = -1,
+    y1 = -1;
+  for (let y = 0; y < SPRITE_H - 1; y++)
+    for (let x = 0; x < SPRITE_W; x++) {
+      if (s.data[(y * SPRITE_W + x) * 4 + 3] !== 255) continue;
+      x0 = Math.min(x0, x);
+      x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y);
+      y1 = Math.max(y1, y);
+    }
   return { x: fx - FOOT_X + x0, y: fy - FOOT_Y + y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
 }
 
@@ -254,7 +409,8 @@ export function personBox(fx: number, fy: number, L: Look, pose: Pose): Box {
 export function signature(L: Look, pose: Pose): string {
   const d = personSprite(L, pose, 0x808080).data;
   let out = '';
-  for (let i = 0; i < d.length; i += 4) out += d[i + 3] === 255 ? ((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]).toString(36) : '.';
+  for (let i = 0; i < d.length; i += 4)
+    out += d[i + 3] === 255 ? ((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]).toString(36) : '.';
   return out;
 }
 
@@ -272,30 +428,81 @@ export function randomLook(r: Rnd, season: Season): Look {
   const shirt = r.pick(keys(CLOTH));
   let stripe: Cloth | null = r.chance(0.25) ? r.pick(keys(CLOTH)) : null;
   if (stripe === shirt) stripe = null;
-  const hat = weighted<Hat>(r, season === 'winter'
-    ? [['none', 3], ['beanie', 3], ['bobble', 3], ['cap', 1], ['top', 0.5]]
-    : season === 'summer'
-      ? [['none', 5], ['cap', 3], ['straw', 3], ['top', 0.3], ['beanie', 0.3]]
-      : [['none', 6], ['cap', 2], ['beanie', 1], ['bobble', 0.5], ['top', 0.7], ['straw', 0.7]]);
+  const hat = weighted<Hat>(
+    r,
+    season === 'winter'
+      ? [
+          ['none', 3],
+          ['beanie', 3],
+          ['bobble', 3],
+          ['cap', 1],
+          ['top', 0.5],
+        ]
+      : season === 'summer'
+        ? [
+            ['none', 5],
+            ['cap', 3],
+            ['straw', 3],
+            ['top', 0.3],
+            ['beanie', 0.3],
+          ]
+        : [
+            ['none', 6],
+            ['cap', 2],
+            ['beanie', 1],
+            ['bobble', 0.5],
+            ['top', 0.7],
+            ['straw', 0.7],
+          ],
+  );
   return {
     skin: r.int(0, SKIN.length - 1),
     hair: r.pick(keys(HAIR)),
-    hairStyle: weighted<HairStyle>(r, [['short', 5], ['long', 3], ['bun', 1], ['bald', 1]]),
+    hairStyle: weighted<HairStyle>(r, [
+      ['short', 5],
+      ['long', 3],
+      ['bun', 1],
+      ['bald', 1],
+    ]),
     hat,
     hatC: r.pick(keys(CLOTH)),
     shirt,
     stripe,
-    bottom: weighted<Bottom>(r, season === 'winter' ? [['pants', 9], ['skirt', 1]] : season === 'summer' ? [['pants', 4], ['shorts', 4], ['skirt', 2]] : [['pants', 6], ['shorts', 2], ['skirt', 2]]),
+    bottom: weighted<Bottom>(
+      r,
+      season === 'winter'
+        ? [
+            ['pants', 9],
+            ['skirt', 1],
+          ]
+        : season === 'summer'
+          ? [
+              ['pants', 4],
+              ['shorts', 4],
+              ['skirt', 2],
+            ]
+          : [
+              ['pants', 6],
+              ['shorts', 2],
+              ['skirt', 2],
+            ],
+    ),
     bottomC: r.pick(keys(PANTS)),
     glasses: r.chance(0.15),
-    scarf: r.chance(season === 'winter' ? 0.55 : season === 'mild' ? 0.05 : 0) ? r.pick(keys(CLOTH)) : null,
+    scarf: r.chance(season === 'winter' ? 0.55 : season === 'mild' ? 0.05 : 0)
+      ? r.pick(keys(CLOTH))
+      : null,
   };
 }
 
 /** The wanted person: always a hat and at least one more thing to look for. */
 export function wantedLook(r: Rnd, season: Season): Look {
   const L = randomLook(r, season);
-  if (L.hat === 'none') L.hat = season === 'winter' ? r.pick(['beanie', 'bobble', 'top'] as const) : r.pick(['cap', 'straw', 'top', 'beanie'] as const);
+  if (L.hat === 'none')
+    L.hat =
+      season === 'winter'
+        ? r.pick(['beanie', 'bobble', 'top'] as const)
+        : r.pick(['cap', 'straw', 'top', 'beanie'] as const);
   if (!L.stripe && !L.glasses && !L.scarf) {
     if (r.chance(0.6)) L.stripe = r.pick(keys(CLOTH).filter((c) => c !== L.shirt));
     else L.glasses = true;
@@ -308,23 +515,68 @@ export function wantedLook(r: Rnd, season: Season): Look {
 export function decoyLook(r: Rnd, t: Look): Look {
   const d: Look = { ...t };
   const other = <T>(all: readonly T[], v: T) => r.pick(all.filter((x) => x !== v));
-  switch (r.pick(['hat', 'hatC', 'hatC', 'shirt', 'shirt', 'stripe', 'bottom', 'bottomC', 'glasses', 'hair', 'scarf'] as const)) {
-    case 'hat': d.hat = other(HATS, t.hat); break;
-    case 'hatC': d.hatC = other(keys(CLOTH), t.hatC); break;
-    case 'shirt': d.shirt = other(keys(CLOTH), t.shirt); if (d.stripe === d.shirt) d.stripe = null; break;
-    case 'stripe': d.stripe = t.stripe ? null : other(keys(CLOTH), t.shirt); break;
-    case 'bottom': d.bottom = other(BOTTOMS, t.bottom); break;
-    case 'bottomC': d.bottomC = other(keys(PANTS), t.bottomC); break;
-    case 'glasses': d.glasses = !t.glasses; break;
-    case 'hair': d.hair = other(keys(HAIR), t.hair); break;
-    case 'scarf': d.scarf = t.scarf ? null : other(keys(CLOTH), t.shirt); break;
+  switch (
+    r.pick([
+      'hat',
+      'hatC',
+      'hatC',
+      'shirt',
+      'shirt',
+      'stripe',
+      'bottom',
+      'bottomC',
+      'glasses',
+      'hair',
+      'scarf',
+    ] as const)
+  ) {
+    case 'hat':
+      d.hat = other(HATS, t.hat);
+      break;
+    case 'hatC':
+      d.hatC = other(keys(CLOTH), t.hatC);
+      break;
+    case 'shirt':
+      d.shirt = other(keys(CLOTH), t.shirt);
+      if (d.stripe === d.shirt) d.stripe = null;
+      break;
+    case 'stripe':
+      d.stripe = t.stripe ? null : other(keys(CLOTH), t.shirt);
+      break;
+    case 'bottom':
+      d.bottom = other(BOTTOMS, t.bottom);
+      break;
+    case 'bottomC':
+      d.bottomC = other(keys(PANTS), t.bottomC);
+      break;
+    case 'glasses':
+      d.glasses = !t.glasses;
+      break;
+    case 'hair':
+      d.hair = other(keys(HAIR), t.hair);
+      break;
+    case 'scarf':
+      d.scarf = t.scarf ? null : other(keys(CLOTH), t.shirt);
+      break;
   }
   return d;
 }
 
 // ------------------------------------------------------------------ animals
 
-export const ANIMALS = ['dog', 'cat', 'sheep', 'cow', 'pig', 'chicken', 'duck', 'horse', 'pigeon', 'gull', 'deer'] as const;
+export const ANIMALS = [
+  'dog',
+  'cat',
+  'sheep',
+  'cow',
+  'pig',
+  'chicken',
+  'duck',
+  'horse',
+  'pigeon',
+  'gull',
+  'deer',
+] as const;
 export type Animal = (typeof ANIMALS)[number];
 
 /** ASCII sprites, facing right, feet on the last row. Letters: a body, b dark, w white, e eye, p pink, y beak, o orange. */
@@ -332,31 +584,76 @@ const ANIMAL_ART: Record<Animal, string[]> = {
   dog: ['.......bb', 'b......ae', '.b....aaa', '.aaaaaaa.', '.aaaaaa..', '.a.a..a.a'],
   cat: ['......a.a', 'a.....aaa', 'a.....aea', '.aaaaaaa.', '.aaaaaa..', '.a.a..a.a'],
   sheep: ['..www....', '.wwwwwbb.', 'wwwwwwbeb', 'wwwwwww..', '.wwwww...', '.b.b.b.b.'],
-  cow: ['..........w', '.........bb', 'b.wwbbwwwbe', '.wbbwwwbbwp', '.wwwwbbwww.', '.wwwwwwww..', '.b.b..b.b..'],
+  cow: [
+    '..........w',
+    '.........bb',
+    'b.wwbbwwwbe',
+    '.wbbwwwbbwp',
+    '.wwwwbbwww.',
+    '.wwwwwwww..',
+    '.b.b..b.b..',
+  ],
   pig: ['......p.', '.pppppppe', 'pppppppppp', '.pppppp..', '.p.p.p.p.'],
   chicken: ['..r.', '.wwe', 'wwwy', 'www.', '.o..'],
   duck: ['...aa.', '...aey', 'w.aa..', 'wwwww.', '.www..'],
-  horse: ['.........ab', '........aaa', '........ae.', 'b.aaaaaaaa.', 'baaaaaaaa..', '.aaaaaaaa..', '.a.a...a.a.', '.b.b...b.b.'],
+  horse: [
+    '.........ab',
+    '........aaa',
+    '........ae.',
+    'b.aaaaaaaa.',
+    'baaaaaaaa..',
+    '.aaaaaaaa..',
+    '.a.a...a.a.',
+    '.b.b...b.b.',
+  ],
   pigeon: ['..ae', 'aaay', '.a..'],
   gull: ['...we', 'wwwwy', '.ww..', '.o...'],
   deer: ['......b.b', '.......bb', '.......ae', 'w.aaaaaaa', '.aaaaaaa.', '.aaaaaa..', '.a.a..a.a'],
 };
 const ANIMAL_COLORS: Record<Animal, Color[]> = {
-  dog: [0x8a5a33, 0xd9b07a, 0x2b2b38, 0xf4f0ff, 0xc98b4a], cat: [0x2b2b38, 0xff9a3c, 0x9a9aa8, 0xf4f0ff],
-  sheep: [0xf4f0ff], cow: [0xf4f0ff], pig: [0xffb0c0], chicken: [0xf4f0ff, 0xc96a1c], duck: [0x2e7d32, 0x8a5a33],
-  horse: [0x7a4520, 0x3b2416, 0xd9c89a, 0xf4f0ff], pigeon: [0x8a8aa0], gull: [0xf4f0ff], deer: [0xa86a3a],
+  dog: [0x8a5a33, 0xd9b07a, 0x2b2b38, 0xf4f0ff, 0xc98b4a],
+  cat: [0x2b2b38, 0xff9a3c, 0x9a9aa8, 0xf4f0ff],
+  sheep: [0xf4f0ff],
+  cow: [0xf4f0ff],
+  pig: [0xffb0c0],
+  chicken: [0xf4f0ff, 0xc96a1c],
+  duck: [0x2e7d32, 0x8a5a33],
+  horse: [0x7a4520, 0x3b2416, 0xd9c89a, 0xf4f0ff],
+  pigeon: [0x8a8aa0],
+  gull: [0xf4f0ff],
+  deer: [0xa86a3a],
 };
 
 /** Paints an animal with the feet at (fx, fy). */
-export function drawAnimal(r: Raster, fx: number, fy: number, kind: Animal, rand: Rnd, flip = false) {
+export function drawAnimal(
+  r: Raster,
+  fx: number,
+  fy: number,
+  kind: Animal,
+  rand: Rnd,
+  flip = false,
+) {
   const art = ANIMAL_ART[kind];
   const main = rand.pick(ANIMAL_COLORS[kind]);
-  const pal: Record<string, Color> = { a: main, b: tint(main === 0xf4f0ff ? 0x777777 : main, -0.45), w: 0xf4f0ff, e: DARK, p: 0xffa0b4, y: 0xffb020, o: 0xff8a1a, r: 0xe8323c };
+  const pal: Record<string, Color> = {
+    a: main,
+    b: tint(main === 0xf4f0ff ? 0x777777 : main, -0.45),
+    w: 0xf4f0ff,
+    e: DARK,
+    p: 0xffa0b4,
+    y: 0xffb020,
+    o: 0xff8a1a,
+    r: 0xe8323c,
+  };
   if (kind === 'cow') pal.b = 0x2b2b38;
   if (kind === 'sheep' || kind === 'chicken') pal.b = 0x2b2b38;
   const w = Math.max(...art.map((l) => l.length));
   const s = new Raster(w, art.length + 1);
-  art.forEach((line, y) => [...line].forEach((ch, x) => { if (ch !== '.') s.px(x, y, pal[ch] ?? main); }));
+  art.forEach((line, y) =>
+    [...line].forEach((ch, x) => {
+      if (ch !== '.') s.px(x, y, pal[ch] ?? main);
+    }),
+  );
   s.shade(1, art.length, w - 2, 1, 0, 0.25);
   r.blit(s, fx - (w >> 1), fy - art.length, { flip });
 }

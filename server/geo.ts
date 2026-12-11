@@ -35,7 +35,11 @@ interface Topology {
   arcs: [number, number][][];
   objects: {
     countries: {
-      geometries: { type: string; arcs: number[][] | number[][][]; properties?: { name?: string } }[];
+      geometries: {
+        type: string;
+        arcs: number[][] | number[][][];
+        properties?: { name?: string };
+      }[];
     };
   };
 }
@@ -50,10 +54,24 @@ type LonLat = [number, number];
 export const REGIONS: Record<RegionId, Region> = {
   world: { lon: [-180, 180], lat: [-58, 78], width: 720, topo: '110m', scoreKm: 1500 },
   europe: { lon: [-25, 42], lat: [34, 72], width: 480, topo: '50m', scoreKm: 350 },
-  de: { lon: [5.5, 15.5], lat: [47.1, 55.2], width: 300, topo: '50m', scoreKm: 60, focus: 'Germany' },
+  de: {
+    lon: [5.5, 15.5],
+    lat: [47.1, 55.2],
+    width: 300,
+    topo: '50m',
+    scoreKm: 60,
+    focus: 'Germany',
+  },
 };
 
-const COLORS: Record<string, string> = { sea: '#24306e', grid: '#2c3a80', land: '#3f9142', border: '#25602a', focus: '#5cb84a', dim: '#356f3a' };
+const COLORS: Record<string, string> = {
+  sea: '#24306e',
+  grid: '#2c3a80',
+  land: '#3f9142',
+  border: '#25602a',
+  focus: '#5cb84a',
+  dim: '#356f3a',
+};
 
 /** Projection of a region: lon/lat → 0..1 coordinates on the map image and back. */
 export function projection(region: RegionId | Region): Projection {
@@ -77,7 +95,8 @@ export function distanceKm(lat1: number, lon1: number, lat2: number, lon2: numbe
   const rad = Math.PI / 180;
   const dLat = (lat2 - lat1) * rad;
   const dLon = (lon2 - lon1) * rad;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+  const a =
+    Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
@@ -125,7 +144,9 @@ export function countries(res = '110m'): { name: string; rings: LonLat[][] }[] {
   const arcs = decodeArcs(t);
   const out: { name: string; rings: LonLat[][] }[] = [];
   for (const g of t.objects.countries.geometries) {
-    const polys = (g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []) as number[][][];
+    const polys = (
+      g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []
+    ) as number[][][];
     const rings = polys.flatMap((p) => p.map((r) => ring(arcs, r)));
     out.push({ name: g.properties?.name || '', rings });
   }
@@ -143,7 +164,16 @@ export function regionSvg(regionId: RegionId): string {
     let d = '';
     for (const rg of c.rings) {
       // skip rings far outside the box (keeps the SVG small)
-      if (!rg.some(([lon, lat]) => lon >= r.lon[0] - 20 && lon <= r.lon[1] + 20 && lat >= r.lat[0] - 20 && lat <= r.lat[1] + 20)) continue;
+      if (
+        !rg.some(
+          ([lon, lat]) =>
+            lon >= r.lon[0] - 20 &&
+            lon <= r.lon[1] + 20 &&
+            lat >= r.lat[0] - 20 &&
+            lat <= r.lat[1] + 20,
+        )
+      )
+        continue;
       let prevLon: number | null = null;
       rg.forEach(([lon, lat], i) => {
         // don't draw lines across the date line
@@ -186,7 +216,9 @@ export async function ensureMap(dataDir: string, regionId: RegionId): Promise<st
   if (!fs.existsSync(file)) {
     fs.mkdirSync(dir, { recursive: true });
     const tmp = `${file}.tmp`;
-    await sharp(Buffer.from(regionSvg(regionId))).png({ palette: true, colors: 16 }).toFile(tmp);
+    await sharp(Buffer.from(regionSvg(regionId)))
+      .png({ palette: true, colors: 16 })
+      .toFile(tmp);
     fs.renameSync(tmp, file);
   }
   return `/media/maps/${id}.png`;
@@ -195,5 +227,11 @@ export async function ensureMap(dataDir: string, regionId: RegionId): Promise<st
 /** Map info sent to the clients. */
 export async function mapInfo(dataDir: string, regionId: RegionId): Promise<MapInfo> {
   const pr = projection(regionId);
-  return { region: regionId, url: await ensureMap(dataDir, regionId), aspect: pr.aspect, width: pr.width, height: pr.height };
+  return {
+    region: regionId,
+    url: await ensureMap(dataDir, regionId),
+    aspect: pr.aspect,
+    width: pr.width,
+    height: pr.height,
+  };
 }

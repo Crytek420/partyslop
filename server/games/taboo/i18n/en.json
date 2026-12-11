@@ -42,7 +42,10 @@
   },
   "ach": {
     "talker": { "name": "Chatterbox", "desc": "Explained at least 5 terms in one turn." },
-    "clean": { "name": "Squeaky clean", "desc": "At least 4 terms in one turn, without skipping and without a buzzer." },
+    "clean": {
+      "name": "Squeaky clean",
+      "desc": "At least 4 terms in one turn, without skipping and without a buzzer."
+    },
     "referee": { "name": "Referee", "desc": "Buzzed three times in one game." },
     "team_win": { "name": "Team player", "desc": "Won Forbidden Words with your team." }
   },

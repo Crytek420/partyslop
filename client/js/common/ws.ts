@@ -4,7 +4,9 @@ let offset = 0;
 export const serverNow = () => Date.now() + offset;
 
 /** Updates the clock offset from a server message's `now` (for sockets not made with connect). */
-export const syncClock = (now: number | undefined) => { if (now) offset = now - Date.now(); };
+export const syncClock = (now: number | undefined) => {
+  if (now) offset = now - Date.now();
+};
 
 /**
  * Close codes that end the connection for good: 4001 profile, 4002 auth, 4003 idle, 4004 lobby
@@ -31,7 +33,10 @@ export interface Connection<Out> {
  * Auto-reconnecting websocket. `query()` returns the query string (e.g. "room=ABCDE") – asked
  * on every (re)connect. In: what the server sends, Out: what we send.
  */
-export function connect<In extends { now?: number }, Out = unknown>(onMsg: (m: In) => void, { onOpen, onClose, onFinal, query = null, path = '/ws' }: ConnectOptions = {}): Connection<Out> {
+export function connect<In extends { now?: number }, Out = unknown>(
+  onMsg: (m: In) => void,
+  { onOpen, onClose, onFinal, query = null, path = '/ws' }: ConnectOptions = {},
+): Connection<Out> {
   let ws: WebSocket;
   let retry = 0;
   let stopped = false;
@@ -39,7 +44,9 @@ export function connect<In extends { now?: number }, Out = unknown>(onMsg: (m: I
 
   function open() {
     const q = query?.();
-    ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${path}${q ? `?${q}` : ''}`);
+    ws = new WebSocket(
+      `${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}${path}${q ? `?${q}` : ''}`,
+    );
     ws.onopen = () => {
       retry = 0;
       while (queue.length) ws.send(queue.shift()!);

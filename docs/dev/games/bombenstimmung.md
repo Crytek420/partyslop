@@ -10,25 +10,25 @@ game pads. `pausable: false`, `beta: true`, `teams: { min: 2, max: 4, minPerTeam
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/blast.ts`](../../../shared/games/blast.ts) | **the world and the contract**: constants, tile codes, items and curses, layouts, `buildArena(seed, layout)`, `spiral()` (sudden death), `cross()` (the flame cross), the wire format (`ArenaTick`, rows, flags), views and events |
-| [`server/games/blast/arena.ts`](../../../server/games/blast/arena.ts) | `Arena`: the simulation of **one** arena – plain state + `step(dt, now) → ArenaEvent[]`, no timers, no I/O |
-| [`server/games/blast/index.ts`](../../../server/games/blast/index.ts) | `Blast`: one or two arenas, the tick loop, rounds, the split (ladder / shuffle / fixed, teams), grand final, scoring, views, achievements |
-| [`server/games/blast/bot.ts`](../../../server/games/blast/bot.ts) | `botPad()`: the bot – danger map + breadth-first search (used by [`botbrain.ts`](../../../server/botbrain.ts)) |
-| [`client/games/blast/sprites.ts`](../../../client/games/blast/sprites.ts) | the pixel art (16 px tiles) drawn into canvases: two themes, crates, item icons, bombs, flames, bombers with the player's face |
-| [`client/games/blast/scene.ts`](../../../client/games/blast/scene.ts) | `BlastStage`: one arena on the TV (PixiJS), players interpolated one tick behind, particles, shake |
-| [`client/games/blast/host.ts`](../../../client/games/blast/host.ts) | TV: intro, the round (one or two stages + rosters, countdown, clock, banners), the break |
-| [`client/games/blast/player.ts`](../../../client/games/blast/player.ts) | phone: the pad (`<pp-joystick>`, bomb + detonator buttons), kit HUD, ping, ⚙ pad settings, emote strip, vibration, ghost pad |
-| [`client/games/blast/fixtures.ts`](../../../client/games/blast/fixtures.ts) | TV preview: intro, small / wide / two arenas, waiting for arena B, the break |
+| File                                                                        |                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`shared/games/blast.ts`](../../../shared/games/blast.ts)                   | **the world and the contract**: constants, tile codes, items and curses, layouts, `buildArena(seed, layout)`, `spiral()` (sudden death), `cross()` (the flame cross), the wire format (`ArenaTick`, rows, flags), views and events |
+| [`server/games/blast/arena.ts`](../../../server/games/blast/arena.ts)       | `Arena`: the simulation of **one** arena – plain state + `step(dt, now) → ArenaEvent[]`, no timers, no I/O                                                                                                                         |
+| [`server/games/blast/index.ts`](../../../server/games/blast/index.ts)       | `Blast`: one or two arenas, the tick loop, rounds, the split (ladder / shuffle / fixed, teams), grand final, scoring, views, achievements                                                                                          |
+| [`server/games/blast/bot.ts`](../../../server/games/blast/bot.ts)           | `botPad()`: the bot – danger map + breadth-first search (used by [`botbrain.ts`](../../../server/botbrain.ts))                                                                                                                     |
+| [`client/games/blast/sprites.ts`](../../../client/games/blast/sprites.ts)   | the pixel art (16 px tiles) drawn into canvases: two themes, crates, item icons, bombs, flames, bombers with the player's face                                                                                                     |
+| [`client/games/blast/scene.ts`](../../../client/games/blast/scene.ts)       | `BlastStage`: one arena on the TV (PixiJS), players interpolated one tick behind, particles, shake                                                                                                                                 |
+| [`client/games/blast/host.ts`](../../../client/games/blast/host.ts)         | TV: intro, the round (one or two stages + rosters, countdown, clock, banners), the break                                                                                                                                           |
+| [`client/games/blast/player.ts`](../../../client/games/blast/player.ts)     | phone: the pad (`<pp-joystick>`, bomb + detonator buttons), kit HUD, ping, ⚙ pad settings, emote strip, vibration, ghost pad                                                                                                      |
+| [`client/games/blast/fixtures.ts`](../../../client/games/blast/fixtures.ts) | TV preview: intro, small / wide / two arenas, waiting for arena B, the break                                                                                                                                                       |
 
 ## Arenas
 
-| Layout | Size | Used for |
-|--------|------|----------|
-| `small` | 19 × 13 | one arena with ≤ 4 players |
-| `wide` | 31 × 19 | one arena with 5–8 players (fills the 16:9 TV) |
-| `square` | 19 × 19 | two arenas side by side |
+| Layout   | Size    | Used for                                       |
+| -------- | ------- | ---------------------------------------------- |
+| `small`  | 19 × 13 | one arena with ≤ 4 players                     |
+| `wide`   | 31 × 19 | one arena with 5–8 players (fills the 16:9 TV) |
+| `square` | 19 × 19 | two arenas side by side                        |
 
 Pillars on the border and on every tile with both coordinates even; crates on ~70 % of the rest
 (`buildArena`, seeded `rng` = mulberry32). The 8 spawns (corners first, then the edge middles) keep
@@ -61,7 +61,7 @@ character per tile, `48 + code`), ticks carry the changed tiles `d: [index, code
    joins the queue: a chain, counted per starting bomb). Flames burn 0.5 s. A burning crate stays
    a crate until its flame is out, then it leaves floor or an item (30 %, weighted, rolled on the
    server).
-4. **Items** – picked up by stepping on them. *Mystery* gives a random curse for 10 s (reversed,
+4. **Items** – picked up by stepping on them. _Mystery_ gives a random curse for 10 s (reversed,
    short flames, leaky = drops bombs by itself, turbo, slow).
 5. **Hits** – a player whose tile burns is out (`out()`), unless the bubble pops (then 1.5 s of
    grace). The flame's owner gets the kill (not for themselves or a teammate).
@@ -162,11 +162,11 @@ playing a round in two arenas with the ladder moving them.
 
 - A `small` layout for ≤ 4 players (the wide arena is too big for them).
 - Tiles travel as strings and diffs, not as a seed rebuilt on every client.
-- No *magnet* item: button B belongs to the detonator.
+- No _magnet_ item: button B belongs to the detonator.
 - One PixiJS application per arena instead of one shared canvas: the DOM lays them out.
 - After the first playtest: tile-by-tile movement instead of free movement with corner sliding; no
   mini map for ghosts; a bigger bomb button, pad sizes and left-handed mode; the ping meter; emotes
-  over the heads; the trophy *veteran* (10 round wins → the arm skin `arms-fusebomb`); a short
+  over the heads; the trophy _veteran_ (10 round wins → the arm skin `arms-fusebomb`); a short
   intro with the items as a table.
 
 ## Open questions

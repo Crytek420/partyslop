@@ -64,7 +64,12 @@ export type BluffPlayerView =
   | { screen: 'intro'; key: string; rounds: number; points: BluffPoints }
   | { screen: 'wait'; key: string }
   | (BluffRound & { screen: 'write'; key: string; lie: string | null; max: number })
-  | (BluffRound & { screen: 'vote'; key: string; options: { id: number; text: string; mine: boolean }[]; vote: number | null })
+  | (BluffRound & {
+      screen: 'vote';
+      key: string;
+      options: { id: number; text: string; mine: boolean }[];
+      vote: number | null;
+    })
   | {
       screen: 'reveal';
       key: string;
@@ -75,12 +80,25 @@ export type BluffPlayerView =
       fooled: string[];
       votedFor: { text: string; authors: string[] } | null;
     }
-  | { screen: 'scores'; key: string; pid?: string; score?: number; rank?: number; delta?: number; players: number };
+  | {
+      screen: 'scores';
+      key: string;
+      pid?: string;
+      score?: number;
+      rank?: number;
+      delta?: number;
+      players: number;
+    };
 
 export type BluffAudienceView =
   | { screen: 'intro'; key: string; rounds: number; points: BluffPoints }
   | (BluffRound & { screen: 'write'; key: string })
-  | (BluffRound & { screen: 'vote'; key: string; options: { id: number; text: string }[]; vote: number | null })
+  | (BluffRound & {
+      screen: 'vote';
+      key: string;
+      options: { id: number; text: string }[];
+      vote: number | null;
+    })
   | { screen: 'reveal'; key: string; truth: string; info: string }
   | { screen: 'wait'; key: string };
 

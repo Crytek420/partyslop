@@ -6,14 +6,24 @@ import { DRAW_W, DRAW_H, rasterize, type DrawOp } from '../shared/draw-core.ts';
 /** Saved pictures are scaled up (nearest neighbour – they stay crisp pixel art). */
 const SCALE = 4;
 
-const slug = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss')
-  .replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'bild';
+const slug = (s: string) =>
+  s
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/ß/g, 'ss')
+    .replace(/[^\w-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40) || 'bild';
 
 /**
  * Saves a Kritzeln drawing as PNG in `dir` (DRAWINGS_DIR, e.g. a NAS share):
  * "2026-11-29_16-05_Giraffe_von-Anna.png". Returns the file name.
  */
-export async function saveDrawing(dir: string, ops: DrawOp[], { word, artist }: { word: string; artist: string }): Promise<string> {
+export async function saveDrawing(
+  dir: string,
+  ops: DrawOp[],
+  { word, artist }: { word: string; artist: string },
+): Promise<string> {
   fs.mkdirSync(dir, { recursive: true });
   const d = new Date();
   const p2 = (n: number) => String(n).padStart(2, '0');

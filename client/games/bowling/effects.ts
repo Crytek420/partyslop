@@ -25,9 +25,19 @@ const RAINBOW = [NEON.pink, NEON.orange, NEON.yellow, NEON.green, NEON.cyan, NEO
 export type Step = (t: number) => boolean;
 
 /** Pixel text (Press Start 2P) with a hard shadow – the neon look. */
-export function pixelText(s: string, size: number, color: number, shadow: number = NEON.ink): Container {
+export function pixelText(
+  s: string,
+  size: number,
+  color: number,
+  shadow: number = NEON.ink,
+): Container {
   const c = new Container();
-  const style = { fontFamily: 'PressStart', fontSize: size, fill: shadow, align: 'center' as const };
+  const style = {
+    fontFamily: 'PressStart',
+    fontSize: size,
+    fill: shadow,
+    align: 'center' as const,
+  };
   const back = new Text({ text: s, style, resolution: 1 });
   const front = new Text({ text: s, style: { ...style, fill: color }, resolution: 1 });
   for (const tx of [back, front]) {
@@ -40,7 +50,11 @@ export function pixelText(s: string, size: number, color: number, shadow: number
 }
 
 /** One Text per letter (for waves, drips and splits). */
-function letters(s: string, size: number, color: number): { c: Container; parts: Container[]; width: number } {
+function letters(
+  s: string,
+  size: number,
+  color: number,
+): { c: Container; parts: Container[]; width: number } {
   const c = new Container();
   const step = size;
   const parts = [...s].map((ch, i) => {
@@ -54,9 +68,22 @@ function letters(s: string, size: number, color: number): { c: Container; parts:
 
 const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
-interface Particle { g: Graphics; vx: number; vy: number; life: number; spin: number }
+interface Particle {
+  g: Graphics;
+  vx: number;
+  vy: number;
+  life: number;
+  spin: number;
+}
 
-function particles(layer: Container, n: number, x: number, y: number, colors: number[], { speed = 160, size = 3, gravity = 260, pins = false } = {}) {
+function particles(
+  layer: Container,
+  n: number,
+  x: number,
+  y: number,
+  colors: number[],
+  { speed = 160, size = 3, gravity = 260, pins = false } = {},
+) {
   const ps: Particle[] = [];
   for (let i = 0; i < n; i++) {
     const g = new Graphics();
@@ -68,7 +95,13 @@ function particles(layer: Container, n: number, x: number, y: number, colors: nu
     const v = speed * (0.4 + Math.random() * 0.8);
     g.position.set(x, y);
     layer.addChild(g);
-    ps.push({ g, vx: Math.cos(a) * v, vy: Math.sin(a) * v - speed * 0.4, life: 1 + Math.random(), spin: (Math.random() - 0.5) * 12 });
+    ps.push({
+      g,
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v - speed * 0.4,
+      life: 1 + Math.random(),
+      spin: (Math.random() - 0.5) * 12,
+    });
   }
   let last = 0;
   return (t: number) => {
@@ -90,7 +123,14 @@ function rays(layer: Container, x: number, y: number, colors: number[], n = 16) 
   for (let i = 0; i < n; i++) {
     const a0 = (i / n) * Math.PI * 2;
     const a1 = a0 + Math.PI / n;
-    g.poly([0, 0, Math.cos(a0) * 400, Math.sin(a0) * 400, Math.cos(a1) * 400, Math.sin(a1) * 400]).fill({ color: colors[i % colors.length], alpha: 0.35 });
+    g.poly([
+      0,
+      0,
+      Math.cos(a0) * 400,
+      Math.sin(a0) * 400,
+      Math.cos(a1) * 400,
+      Math.sin(a1) * 400,
+    ]).fill({ color: colors[i % colors.length], alpha: 0.35 });
   }
   g.position.set(x, y);
   layer.addChild(g);
@@ -100,7 +140,8 @@ function rays(layer: Container, x: number, y: number, colors: number[], n = 16) 
 /** A pixel bowling pin (for "so close"). */
 function bigPin(scale: number): Graphics {
   const g = new Graphics();
-  const px = (x: number, y: number, w: number, h: number, c: number) => g.rect(x * scale, y * scale, w * scale, h * scale).fill(c);
+  const px = (x: number, y: number, w: number, h: number, c: number) =>
+    g.rect(x * scale, y * scale, w * scale, h * scale).fill(c);
   // outline, body, stripes, highlight
   px(-3, -16, 6, 2, NEON.ink);
   px(-2, -17, 4, 1, NEON.ink);
@@ -118,9 +159,12 @@ function bigPin(scale: number): Graphics {
 /** Turkey made of pixels. */
 function turkey(): Graphics {
   const g = new Graphics();
-  const p = (x: number, y: number, w: number, h: number, c: number) => g.rect(x * 3, y * 3, w * 3, h * 3).fill(c);
+  const p = (x: number, y: number, w: number, h: number, c: number) =>
+    g.rect(x * 3, y * 3, w * 3, h * 3).fill(c);
   // tail feathers
-  [NEON.red, NEON.orange, NEON.yellow, NEON.green, NEON.cyan].forEach((c, i) => p(-8 + i * 2, -14 + Math.abs(i - 2), 2, 8, c));
+  [NEON.red, NEON.orange, NEON.yellow, NEON.green, NEON.cyan].forEach((c, i) =>
+    p(-8 + i * 2, -14 + Math.abs(i - 2), 2, 8, c),
+  );
   p(-6, -8, 10, 8, 0x8a4b2a); // body
   p(3, -12, 4, 5, 0x8a4b2a); // neck/head
   p(6, -10, 2, 1, NEON.yellow); // beak
@@ -133,7 +177,8 @@ function turkey(): Graphics {
 
 function ham(s: number): Graphics {
   const g = new Graphics();
-  const p = (x: number, y: number, w: number, h: number, c: number) => g.rect(x * s, y * s, w * s, h * s).fill(c);
+  const p = (x: number, y: number, w: number, h: number, c: number) =>
+    g.rect(x * s, y * s, w * s, h * s).fill(c);
   p(-5, -4, 8, 8, 0xd2565a);
   p(-4, -3, 6, 6, 0xf08a8f);
   p(3, -1, 4, 2, 0xf3ead8);
@@ -182,7 +227,8 @@ export function playEffect(layer: Container, kind: BowlingEffect, label: string)
         const k = ease(t / 0.45);
         a.position.set(-60 + (cx - 28 + 60) * k, cy - 20);
         b.position.set(W + 60 - (W + 60 - cx - 28) * k, cy - 20);
-        if (t > 0.45 && !ps) ps = particles(root, 30, cx, cy - 20, [NEON.cyan, NEON.pink, NEON.white], { speed: 200 });
+        if (t > 0.45 && !ps)
+          ps = particles(root, 30, cx, cy - 20, [NEON.cyan, NEON.pink, NEON.white], { speed: 200 });
         ps?.(t - 0.45);
         txt.alpha = t > 0.45 ? 1 : 0;
         txt.scale.set(t > 0.45 ? 1 + Math.max(0, 0.6 - (t - 0.45) * 3) : 1);
@@ -246,7 +292,9 @@ export function playEffect(layer: Container, kind: BowlingEffect, label: string)
         // the "/" sweeps across, leaving a neon trail
         for (let i = 0; i < 6; i++) {
           const x = -80 + (W + 160) * Math.max(0, k - i * 0.04);
-          slash.poly([x, H, x + 18, H, x + 118, 0, x + 100, 0]).fill({ color: i ? NEON.purple : NEON.cyan, alpha: i ? 0.5 - i * 0.07 : 0.9 });
+          slash
+            .poly([x, H, x + 18, H, x + 118, 0, x + 100, 0])
+            .fill({ color: i ? NEON.purple : NEON.cyan, alpha: i ? 0.5 - i * 0.07 : 0.9 });
         }
         slash.alpha = t > 2.2 ? Math.max(0, 1 - (t - 2.2) * 2) : 1;
         txt.position.set(-100 + (cx + 100) * ease((t - 0.2) / 0.4), cy + Math.sin(t * 5) * 2);
@@ -261,7 +309,13 @@ export function playEffect(layer: Container, kind: BowlingEffect, label: string)
         const g = new Graphics().rect(-1, -3, 2, 6).fill(NEON.white);
         g.position.set(70 + i * 85, H + 10);
         root.addChild(g);
-        return { g, at: i * 0.25, boom: null as ((t: number) => void) | null, x: 70 + i * 85, top: 40 + (i % 2) * 40 };
+        return {
+          g,
+          at: i * 0.25,
+          boom: null as ((t: number) => void) | null,
+          x: 70 + i * 85,
+          top: 40 + (i % 2) * 40,
+        };
       });
       return (t) => {
         for (const r of rockets) {
@@ -270,7 +324,14 @@ export function playEffect(layer: Container, kind: BowlingEffect, label: string)
           if (lt < 0.6) r.g.y = H + 10 - (H + 10 - r.top) * ease(lt / 0.6);
           else if (!r.boom) {
             r.g.visible = false;
-            r.boom = particles(root, 28, r.x, r.top, [RAINBOW[Math.floor(Math.random() * 6)], NEON.white], { speed: 120, gravity: 60, size: 2 });
+            r.boom = particles(
+              root,
+              28,
+              r.x,
+              r.top,
+              [RAINBOW[Math.floor(Math.random() * 6)], NEON.white],
+              { speed: 120, gravity: 60, size: 2 },
+            );
           }
           r.boom?.(lt - 0.6);
         }
@@ -287,21 +348,32 @@ export function playEffect(layer: Container, kind: BowlingEffect, label: string)
       return (t) => {
         const gap = t < 0.5 ? 0 : ease((t - 0.5) / 0.8) * 70;
         left.position.set(cx - half * 15 - gap, cy + (t > 0.5 ? (t - 0.5) * 4 : 0));
-        right.position.set(cx + (label.length - half) * 15 + gap, cy - (t > 0.5 ? (t - 0.5) * 4 : 0));
+        right.position.set(
+          cx + (label.length - half) * 15 + gap,
+          cy - (t > 0.5 ? (t - 0.5) * 4 : 0),
+        );
         left.rotation = -gap / 600;
         right.rotation = gap / 600;
         crack.clear();
         if (t > 0.4) {
           const pts: number[] = [];
-          for (let y = 0; y <= H; y += 18) pts.push(cx + (y / 18) % 2 * 10 - 5, y);
-          crack.poly(pts, false).stroke({ width: 2, color: NEON.red, alpha: Math.min(1, (t - 0.4) * 4) });
+          for (let y = 0; y <= H; y += 18) pts.push(cx + ((y / 18) % 2) * 10 - 5, y);
+          crack
+            .poly(pts, false)
+            .stroke({ width: 2, color: NEON.red, alpha: Math.min(1, (t - 0.4) * 4) });
         }
         return done(t, 3);
       };
     }
     case 'gutter': {
       const cloud = new Graphics();
-      for (const [x, y, r] of [[-20, 0, 16], [0, -8, 20], [22, 0, 15], [0, 6, 16]] as const) cloud.circle(x, y, r).fill(0x5a5f7a);
+      for (const [x, y, r] of [
+        [-20, 0, 16],
+        [0, -8, 20],
+        [22, 0, 15],
+        [0, 6, 16],
+      ] as const)
+        cloud.circle(x, y, r).fill(0x5a5f7a);
       cloud.position.set(cx, 50);
       const { c, parts } = letters(label, 26, NEON.cyan);
       c.position.set(cx, cy + 10);
@@ -333,11 +405,17 @@ export function playEffect(layer: Container, kind: BowlingEffect, label: string)
       const txt = pixelText(label, 28, NEON.red, NEON.ink);
       txt.position.set(cx, cy);
       const x = new Graphics();
-      x.poly([-30, -26, -22, -26, 30, 26, 22, 26]).fill(NEON.red).poly([22, -26, 30, -26, -22, 26, -30, 26]).fill(NEON.red);
+      x.poly([-30, -26, -22, -26, 30, 26, 22, 26])
+        .fill(NEON.red)
+        .poly([22, -26, 30, -26, -22, 26, -30, 26])
+        .fill(NEON.red);
       x.position.set(cx, cy - 4);
       x.alpha = 0.5;
       const weed = new Graphics();
-      for (let i = 0; i < 10; i++) weed.circle(Math.cos(i) * 6, Math.sin(i * 1.7) * 6, 4).stroke({ width: 1, color: 0xc8a060 });
+      for (let i = 0; i < 10; i++)
+        weed
+          .circle(Math.cos(i) * 6, Math.sin(i * 1.7) * 6, 4)
+          .stroke({ width: 1, color: 0xc8a060 });
       weed.position.set(W + 20, H - 30);
       root.addChild(x, txt, weed);
       return (t) => {

@@ -5,13 +5,13 @@ Game id `whoami` · [Player docs](../../games/wer-bin-ich.md) · general module 
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/whoami.ts`](../../../shared/games/whoami.ts) | contract: `WhoAmIHostView` (`intro`, `play`, `reveal`), `WhoAmIPlayerView`, `Guess`, `Solved`, `WhoAmIPhase` |
-| [`server/games/whoami/index.ts`](../../../server/games/whoami/index.ts) | `WhoAmI`, `pointsFor`, `speedBonus` |
-| [`server/games/whoami/figures.ts`](../../../server/games/whoami/figures.ts) | figure file parser, answer matching (`answerVariants`, `matchesFigure`), name mask |
-| [`server/games/whoami/faces.ts`](../../../server/games/whoami/faces.ts) | `FaceCache`: portrait lookup and head crop, served at `/media/faces/<id>.png` |
-| [`client/games/whoami/`](../../../client/games/whoami/) | `host.ts` (question-mark avatar, hints, letter tiles), `player.ts` |
+| File                                                                        |                                                                                                              |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| [`shared/games/whoami.ts`](../../../shared/games/whoami.ts)                 | contract: `WhoAmIHostView` (`intro`, `play`, `reveal`), `WhoAmIPlayerView`, `Guess`, `Solved`, `WhoAmIPhase` |
+| [`server/games/whoami/index.ts`](../../../server/games/whoami/index.ts)     | `WhoAmI`, `pointsFor`, `speedBonus`                                                                          |
+| [`server/games/whoami/figures.ts`](../../../server/games/whoami/figures.ts) | figure file parser, answer matching (`answerVariants`, `matchesFigure`), name mask                           |
+| [`server/games/whoami/faces.ts`](../../../server/games/whoami/faces.ts)     | `FaceCache`: portrait lookup and head crop, served at `/media/faces/<id>.png`                                |
+| [`client/games/whoami/`](../../../client/games/whoami/)                     | `host.ts` (question-mark avatar, hints, letter tiles), `player.ts`                                           |
 
 ## Flow (`WhoAmIPhase`)
 

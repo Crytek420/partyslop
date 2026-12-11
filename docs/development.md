@@ -9,11 +9,11 @@ dependencies: `typescript`, `@types/node`, `@types/ws`.
 
 ### Prerequisites
 
-| | |
-|-|-|
-| **Node.js ≥ 24** (with npm) | required – the server relies on Node's TypeScript type stripping |
+|                                            |                                                                                                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Node.js ≥ 24** (with npm)                | required – the server relies on Node's TypeScript type stripping                                                                             |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | optional, for [Song Quiz](games/song-quiz.md) downloads (on the `PATH`, or `YTDLP_PATH=/path/to/yt-dlp`); without it use `MUSIC_MODE=stream` |
-| Chrome / Chromium | optional, for debugging the browser code from VS Code |
+| Chrome / Chromium                          | optional, for debugging the browser code from VS Code                                                                                        |
 
 ### Start
 
@@ -44,16 +44,16 @@ For a production-like run without the watchers: `npm run build && npm start`.
 Outside Docker the server uses folders in the repository instead of the container mounts – the
 [`mounts/`](../mounts/) examples work out of the box:
 
-| Container mount | Local default | Variable |
-|-----------------|---------------|----------|
-| `/data` | `data/` | `DATA_DIR` |
-| `/questions` | `mounts/questions/` | `QUESTIONS_DIR` |
-| `/emotes` | `mounts/emotes/` | `EMOTES_DIR` |
-| `/music` | `mounts/music/` | `MUSIC_DIR` |
-| `/drawings` | `mounts/drawings/` | `DRAWINGS_DIR` |
-| `/songs` | `mounts/songs/` | `SONGS_DIR` |
-| `/figures` | `mounts/figures/` | `FIGURES_DIR` |
-| `/content` | `mounts/content/` | `CONTENT_DIR` |
+| Container mount               | Local default                       | Variable        |
+| ----------------------------- | ----------------------------------- | --------------- |
+| `/data`                       | `data/`                             | `DATA_DIR`      |
+| `/questions`                  | `mounts/questions/`                 | `QUESTIONS_DIR` |
+| `/emotes`                     | `mounts/emotes/`                    | `EMOTES_DIR`    |
+| `/music`                      | `mounts/music/`                     | `MUSIC_DIR`     |
+| `/drawings`                   | `mounts/drawings/`                  | `DRAWINGS_DIR`  |
+| `/songs`                      | `mounts/songs/`                     | `SONGS_DIR`     |
+| `/figures`                    | `mounts/figures/`                   | `FIGURES_DIR`   |
+| `/content`                    | `mounts/content/`                   | `CONTENT_DIR`   |
 | `/config/youtube-cookies.txt` | `mounts/config/youtube-cookies.txt` | `YTDLP_COOKIES` |
 
 Paths are relative to the working directory (start the server from the repository root).
@@ -217,9 +217,9 @@ translate 1:1 what only makes sense in Germany), and run the check.
 on every push/PR and publishes a multi-arch image (amd64 + arm64, so it runs on a Raspberry Pi/NAS)
 to GHCR:
 
-| Trigger | Tags | Channel |
-|---------|------|---------|
-| every commit to `main` | `:beta`, `:sha-<commit>` | `RELEASE_CHANNEL=beta`: beta games included |
+| Trigger                    | Tags                                                       | Channel                                     |
+| -------------------------- | ---------------------------------------------------------- | ------------------------------------------- |
+| every commit to `main`     | `:beta`, `:sha-<commit>`                                   | `RELEASE_CHANNEL=beta`: beta games included |
 | a release (release-please) | `:latest`, `:<version>` (e.g. `0.1.0`), `:<major>.<minor>` | `RELEASE_CHANNEL=stable`: beta games hidden |
 
 `:latest` only ever moves with a release.
@@ -249,7 +249,7 @@ chore(deps): bump sharp
 - `feat` → minor version, `fix` / `perf` → patch, `feat!:` or a `BREAKING CHANGE:` footer →
   breaking (minor while below 1.0). Only `feat`, `fix`, `perf` and `revert` show up in the
   changelog; `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `style` don't trigger a release.
-- PRs are squash-merged, so the **PR title** is what counts: the *PR title* workflow checks it.
+- PRs are squash-merged, so the **PR title** is what counts: the _PR title_ workflow checks it.
   Commits pushed straight to `main` need the format too – nothing enforces it there.
 
 [release-please](https://github.com/googleapis/release-please) (config:
@@ -270,7 +270,7 @@ A test fails when the committed SVG is stale (e.g. after adding a game).
 
 GitHub's social preview only accepts PNG/JPG, so the script also renders
 [`docs/partyslop.png`](partyslop.png) with headless Chromium; upload it under
-*Settings → General → Social preview*:
+_Settings → General → Social preview_:
 
 ```bash
 node scripts/social-preview.ts            # SVG + PNG (set CHROMIUM=… if it isn't on PATH)

@@ -6,7 +6,10 @@ import { createAttention, HURRY_BUZZ, TURN_BUZZ } from '../client/js/common/atte
 function setup(t: import('node:test').TestContext) {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1_000_000 });
   const buzzes: (number | number[])[] = [];
-  const a = createAttention((p) => buzzes.push(p), () => Date.now());
+  const a = createAttention(
+    (p) => buzzes.push(p),
+    () => Date.now(),
+  );
   const tick = (ms: number) => t.mock.timers.tick(ms);
   return { a, buzzes, tick, now: () => Date.now() };
 }

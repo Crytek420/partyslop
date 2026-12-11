@@ -32,7 +32,17 @@ const KEEP_DAYS = 60;
 const RECENT = 25;
 
 export const emptyCounters = (): ModUsageCounters => ({
-  comments: 0, said: 0, calls: 0, inTokens: 0, outTokens: 0, images: 0, ttsCalls: 0, ttsChars: 0, errors: 0, spoilers: 0, costUsd: 0,
+  comments: 0,
+  said: 0,
+  calls: 0,
+  inTokens: 0,
+  outTokens: 0,
+  images: 0,
+  ttsCalls: 0,
+  ttsChars: 0,
+  errors: 0,
+  spoilers: 0,
+  costUsd: 0,
 });
 
 /** Stored in db.json (`moderatorUsage`). */
@@ -69,7 +79,8 @@ export interface UsageRecord {
   ttsChars: number;
 }
 
-const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const localDay = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export class ModeratorUsage {
   cfg: Config['moderator'];
@@ -86,7 +97,12 @@ export class ModeratorUsage {
     const now = new Date();
     const hour = Math.floor(now.getTime() / 3_600_000);
     const day = localDay(now);
-    const u = (this.store.data.moderatorUsage ??= { hour, hourCount: 0, day, dayCount: 0 }) as StoredUsage;
+    const u = (this.store.data.moderatorUsage ??= {
+      hour,
+      hourCount: 0,
+      day,
+      dayCount: 0,
+    }) as StoredUsage;
     if (u.hour !== hour) Object.assign(u, { hour, hourCount: 0 });
     if (u.day !== day) Object.assign(u, { day, dayCount: 0 });
     return u;
@@ -94,7 +110,10 @@ export class ModeratorUsage {
 
   get limited(): boolean {
     const u = this.data();
-    return (this.cfg.maxPerHour > 0 && u.hourCount >= this.cfg.maxPerHour) || (this.cfg.maxPerDay > 0 && u.dayCount >= this.cfg.maxPerDay);
+    return (
+      (this.cfg.maxPerHour > 0 && u.hourCount >= this.cfg.maxPerHour) ||
+      (this.cfg.maxPerDay > 0 && u.dayCount >= this.cfg.maxPerDay)
+    );
   }
 
   /** Counts one comment against the limit; false if it is reached. */
@@ -150,10 +169,25 @@ export class ModeratorUsage {
     if (r.vip) add(((u.vips ??= {})[r.vip] ??= emptyCounters()));
     this.store.save();
     if (r.error) this.lastError = { at: Date.now(), message: r.error };
-    this.recent = [{
-      at: Date.now(), lobby: r.lobby, vip: r.vipName ?? null, game: r.game, kind: r.kind, outcome: r.outcome,
-      text: r.text, error: r.error, ms: r.ms, inTokens: r.inTokens, outTokens: r.outTokens, image: r.image, audio: r.ttsChars > 0, costUsd,
-    }, ...this.recent].slice(0, RECENT);
+    this.recent = [
+      {
+        at: Date.now(),
+        lobby: r.lobby,
+        vip: r.vipName ?? null,
+        game: r.game,
+        kind: r.kind,
+        outcome: r.outcome,
+        text: r.text,
+        error: r.error,
+        ms: r.ms,
+        inTokens: r.inTokens,
+        outTokens: r.outTokens,
+        image: r.image,
+        audio: r.ttsChars > 0,
+        costUsd,
+      },
+      ...this.recent,
+    ].slice(0, RECENT);
   }
 
   /** Sum of the counters of the last `n` days (including today). */

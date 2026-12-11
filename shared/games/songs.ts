@@ -107,7 +107,14 @@ interface SongAnswer extends SongPlayerBase {
 
 export type SongPlayerView =
   | { screen: 'wait'; key: string }
-  | { screen: 'intro'; key: string; mode: SongMode; target: number; timeline: SongCard[]; tokens: number }
+  | {
+      screen: 'intro';
+      key: string;
+      mode: SongMode;
+      target: number;
+      timeline: SongCard[];
+      tokens: number;
+    }
   | (SongAnswer & { screen: 'place' })
   | (SongAnswer & { screen: 'year' })
   | (SongPlayerBase & { screen: 'reveal'; key: string; song: SongCard; result: SongResult | null });

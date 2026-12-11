@@ -29,7 +29,10 @@ export function hurryLead(total: number): number {
   return total >= 45_000 ? 10_000 : 5_000;
 }
 
-export function createAttention(vibrate: (p: number | number[]) => void, now: () => number): AttentionController {
+export function createAttention(
+  vibrate: (p: number | number[]) => void,
+  now: () => number,
+): AttentionController {
   let key: string | null = null;
   /** something is pending (cleared: the key is kept, so setting it again doesn't buzz twice) */
   let active = false;
@@ -51,12 +54,15 @@ export function createAttention(vibrate: (p: number | number[]) => void, now: ()
     const left = endsAt - now();
     // too little time from the start: the turn buzz (or the screen itself) says enough
     if (endsAt - since <= lead + 1000 || left <= 0) return;
-    timer = setTimeout(() => {
-      timer = null;
-      if (hurried || !active) return;
-      hurried = true;
-      vibrate(HURRY_BUZZ);
-    }, Math.max(0, left - lead));
+    timer = setTimeout(
+      () => {
+        timer = null;
+        if (hurried || !active) return;
+        hurried = true;
+        vibrate(HURRY_BUZZ);
+      },
+      Math.max(0, left - lead),
+    );
   };
 
   return {

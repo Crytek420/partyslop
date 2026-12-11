@@ -23,13 +23,24 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 export const SVG_FILE = path.join(ROOT, 'docs/partyslop.svg');
 const PNG_FILE = path.join(ROOT, 'docs/partyslop.png');
 
-const W = 1280, H = 640;
+const W = 1280,
+  H = 640;
 
 /** The colours of public/css/pixel.css. */
 const C = {
-  bg: '#1a1033', line: '#0d0820', panel: '#2e2157', text: '#f4f0ff', muted: '#a99cd6',
-  yellow: '#ffd23f', pink: '#ff4f9a', cyan: '#3ee0d0', orange: '#ff9a3c', green: '#6fdc4a',
-  purple: '#b36bff', red: '#ff4057', blue: '#4a8cff',
+  bg: '#1a1033',
+  line: '#0d0820',
+  panel: '#2e2157',
+  text: '#f4f0ff',
+  muted: '#a99cd6',
+  yellow: '#ffd23f',
+  pink: '#ff4f9a',
+  cyan: '#3ee0d0',
+  orange: '#ff9a3c',
+  green: '#6fdc4a',
+  purple: '#b36bff',
+  red: '#ff4057',
+  blue: '#4a8cff',
 };
 const ACCENTS = ['cyan', 'yellow', 'pink', 'orange', 'green', 'purple', 'red', 'blue'] as const;
 type Accent = (typeof ACCENTS)[number];
@@ -53,7 +64,10 @@ const TILES: { icon: string; title: string; sub: string; accent: Accent }[] = [
 const TAGLINE_HL = 'phones are the controllers';
 
 // Grid: 4 tiles of 278×92 with 18px gaps, centred → x = 59 + col × 296, y = 300 + row × 108.
-const TILE_X0 = 59, TILE_Y0 = 300, TILE_DX = 296, TILE_DY = 108;
+const TILE_X0 = 59,
+  TILE_Y0 = 300,
+  TILE_DX = 296,
+  TILE_DY = 108;
 
 // Wordmark: like .logo/.wordmark in pixel.css – PressStart (every glyph 1em wide) with
 // letter-spacing .05em, text-shadow 4px pink + 8px line, the 16×16 favicon TV between the words.
@@ -69,7 +83,9 @@ const BASELINE = 196;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function fontFace(family: string, pkg: string, file: string): string {
-  const b64 = fs.readFileSync(path.join(ROOT, 'node_modules/@fontsource', pkg, 'files', file)).toString('base64');
+  const b64 = fs
+    .readFileSync(path.join(ROOT, 'node_modules/@fontsource', pkg, 'files', file))
+    .toString('base64');
   return `    @font-face { font-family: '${family}'; src: url(data:font/woff2;base64,${b64}) format('woff2'); }`;
 }
 
@@ -79,13 +95,14 @@ function wordmark(): string {
   const tvX = x0 + wordW('PARTY') + GAP;
   const slopX = tvX + TV + GAP;
   // vertically: the TV's middle a bit above the letters' middle (margin-top: -.25em in pixel.css)
-  const capTop = BASELINE - FONT * 7 / 8;
-  const tvY = Math.round(capTop + (FONT * 7 / 8) / 2 - TV / 2 - FONT * 0.12);
-  const word = (s: string, x: number) => [
-    `    <text class="wm wm-line" x="${x + 8}" y="${BASELINE + 8}">${s}</text>`,
-    `    <text class="wm wm-pink" x="${x + 4}" y="${BASELINE + 4}">${s}</text>`,
-    `    <text class="wm" x="${x}" y="${BASELINE}">${s}</text>`,
-  ].join('\n');
+  const capTop = BASELINE - (FONT * 7) / 8;
+  const tvY = Math.round(capTop + (FONT * 7) / 8 / 2 - TV / 2 - FONT * 0.12);
+  const word = (s: string, x: number) =>
+    [
+      `    <text class="wm wm-line" x="${x + 8}" y="${BASELINE + 8}">${s}</text>`,
+      `    <text class="wm wm-pink" x="${x + 4}" y="${BASELINE + 4}">${s}</text>`,
+      `    <text class="wm" x="${x}" y="${BASELINE}">${s}</text>`,
+    ].join('\n');
   return [
     `  <g id="wordmark" role="img" aria-label="PARTYSLOP">`,
     word('PARTY', x0),
@@ -96,7 +113,8 @@ function wordmark(): string {
 }
 
 function tile(t: (typeof TILES)[number], i: number): string {
-  const x = TILE_X0 + (i % 4) * TILE_DX, y = TILE_Y0 + Math.floor(i / 4) * TILE_DY;
+  const x = TILE_X0 + (i % 4) * TILE_DX,
+    y = TILE_Y0 + Math.floor(i / 4) * TILE_DY;
   return [
     `    <g class="tile" transform="translate(${x} ${y})"> <!-- ${esc(t.title)} -->`,
     `      <use href="#tile-frame" class="accent-${t.accent}"/>`,
@@ -181,12 +199,31 @@ if (import.meta.main) {
     fs.writeFileSync(SVG_FILE, svg);
     console.log(`wrote ${rel(SVG_FILE)}`);
     if (!process.argv.includes('--no-png')) {
-      const bin = process.env.CHROMIUM ?? ['chromium', 'chromium-browser', 'google-chrome'].find((b) => {
-        try { execFileSync('which', [b], { stdio: 'ignore' }); return true; } catch { return false; }
-      });
-      if (!bin) { console.error('no chromium found (set CHROMIUM=…, or pass --no-png)'); process.exit(1); }
-      execFileSync(bin, ['--headless', '--hide-scrollbars', `--window-size=${W},${H}`,
-        `--screenshot=${PNG_FILE}`, `file://${SVG_FILE}`], { stdio: 'ignore' });
+      const bin =
+        process.env.CHROMIUM ??
+        ['chromium', 'chromium-browser', 'google-chrome'].find((b) => {
+          try {
+            execFileSync('which', [b], { stdio: 'ignore' });
+            return true;
+          } catch {
+            return false;
+          }
+        });
+      if (!bin) {
+        console.error('no chromium found (set CHROMIUM=…, or pass --no-png)');
+        process.exit(1);
+      }
+      execFileSync(
+        bin,
+        [
+          '--headless',
+          '--hide-scrollbars',
+          `--window-size=${W},${H}`,
+          `--screenshot=${PNG_FILE}`,
+          `file://${SVG_FILE}`,
+        ],
+        { stdio: 'ignore' },
+      );
       console.log(`wrote ${rel(PNG_FILE)} – upload it under Settings → General → Social preview`);
     }
   }

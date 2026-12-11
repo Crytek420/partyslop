@@ -16,7 +16,15 @@ const SIZE = 14;
 const PER_POINT = 10;
 
 type Kind = 'normal' | 'moving' | 'crumble';
-type Platform = { x: number; y: number; kind: Kind; vx: number; spring: boolean; broken: boolean; vy: number };
+type Platform = {
+  x: number;
+  y: number;
+  kind: Kind;
+  vx: number;
+  spring: boolean;
+  broken: boolean;
+  vy: number;
+};
 
 export function jump(hooks: ArcadeHooks): MiniGame {
   let state: 'ready' | 'play' | 'over' = 'ready';
@@ -33,7 +41,11 @@ export function jump(hooks: ArcadeHooks): MiniGame {
   let face = 1;
   let platforms: Platform[] = [];
   const held = new Map<number | string, number>();
-  const stars = Array.from({ length: 40 }, () => ({ x: rand(0, W), y: rand(0, H), d: rand(0.1, 0.5) }));
+  const stars = Array.from({ length: 40 }, () => ({
+    x: rand(0, W),
+    y: rand(0, H),
+    d: rand(0.1, 0.5),
+  }));
 
   function reset() {
     platforms = [];
@@ -50,7 +62,15 @@ export function jump(hooks: ArcadeHooks): MiniGame {
   }
 
   function platform(x: number, y: number, kind: Kind, spring = false): Platform {
-    return { x, y, kind, vx: kind === 'moving' ? rand(30, 60) * (Math.random() < 0.5 ? -1 : 1) : 0, spring, broken: false, vy: 0 };
+    return {
+      x,
+      y,
+      kind,
+      vx: kind === 'moving' ? rand(30, 60) * (Math.random() < 0.5 ? -1 : 1) : 0,
+      spring,
+      broken: false,
+      vy: 0,
+    };
   }
 
   /** 0 at the start, 1 from 1.000 points */
@@ -65,7 +85,8 @@ export function jump(hooks: ArcadeHooks): MiniGame {
       const kind: Kind = score > 40 && Math.random() < 0.08 + 0.4 * d ? 'moving' : 'normal';
       platforms.push(platform(rand(0, W - PW), y, kind, Math.random() < 0.05));
       // crumbling decoys in between
-      if (score > 60 && Math.random() < 0.12 + 0.3 * d) platforms.push(platform(rand(0, W - PW), y + gap / 2, 'crumble'));
+      if (score > 60 && Math.random() < 0.12 + 0.3 * d)
+        platforms.push(platform(rand(0, W - PW), y + gap / 2, 'crumble'));
       topY = y;
     }
     platforms = platforms.filter((p) => p.y < camY + H + 40);
@@ -159,7 +180,12 @@ export function jump(hooks: ArcadeHooks): MiniGame {
         const x = Math.round(p.x);
         const y = Math.round(p.y - camY);
         if (y < -10 || y > H + 10) continue;
-        const [top, side] = p.kind === 'moving' ? ['#4a8cff', '#2a4f9a'] : p.kind === 'crumble' ? ['#a0703f', '#6a4422'] : ['#6fdc4a', '#2f8a2a'];
+        const [top, side] =
+          p.kind === 'moving'
+            ? ['#4a8cff', '#2a4f9a']
+            : p.kind === 'crumble'
+              ? ['#a0703f', '#6a4422']
+              : ['#6fdc4a', '#2f8a2a'];
         ctx.fillStyle = side;
         ctx.fillRect(x, y, PW, PH);
         ctx.fillStyle = top;
@@ -220,7 +246,8 @@ export function jump(hooks: ArcadeHooks): MiniGame {
       held.delete(id);
     },
     key(key, down) {
-      const dir = key === 'ArrowLeft' || key === 'a' ? -1 : key === 'ArrowRight' || key === 'd' ? 1 : 0;
+      const dir =
+        key === 'ArrowLeft' || key === 'a' ? -1 : key === 'ArrowRight' || key === 'd' ? 1 : 0;
       if (!dir) return;
       if (down) {
         if (state === 'ready') state = 'play';

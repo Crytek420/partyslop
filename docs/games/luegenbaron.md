@@ -2,9 +2,9 @@
 
 > An obscure question with a surprising true answer – lie so well that everybody believes you.
 
-| Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 2–12 | – | votes along | ✔ |
+| Players | Teams | Audience    | Pause |
+| ------- | ----- | ----------- | ----- |
+| 2–12    | –     | votes along | ✔    |
 
 ## How to play
 
@@ -19,21 +19,21 @@
 
 ## Scoring
 
-| | Points |
-|-|--------|
-| Found the truth | +3 |
-| Per player who fell for your lie | +2 |
-| Last round (*Letzte Runde doppelt*, games with 3+ rounds) | everything × 2 |
+|                                                           | Points         |
+| --------------------------------------------------------- | -------------- |
+| Found the truth                                           | +3             |
+| Per player who fell for your lie                          | +2             |
+| Last round (_Letzte Runde doppelt_, games with 3+ rounds) | everything × 2 |
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Runden | 6 | 1–20 |
-| Zeit zum Lügen | 60 s | 20–180 s |
-| Zeit zum Abstimmen | 30 s | 10–90 s |
-| Letzte Runde doppelt | on | |
-| Fragenkategorien | all | built-in and own sets |
+| Setting              | Default | Range                 |
+| -------------------- | ------- | --------------------- |
+| Runden               | 6       | 1–20                  |
+| Zeit zum Lügen       | 60 s    | 20–180 s              |
+| Zeit zum Abstimmen   | 30 s    | 10–90 s               |
+| Letzte Runde doppelt | on      |                       |
+| Fragenkategorien     | all     | built-in and own sets |
 
 ## Own questions (`/content/luegenbaron/`)
 

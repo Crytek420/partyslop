@@ -5,13 +5,13 @@ Game id `quiz` · [Player docs](../../games/schaetzomat.md) · general module co
 
 ## Files
 
-| File | |
-|------|-|
-| [`shared/games/quiz.ts`](../../../shared/games/quiz.ts) | contract: `QuizHostView`, `QuizPlayerView`, `QuizGuess`, `QuizPoints` – also used by Preisfieber |
-| [`server/games/quiz/index.ts`](../../../server/games/quiz/index.ts) | the `Quiz` class, `scoreRound`, `scorePrice`, the `QuizVariant` hook |
-| [`server/games/quiz/questions.ts`](../../../server/games/quiz/questions.ts) | question file parser, `parseNumber`, `isYearQuestion`, `pickQuestions` |
-| [`client/games/quiz/`](../../../client/games/quiz/) | `host.ts` (TV), `player.ts` (keypad) |
-| [`public/games/quiz/quiz.css`](../../../public/games/quiz/quiz.css) | styles (Preisfieber reuses them) |
+| File                                                                        |                                                                                                  |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| [`shared/games/quiz.ts`](../../../shared/games/quiz.ts)                     | contract: `QuizHostView`, `QuizPlayerView`, `QuizGuess`, `QuizPoints` – also used by Preisfieber |
+| [`server/games/quiz/index.ts`](../../../server/games/quiz/index.ts)         | the `Quiz` class, `scoreRound`, `scorePrice`, the `QuizVariant` hook                             |
+| [`server/games/quiz/questions.ts`](../../../server/games/quiz/questions.ts) | question file parser, `parseNumber`, `isYearQuestion`, `pickQuestions`                           |
+| [`client/games/quiz/`](../../../client/games/quiz/)                         | `host.ts` (TV), `player.ts` (keypad)                                                             |
+| [`public/games/quiz/quiz.css`](../../../public/games/quiz/quiz.css)         | styles (Preisfieber reuses them)                                                                 |
 
 ## Flow
 
@@ -25,13 +25,13 @@ start → intro (14 s) → question ─(answerTime or all answered)→ reveal �
                                                 last round → finish → podium
 ```
 
-| Screen | TV | Phone |
-|--------|----|-------|
-| `intro` | rules, points table | rules |
-| `question` | question, timer, who answered | keypad (`submitted`, current `value`) |
-| `wait` | – | late joiners until the next question |
-| `reveal` | all guesses, answer, fun fact | own guess and points |
-| `scores` | standings with the delta of the round | own rank |
+| Screen     | TV                                    | Phone                                 |
+| ---------- | ------------------------------------- | ------------------------------------- |
+| `intro`    | rules, points table                   | rules                                 |
+| `question` | question, timer, who answered         | keypad (`submitted`, current `value`) |
+| `wait`     | –                                     | late joiners until the next question  |
+| `reveal`   | all guesses, answer, fun fact         | own guess and points                  |
+| `scores`   | standings with the delta of the round | own rank                              |
 
 A phone sends `{ a: 'answer', value }` once (the keypad formats it; the server only accepts a
 finite number and ignores a second answer). When every online player answered, the reveal follows
@@ -40,8 +40,8 @@ after a short moment.
 ## Rules in code
 
 - `scoreRound(correct, answers)` sorts by distance (ties by time), assigns places over the
-  *distinct* distances (so ties share a place) and gives `POINTS = { closest: 3, second: 1,
-  exactBonus: 2 }`. It also marks `wayOff` (factor 10 off) and `closeCall` (within 1 %) for
+  _distinct_ distances (so ties share a place) and gives `POINTS = { closest: 3, second: 1,
+exactBonus: 2 }`. It also marks `wayOff` (factor 10 off) and `closeCall` (within 1 %) for
   achievements.
 - `parseNumber` (content files) implements the German number rules: a comma is always
   decimal, dots followed by groups of exactly three digits are thousands separators.

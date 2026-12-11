@@ -1,4 +1,11 @@
-import { buildCard, cardPlayers, rosterKey, ROSTER_FILE, type LobbySnapshot, type Translate } from './card.ts';
+import {
+  buildCard,
+  cardPlayers,
+  rosterKey,
+  ROSTER_FILE,
+  type LobbySnapshot,
+  type Translate,
+} from './card.ts';
 import { renderRoster } from './roster.ts';
 import type { DiscordChannel, DiscordState, LobbyEvent } from '../types.ts';
 import type { SnapPlayer } from './card.ts';
@@ -102,7 +109,9 @@ export class LobbyPoster {
     this.graceUntil = Date.now() + this.graceMs;
     if (this.graceTimer) clearTimeout(this.graceTimer);
     if (this.leftover.size) {
-      this.graceTimer = setTimeout(() => { for (const c of this.leftover) this.schedule(c); }, this.graceMs + 10);
+      this.graceTimer = setTimeout(() => {
+        for (const c of this.leftover) this.schedule(c);
+      }, this.graceMs + 10);
       this.graceTimer.unref?.();
     }
     for (const code of open) this.schedule(code);
@@ -154,7 +163,8 @@ export class LobbyPoster {
     if (!this.state.channels[channelId]) return false;
     delete this.state.channels[channelId];
     this.save();
-    for (const [code, msgs] of Object.entries(this.state.messages)) if (msgs[channelId]) this.schedule(code);
+    for (const [code, msgs] of Object.entries(this.state.messages))
+      if (msgs[channelId]) this.schedule(code);
     return true;
   }
 
@@ -189,7 +199,9 @@ export class LobbyPoster {
       .then(() => this.sync(code))
       .catch((e) => this.log(`Lobby ${code}:`, (e as Error)?.message || e));
     this.running.set(code, chain);
-    void chain.finally(() => { if (this.running.get(code) === chain) this.running.delete(code); });
+    void chain.finally(() => {
+      if (this.running.get(code) === chain) this.running.delete(code);
+    });
     return chain;
   }
 
@@ -222,7 +234,8 @@ export class LobbyPoster {
       try {
         await tr.remove(ch, id);
       } catch (e) {
-        if (errCode(e) !== UNKNOWN_MESSAGE && !GONE_CHANNEL.has(errCode(e))) this.log(`Löschen in Kanal ${ch}:`, (e as Error)?.message || e);
+        if (errCode(e) !== UNKNOWN_MESSAGE && !GONE_CHANNEL.has(errCode(e)))
+          this.log(`Löschen in Kanal ${ch}:`, (e as Error)?.message || e);
       }
       delete msgs[ch];
       this.applied.delete(`${code}:${ch}`);
@@ -265,7 +278,9 @@ export class LobbyPoster {
         } catch (e) {
           if (GONE_CHANNEL.has(errCode(e))) {
             // deleted channel or the bot lost its rights there: stop posting
-            this.log(`Kanal ${this.state.channels[ch]?.channelName ?? ch} nicht mehr erreichbar (${errCode(e)}) – abgemeldet`);
+            this.log(
+              `Kanal ${this.state.channels[ch]?.channelName ?? ch} nicht mehr erreichbar (${errCode(e)}) – abgemeldet`,
+            );
             delete this.state.channels[ch];
             delete msgs[ch];
             this.applied.delete(key);

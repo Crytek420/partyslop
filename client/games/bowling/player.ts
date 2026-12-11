@@ -1,10 +1,41 @@
 import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro, timerBar } from '/js/common/ui.js';
-import { axisOrder, motionState, motionStream, onMotionChange, probeMotion, requestMotion, setAxisOrder } from '/js/common/motion.js';
-import { ThrowSession, detectAxisOrder, replayThrow, timingClass, FOLLOW_MS, type AxisOrder, type ImuSample, type RawSample, type SwingThrow } from '/shared/bowling-swing.js';
-import { PINS, POS_MAX, POS_STEP, RECORDING_MAX_SAMPLES, clampPos, type TrainingLabel, type TrainingRecording } from '/shared/games/bowling.js';
+import {
+  axisOrder,
+  motionState,
+  motionStream,
+  onMotionChange,
+  probeMotion,
+  requestMotion,
+  setAxisOrder,
+} from '/js/common/motion.js';
+import {
+  ThrowSession,
+  detectAxisOrder,
+  replayThrow,
+  timingClass,
+  FOLLOW_MS,
+  type AxisOrder,
+  type ImuSample,
+  type RawSample,
+  type SwingThrow,
+} from '/shared/bowling-swing.js';
+import {
+  PINS,
+  POS_MAX,
+  POS_STEP,
+  RECORDING_MAX_SAMPLES,
+  clampPos,
+  type TrainingLabel,
+  type TrainingRecording,
+} from '/shared/games/bowling.js';
 import type { PlayerApi } from '/js/common/api.js';
-import type { BowlingCard, BowlingMsg, BowlingPlayerView, BowlingTypes } from '/shared/games/bowling.js';
+import type {
+  BowlingCard,
+  BowlingMsg,
+  BowlingPlayerView,
+  BowlingTypes,
+} from '/shared/games/bowling.js';
 
 type Api = PlayerApi<BowlingTypes>;
 type View = BowlingPlayerView;
@@ -20,7 +51,10 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, _d: V<'intro'>, api: Api) {
   const { t } = api;
-  playerIntro(root, api, { game: 'bowling', rules: [1, 2, 3, 4, 5, 6].map((n) => t(`bowling.intro.rule${n}`)) });
+  playerIntro(root, api, {
+    game: 'bowling',
+    rules: [1, 2, 3, 4, 5, 6].map((n) => t(`bowling.intro.rule${n}`)),
+  });
   const hint = sensorHint(api);
   if (hint) root.querySelector('.p-center')?.append(hint);
   return {};
@@ -30,33 +64,59 @@ function intro(root: HTMLElement, _d: V<'intro'>, api: Api) {
 function sensorHint(api: Api, onChange?: () => void): HTMLElement | null {
   const s = motionState();
   if (s === 'ok' || s === 'unknown') return null;
-  return h('div.panel.bw-sensor',
+  return h(
+    'div.panel.bw-sensor',
     h('div', api.t(`bowling.player.sensors.${s}`)),
-    s === 'ask' ? h('button.btn.yellow', {
-      onclick: async () => {
-        api.vibrate(10);
-        await requestMotion();
-        onChange?.();
-      },
-    }, api.t('bowling.player.sensors.allow')) : null);
+    s === 'ask'
+      ? h(
+          'button.btn.yellow',
+          {
+            onclick: async () => {
+              api.vibrate(10);
+              await requestMotion();
+              onChange?.();
+            },
+          },
+          api.t('bowling.player.sensors.allow'),
+        )
+      : null,
+  );
 }
 
 /** The pin triangle (seen from the bowler: head pin at the bottom). */
 function pinsEl(standing: boolean[]): HTMLElement {
-  const rows = [3, 2, 1, 0].map((r) => h('div.bw-pinrow', PINS.map((p, i) => [p, i] as const)
-    .filter(([, i]) => (r === 0 ? i === 0 : r === 1 ? i >= 1 && i <= 2 : r === 2 ? i >= 3 && i <= 5 : i >= 6))
-    .map(([, i]) => h(`span.bw-pin${standing[i] ? '' : '.down'}`))));
+  const rows = [3, 2, 1, 0].map((r) =>
+    h(
+      'div.bw-pinrow',
+      PINS.map((p, i) => [p, i] as const)
+        .filter(([, i]) =>
+          r === 0 ? i === 0 : r === 1 ? i >= 1 && i <= 2 : r === 2 ? i >= 3 && i <= 5 : i >= 6,
+        )
+        .map(([, i]) => h(`span.bw-pin${standing[i] ? '' : '.down'}`)),
+    ),
+  );
   return h('div.bw-pins', rows);
 }
 
 /** One line of the score card. */
 function cardEl(api: Api, card: BowlingCard, frames: number, current = -1): HTMLElement {
-  return h('div.bw-card',
-    card.frames.map((f, i) => h(`div.bw-f${i === current ? '.cur' : ''}`,
-      h('div.bw-marks', f.marks.map((m) => h('span', m))),
-      h('div.bw-tot', f.total === null ? '' : String(f.total)))),
-    Array.from({ length: Math.max(0, frames - card.frames.length) }, () => h('div.bw-f', h('div.bw-marks'), h('div.bw-tot'))),
-    h('div.bw-sum', String(card.total)));
+  return h(
+    'div.bw-card',
+    card.frames.map((f, i) =>
+      h(
+        `div.bw-f${i === current ? '.cur' : ''}`,
+        h(
+          'div.bw-marks',
+          f.marks.map((m) => h('span', m)),
+        ),
+        h('div.bw-tot', f.total === null ? '' : String(f.total)),
+      ),
+    ),
+    Array.from({ length: Math.max(0, frames - card.frames.length) }, () =>
+      h('div.bw-f', h('div.bw-marks'), h('div.bw-tot')),
+    ),
+    h('div.bw-sum', String(card.total)),
+  );
 }
 
 function wait(root: HTMLElement, d: V<'wait'>, api: Api) {
@@ -70,7 +130,10 @@ function wait(root: HTMLElement, d: V<'wait'>, api: Api) {
       const p = api.player(x.turn);
       box.append(faceEl(p, 64), h('div.big', t('bowling.player.wait', { name: p.name })));
     } else box.append(api.emojiImg('🎳', 64));
-    box.append(cardEl(api, x.card, x.frames), h('div.muted', t('bowling.player.score', { n: x.card.total })));
+    box.append(
+      cardEl(api, x.card, x.frames),
+      h('div.muted', t('bowling.player.score', { n: x.card.total })),
+    );
     const hint = sensorHint(api, () => draw(x));
     if (hint) box.append(hint);
   };
@@ -81,10 +144,17 @@ function wait(root: HTMLElement, d: V<'wait'>, api: Api) {
 // ------------------------------------------------------------------ aiming and throwing
 
 /** The raw data of a throw for the training mode (times relative to the touch, rounded). */
-function recording(ses: ThrowSession, order: AxisOrder, check: ReturnType<typeof detectAxisOrder>): TrainingRecording {
+function recording(
+  ses: ThrowSession,
+  order: AxisOrder,
+  check: ReturnType<typeof detectAxisOrder>,
+): TrainingRecording {
   const t0 = ses.pressAt;
   const r = (v: number, k = 1e4) => Math.round(v * k) / k;
-  const gaps = ses.samples.slice(1).map((x, i) => x.t - ses.samples[i].t).sort((a, b) => a - b);
+  const gaps = ses.samples
+    .slice(1)
+    .map((x, i) => x.t - ses.samples[i].t)
+    .sort((a, b) => a - b);
   const tr = ses.tracker;
   const rel = tr?.releasedAt ?? null;
   return {
@@ -128,24 +198,64 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
   const drawPos = () => {
     marker.style.left = `${50 + (pos / POS_MAX) * 42}%`;
   };
-  const posBar = h('div.bw-posbar',
-    h('button.btn.bw-arrow', { onclick: () => step(-1), 'aria-label': t('bowling.player.left') }, '◀'),
+  const posBar = h(
+    'div.bw-posbar',
+    h(
+      'button.btn.bw-arrow',
+      { onclick: () => step(-1), 'aria-label': t('bowling.player.left') },
+      '◀',
+    ),
     h('div.bw-poslane', h('div.bw-posmid'), marker),
-    h('button.btn.bw-arrow', { onclick: () => step(1), 'aria-label': t('bowling.player.right') }, '▶'));
+    h(
+      'button.btn.bw-arrow',
+      { onclick: () => step(1), 'aria-label': t('bowling.player.right') },
+      '▶',
+    ),
+  );
   drawPos();
-  root.append(h('div.g-col.bw-aim',
-    h('div.bw-top', h('div.qp-big', t('bowling.player.yourTurn')), h('div.muted', t('bowling.player.frameRoll', { frame: d.frame + 1, frames: d.frames, roll: d.roll + 1 })), pinsEl(d.standing)),
-    bar.el, pad, status, posBar));
+  root.append(
+    h(
+      'div.g-col.bw-aim',
+      h(
+        'div.bw-top',
+        h('div.qp-big', t('bowling.player.yourTurn')),
+        h(
+          'div.muted',
+          t('bowling.player.frameRoll', { frame: d.frame + 1, frames: d.frames, roll: d.roll + 1 }),
+        ),
+        pinsEl(d.standing),
+      ),
+      bar.el,
+      pad,
+      status,
+      posBar,
+    ),
+  );
 
   let thrown = false;
   let cleanup: () => void = () => {};
   let cur = d;
   // 📳 your turn (first roll of a frame) and a buzz shortly before the time is up – but not
   // while the ball is held in motion mode: the buzz would shake the sensors mid-swing
-  const nudge = () => api.attention(thrown || circle.classList.contains('held') ? null : { key: cur.key, endsAt: cur.endsAt, turn: cur.roll === 0 });
+  const nudge = () =>
+    api.attention(
+      thrown || circle.classList.contains('held')
+        ? null
+        : { key: cur.key, endsAt: cur.endsAt, turn: cur.roll === 0 },
+    );
   // training mode: the target of this throw, the raw data goes with it
   const training = !!d.target;
-  if (d.target) root.querySelector('.bw-top')?.append(h('div.bw-target', ...api.iconText(t('bowling.training.goal', { target: t(`bowling.training.target.${d.target}`) }))));
+  if (d.target)
+    root
+      .querySelector('.bw-top')
+      ?.append(
+        h(
+          'div.bw-target',
+          ...api.iconText(
+            t('bowling.training.goal', { target: t(`bowling.training.target.${d.target}`) }),
+          ),
+        ),
+      );
   const setStatus = (text: string, cls = '') => {
     status.className = `bw-status ${cls}`;
     status.textContent = text;
@@ -216,7 +326,12 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
         lastArm = x.t;
         // the arm and the current direction (null until the top of the backswing)
         const aimNow = ses.liveAim();
-        send({ a: 'arm', ang: ses.tracker!.armAngle, dir: aimNow ? aimNow.angle : null, off: aimNow ? aimNow.offset : null });
+        send({
+          a: 'arm',
+          ang: ses.tracker!.armAngle,
+          dir: aimNow ? aimNow.angle : null,
+          off: aimNow ? aimNow.offset : null,
+        });
       }
       if (ses.complete) finish();
     });
@@ -240,7 +355,10 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
         // let go before the swing: nothing thrown, press again
         ses = null;
         send({ a: 'cancel' });
-        setStatus(t(state === 'settling' ? 'bowling.player.notReady' : 'bowling.player.cancelled'), 'err');
+        setStatus(
+          t(state === 'settling' ? 'bowling.player.notReady' : 'bowling.player.cancelled'),
+          'err',
+        );
         vibrate([40, 30, 40]);
         return;
       }
@@ -257,7 +375,17 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
       // fits clearly better, this throw is computed again with it and the phone keeps it.
       let order = axisOrder();
       let used = ses;
-      const raw: RawSample[] = ses.samples.filter((x) => x.raw).map((x) => ({ t: x.t, alpha: x.raw![0], beta: x.raw![1], gamma: x.raw![2], ax: x.ax, ay: x.ay, az: x.az }));
+      const raw: RawSample[] = ses.samples
+        .filter((x) => x.raw)
+        .map((x) => ({
+          t: x.t,
+          alpha: x.raw![0],
+          beta: x.raw![1],
+          gamma: x.raw![2],
+          ax: x.ax,
+          ay: x.ay,
+          az: x.az,
+        }));
       const check = detectAxisOrder(raw);
       if (check.order && check.order !== order && ses.tracker?.releasedAt != null) {
         const again = replayThrow(raw, check.order, ses.pressAt, ses.tracker.releasedAt);
@@ -297,7 +425,7 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
     setStatus(t('bowling.player.swipe'));
     let pts: { x: number; y: number; t: number }[] = [];
     const pos = (e: TouchEvent | MouseEvent) => {
-      const p = 'touches' in e ? (e.touches[0] || e.changedTouches[0]) : e;
+      const p = 'touches' in e ? e.touches[0] || e.changedTouches[0] : e;
       return { x: p.clientX, y: p.clientY, t: performance.now() };
     };
     const start = (e: TouchEvent | MouseEvent) => {
@@ -334,15 +462,18 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
       // direction: the whole swipe; spin: the bend of the last part against the first
       const dirAll = Math.atan2(z.x - a.x, a.y - z.y) * (180 / Math.PI);
       const dirEnd = Math.atan2(z.x - r0.x, r0.y - z.y) * (180 / Math.PI);
-      throwIt({
-        speed: Math.max(1.5, Math.min(8, vy * 2.6)),
-        angle: Math.max(-20, Math.min(20, dirAll * 0.8)),
-        offset: 0,
-        spin: Math.max(-12, Math.min(12, (dirEnd - dirAll) * 0.3)),
-        timing: 0,
-        backswing: 80,
-        loft: false,
-      }, true);
+      throwIt(
+        {
+          speed: Math.max(1.5, Math.min(8, vy * 2.6)),
+          angle: Math.max(-20, Math.min(20, dirAll * 0.8)),
+          offset: 0,
+          spin: Math.max(-12, Math.min(12, (dirEnd - dirAll) * 0.3)),
+          timing: 0,
+          backswing: 80,
+          loft: false,
+        },
+        true,
+      );
     };
     circle.addEventListener('touchstart', start, { passive: false });
     circle.addEventListener('touchmove', move, { passive: false });
@@ -366,7 +497,10 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
     nudge();
     send({ a: 'throw', swing, swipe, rec });
     circle.classList.add('gone');
-    setStatus(swipe ? '' : t(`bowling.timing.${timingClass(swing.timing)}`), timingClass(swing.timing) === 'perfect' ? 'go' : 'live');
+    setStatus(
+      swipe ? '' : t(`bowling.timing.${timingClass(swing.timing)}`),
+      timingClass(swing.timing) === 'perfect' ? 'go' : 'live',
+    );
   }
 
   setup();
@@ -393,19 +527,38 @@ function aim(root: HTMLElement, d: V<'aim'>, api: Api) {
 function rolled(root: HTMLElement, d: V<'rolled'>, api: Api) {
   const { t } = api;
   const r = d.result;
-  const spin = Math.abs(r.info.spin) > 2.5 ? t('bowling.player.spin', { dir: t(r.info.spin < 0 ? 'bowling.player.spinLeft' : 'bowling.player.spinRight') }) : null;
-  root.append(h('div.p-center.bw-rolled',
-    r.effect ? h(`div.bw-effect.e-${r.effect}`, t(`bowling.effect.${r.effect}`)) : null,
-    h('div.qp-big', t('bowling.player.rolled', { n: r.knocked })),
-    pinsEl(r.after),
-    r.info.auto ? h('div.muted', t('bowling.player.auto'))
-      : h('div.bw-facts',
-        h('span.chip', t('bowling.player.speed', { n: r.info.kmh })),
-        r.info.swipe ? null : h('span.chip', t(`bowling.timing.${timingClass(r.info.timing)}`)),
-        spin ? h('span.chip', spin) : null),
-    cardEl(api, d.card, d.frames, r.frame),
-    d.training ? labelsEl(api, r.id, d.training) : null));
-  api.vibrate(r.effect === 'strike' || r.effect === 'double' || r.effect === 'turkey' || r.effect === 'hambone' ? [80, 50, 80, 50, 200] : 40);
+  const spin =
+    Math.abs(r.info.spin) > 2.5
+      ? t('bowling.player.spin', {
+          dir: t(r.info.spin < 0 ? 'bowling.player.spinLeft' : 'bowling.player.spinRight'),
+        })
+      : null;
+  root.append(
+    h(
+      'div.p-center.bw-rolled',
+      r.effect ? h(`div.bw-effect.e-${r.effect}`, t(`bowling.effect.${r.effect}`)) : null,
+      h('div.qp-big', t('bowling.player.rolled', { n: r.knocked })),
+      pinsEl(r.after),
+      r.info.auto
+        ? h('div.muted', t('bowling.player.auto'))
+        : h(
+            'div.bw-facts',
+            h('span.chip', t('bowling.player.speed', { n: r.info.kmh })),
+            r.info.swipe ? null : h('span.chip', t(`bowling.timing.${timingClass(r.info.timing)}`)),
+            spin ? h('span.chip', spin) : null,
+          ),
+      cardEl(api, d.card, d.frames, r.frame),
+      d.training ? labelsEl(api, r.id, d.training) : null,
+    ),
+  );
+  api.vibrate(
+    r.effect === 'strike' ||
+      r.effect === 'double' ||
+      r.effect === 'turkey' ||
+      r.effect === 'hambone'
+      ? [80, 50, 80, 50, 200]
+      : 40,
+  );
   return {};
 }
 
@@ -417,17 +570,44 @@ function labelsEl(api: Api, roll: number, tr: NonNullable<V<'rolled'>['training'
   const draw = () => {
     clear(box);
     box.append(
-      h('div.muted', t('bowling.training.measured', { angle: tr.angle, method: t(`bowling.training.method.${tr.method}`) }),
-        tr.planeAngle !== null && tr.method !== 'plane' ? ` · ${t('bowling.training.plane', { angle: tr.planeAngle })}` : ''),
+      h(
+        'div.muted',
+        t('bowling.training.measured', {
+          angle: tr.angle,
+          method: t(`bowling.training.method.${tr.method}`),
+        }),
+        tr.planeAngle !== null && tr.method !== 'plane'
+          ? ` · ${t('bowling.training.plane', { angle: tr.planeAngle })}`
+          : '',
+      ),
       h('div.lbl', t('bowling.training.howDir')),
-      h('div.bw-labelrow', (['left', 'straight', 'right'] as const).map((k) => h(`button.btn.small${label.dir === k ? '.yellow' : '.ghost'}`, {
-        onclick: () => set({ dir: k }),
-      }, t(`bowling.training.dir.${k}`)))),
+      h(
+        'div.bw-labelrow',
+        (['left', 'straight', 'right'] as const).map((k) =>
+          h(
+            `button.btn.small${label.dir === k ? '.yellow' : '.ghost'}`,
+            {
+              onclick: () => set({ dir: k }),
+            },
+            t(`bowling.training.dir.${k}`),
+          ),
+        ),
+      ),
       h('div.lbl', t('bowling.training.howTiming')),
-      h('div.bw-labelrow', (['early', 'good', 'late'] as const).map((k) => h(`button.btn.small${label.timing === k ? '.yellow' : '.ghost'}`, {
-        onclick: () => set({ timing: k }),
-      }, t(`bowling.training.timing.${k}`)))),
-      ...(label.dir && label.timing ? [h('div.bw-thanks', t('bowling.training.thanks'))] : []));
+      h(
+        'div.bw-labelrow',
+        (['early', 'good', 'late'] as const).map((k) =>
+          h(
+            `button.btn.small${label.timing === k ? '.yellow' : '.ghost'}`,
+            {
+              onclick: () => set({ timing: k }),
+            },
+            t(`bowling.training.timing.${k}`),
+          ),
+        ),
+      ),
+      ...(label.dir && label.timing ? [h('div.bw-thanks', t('bowling.training.thanks'))] : []),
+    );
   };
   const set = (l: TrainingLabel) => {
     Object.assign(label, l);

@@ -9,7 +9,8 @@ export const mirrorRows = (rows: string[]): string[] => rows.map((r) => [...r].r
 
 export type Grid = string[][];
 export type Pt = [number, number];
-export const grid = (w: number, h: number, ch = '.'): Grid => Array.from({ length: h }, () => Array<string>(w).fill(ch));
+export const grid = (w: number, h: number, ch = '.'): Grid =>
+  Array.from({ length: h }, () => Array<string>(w).fill(ch));
 export const toRows = (g: Grid) => g.map((r) => r.join(''));
 export const at = (g: Grid, x: number, y: number) => g[y]?.[x] ?? '.';
 export const put = (g: Grid, x: number, y: number, ch: string) => {
@@ -20,10 +21,22 @@ export const put = (g: Grid, x: number, y: number, ch: string) => {
 export const rect = (g: Grid, x: number, y: number, w: number, h: number, ch: string) => {
   for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) put(g, xx, yy, ch);
 };
-export const hline = (g: Grid, x0: number, x1: number, y: number, ch: string) => { for (let x = x0; x <= x1; x++) put(g, x, y, ch); };
-export const vline = (g: Grid, x: number, y0: number, y1: number, ch: string) => { for (let y = y0; y <= y1; y++) put(g, x, y, ch); };
+export const hline = (g: Grid, x0: number, x1: number, y: number, ch: string) => {
+  for (let x = x0; x <= x1; x++) put(g, x, y, ch);
+};
+export const vline = (g: Grid, x: number, y0: number, y1: number, ch: string) => {
+  for (let y = y0; y <= y1; y++) put(g, x, y, ch);
+};
 /** Fills an ellipse (pixel centres inside). `only`: paint only over these characters. */
-export const ellipse = (g: Grid, cx: number, cy: number, rx: number, ry: number, ch: string, only?: string) => {
+export const ellipse = (
+  g: Grid,
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  ch: string,
+  only?: string,
+) => {
   for (let y = Math.floor(cy - ry - 1); y <= cy + ry + 1; y++) {
     for (let x = Math.floor(cx - rx - 1); x <= cx + rx + 1; x++) {
       if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 > 1) continue;
@@ -32,15 +45,25 @@ export const ellipse = (g: Grid, cx: number, cy: number, rx: number, ry: number,
     }
   }
 };
-export const disk = (g: Grid, cx: number, cy: number, r: number, ch: string, only?: string) => ellipse(g, cx, cy, r, r, ch, only);
+export const disk = (g: Grid, cx: number, cy: number, r: number, ch: string, only?: string) =>
+  ellipse(g, cx, cy, r, r, ch, only);
 /** A line, `thick` pixels wide. */
-export const line = (g: Grid, x0: number, y0: number, x1: number, y1: number, ch: string, thick = 1) => {
+export const line = (
+  g: Grid,
+  x0: number,
+  y0: number,
+  x1: number,
+  y1: number,
+  ch: string,
+  thick = 1,
+) => {
   const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
   for (let i = 0; i <= n; i++) {
     const x = x0 + ((x1 - x0) * i) / n;
     const y = y0 + ((y1 - y0) * i) / n;
     if (thick <= 1) put(g, Math.floor(x), Math.floor(y), ch);
-    else rect(g, Math.floor(x - thick / 2 + 0.5), Math.floor(y - thick / 2 + 0.5), thick, thick, ch);
+    else
+      rect(g, Math.floor(x - thick / 2 + 0.5), Math.floor(y - thick / 2 + 0.5), thick, thick, ch);
   }
 };
 /** Fills a polygon (even-odd, pixel centres). */
@@ -51,21 +74,28 @@ export const poly = (g: Grid, pts: Pt[], ch: string, only?: string) => {
     const xs: number[] = [];
     pts.forEach(([ax, ay], i) => {
       const [bx, by] = pts[(i + 1) % pts.length];
-      if ((ay <= cy && by > cy) || (by <= cy && ay > cy)) xs.push(ax + ((cy - ay) / (by - ay)) * (bx - ax));
+      if ((ay <= cy && by > cy) || (by <= cy && ay > cy))
+        xs.push(ax + ((cy - ay) / (by - ay)) * (bx - ax));
     });
     xs.sort((a, b) => a - b);
     for (let i = 0; i + 1 < xs.length; i += 2) {
-      for (let x = Math.ceil(xs[i] - 0.5); x + 0.5 <= xs[i + 1]; x++) if (!only || only.includes(at(g, x, y))) put(g, x, y, ch);
+      for (let x = Math.ceil(xs[i] - 0.5); x + 0.5 <= xs[i + 1]; x++)
+        if (!only || only.includes(at(g, x, y))) put(g, x, y, ch);
     }
   }
 };
 /** Changes every pixel f returns a character for. */
-export const map = (g: Grid, f: (ch: string, x: number, y: number) => string | null | undefined | false) => {
+export const map = (
+  g: Grid,
+  f: (ch: string, x: number, y: number) => string | null | undefined | false,
+) => {
   const src = g.map((r) => [...r]);
-  src.forEach((row, y) => row.forEach((ch, x) => {
-    const to = f(ch, x, y);
-    if (to) g[y][x] = to;
-  }));
+  src.forEach((row, y) =>
+    row.forEach((ch, x) => {
+      const to = f(ch, x, y);
+      if (to) g[y][x] = to;
+    }),
+  );
 };
 /** Deterministic noise 0…1 for textures. */
 export const noise = (x: number, y: number, seed = 0) => {
@@ -79,7 +109,16 @@ export const bez = (a: Pt, b: Pt, c: Pt, t: number): Pt => [
   (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * b[1] + t * t * c[1],
 ];
 /** A tapering horn / strand along a Bézier curve: disks from radius r0 to r1. */
-export const tube = (g: Grid, a: Pt, b: Pt, c: Pt, r0: number, r1: number, ch: string, steps = 40) => {
+export const tube = (
+  g: Grid,
+  a: Pt,
+  b: Pt,
+  c: Pt,
+  r0: number,
+  r1: number,
+  ch: string,
+  steps = 40,
+) => {
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
     const [x, y] = bez(a, b, c, t);
@@ -92,16 +131,29 @@ export const symmetric = (g: Grid) => {
   for (const row of g) for (let x = 0; x < w / 2; x++) row[w - 1 - x] = row[x];
 };
 /** Pixels of `ch` whose neighbour (dx, dy) is not one of `fam` become `to`. */
-export const rim = (g: Grid, ch: string, fam: string, dx: number, dy: number, to: string) => map(g, (c, x, y) => c === ch && !fam.includes(at(g, x + dx, y + dy)) && to);
-export const P = (rows: string[], colors: Record<string, string>, more: Partial<PixelArt> = {}): PixelArt => ({ rows, colors, ...more });
+export const rim = (g: Grid, ch: string, fam: string, dx: number, dy: number, to: string) =>
+  map(g, (c, x, y) => c === ch && !fam.includes(at(g, x + dx, y + dy)) && to);
+export const P = (
+  rows: string[],
+  colors: Record<string, string>,
+  more: Partial<PixelArt> = {},
+): PixelArt => ({ rows, colors, ...more });
 
-export interface Head { x: number; y: number }
+export interface Head {
+  x: number;
+  y: number;
+}
 /**
  * Hair item art: the painter runs twice – front (`back` false, the face stays free) and back (the
  * hair covers the back of the head; mirrored afterwards, so both are painted as seen from the
  * front). `h` is the head's top-left corner in the grid.
  */
-export const hair = (w: number, above: number, rows: number, paint: (g: Grid, back: boolean, h: Head) => void) => {
+export const hair = (
+  w: number,
+  above: number,
+  rows: number,
+  paint: (g: Grid, back: boolean, h: Head) => void,
+) => {
   const h: Head = { x: (w - 40) / 2, y: above };
   const front = grid(w, above + rows);
   paint(front, false, h);
@@ -118,11 +170,31 @@ export const faceWindow = (g: Grid, h: Head, top: number, inset: number, bottom 
   }
 };
 /** Wavy dark strand lines in the hair (every `period` columns). */
-export const strands = (g: Grid, base: string, dark: string, period: number, wave = 5, from = 0) => map(g, (c, x, y) => c === base && y >= from && ((x + Math.round(Math.sin(y / wave) * 1.6)) % period + period) % period === 0 && dark);
+export const strands = (g: Grid, base: string, dark: string, period: number, wave = 5, from = 0) =>
+  map(
+    g,
+    (c, x, y) =>
+      c === base &&
+      y >= from &&
+      (((x + Math.round(Math.sin(y / wave) * 1.6)) % period) + period) % period === 0 &&
+      dark,
+  );
 /** A light shine arc: between two ellipses round (cx, cy), upper half only. */
-export const shine = (g: Grid, base: string, light: string, cx: number, cy: number, rx: number, ry: number, thick = 2, x0 = -99, x1 = 999) => map(g, (c, x, y) => {
-  if (c !== base || y > cy || x < x0 || x > x1) return null;
-  const d = ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2;
-  const d2 = ((x + 0.5 - cx) / (rx - thick)) ** 2 + ((y + 0.5 - cy) / (ry - thick)) ** 2;
-  return d <= 1 && d2 > 1 && light;
-});
+export const shine = (
+  g: Grid,
+  base: string,
+  light: string,
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  thick = 2,
+  x0 = -99,
+  x1 = 999,
+) =>
+  map(g, (c, x, y) => {
+    if (c !== base || y > cy || x < x0 || x > x1) return null;
+    const d = ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2;
+    const d2 = ((x + 0.5 - cx) / (rx - thick)) ** 2 + ((y + 0.5 - cy) / (ry - thick)) ** 2;
+    return d <= 1 && d2 > 1 && light;
+  });

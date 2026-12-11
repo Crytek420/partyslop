@@ -3,16 +3,16 @@
 Add your own pixel art to the accessory shop of every profile: PNG images with a transparent
 background in one sub folder per slot of `/content/shop/`. The file name is the item name.
 
-| Folder | Slot | Max. size (art pixels) |
-|--------|------|------------------------|
-| `hut/` | hat | 48×20 |
-| `frisur/` | hair | 56×44 |
-| `brille/` | glasses | 36×12 |
-| `kleidung/` | outfit (drawn over the torso) | 36×30 |
-| `hose/` | pants | 36×16 |
-| `arme/` | arms | 12×10 |
-| `umhang/` | cape | 52×48 |
-| `schuhe/` | boots | 18×12 |
+| Folder      | Slot                          | Max. size (art pixels) |
+| ----------- | ----------------------------- | ---------------------- |
+| `hut/`      | hat                           | 48×20                  |
+| `frisur/`   | hair                          | 56×44                  |
+| `brille/`   | glasses                       | 36×12                  |
+| `kleidung/` | outfit (drawn over the torso) | 36×30                  |
+| `hose/`     | pants                         | 36×16                  |
+| `arme/`     | arms                          | 12×10                  |
+| `umhang/`   | cape                          | 52×48                  |
+| `schuhe/`   | boots                         | 18×12                  |
 
 - Images are scaled down to pixel size on start. One image pixel is one art pixel of the 16-bit
   avatar (head 40×40, torso 24×28) – draw them that small for crisp results.

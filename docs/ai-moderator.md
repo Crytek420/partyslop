@@ -9,15 +9,15 @@ Set an API key and the 🎙️ button appears next to the lobby code on the TV:
 
 ```yaml
 environment:
-  ANTHROPIC_API_KEY: "sk-ant-…"   # Claude writes the comments
-  OPENAI_API_KEY: "sk-…"          # OpenAI speaks them (alone: OpenAI also writes)
+  ANTHROPIC_API_KEY: 'sk-ant-…' # Claude writes the comments
+  OPENAI_API_KEY: 'sk-…' # OpenAI speaks them (alone: OpenAI also writes)
 ```
 
-| Keys | Comments written by | Voice |
-|------|---------------------|-------|
-| Claude only | Claude | none – subtitles only |
-| OpenAI only | OpenAI | OpenAI |
-| both | Claude | OpenAI |
+| Keys        | Comments written by | Voice                 |
+| ----------- | ------------------- | --------------------- |
+| Claude only | Claude              | none – subtitles only |
+| OpenAI only | OpenAI              | OpenAI                |
+| both        | Claude              | OpenAI                |
 
 **The voice needs an OpenAI key.** `MODERATOR_TTS=browser` tries the TV browser's own speech
 synthesis instead – many browsers have none (Linux Firefox/Chromium without speech-dispatcher,
@@ -27,18 +27,18 @@ smart TVs).
 
 Under 🎙️ the VIP picks:
 
-- the **mood**: *Zynisch* (default), *Freundlich*, *Sportreporter*, *Kunstkritiker*,
-  *Gelangweilt*, *Chaotisch*
+- the **mood**: _Zynisch_ (default), _Freundlich_, _Sportreporter_, _Kunstkritiker_,
+  _Gelangweilt_, _Chaotisch_
 - how much it talks
 - the voice (OpenAI voices: marin (default), cedar, ash, ballad, coral, sage, verse, echo, alloy,
   shimmer)
 - subtitles on/off
 - free-text wishes ("calls everybody Schatzi", up to 300 characters)
 
-The settings are stored per VIP. *Probe-Spruch* tries it out; *Aus* switches it off for this VIP.
+The settings are stored per VIP. _Probe-Spruch_ tries it out; _Aus_ switches it off for this VIP.
 
 The lobby owner can change all of this from the phone too: the 🎮 remote has a 🎙️ submenu with the
-same settings and *Probe-Spruch* – also while a game runs. Other VIPs in the lobby don't get it
+same settings and _Probe-Spruch_ – also while a game runs. Other VIPs in the lobby don't get it
 (the settings belong to the owner's profile).
 
 ## What it comments on
@@ -87,6 +87,7 @@ The music ducks while it talks. Demo games stay silent.
   spoken); a note that names a still-secret solution is dropped. Guests and lobby bots get no
   notes; deleting a profile deletes its file. At most 30 notes per player (the oldest go first).
   The files are plain text – read, edit or delete them as you like.
+
 - **Looks:** it also knows what the players of a moment wear (hat, glasses, outfit … from the
   shop), their title and what is on their profile picture. Each picture is looked at once (one
   model call with the picture, counted on the usage panel as `look` and against the limit); the
@@ -102,7 +103,7 @@ party evening is typically 30–80 comments. `MODERATOR_MAX_PER_HOUR` / `MODERAT
 it (all lobbies together); when the limit is reached, it pauses.
 
 The **admin page** (🎙️ KI-Moderator) shows which API keys are set and what they are used for,
-*Verbindung testen* (one tiny real call), the limit, usage today / 30 days / in total (comments, API
+_Verbindung testen_ (one tiny real call), the limit, usage today / 30 days / in total (comments, API
 calls, tokens, speech characters, errors, dropped spoilers, estimated cost), the last 14 days, per
 game and per VIP, and the last comments with latency, tokens and cost. Costs are estimates from a
 price table (`MODERATOR_PRICE_*`); the real bill is at the provider.
@@ -112,28 +113,28 @@ price table (`MODERATOR_PRICE_*`); the real bill is at the provider.
 - The key never leaves the server; phones get nothing from the moderator.
 - What the moderator comments on goes to the AI provider – player names, guesses and answers,
   Kritzeln drawings, the notes about the players and what they wear. Switch it off per VIP
-  (🎙️ → *Aus*) or leave the key unset.
+  (🎙️ → _Aus_) or leave the key unset.
 - **Profile pictures** (selfies!) are sent to the AI provider once each so it can describe them.
   `MODERATOR_PICTURES=0` never sends them; `MODERATOR_MEMORY=0` keeps no notes.
 
 ## Environment variables
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | – | Switches the moderator on (see the table above). |
-| `MODERATOR_API_KEY` + `MODERATOR_PROVIDER` | – | Alternative to the two keys: one key, provider `anthropic` or `openai` (keys starting with `sk-ant-` are detected). |
-| `MODERATOR_MODEL` | `claude-opus-5-5` / `gpt-4.1-mini` | Chat model (must understand images for Kritzeln). |
-| `MODERATOR_EFFORT` | `low` | Claude only: thinking effort (`low` / `medium` / `high`) – low keeps comments quick. |
-| `MODERATOR_TTS` | `auto` | Voice: `openai` (needs an OpenAI key), `browser` (the TV browser's speech synthesis), `off` (subtitles only). `auto` = OpenAI if there is an OpenAI key, otherwise subtitles only. |
-| `MODERATOR_TTS_MODEL` | `gpt-realtime-2.1-mini` | OpenAI speech model. `gpt-realtime-*` speaks over the Realtime API; `gpt-4o-mini-tts` / `tts-1` use the old speech API (shut down by OpenAI on 2027-01-06). |
-| `MODERATOR_LOBBY_SECONDS` | `60` | In the lobby the moderator makes a remark this often (about the players or the wait); `0` = off. At most 20 in a row. |
-| `MODERATOR_PRICE_IN` / `MODERATOR_PRICE_OUT` | price table | Cost estimate: USD per million input / output tokens (needed for models the table doesn't know). |
-| `MODERATOR_TTS_PRICE` | `15` | … and USD per million characters of speech. |
-| `MODERATOR_MAX_PER_HOUR` | `120` | At most this many comments per hour – all lobbies together, `0` = no limit. |
-| `MODERATOR_MAX_PER_DAY` | `600` | At most this many comments per day (stored in `db.json`, survives restarts), `0` = no limit. |
-| `MODERATOR_MEMORY` | `1` | `0`: no notes about players (no files written or read). |
-| `MODERATOR_PICTURES` | `1` | `0`: profile pictures are never sent to the AI provider (gear and titles are still known). |
-| `MODERATOR` | `1` | `0` switches the moderator off although a key is set. |
+| Variable                                     | Default                            | Description                                                                                                                                                                        |
+| -------------------------------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`       | –                                  | Switches the moderator on (see the table above).                                                                                                                                   |
+| `MODERATOR_API_KEY` + `MODERATOR_PROVIDER`   | –                                  | Alternative to the two keys: one key, provider `anthropic` or `openai` (keys starting with `sk-ant-` are detected).                                                                |
+| `MODERATOR_MODEL`                            | `claude-opus-5-5` / `gpt-4.1-mini` | Chat model (must understand images for Kritzeln).                                                                                                                                  |
+| `MODERATOR_EFFORT`                           | `low`                              | Claude only: thinking effort (`low` / `medium` / `high`) – low keeps comments quick.                                                                                               |
+| `MODERATOR_TTS`                              | `auto`                             | Voice: `openai` (needs an OpenAI key), `browser` (the TV browser's speech synthesis), `off` (subtitles only). `auto` = OpenAI if there is an OpenAI key, otherwise subtitles only. |
+| `MODERATOR_TTS_MODEL`                        | `gpt-realtime-2.1-mini`            | OpenAI speech model. `gpt-realtime-*` speaks over the Realtime API; `gpt-4o-mini-tts` / `tts-1` use the old speech API (shut down by OpenAI on 2027-01-06).                        |
+| `MODERATOR_LOBBY_SECONDS`                    | `60`                               | In the lobby the moderator makes a remark this often (about the players or the wait); `0` = off. At most 20 in a row.                                                              |
+| `MODERATOR_PRICE_IN` / `MODERATOR_PRICE_OUT` | price table                        | Cost estimate: USD per million input / output tokens (needed for models the table doesn't know).                                                                                   |
+| `MODERATOR_TTS_PRICE`                        | `15`                               | … and USD per million characters of speech.                                                                                                                                        |
+| `MODERATOR_MAX_PER_HOUR`                     | `120`                              | At most this many comments per hour – all lobbies together, `0` = no limit.                                                                                                        |
+| `MODERATOR_MAX_PER_DAY`                      | `600`                              | At most this many comments per day (stored in `db.json`, survives restarts), `0` = no limit.                                                                                       |
+| `MODERATOR_MEMORY`                           | `1`                                | `0`: no notes about players (no files written or read).                                                                                                                            |
+| `MODERATOR_PICTURES`                         | `1`                                | `0`: profile pictures are never sent to the AI provider (gear and titles are still known).                                                                                         |
+| `MODERATOR`                                  | `1`                                | `0` switches the moderator off although a key is set.                                                                                                                              |
 
 ## How it works
 

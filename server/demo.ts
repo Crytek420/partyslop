@@ -42,14 +42,30 @@ class MemoryStore extends Store {
   addBot(i: number, { name, color }: { name: string; color: string }): Profile {
     // every bot gets a random outfit – the demo shows off the shop too
     const equip = randomOutfit();
-    const p: Profile = { id: `demo-bot-${i}`, name, color, image: 0, skin: 'robot', equip, createdAt: Date.now(), stats: { gamesPlayed: 0, gamesWon: 0, games: {} }, achievements: {} };
+    const p: Profile = {
+      id: `demo-bot-${i}`,
+      name,
+      color,
+      image: 0,
+      skin: 'robot',
+      equip,
+      createdAt: Date.now(),
+      stats: { gamesPlayed: 0, gamesWon: 0, games: {} },
+      achievements: {},
+    };
     this.data.profiles[p.id] = p;
     return p;
   }
 }
 
 /** Demo rooms never touch real devices: an auth stand-in that does nothing. */
-const NO_AUTH = { revokeAll() {}, revokeProfile() {}, revokeRoom() {}, renameRoom() {}, forgetRoom() {} } as unknown as Auth;
+const NO_AUTH = {
+  revokeAll() {},
+  revokeProfile() {},
+  revokeRoom() {},
+  renameRoom() {},
+  forgetRoom() {},
+} as unknown as Auth;
 
 /** A socket stand-in for a bot inside the demo room (only send and close are used). */
 function botSocket(brainRef: { brain?: BotBrain }): PlayerSocket {
@@ -96,7 +112,11 @@ class DemoSession {
       const prof = store.addBot(i, b);
       const ref: Bot['ref'] = {};
       const sock = botSocket(ref);
-      ref.brain = createBotBrain({ speed: BOT_SPEED, texts: deps.i18n.list, send: (o) => this.room.onPlayerMessage(sock, { t: 'game', ...o }) });
+      ref.brain = createBotBrain({
+        speed: BOT_SPEED,
+        texts: deps.i18n.list,
+        send: (o) => this.room.onPlayerMessage(sock, { t: 'game', ...o }),
+      });
       return { prof, sock, ref };
     });
   }
@@ -126,7 +146,11 @@ class DemoSession {
     }
     const v = room.hostView;
     // every game view has a screen and a key (and some a phase)
-    const data = (v?.screen === 'game' ? v.data : null) as { screen?: string; key?: string; phase?: string } | null;
+    const data = (v?.screen === 'game' ? v.data : null) as {
+      screen?: string;
+      key?: string;
+      phase?: string;
+    } | null;
     const sig = JSON.stringify([v?.screen, data?.screen, data?.key, data?.phase]);
     if (sig !== this.lastSig) {
       this.lastSig = sig;
@@ -175,13 +199,19 @@ export class DemoManager {
   games(): { id: string; icon: string; name: string; tagline: string }[] {
     if (this.deps.config.demo === false) return [];
     const t = this.deps.i18n.t;
-    return [...this.deps.games.values()].filter((g) => DEMO_SETTINGS[g.id] && !isUntranslated(g, this.deps.config)).map((g) => ({
-      id: g.id, icon: g.icon, name: t(`${g.id}.name`), tagline: t(`${g.id}.tagline`),
-    }));
+    return [...this.deps.games.values()]
+      .filter((g) => DEMO_SETTINGS[g.id] && !isUntranslated(g, this.deps.config))
+      .map((g) => ({
+        id: g.id,
+        icon: g.icon,
+        name: t(`${g.id}.name`),
+        tagline: t(`${g.id}.tagline`),
+      }));
   }
 
   async start(ws: Socket, gameId: string, ip: string) {
-    const send = (o: object) => ws.readyState === 1 && ws.send(JSON.stringify({ ...o, now: Date.now() }));
+    const send = (o: object) =>
+      ws.readyState === 1 && ws.send(JSON.stringify({ ...o, now: Date.now() }));
     const now = Date.now();
     const recent = (this.starts.get(ip) || []).filter((x) => now - x < 60_000);
     if (recent.length >= (this.deps.config.demoStarts ?? 8)) {
@@ -208,7 +238,9 @@ export class DemoManager {
     ws.on('message', (raw) => {
       try {
         s.onViewerMessage(JSON.parse(String(raw)));
-      } catch { /* ignore */ }
+      } catch {
+        /* ignore */
+      }
     });
     ws.on('close', () => s.end('closed'));
     try {

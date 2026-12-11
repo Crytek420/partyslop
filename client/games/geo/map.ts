@@ -19,14 +19,26 @@ export interface MapView {
  * mapView(map, { interactive, onPin }) → { el, setPin([x,y]), addMarker(xy, el), line(a, b, color), clearMarkers(), destroy() }
  * interactive: drag to pan, pinch or +/− to zoom, tap to drop the pin.
  */
-export function mapView(map: MapInfo, { interactive = false, onPin = null }: { interactive?: boolean; onPin?: ((xy: XY) => void) | null } = {}): MapView {
+export function mapView(
+  map: MapInfo,
+  {
+    interactive = false,
+    onPin = null,
+  }: { interactive?: boolean; onPin?: ((xy: XY) => void) | null } = {},
+): MapView {
   const img = h('img.px.geo-img', { src: map.url, alt: '', draggable: 'false' });
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'geo-lines');
   svg.setAttribute('viewBox', '0 0 1000 1000');
   svg.setAttribute('preserveAspectRatio', 'none');
   const markers = h('div.geo-markers');
-  const inner = h('div.geo-inner', { style: { aspectRatio: String(map.aspect) } }, img, svg, markers);
+  const inner = h(
+    'div.geo-inner',
+    { style: { aspectRatio: String(map.aspect) } },
+    img,
+    svg,
+    markers,
+  );
   const el = h('div.geo-map', inner);
   let pinEl: HTMLElement | null = null;
 
@@ -77,7 +89,11 @@ export function mapView(map: MapInfo, { interactive = false, onPin = null }: { i
         const [a, b] = [...pts.values()];
         const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
         const r = el.getBoundingClientRect();
-        zoomAt((pinch.s * d) / pinch.d / scale, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+        zoomAt(
+          (pinch.s * d) / pinch.d / scale,
+          (a[0] + b[0]) / 2 - r.left,
+          (a[1] + b[1]) / 2 - r.top,
+        );
         moved = 99;
         return;
       }
@@ -99,12 +115,19 @@ export function mapView(map: MapInfo, { interactive = false, onPin = null }: { i
       onPin?.([x, y]);
     };
     el.addEventListener('pointerup', up);
-    el.addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); pinch = null; });
-    el.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const r = el.getBoundingClientRect();
-      zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top);
-    }, { passive: false });
+    el.addEventListener('pointercancel', (e) => {
+      pts.delete(e.pointerId);
+      pinch = null;
+    });
+    el.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        const r = el.getBoundingClientRect();
+        zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top);
+      },
+      { passive: false },
+    );
   }
   // TV: the whole map is fitted into the parent box (like object-fit: contain)
   const fit = () => {
@@ -117,7 +140,10 @@ export function mapView(map: MapInfo, { interactive = false, onPin = null }: { i
     el.style.width = `${width}px`;
     el.style.height = `${width / map.aspect}px`;
   };
-  const ro = new ResizeObserver(() => { fit(); apply(); });
+  const ro = new ResizeObserver(() => {
+    fit();
+    apply();
+  });
   ro.observe(el);
   requestAnimationFrame(() => {
     if (el.parentElement && !interactive) ro.observe(el.parentElement);
@@ -148,7 +174,14 @@ export function mapView(map: MapInfo, { interactive = false, onPin = null }: { i
     },
     line([x1, y1]: XY, [x2, y2]: XY, color = '#fff') {
       const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      for (const [k, v] of Object.entries({ x1: x1 * 1000, y1: y1 * 1000, x2: x2 * 1000, y2: y2 * 1000, stroke: color })) l.setAttribute(k, String(v));
+      for (const [k, v] of Object.entries({
+        x1: x1 * 1000,
+        y1: y1 * 1000,
+        x2: x2 * 1000,
+        y2: y2 * 1000,
+        stroke: color,
+      }))
+        l.setAttribute(k, String(v));
       l.setAttribute('class', 'geo-line');
       svg.append(l);
       return l;

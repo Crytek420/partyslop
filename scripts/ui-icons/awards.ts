@@ -1,10 +1,27 @@
 // UI icons, part 3: achievements, game items, game modes and fallback game icons.
-import { draw, paste, disk, face, eyes, layer, seg, ring, rect, put, at, ellipse, vline, hline, type G } from './kit.ts';
+import {
+  draw,
+  paste,
+  disk,
+  face,
+  eyes,
+  layer,
+  seg,
+  ring,
+  rect,
+  put,
+  at,
+  ellipse,
+  vline,
+  hline,
+  type G,
+} from './kit.ts';
 
 const ROWS = (...rows: string[]) => rows;
 /** Repaints `from` pixels in the lower right half (x + y > k) with `to`. */
 const shade = (g: G, from: string, to: string, k = 16) => {
-  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (at(g, x, y) === from && x + y > k) put(g, x, y, to);
+  for (let y = 0; y < 16; y++)
+    for (let x = 0; x < 16; x++) if (at(g, x, y) === from && x + y > k) put(g, x, y, to);
 };
 /** A person: head, hair and a body in `color`. */
 const person = (g: G, cx: number, top: number, color: string, hair: string, h = 6) => {
@@ -17,9 +34,12 @@ export const AWARDS: Record<string, string[]> = {
   balloon: draw((g) => {
     ellipse(g, 8, 6, 4.5, 5.2, 'r');
     shade(g, 'r', 'R', 17);
-    put(g, 6, 3, 'w'); put(g, 5, 4, 'w');
+    put(g, 6, 3, 'w');
+    put(g, 5, 4, 'w');
     rect(g, 7, 11, 2, 1, 'R');
-    put(g, 8, 12, '*'); put(g, 7, 13, '*'); put(g, 8, 14, '*');
+    put(g, 8, 12, '*');
+    put(g, 7, 13, '*');
+    put(g, 8, 14, '*');
   }),
 
   medal: draw((g) => {
@@ -27,7 +47,8 @@ export const AWARDS: Record<string, string[]> = {
     seg(g, 12, 1, 8, 6, 1.8, 'r');
     layer(g, (t) => {
       disk(t, 8, 10.5, 4.3, 'y', 'Y');
-      vline(t, 8, 8, 12, 'Y'); put(t, 7, 9, 'Y');
+      vline(t, 8, 8, 12, 'Y');
+      put(t, 7, 9, 'Y');
     });
   }),
 
@@ -118,25 +139,37 @@ export const AWARDS: Record<string, string[]> = {
   ).map((r, i) => (i === 0 ? '................' : r)),
 
   bubbles: draw((g) => {
-    ring(g, 6, 9.5, 4.8, 1, 'l'); put(g, 4, 7, 'w'); put(g, 3, 8, 'w');
-    ring(g, 12, 4, 2.8, 1, 'l'); put(g, 11, 3, 'w');
+    ring(g, 6, 9.5, 4.8, 1, 'l');
+    put(g, 4, 7, 'w');
+    put(g, 3, 8, 'w');
+    ring(g, 12, 4, 2.8, 1, 'l');
+    put(g, 11, 3, 'w');
     ring(g, 12.5, 12, 2, 1, 'l');
   }),
 
   liar: draw((g) => {
     disk(g, 7, 8, 6, 'y', 'Y');
-    rect(g, 4, 6, 1, 2, 'k'); rect(g, 8, 6, 1, 2, 'k');
+    rect(g, 4, 6, 1, 2, 'k');
+    rect(g, 8, 6, 1, 2, 'k');
     hline(g, 4, 8, 11, 'k');
-    layer(g, (t) => { rect(t, 7, 8, 8, 2, 'o'); hline(t, 7, 14, 9, 'O'); });
+    layer(g, (t) => {
+      rect(t, 7, 8, 8, 2, 'o');
+      hline(t, 7, 14, 9, 'O');
+    });
   }),
 
   halo: draw((g) => {
     disk(g, 8, 9.5, 5.5, 'y', 'Y');
-    rect(g, 5, 8, 1, 2, 'k'); rect(g, 10, 8, 1, 2, 'k');
-    put(g, 5, 12, 'k'); hline(g, 6, 9, 13, 'k'); put(g, 10, 12, 'k');
+    rect(g, 5, 8, 1, 2, 'k');
+    rect(g, 10, 8, 1, 2, 'k');
+    put(g, 5, 12, 'k');
+    hline(g, 6, 9, 13, 'k');
+    put(g, 10, 12, 'k');
     ring(g, 8, 2, 4.5, 1, 'c');
-    for (let y = 3; y < 16; y++) for (let x = 0; x < 16; x++) if (at(g, x, y) === 'c') put(g, x, y, '.');
-    hline(g, 4, 11, 1, 'c'); hline(g, 3, 12, 2, 'C');
+    for (let y = 3; y < 16; y++)
+      for (let x = 0; x < 16; x++) if (at(g, x, y) === 'c') put(g, x, y, '.');
+    hline(g, 4, 11, 1, 'c');
+    hline(g, 3, 12, 2, 'C');
   }),
 
   sheep: ROWS(
@@ -160,12 +193,20 @@ export const AWARDS: Record<string, string[]> = {
 
   turkey: draw((g) => {
     const bands = 'royoryoro';
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-      const dx = x + 0.5 - 8, dy = y + 0.5 - 10, d = Math.hypot(dx, dy);
-      if (d > 7.2 || d < 3 || dy > 0.5) continue;
-      const a = Math.atan2(-dy, dx);
-      put(g, x, y, bands[Math.max(0, Math.min(bands.length - 1, Math.floor((a / Math.PI) * bands.length)))]);
-    }
+    for (let y = 0; y < 16; y++)
+      for (let x = 0; x < 16; x++) {
+        const dx = x + 0.5 - 8,
+          dy = y + 0.5 - 10,
+          d = Math.hypot(dx, dy);
+        if (d > 7.2 || d < 3 || dy > 0.5) continue;
+        const a = Math.atan2(-dy, dx);
+        put(
+          g,
+          x,
+          y,
+          bands[Math.max(0, Math.min(bands.length - 1, Math.floor((a / Math.PI) * bands.length)))],
+        );
+      }
     layer(g, (t) => {
       disk(t, 8, 10.5, 3.8, 'n', 'N');
       rect(t, 7, 4, 2, 4, 'n');
@@ -177,8 +218,20 @@ export const AWARDS: Record<string, string[]> = {
 
   wand: draw((g) => {
     seg(g, 3, 13, 10, 6, 1.6, (x, y, t) => (t > 0.8 ? 'w' : 'd'));
-    for (const [x, y] of [[12, 2], [13, 4], [11, 1], [14, 3], [12, 3], [13, 2]]) put(g, x, y, '^');
-    for (const [x, y] of [[8, 2], [14, 7]]) put(g, x, y, '*');
+    for (const [x, y] of [
+      [12, 2],
+      [13, 4],
+      [11, 1],
+      [14, 3],
+      [12, 3],
+      [13, 2],
+    ])
+      put(g, x, y, '^');
+    for (const [x, y] of [
+      [8, 2],
+      [14, 7],
+    ])
+      put(g, x, y, '*');
   }),
 
   broom: ROWS(
@@ -228,8 +281,11 @@ export const AWARDS: Record<string, string[]> = {
     ellipse(g, 8, 8, 6.5, 5.5, 'o');
     shade(g, 'o', 'O', 18);
     ellipse(g, 11, 10.5, 1.3, 1.3, '.');
-    rect(g, 4, 5, 2, 2, 'r'); rect(g, 7, 4, 2, 2, 'y'); rect(g, 10, 5, 2, 2, 'b');
-    rect(g, 3, 8, 2, 2, 'g'); rect(g, 5, 11, 2, 2, 'u');
+    rect(g, 4, 5, 2, 2, 'r');
+    rect(g, 7, 4, 2, 2, 'y');
+    rect(g, 10, 5, 2, 2, 'b');
+    rect(g, 3, 8, 2, 2, 'g');
+    rect(g, 5, 11, 2, 2, 'u');
   }),
 
   eagle: ROWS(
@@ -254,7 +310,12 @@ export const AWARDS: Record<string, string[]> = {
   swirl: draw((g) => {
     for (let a = 0; a < Math.PI * 4.2; a += 0.02) {
       const r = 0.6 + a * 0.47;
-      put(g, Math.floor(8 + r * Math.cos(a)), Math.floor(8 + r * Math.sin(a)), a > Math.PI * 2 ? 'c' : 'b');
+      put(
+        g,
+        Math.floor(8 + r * Math.cos(a)),
+        Math.floor(8 + r * Math.sin(a)),
+        a > Math.PI * 2 ? 'c' : 'b',
+      );
     }
   }),
 
@@ -301,12 +362,15 @@ export const AWARDS: Record<string, string[]> = {
     disk(g, 8, 8, 5, 'w', 'm');
     seg(g, 8, 7, 11, 4, 1.3, 'r');
     seg(g, 7, 8, 4, 11, 1.3, 'M');
-    put(g, 7, 7, 'k'); put(g, 8, 8, 'k');
+    put(g, 7, 7, 'k');
+    put(g, 8, 8, 'k');
   }),
 
   'upside-down': face((g) => {
     eyes(g, 8);
-    hline(g, 6, 9, 4, 'k'); put(g, 5, 5, 'k'); put(g, 10, 5, 'k');
+    hline(g, 6, 9, 4, 'k');
+    put(g, 5, 5, 'k');
+    put(g, 10, 5, 'k');
   }),
 
   scroll: ROWS(
@@ -344,11 +408,29 @@ export const AWARDS: Record<string, string[]> = {
       shade(t, 's', 'S', 19);
       vline(t, 9, 5, 8, 'S');
     });
-    for (const [x, y] of [[2, 2], [3, 3], [8, 1], [8, 2], [13, 2], [12, 3], [1, 8]]) put(g, x, y, '^');
+    for (const [x, y] of [
+      [2, 2],
+      [3, 3],
+      [8, 1],
+      [8, 2],
+      [13, 2],
+      [12, 3],
+      [1, 8],
+    ])
+      put(g, x, y, '^');
   }),
 
   hearts: draw((g) => {
-    const heart = ['.ppp.ppp.', 'ppppppppp', 'ppppppppp', 'ppppppppp', '.ppppppp.', '..ppppp..', '...ppp...', '....p....'];
+    const heart = [
+      '.ppp.ppp.',
+      'ppppppppp',
+      'ppppppppp',
+      'ppppppppp',
+      '.ppppppp.',
+      '..ppppp..',
+      '...ppp...',
+      '....p....',
+    ];
     paste(g, 1, 6, heart);
     shade(g, 'p', 'P', 17);
     put(g, 2, 7, 'w');
@@ -428,24 +510,30 @@ export const AWARDS: Record<string, string[]> = {
 
   cool: face((g) => {
     paste(g, 2, 5, ['kkkkkkkkkkkk', '.kkkk..kkkk.', '..kk....kk..']);
-    put(g, 3, 5, 'M'); put(g, 9, 5, 'M');
-    put(g, 5, 10, 'k'); hline(g, 6, 9, 11, 'k'); put(g, 10, 10, 'k');
+    put(g, 3, 5, 'M');
+    put(g, 9, 5, 'M');
+    put(g, 5, 10, 'k');
+    hline(g, 6, 9, 11, 'k');
+    put(g, 10, 10, 'k');
   }),
 
   'money-bag': draw((g) => {
     disk(g, 8, 9.5, 5.5, 'n', 'N');
     rect(g, 6, 2, 4, 3, 'n');
-    put(g, 5, 1, 'n'); put(g, 10, 1, 'n');
+    put(g, 5, 1, 'n');
+    put(g, 10, 1, 'n');
     hline(g, 6, 9, 4, 'Y');
     paste(g, 7, 7, ['yyy', 'y..', 'yyy', '..y', 'yyy']);
-    put(g, 8, 6, 'y'); put(g, 8, 12, 'y');
+    put(g, 8, 6, 'y');
+    put(g, 8, 12, 'y');
   }),
 
   facepalm: face((g) => {
     hline(g, 6, 9, 11, 'k');
     layer(g, (t) => {
       rect(t, 3, 4, 7, 4, 's');
-      vline(t, 5, 4, 7, 'S'); vline(t, 7, 4, 7, 'S');
+      vline(t, 5, 4, 7, 'S');
+      vline(t, 7, 4, 7, 'S');
       rect(t, 9, 6, 3, 3, 's');
     });
   }),
@@ -509,10 +597,13 @@ export const AWARDS: Record<string, string[]> = {
 
   twins: draw((g) => {
     for (const cx of [4, 12]) {
-      put(g, cx - 2, 1, 'd'); put(g, cx + 1, 1, 'd');
-      rect(g, cx - 2, 2, 1, 1, 'd'); rect(g, cx + 1, 2, 1, 1, 'd');
+      put(g, cx - 2, 1, 'd');
+      put(g, cx + 1, 1, 'd');
+      rect(g, cx - 2, 2, 1, 1, 'd');
+      rect(g, cx + 1, 2, 1, 1, 'd');
       person(g, cx, 3, 'd', 'D', 5);
-      vline(g, cx - 2, 12, 14, 's'); vline(g, cx + 1, 12, 14, 's');
+      vline(g, cx - 2, 12, 14, 's');
+      vline(g, cx + 1, 12, 14, 's');
     }
   }),
 
@@ -520,15 +611,33 @@ export const AWARDS: Record<string, string[]> = {
     ellipse(g, 8, 8, 6.5, 5.3, 'p');
     shade(g, 'p', 'P', 18);
     vline(g, 8, 3, 13, 'P');
-    for (const [x, y] of [[4, 6], [5, 7], [11, 5], [12, 6], [4, 10], [5, 9], [11, 10], [10, 11], [6, 4]]) put(g, x, y, 'P');
+    for (const [x, y] of [
+      [4, 6],
+      [5, 7],
+      [11, 5],
+      [12, 6],
+      [4, 10],
+      [5, 9],
+      [11, 10],
+      [10, 11],
+      [6, 4],
+    ])
+      put(g, x, y, 'P');
   }),
 
   'see-no-evil': draw((g) => {
-    disk(g, 2.5, 8, 1.6, 'n'); disk(g, 13.5, 8, 1.6, 'n');
+    disk(g, 2.5, 8, 1.6, 'n');
+    disk(g, 13.5, 8, 1.6, 'n');
     disk(g, 8, 8, 6, 'n', 'N');
     ellipse(g, 8, 9.5, 4.2, 3.5, 's');
-    put(g, 7, 11, 'k'); put(g, 8, 11, 'k');
-    layer(g, (t) => { rect(t, 2, 5, 5, 3, 's'); rect(t, 9, 5, 5, 3, 's'); hline(t, 2, 6, 7, 'S'); hline(t, 9, 13, 7, 'S'); });
+    put(g, 7, 11, 'k');
+    put(g, 8, 11, 'k');
+    layer(g, (t) => {
+      rect(t, 2, 5, 5, 3, 's');
+      rect(t, 9, 5, 5, 3, 's');
+      hline(t, 2, 6, 7, 'S');
+      hline(t, 9, 13, 7, 'S');
+    });
   }),
 
   pen: draw((g) => {
@@ -539,12 +648,15 @@ export const AWARDS: Record<string, string[]> = {
   }),
 
   chef: draw((g) => {
-    ellipse(g, 5, 3, 2.4, 2, 'w'); ellipse(g, 11, 3, 2.4, 2, 'w'); ellipse(g, 8, 2.5, 2.6, 2.2, 'w');
+    ellipse(g, 5, 3, 2.4, 2, 'w');
+    ellipse(g, 11, 3, 2.4, 2, 'w');
+    ellipse(g, 8, 2.5, 2.6, 2.2, 'w');
     rect(g, 4, 3, 8, 3, 'w');
     hline(g, 4, 11, 5, 'm');
     layer(g, (t) => {
       disk(t, 8, 10.5, 4, 's', 'S');
-      put(t, 6, 9, 'k'); put(t, 9, 9, 'k');
+      put(t, 6, 9, 'k');
+      put(t, 9, 9, 'k');
       hline(t, 6, 9, 11, 'n');
     });
   }),
@@ -575,13 +687,22 @@ export const AWARDS: Record<string, string[]> = {
   }),
 
   telescope: draw((g) => {
-    seg(g, 7, 9, 4, 14, 1, 'n'); seg(g, 7, 9, 7, 14, 1, 'n'); seg(g, 7, 9, 10, 14, 1, 'n');
+    seg(g, 7, 9, 4, 14, 1, 'n');
+    seg(g, 7, 9, 7, 14, 1, 'n');
+    seg(g, 7, 9, 10, 14, 1, 'n');
     layer(g, (t) => {
       seg(t, 2, 10, 12, 4, 2.8, (x, y, tt) => (tt > 0.9 ? 'l' : x + y > 14 ? 'B' : 'b'));
     });
   }),
 
-  'dotted-face': face((g) => { eyes(g, 6, 'M'); hline(g, 6, 9, 10, 'M'); }, 'm', 'M'),
+  'dotted-face': face(
+    (g) => {
+      eyes(g, 6, 'M');
+      hline(g, 6, 9, 10, 'M');
+    },
+    'm',
+    'M',
+  ),
 
   calendar: ROWS(
     '................',
@@ -604,13 +725,14 @@ export const AWARDS: Record<string, string[]> = {
 
   disc: draw((g) => {
     disk(g, 8, 8, 6.5, 'm', 'M');
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-      if (at(g, x, y) === '.') continue;
-      const d = x - y;
-      if (d >= 3 && d <= 4) put(g, x, y, 'p');
-      if (d >= 5 && d <= 6) put(g, x, y, 'l');
-      if (d <= -4 && d >= -5) put(g, x, y, 'y');
-    }
+    for (let y = 0; y < 16; y++)
+      for (let x = 0; x < 16; x++) {
+        if (at(g, x, y) === '.') continue;
+        const d = x - y;
+        if (d >= 3 && d <= 4) put(g, x, y, 'p');
+        if (d >= 5 && d <= 6) put(g, x, y, 'l');
+        if (d <= -4 && d >= -5) put(g, x, y, 'y');
+      }
     disk(g, 8, 8, 2.4, 'w');
     ellipse(g, 8, 8, 1.1, 1.1, '.');
   }),
@@ -645,7 +767,15 @@ export const AWARDS: Record<string, string[]> = {
     rect(g, 3, 11, 5, 3, 'M');
     put(g, 11, 8, 'M');
     put(g, 9, 6, 'd');
-    for (const [x, y] of [[13, 5], [14, 4], [13, 8], [14, 8], [13, 11], [14, 12]]) put(g, x, y, '*');
+    for (const [x, y] of [
+      [13, 5],
+      [14, 4],
+      [13, 8],
+      [14, 8],
+      [13, 11],
+      [14, 12],
+    ])
+      put(g, x, y, '*');
   }),
 
   soap: draw((g) => {
@@ -659,15 +789,26 @@ export const AWARDS: Record<string, string[]> = {
 
   'crystal-ball': draw((g) => {
     disk(g, 8, 7, 5.5, 'u', 'U');
-    put(g, 6, 4, 'w'); put(g, 5, 5, 'w');
-    layer(g, (t) => { rect(t, 5, 11, 6, 1, 'N'); rect(t, 4, 12, 8, 2, 'n'); });
+    put(g, 6, 4, 'w');
+    put(g, 5, 5, 'w');
+    layer(g, (t) => {
+      rect(t, 5, 11, 6, 1, 'N');
+      rect(t, 4, 12, 8, 2, 'n');
+    });
   }),
 
   clover: draw((g) => {
     seg(g, 9, 10, 12, 14, 1, 'G');
-    for (const [cx, cy] of [[5.5, 5.5], [10.5, 5.5], [5.5, 10.5], [10.5, 10.5]]) disk(g, cx, cy, 2.8, 'g');
+    for (const [cx, cy] of [
+      [5.5, 5.5],
+      [10.5, 5.5],
+      [5.5, 10.5],
+      [10.5, 10.5],
+    ])
+      disk(g, cx, cy, 2.8, 'g');
     shade(g, 'g', 'G', 18);
-    put(g, 7, 7, 'G'); put(g, 8, 8, 'G');
+    put(g, 7, 7, 'G');
+    put(g, 8, 8, 'G');
   }),
 
   pager: ROWS(
@@ -753,16 +894,20 @@ export const AWARDS: Record<string, string[]> = {
   ),
 
   clown: draw((g) => {
-    disk(g, 2.5, 6, 2.2, 'o'); disk(g, 13.5, 6, 2.2, 'o');
+    disk(g, 2.5, 6, 2.2, 'o');
+    disk(g, 13.5, 6, 2.2, 'o');
     disk(g, 8, 8.5, 6, 'w', 'm');
     eyes(g, 6);
     rect(g, 7, 8, 2, 2, 'r');
-    put(g, 4, 11, 'r'); hline(g, 5, 10, 12, 'r'); put(g, 11, 11, 'r');
+    put(g, 4, 11, 'r');
+    hline(g, 5, 10, 12, 'r');
+    put(g, 11, 11, 'r');
   }),
 
   detective: draw((g) => {
     disk(g, 8, 10, 4.8, 's', 'S');
-    put(g, 6, 9, 'k'); put(g, 10, 9, 'k');
+    put(g, 6, 9, 'k');
+    put(g, 10, 9, 'k');
     hline(g, 7, 9, 12, 'N');
     layer(g, (t) => {
       rect(t, 4, 1, 8, 4, 'n');
@@ -773,12 +918,28 @@ export const AWARDS: Record<string, string[]> = {
 
   map: draw((g) => {
     for (let x = 1; x <= 14; x++) {
-      const panel = Math.floor((x - 1) / 14 * 3);
+      const panel = Math.floor(((x - 1) / 14) * 3);
       const top = panel % 2 ? 3 : 2;
       for (let y = top; y < top + 11; y++) put(g, x, y, panel % 2 ? 'C' : 'c');
     }
-    paste(g, 2, 4, ['gg........', 'ggg...gg..', '.gg..gggg.', '.....ggg..', '..........', 'gg.....ggg', 'ggg....gg.']);
-    for (const [x, y] of [[3, 11], [5, 10], [7, 9], [9, 8], [11, 6], [12, 5]]) put(g, x, y, 'r');
+    paste(g, 2, 4, [
+      'gg........',
+      'ggg...gg..',
+      '.gg..gggg.',
+      '.....ggg..',
+      '..........',
+      'gg.....ggg',
+      'ggg....gg.',
+    ]);
+    for (const [x, y] of [
+      [3, 11],
+      [5, 10],
+      [7, 9],
+      [9, 8],
+      [11, 6],
+      [12, 5],
+    ])
+      put(g, x, y, 'r');
   }),
 
   cards: draw((g) => {
@@ -786,7 +947,8 @@ export const AWARDS: Record<string, string[]> = {
     rect(g, 7, 2, 6, 9, 'R');
     layer(g, (t) => {
       rect(t, 2, 4, 8, 11, 'w');
-      vline(t, 9, 4, 14, 'm'); hline(t, 2, 9, 14, 'm');
+      vline(t, 9, 4, 14, 'm');
+      hline(t, 2, 9, 14, 'm');
       paste(t, 3, 7, ['..p..', '.ppp.', 'ppppp', '.ppp.', '..p..']);
     });
   }),
@@ -820,9 +982,12 @@ export const AWARDS: Record<string, string[]> = {
 
   chick: draw((g) => {
     disk(g, 8, 9, 5.5, 'y', 'Y');
-    put(g, 8, 3, 'y'); put(g, 7, 2, 'y');
-    put(g, 6, 8, 'k'); put(g, 10, 8, 'k');
+    put(g, 8, 3, 'y');
+    put(g, 7, 2, 'y');
+    put(g, 6, 8, 'k');
+    put(g, 10, 8, 'k');
     rect(g, 7, 10, 2, 1, 'o');
-    put(g, 3, 10, 'Y'); put(g, 12, 10, 'Y');
+    put(g, 3, 10, 'Y');
+    put(g, 12, 10, 'Y');
   }),
 };

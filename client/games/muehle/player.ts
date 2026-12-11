@@ -15,7 +15,12 @@ useCss('/games/muehle/muehle.css');
 
 /** Phone of Mühle: your board, tap to place, move and take. */
 export function mount(root: HTMLElement, api: Api) {
-  return screenRouter<View, Api, Ev>(root, api, { intro, play, bench }, { fallback: (r) => playerMessage(r, api.t('common.wait')) });
+  return screenRouter<View, Api, Ev>(
+    root,
+    api,
+    { intro, play, bench },
+    { fallback: (r) => playerMessage(r, api.t('common.wait')) },
+  );
 }
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
@@ -23,8 +28,21 @@ function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const rules = [1, 2, 3].map((n) => t(`muehle.intro.rule${n}`));
   if (d.flying) rules.push(t('muehle.intro.flying'));
   const opp = api.player(d.opponent);
-  playerIntro(root, api, { game: 'muehle', rules, title: t('muehle.player.you', { side: t(`muehle.side.${d.side}`), name: opp.name }) });
-  root.querySelector('.p-center')?.prepend(h('div.mhp-vs', h(`div.mh-mini.big.${d.side ? 'black' : 'white'}`), h('span.mh-vs', 'vs'), faceEl(opp, 48)));
+  playerIntro(root, api, {
+    game: 'muehle',
+    rules,
+    title: t('muehle.player.you', { side: t(`muehle.side.${d.side}`), name: opp.name }),
+  });
+  root
+    .querySelector('.p-center')
+    ?.prepend(
+      h(
+        'div.mhp-vs',
+        h(`div.mh-mini.big.${d.side ? 'black' : 'white'}`),
+        h('span.mh-vs', 'vs'),
+        faceEl(opp, 48),
+      ),
+    );
   return {};
 }
 
@@ -54,7 +72,8 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     if (!a) return;
     if (a.kind === 'place') return send({ a: 'place', p });
     if (a.kind === 'remove') return send({ a: 'remove', p });
-    if (selected !== null && a.moves[selected]?.includes(p)) return send({ a: 'move', from: selected, to: p });
+    if (selected !== null && a.moves[selected]?.includes(p))
+      return send({ a: 'move', from: selected, to: p });
     vibrate(6);
     selected = selected === p ? null : p;
     draw(cur);
@@ -64,10 +83,14 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     const b = cur.board;
     const p = api.player(b.pids[s]);
     const turn = !b.result && b.turn === s;
-    return h(`div.mhp-p${turn ? '.turn' : ''}${s === cur.me ? '.me' : ''}`,
-      h(`div.mh-mini.${s ? 'black' : 'white'}`), faceEl(p, 22), h('span.mhp-name', p.name),
+    return h(
+      `div.mhp-p${turn ? '.turn' : ''}${s === cur.me ? '.me' : ''}`,
+      h(`div.mh-mini.${s ? 'black' : 'white'}`),
+      faceEl(p, 22),
+      h('span.mhp-name', p.name),
       b.hand[s] ? h('span.mhp-n', `${b.hand[s]}`) : null,
-      lost(b, s) ? h('span.mhp-lost', `−${lost(b, s)}`) : null);
+      lost(b, s) ? h('span.mhp-lost', `−${lost(b, s)}`) : null,
+    );
   };
 
   function draw(x: V<'play'>) {
@@ -88,18 +111,41 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     bar.set(b.result ? null : b.endsAt);
     // 📳 your move (every move has its own deadline): buzz now and shortly before the time is up;
     // taking a stone right after your own mill needs no extra buzz
-    api.attention(a && !b.result ? { key: `${x.key}:${b.endsAt}`, endsAt: b.endsAt, turn: a.kind !== 'remove' } : null);
+    api.attention(
+      a && !b.result
+        ? { key: `${x.key}:${b.endsAt}`, endsAt: b.endsAt, turn: a.kind !== 'remove' }
+        : null,
+    );
 
     clear(status);
     status.className = 'mhp-status';
     const res = resultText(api, b);
     if (res) {
       const w = b.result!.winner;
-      status.append(h('div.qp-big', ...api.iconText(w === null ? t('muehle.player.draw') : w === x.me ? t('muehle.player.won') : t('muehle.player.lost'))),
-        h('div.muted', res.reason), h('div.muted.blink', t('muehle.player.waitOthers')));
+      status.append(
+        h(
+          'div.qp-big',
+          ...api.iconText(
+            w === null
+              ? t('muehle.player.draw')
+              : w === x.me
+                ? t('muehle.player.won')
+                : t('muehle.player.lost'),
+          ),
+        ),
+        h('div.muted', res.reason),
+        h('div.muted.blink', t('muehle.player.waitOthers')),
+      );
     } else if (a) {
       status.classList.add('mine');
-      status.textContent = a.kind === 'remove' ? t('muehle.player.remove') : a.kind === 'place' ? t('muehle.player.place') : a.fly ? t('muehle.player.fly') : t('muehle.player.move');
+      status.textContent =
+        a.kind === 'remove'
+          ? t('muehle.player.remove')
+          : a.kind === 'place'
+            ? t('muehle.player.place')
+            : a.fly
+              ? t('muehle.player.fly')
+              : t('muehle.player.move');
     } else {
       status.textContent = `${t('muehle.player.wait', { name: api.player(b.pids[b.turn]).name })} (${phaseText(api, b)})`;
     }

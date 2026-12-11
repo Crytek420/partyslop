@@ -117,7 +117,11 @@ export function timingFactor(deg: number): number {
 
 type V3 = [number, number, number];
 const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const cross = (a: V3, b: V3): V3 => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
 const len = (a: V3) => Math.hypot(a[0], a[1], a[2]);
 const scale = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -133,7 +137,11 @@ function rotate(v: V3, k: V3, ang: number): V3 {
   const s = Math.sin(ang);
   const kv = cross(k, v);
   const kd = dot(k, v) * (1 - c);
-  return [v[0] * c + kv[0] * s + k[0] * kd, v[1] * c + kv[1] * s + k[1] * kd, v[2] * c + kv[2] * s + k[2] * kd];
+  return [
+    v[0] * c + kv[0] * s + k[0] * kd,
+    v[1] * c + kv[1] * s + k[1] * kd,
+    v[2] * c + kv[2] * s + k[2] * kd,
+  ];
 }
 
 // ------------------------------------------------------------------ sensor check
@@ -295,7 +303,11 @@ export class SwingTracker {
       return;
     }
     // the hand's acceleration in the world (x forward, y left, z up), gravity and bias removed
-    const aw: Point = [dot(a, this.fwd) - this.bias[0], -dot(a, this.right) - this.bias[1], dot(a, this.up) - this.g0 - this.bias[2]];
+    const aw: Point = [
+      dot(a, this.fwd) - this.bias[0],
+      -dot(a, this.right) - this.bias[1],
+      dot(a, this.up) - this.g0 - this.bias[2],
+    ];
     for (let k = 0; k < 3; k++) {
       this.vel[k] += aw[k] * dt;
       this.pos[k] += this.vel[k] * dt;
@@ -368,7 +380,10 @@ export class SwingTracker {
     // the direction exists from the top of the backswing on (X1): X1→X0 is the reference
     if (!this.x1) return null;
     const a = SwingTracker.angleAt(this.x1.p, this.pos);
-    return { angle: round(clamp(a ?? 0, -45, 45), 10), offset: round(clamp(SwingTracker.sideOf(this.x1.p, this.pos), -0.4, 0.4), 1000) };
+    return {
+      angle: round(clamp(a ?? 0, -45, 45), 10),
+      offset: round(clamp(SwingTracker.sideOf(this.x1.p, this.pos), -0.4, 0.4), 1000),
+    };
   }
 
   /** The old direction: tilt of the swing plane over the last 250 ms (gyroscope only). */
@@ -382,8 +397,12 @@ export class SwingTracker {
     let top = 0;
     for (let i = 0; i < H.length; i++) if (H[i].ang < H[top].ang) top = i;
     let offset = 0;
-    for (let i = top + 1; i < H.length; i++) offset += -H[i].sk * ARM_LENGTH * ((H[i].t - H[i - 1].t) / 1000);
-    return { angle: round(clamp(angle, -20, 20), 10), offset: round(clamp(offset, -0.4, 0.4), 1000) };
+    for (let i = top + 1; i < H.length; i++)
+      offset += -H[i].sk * ARM_LENGTH * ((H[i].t - H[i - 1].t) / 1000);
+    return {
+      angle: round(clamp(angle, -20, 20), 10),
+      offset: round(clamp(offset, -0.4, 0.4), 1000),
+    };
   }
 
   release(t = this.last) {
@@ -405,7 +424,11 @@ export class SwingTracker {
     // without one the lowest swing angle
     const x1 = [...this.x1s].reverse().find((x) => x.t <= rel) ?? null;
     let top = 0;
-    if (x1) top = Math.max(0, H.findIndex((h) => h.t >= x1.t));
+    if (x1)
+      top = Math.max(
+        0,
+        H.findIndex((h) => h.t >= x1.t),
+      );
     else for (let i = 0; i <= ri; i++) if (H[i].ang < H[top].ang) top = i;
     // bottom of the swing: the fastest forward swing after the top (incl. the follow-through, ≤ 400 ms after the release)
     let peak = top;
@@ -416,7 +439,8 @@ export class SwingTracker {
 
     // the release moment, averaged over ~50 ms against sensor noise
     const win = H.filter((h) => h.t > rel - 50 && h.t <= rel);
-    const avg = (k: 'sw' | 'sk') => (win.length ? win.reduce((a, h) => a + h[k], 0) / win.length : H[ri][k]);
+    const avg = (k: 'sw' | 'sk') =>
+      win.length ? win.reduce((a, h) => a + h[k], 0) / win.length : H[ri][k];
     const sw = Math.max(0, avg('sw'));
     // v = ω × arm with the arm hanging down: forward speed = swing rate × L, sideways = −(rate about forward) × L
     let speed = sw * ARM_LENGTH;
@@ -429,7 +453,8 @@ export class SwingTracker {
     let angle = down.length ? Math.atan2(-dsk, Math.max(0.25 * down.length, dsw)) * DEG : 0;
     // sideways drift of the hand during the forward swing
     let offset = 0;
-    for (let i = top + 1; i <= ri; i++) offset += -H[i].sk * ARM_LENGTH * ((H[i].t - H[i - 1].t) / 1000);
+    for (let i = top + 1; i <= ri; i++)
+      offset += -H[i].sk * ARM_LENGTH * ((H[i].t - H[i - 1].t) / 1000);
 
     const potential = 0.5 + 0.5 * Math.min(1, backswing / FULL_BACKSWING);
     speed = Math.min(speed, MAX_SPEED * potential) * timingFactor(timing);
@@ -623,7 +648,7 @@ export class ThrowSession {
 
   /** The live aiming line (null until the top of the backswing). */
   liveAim() {
-    return this.state === 'swing' ? this.tracker?.liveAim() ?? null : null;
+    return this.state === 'swing' ? (this.tracker?.liveAim() ?? null) : null;
   }
 
   result(): SwingThrow | null {
@@ -645,11 +670,20 @@ export type AxisOrder = (typeof AXIS_ORDERS)[number];
 
 /** The guess before the first throw: Chromium browsers on Android use 'xyz', the others the spec. */
 export function defaultAxisOrder(ua: string): AxisOrder {
-  return /Android/i.test(ua) && /Chrome|Chromium|SamsungBrowser|EdgA|OPR|YaBrowser/i.test(ua) && !/Firefox/i.test(ua) ? 'xyz' : 'spec';
+  return /Android/i.test(ua) &&
+    /Chrome|Chromium|SamsungBrowser|EdgA|OPR|YaBrowser/i.test(ua) &&
+    !/Firefox/i.test(ua)
+    ? 'xyz'
+    : 'spec';
 }
 
 /** rotationRate (rad/s, as the browser reports alpha, beta, gamma) → rotation about the phone's x, y, z. */
-export function rotationOf(order: AxisOrder, alpha: number, beta: number, gamma: number): [number, number, number] {
+export function rotationOf(
+  order: AxisOrder,
+  alpha: number,
+  beta: number,
+  gamma: number,
+): [number, number, number] {
   return order === 'xyz' ? [alpha, beta, gamma] : [beta, gamma, alpha];
 }
 
@@ -703,15 +737,25 @@ export function swingTilt(samples: ImuSample[]): number | null {
  * Which axis order fits the recorded throw: the one whose swing axis is level. null when there
  * was no real swing or both fit about the same (then nothing changes).
  */
-export function detectAxisOrder(raw: RawSample[]): { order: AxisOrder | null; tilt: Record<AxisOrder, number | null> } {
-  const tilt = Object.fromEntries(AXIS_ORDERS.map((o) => [o, swingTilt(raw.map((r) => sampleOf(r, o)))])) as Record<AxisOrder, number | null>;
+export function detectAxisOrder(raw: RawSample[]): {
+  order: AxisOrder | null;
+  tilt: Record<AxisOrder, number | null>;
+} {
+  const tilt = Object.fromEntries(
+    AXIS_ORDERS.map((o) => [o, swingTilt(raw.map((r) => sampleOf(r, o)))]),
+  ) as Record<AxisOrder, number | null>;
   const [a, b] = [tilt.spec, tilt.xyz];
   if (a === null || b === null || Math.abs(a - b) < 0.15) return { order: null, tilt };
   return { order: a < b ? 'spec' : 'xyz', tilt };
 }
 
 /** Recomputes a throw from its raw samples with an axis order (touch at `pressAt`, let go at `releaseAt`). */
-export function replayThrow(raw: RawSample[], order: AxisOrder, pressAt: number, releaseAt: number): { result: SwingThrow; session: ThrowSession } | null {
+export function replayThrow(
+  raw: RawSample[],
+  order: AxisOrder,
+  pressAt: number,
+  releaseAt: number,
+): { result: SwingThrow; session: ThrowSession } | null {
   const S = raw.map((r) => sampleOf(r, order));
   const before = S.filter((s) => s.t <= pressAt);
   const ses = new ThrowSession(before.length ? before : S.slice(0, 1), pressAt);

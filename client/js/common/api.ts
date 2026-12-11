@@ -2,12 +2,31 @@
  * What game screens get from the TV / phone app (`api`) and what they return from mount().
  * Types only. G is the game's types from shared/games/<id>.ts, e.g. PokerTypes.
  */
-import type { Emote, GamePart, HostMsg, HostRoomMsg, HostToServer, PlayerRoomMsg, PublicProfile, RoomPlayer } from '/shared/protocol.js';
+import type {
+  Emote,
+  GamePart,
+  HostMsg,
+  HostRoomMsg,
+  HostToServer,
+  PlayerRoomMsg,
+  PublicProfile,
+  RoomPlayer,
+} from '/shared/protocol.js';
 import type { Attention } from './attention.js';
 import type { audio } from './audio.js';
 import type { h } from './dom.js';
 import type { fmt, points, t } from './i18n.js';
-import type { avatarEl, chipStack, crownEl, emojiImg, emoteImg, faceEl, gameIcon, iconText, rawEmojiImg } from './pixel.js';
+import type {
+  avatarEl,
+  chipStack,
+  crownEl,
+  emojiImg,
+  emoteImg,
+  faceEl,
+  gameIcon,
+  iconText,
+  rawEmojiImg,
+} from './pixel.js';
 
 /** What both sides offer. */
 export interface BaseApi {
@@ -79,12 +98,18 @@ export interface GameScreen<D, E = unknown> {
 
 /** client/games/<id>/host.ts */
 export interface HostModule<G = any> {
-  mount(root: HTMLElement, api: HostApi<G>): GameScreen<GamePart<G, 'host'>, GamePart<G, 'hostEvent'>>;
+  mount(
+    root: HTMLElement,
+    api: HostApi<G>,
+  ): GameScreen<GamePart<G, 'host'>, GamePart<G, 'hostEvent'>>;
 }
 
 /** client/games/<id>/player.ts (also used for the audience view) */
 export interface PlayerModule<G = any> {
-  mount(root: HTMLElement, api: PlayerApi<G>): GameScreen<GamePart<G, 'player'> | GamePart<G, 'audience'>, GamePart<G, 'playerEvent'>>;
+  mount(
+    root: HTMLElement,
+    api: PlayerApi<G>,
+  ): GameScreen<GamePart<G, 'player'> | GamePart<G, 'audience'>, GamePart<G, 'playerEvent'>>;
 }
 
 /**
@@ -92,9 +117,24 @@ export interface PlayerModule<G = any> {
  * `error` when it failed. Unchecked JSON – the fields depend on the endpoint.
  */
 export type ApiResult = { ok: boolean; status: number; error?: string; [field: string]: any };
-export type ApiCall = (method: string, url: string, body?: unknown, raw?: boolean) => Promise<ApiResult>;
+export type ApiCall = (
+  method: string,
+  url: string,
+  body?: unknown,
+  raw?: boolean,
+) => Promise<ApiResult>;
 
 /** A stand-in for players the app doesn't know (yet). */
 export function unknownPlayer(id: string): PublicProfile {
-  return { id, name: '?', color: '#888888', avatar: null, faces: {}, equip: {}, title: null, build: 'normal', vip: false };
+  return {
+    id,
+    name: '?',
+    color: '#888888',
+    avatar: null,
+    faces: {},
+    equip: {},
+    title: null,
+    build: 'normal',
+    vip: false,
+  };
 }

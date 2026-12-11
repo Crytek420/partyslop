@@ -15,13 +15,16 @@ interface YTPlayer {
   destroy(): void;
 }
 interface YTApi {
-  Player: new (el: HTMLElement, opts: {
-    width: number;
-    height: number;
-    videoId: string;
-    playerVars: Record<string, number>;
-    events: { onReady: () => void; onStateChange: (e: { data: number }) => void };
-  }) => YTPlayer;
+  Player: new (
+    el: HTMLElement,
+    opts: {
+      width: number;
+      height: number;
+      videoId: string;
+      playerVars: Record<string, number>;
+      events: { onReady: () => void; onStateChange: (e: { data: number }) => void };
+    },
+  ) => YTPlayer;
   PlayerState: { PLAYING: number };
 }
 type YTWindow = Window & { YT?: YTApi; onYouTubeIframeAPIReady?: () => void };
@@ -84,10 +87,11 @@ export class SongPlayer {
       if (this.audio !== a) return;
       const dur = a.duration || duration || 0;
       a.currentTime = startAt ?? (dur > 60 ? Math.min(Math.max(dur * 0.3, 20), 75) : 0);
-      const playClip = () => a.play().then(() => {
-        this.playing = true;
-        this.fade(1, 1200);
-      });
+      const playClip = () =>
+        a.play().then(() => {
+          this.playing = true;
+          this.fade(1, 1200);
+        });
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
           await playClip();
@@ -112,10 +116,20 @@ export class SongPlayer {
           width: 320,
           height: 180,
           videoId: source.videoId,
-          playerVars: { autoplay: 1, controls: 0, disablekb: 1, rel: 0, playsinline: 1, start: Math.floor(start), iv_load_policy: 3 },
+          playerVars: {
+            autoplay: 1,
+            controls: 0,
+            disablekb: 1,
+            rel: 0,
+            playsinline: 1,
+            start: Math.floor(start),
+            iv_load_policy: 3,
+          },
           events: {
             onReady: () => resolve(p),
-            onStateChange: (e) => { if (e.data === YT.PlayerState.PLAYING) this.playing = true; },
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.PLAYING) this.playing = true;
+            },
           },
         });
         this.yt = p;
@@ -130,7 +144,13 @@ export class SongPlayer {
     this.fade(1, 1500);
     // autoplay can be blocked if the page never got a click
     setTimeout(() => {
-      if (gen === this.gen && this.yt && this.yt.getPlayerState?.() !== YT.PlayerState.PLAYING && !this.playing) this.onBlocked?.(() => this.yt?.playVideo());
+      if (
+        gen === this.gen &&
+        this.yt &&
+        this.yt.getPlayerState?.() !== YT.PlayerState.PLAYING &&
+        !this.playing
+      )
+        this.onBlocked?.(() => this.yt?.playVideo());
     }, 3000);
   }
 

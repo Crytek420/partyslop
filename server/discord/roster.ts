@@ -78,21 +78,38 @@ function font(): string | null {
   return fontFile;
 }
 
-const escapeMarkup = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escapeMarkup = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Only Latin-1 (the font has nothing else – emoji etc. would be boxes); long names are shortened. */
 export function imageName(name: string): string {
-  const clean = [...name].filter((c) => c >= ' ' && c <= 'ÿ').join('').trim() || '?';
+  const clean =
+    [...name]
+      .filter((c) => c >= ' ' && c <= 'ÿ')
+      .join('')
+      .trim() || '?';
   return clean.length > NAME_MAX ? `${clean.slice(0, NAME_MAX - 1)}.` : clean;
 }
 
 /** A line of text as a transparent PNG (null without font). */
-async function text(s: string, size: number, color: string): Promise<{ data: Buffer; width: number; height: number } | null> {
+async function text(
+  s: string,
+  size: number,
+  color: string,
+): Promise<{ data: Buffer; width: number; height: number } | null> {
   const fontfile = font();
   if (!fontfile) return null;
   const { data, info } = await sharp({
-    text: { text: `<span foreground="${color}">${escapeMarkup(s)}</span>`, font: `${FAMILY} ${size}`, fontfile, rgba: true, dpi: 72 },
-  }).png().toBuffer({ resolveWithObject: true });
+    text: {
+      text: `<span foreground="${color}">${escapeMarkup(s)}</span>`,
+      font: `${FAMILY} ${size}`,
+      fontfile,
+      rgba: true,
+      dpi: 72,
+    },
+  })
+    .png()
+    .toBuffer({ resolveWithObject: true });
   return { data, width: info.width, height: info.height };
 }
 
@@ -104,28 +121,54 @@ function isLight(hex: string): boolean {
   return 0.299 * r + 0.587 * g + 0.114 * b > 160;
 }
 
-const roundMask =Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" rx="14" fill="#fff"/></svg>`);
+const roundMask = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" rx="14" fill="#fff"/></svg>`,
+);
 
 async function picture(p: SnapPlayer, avatars: boolean): Promise<Buffer> {
   if (avatars && p.avatar && fs.existsSync(p.avatar)) {
     try {
-      return await sharp(p.avatar).resize(TILE, TILE, { fit: 'cover' }).ensureAlpha()
-        .composite([{ input: roundMask, blend: 'dest-in' }]).png().toBuffer();
-    } catch { /* broken file: fall back to the color tile */ }
+      return await sharp(p.avatar)
+        .resize(TILE, TILE, { fit: 'cover' })
+        .ensureAlpha()
+        .composite([{ input: roundMask, blend: 'dest-in' }])
+        .png()
+        .toBuffer();
+    } catch {
+      /* broken file: fall back to the color tile */
+    }
   }
   const color = /^#[0-9a-f]{3,8}$/i.test(p.color) ? p.color : '#5d275d';
-  const tile = sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" rx="14" fill="${color}"/></svg>`));
-  const initial = await text(p.bot ? 'BOT' : imageName(p.name)[0].toUpperCase(), p.bot ? 36 : 72, isLight(color) ? BG : '#ffffff');
+  const tile = sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" rx="14" fill="${color}"/></svg>`,
+    ),
+  );
+  const initial = await text(
+    p.bot ? 'BOT' : imageName(p.name)[0].toUpperCase(),
+    p.bot ? 36 : 72,
+    isLight(color) ? BG : '#ffffff',
+  );
   if (!initial) return tile.png().toBuffer();
-  return tile.composite([{
-    input: initial.data,
-    left: Math.max(0, Math.round((TILE - initial.width) / 2)),
-    top: Math.max(0, Math.round((TILE - initial.height) / 2)),
-  }]).png().toBuffer();
+  return tile
+    .composite([
+      {
+        input: initial.data,
+        left: Math.max(0, Math.round((TILE - initial.width) / 2)),
+        top: Math.max(0, Math.round((TILE - initial.height) / 2)),
+      },
+    ])
+    .png()
+    .toBuffer();
 }
 
 /** Size of the roster image for n players. */
-export function rosterSize(n: number): { width: number; height: number; cols: number; rows: number } {
+export function rosterSize(n: number): {
+  width: number;
+  height: number;
+  cols: number;
+  rows: number;
+} {
   const cols = Math.max(1, Math.min(MAX_COLS, n));
   const rows = Math.max(1, Math.ceil(n / cols));
   return {
@@ -137,7 +180,10 @@ export function rosterSize(n: number): { width: number; height: number; cols: nu
 }
 
 /** The roster PNG. `avatars: false` (DISCORD_AVATARS=0): no selfies, only color tiles. */
-export async function renderRoster(players: SnapPlayer[], { avatars = true } = {}): Promise<Buffer> {
+export async function renderRoster(
+  players: SnapPlayer[],
+  { avatars = true } = {},
+): Promise<Buffer> {
   const { width, height, cols } = rosterSize(players.length);
   const layers: OverlayOptions[] = [];
   for (const [i, p] of players.entries()) {
@@ -145,14 +191,30 @@ export async function renderRoster(players: SnapPlayer[], { avatars = true } = {
     const y = PAD + Math.floor(i / cols) * (TILE + NAME_H + GAP);
     layers.push({ input: await picture(p, avatars), left: x, top: y });
     // offline players (a running game keeps them) are dimmed
-    if (!p.online) layers.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" rx="14" fill="${BG}" fill-opacity="0.6"/></svg>`), left: x, top: y });
+    if (!p.online)
+      layers.push({
+        input: Buffer.from(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}"><rect width="${TILE}" height="${TILE}" rx="14" fill="${BG}" fill-opacity="0.6"/></svg>`,
+        ),
+        left: x,
+        top: y,
+      });
     const name = await text(imageName(p.name), 22, p.watching || !p.online ? '#94b0c2' : '#f4f4f4');
     if (name) {
       // centered under the tile; a name wider than tile + gap is cut
       const w = Math.min(name.width, TILE + GAP);
-      const input = w < name.width ? await sharp(name.data).extract({ left: 0, top: 0, width: w, height: name.height }).png().toBuffer() : name.data;
+      const input =
+        w < name.width
+          ? await sharp(name.data)
+              .extract({ left: 0, top: 0, width: w, height: name.height })
+              .png()
+              .toBuffer()
+          : name.data;
       layers.push({ input, left: Math.max(0, x + Math.round((TILE - w) / 2)), top: y + TILE + 2 });
     }
   }
-  return sharp({ create: { width, height, channels: 4, background: BG } }).composite(layers).png().toBuffer();
+  return sharp({ create: { width, height, channels: 4, background: BG } })
+    .composite(layers)
+    .png()
+    .toBuffer();
 }

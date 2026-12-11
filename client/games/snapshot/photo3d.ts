@@ -34,7 +34,9 @@ export class PhotoCam {
     this.pids = kit.avatars.map((a) => a.pid);
     this.ready = this.stage.ready.then(() => {
       if (this.stage.destroyed) return;
-      this.forest = new Forest3D(kit.map, this.stage.view, { ground: kit.ground ?? groundCanvas(kit.map) });
+      this.forest = new Forest3D(kit.map, this.stage.view, {
+        ground: kit.ground ?? groundCanvas(kit.map),
+      });
       for (const a of kit.avatars) this.forest.addPlayer(a.pid, a.front, a.back);
     });
   }
@@ -44,23 +46,38 @@ export class PhotoCam {
     const cv = out || document.createElement('canvas');
     cv.width = PW;
     cv.height = PH;
-    const job = this.queue.then(() => this.ready).then(() => {
-      if (this.stage.destroyed) return;
-      const f = this.forest;
-      // avatars are painted asynchronously (selfies, gear): take the latest look
-      f.refreshAvatars();
-      const eye = { x: p.x, y: p.y };
-      for (const pid of this.pids) {
-        const r = p.scene.find((s) => s[0] === pid);
-        f.setPlayer(pid, pid === p.pid || !r ? null : {
-          x: r[1], y: r[2], yaw: r[3], pitch: 0, zoom: 1, moving: false, ready: true,
-          status: r[4] < 1 && r[4] <= TINY_SCALE + 0.01 ? 'tiny' : null, dazzled: false,
-        }, eye);
-      }
-      f.firstPerson(p.x, p.y, p.yaw, p.pitch, lens(p.zoom).fovV);
-      f.update(0);
-      this.stage.capture(cv);
-    });
+    const job = this.queue
+      .then(() => this.ready)
+      .then(() => {
+        if (this.stage.destroyed) return;
+        const f = this.forest;
+        // avatars are painted asynchronously (selfies, gear): take the latest look
+        f.refreshAvatars();
+        const eye = { x: p.x, y: p.y };
+        for (const pid of this.pids) {
+          const r = p.scene.find((s) => s[0] === pid);
+          f.setPlayer(
+            pid,
+            pid === p.pid || !r
+              ? null
+              : {
+                  x: r[1],
+                  y: r[2],
+                  yaw: r[3],
+                  pitch: 0,
+                  zoom: 1,
+                  moving: false,
+                  ready: true,
+                  status: r[4] < 1 && r[4] <= TINY_SCALE + 0.01 ? 'tiny' : null,
+                  dazzled: false,
+                },
+            eye,
+          );
+        }
+        f.firstPerson(p.x, p.y, p.yaw, p.pitch, lens(p.zoom).fovV);
+        f.update(0);
+        this.stage.capture(cv);
+      });
     this.queue = job.catch(() => {});
     return cv;
   }

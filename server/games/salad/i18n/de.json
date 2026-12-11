@@ -65,10 +65,22 @@
     "answers": "Antworten gebaut"
   },
   "ach": {
-    "volltreffer": { "name": "Volltreffer", "desc": "Alle Stimmen eines Duells bekommen (mind. 2)." },
-    "salatbar": { "name": "Salatbar", "desc": "Eine Antwort aus Wörtern von mindestens 4 Mitspielern gebaut." },
-    "ghostwriter": { "name": "Ghostwriter", "desc": "Deine Wörter steckten in einem Spiel in drei Siegerantworten." },
-    "chefkoch": { "name": "Chefkoch", "desc": "Wortsalat gegen mindestens 2 Gegner allein gewonnen." }
+    "volltreffer": {
+      "name": "Volltreffer",
+      "desc": "Alle Stimmen eines Duells bekommen (mind. 2)."
+    },
+    "salatbar": {
+      "name": "Salatbar",
+      "desc": "Eine Antwort aus Wörtern von mindestens 4 Mitspielern gebaut."
+    },
+    "ghostwriter": {
+      "name": "Ghostwriter",
+      "desc": "Deine Wörter steckten in einem Spiel in drei Siegerantworten."
+    },
+    "chefkoch": {
+      "name": "Chefkoch",
+      "desc": "Wortsalat gegen mindestens 2 Gegner allein gewonnen."
+    }
   },
   "errors": {
     "noQuestions": "Zu wenige Fragen für so viele Spieler. Wähle mehr Fragensammlungen."

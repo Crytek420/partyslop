@@ -8,16 +8,24 @@ import type { GameDef } from '../types.ts';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 
-const ids = fs.readdirSync(DIR, { withFileTypes: true })
+const ids = fs
+  .readdirSync(DIR, { withFileTypes: true })
   .filter((e) => e.isDirectory() && fs.existsSync(path.join(DIR, e.name, 'index.ts')))
   .map((e) => e.name);
 
-const all: GameDef[] = (await Promise.all(ids.map(async (id) => {
-  const def: GameDef | undefined = (await import(`./${id}/index.ts`)).default;
-  if (!def) throw new Error(`server/games/${id}/index.ts has no default export (its GameDef)`);
-  if (def.id !== id) throw new Error(`server/games/${id}/index.ts: id "${def.id}" must match its folder "${id}"`);
-  return def;
-}))).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.id.localeCompare(b.id));
+const all: GameDef[] = (
+  await Promise.all(
+    ids.map(async (id) => {
+      const def: GameDef | undefined = (await import(`./${id}/index.ts`)).default;
+      if (!def) throw new Error(`server/games/${id}/index.ts has no default export (its GameDef)`);
+      if (def.id !== id)
+        throw new Error(
+          `server/games/${id}/index.ts: id "${def.id}" must match its folder "${id}"`,
+        );
+      return def;
+    }),
+  )
+).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.id.localeCompare(b.id));
 
 /** Every game, beta ones included: texts and achievements (earned titles stay visible). */
 export const allGames = new Map(all.map((g) => [g.id, g]));

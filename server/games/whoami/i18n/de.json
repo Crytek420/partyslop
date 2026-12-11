@@ -66,11 +66,23 @@
     "wrong": "Falsche Tipps"
   },
   "ach": {
-    "mind_reader": { "name": "Gedankenleser", "desc": "Eine Figur schon nach dem ersten Hinweis erraten." },
-    "quick": { "name": "Blitzmerker", "desc": "Innerhalb von 3 Sekunden nach einem neuen Hinweis richtig geraten." },
-    "last_second": { "name": "Auf den letzten Drücker", "desc": "Richtig geraten, als nur noch höchstens 2 Buchstaben fehlten." },
+    "mind_reader": {
+      "name": "Gedankenleser",
+      "desc": "Eine Figur schon nach dem ersten Hinweis erraten."
+    },
+    "quick": {
+      "name": "Blitzmerker",
+      "desc": "Innerhalb von 3 Sekunden nach einem neuen Hinweis richtig geraten."
+    },
+    "last_second": {
+      "name": "Auf den letzten Drücker",
+      "desc": "Richtig geraten, als nur noch höchstens 2 Buchstaben fehlten."
+    },
     "detective": { "name": "Meisterdetektiv", "desc": "Drei Figuren in einem Spiel erraten." },
-    "whoami_champ": { "name": "Promi-Kenner", "desc": "„Wer bin ich?“ gegen mindestens 2 Gegner gewonnen." },
+    "whoami_champ": {
+      "name": "Promi-Kenner",
+      "desc": "„Wer bin ich?“ gegen mindestens 2 Gegner gewonnen."
+    },
     "wild_guess": { "name": "Schuss ins Blaue", "desc": "Bei einer Figur viermal danebengelegen." }
   },
   "errors": {

@@ -110,7 +110,14 @@ export interface ResultView extends Base {
   battle: number;
   battles: number;
   topic: string;
-  options: (VoteOption & { voters: string[]; audience: number; points: number; rhymes: number; fire: number; boo: number })[];
+  options: (VoteOption & {
+    voters: string[];
+    audience: number;
+    points: number;
+    rhymes: number;
+    fire: number;
+    boo: number;
+  })[];
   winner: string | null;
   sweep: string | null;
   forfeit: boolean;
@@ -170,15 +177,37 @@ type PhoneVote = VoteView & { mine: number; canVote: boolean; vote: number | nul
 
 export type RapPlayerView =
   | Intro
-  | (Base & { screen: 'words'; endsAt: number; topic: string; opponent: string; current: WordTask | null; count: number; answered: number; max: number })
-  | (Base & { screen: 'write'; endsAt: number; topic: string; current: BarTask | null; count: number; answered: number; max: number })
+  | (Base & {
+      screen: 'words';
+      endsAt: number;
+      topic: string;
+      opponent: string;
+      current: WordTask | null;
+      count: number;
+      answered: number;
+      max: number;
+    })
+  | (Base & {
+      screen: 'write';
+      endsAt: number;
+      topic: string;
+      current: BarTask | null;
+      count: number;
+      answered: number;
+      max: number;
+    })
   | (Base & { screen: 'prep' })
   | PhoneBattle
   | PhoneVote
   | (ResultView & { mine: number | null })
   | { screen: 'scores'; key: string; pid?: string; score?: number; rank?: number; players: number };
 
-export type RapAudienceView = Intro | { screen: 'wait'; key: string } | PhoneBattle | PhoneVote | ResultView;
+export type RapAudienceView =
+  | Intro
+  | { screen: 'wait'; key: string }
+  | PhoneBattle
+  | PhoneVote
+  | ResultView;
 
 export type RapTypes = {
   host: RapHostView;
@@ -190,9 +219,8 @@ export type RapTypes = {
     /** a verse starts: the rapped voice as base64 MP3 (null: no voice) */
     | { e: 'verse'; i: number; audio: string | null };
   playerEvent: { e: 'voted'; id: number };
-  playerMsg:
-    /** g: the gender of the word in a gendered slot (missing: from an article in text, else guessed) */
-    | { a: 'word'; i: number; text: string; g?: Gender }
+  playerMsg: /** g: the gender of the word in a gendered slot (missing: from an article in text, else guessed) */
+  | { a: 'word'; i: number; text: string; g?: Gender }
     | { a: 'bar'; i: number; text: string }
     | { a: 'vote'; id: number }
     | { a: 'react'; kind: 'fire' | 'boo' };
@@ -233,7 +261,14 @@ export function splitArticle(text: string): { word: string; g: Gender | null } {
   const m = /^(der|die|das|einen|eine|ein)\s+(.*\p{L}.*)$/iu.exec(text.trim());
   if (!m) return { word: text.trim(), g: null };
   const art = m[1].toLowerCase();
-  const g: Gender | null = art === 'der' || art === 'einen' ? 'm' : art === 'die' || art === 'eine' ? 'f' : art === 'das' ? 'n' : null;
+  const g: Gender | null =
+    art === 'der' || art === 'einen'
+      ? 'm'
+      : art === 'die' || art === 'eine'
+        ? 'f'
+        : art === 'das'
+          ? 'n'
+          : null;
   return { word: m[2].trim(), g };
 }
 
@@ -242,7 +277,12 @@ export function splitArticle(text: string): { word: string; g: Gender | null } {
  * pre-selects it and the player can change it.
  */
 export function guessGender(word: string): Gender {
-  const w = word.trim().toLowerCase().split(/[\s-]+/).pop() || '';
+  const w =
+    word
+      .trim()
+      .toLowerCase()
+      .split(/[\s-]+/)
+      .pop() || '';
   if (/(chen|lein|ment|tum|um|nis|zeug|o)$/.test(w)) return 'n';
   if (/(ung|heit|keit|schaft|ion|tät|ik|ei|ie|ur|e)$/.test(w)) return 'f';
   return 'm';
