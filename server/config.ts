@@ -232,8 +232,11 @@ export const config = {
   ytdlpArgs: env.YTDLP_ARGS || '',
   /** Run "yt-dlp -U" on start (YouTube changes often). */
   ytdlpUpdate: env.YTDLP_UPDATE === '1' || env.YTDLP_UPDATE === 'true',
-  /** Comma separated list of emoji emotes. */
-  emotes: list(env.EMOTES, '😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀'),
+  /**
+   * Deprecated: the emoji list is edited on the admin page and stored in EMOTES_DIR/emotes.json.
+   * Only read once, to fill that file when it doesn't exist yet.
+   */
+  legacyEmotes: env.EMOTES ? list(env.EMOTES, '') : null,
   /** Seconds without a heartbeat after which a phone leaves the lobby (0 = never). */
   idleTimeout: int(env.IDLE_TIMEOUT, 30),
   /** Seconds in the background (app hidden) after which a phone leaves the lobby (0 = never). */

@@ -169,7 +169,7 @@ client/            browser code (compiled to dist/web, served as /js/… and /ga
                    ui.ts (screens, timers, intros, standings), api.ts (what game screens get),
                    drawing pad, cards (hands, piles, touch drag & drop), text input, settings form
   js/host/         host screen: lobby, podium, stats
-  js/player/       start page (HOST / JOIN, host login), phone app: auth, profiles, selfie editor, emote bar
+  js/player/       start page (HOST / JOIN, host login), phone app: auth, profiles, selfies (common/sticker-editor.ts), emote bar
   js/admin/        admin page: lobbies, Discord bot, profiles, version
   js/preview/      TV preview (/preview.html): game screens from fixtures, fake players
   games/<id>/      host.ts + player.ts of each game (+ fixtures.ts: sample TV screens)

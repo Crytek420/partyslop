@@ -452,50 +452,20 @@ body.host {
   z-index: 300;
   overflow: hidden;
 }
-body.focus .emote-fly .emote-sway {
+body.focus .emote-fly img {
   opacity: 0.4;
 }
+/* rises fast to 25–50 % of the screen, holds, fades (animated in client/js/host/main.ts) */
 .emote-fly {
   position: absolute;
-  bottom: -12vh;
-  animation: emote-rise var(--dur, 3.4s) linear forwards;
-}
-.emote-fly .emote-sway {
-  animation: emote-sway 1.1s steps(4) infinite alternate;
+  opacity: 0;
+  will-change: transform, opacity;
 }
 .emote-fly img {
-  width: 7vh;
-  height: 7vh;
+  width: var(--emote-vh, 7vh);
+  height: var(--emote-vh, 7vh);
   display: block;
   filter: drop-shadow(4px 4px 0 rgba(13, 8, 32, 0.6));
-}
-@keyframes emote-rise {
-  0% {
-    transform: translateY(0) scale(0.4);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-    transform: translateY(-10vh) scale(1.1);
-  }
-  14% {
-    transform: translateY(-16vh) scale(1);
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-95vh) scale(0.9);
-    opacity: 0;
-  }
-}
-@keyframes emote-sway {
-  from {
-    transform: translateX(-2.5vh) rotate(-8deg);
-  }
-  to {
-    transform: translateX(2.5vh) rotate(8deg);
-  }
 }
 
 /* ------------------------------------------------------ achievement toasts */

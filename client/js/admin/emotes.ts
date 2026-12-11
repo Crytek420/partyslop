@@ -2,14 +2,19 @@ import { h, clear, toast } from '../common/dom.js';
 import { t } from '../common/i18n.js';
 import { emojiImg, emoteImg } from '../common/pixel.js';
 import { confirmBtn } from '../common/ui.js';
+import {
+  stickerEditor,
+  type StickerProject,
+  type StickerResult,
+} from '../common/sticker-editor.js';
 import { EMOTE_EMOTIONS, type Emotion } from '/shared/items.js';
-import type { AdminEmote, AdminEmotes, EmoteCrop } from '/shared/protocol.js';
+import { EMOTE_SIZES, type AdminEmote, type AdminEmotes, type Emote } from '/shared/protocol.js';
 
 /**
- * Custom emotes on the admin page: pictures from the NAS folder (EMOTES_DIR) and uploaded ones.
- * Each can be renamed, given an emotion, hidden, sorted and cropped; animated GIFs stay animated
- * (pixelated to 32×32 like the still ones). The server stores the changes – the NAS folder itself
- * may be read-only.
+ * The emote bar on the admin page: emojis and pictures of the emotes folder (EMOTES_DIR, e.g. a
+ * NAS share) in one sortable list. Emojis are added here; pictures are put into the folder or
+ * uploaded here, and designed in the sticker editor (cut out, text, stickers, outline – animated
+ * GIFs stay animated). Everything is stored in the folder itself.
  */
 
 type Call = (
@@ -28,41 +33,106 @@ const EMOTION_ICON: Record<Emotion, string> = {
   sad: '😢',
   disappointed: '🙄',
 };
-/** the crop stage: the picture fits into this box (CSS pixels) */
-const STAGE = 360;
-/** the smallest crop (picture pixels) */
-const MIN_CROP = 4;
+/** quick picks for the emoji list (any other emoji can be pasted) */
+const EMOJI_PICKS = [
+  '😂',
+  '🤣',
+  '😆',
+  '😊',
+  '😍',
+  '🥰',
+  '😎',
+  '🤩',
+  '🥳',
+  '😏',
+  '🤔',
+  '🧐',
+  '😮',
+  '😲',
+  '😱',
+  '🤯',
+  '😳',
+  '🥺',
+  '😢',
+  '😭',
+  '😡',
+  '🤬',
+  '😤',
+  '🙄',
+  '😴',
+  '🤮',
+  '🤡',
+  '💀',
+  '👻',
+  '💩',
+  '🐐',
+  '🦄',
+  '❤️',
+  '💔',
+  '🔥',
+  '✨',
+  '💯',
+  '💥',
+  '👍',
+  '👎',
+  '👏',
+  '🙌',
+  '💪',
+  '🤝',
+  '🙏',
+  '👀',
+  '🎉',
+  '🍻',
+];
+/** the sticker editor's result for emotes (the server makes 32×32 out of it) */
+const EDIT_SIZE = 128;
 
 const errorText = (code?: string) =>
   t(
-    code === 'too_large'
-      ? 'admin.emotes.tooLarge'
-      : code === 'bad_image'
-        ? 'admin.emotes.badImage'
-        : 'admin.error',
+    {
+      too_large: 'admin.emotes.tooLarge',
+      bad_image: 'admin.emotes.badImage',
+      bad_emoji: 'admin.emotes.badEmoji',
+      duplicate: 'admin.emotes.duplicate',
+      read_only: 'admin.emotes.readOnlyErr',
+    }[code ?? ''] ?? 'admin.error',
   );
 
-/** What the editor works on: a stored emote, or a picture that is about to be uploaded. */
-interface Draft {
-  emote: AdminEmote | null;
-  file: File | null;
-  src: string;
-  name: string;
-  emotion: Emotion | null | 'auto';
-  hidden: boolean;
-  still: boolean;
-  crop: EmoteCrop | null;
-  /** the picture may be animated (GIF / WebP): offer "keep the animation" */
-  animated: boolean;
+const emoteOf = (e: AdminEmote): Emote =>
+  e.type === 'emoji'
+    ? { id: e.id, type: 'emoji', value: e.value, emotion: e.emotion }
+    : { id: e.id, type: 'img', url: e.url ?? undefined, name: e.name, emotion: e.emotion };
+
+function readDataUrl(f: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result));
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(f);
+  });
+}
+
+/** The sticker editor's result as the server takes it. */
+async function editBody(r: StickerResult) {
+  return {
+    data: await readDataUrl(r.blob),
+    frames: r.frames,
+    delays: r.delays,
+    project: r.project,
+  };
 }
 
 export function emotesPanel(call: Call): HTMLElement {
   const root = h('div.admin-emotes');
-  const listEl = h('div.admin-emote-grid');
-  const emojiEl = h('div.admin-emote-emojis');
+  const warnEl = h('div.admin-emote-warn');
   const hintEl = h('div.muted.admin-hint');
-  const editorEl = h('div.admin-emote-editor-slot');
+  const toolsEl = h('div.row.wrap.admin-emote-tools');
+  const emojiBox = h('div.admin-emoji-add.hidden');
+  const settingsEl = h('details.admin-emote-settings');
+  const detailEl = h('div.admin-emote-detail-slot');
+  const listEl = h('div.admin-emote-grid');
   let data: AdminEmotes | null = null;
+  let open: string | null = null;
 
   const fileIn = h('input', {
     type: 'file',
@@ -73,32 +143,13 @@ export function emotesPanel(call: Call): HTMLElement {
   fileIn.addEventListener('change', () => {
     const files = [...(fileIn.files || [])];
     fileIn.value = '';
-    if (files.length === 1) openEditor(null, files[0]);
+    if (files.length === 1) uploadOne(files[0]);
     else if (files.length) uploadMany(files);
   });
 
-  root.append(
-    hintEl,
-    h(
-      'div.row.wrap.admin-emote-tools',
-      h(
-        'button.btn.small.yellow',
-        { onclick: () => fileIn.click() },
-        emojiImg('📤', 16),
-        ` ${t('admin.emotes.upload')}`,
-      ),
-      h(
-        'button.btn.small.ghost',
-        { title: t('admin.emotes.rescanHint'), onclick: rescan },
-        emojiImg('🔄', 16),
-        ` ${t('admin.emotes.rescan')}`,
-      ),
-      fileIn,
-    ),
-    editorEl,
-    emojiEl,
-    listEl,
-  );
+  root.append(warnEl, hintEl, toolsEl, settingsEl, emojiBox, detailEl, listEl, fileIn);
+
+  const writable = () => !!data?.storage.writable;
 
   async function load() {
     try {
@@ -111,6 +162,118 @@ export function emotesPanel(call: Call): HTMLElement {
     }
   }
 
+  function render() {
+    if (!data) return;
+    const { storage, dir } = data;
+    clear(warnEl);
+    if (!storage.writable)
+      warnEl.append(
+        h('div.admin-warn', emojiImg('🔒', 16), ` ${t('admin.emotes.readOnly', { dir })}`),
+      );
+    if (storage.mounted === false)
+      warnEl.append(
+        h('div.admin-warn', emojiImg('⚠️', 16), ` ${t('admin.emotes.notMounted', { dir })}`),
+      );
+    clear(hintEl).append(t('admin.emotes.hint', { dir, size: data.size }));
+    clear(toolsEl);
+    if (writable())
+      toolsEl.append(
+        h(
+          'button.btn.small.yellow',
+          { onclick: () => fileIn.click() },
+          emojiImg('📤', 16),
+          ` ${t('admin.emotes.upload')}`,
+        ),
+        h(
+          'button.btn.small.cyan',
+          {
+            onclick: () => {
+              emojiBox.classList.toggle('hidden');
+              if (!emojiBox.classList.contains('hidden')) renderEmojiBox();
+            },
+          },
+          emojiImg('😀', 16),
+          ` ${t('admin.emotes.addEmoji')}`,
+        ),
+      );
+    toolsEl.append(
+      h(
+        'button.btn.small.ghost',
+        { title: t('admin.emotes.rescanHint'), onclick: rescan },
+        emojiImg('🔄', 16),
+        ` ${t('admin.emotes.rescan')}`,
+      ),
+    );
+    if (!writable()) emojiBox.classList.add('hidden');
+    renderSettings();
+    const el = clear(listEl);
+    if (!data.emotes.length) el.append(h('div.muted', t('admin.emotes.none')));
+    data.emotes.forEach((e, i) => el.append(card(e, i)));
+    const cur = data.emotes.find((e) => e.id === open);
+    if (cur) renderDetail(cur);
+    else clear(detailEl);
+  }
+
+  /** GIF loops on the TV, cooldowns of the sizes (seconds). */
+  function renderSettings() {
+    if (!data) return;
+    const st = data.settings;
+    const num = (value: number, min: number, max: number) =>
+      h('input.input.admin-num', {
+        type: 'number',
+        min: String(min),
+        max: String(max),
+        value: String(value),
+        disabled: !writable(),
+      });
+    const loops = num(st.loops, 1, 10);
+    const cds = Object.fromEntries(
+      EMOTE_SIZES.map((sz) => [sz, num(Math.round(st.cooldowns[sz] / 100) / 10, 0, 600)]),
+    );
+    const wasOpen = settingsEl.open;
+    clear(settingsEl).append(
+      h('summary', emojiImg('⚙️', 14), ` ${t('admin.emotes.settings')}`),
+      h(
+        'div.admin-emote-settings-body',
+        h(
+          'label',
+          h('b', t('admin.emotes.loops')),
+          loops,
+          h('span.muted', t('admin.emotes.loopsHint')),
+        ),
+        ...EMOTE_SIZES.map((sz) =>
+          h(
+            'label',
+            h('b', t('admin.emotes.cooldown', { size: t(`admin.emotes.sizes.${sz}`) })),
+            cds[sz],
+            h('span.muted', t('admin.emotes.seconds')),
+          ),
+        ),
+        writable()
+          ? h(
+              'button.btn.small.yellow',
+              {
+                onclick: async () => {
+                  const r = await call('POST', '/api/admin/emotes/settings', {
+                    loops: Number(loops.value),
+                    cooldowns: Object.fromEntries(
+                      EMOTE_SIZES.map((sz) => [sz, Math.round(Number(cds[sz].value) * 1000)]),
+                    ),
+                  });
+                  if (!r.ok) return void toast(errorText(r.error), { cls: 'err' });
+                  toast(t('admin.emotes.settingsSaved'));
+                  load();
+                },
+              },
+              emojiImg('💾', 14),
+              ` ${t('admin.emotes.save')}`,
+            )
+          : null,
+      ),
+    );
+    settingsEl.open = wasOpen;
+  }
+
   async function rescan() {
     const r = await call('POST', '/api/admin/emotes/rescan');
     if (!r.ok) return void toast(t('admin.error'), { cls: 'err' });
@@ -118,70 +281,63 @@ export function emotesPanel(call: Call): HTMLElement {
     load();
   }
 
-  function render() {
-    if (!data) return;
-    clear(hintEl).append(t('admin.emotes.hint', { dir: data.dir, size: data.size }));
-    clear(emojiEl).append(
-      h('span.muted', `${t('admin.emotes.emojis')} `),
-      ...data.emojis.map((e) => emoteImg(e, 24)),
-    );
-    const el = clear(listEl);
-    if (!data.emotes.length) return void el.append(h('div.muted', t('admin.emotes.none')));
-    data.emotes.forEach((e, i) => el.append(card(e, i)));
-  }
+  // --------------------------------------------------------------- the list
 
   function card(e: AdminEmote, i: number) {
-    const list = data!.emotes;
-    const badges = [
-      h(
-        `span.chip.admin-emote-src.${e.source}`,
-        { title: e.file },
-        t(e.source === 'nas' ? 'admin.emotes.nas' : 'admin.emotes.uploaded'),
-      ),
-      e.frames > 1 && !e.still ? h('span.chip.admin-emote-gif', 'GIF') : null,
-      e.hidden ? h('span.chip.admin-emote-hidden', t('admin.emotes.hidden')) : null,
-    ];
+    const n = data!.emotes.length;
     return h(
-      `div.admin-emote${e.hidden ? '.is-hidden' : ''}${e.error ? '.is-broken' : ''}`,
+      `div.admin-emote${e.hidden ? '.is-hidden' : ''}${e.error ? '.is-broken' : ''}${open === e.id ? '.is-open' : ''}`,
       h(
         'button.admin-emote-pic',
-        { title: t('admin.emotes.edit'), onclick: () => openEditor(e, null) },
-        e.url
-          ? h('img.px', { src: e.url, alt: e.name, width: 64, height: 64, draggable: 'false' })
-          : emojiImg('⚠️', 32),
+        { title: t('admin.emotes.edit'), onclick: () => toggle(e.id) },
+        e.type === 'img' && !e.url ? emojiImg('⚠️', 32) : emoteImg(emoteOf(e), 48),
       ),
-      h('div.admin-emote-name', { title: e.name }, e.name),
+      h('div.admin-emote-name', { title: e.file ?? e.name }, e.name),
       h(
         'div.admin-emote-meta',
         e.emotion
-          ? emojiImg(EMOTION_ICON[e.emotion], 16)
+          ? h(
+              'span',
+              { title: t(`admin.emotes.emotions.${e.emotion}`) },
+              emojiImg(EMOTION_ICON[e.emotion], 14),
+            )
           : h('span.muted', { title: t('admin.emotes.noEmotion') }, '–'),
-        ...badges,
+        h(
+          `span.chip.admin-emote-src.${e.type}`,
+          t(e.type === 'emoji' ? 'admin.emotes.emoji' : 'admin.emotes.picture'),
+        ),
+        e.type === 'img' && (e.frames ?? 1) > 1 ? h('span.chip.admin-emote-gif', 'GIF') : null,
+        e.edited ? h('span.chip.admin-emote-edited', t('admin.emotes.edited')) : null,
+        e.hidden ? h('span.chip.admin-emote-hidden', t('admin.emotes.hidden')) : null,
+        h(
+          `span.chip.admin-emote-size.size-${e.size}`,
+          { title: t(`admin.emotes.sizes.${e.size}`) },
+          e.size,
+        ),
+        e.nsfw ? h('span.chip.admin-emote-nsfw', '18+') : null,
       ),
-      e.error ? h('div.err.admin-emote-err', t('admin.emotes.broken')) : null,
-      h(
-        'div.row.admin-emote-actions',
-        h(
-          'button.btn.small.ghost',
-          { title: t('admin.emotes.left'), disabled: i === 0, onclick: () => move(i, -1) },
-          '◀',
-        ),
-        h(
-          'button.btn.small.ghost',
-          {
-            title: t('admin.emotes.right'),
-            disabled: i === list.length - 1,
-            onclick: () => move(i, 1),
-          },
-          '▶',
-        ),
-        h(
-          'button.btn.small.cyan',
-          { title: t('admin.emotes.edit'), onclick: () => openEditor(e, null) },
-          emojiImg('✏️', 14),
-        ),
-      ),
+      writable()
+        ? h(
+            'div.row.admin-emote-actions',
+            h(
+              'button.btn.small.ghost',
+              { title: t('admin.emotes.left'), disabled: i === 0, onclick: () => move(i, -1) },
+              '◀',
+            ),
+            h(
+              'button.btn.small.ghost',
+              { title: t('admin.emotes.right'), disabled: i === n - 1, onclick: () => move(i, 1) },
+              '▶',
+            ),
+          )
+        : null,
     );
+  }
+
+  function toggle(id: string) {
+    open = open === id ? null : id;
+    render();
+    if (open) detailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   async function move(i: number, d: number) {
@@ -189,7 +345,261 @@ export function emotesPanel(call: Call): HTMLElement {
     const ids = data.emotes.map((e) => e.id);
     [ids[i], ids[i + d]] = [ids[i + d], ids[i]];
     const r = await call('POST', '/api/admin/emotes/order', { ids });
-    if (!r.ok) toast(t('admin.error'), { cls: 'err' });
+    if (!r.ok) toast(errorText(r.error), { cls: 'err' });
+    load();
+  }
+
+  // --------------------------------------------------------------- emojis
+
+  function renderEmojiBox() {
+    const input = h('input.input.admin-emoji-input', {
+      maxlength: '16',
+      placeholder: t('admin.emotes.emojiInput'),
+      autocomplete: 'off',
+    });
+    const err = h('div.err');
+    const add = async (value: string) => {
+      err.textContent = '';
+      const r = await call('POST', '/api/admin/emotes', { type: 'emoji', value: value.trim() });
+      if (!r.ok) return void (err.textContent = errorText(r.error));
+      toast(t('admin.emotes.emojiAdded'));
+      input.value = '';
+      load();
+    };
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && input.value.trim()) add(input.value);
+    });
+    const have = new Set(data?.emotes.filter((e) => e.type === 'emoji').map((e) => e.value));
+    clear(emojiBox).append(
+      h(
+        'div.row.wrap',
+        input,
+        h(
+          'button.btn.small.yellow',
+          { onclick: () => input.value.trim() && add(input.value) },
+          t('admin.emotes.add'),
+        ),
+        err,
+      ),
+      h(
+        'div.admin-emoji-picks',
+        EMOJI_PICKS.filter((e) => !have.has(e)).map((e) =>
+          h('button.admin-emoji-pick', { title: e, onclick: () => add(e) }, emojiImg(e, 24)),
+        ),
+      ),
+    );
+    input.focus();
+  }
+
+  // --------------------------------------------------------------- details
+
+  function emotionSelect(e: AdminEmote) {
+    const sel = h('select.input', { disabled: !writable() });
+    const dflt = e.defaultEmotion
+      ? `${EMOTION_ICON[e.defaultEmotion]} ${t(`admin.emotes.emotions.${e.defaultEmotion}`)}`
+      : t('admin.emotes.noEmotion');
+    sel.append(
+      h('option', { value: 'auto' }, t('admin.emotes.emotionAuto', { emotion: dflt })),
+      h('option', { value: 'none' }, t('admin.emotes.noEmotion')),
+      ...EMOTE_EMOTIONS.map((x) =>
+        h('option', { value: x }, `${EMOTION_ICON[x]} ${t(`admin.emotes.emotions.${x}`)}`),
+      ),
+    );
+    sel.value = !e.emotionSet ? 'auto' : (e.emotion ?? 'none');
+    return sel;
+  }
+
+  function check(label: string, on: boolean) {
+    const el = h(`div.check${on ? '.on' : ''}`, h('div.box'), h('span', label));
+    if (writable()) el.addEventListener('click', () => el.classList.toggle('on'));
+    return el;
+  }
+
+  function renderDetail(e: AdminEmote) {
+    const nameIn =
+      e.type === 'img'
+        ? h('input.input', {
+            maxlength: '40',
+            value: e.name,
+            placeholder: e.defaultName ?? '',
+            autocomplete: 'off',
+            disabled: !writable(),
+          })
+        : null;
+    const emoSel = emotionSelect(e);
+    const sizeSel = h('select.input', { disabled: !writable() });
+    // the server's default: M for animated emotes (served as GIF), else S
+    const autoSize = /\.gif\?/.test(e.url ?? '') ? 'M' : 'S';
+    sizeSel.append(
+      h(
+        'option',
+        { value: 'auto' },
+        t('admin.emotes.sizeAuto', { size: t(`admin.emotes.sizes.${autoSize}`) }),
+      ),
+      ...EMOTE_SIZES.map((sz) => h('option', { value: sz }, t(`admin.emotes.sizes.${sz}`))),
+    );
+    sizeSel.value = e.sizeSet ? e.size : 'auto';
+    const hide = check(t('admin.emotes.hide'), e.hidden);
+    const nsfw = check(t('admin.emotes.nsfw'), e.nsfw);
+    const save = async () => {
+      const body: Record<string, unknown> = {
+        emotion: emoSel.value,
+        hidden: hide.classList.contains('on'),
+        nsfw: nsfw.classList.contains('on'),
+        size: sizeSel.value,
+      };
+      if (nameIn) body.name = nameIn.value;
+      const r = await call('POST', `/api/admin/emotes/${encodeURIComponent(e.id)}`, body);
+      if (!r.ok) return void toast(errorText(r.error), { cls: 'err' });
+      toast(t('admin.emotes.saved'));
+      load();
+    };
+    const remove = async () => {
+      const r = await call('DELETE', `/api/admin/emotes/${encodeURIComponent(e.id)}`);
+      if (!r.ok) return void toast(errorText(r.error), { cls: 'err' });
+      open = null;
+      load();
+    };
+    clear(detailEl).append(
+      h(
+        'div.panel.dark.admin-emote-detail',
+        h(
+          'div.admin-emote-detail-head',
+          h(
+            'div.admin-emote-big',
+            e.type === 'img' && !e.url ? emojiImg('⚠️', 48) : emoteImg(emoteOf(e), 96),
+          ),
+          h(
+            'div.grow',
+            h('h3', t('admin.emotes.editTitle', { name: e.name })),
+            e.type === 'img'
+              ? h(
+                  'div.muted',
+                  t('admin.emotes.file', { file: e.file ?? '' }),
+                  h('br'),
+                  t('admin.emotes.dims', {
+                    w: e.width ?? 0,
+                    h: e.height ?? 0,
+                    frames: e.frames ?? 1,
+                  }),
+                )
+              : null,
+            e.error ? h('div.err', t('admin.emotes.broken')) : null,
+          ),
+        ),
+        h(
+          'div.admin-emote-fields',
+          nameIn ? h('label', h('b', t('admin.emotes.name')), nameIn) : null,
+          h('label', h('b', t('admin.emotes.emotion')), emoSel),
+          h('label', h('b', t('admin.emotes.size')), sizeSel),
+          hide,
+          nsfw,
+        ),
+        h(
+          'div.row.wrap',
+          writable() && e.type === 'img' && !e.error
+            ? h(
+                'button.btn.small.cyan',
+                { onclick: () => designPicture(e) },
+                emojiImg('🎨', 14),
+                ` ${t('admin.emotes.openEditor')}`,
+              )
+            : null,
+          writable() && e.edited
+            ? h(
+                'button.btn.small.ghost',
+                { onclick: () => restoreOriginal(e) },
+                t('admin.emotes.original'),
+              )
+            : null,
+          writable()
+            ? h(
+                'button.btn.small.yellow',
+                { onclick: save },
+                emojiImg('💾', 14),
+                ` ${t('admin.emotes.save')}`,
+              )
+            : null,
+          h('button.btn.small.ghost', { onclick: () => toggle(e.id) }, t('admin.emotes.cancel')),
+          h('div.grow'),
+          writable()
+            ? confirmBtn(
+                'btn.red.small',
+                t(e.type === 'img' ? 'admin.emotes.deleteFile' : 'admin.emotes.delete'),
+                remove,
+              )
+            : null,
+        ),
+      ),
+    );
+  }
+
+  // --------------------------------------------------------------- pictures
+
+  /** Opens the sticker editor for a picture (with its earlier edit) and stores the result. */
+  async function designPicture(e: AdminEmote) {
+    try {
+      const source = await (
+        await fetch(`${e.sourceUrl}?t=${Date.now()}`, { cache: 'no-store' })
+      ).blob();
+      let project: StickerProject | null = null;
+      if (e.edited) {
+        const res = await fetch(`/api/admin/emotes/${encodeURIComponent(e.id)}/project`, {
+          cache: 'no-store',
+        });
+        if (res.ok) project = (await res.json()) as StickerProject;
+      }
+      const r = await sticker(source, project);
+      if (!r) return;
+      const res = await call('POST', `/api/admin/emotes/${encodeURIComponent(e.id)}`, {
+        edit: await editBody(r),
+      });
+      if (!res.ok) return void toast(errorText(res.error), { cls: 'err' });
+      toast(t('admin.emotes.saved'));
+      load();
+    } catch {
+      toast(t('admin.error'), { cls: 'err' });
+    }
+  }
+
+  function sticker(source: Blob, project: StickerProject | null = null) {
+    return stickerEditor({
+      source,
+      title: t('admin.emotes.stickerTitle'),
+      outSize: EDIT_SIZE,
+      previewSize: data?.size ?? 32,
+      animated: true,
+      project,
+    });
+  }
+
+  async function restoreOriginal(e: AdminEmote) {
+    const r = await call('POST', `/api/admin/emotes/${encodeURIComponent(e.id)}`, { edit: null });
+    if (!r.ok) return void toast(errorText(r.error), { cls: 'err' });
+    toast(t('admin.emotes.originalDone'));
+    load();
+  }
+
+  /** One picture: designed in the sticker editor first (cancel: no upload). */
+  async function uploadOne(f: File) {
+    if (data && f.size > data.maxBytes)
+      return void toast(t('admin.emotes.tooLarge'), { cls: 'err' });
+    let r: StickerResult | null;
+    try {
+      r = await sticker(f);
+    } catch {
+      return void toast(t('admin.emotes.badImage'), { cls: 'err' });
+    }
+    if (!r) return;
+    const res = await call('POST', '/api/admin/emotes', {
+      data: await readDataUrl(f),
+      filename: f.name,
+      // untouched: the server makes the emote from the picture itself
+      ...(r.changed ? { edit: await editBody(r) } : {}),
+    });
+    if (!res.ok) return void toast(errorText(res.error), { cls: 'err' });
+    toast(t('admin.emotes.uploadedN', { n: 1 }));
+    open = (res.emote as AdminEmote | undefined)?.id ?? null;
     load();
   }
 
@@ -211,367 +621,6 @@ export function emotesPanel(call: Call): HTMLElement {
     load();
   }
 
-  // ----------------------------------------------------------- editor
-
-  let closeEditor: (() => void) | null = null;
-
-  function openEditor(e: AdminEmote | null, file: File | null) {
-    closeEditor?.();
-    if (file && data && file.size > data.maxBytes)
-      return void toast(t('admin.emotes.tooLarge'), { cls: 'err' });
-    const d: Draft = {
-      emote: e,
-      file,
-      src: file ? URL.createObjectURL(file) : `${e!.sourceUrl}?t=${Date.now()}`,
-      name: e ? e.name : file!.name.replace(/\.[^.]+$/, '').slice(0, 40),
-      emotion: e ? (e.emotionSet ? e.emotion : 'auto') : null,
-      hidden: e?.hidden ?? false,
-      still: e?.still ?? false,
-      crop: e?.crop ?? null,
-      animated: e ? e.frames > 1 : /gif|webp/i.test(file!.type),
-    };
-    const ed = editor(d, {
-      save: async () => {
-        const body: Record<string, unknown> = {
-          name: d.name,
-          emotion: d.emotion,
-          hidden: d.hidden,
-          still: d.still,
-          crop: d.crop,
-        };
-        let r;
-        if (d.file) {
-          body.data = await readDataUrl(d.file);
-          body.filename = d.file.name;
-          r = await call('POST', '/api/admin/emotes', body);
-        } else r = await call('POST', `/api/admin/emotes/${encodeURIComponent(d.emote!.id)}`, body);
-        if (!r.ok) return void toast(errorText(r.error), { cls: 'err' });
-        toast(t('admin.emotes.saved'));
-        close();
-        load();
-      },
-      remove: async () => {
-        const r = await call('DELETE', `/api/admin/emotes/${encodeURIComponent(d.emote!.id)}`);
-        if (!r.ok) return void toast(t('admin.error'), { cls: 'err' });
-        close();
-        load();
-      },
-      cancel: () => close(),
-    });
-    const close = () => {
-      ed.stop();
-      if (d.file) URL.revokeObjectURL(d.src);
-      ed.el.remove();
-      closeEditor = null;
-    };
-    closeEditor = close;
-    clear(editorEl).append(ed.el);
-    ed.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
   load();
   return root;
-}
-
-function readDataUrl(f: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(String(r.result));
-    r.onerror = () => reject(r.error);
-    r.readAsDataURL(f);
-  });
-}
-
-/**
- * The editor: the picture with a crop box (drag it, drag its corner, or drag a new box), a live
- * preview of the 32×32 pixel emote (animated GIFs play), name, emotion, hidden, still.
- */
-function editor(
-  d: Draft,
-  act: { save: () => Promise<void>; remove: () => Promise<void>; cancel: () => void },
-) {
-  const img = h('img.admin-crop-img', { src: d.src, alt: '', draggable: 'false' });
-  const box = h('div.admin-crop-box', h('div.admin-crop-handle'));
-  const stage = h('div.admin-crop-stage', img, box);
-  const preview = h('canvas.admin-emote-preview', { width: 32, height: 32 });
-  const small = h('canvas.admin-emote-preview.small', { width: 32, height: 32 });
-  const sizeEl = h('div.muted');
-  // the first frame (for "still"): createImageBitmap of a GIF gives its first frame
-  let first: ImageBitmap | null = null;
-  let W = 0;
-  let H = 0;
-  let square = true;
-  let raf = 0;
-
-  const full = (): EmoteCrop => ({ x: 0, y: 0, w: W, h: H });
-  const crop = () => d.crop ?? full();
-
-  function layout() {
-    if (!W) return;
-    // fills the stage (small pictures up to 8×) – it may shrink on narrow screens
-    const scale = Math.min(8, STAGE / Math.max(W, H));
-    stage.style.width = `${Math.round(W * scale)}px`;
-    stage.style.aspectRatio = `${W} / ${H}`;
-    const c = crop();
-    const pct = (v: number, of: number) => `${(v / of) * 100}%`;
-    Object.assign(box.style, {
-      left: pct(c.x, W),
-      top: pct(c.y, H),
-      width: pct(c.w, W),
-      height: pct(c.h, H),
-    });
-  }
-
-  function setCrop(c: EmoteCrop | null) {
-    if (c) {
-      const x = Math.round(Math.min(Math.max(0, c.x), W - MIN_CROP));
-      const y = Math.round(Math.min(Math.max(0, c.y), H - MIN_CROP));
-      const w = Math.round(Math.min(Math.max(MIN_CROP, c.w), W - x));
-      const hh = Math.round(Math.min(Math.max(MIN_CROP, c.h), H - y));
-      c = x === 0 && y === 0 && w === W && hh === H ? null : { x, y, w, h: hh };
-    }
-    d.crop = c;
-    layout();
-  }
-
-  /** the largest square in the middle */
-  function centerSquare() {
-    const s = Math.min(W, H);
-    setCrop({ x: (W - s) / 2, y: (H - s) / 2, w: s, h: s });
-  }
-
-  // dragging: move the box, its corner, or a new box from the press point
-  stage.addEventListener('pointerdown', (ev) => {
-    if (!W) return;
-    ev.preventDefault();
-    const r = stage.getBoundingClientRect();
-    const px = (e: PointerEvent) => ({
-      x: ((e.clientX - r.left) / r.width) * W,
-      y: ((e.clientY - r.top) / r.height) * H,
-    });
-    const p0 = px(ev);
-    const c0 = crop();
-    const target = ev.target as HTMLElement;
-    const mode = target.classList.contains('admin-crop-handle')
-      ? 'resize'
-      : // the whole picture (no crop yet): the box covers everything – dragging makes a new one
-        target === box && d.crop
-        ? 'move'
-        : 'new';
-    stage.setPointerCapture(ev.pointerId);
-    const onMove = (e: PointerEvent) => {
-      const p = px(e);
-      if (mode === 'move') {
-        const x = Math.min(Math.max(0, c0.x + p.x - p0.x), W - c0.w);
-        const y = Math.min(Math.max(0, c0.y + p.y - p0.y), H - c0.h);
-        setCrop({ ...c0, x, y });
-        return;
-      }
-      const ox = mode === 'resize' ? c0.x : Math.min(p0.x, p.x);
-      const oy = mode === 'resize' ? c0.y : Math.min(p0.y, p.y);
-      let w = mode === 'resize' ? p.x - c0.x : Math.abs(p.x - p0.x);
-      let hh = mode === 'resize' ? p.y - c0.y : Math.abs(p.y - p0.y);
-      if (square) w = hh = Math.min(Math.max(w, hh), W - ox, H - oy);
-      setCrop({ x: ox, y: oy, w: Math.max(MIN_CROP, w), h: Math.max(MIN_CROP, hh) });
-    };
-    const onUp = () => {
-      stage.removeEventListener('pointermove', onMove);
-      stage.removeEventListener('pointerup', onUp);
-      stage.removeEventListener('pointercancel', onUp);
-    };
-    stage.addEventListener('pointermove', onMove);
-    stage.addEventListener('pointerup', onUp);
-    stage.addEventListener('pointercancel', onUp);
-  });
-
-  /** the emote as the server makes it: the crop fitted (contain) into 32×32 */
-  function draw() {
-    raf = requestAnimationFrame(draw);
-    if (!W) return;
-    const c = crop();
-    const s = Math.min(32 / c.w, 32 / c.h);
-    const dw = c.w * s;
-    const dh = c.h * s;
-    const src: CanvasImageSource = d.still && first ? first : img;
-    for (const cv of [preview, small]) {
-      const ctx = cv.getContext('2d')!;
-      ctx.clearRect(0, 0, 32, 32);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(src, c.x, c.y, c.w, c.h, (32 - dw) / 2, (32 - dh) / 2, dw, dh);
-    }
-  }
-
-  img.addEventListener('load', async () => {
-    W = img.naturalWidth;
-    H = img.naturalHeight;
-    // a stored crop from a picture that changed on the NAS: fit it in
-    if (d.crop) setCrop(d.crop);
-    // a new upload: the middle square is a good start
-    else if (!d.emote && W !== H) centerSquare();
-    layout();
-    sizeEl.textContent = t('admin.emotes.size', {
-      w: W,
-      h: H,
-      frames: d.emote?.frames ?? '?',
-    });
-    try {
-      const blob = await (await fetch(d.src)).blob();
-      first = await createImageBitmap(blob);
-    } catch {
-      first = null;
-    }
-  });
-  img.addEventListener('error', () => {
-    sizeEl.textContent = t('admin.emotes.badImage');
-  });
-  raf = requestAnimationFrame(draw);
-
-  // ------------------------------------------------------------- fields
-  const nameIn = h('input.input', {
-    maxlength: '40',
-    value: d.name,
-    placeholder: d.emote?.defaultName ?? '',
-    autocomplete: 'off',
-  });
-  nameIn.addEventListener('input', () => {
-    d.name = nameIn.value;
-  });
-
-  const emotionSel = h('select.input');
-  const opt = (value: string, label: string) =>
-    h('option', { value, selected: String(d.emotion) === value }, label);
-  if (d.emote?.source === 'nas')
-    emotionSel.append(
-      opt(
-        'auto',
-        t('admin.emotes.emotionAuto', {
-          emotion: d.emote.defaultEmotion
-            ? t(`admin.emotes.emotions.${d.emote.defaultEmotion}`)
-            : t('admin.emotes.noEmotion'),
-        }),
-      ),
-    );
-  emotionSel.append(opt('null', t('admin.emotes.noEmotion')));
-  for (const e of EMOTE_EMOTIONS)
-    emotionSel.append(opt(e, `${EMOTION_ICON[e]} ${t(`admin.emotes.emotions.${e}`)}`));
-  if (d.emotion === 'auto' && d.emote?.source !== 'nas') d.emotion = null;
-  emotionSel.value = String(d.emotion);
-  emotionSel.addEventListener('change', () => {
-    const v = emotionSel.value;
-    d.emotion = v === 'null' ? null : (v as Emotion | 'auto');
-  });
-
-  const check = (label: string, get: () => boolean, set: (v: boolean) => void, title = '') => {
-    const el = h(
-      `div.check${get() ? '.on' : ''}`,
-      {
-        title,
-        onclick: () => {
-          set(!get());
-          el.classList.toggle('on', get());
-        },
-      },
-      h('div.box'),
-      h('span', label),
-    );
-    return el;
-  };
-
-  const errEl = h('div.err');
-  const saveBtn = h(
-    'button.btn.small.yellow',
-    {
-      onclick: async () => {
-        saveBtn.disabled = true;
-        errEl.textContent = '';
-        try {
-          await act.save();
-        } finally {
-          saveBtn.disabled = false;
-        }
-      },
-    },
-    emojiImg('💾', 14),
-    ` ${t(d.file ? 'admin.emotes.uploadSave' : 'admin.emotes.save')}`,
-  );
-
-  const el = h(
-    'div.panel.dark.admin-emote-editor',
-    h(
-      'h3',
-      d.file ? t('admin.emotes.newTitle') : t('admin.emotes.editTitle', { name: d.emote!.name }),
-    ),
-    h(
-      'div.admin-emote-editor-body',
-      h(
-        'div.admin-crop',
-        stage,
-        sizeEl,
-        h(
-          'div.row.wrap',
-          check(
-            t('admin.emotes.square'),
-            () => square,
-            (v) => (square = v),
-          ),
-          h(
-            'button.btn.small.ghost',
-            { onclick: () => W && centerSquare() },
-            t('admin.emotes.cropCenter'),
-          ),
-          h('button.btn.small.ghost', { onclick: () => setCrop(null) }, t('admin.emotes.cropAll')),
-        ),
-        h('div.muted', t('admin.emotes.cropHint')),
-      ),
-      h(
-        'div.admin-emote-fields',
-        h('div.admin-emote-previews', preview, small),
-        h('div.muted', t('admin.emotes.previewHint')),
-        h('label', h('b', t('admin.emotes.name')), nameIn),
-        h('label', h('b', t('admin.emotes.emotion')), emotionSel),
-        check(
-          t('admin.emotes.hide'),
-          () => d.hidden,
-          (v) => (d.hidden = v),
-        ),
-        d.animated
-          ? check(
-              t('admin.emotes.keepAnim'),
-              () => !d.still,
-              (v) => (d.still = !v),
-              t('admin.emotes.keepAnimHint'),
-            )
-          : null,
-        d.emote?.source === 'nas'
-          ? h(
-              'div.muted',
-              emojiImg('💾', 14),
-              ` ${t('admin.emotes.nasFile', { file: d.emote.file })}`,
-            )
-          : null,
-        errEl,
-        h(
-          'div.row.wrap',
-          saveBtn,
-          h('button.btn.small.ghost', { onclick: act.cancel }, t('admin.emotes.cancel')),
-          d.emote
-            ? confirmBtn(
-                'btn.red.small',
-                t(d.emote.source === 'nas' ? 'admin.emotes.reset' : 'admin.emotes.delete'),
-                act.remove,
-              )
-            : null,
-        ),
-      ),
-    ),
-  );
-
-  return {
-    el,
-    stop() {
-      cancelAnimationFrame(raf);
-      first?.close();
-    },
-  };
 }

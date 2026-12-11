@@ -306,7 +306,8 @@ async function playerApi(
       room: lobby.code,
       profile: prof ? room.publicProfile(prof, lobby.sfw) : null,
       newProfiles: lobby.newProfiles,
-      emotes: media.emotes,
+      // the emote bar of this lobby (no 18+ emotes in SFW lobbies)
+      emotes: lobby.emotes(),
       palette: PALETTE,
     });
   }

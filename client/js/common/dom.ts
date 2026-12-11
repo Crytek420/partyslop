@@ -105,4 +105,28 @@ export function toast(
   return el;
 }
 
+/**
+ * A strip that scrolls sideways also follows the mouse wheel (PCs: a wheel only scrolls up and
+ * down). `page`: one whole page per wheel step – for strips that snap page by page. Strips that
+ * scroll up and down themselves (landscape layouts) are left alone.
+ */
+export function wheelScrollsX(el: HTMLElement, { page = false } = {}) {
+  let lock = 0;
+  el.addEventListener(
+    'wheel',
+    (e) => {
+      // a sideways gesture (trackpad) or a strip that scrolls vertically: the browser does it
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY) || e.ctrlKey) return;
+      if (el.scrollWidth <= el.clientWidth + 1) return;
+      e.preventDefault();
+      if (!page) return void (el.scrollLeft += e.deltaY);
+      const now = Date.now();
+      if (now < lock) return;
+      lock = now + 300;
+      el.scrollBy({ left: Math.sign(e.deltaY) * el.clientWidth, behavior: 'smooth' });
+    },
+    { passive: false },
+  );
+}
+
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

@@ -69,9 +69,9 @@ COPY i18n ./i18n
 COPY content ./content
 
 COPY docker-entrypoint.sh /usr/local/bin/partyslop-entrypoint
-RUN mkdir -p /data /questions /emotes /figures /content /music /songs /config /drawings && chown -R node:node /data /music /drawings
+RUN mkdir -p /data /questions /emotes /figures /content /music /songs /config /drawings && chown -R node:node /data /music /drawings /emotes
 
-# Starts as root only to fix the owner of /data, /music and /drawings (bind mounts created by the host,
+# Starts as root only to fix the owner of /data, /music, /drawings and /emotes (bind mounts created by the host,
 # e.g. Unraid appdata), then runs as PUID:PGID (default 1000 = "node"; Unraid: 99/100).
 ENV PUID=1000 PGID=1000
 ENTRYPOINT ["partyslop-entrypoint"]

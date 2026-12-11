@@ -142,24 +142,38 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
       fs.createReadStream(f.file).pipe(res);
       return;
     }
+    // the sticker editor's layers of an edited picture
+    const proj = p.match(/^\/api\/admin\/emotes\/([\w-]+)\/project$/);
+    if (proj && m === 'GET') {
+      const f = emotes.project(proj[1]);
+      if (!f) return sendJson(res, 404, { error: 'not_found' });
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      fs.createReadStream(f).pipe(res);
+      return;
+    }
     if (p.startsWith('/api/admin/emotes')) {
       try {
+        // picture + edited frames + editor layers, base64 (a third bigger)
+        const big = Math.ceil(MAX_UPLOAD_BYTES * 4 * 1.4);
         if (p === '/api/admin/emotes' && m === 'POST') {
-          // base64 makes the picture a third bigger
-          const body = await readJson(req, Math.ceil(MAX_UPLOAD_BYTES * 1.4) + 4096);
-          return sendJson(res, 200, { emote: await emotes.upload(body) });
+          const body = await readJson(req, big);
+          const emote =
+            body.type === 'emoji' ? await emotes.addEmoji(body) : await emotes.upload(body);
+          return sendJson(res, 200, { emote });
         }
         if (p === '/api/admin/emotes/rescan' && m === 'POST') {
           await emotes.load();
           return sendJson(res, 200, emotes.admin());
         }
+        if (p === '/api/admin/emotes/settings' && m === 'POST')
+          return sendJson(res, 200, { settings: await emotes.setSettings(await readJson(req)) });
         if (p === '/api/admin/emotes/order' && m === 'POST') {
           await emotes.reorder((await readJson(req)).ids);
           return sendJson(res, 200, { ok: true });
         }
         const one = p.match(/^\/api\/admin\/emotes\/([\w-]+)$/);
         if (one && m === 'POST')
-          return sendJson(res, 200, { emote: await emotes.edit(one[1], await readJson(req)) });
+          return sendJson(res, 200, { emote: await emotes.edit(one[1], await readJson(req, big)) });
         if (one && m === 'DELETE') {
           await emotes.remove(one[1]);
           return sendJson(res, 200, { ok: true });

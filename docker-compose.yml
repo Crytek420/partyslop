@@ -19,7 +19,6 @@ services:
       # Adresse, unter der Handys den Spieler-Port erreichen (für QR-Code):
       # PUBLIC_URL: "https://party.example.com"
       HTTPS_PORT: '8443' # Spieler-App auch über HTTPS (selbst signiert; Karaoke-Mikrofon)
-      EMOTES: '😂,❤️,🔥,👏,😮,🤔,😱,🎉,👍,👎,💩,🤡,🐐,💀'
       # HOST_ALLOW: "private"   # oder z.B. "192.168.1.0/24"
       # TRUST_PROXY: "1"        # wenn ein Reverse Proxy vor Port 8080 steht
       MUSIC_MODE: auto # download | stream | auto
@@ -37,7 +36,7 @@ services:
     volumes:
       - ./data:/data # Profile, Statistiken, Avatare
       - ./questions:/questions:ro # eigene Fragen (*.txt)
-      - ./emotes:/emotes:ro # eigene Emote-Bilder
+      - ./emotes:/emotes # Emotes: Bilder + Emoji-Liste (auf der Admin-Seite bearbeitet, beschreibbar!)
       - ./music:/music # heruntergeladene Songs (Song Quiz)
       - /mnt/nas/partyslop/kritzeln:/drawings # gespeicherte Kritzeln-Bilder (VIPs: „Bild speichern“)
       # Karaoke-Songs (UltraStar): ./content/karaoke/<Liste>/<Song>/song.txt + mp3

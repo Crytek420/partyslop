@@ -516,20 +516,48 @@ body.admin {
 }
 
 /* ------------------------------------------------------------- custom emotes */
+.admin-warn {
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background: rgba(255, 64, 87, 0.15);
+  box-shadow: 0 0 0 2px var(--red);
+}
 .admin-emote-tools {
   margin-bottom: 12px;
 }
-.admin-emote-emojis {
+.admin-emoji-add {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 12px 0;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: var(--panel2);
+}
+.admin-emoji-input {
+  font-size: 1rem;
+  padding: calc(var(--px) * 2);
+  width: 12em;
+}
+.admin-emoji-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 4px;
+}
+.admin-emoji-pick {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border: 0;
+  background: var(--panel);
+  cursor: pointer;
+}
+.admin-emoji-pick:hover {
+  background: var(--panel3);
 }
 .admin-emote-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
 }
 .admin-emote {
   display: flex;
@@ -540,6 +568,9 @@ body.admin {
   background: var(--panel2);
   min-width: 0;
 }
+.admin-emote.is-open {
+  outline: 3px solid var(--yellow);
+}
 .admin-emote.is-hidden {
   opacity: 0.55;
 }
@@ -549,8 +580,8 @@ body.admin {
 .admin-emote-pic {
   display: grid;
   place-items: center;
-  width: 80px;
-  height: 80px;
+  width: 64px;
+  height: 64px;
   background: var(--line);
   border: 0;
   cursor: pointer;
@@ -577,85 +608,50 @@ body.admin {
   font-size: 0.75rem;
   padding: 0 4px;
 }
-.admin-emote-src.nas {
+.admin-emote-src.emoji {
   color: var(--cyan);
 }
-.admin-emote-src.upload {
+.admin-emote-src.img {
   color: var(--yellow);
 }
-.admin-emote-gif {
+.admin-emote-gif,
+.admin-emote-edited {
   color: var(--pink);
 }
 .admin-emote-actions {
   gap: 4px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.admin-emote-err {
-  font-size: 0.8rem;
 }
 
-/* the editor: crop stage on the left, preview and fields on the right */
-.admin-emote-editor {
-  margin-bottom: 12px;
-}
-.admin-emote-editor h3 {
-  font-family: var(--title);
-  font-size: 0.7rem;
-  margin: 0 0 12px;
-}
-.admin-emote-editor-body {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.admin-crop {
+/* the selected emote: name, feeling, hide, sticker editor */
+.admin-emote-detail {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: 360px;
-  max-width: 100%;
+  gap: 12px;
+  margin-bottom: 12px;
 }
-.admin-crop-stage {
-  position: relative;
-  overflow: hidden;
-  touch-action: none;
-  cursor: crosshair;
-  max-width: 100%;
-  /* checkerboard: transparent parts of the picture */
+.admin-emote-detail h3 {
+  font-family: var(--title);
+  font-size: 0.7rem;
+  margin: 0 0 6px;
+}
+.admin-emote-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.admin-emote-big {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  flex: none;
   background: repeating-conic-gradient(#3a3456 0% 25%, #2a2440 0% 50%) 0 0 / 16px 16px;
-}
-.admin-crop-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
-  pointer-events: none;
-  user-select: none;
-}
-.admin-crop-box {
-  position: absolute;
-  box-sizing: border-box;
-  border: 2px solid var(--yellow);
-  /* darkens everything outside the crop */
-  box-shadow: 0 0 0 9999px rgba(10, 6, 24, 0.6);
-  cursor: move;
-}
-.admin-crop-handle {
-  position: absolute;
-  right: -7px;
-  bottom: -7px;
-  width: 14px;
-  height: 14px;
-  background: var(--yellow);
-  cursor: nwse-resize;
 }
 .admin-emote-fields {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  min-width: 240px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
 }
 .admin-emote-fields label {
   display: flex;
@@ -666,19 +662,36 @@ body.admin {
   font-size: 1rem;
   padding: calc(var(--px) * 2);
 }
-.admin-emote-previews {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
+.admin-emote-size.size-M,
+.admin-emote-size.size-L {
+  color: var(--orange);
 }
-.admin-emote-preview {
-  width: 128px;
-  height: 128px;
-  image-rendering: pixelated;
-  background: repeating-conic-gradient(#3a3456 0% 25%, #2a2440 0% 50%) 0 0 / 16px 16px;
+.admin-emote-nsfw {
+  color: var(--red);
 }
-.admin-emote-preview.small {
-  width: 34px;
-  height: 34px;
+.admin-emote-settings {
+  margin-bottom: 12px;
+  padding: 8px 10px;
   background: var(--panel2);
+}
+.admin-emote-settings summary {
+  cursor: pointer;
+}
+.admin-emote-settings-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+.admin-emote-settings-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 16em;
+}
+.admin-num {
+  font-size: 1rem;
+  padding: calc(var(--px) * 2);
+  width: 6em;
 }

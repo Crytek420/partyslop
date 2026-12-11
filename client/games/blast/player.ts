@@ -1,4 +1,4 @@
-import { h, clear } from '/js/common/dom.js';
+import { h, clear, wheelScrollsX } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro } from '/js/common/ui.js';
 import { Controller, joystick, padButton, padSession } from '/js/common/controller/index.js';
 import { pingMeter } from '/js/common/ping.js';
@@ -146,6 +146,7 @@ function settingsPanel(
 /** The emotes of the server at the bottom of the pad; after one, all wait out the cooldown. */
 function emoteStrip(api: Api): HTMLElement {
   const strip = h('div.bl-emotes');
+  wheelScrollsX(strip);
   const list = api.emotes();
   if (!list.length) strip.classList.add('hidden');
   let until = 0;

@@ -805,7 +805,7 @@ test('emotes carry emotions for the avatars', async () => {
   assert.equal(imageEmoteEmotion('angry/grr'), 'angry');
   assert.equal(imageEmoteEmotion('party parrot'), null);
   assert.equal(imageEmoteName('angry/grr@angry'), 'grr');
-  // the room sends them to the TV (EMOTES in the tests: 😂,🔥)
+  // the room sends them to the TV (the tests' emotes.json: 😂,🔥)
   const host = await openHost(srv);
   await host.opened;
   const room = await host.wait((m) => m.t === 'room');

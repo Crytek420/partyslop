@@ -9,7 +9,7 @@ the current game needs: a keypad, a drawing pad, cards, a joystick, a microphone
 
 ## Profiles and pixel avatars
 
-- **Profiles** with name, color and face: a selfie cut out with a **circle or lasso editor**. Profiles
+- **Profiles** with name, color and face: a selfie designed in the **sticker editor** (oval or lasso cut-out, eraser, text, stickers, outline – shared with the emotes). Profiles
   survive lost cookies: players simply pick their (offline) profile again.
 - **Pixel avatars** in poses (idle, happy, laughing, proud, thinking, surprised, angry,
   disappointed, sad) with arm/body motion and a matching pixel face, a crown animation for the
@@ -65,10 +65,11 @@ achievement. When the party needs the player again (a new game screen), the arca
 
 ## Emote spam
 
-Players tap emojis that float up on the host screen. Configurable emoji list plus custom images
-from a NAS folder or uploaded on the admin page – cropped there, animated GIFs included (pixelated
-like the rest, see [Emotes](shares/emotes.md)). Emotes with an emotion make the sender's avatar act it out
-wherever it is visible on the TV (lobby, podium, game screens) – one reaction at a time.
+Players tap emotes that pop up on the host screen: emojis and custom pictures – animated GIFs
+included, pixelated like the rest – in three sizes (bigger ones with a cooldown), 18+ ones only
+outside SFW lobbies. All managed on the admin page, with a sticker editor for pictures (see
+[Emotes](shares/emotes.md)). Emotes with an emotion make the sender's avatar act it out wherever it
+is visible on the TV (lobby, podium, game screens) – one reaction at a time.
 
 ## 8-bit everything
 

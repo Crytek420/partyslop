@@ -45,6 +45,17 @@ export async function startServer({
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-e2e-'));
   for (const d of ['data', 'emotes', 'music', 'songs', 'figures', 'content'])
     fs.mkdirSync(path.join(tmp, d));
+  // the emote bar of the tests: two emojis (stored in the emotes folder like the admin page does)
+  fs.writeFileSync(
+    path.join(tmp, 'emotes', 'emotes.json'),
+    JSON.stringify({
+      version: 2,
+      items: [
+        { type: 'emoji', value: '😂' },
+        { type: 'emoji', value: '🔥' },
+      ],
+    }),
+  );
   if (prepare) await prepare(tmp);
   let logs = '';
   const proc = spawn(process.execPath, ['server/index.ts'], {
@@ -56,7 +67,6 @@ export async function startServer({
       DATA_DIR: path.join(tmp, 'data'),
       QUESTIONS_DIR: path.join(ROOT, 'mounts/questions'),
       EMOTES_DIR: path.join(tmp, 'emotes'),
-      EMOTES: '😂,🔥',
       MUSIC_DIR: path.join(tmp, 'music'),
       DRAWINGS_DIR: path.join(tmp, 'drawings'),
       SONGS_DIR: path.join(tmp, 'songs'),

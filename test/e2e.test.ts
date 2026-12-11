@@ -268,11 +268,11 @@ test('full game flow', { timeout: 60_000 }, async () => {
   assert.deepEqual(new Set(r3.players.map((p) => p.name)), new Set(['Anna', 'Ben', 'Cleoscript']));
 
   // --- emotes (with rate limit)
-  ws1.send({ t: 'emote', id: 'e1' });
+  ws1.send({ t: 'emote', id: 'emoji-1f525' });
   const em = await host.wait((m) => m.t === 'emote');
   assert.equal(em.pid, p1.id);
   host.msgs = [];
-  for (let i = 0; i < 40; i++) ws2.send({ t: 'emote', id: 'e0' });
+  for (let i = 0; i < 40; i++) ws2.send({ t: 'emote', id: 'emoji-1f602' });
   ws2.send({ t: 'emote', id: 'does-not-exist' });
   await new Promise((r) => setTimeout(r, 400));
   const got = host.msgs.filter((m) => m.t === 'emote').length;

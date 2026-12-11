@@ -1,0 +1,185 @@
+/* ================================================= sticker editor (selfies + custom emotes) */
+.sticker {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 18px;
+  outline: none;
+}
+.sticker-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sticker-top h3 {
+  margin: 0;
+  font-family: var(--title);
+  font-size: 0.75rem;
+  color: var(--yellow);
+}
+.sticker-preview-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+/* the result at game size, scaled up crisp */
+.sticker-preview {
+  width: 64px;
+  height: 64px;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 3px var(--line);
+  background: repeating-conic-gradient(#3a3456 0% 25%, #2a2440 0% 50%) 0 0 / 16px 16px;
+}
+.sticker-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sticker-stage {
+  flex: 1;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.sticker-canvas {
+  touch-action: none;
+  cursor: grab;
+  box-shadow: 0 0 0 3px var(--line);
+  background: repeating-conic-gradient(#3a3456 0% 25%, #2a2440 0% 50%) 0 0 / 20px 20px;
+}
+.sticker-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+  max-height: 46vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.sticker-tools {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex: none;
+}
+.sticker-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 62px;
+  padding-inline: 2px;
+  font-size: 0.8rem;
+}
+.sticker-tool span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--body);
+  font-size: 1rem;
+}
+.sticker-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: var(--panel);
+  min-height: 3em;
+}
+.sticker-hint {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.sticker-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sticker-field span {
+  min-width: 5.5em;
+}
+.sticker-slider {
+  flex: 1;
+  accent-color: var(--yellow);
+  height: 26px;
+}
+.sticker-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sticker-swatch {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px var(--line);
+}
+.sticker-swatch.on {
+  box-shadow:
+    0 0 0 2px var(--line),
+    0 0 0 5px var(--yellow);
+}
+.sticker-text {
+  font-size: 1rem;
+  padding: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.sticker-emojis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 4px;
+}
+.sticker-emoji {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  background: var(--panel2);
+  border: 0;
+  cursor: pointer;
+}
+.sticker-emoji:hover {
+  background: var(--panel3);
+}
+.sticker-actions .btn {
+  min-width: 30%;
+}
+
+/* wide screens (admin page on a PC): stage on the left, tools on the right */
+@media (min-width: 820px) and (min-height: 520px) {
+  .sticker {
+    padding: 16px 24px;
+  }
+  .sticker-body {
+    flex-direction: row;
+  }
+  .sticker-side {
+    width: 360px;
+    max-height: none;
+  }
+  .sticker-tools {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .sticker-tool {
+    min-width: 0;
+  }
+}

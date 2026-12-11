@@ -260,11 +260,7 @@ export class RoomManager {
 
   /** The admin changed the emotes: TVs get them with the room, phones their new emote bar. */
   emotesChanged() {
-    const emotes = this.deps.media.emotes;
-    for (const r of this.rooms.values()) {
-      r.broadcastRoom();
-      r.toPlayers({ t: 'emotes', emotes });
-    }
+    for (const r of this.rooms.values()) r.broadcastRoom();
   }
 
   // ------------------------------------------------------------ idle detection

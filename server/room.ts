@@ -37,6 +37,7 @@ import type {
   Phase,
   PlayerRoomMsg,
   PlayerToServer,
+  Emote,
   ModeratorInfo,
   MotionState,
   PlayerView,
@@ -163,6 +164,10 @@ export class Room {
   emoteBuckets = new Map<string, { tokens: number; at: number }>();
   /** the last emote of every player (GameDef.emoteCooldown) */
   emoteAt = new Map<string, number>();
+  /** "<pid>|<size>" → when that player last sent an emote of that size (M / L have a cooldown) */
+  emoteSizeAt = new Map<string, number>();
+  /** what the phones were last told about the emotes (a new list or SFW switch: they get it again) */
+  emoteState: { list: Emote[]; sfw: boolean } | null = null;
   teamCount = 2;
   /** pid → team index (lobby choice, kept between games) */
   teamOf = new Map<string, number>();
@@ -642,7 +647,7 @@ export class Room {
       players: this.playerList(),
       games: this.gamesList(this.owner),
       teams: this.teamsInfo(),
-      emotes: this.d.media.emotes,
+      emotes: this.emotes(),
       discord: this.discordInfo(),
       newProfiles: this.newProfiles,
       sfw: this.sfw,
@@ -702,7 +707,23 @@ export class Room {
     const teams = this.teamsInfo();
     for (const pid of this.socks.keys())
       this.toPlayer(pid, this.roomMsgForPlayer(pid, players, teams));
+    this.syncEmotes();
     this.notifyLobby();
+  }
+
+  /** The emote bar of this lobby: no 18+ emotes in SFW lobbies. */
+  emotes(): Emote[] {
+    const all = this.d.media.emotes;
+    return this.sfw ? all.filter((e) => !e.nsfw) : all;
+  }
+
+  /** Phones get the emote bar again when the admin changed it or the lobby switched SFW. */
+  syncEmotes() {
+    const now = { list: this.d.media.emotes, sfw: this.sfw };
+    const prev = this.emoteState;
+    this.emoteState = now;
+    if (prev && (prev.list !== now.list || prev.sfw !== now.sfw))
+      this.toPlayers({ t: 'emotes', emotes: this.emotes() });
   }
 
   playerView(pid: string): PlayerView {
@@ -1243,11 +1264,16 @@ export class Room {
         if (Number.isFinite(msg.n)) this.send(ws, { t: 'pong', n: msg.n });
         break;
       case 'emote': {
-        if (!this.d.media.emotes.some((e) => e.id === msg.id)) return;
+        // 18+ emotes are not part of SFW lobbies
+        const emote = this.emotes().find((e) => e.id === msg.id);
+        if (!emote) return;
         const now = Date.now();
         // a game may ask for a slower pace (emotes over the players' heads)
         const cd = this.phase === 'game' ? (this.gameDef()?.emoteCooldown ?? 0) : 0;
         if (cd && now - (this.emoteAt.get(pid) ?? 0) < cd) return;
+        // big emotes (M / L) only every few seconds (admin page)
+        const sizeKey = `${pid}|${emote.size ?? 'S'}`;
+        if (emote.cooldown && now - (this.emoteSizeAt.get(sizeKey) ?? 0) < emote.cooldown) return;
         this.emoteAt.set(pid, now);
         const b = this.emoteBuckets.get(pid) || { tokens: EMOTE_BURST, at: now };
         b.tokens = Math.min(EMOTE_BURST, b.tokens + ((now - b.at) / 1000) * EMOTE_RATE);
@@ -1255,6 +1281,7 @@ export class Room {
         this.emoteBuckets.set(pid, b);
         if (b.tokens < 1) return;
         b.tokens -= 1;
+        if (emote.cooldown) this.emoteSizeAt.set(sizeKey, now);
         this.toHosts({ t: 'emote', id: msg.id, pid });
         break;
       }

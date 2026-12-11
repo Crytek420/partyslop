@@ -45,7 +45,7 @@ docker run -d --name partyslop \
   -p 192.168.1.10:8081:8081 \
   -v ./data:/data \
   -v ./questions:/questions:ro \
-  -v ./emotes:/emotes:ro \
+  -v ./emotes:/emotes \
   -v ./music:/music \
   -v ./songs:/songs:ro \
   -v ./figures:/figures:ro \
@@ -117,7 +117,7 @@ optional. The format of each share is described in its own document:
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/data`      | Database (`db.json`: profiles, stats, achievements, devices), uploaded avatars, image and map cache, TLS certificate, Bowling training data. **Back this up.** Writable; the container fixes its owner on start (`PUID`/`PGID`). | managed by partyslop                                                                                                                          |
 | `/questions` | Your own estimation questions (Schätzomat, Quiz Poker).                                                                                                                                                                          | [Question files](docs/shares/questions.md)                                                                                                    |
-| `/emotes`    | Custom emote images, optionally with an emotion.                                                                                                                                                                                 | [Emotes](docs/shares/emotes.md)                                                                                                               |
+| `/emotes`    | Emotes: your pictures plus the emoji list and settings from the admin page (writable).                                                                                                                                           | [Emotes](docs/shares/emotes.md)                                                                                                               |
 | `/music`     | Downloaded songs + `library.json`, and your own audio files (Song Quiz). Writable.                                                                                                                                               | [Song Quiz → Music](docs/games/song-quiz.md#music-music)                                                                                      |
 | `/drawings`  | Kritzeln pictures saved by VIPs. Writable (e.g. a NAS share).                                                                                                                                                                    | [Kritzeln → Saved pictures](docs/games/kritzeln.md#saved-pictures-drawings)                                                                   |
 | `/songs`     | Your own song lists (Song Quiz).                                                                                                                                                                                                 | [Song Quiz → Song lists](docs/games/song-quiz.md#song-lists-songs)                                                                            |
@@ -126,7 +126,7 @@ optional. The format of each share is described in its own document:
 | `/config`    | `youtube-cookies.txt` (optional).                                                                                                                                                                                                | [Song Quiz → YouTube cookies](docs/games/song-quiz.md#youtube-cookies-config)                                                                 |
 
 Text content is rescanned whenever the lobby is opened (or shows the game) – no restart needed.
-Images (emotes, shop items) are read on start; emotes can also be rescanned, uploaded and cropped on the admin page. Examples of every share:
+Images (emotes, shop items) are read on start; emotes are also managed on the admin page (upload, sticker editor, rescan). Examples of every share:
 [`mounts/`](mounts/).
 
 ## Documentation

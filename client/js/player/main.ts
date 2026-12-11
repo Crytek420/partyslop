@@ -1,4 +1,4 @@
-import { h, clear, toast, type Child } from '../common/dom.js';
+import { h, clear, toast, wheelScrollsX, type Child } from '../common/dom.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { connect, serverNow } from '../common/ws.js';
 import {
@@ -115,6 +115,8 @@ function showAchievement(ach: AchievementInfo) {
 const header = h('header.p-header');
 const main = h('main.p-main');
 const emoteBar = h('nav.emote-bar.hidden');
+// PCs: the mouse wheel turns the pages of the emote bar
+wheelScrollsX(emoteBar, { page: true });
 app.append(header, main, emoteBar);
 
 // 🕹️ minigames for waiting times
@@ -1644,32 +1646,58 @@ function showResult(v: Extract<PlayerView, { screen: 'result' }>) {
 /** Emotes per page of the emote bar: it scrolls (and snaps) a whole page at a time. */
 const EMOTES_PER_PAGE = 5;
 
+/** M / L emotes: when this phone may send the next one of that size (the server checks too) */
+const emoteCoolUntil: Partial<Record<string, number>> = {};
+
+function coolDown(size: string, ms: number) {
+  emoteCoolUntil[size] = Date.now() + ms;
+  for (const b of emoteBar.querySelectorAll<HTMLElement>(`.emote-btn[data-size="${size}"]`)) {
+    b.classList.remove('cool');
+    // restart the draining bar
+    void b.offsetWidth;
+    b.style.setProperty('--cd', `${ms}ms`);
+    b.classList.add('cool');
+  }
+  setTimeout(() => {
+    if ((emoteCoolUntil[size] ?? 0) <= Date.now())
+      for (const b of emoteBar.querySelectorAll(`.emote-btn[data-size="${size}"]`))
+        b.classList.remove('cool');
+  }, ms + 20);
+}
+
 function renderEmoteBar() {
   clear(emoteBar);
   for (const e of state.emotes) {
-    emoteBar.append(
-      h(
-        'button.emote-btn',
-        {
-          onclick: (ev) => {
-            state.ws?.send({ t: 'emote', id: e.id });
-            vibrate(8);
-            // my own avatar (lobby, header) acts the emotion out too – like on the TV
-            if (e.emotion) reactAvatars(state.me?.id, e.emotion, app);
-            const b = ev.currentTarget as HTMLElement;
-            const r = b.getBoundingClientRect();
-            const fly = h(
-              'div.emote-local',
-              { style: { left: `${r.left + r.width / 2}px`, top: `${r.top}px` } },
-              emoteImg(e, 32),
-            );
-            document.body.append(fly);
-            setTimeout(() => fly.remove(), 700);
-          },
+    const size = e.size ?? 'S';
+    const left = (emoteCoolUntil[size] ?? 0) - Date.now();
+    const btn = h(
+      `button.emote-btn${left > 0 ? '.cool' : ''}`,
+      {
+        'data-size': size,
+        style: left > 0 ? { '--cd': `${left}ms` } : undefined,
+        onclick: (ev) => {
+          if ((emoteCoolUntil[size] ?? 0) > Date.now()) return void vibrate(30);
+          state.ws?.send({ t: 'emote', id: e.id });
+          vibrate(8);
+          if (e.cooldown) coolDown(size, e.cooldown);
+          // my own avatar (lobby, header) acts the emotion out too – like on the TV
+          if (e.emotion) reactAvatars(state.me?.id, e.emotion, app);
+          const b = ev.currentTarget as HTMLElement;
+          const r = b.getBoundingClientRect();
+          const fly = h(
+            'div.emote-local',
+            { style: { left: `${r.left + r.width / 2}px`, top: `${r.top}px` } },
+            emoteImg(e, 32),
+          );
+          document.body.append(fly);
+          setTimeout(() => fly.remove(), 700);
         },
-        emoteImg(e, 34),
-      ),
+      },
+      emoteImg(e, 34),
+      // big emotes are marked (and have a cooldown)
+      size !== 'S' ? h('span.emote-size', size) : null,
     );
+    emoteBar.append(btn);
   }
   // empty places fill the last page, so it can snap like the others
   const rest = (EMOTES_PER_PAGE - (state.emotes.length % EMOTES_PER_PAGE)) % EMOTES_PER_PAGE;

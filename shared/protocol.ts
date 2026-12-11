@@ -408,51 +408,74 @@ export interface Emote {
   animated?: boolean;
   /** the avatar acts it out on the TV */
   emotion: Emotion | null;
+  /** how big it shows on the TV (S if missing) */
+  size?: EmoteSize;
+  /** ms a player waits before sending another emote of this size (0 / missing: none) */
+  cooldown?: number;
+  /** ms it stays on the TV before fading (GIFs: until they looped often enough) */
+  hold?: number;
+  /** 18+: not in SFW lobbies */
+  nsfw?: boolean;
 }
 
-/** The part of a picture that becomes the emote, in pixels of the (first frame of the) picture. */
-export interface EmoteCrop {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
+export const EMOTE_SIZES = ['S', 'M', 'L'] as const;
+export type EmoteSize = (typeof EMOTE_SIZES)[number];
+
+/** Admin page: how emotes behave. */
+export interface EmoteSettings {
+  /** a GIF stays on the TV until it played this often */
+  loops: number;
+  /** ms between two emotes of a size (per player) */
+  cooldowns: Record<EmoteSize, number>;
 }
 
-/** An image emote on the admin page (NAS folder or uploaded there). */
+/** An emote on the admin page: an emoji or a picture in EMOTES_DIR (the order is the emote bar's). */
 export interface AdminEmote {
   id: string;
-  /** nas: a file in EMOTES_DIR (read-only there: changes are stored on the server); upload: admin page */
-  source: 'nas' | 'upload';
-  /** NAS: the path in the folder; upload: the original file name */
-  file: string;
+  type: 'emoji' | 'img';
+  /** emoji */
+  value?: string;
+  /** pictures: the path in the emotes folder */
+  file?: string;
   name: string;
-  defaultName: string;
+  defaultName?: string;
   emotion: Emotion | null;
-  /** the emotion was chosen on the admin page (else: from the NAS path) */
+  /** the emotion was chosen on the admin page (else: the default of the emoji / the file's folder) */
   emotionSet: boolean;
   defaultEmotion: Emotion | null;
   hidden: boolean;
-  /** frames of the picture (> 1: animated) */
-  frames: number;
-  /** an animated picture shown as a still emote */
-  still: boolean;
-  crop: EmoteCrop | null;
-  /** size of the picture (one frame) */
-  width: number;
-  height: number;
-  /** the prepared emote (null: the picture couldn't be read) */
-  url: string | null;
-  /** the original picture (for the crop editor) */
-  sourceUrl: string;
+  size: EmoteSize;
+  /** the size was chosen on the admin page (else: S, animated pictures M) */
+  sizeSet: boolean;
+  nsfw: boolean;
+  /** pictures: frames of the original (> 1: animated) */
+  frames?: number;
+  /** pictures: changed in the sticker editor */
+  edited?: boolean;
+  /** pictures: size of the original (one frame) */
+  width?: number;
+  height?: number;
+  /** pictures: the prepared emote (null: the picture couldn't be read) */
+  url?: string | null;
+  /** pictures: the original (for the sticker editor) */
+  sourceUrl?: string;
   error?: string;
 }
 
+/** Where the emotes are stored: EMOTES_DIR. */
+export interface EmoteStorage {
+  /** false: read-only (e.g. mounted with :ro) – nothing can be changed */
+  writable: boolean;
+  /** in a container: false = no volume, changes are gone after a rebuild; null: not in a container */
+  mounted: boolean | null;
+}
+
 export interface AdminEmotes {
-  /** the emoji emotes from EMOTES (read-only here) */
-  emojis: Emote[];
   emotes: AdminEmote[];
   /** EMOTES_DIR on the server */
   dir: string;
+  storage: EmoteStorage;
+  settings: EmoteSettings;
   /** largest upload in bytes */
   maxBytes: number;
   /** emote size in pixels */

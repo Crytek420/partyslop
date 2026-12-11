@@ -53,7 +53,7 @@ export class Media {
   store: Store;
   avatarDir: string;
   cacheDir: string;
-  /** emoji + image emotes (NAS folder and admin uploads), editable on the admin page */
+  /** emoji + image emotes (EMOTES_DIR, e.g. a NAS share), editable on the admin page */
   emoteLib: EmoteLibrary;
   /** custom shop items (see prepareItems) */
   items: Item[] = [];
@@ -65,10 +65,9 @@ export class Media {
     this.cacheDir = path.join(config.dataDir, 'cache');
     fs.mkdirSync(this.avatarDir, { recursive: true });
     this.emoteLib = new EmoteLibrary({
-      emojis: config.emotes,
-      nasDir: config.emotesDir,
-      dataDir: config.dataDir,
+      dir: config.emotesDir,
       cacheDir: this.cacheDir,
+      legacyEmojis: config.legacyEmotes,
     });
   }
 
