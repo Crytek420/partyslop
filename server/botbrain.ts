@@ -499,7 +499,10 @@ export function createBotBrain({ send, speed = 1, texts }: { send: (msg: BotMsg)
   return {
     onMessage(m) {
       if (stopped) return;
-      if (m.t === 'gameEvent') return (EVENTS[m.game] || ownBot(m.game)?.event)?.(m.data);
+      if (m.t === 'gameEvent') {
+        if (EVENTS[m.game]) return EVENTS[m.game](m.data);
+        return ownBot(m.game)?.event?.(m.data); // called as a method, so a bot's event keeps its `this`
+      }
       if (m.t !== 'view' || m.view.screen !== 'game') return;
       const own = GAMES[m.view.game] ? null : ownBot(m.view.game);
       if (own) return own.view(m.view.data, !!m.view.audience);

@@ -27,7 +27,6 @@ export function inviteUrl(clientId: string): string {
   return `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&scope=bot%20applications.commands&permissions=${perms}`;
 }
 
-/** The application id is the first part of the token (base64). */
 /**
  * The bot's custom status: the running image version – "v0.4.0" for a release, "beta-abc1234" for
  * :beta, the branch ("feat-xyz") for a pull-request image.
@@ -36,6 +35,7 @@ export function statusText(version: string): string {
   return /^\d+\.\d+\.\d+/.test(version) ? `v${version}` : version;
 }
 
+/** The application id is the first part of the token (base64). */
 export function clientIdFromToken(token: string): string {
   try {
     const id = Buffer.from(token.split('.')[0] || '', 'base64').toString('utf8');
@@ -65,7 +65,10 @@ export function startDiscord(deps: Deps): DiscordService {
   }, { t, avatars: config.discord.avatars, save: () => store.save(), log });
   rooms.events.on('lobby', (ev) => poster.onLobby(ev));
 
-  const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+  // shown under the bot's name in the member list; given to the client so every new session (not
+  // just a resumed one) identifies with it
+  const presence = { activities: [{ type: ActivityType.Custom, name: 'version', state: statusText(config.version) }] };
+  const client = new Client({ intents: [GatewayIntentBits.Guilds], presence });
 
   async function channel(id: string): Promise<SendableChannels> {
     const ch = await client.channels.fetch(id);
@@ -134,8 +137,6 @@ export function startDiscord(deps: Deps): DiscordService {
     user = c.user.tag;
     clientId = config.discord.clientId || c.application.id;
     log(`Eingeloggt als ${user} – einladen: ${inviteUrl(clientId)}`);
-    // shown under the bot's name in the member list (kept by discord.js across reconnects)
-    c.user.setPresence({ activities: [{ type: ActivityType.Custom, name: 'version', state: statusText(config.version) }] });
     if (!config.publicUrl) log('Hinweis: PUBLIC_URL fehlt – der Beitreten-Knopf führt auf die Adresse des TVs (meist nur im selben WLAN nutzbar).');
     try {
       await c.application.commands.set(commands.map((cmd) => cmd.toJSON()));
