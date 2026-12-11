@@ -207,6 +207,70 @@ export interface AdminModerator {
   lastError: { at: number; message: string } | null;
 }
 
+/** YouTube cookies (Netscape cookies.txt) yt-dlp downloads with. */
+export interface AdminMusicCookies {
+  /** admin: uploaded on the admin page (wins) · config: the YTDLP_COOKIES file · null: none */
+  source: 'admin' | 'config' | null;
+  /** the YTDLP_COOKIES path (shown as an alternative to uploading) */
+  configPath: string;
+  updatedAt: number | null;
+  count: number;
+  /** cookies of youtube.com / google.com */
+  youtube: number;
+  /** the login cookies of a YouTube account are there */
+  loggedIn: boolean;
+  /** when the first login cookie expires (ms), null: unknown / session cookies */
+  expiresAt: number | null;
+}
+
+/** "Test" on the admin page: yt-dlp asks YouTube for one video with the cookies. */
+export interface AdminMusicTest {
+  at: number;
+  ok: boolean;
+  ms: number;
+  cookies: boolean;
+  /** YouTube offered the Premium audio formats (= a logged-in Premium account) */
+  premium: boolean;
+  videoTitle?: string;
+  error?: string;
+}
+
+export interface AdminMusicSong {
+  key: string;
+  artist: string;
+  title: string;
+  year: number;
+  list: string;
+  status: 'pending' | 'resolving' | 'resolved' | 'downloading' | 'ready' | 'error';
+  /** how the host plays it right now: file (downloaded), local (audio file in the folder), youtube (embed) */
+  play: 'file' | 'local' | 'youtube' | null;
+  videoId: string | null;
+  /** the title of the YouTube video found for it */
+  ytTitle: string | null;
+  duration: number | null;
+  /** the video was picked on the admin page */
+  manual: boolean;
+  error: string | null;
+  attempts: number;
+  bytes: number;
+}
+
+/** GET /api/admin/music: Song Quiz downloads (yt-dlp), YouTube cookies, every song's state. */
+export interface AdminMusic {
+  /** yt-dlp version, null: not installed */
+  version: string | null;
+  mode: 'download' | 'stream' | 'auto';
+  preload: boolean;
+  queued: number;
+  running: number;
+  /** bytes of all downloaded songs */
+  bytes: number;
+  cookies: AdminMusicCookies;
+  test: AdminMusicTest | null;
+  lists: { title: string; icon: string; total: number; ready: number; failed: number }[];
+  songs: AdminMusicSong[];
+}
+
 /** GET /api/admin/overview (admin port). */
 export interface AdminOverview {
   version: string;

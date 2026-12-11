@@ -360,3 +360,106 @@ body.admin #app {
 .admin-mod-outcome.empty {
   color: var(--muted);
 }
+
+/* Song Quiz: YouTube downloads, cookies, songs */
+.admin-music {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-music h3 {
+  font-family: var(--title);
+  font-size: 0.6rem;
+  color: var(--yellow);
+  margin: 10px 0 6px;
+}
+.admin-music-status,
+.admin-music-actions,
+.admin-music-filter {
+  align-items: center;
+  gap: 12px;
+}
+.admin-music-busy {
+  color: var(--cyan);
+}
+.admin-music-cookies,
+.admin-music-songs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 2px solid var(--panel2);
+}
+.admin-music-cookies .row {
+  align-items: center;
+  gap: 12px;
+}
+.admin-music-test {
+  font-size: 0.95em;
+}
+.admin-music-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-music-upload summary {
+  cursor: pointer;
+}
+.admin-music-upload > * + * {
+  margin-top: 8px;
+}
+.admin-music-cmd {
+  margin: 0;
+  padding: 6px 8px;
+  background: var(--panel2);
+  color: var(--cyan);
+  font-size: 0.8em;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.admin-music-paste {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: monospace;
+  font-size: 0.75rem;
+  resize: vertical;
+}
+.admin-music-search,
+.admin-music-video {
+  font-size: 1rem;
+  padding: calc(var(--px) * 2);
+  width: 14em;
+  max-width: 100%;
+}
+.admin-music-table a {
+  color: var(--cyan);
+  word-break: break-word;
+}
+.admin-music-table tr.admin-music-bad td {
+  background: rgba(255, 79, 106, 0.08);
+}
+.admin-music-error {
+  font-size: 0.85em;
+  word-break: break-word;
+}
+.admin-music-act {
+  white-space: nowrap;
+  text-align: right;
+}
+.admin-music-act > * + * {
+  margin-left: 6px;
+}
+.admin-music-act .row {
+  gap: 6px;
+  justify-content: flex-end;
+}
+@media (max-width: 700px) {
+  .admin-music-table th:nth-child(3),
+  .admin-music-table td:nth-child(3),
+  .admin-music-table th:nth-child(4),
+  .admin-music-table td:nth-child(4) {
+    display: none;
+  }
+  .admin-music-act {
+    white-space: normal;
+  }
+}

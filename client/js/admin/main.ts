@@ -3,10 +3,12 @@ import { loadI18n, t } from '../common/i18n.js';
 import { faceEl, emojiImg } from '../common/pixel.js';
 import { confirmBtn } from '../common/ui.js';
 import { renderModerator } from './moderator.js';
+import { renderMusic } from './music.js';
 import type {
   AdminContent,
   AdminDiscord,
   AdminLobby,
+  AdminMusic,
   AdminOverview,
   AdminProfile,
 } from '/shared/protocol.js';
@@ -47,6 +49,7 @@ const profilesEl = h('div.admin-profiles');
 const discordEl = h('div.admin-discord');
 const moderatorEl = h('div.admin-moderator');
 const trainingEl = h('div.admin-training-box');
+const musicEl = h('div.admin-music');
 
 // ------------------------------------------------------------- new VIP
 const nameIn = h('input.input', {
@@ -94,6 +97,7 @@ app.append(
   h('section.panel', h('h2', emojiImg('📺', 22), ` ${t('admin.lobbies')}`), lobbiesEl),
   h('section.panel', h('h2', emojiImg('📣', 22), ` ${t('discord.admin.title')}`), discordEl),
   h('section.panel', h('h2', emojiImg('🎙️', 22), ` ${t('moderator.title')}`), moderatorEl),
+  h('section.panel', h('h2', emojiImg('🎵', 22), ` ${t('admin.music.title')}`), musicEl),
   h('section.panel', h('h2', emojiImg('🎳', 22), ` ${t('admin.training.title')}`), trainingEl),
   h(
     'section.panel',
@@ -476,9 +480,22 @@ async function renderTraining() {
   }
 }
 
+/** Song Quiz downloads + YouTube cookies (404: no music library on this server). */
+async function refreshMusic() {
+  try {
+    const res = await fetch('/api/admin/music', { cache: 'no-store' });
+    if (res.status === 404) return renderMusic(musicEl, null, call, refresh);
+    if (!res.ok) return;
+    renderMusic(musicEl, (await res.json()) as AdminMusic, call, refresh);
+  } catch {
+    // the server is gone – the overview says so
+  }
+}
+
 async function refresh() {
   clearTimeout(timer);
   renderTraining();
+  refreshMusic();
   try {
     const res = await fetch('/api/admin/overview', { cache: 'no-store' });
     if (!res.ok) throw new Error(String(res.status));

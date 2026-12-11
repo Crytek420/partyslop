@@ -41,7 +41,8 @@ function sameOrigin(req: IncomingMessage): boolean {
 
 /**
  * The admin page (admin port, LAN only – see HOST_ALLOW): profiles (VIP on/off, delete, new VIP),
- * the open lobbies with their games (close them) and the running version. Hosting itself happens
+ * the open lobbies with their games (close them), Song Quiz downloads / YouTube cookies and the
+ * running version. Hosting itself happens
  * on the start page of the player port (HOST → VIP login).
  */
 export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }: StaticHelpers) {
@@ -85,7 +86,48 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
       res.end(body);
       return;
     }
+    // Song Quiz: yt-dlp downloads, YouTube cookies, every song's state
+    if (p === '/api/admin/music' && m === 'GET') {
+      if (!deps.music) return sendJson(res, 404, { error: 'music_off' });
+      return sendJson(res, 200, deps.music.admin());
+    }
     if (m !== 'GET' && !sameOrigin(req)) return sendJson(res, 403, { error: 'forbidden' });
+
+    if (p.startsWith('/api/admin/music/')) {
+      const music = deps.music;
+      if (!music) return sendJson(res, 404, { error: 'music_off' });
+      const action = p.slice('/api/admin/music/'.length);
+      if (action === 'cookies' && m === 'POST') {
+        // a whole browser export can be big
+        const body = await readJson(req, 2 * 1024 * 1024);
+        const r = music.setCookies(String(body.text ?? ''));
+        if (r !== 'ok') return sendJson(res, 400, { error: r });
+        return sendJson(res, 200, { ok: true, cookies: music.cookieInfo() });
+      }
+      if (action === 'cookies' && m === 'DELETE') {
+        if (!music.removeCookies()) return sendJson(res, 404, { error: 'not_found' });
+        return sendJson(res, 200, { ok: true });
+      }
+      if (action === 'test' && m === 'POST') return sendJson(res, 200, await music.testCookies());
+      if (action === 'update' && m === 'POST') return sendJson(res, 200, await music.updateYtdlp());
+      if (action === 'preload' && m === 'POST') {
+        music.ensure(music.allSongs());
+        return sendJson(res, 200, { ok: true });
+      }
+      if (action === 'retry-failed' && m === 'POST') {
+        music.retryFailed(music.allSongs());
+        return sendJson(res, 200, { ok: true });
+      }
+      if (action === 'song' && m === 'POST') {
+        const body = await readJson(req);
+        const what = body.action;
+        if (what !== 'retry' && what !== 'redownload' && what !== 'video')
+          return sendJson(res, 400, { error: 'bad_action' });
+        const r = music.songAction(String(body.key ?? ''), what, String(body.video ?? ''));
+        if (r !== 'ok') return sendJson(res, r === 'not_found' ? 404 : 400, { error: r });
+        return sendJson(res, 200, { ok: true });
+      }
+    }
 
     // a new VIP profile – the first one can only be made here (phones need a lobby to make profiles)
     if (p === '/api/admin/profiles' && m === 'POST') {

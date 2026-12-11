@@ -97,6 +97,11 @@ age-restricted songs and the higher-bitrate Premium audio formats, export the co
 yt-dlp --cookies-from-browser firefox --cookies youtube-cookies.txt --skip-download "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 ```
 
+Or upload/paste the file on the **admin page** (section _Song Quiz – YouTube downloads_): it is
+stored as `DATA_DIR/youtube-cookies.txt` and takes precedence over `YTDLP_COOKIES`. There you can
+also test the cookies (does YouTube offer the Premium audio formats?), see when they expire,
+update yt-dlp, and retry, re-search or pick another video for single songs.
+
 The file is copied before use, so the mount can be read-only. Cookies expire from time to time;
 re-export them when downloads start failing again. In **stream** mode no cookies are needed on
 the server: the YouTube player runs in the host's browser, so whoever is logged in there (e.g.

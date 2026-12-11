@@ -173,6 +173,104 @@
         "label": "Gefühlt",
         "pins": "Pins"
       }
+    },
+    "music": {
+      "title": "Song Quiz – YouTube-Downloads",
+      "off": "Song Quiz hat auf diesem Server keine Musikbibliothek.",
+      "noYtdlp": "yt-dlp ist nicht installiert – nur lokale Audiodateien sind abspielbar.",
+      "mode": "Modus",
+      "modes": {
+        "download": "Download",
+        "stream": "Stream",
+        "auto": "Auto"
+      },
+      "modeHint": {
+        "download": "Nur heruntergeladene/lokale Dateien werden gespielt (MUSIC_MODE).",
+        "stream": "Der YouTube-Player im Host-Browser spielt die Songs – es wird nichts heruntergeladen (MUSIC_MODE).",
+        "auto": "Herunterladen; schlägt ein Download fehl, wird über YouTube im Host-Browser gestreamt (MUSIC_MODE)."
+      },
+      "playable": "{n} / {total} Songs spielbar",
+      "failed": "{n} fehlgeschlagen",
+      "queue": "{running} laden, {queued} warten",
+      "preload": "Fehlende laden",
+      "preloadHint": "Alle Songs aller Listen im Hintergrund herunterladen (bzw. im Stream-Modus die Videos suchen).",
+      "retryFailed": "{n} Fehler erneut versuchen",
+      "update": "yt-dlp aktualisieren",
+      "updating": "Aktualisiere …",
+      "updateHint": "yt-dlp -U – YouTube ändert sich oft. Klappt nur mit der eigenständigen yt-dlp-Datei, nicht bei pip/Paketmanager.",
+      "songs": "Songs",
+      "search": "Suchen …",
+      "filter": {
+        "all": "Alle",
+        "errors": "Fehler",
+        "missing": "Fehlend",
+        "ready": "Spielbar"
+      },
+      "col": {
+        "song": "Song",
+        "youtube": "Gefunden auf YouTube",
+        "size": "Größe"
+      },
+      "status": {
+        "ready": "heruntergeladen",
+        "resolved": "Video gefunden (Stream)",
+        "error": "Fehler",
+        "downloading": "lädt …",
+        "resolving": "sucht …",
+        "pending": "wartet"
+      },
+      "noSongs": "Keine Songs für diesen Filter.",
+      "showAll": "Alle {n} anzeigen",
+      "local": "lokale Datei",
+      "manual": "von Hand gewählt",
+      "notPlayable": "nicht spielbar",
+      "retry": "Nochmal",
+      "searchAgain": "Neu suchen",
+      "otherVideo": "Anderes Video",
+      "otherVideoHint": "Falsches Video erwischt? Link oder ID des richtigen YouTube-Videos eintragen – es wird dann stattdessen geladen.",
+      "videoPlaceholder": "YouTube-Link oder Video-ID",
+      "errors": {
+        "busy": "Der Song wird gerade geladen – kurz warten.",
+        "bad_video": "Das ist kein YouTube-Link bzw. keine Video-ID.",
+        "local": "Das ist eine lokale Audiodatei.",
+        "not_found": "Song nicht gefunden."
+      },
+      "cookies": {
+        "title": "YouTube-Cookies (Premium)",
+        "none": "Keine Cookies – Downloads laufen anonym",
+        "loggedIn": "Angemeldetes YouTube-Konto",
+        "anonymous": "Cookies ohne Anmeldung",
+        "noLogin": "In den Cookies fehlt die YouTube-Anmeldung (LOGIN_INFO/SID). Beim Export bei YouTube eingeloggt sein!",
+        "count": "{n} YouTube-Cookies",
+        "fromAdmin": "hier hochgeladen am {at}",
+        "fromFile": "aus {path}",
+        "expiresIn": "läuft in {n} Tagen ab",
+        "expiresToday": "läuft heute ab",
+        "expired": "abgelaufen",
+        "streamHint": "Im Stream-Modus zählt die YouTube-Anmeldung im Browser des Host-Bildschirms (Premium → keine Werbung); die Cookies hier gelten nur für Downloads.",
+        "test": "Testen",
+        "testing": "Teste …",
+        "testHint": "yt-dlp fragt YouTube mit diesen Cookies nach einem Video und prüft, ob die Premium-Formate angeboten werden.",
+        "okPremium": "Funktioniert – Premium-Audio verfügbar",
+        "okNoPremium": "Funktioniert – aber keine Premium-Formate (Konto ohne Premium oder Cookies abgelaufen?)",
+        "okAnonymous": "yt-dlp funktioniert (ohne Cookies)",
+        "failed": "Fehlgeschlagen: {error}",
+        "upload": "Cookies hochladen",
+        "replace": "Cookies ersetzen",
+        "how": "Cookies eines (Premium-)YouTube-Kontos im Netscape-Format (cookies.txt) exportieren, z. B. auf einem Rechner, auf dem du in Firefox bei YouTube angemeldet bist:",
+        "private": "Die Datei enthält die Anmeldung deines Kontos – sie wird nur auf diesem Server gespeichert (DATA_DIR/youtube-cookies.txt) und hat Vorrang vor YTDLP_COOKIES.",
+        "paste": "Inhalt der cookies.txt hier einfügen …",
+        "save": "Speichern",
+        "file": "Datei wählen",
+        "saved": "Cookies gespeichert – fehlgeschlagene Songs werden erneut versucht.",
+        "remove": "Entfernen",
+        "errors": {
+          "empty": "Bitte erst Cookies einfügen.",
+          "format": "Das ist keine cookies.txt im Netscape-Format.",
+          "no_youtube": "In der Datei sind keine YouTube-Cookies.",
+          "no_dir": "Kein Datenordner (DATA_DIR) – Cookies können nicht gespeichert werden."
+        }
+      }
     }
   },
   "game": {

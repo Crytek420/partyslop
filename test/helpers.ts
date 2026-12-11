@@ -64,6 +64,7 @@ export async function startServer({
       CONTENT_DIR: path.join(tmp, 'content'),
       FACE_LOOKUP: '0',
       YTDLP_PATH: '/nonexistent/yt-dlp',
+      YTDLP_COOKIES: path.join(tmp, 'config', 'youtube-cookies.txt'),
       MUSIC_PRELOAD: '0',
       AUTH_LIMIT: '40',
       PROFILE_LIMIT: '1000',

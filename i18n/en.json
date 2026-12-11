@@ -173,6 +173,104 @@
         "label": "Felt",
         "pins": "Pins"
       }
+    },
+    "music": {
+      "title": "Song Quiz – YouTube downloads",
+      "off": "Song Quiz has no music library on this server.",
+      "noYtdlp": "yt-dlp is not installed – only local audio files can be played.",
+      "mode": "Mode",
+      "modes": {
+        "download": "Download",
+        "stream": "Stream",
+        "auto": "Auto"
+      },
+      "modeHint": {
+        "download": "Only downloaded/local files are played (MUSIC_MODE).",
+        "stream": "The YouTube player in the host's browser plays the songs – nothing is downloaded (MUSIC_MODE).",
+        "auto": "Download; if a download fails, stream via YouTube in the host's browser (MUSIC_MODE)."
+      },
+      "playable": "{n} / {total} songs playable",
+      "failed": "{n} failed",
+      "queue": "{running} loading, {queued} waiting",
+      "preload": "Load missing",
+      "preloadHint": "Download all songs of all lists in the background (in stream mode: look up the videos).",
+      "retryFailed": "Retry {n} failed",
+      "update": "Update yt-dlp",
+      "updating": "Updating …",
+      "updateHint": "yt-dlp -U – YouTube changes often. Only works with the standalone yt-dlp binary, not with pip/package managers.",
+      "songs": "Songs",
+      "search": "Search …",
+      "filter": {
+        "all": "All",
+        "errors": "Errors",
+        "missing": "Missing",
+        "ready": "Playable"
+      },
+      "col": {
+        "song": "Song",
+        "youtube": "Found on YouTube",
+        "size": "Size"
+      },
+      "status": {
+        "ready": "downloaded",
+        "resolved": "video found (stream)",
+        "error": "error",
+        "downloading": "loading …",
+        "resolving": "searching …",
+        "pending": "waiting"
+      },
+      "noSongs": "No songs for this filter.",
+      "showAll": "Show all {n}",
+      "local": "local file",
+      "manual": "picked by hand",
+      "notPlayable": "not playable",
+      "retry": "Retry",
+      "searchAgain": "Search again",
+      "otherVideo": "Other video",
+      "otherVideoHint": "Wrong video? Enter the link or ID of the right YouTube video – it is loaded instead.",
+      "videoPlaceholder": "YouTube link or video ID",
+      "errors": {
+        "busy": "The song is being loaded right now – wait a moment.",
+        "bad_video": "That's not a YouTube link or video ID.",
+        "local": "That's a local audio file.",
+        "not_found": "Song not found."
+      },
+      "cookies": {
+        "title": "YouTube cookies (Premium)",
+        "none": "No cookies – downloads run anonymously",
+        "loggedIn": "Logged-in YouTube account",
+        "anonymous": "Cookies without login",
+        "noLogin": "The cookies lack the YouTube login (LOGIN_INFO/SID). Be logged in to YouTube when exporting!",
+        "count": "{n} YouTube cookies",
+        "fromAdmin": "uploaded here on {at}",
+        "fromFile": "from {path}",
+        "expiresIn": "expires in {n} days",
+        "expiresToday": "expires today",
+        "expired": "expired",
+        "streamHint": "In stream mode the YouTube login in the host screen's browser counts (Premium → no ads); the cookies here are only used for downloads.",
+        "test": "Test",
+        "testing": "Testing …",
+        "testHint": "yt-dlp asks YouTube for one video with these cookies and checks whether the Premium formats are offered.",
+        "okPremium": "Works – Premium audio available",
+        "okNoPremium": "Works – but no Premium formats (account without Premium or cookies expired?)",
+        "okAnonymous": "yt-dlp works (without cookies)",
+        "failed": "Failed: {error}",
+        "upload": "Upload cookies",
+        "replace": "Replace cookies",
+        "how": "Export the cookies of a (Premium) YouTube account in Netscape format (cookies.txt), e.g. on a computer where you are logged in to YouTube in Firefox:",
+        "private": "The file holds your account's login – it is only stored on this server (DATA_DIR/youtube-cookies.txt) and takes precedence over YTDLP_COOKIES.",
+        "paste": "Paste the contents of cookies.txt here …",
+        "save": "Save",
+        "file": "Choose file",
+        "saved": "Cookies saved – failed songs are retried.",
+        "remove": "Remove",
+        "errors": {
+          "empty": "Paste some cookies first.",
+          "format": "That's not a cookies.txt in Netscape format.",
+          "no_youtube": "There are no YouTube cookies in the file.",
+          "no_dir": "No data folder (DATA_DIR) – cookies can't be saved."
+        }
+      }
     }
   },
   "game": {
