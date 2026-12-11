@@ -49,6 +49,7 @@
   "answered": "{n}/{total} are done",
   "clickToPlay": "▶ Click to play",
   "noSource": "Song can't be played",
+  "muted": "🔇 The music is muted – click for sound",
   "cards": "{n} cards",
   "cardsLabel": "{n} cards",
   "tokens": "{n} coins",

@@ -323,6 +323,8 @@ function updateMute() {
   sfxBtn.title = t(audio.sfxMuted ? 'lobby.sfxOff' : 'lobby.muteSfx');
 }
 updateMute();
+// a game can change the music volume too (Song Quiz turns muted music back on)
+audio.onVolumeChange(updateMute);
 const skipBtn = h(
   'button.btn.ghost.small',
   { onclick: () => ws.send({ t: 'next' }) },

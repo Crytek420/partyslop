@@ -49,6 +49,7 @@
   "answered": "{n}/{total} sind fertig",
   "clickToPlay": "▶ Klicken zum Abspielen",
   "noSource": "Song nicht abspielbar",
+  "muted": "🔇 Die Musik ist stumm – klicken für Ton",
   "cards": "{n} Karten",
   "cardsLabel": "{n} Karten",
   "tokens": "{n} Münzen",

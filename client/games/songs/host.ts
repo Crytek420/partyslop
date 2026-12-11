@@ -54,6 +54,43 @@ export function mount(root: HTMLElement, api: Api) {
   const ytBox = h('div.sq-yt', h('div.sq-yt-cover', '♪'));
   document.body.append(ytBox);
   const player = new SongPlayer(ytBox);
+  const { audio } = api;
+  // a music quiz needs sound: music muted in an earlier game comes back at 50 %
+  if (audio.musicMuted || audio.musicLevel === 0) {
+    audio.setMusicLevel(0.5);
+    audio.setMusicMuted(false);
+  }
+  // the clips follow the music slider – and while one is on, the music shows "Song Quiz" as the
+  // track (never the real title, that would spoil the answer)
+  player.setGain(audio.externalVol);
+  let screen: View['screen'] | null = null;
+  let mutedEl: HTMLElement | null = null;
+  /** turned to zero while a song plays: say so (like the autoplay block) */
+  const checkMuted = () => {
+    const silent = audio.externalVol === 0 && (screen === 'listen' || player.playing);
+    if (!silent) {
+      mutedEl?.remove();
+      mutedEl = null;
+      return;
+    }
+    if (mutedEl) return;
+    mutedEl = h(
+      'button.btn.big.yellow.sq-blocked',
+      {
+        onclick: () => {
+          audio.unlock();
+          audio.setMusicLevel(0.5);
+          audio.setMusicMuted(false);
+        },
+      },
+      ...api.iconText(api.t('songs.muted')),
+    );
+    document.body.append(mutedEl);
+  };
+  const offVolume = audio.onVolumeChange(() => {
+    player.setGain(audio.externalVol);
+    checkMuted();
+  });
   // Song Quiz routes its screens itself: they share the song player
   let sub: (SubScreen<View, Ev> & { key: string }) | null = null;
   let blockedEl: HTMLElement | null = null;
@@ -87,6 +124,8 @@ export function mount(root: HTMLElement, api: Api) {
       sub?.destroy?.();
       clear(root);
       root.className = 'screen songs';
+      screen = data.screen;
+      if (screen === 'listen') audio.setExternalTrack('songQuiz');
       const s =
         data.screen === 'intro'
           ? intro(root, data, api)
@@ -94,6 +133,7 @@ export function mount(root: HTMLElement, api: Api) {
             ? listen(root, data, api, player)
             : reveal(root, data, api, player);
       sub = { key: data.key, ...(s as SubScreen<View, Ev>) };
+      checkMuted();
     },
     onEvent(e: Ev) {
       sub?.onEvent?.(e);
@@ -103,6 +143,9 @@ export function mount(root: HTMLElement, api: Api) {
       player.destroy();
       ytBox.remove();
       blockedEl?.remove();
+      mutedEl?.remove();
+      offVolume();
+      audio.setExternalTrack(null);
     },
   };
 }

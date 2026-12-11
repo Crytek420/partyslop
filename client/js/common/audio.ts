@@ -642,6 +642,13 @@ export class Chip {
   music: Music | null = null;
   /** called whenever the playing track changes (or the music stops) */
   private trackListeners = new Set<() => void>();
+  /** called whenever the music volume or its mute switch changes */
+  private volumeListeners = new Set<() => void>();
+  /**
+   * Music a game plays itself (Song Quiz clips): shown as the track instead of the chiptune one –
+   * a key for trackName(), never the real song title (that would spoil the answer).
+   */
+  externalTrack: string | null = null;
   /** the music to play as soon as audio is unlocked */
   wanted: string | null = null;
   intensity = 0;
@@ -663,6 +670,7 @@ export class Chip {
 
   /** Name (SONGS key) of the track that is playing right now, or null. */
   get currentTrack(): string | null {
+    if (this.externalTrack) return this.externalTrack;
     const m = this.music;
     if (!m) return null;
     return m.track ?? m.name;
@@ -678,6 +686,26 @@ export class Chip {
 
   private emitTrack() {
     for (const fn of this.trackListeners) fn();
+  }
+
+  /** A game plays its own music (null: it stopped) – see externalTrack. */
+  setExternalTrack(key: string | null) {
+    if (this.externalTrack === key) return;
+    this.externalTrack = key;
+    this.emitTrack();
+  }
+
+  /** Volume of music a game plays itself (0..1): follows the music slider and mute switch. */
+  get externalVol() {
+    return this.musicMuted ? 0 : this.musicLevel;
+  }
+
+  /** Subscribes to music volume / mute changes; returns the unsubscribe function. */
+  onVolumeChange(fn: () => void) {
+    this.volumeListeners.add(fn);
+    return () => {
+      this.volumeListeners.delete(fn);
+    };
   }
 
   get ready() {
@@ -725,7 +753,7 @@ export class Chip {
     if (this.ctx) this.sfxBus.gain.setTargetAtTime(m ? 0 : SFX_VOL, this.ctx.currentTime, 0.05);
   }
 
-  /** Mutes the background music (the chiptune tracks; Song Quiz clips are game content and keep playing). */
+  /** Mutes the music (the chiptune tracks and the clips of Song Quiz – see externalVol). */
   setMusicMuted(m: boolean) {
     this.musicMuted = m;
     localStorage.setItem('pp_muted_music', m ? '1' : '0');
@@ -740,6 +768,7 @@ export class Chip {
   }
 
   private applyMusicVol() {
+    for (const fn of this.volumeListeners) fn();
     if (!this.ctx) return;
     this.musicBus.gain.cancelScheduledValues(this.ctx.currentTime);
     this.musicBus.gain.setTargetAtTime(this.musicVol, this.ctx.currentTime, 0.05);

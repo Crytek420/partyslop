@@ -266,11 +266,12 @@
   overflow: hidden;
   flex: 1;
   align-content: start;
-  padding: 0 6vw;
+  /* the rows' outline (box-shadow) sticks out by --px: room for it, or the first row loses its top */
+  padding: var(--px) 6vw;
 }
 .sq-results.many {
   grid-template-columns: 1fr 1fr;
-  padding: 0 1vw;
+  padding: var(--px) 1vw;
 }
 .sq-results.many .sq-res-detail,
 .sq-results.many .sq-res-named {

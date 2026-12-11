@@ -53,6 +53,10 @@ export class SongPlayer {
   audio: HTMLAudioElement | null = null;
   yt: YTPlayer | null = null;
   ytVolume = 0;
+  /** where the fade is (0..1) – the output is level × gain */
+  level = 0;
+  /** the music volume of the host (slider / mute switch) */
+  gain = 1;
   fadeTimer: ReturnType<typeof setInterval> | undefined;
   /** autoplay was blocked: retry(…) plays after a click */
   onBlocked: ((retry: () => void) => void) | null = null;
@@ -76,6 +80,7 @@ export class SongPlayer {
       const a = new Audio(source.url);
       this.audio = a;
       a.volume = 0;
+      this.level = 0;
       a.preload = 'auto';
       // keep the element in the document: Chrome sometimes aborts play() of detached media
       a.hidden = true;
@@ -141,6 +146,7 @@ export class SongPlayer {
       this.yt.loadVideoById({ videoId: source.videoId, startSeconds: Math.floor(start) });
     }
     this.ytVolume = 0;
+    this.level = 0;
     this.fade(1, 1500);
     // autoplay can be blocked if the page never got a click
     setTimeout(() => {
@@ -154,17 +160,29 @@ export class SongPlayer {
     }, 3000);
   }
 
+  /** Sets the fade level (0..1); what is heard is scaled by the music volume (gain). */
   setVolume(v: number) {
-    if (this.audio) this.audio.volume = Math.max(0, Math.min(1, v));
+    this.level = Math.max(0, Math.min(1, v));
+    this.output();
+  }
+
+  /** The host's music volume changed (0..1). */
+  setGain(g: number) {
+    this.gain = Math.max(0, Math.min(1, g));
+    this.output();
+  }
+
+  private output() {
+    const out = this.level * this.gain;
+    if (this.audio) this.audio.volume = out;
     if (this.yt?.setVolume) {
-      this.ytVolume = v;
-      this.yt.setVolume(Math.round(Math.max(0, Math.min(1, v)) * 100));
+      this.ytVolume = out;
+      this.yt.setVolume(Math.round(out * 100));
     }
   }
 
   volume() {
-    if (this.audio) return this.audio.volume;
-    return this.ytVolume ?? 0;
+    return this.level;
   }
 
   fade(to: number, ms: number): Promise<void> {
