@@ -174,12 +174,15 @@ export class SongPlayer {
     return new Promise((resolve) => {
       this.fadeTimer = setInterval(() => {
         const p = Math.min(1, (performance.now() - t0) / Math.max(1, ms));
-        this.setVolume(from + (to - from) * p);
+        // loudness is perceived logarithmically: a linear fade-out seems to hold and then drop
+        // off, a cubic one sinks evenly and glides gently into silence
+        const k = to < from ? 1 - (1 - p) ** 3 : p;
+        this.setVolume(from + (to - from) * k);
         if (p >= 1) {
           clearInterval(this.fadeTimer);
           resolve();
         }
-      }, 50);
+      }, 30);
     });
   }
 

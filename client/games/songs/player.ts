@@ -162,9 +162,6 @@ function place(root: HTMLElement, data: V<'place'>, api: Api) {
     }
     if (d.decade != null)
       wrap.append(h('div.sqp-decade', t('songs.player.decadeHint', { d: d.decade })));
-    if (named) wrap.append(h('div.sqp-msg', t('songs.player.nameSent')));
-    else wrap.append(form);
-
     wrap.append(
       h(
         'div.sqp-head',
@@ -217,6 +214,9 @@ function place(root: HTMLElement, data: V<'place'>, api: Api) {
         ),
       );
     }
+    // below the timeline so the timeline stays the focus
+    if (named) wrap.append(h('div.sqp-msg', t('songs.player.nameSent')));
+    else wrap.append(form);
   }
   draw(data);
   return {

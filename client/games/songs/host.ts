@@ -33,8 +33,13 @@ function vinyl(scale: number, label: string) {
       if (d < 6.5) col = label;
       if (d < 5.5 && d > 4.5) col = '#fff6';
       if (d < 1.5) col = '#0d0820';
-      // shine
-      if (d > 7 && d < 14 && x - y > 6 && x - y < 9) col = '#4a4260';
+      // printed text on the label: the only asymmetric detail, so the 90° spin steps show
+      if ((y === 12 && x >= 14 && x <= 17) || (y === 19 && x >= 14 && x <= 16)) col = '#0d082066';
+      if (col.length > 7) {
+        // translucent detail: paint it over the label colour
+        ctx.fillStyle = label;
+        ctx.fillRect(x, y, 1, 1);
+      }
       ctx.fillStyle = col;
       ctx.fillRect(x, y, 1, 1);
     }
@@ -270,8 +275,8 @@ function reveal(root: HTMLElement, d: V<'reveal'>, api: Api, player: SongPlayer)
     results,
   );
   audio.ding();
-  // keep the music going for a few seconds, then fade out
-  setTimeout(() => player.stop(2500), 4500);
+  // keep the music going for a few seconds, then fade out slowly
+  setTimeout(() => player.stop(5000), 3500);
 
   d.players.forEach((p, i) => {
     const prof = api.player(p.pid);

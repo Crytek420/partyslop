@@ -63,14 +63,15 @@
   display: block;
 }
 .sq-disc {
-  animation: spin 1.6s steps(8) infinite;
+  /* 90° steps keep the pixel art crisp (no blurry diagonal frames) */
+  animation: spin 1.2s steps(4) infinite;
   filter: drop-shadow(6px 6px 0 rgba(13, 8, 32, 0.7));
 }
 .sq-disc.slow {
-  animation-duration: 3.2s;
+  animation-duration: 2.4s;
 }
 .sq-logo .vinyl {
-  animation: spin 2s steps(8) infinite;
+  animation: spin 1.6s steps(4) infinite;
 }
 @keyframes spin {
   to {
