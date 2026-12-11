@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.6.0](https://github.com/teasit/partyslop/compare/v0.5.0...v0.6.0) (2026-12-11)
+
+
+### Features
+
+* add Prettier configuration and formatting instructions ([21ddd14](https://github.com/teasit/partyslop/commit/21ddd14118bc2f517cb5a9a5adf0e0b27d2a25e8))
+* **arcade:** Korbwurf – throw strength bars and a real-looking spinning basketball ([a19d61c](https://github.com/teasit/partyslop/commit/a19d61ce76f4fde7dc277d0cdfe68c4bb1f1eaa1))
+* **lobby:** VIPs mark favorite games with a heart, listed first ([89a9f82](https://github.com/teasit/partyslop/commit/89a9f8265fd1950d400c8bd2b0ec36c1d8921ddf))
+* **wimmel:** Wimmelbild – find the one wanted person in a crowded picture ([8b359d7](https://github.com/teasit/partyslop/commit/8b359d758511d762e057b024e8efb6da78048ea9))
+* **zeitstrahl:** new game – sort historical events into your timeline ([4863b82](https://github.com/teasit/partyslop/commit/4863b82d0d38e49ecdd544e38aa914be8600ab18))
+
+
+### Bug fixes
+
+* keep the bot's version status on new sessions, keep a game bot's this in event ([d2c4155](https://github.com/teasit/partyslop/commit/d2c41557b7af5a8e305ac6c4891e8b34af78d5b4))
+* **ui:** volume slider has step 10 instead of 1 for usability ([2b8a303](https://github.com/teasit/partyslop/commit/2b8a3035d7356200f242c4a262d3814b03349ef7))
+
 ## [0.5.0](https://github.com/teasit/partyslop/compare/v0.4.0...v0.5.0) (2026-12-10)
 
 ### Features
