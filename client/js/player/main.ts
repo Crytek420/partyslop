@@ -1314,6 +1314,11 @@ function onMessage(m: ServerToPlayer) {
     case 'gameEvent':
       current.inst?.onEvent?.(m.data);
       break;
+    case 'emotes':
+      // the admin changed the emotes
+      state.emotes = m.emotes || [];
+      renderEmoteBar();
+      break;
     case 'pong': {
       const done = pings.get(m.n);
       pings.delete(m.n);

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { parseEmojiEmote, imageEmoteEmotion, imageEmoteName } from './emotes.ts';
+import { EmoteLibrary } from './emotelib.ts';
 import {
   FACE_EMOTIONS,
   SLOTS,
@@ -16,7 +16,6 @@ import type { ServerResponse } from 'node:http';
 import type { Config } from './config.ts';
 import type { Store } from './store.ts';
 import type { Profile } from './types.ts';
-import type { Emote } from '../shared/protocol.ts';
 
 const IMG_EXT = /\.(png|jpe?g|webp|gif|avif|tiff?)$/i;
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
@@ -46,15 +45,16 @@ function slug(s: string): string {
 }
 
 /**
- * Handles all images: avatar uploads and custom emote images.
- * Emote images are downscaled once on startup into <dataDir>/cache.
+ * Handles all images: avatar uploads, custom emote images (see EmoteLibrary) and shop items.
+ * Custom pictures are downscaled once on startup into <dataDir>/cache.
  */
 export class Media {
   config: Config;
   store: Store;
   avatarDir: string;
   cacheDir: string;
-  emotes: Emote[] = [];
+  /** emoji + image emotes (NAS folder and admin uploads), editable on the admin page */
+  emoteLib: EmoteLibrary;
   /** custom shop items (see prepareItems) */
   items: Item[] = [];
 
@@ -64,62 +64,24 @@ export class Media {
     this.avatarDir = path.join(config.dataDir, 'avatars');
     this.cacheDir = path.join(config.dataDir, 'cache');
     fs.mkdirSync(this.avatarDir, { recursive: true });
+    this.emoteLib = new EmoteLibrary({
+      emojis: config.emotes,
+      nasDir: config.emotesDir,
+      dataDir: config.dataDir,
+      cacheDir: this.cacheDir,
+    });
+  }
+
+  /** What phones and TVs show in the emote bar (changes when the admin edits emotes). */
+  get emotes() {
+    return this.emoteLib.list;
   }
 
   async prepare() {
     const t0 = Date.now();
     await this.prepareItems();
-    const imgEmotes = await this.processDir(
-      this.config.emotesDir,
-      path.join(this.cacheDir, 'emotes'),
-      32,
-      'contain',
-    );
-    this.emotes = [
-      // an emotion makes the sender's avatar act it out on the TV (see server/emotes.ts)
-      ...this.config.emotes.map(
-        (spec, i): Emote => ({ id: `e${i}`, type: 'emoji', ...parseEmojiEmote(spec) }),
-      ),
-      ...imgEmotes.map(
-        (x): Emote => ({
-          id: `img-${x.id}`,
-          type: 'img',
-          name: imageEmoteName(x.rel),
-          emotion: imageEmoteEmotion(x.rel),
-          url: `/media/emotes/${x.id}.png`,
-        }),
-      ),
-    ];
-    console.log(`[media] ${imgEmotes.length} Bild-Emotes vorbereitet (${Date.now() - t0} ms)`);
-  }
-
-  async processDir(
-    src: string,
-    dest: string,
-    size: number,
-    fit: 'cover' | 'contain',
-  ): Promise<{ id: string; name: string; rel: string }[]> {
-    fs.rmSync(dest, { recursive: true, force: true });
-    fs.mkdirSync(dest, { recursive: true });
-    const out: { id: string; name: string; rel: string }[] = [];
-    const used = new Set<string>();
-    for (const file of walk(src)) {
-      const rel = path.relative(src, file).replace(/\.[^.]+$/, '');
-      let id = slug(rel);
-      while (used.has(id)) id += '_';
-      used.add(id);
-      try {
-        await sharp(file, { animated: false, limitInputPixels: 80e6 })
-          .rotate()
-          .resize(size, size, { fit, background: TRANSPARENT })
-          .png()
-          .toFile(path.join(dest, `${id}.png`));
-        out.push({ id, name: path.basename(rel), rel });
-      } catch (e) {
-        console.warn(`[media] Bild übersprungen: ${file} (${(e as Error).message})`);
-      }
-    }
-    return out;
+    await this.emoteLib.load();
+    console.log(`[media] Bilder vorbereitet (${Date.now() - t0} ms)`);
   }
 
   /** Picture file of a profile: the normal face, or the selfie for an emotion (see FACE_EMOTIONS). */
@@ -244,18 +206,31 @@ export class Media {
     return items;
   }
 
-  /** Serves /media/{avatars|emotes|faces}/<id>.png (faces: "Wer bin ich?") */
+  /** Serves /media/{avatars|emotes|faces|…}/<id>.png (faces: "Wer bin ich?"; emotes: also .gif) */
   serve(res: ServerResponse, pathname: string): boolean {
+    const gif = pathname.match(/^\/media\/emotes\/([\w-]+)\.gif$/);
+    if (gif)
+      return (
+        SAFE_ID.test(gif[1]) && this.send(res, this.emoteLib.cached(gif[1], 'gif'), 'image/gif')
+      );
     const m = pathname.match(
       /^\/media\/(avatars|emotes|faces|maps|photos|items|wimmel)\/([\w-]+)\.png$/,
     );
     if (!m || !SAFE_ID.test(m[2])) return false;
     const file =
-      m[1] === 'avatars' ? this.avatarPath(m[2]) : path.join(this.cacheDir, m[1], `${m[2]}.png`);
-    if (!fs.existsSync(file)) return false;
+      m[1] === 'avatars'
+        ? this.avatarPath(m[2])
+        : m[1] === 'emotes'
+          ? this.emoteLib.cached(m[2], 'png')
+          : path.join(this.cacheDir, m[1], `${m[2]}.png`);
+    return this.send(res, file, 'image/png');
+  }
+
+  private send(res: ServerResponse, file: string | null, type: string): boolean {
+    if (!file || !fs.existsSync(file)) return false;
     res.writeHead(200, {
-      'Content-Type': 'image/png',
-      // avatar URLs carry a ?v= version, so they can be cached
+      'Content-Type': type,
+      // avatar and emote URLs carry a ?v= version, so they can be cached
       'Cache-Control': 'public, max-age=86400',
     });
     fs.createReadStream(file).pipe(res);

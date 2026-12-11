@@ -404,8 +404,59 @@ export interface Emote {
   /** image emotes */
   name?: string;
   url?: string;
+  /** image emotes: an animated GIF (pixelated like the still ones) */
+  animated?: boolean;
   /** the avatar acts it out on the TV */
   emotion: Emotion | null;
+}
+
+/** The part of a picture that becomes the emote, in pixels of the (first frame of the) picture. */
+export interface EmoteCrop {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** An image emote on the admin page (NAS folder or uploaded there). */
+export interface AdminEmote {
+  id: string;
+  /** nas: a file in EMOTES_DIR (read-only there: changes are stored on the server); upload: admin page */
+  source: 'nas' | 'upload';
+  /** NAS: the path in the folder; upload: the original file name */
+  file: string;
+  name: string;
+  defaultName: string;
+  emotion: Emotion | null;
+  /** the emotion was chosen on the admin page (else: from the NAS path) */
+  emotionSet: boolean;
+  defaultEmotion: Emotion | null;
+  hidden: boolean;
+  /** frames of the picture (> 1: animated) */
+  frames: number;
+  /** an animated picture shown as a still emote */
+  still: boolean;
+  crop: EmoteCrop | null;
+  /** size of the picture (one frame) */
+  width: number;
+  height: number;
+  /** the prepared emote (null: the picture couldn't be read) */
+  url: string | null;
+  /** the original picture (for the crop editor) */
+  sourceUrl: string;
+  error?: string;
+}
+
+export interface AdminEmotes {
+  /** the emoji emotes from EMOTES (read-only here) */
+  emojis: Emote[];
+  emotes: AdminEmote[];
+  /** EMOTES_DIR on the server */
+  dir: string;
+  /** largest upload in bytes */
+  maxBytes: number;
+  /** emote size in pixels */
+  size: number;
 }
 
 // ------------------------------------------------------------------ game settings
@@ -728,6 +779,8 @@ export type ServerToPlayer = Stamped<
   | GameEventMsg
   /** the answer to a ping (round trip time, see client/js/common/ping.ts) */
   | { t: 'pong'; n: number }
+  /** the admin changed the emotes: the new emote bar */
+  | { t: 'emotes'; emotes: Emote[] }
 >;
 
 // ------------------------------------------------------------------ messages: clients → server

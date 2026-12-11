@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { exportTraining, listTraining } from './games/bowling/training.ts';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,7 @@ import { PIN_RE } from './auth.ts';
 import type { Deps } from './types.ts';
 import type { AdminModerator, AdminOverview } from '../shared/protocol.ts';
 import { ModeratorService } from './moderator/index.ts';
+import { EmoteError, MAX_UPLOAD_BYTES } from './emotelib.ts';
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
@@ -127,6 +129,46 @@ export function createAdminApp(deps: Deps, { serveFile, serveStatic, notFound }:
         if (r !== 'ok') return sendJson(res, r === 'not_found' ? 404 : 400, { error: r });
         return sendJson(res, 200, { ok: true });
       }
+    }
+
+    // custom emotes (NAS folder + uploads): list, original picture for the crop editor
+    const emotes = deps.media.emoteLib;
+    if (p === '/api/admin/emotes' && m === 'GET') return sendJson(res, 200, emotes.admin());
+    const src = p.match(/^\/api\/admin\/emotes\/([\w-]+)\/source$/);
+    if (src && m === 'GET') {
+      const f = emotes.source(src[1]);
+      if (!f) return sendJson(res, 404, { error: 'not_found' });
+      res.writeHead(200, { 'Content-Type': f.type, 'Cache-Control': 'no-store' });
+      fs.createReadStream(f.file).pipe(res);
+      return;
+    }
+    if (p.startsWith('/api/admin/emotes')) {
+      try {
+        if (p === '/api/admin/emotes' && m === 'POST') {
+          // base64 makes the picture a third bigger
+          const body = await readJson(req, Math.ceil(MAX_UPLOAD_BYTES * 1.4) + 4096);
+          return sendJson(res, 200, { emote: await emotes.upload(body) });
+        }
+        if (p === '/api/admin/emotes/rescan' && m === 'POST') {
+          await emotes.load();
+          return sendJson(res, 200, emotes.admin());
+        }
+        if (p === '/api/admin/emotes/order' && m === 'POST') {
+          await emotes.reorder((await readJson(req)).ids);
+          return sendJson(res, 200, { ok: true });
+        }
+        const one = p.match(/^\/api\/admin\/emotes\/([\w-]+)$/);
+        if (one && m === 'POST')
+          return sendJson(res, 200, { emote: await emotes.edit(one[1], await readJson(req)) });
+        if (one && m === 'DELETE') {
+          await emotes.remove(one[1]);
+          return sendJson(res, 200, { ok: true });
+        }
+      } catch (e) {
+        if (e instanceof EmoteError) return sendJson(res, e.status, { error: e.message });
+        throw e;
+      }
+      return sendJson(res, 404, { error: 'not_found' });
     }
 
     // a new VIP profile – the first one can only be made here (phones need a lobby to make profiles)

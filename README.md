@@ -126,7 +126,7 @@ optional. The format of each share is described in its own document:
 | `/config`    | `youtube-cookies.txt` (optional).                                                                                                                                                                                                | [Song Quiz → YouTube cookies](docs/games/song-quiz.md#youtube-cookies-config)                                                                 |
 
 Text content is rescanned whenever the lobby is opened (or shows the game) – no restart needed.
-Images (emotes, shop items) are read on start. Examples of every share:
+Images (emotes, shop items) are read on start; emotes can also be rescanned, uploaded and cropped on the admin page. Examples of every share:
 [`mounts/`](mounts/).
 
 ## Documentation

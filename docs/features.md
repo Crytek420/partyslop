@@ -66,7 +66,8 @@ achievement. When the party needs the player again (a new game screen), the arca
 ## Emote spam
 
 Players tap emojis that float up on the host screen. Configurable emoji list plus custom images
-(see [Emotes](shares/emotes.md)). Emotes with an emotion make the sender's avatar act it out
+from a NAS folder or uploaded on the admin page – cropped there, animated GIFs included (pixelated
+like the rest, see [Emotes](shares/emotes.md)). Emotes with an emotion make the sender's avatar act it out
 wherever it is visible on the TV (lobby, podium, game screens) – one reaction at a time.
 
 ## 8-bit everything

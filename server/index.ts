@@ -62,6 +62,8 @@ const music = new MusicLibrary(config, () => deps.rooms?.settingsChanged('songs'
 deps.music = music;
 // every TV opens its own lobby (see server/rooms.ts)
 deps.rooms = new RoomManager(deps);
+// emotes edited on the admin page reach the open lobbies at once
+media.emoteLib.onChange = () => deps.rooms?.emotesChanged();
 deps.demos = new DemoManager(deps);
 // optional Discord bot: discord.js is only loaded when it's switched on
 if (config.discord.enabled) {
