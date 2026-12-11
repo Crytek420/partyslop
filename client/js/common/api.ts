@@ -92,8 +92,15 @@ export interface GameScreen<D, E = unknown> {
   destroy?(): void;
   /** false: avatars on these TV screens don't act out the emotions of emotes */
   reactions?: boolean;
-  /** TV: an emote of a player – return true when the game shows it itself (no flying emote) */
+  /** TV: an emote of a player – return true when the game shows it itself (no pop-up emote) */
   onEmote?(pid: string, emote: Emote): boolean;
+  /**
+   * TV: emotes pop up only into empty space – never over texts, pictures, canvases, buttons or
+   * small painted boxes (rows, cards, chips, bars); that is found on its own. Big things drawn with
+   * CSS (a board, a figure, a large panel that matters) must be named here: return what is shown
+   * right now, e.g. `[...root.querySelectorAll('.xy-board')]` (asked for each emote).
+   */
+  emoteKeepOut?(): Element[];
 }
 
 /** client/games/<id>/host.ts */

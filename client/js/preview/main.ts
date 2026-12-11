@@ -1,4 +1,5 @@
 import { h, clear } from '../common/dom.js';
+import { showEmoteSpace } from '../host/emote-space.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { serverNow } from '../common/ws.js';
 import { audio } from '../common/audio.js';
@@ -161,6 +162,11 @@ async function show(gameId: string) {
   for (const e of f.events?.(ctx) || []) screen.onEvent?.(e);
   if (f.emotes) await frames(2);
   for (const { pid, emote } of f.emotes?.(ctx) || []) screen.onEmote?.(pid, emote);
+  // &emotes=1: what emotes keep free on this screen, and where a burst of them would land
+  if (q.get('emotes')) {
+    await frames(2);
+    showEmoteSpace(screen);
+  }
 }
 
 const frames = (n: number) =>

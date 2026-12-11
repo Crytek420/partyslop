@@ -1,4 +1,5 @@
 import { h, clear } from '../common/dom.js';
+import { showEmoteSpace } from '../host/emote-space.js';
 import { loadI18n, t, fmt, points } from '../common/i18n.js';
 import { serverNow, syncClock } from '../common/ws.js';
 import { audio } from '../common/audio.js';
@@ -78,6 +79,10 @@ setInterval(() => {
   if (!state.endsAt) return;
   timeEl.textContent = `${Math.max(0, Math.ceil((state.endsAt - serverNow()) / 1000))} s`;
 }, 250);
+
+// &emotes=1 (layout check): what emotes keep free on the game screen, updated twice a second
+if (new URLSearchParams(location.search).get('emotes'))
+  setInterval(() => showEmoteSpace(current.inst), 500);
 
 // ------------------------------------------------------------------ screens
 type Screen = Partial<GameScreen<unknown>>;

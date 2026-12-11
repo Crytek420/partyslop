@@ -29,7 +29,11 @@ export function mount(root: HTMLElement, api: Api) {
     root,
     api,
     { intro, table, end },
-    { cls: 'durak', onDestroy: () => api.audio.setIntensity(0) },
+    {
+      cls: 'durak',
+      onDestroy: () => api.audio.setIntensity(0),
+      keepOut: '.dk-center',
+    },
   );
 }
 

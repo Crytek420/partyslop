@@ -16,7 +16,15 @@ useCss('/games/memory/memory.css');
 
 /** TV of "Pärchenjagd": the card grid, whose turn it is and the scores. */
 export function mount(root: HTMLElement, api: Api) {
-  return screenRouter<View, Api, Ev>(root, api, { intro, board }, { cls: 'memory' });
+  return screenRouter<View, Api, Ev>(
+    root,
+    api,
+    { intro, board },
+    {
+      cls: 'memory',
+      keepOut: '.mm-board',
+    },
+  );
 }
 
 function rules(api: Api, mode: V<'intro'>['mode']) {

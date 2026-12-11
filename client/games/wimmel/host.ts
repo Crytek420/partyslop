@@ -21,7 +21,11 @@ export function mount(root: HTMLElement, api: Api) {
     root,
     api,
     { intro, wanted, search, reveal, scores },
-    { cls: 'wimmel', onDestroy: () => api.audio.setIntensity(0) },
+    {
+      cls: 'wimmel',
+      onDestroy: () => api.audio.setIntensity(0),
+      keepOut: '.wm-poster, .wm-scene-box',
+    },
   );
 }
 

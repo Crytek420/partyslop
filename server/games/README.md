@@ -189,6 +189,17 @@ higher-res head (for real faces) or a question-mark head (see `client/games/whoa
 Styling: the shared pixel CSS (`.panel`, `.btn`, `.chip`, `.card`, pixel fonts) is always loaded.
 Game CSS lives in `public/games/<id>/` and is loaded with `useCss(…)`.
 
+### Emotes on the TV
+
+Players' emotes pop up on the TV only in empty space: never over texts, pictures, canvases,
+buttons or small painted boxes (rows, cards, chips, bars) – the TV finds those on its own. Big
+things drawn with CSS that it can't tell from a background (a board, a figure, a panel that fills
+up later) must be named: `screenRouter(…, { keepOut: '.xy-board, .xy-feed' })`, or
+`emoteKeepOut()` returning the elements. Check a screen with `&emotes=1` in the preview
+(`/preview.html?game=<id>&emotes=1`) or the demo (`/demo.html?game=<id>&emotes=1`): red is kept
+free, yellow shows where a burst of emotes would land. `onEmote(pid, emote)` returning true shows
+an emote in the game itself instead (Bombenstimmung: over the player).
+
 ### TV preview & screenshots (`fixtures.ts`)
 
 Working on a TV layout doesn't need a running game: `client/games/<id>/fixtures.ts` exports

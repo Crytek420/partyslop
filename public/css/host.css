@@ -452,18 +452,18 @@ body.host {
   z-index: 300;
   overflow: hidden;
 }
-body.focus .emote-fly img {
+body.focus .emote-pop img {
   opacity: 0.4;
 }
-/* rises fast to 25–50 % of the screen, holds, fades (animated in client/js/host/main.ts) */
-.emote-fly {
+/* pops up at its spot, holds, fades (placed and animated in client/js/host/main.ts) */
+.emote-pop {
   position: absolute;
   opacity: 0;
   will-change: transform, opacity;
 }
-.emote-fly img {
-  width: var(--emote-vh, 7vh);
-  height: var(--emote-vh, 7vh);
+.emote-pop img {
+  width: var(--emote-side, 7vh);
+  height: var(--emote-side, 7vh);
   display: block;
   filter: drop-shadow(4px 4px 0 rgba(13, 8, 32, 0.6));
 }

@@ -27,7 +27,11 @@ export function mount(root: HTMLElement, api: Api) {
     root,
     api,
     { intro, words, write, prep, battle, vote, result, scores },
-    { cls: 'rap', onDestroy: () => api.audio.setIntensity(0) },
+    {
+      cls: 'rap',
+      onDestroy: () => api.audio.setIntensity(0),
+      keepOut: '.rp-lyrics, .rp-col',
+    },
   );
 }
 

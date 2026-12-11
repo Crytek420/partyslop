@@ -29,7 +29,11 @@ export function mount(root: HTMLElement, api: Api) {
     root,
     api,
     { intro, write, build, vote, result, scores },
-    { cls: 'salad', onDestroy: () => api.audio.setIntensity(0) },
+    {
+      cls: 'salad',
+      onDestroy: () => api.audio.setIntensity(0),
+      keepOut: '.sl-card',
+    },
   );
 }
 

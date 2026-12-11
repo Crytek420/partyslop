@@ -24,7 +24,6 @@ import { unknownPlayer, type HostApi, type HostModule } from '../common/api.js';
 import type {
   AchievementMsg,
   Emote,
-  EmoteSize,
   HostRoomMsg,
   HostToServer,
   HostView,
@@ -34,6 +33,8 @@ import type {
   Settings,
 } from '/shared/protocol.js';
 import { tvBuddy, wordmark } from '../common/brand.js';
+import type { Rect } from '/shared/emote-layout.js';
+import { emoteSpot } from './emote-space.js';
 
 /** A mounted TV screen: the lobby, a game, the podium … (every hook is optional). */
 export interface HostScreen {
@@ -42,6 +43,7 @@ export interface HostScreen {
   destroy?(): void;
   reactions?: boolean;
   onEmote?(pid: string, emote: Emote): boolean;
+  emoteKeepOut?(): Element[];
   onSettings?(m: { gameId: string; schema: SchemaField[]; values: Settings | null }): void;
   onSettingsChanged?(gameId: string): void;
 }
@@ -596,9 +598,7 @@ function onMessage(m: ServerToHost) {
 // ---------------------------------------------------------------- emotes
 
 const emoteLayer = document.getElementById('emote-layer')!;
-/** emote height on the TV per size (vh): S, and 2× / 4× – just as many more pixels as they have */
-const EMOTE_VH: Record<EmoteSize, number> = { S: 7, M: 14, L: 28 };
-const EMOTE_RISE = 450;
+const EMOTE_POP = 180;
 const EMOTE_FADE = 500;
 /** animated emotes: the GIF once, a fresh object URL per emote – so it starts at its first frame */
 const gifBlobs = new Map<string, Promise<Blob | null>>();
@@ -614,6 +614,9 @@ function gifBlob(url: string) {
   return p;
 }
 
+/** Emotes on the TV right now, with their spots (new ones keep away from them). */
+const shownEmotes = new Set<Rect>();
+
 async function spawnEmote({ id, pid }: { id: string; pid: string }) {
   const e = state.emotes.get(id);
   if (!e) return;
@@ -622,49 +625,46 @@ async function spawnEmote({ id, pid }: { id: string; pid: string }) {
     if (state.started) audio.pop();
     return;
   }
-  if (emoteLayer.childElementCount > 80) return;
+  if (shownEmotes.size > 80) return;
+  const size = e.size ?? 'S';
+  const spot = emoteSpot(current.inst, size, [...shownEmotes]);
+  // no free room on the screen right now
+  if (!spot) return;
+  shownEmotes.add(spot);
   let shown = e;
   let objectUrl: string | null = null;
   if (e.animated && e.url) {
     const blob = await gifBlob(e.url);
     if (blob) shown = { ...e, url: (objectUrl = URL.createObjectURL(blob)) };
   }
-  const size = e.size ?? 'S';
-  const vh = EMOTE_VH[size];
-  // fast up from below the screen to 25–50 % of its height, hold, fade out
-  const W = window.innerWidth;
-  const side = (vh / 100) * window.innerHeight;
-  const left = W * 0.02 + Math.random() * Math.max(0, W * 0.96 - side);
-  const bottom = 25 + Math.random() * 25;
+  // pops up right where it stays, holds, fades out
   const el = h(
-    `div.emote-fly.size-${size}`,
-    { style: { left: `${left}px`, bottom: `${bottom}vh`, '--emote-vh': `${vh}vh` } },
+    `div.emote-pop.size-${size}`,
+    {
+      style: {
+        left: `${spot.x}px`,
+        top: `${spot.y}px`,
+        '--emote-side': `${spot.w}px`,
+      },
+    },
     emoteImg(shown, 64, '', true),
   );
   emoteLayer.append(el);
   const hold = e.hold ?? 2000;
-  const total = EMOTE_RISE + hold + EMOTE_FADE;
+  const total = EMOTE_POP + hold + EMOTE_FADE;
   const anim = el.animate(
     [
-      {
-        transform: `translateY(${bottom + vh + 4}vh) scale(0.6)`,
-        opacity: 0,
-        offset: 0,
-        easing: 'cubic-bezier(.2,.9,.3,1)',
-      },
-      {
-        transform: 'translateY(-1.5vh) scale(1.06)',
-        opacity: 1,
-        offset: (EMOTE_RISE * 0.75) / total,
-      },
-      { transform: 'translateY(0) scale(1)', opacity: 1, offset: EMOTE_RISE / total },
-      { transform: 'translateY(0) scale(1)', opacity: 1, offset: (EMOTE_RISE + hold) / total },
-      { transform: 'translateY(0) scale(1)', opacity: 0, offset: 1 },
+      { transform: 'scale(0.3)', opacity: 0, offset: 0, easing: 'cubic-bezier(.2,.9,.3,1)' },
+      { transform: 'scale(1.08)', opacity: 1, offset: (EMOTE_POP * 0.7) / total },
+      { transform: 'scale(1)', opacity: 1, offset: EMOTE_POP / total },
+      { transform: 'scale(1)', opacity: 1, offset: (EMOTE_POP + hold) / total },
+      { transform: 'scale(1)', opacity: 0, offset: 1 },
     ],
     { duration: total, fill: 'forwards' },
   );
   anim.onfinish = () => {
     el.remove();
+    shownEmotes.delete(spot);
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   };
   if (state.started) audio.pop();

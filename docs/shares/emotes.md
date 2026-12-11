@@ -34,8 +34,10 @@ shows the emote with its real pixels (32, 64 or 128 px wide, by its size). "Rest
 
 ## On the TV
 
-Emotes rise quickly from the bottom to 25–50 % of the screen height, stay about 2 seconds and fade
-out. Animated GIFs stay until they have looped twice (configurable).
+Emotes pop up at a random spot, stay about 2 seconds and fade out; animated GIFs stay until they
+have looped twice (configurable). They only use empty space – never the game's texts, pictures,
+cards, boards or canvas – and keep away from each other as long as there is room. In a tight gap a
+big emote shows smaller; with no room at all it is left out.
 
 | Size | On the TV           | Resolution (emojis) | Cooldown per player (default) |
 | ---- | ------------------- | ------------------- | ----------------------------- |

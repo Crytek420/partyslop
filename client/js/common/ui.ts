@@ -39,6 +39,8 @@ export interface RouterOptions<D, A, E> {
   onDestroy?: (() => void) | null;
   /** false: avatars don't act out emote emotions */
   reactions?: boolean;
+  /** big things drawn with CSS that emotes must not cover (a board, a figure) – see emoteKeepOut */
+  keepOut?: string;
 }
 
 /** Loads a game stylesheet once. */
@@ -55,7 +57,13 @@ export function screenRouter<D extends View, A, E = unknown>(
   root: HTMLElement,
   api: A,
   screens: Screens<D, A, E>,
-  { cls = '', fallback = null, onDestroy = null, reactions = true }: RouterOptions<D, A, E> = {},
+  {
+    cls = '',
+    fallback = null,
+    onDestroy = null,
+    reactions = true,
+    keepOut = '',
+  }: RouterOptions<D, A, E> = {},
 ): GameScreen<D, E> {
   let sub: (SubScreen<D, E> & View) | null = null;
   return {
@@ -84,6 +92,7 @@ export function screenRouter<D extends View, A, E = unknown>(
     onEmote(pid, emote) {
       return sub?.onEmote?.(pid, emote) ?? false;
     },
+    emoteKeepOut: () => (keepOut ? [...root.querySelectorAll(keepOut)] : []),
     destroy() {
       sub?.destroy?.();
       onDestroy?.();

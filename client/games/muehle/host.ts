@@ -15,7 +15,15 @@ useCss('/games/muehle/muehle.css');
 
 /** TV of Mühle: every board that is played in parallel. */
 export function mount(root: HTMLElement, api: Api) {
-  return screenRouter<View, Api, Ev>(root, api, { intro, play }, { cls: 'muehle' });
+  return screenRouter<View, Api, Ev>(
+    root,
+    api,
+    { intro, play },
+    {
+      cls: 'muehle',
+      keepOut: '.mh-board',
+    },
+  );
 }
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {

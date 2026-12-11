@@ -33,7 +33,11 @@ export function mount(root: HTMLElement, api: Api) {
     root,
     api,
     { intro, field, show },
-    { cls: 'snapshot', reactions: false },
+    {
+      cls: 'snapshot',
+      reactions: false,
+      keepOut: '.sn-feed',
+    },
   );
 }
 

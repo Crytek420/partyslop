@@ -22,7 +22,11 @@ export function mount(root: HTMLElement, api: Api) {
     root,
     api,
     { intro, play, reveal },
-    { cls: 'whoami', onDestroy: () => api.audio.setIntensity(0) },
+    {
+      cls: 'whoami',
+      onDestroy: () => api.audio.setIntensity(0),
+      keepOut: '.wa-figure, .wa-board-box',
+    },
   );
 }
 
