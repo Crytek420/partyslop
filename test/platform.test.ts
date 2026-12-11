@@ -431,8 +431,12 @@ test('teams in the lobby and audience mode', { timeout: 30_000 }, async () => {
 test('web app manifest: linked from the pages, served, icons exist', async () => {
   for (const page of ['/', '/join/ABCDE', '/host/ABCDE']) {
     const html = await (await fetch(`${srv.P}${page}`)).text();
-    assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest">/, page);
-    assert.match(html, /<link rel="apple-touch-icon" href="\/img\/apple-touch-icon\.png">/, page);
+    assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest"\s*\/?>/, page);
+    assert.match(
+      html,
+      /<link rel="apple-touch-icon" href="\/img\/apple-touch-icon\.png"\s*\/?>/,
+      page,
+    );
   }
   const res = await fetch(`${srv.P}/manifest.webmanifest`);
   assert.equal(res.status, 200);
