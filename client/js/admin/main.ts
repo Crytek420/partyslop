@@ -4,6 +4,7 @@ import { faceEl, emojiImg } from '../common/pixel.js';
 import { confirmBtn } from '../common/ui.js';
 import { renderModerator } from './moderator.js';
 import { renderMusic } from './music.js';
+import { keepScroll } from './scroll.js';
 import type {
   AdminContent,
   AdminDiscord,
@@ -94,13 +95,39 @@ async function createVip() {
 app.append(
   h('header.admin-head', wordmark('logo'), h('h1', t('admin.title')), versionEl),
   statusEl,
-  h('section.panel', h('h2', emojiImg('📺', 22), ` ${t('admin.lobbies')}`), lobbiesEl),
-  h('section.panel', h('h2', emojiImg('📣', 22), ` ${t('discord.admin.title')}`), discordEl),
-  h('section.panel', h('h2', emojiImg('🎙️', 22), ` ${t('moderator.title')}`), moderatorEl),
-  h('section.panel', h('h2', emojiImg('🎵', 22), ` ${t('admin.music.title')}`), musicEl),
-  h('section.panel', h('h2', emojiImg('🎳', 22), ` ${t('admin.training.title')}`), trainingEl),
   h(
     'section.panel',
+    { 'data-anchor': 'panel:lobbies' },
+    h('h2', emojiImg('📺', 22), ` ${t('admin.lobbies')}`),
+    lobbiesEl,
+  ),
+  h(
+    'section.panel',
+    { 'data-anchor': 'panel:discord' },
+    h('h2', emojiImg('📣', 22), ` ${t('discord.admin.title')}`),
+    discordEl,
+  ),
+  h(
+    'section.panel',
+    { 'data-anchor': 'panel:moderator' },
+    h('h2', emojiImg('🎙️', 22), ` ${t('moderator.title')}`),
+    moderatorEl,
+  ),
+  h(
+    'section.panel',
+    { 'data-anchor': 'panel:music' },
+    h('h2', emojiImg('🎵', 22), ` ${t('admin.music.title')}`),
+    musicEl,
+  ),
+  h(
+    'section.panel',
+    { 'data-anchor': 'panel:training' },
+    h('h2', emojiImg('🎳', 22), ` ${t('admin.training.title')}`),
+    trainingEl,
+  ),
+  h(
+    'section.panel',
+    { 'data-anchor': 'panel:profiles' },
     h('h2', emojiImg('👥', 22), ` ${t('admin.profiles')}`),
     h('div.muted.admin-hint', emojiImg('⭐', 16), ` ${t('admin.vipHint')}`),
     h(
@@ -136,6 +163,7 @@ function renderLobbies(list: AdminLobby[]) {
     el.append(
       h(
         'div.admin-lobby',
+        { 'data-anchor': `lobby:${l.code}` },
         h('div.admin-code', l.code),
         h(
           'div.grow',
@@ -209,6 +237,7 @@ function renderDiscord(d: AdminDiscord | null) {
     el.append(
       h(
         'div.row.admin-discord-channel',
+        { 'data-anchor': `discord:${c.id}` },
         h(
           'span.grow',
           h('b', `#${c.channelName}`),
@@ -376,6 +405,7 @@ function renderProfiles(list: AdminProfile[]) {
     el.append(
       h(
         `div.profile-row${p.vip ? '.is-vip' : ''}`,
+        { 'data-anchor': `profile:${p.id}` },
         h('div.profile-face', faceEl(p, 40)),
         h(
           'div.profile-info',
@@ -427,66 +457,71 @@ async function renderTraining() {
     const res = await fetch('/api/admin/bowling-training', { cache: 'no-store' });
     if (!res.ok) return;
     const { throws } = (await res.json()) as { throws: TrainingRow[] };
-    const el = clear(trainingEl);
-    el.append(h('div.muted.admin-hint', t('admin.training.hint')));
-    if (!throws.length) {
-      el.append(h('div.muted', t('admin.training.none')));
-      return;
-    }
-    el.append(
-      h(
-        'div.row.wrap',
-        h(
-          'b',
-          t('admin.training.count', {
-            n: throws.length,
-            labelled: throws.filter((x) => x.label && (x.label.dir || x.label.timing)).length,
-          }),
-        ),
-        h(
-          'a.btn.small.yellow',
-          { href: '/api/admin/bowling-training/export', download: '' },
-          emojiImg('💾', 16),
-          ` ${t('admin.training.download')}`,
-        ),
-      ),
-    );
-    el.append(
-      h(
-        'table.admin-training',
-        h(
-          'tr',
-          ['when', 'player', 'target', 'measured', 'label', 'pins'].map((k) =>
-            h('th', t(`admin.training.col.${k}`)),
-          ),
-        ),
-        throws
-          .slice(0, 15)
-          .map((x) =>
-            h(
-              'tr',
-              h('td', new Date(x.at).toLocaleString()),
-              h('td', x.player),
-              h('td', x.target || '–'),
-              h('td', `${x.angle}° (${x.method})`),
-              h('td', [x.label?.dir, x.label?.timing].filter(Boolean).join(' · ') || '–'),
-              h('td', String(x.knocked)),
-            ),
-          ),
-      ),
-    );
+    keepScroll(() => drawTraining(throws));
   } catch {
     // the server is gone – the overview says so
   }
+}
+
+function drawTraining(throws: TrainingRow[]) {
+  const el = clear(trainingEl);
+  el.append(h('div.muted.admin-hint', t('admin.training.hint')));
+  if (!throws.length) {
+    el.append(h('div.muted', t('admin.training.none')));
+    return;
+  }
+  el.append(
+    h(
+      'div.row.wrap',
+      h(
+        'b',
+        t('admin.training.count', {
+          n: throws.length,
+          labelled: throws.filter((x) => x.label && (x.label.dir || x.label.timing)).length,
+        }),
+      ),
+      h(
+        'a.btn.small.yellow',
+        { href: '/api/admin/bowling-training/export', download: '' },
+        emojiImg('💾', 16),
+        ` ${t('admin.training.download')}`,
+      ),
+    ),
+  );
+  el.append(
+    h(
+      'table.admin-training',
+      h(
+        'tr',
+        ['when', 'player', 'target', 'measured', 'label', 'pins'].map((k) =>
+          h('th', t(`admin.training.col.${k}`)),
+        ),
+      ),
+      throws
+        .slice(0, 15)
+        .map((x) =>
+          h(
+            'tr',
+            h('td', new Date(x.at).toLocaleString()),
+            h('td', x.player),
+            h('td', x.target || '–'),
+            h('td', `${x.angle}° (${x.method})`),
+            h('td', [x.label?.dir, x.label?.timing].filter(Boolean).join(' · ') || '–'),
+            h('td', String(x.knocked)),
+          ),
+        ),
+    ),
+  );
 }
 
 /** Song Quiz downloads + YouTube cookies (404: no music library on this server). */
 async function refreshMusic() {
   try {
     const res = await fetch('/api/admin/music', { cache: 'no-store' });
-    if (res.status === 404) return renderMusic(musicEl, null, call, refresh);
+    if (res.status === 404) return keepScroll(() => renderMusic(musicEl, null, call, refresh));
     if (!res.ok) return;
-    renderMusic(musicEl, (await res.json()) as AdminMusic, call, refresh);
+    const m = (await res.json()) as AdminMusic;
+    keepScroll(() => renderMusic(musicEl, m, call, refresh));
   } catch {
     // the server is gone – the overview says so
   }
@@ -505,10 +540,12 @@ async function refresh() {
       h('span', `${t('admin.version')} `, h('b', o.version)),
       h('span.muted', ` · ${t('admin.uptime', { since: since(o.startedAt) })}`),
     );
-    renderLobbies(o.lobbies);
-    renderDiscord(o.discord);
-    renderModerator(moderatorEl, o.moderator, call);
-    if (!editing) renderProfiles(o.profiles);
+    keepScroll(() => {
+      renderLobbies(o.lobbies);
+      renderDiscord(o.discord);
+      renderModerator(moderatorEl, o.moderator, call);
+      if (!editing) renderProfiles(o.profiles);
+    });
   } catch {
     statusEl.textContent = t('admin.offlineServer');
   }

@@ -502,3 +502,11 @@ body.admin #app {
     white-space: normal;
   }
 }
+
+/* the panels rebuild on every poll: scroll position is kept by client/js/admin/scroll.ts instead */
+html:has(body.admin) {
+  overflow-anchor: none;
+}
+body.admin {
+  overflow-anchor: none;
+}

@@ -365,6 +365,7 @@ export function renderMusic(
         m.lists.map((l) =>
           h(
             'div.admin-content-row',
+            { 'data-anchor': `list:${l.title}` },
             h('div.admin-content-game', emojiImg(l.icon, 16), ` ${l.title}`),
             bar(l.ready, l.total),
             h('div.admin-content-num', `${l.ready} / ${l.total}`),
@@ -601,9 +602,7 @@ function songsBox(
         (s) =>
           !q ||
           `${s.artist} ${s.title} ${s.list} ${s.ytTitle ?? ''} ${s.year}`.toLowerCase().includes(q),
-      )
-      // errors first, then by list order
-      .sort((a, b) => Number(isError(b)) - Number(isError(a)));
+      );
     clear(table).append(
       h(
         'tr',
@@ -715,6 +714,7 @@ function songRow(
   }
   return h(
     `tr${s.status === 'error' ? '.admin-music-bad' : ''}`,
+    { 'data-anchor': `song:${s.key}` },
     h('td', { title: t(`admin.music.status.${s.status}`) }, emojiImg(STATUS_ICON[s.status], 16)),
     h(
       'td',
