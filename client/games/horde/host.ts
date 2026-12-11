@@ -3,7 +3,20 @@ import { useCss, screenRouter, hostIntro } from '/js/common/ui.js';
 import { emoteImg } from '/js/common/pixel.js';
 import { HordeStage, VIEW_H, VIEW_W, type Look } from './scene.js';
 import { weaponIcon } from './sprites.js';
-import { P_ALIVE, P_DOWN, WEAPON, WEAPONS, ZOMBIES, xpFor, MAX_LEVEL, type HordeHostEvent, type HordeHostView, type HordeTypes, type PlayerRow, type WeaponId } from '/shared/games/horde.js';
+import {
+  P_ALIVE,
+  P_DOWN,
+  WEAPON,
+  WEAPONS,
+  ZOMBIES,
+  xpFor,
+  MAX_LEVEL,
+  type HordeHostEvent,
+  type HordeHostView,
+  type HordeTypes,
+  type PlayerRow,
+  type WeaponId,
+} from '/shared/games/horde.js';
 import type { HostApi } from '/js/common/api.js';
 import type { Emote } from '/shared/protocol.js';
 
@@ -21,14 +34,38 @@ const EMOTE_MS = 2600;
  * boss, a cleared wave and the end.
  */
 export function mount(root: HTMLElement, api: Api) {
-  return screenRouter<View, Api, HordeHostEvent>(root, api, { intro, play }, { cls: 'horde', reactions: false });
+  return screenRouter<View, Api, HordeHostEvent>(
+    root,
+    api,
+    { intro, play },
+    { cls: 'horde', reactions: false },
+  );
 }
 
 function intro(root: HTMLElement, d: V<'intro'>, api: Api) {
   const { t } = api;
-  const weapons = h('div.hd-intro-weapons', WEAPONS.map((w) => h('span.hd-intro-weapon', weaponIcon(w, 2), h('span', t(`horde.weapon.${w}`)), h('span.muted', t('horde.intro.level', { n: WEAPON[w].level })))));
-  const rules = [t('horde.intro.rule1'), t('horde.intro.rule2'), h('div', t('horde.intro.rule3'), weapons), t('horde.intro.rule4')];
-  const info = [d.waves ? t('horde.intro.waves', { n: d.waves }) : t('horde.intro.endless'), t(`horde.map.${d.map}`), t(`horde.difficulty.${d.difficulty}`)].join(' · ');
+  const weapons = h(
+    'div.hd-intro-weapons',
+    WEAPONS.map((w) =>
+      h(
+        'span.hd-intro-weapon',
+        weaponIcon(w, 2),
+        h('span', t(`horde.weapon.${w}`)),
+        h('span.muted', t('horde.intro.level', { n: WEAPON[w].level })),
+      ),
+    ),
+  );
+  const rules = [
+    t('horde.intro.rule1'),
+    t('horde.intro.rule2'),
+    h('div', t('horde.intro.rule3'), weapons),
+    t('horde.intro.rule4'),
+  ];
+  const info = [
+    d.waves ? t('horde.intro.waves', { n: d.waves }) : t('horde.intro.endless'),
+    t(`horde.map.${d.map}`),
+    t(`horde.difficulty.${d.difficulty}`),
+  ].join(' · ');
   return hostIntro(root, api, { game: 'horde', endsAt: d.endsAt, music: 'tension', rules, info });
 }
 
@@ -41,25 +78,59 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   const waveChip = h('div.hd-wave');
   const leftChip = h('div.hd-left');
   const phaseChip = h('div.hd-phase');
-  const bossBar = h('div.hd-boss.hidden', h('div.hd-boss-name', t('horde.board.boss')), h('div.hd-boss-track', h('div.hd-boss-fill')));
+  const bossBar = h(
+    'div.hd-boss.hidden',
+    h('div.hd-boss-name', t('horde.board.boss')),
+    h('div.hd-boss-track', h('div.hd-boss-fill')),
+  );
   const bossFill = bossBar.querySelector('.hd-boss-fill') as HTMLElement;
   const banner = h('div.hd-banner.hidden');
   const labels = h('div.hd-labels');
   const count = h('div.hd-count.hidden');
-  const stageBox = h('div.hd-stage', { style: { aspectRatio: `${VIEW_W} / ${VIEW_H}` } }, labels, banner, bossBar);
+  const stageBox = h(
+    'div.hd-stage',
+    { style: { aspectRatio: `${VIEW_W} / ${VIEW_H}` } },
+    labels,
+    banner,
+    bossBar,
+  );
   const cards = h('div.hd-cards');
-  root.append(h('div.hd-play', h('div.hd-top', waveChip, leftChip, phaseChip), h('div.hd-mid', stageBox), cards, count));
+  root.append(
+    h(
+      'div.hd-play',
+      h('div.hd-top', waveChip, leftChip, phaseChip),
+      h('div.hd-mid', stageBox),
+      cards,
+      count,
+    ),
+  );
 
   const lookOf = (pid: string): Look => {
     const p = api.player(pid);
-    const canvasOf = (facing: 'front' | 'back') => avatarEl(p, { scale: 1, react: false, facing }).querySelector('canvas') as HTMLCanvasElement;
+    const canvasOf = (facing: 'front' | 'back') =>
+      avatarEl(p, { scale: 1, react: false, facing }).querySelector('canvas') as HTMLCanvasElement;
     return { pid, color: p.color || '#ff4f9a', front: canvasOf('front'), back: canvasOf('back') };
   };
-  const stage = new HordeStage(stageBox, { map: d.map, w: d.w, h: d.h, tiles: d.tiles, looks: d.order.map(lookOf) });
+  const stage = new HordeStage(stageBox, {
+    map: d.map,
+    w: d.w,
+    h: d.h,
+    tiles: d.tiles,
+    looks: d.order.map(lookOf),
+  });
   let known = new Set(d.order);
 
   // one card per player: face, name, level, health, XP, weapon, points
-  interface Card { el: HTMLElement; hp: HTMLElement; hpText: HTMLElement; xp: HTMLElement; lvl: HTMLElement; gun: HTMLElement; pts: HTMLElement; weapon: WeaponId | null }
+  interface Card {
+    el: HTMLElement;
+    hp: HTMLElement;
+    hpText: HTMLElement;
+    xp: HTMLElement;
+    lvl: HTMLElement;
+    gun: HTMLElement;
+    pts: HTMLElement;
+    weapon: WeaponId | null;
+  }
   const cardOf = new Map<string, Card>();
   const makeCard = (pid: string): Card => {
     const p = api.player(pid);
@@ -69,13 +140,18 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     const lvl = h('span.hd-lvl');
     const gun = h('span.hd-gun');
     const pts = h('span.hd-pts');
-    const el = h('div.hd-card', { style: { '--c': p.color } },
+    const el = h(
+      'div.hd-card',
+      { style: { '--c': p.color } },
       faceEl(p, 34),
-      h('div.hd-card-body',
+      h(
+        'div.hd-card-body',
         h('div.hd-card-row', h('span.hd-name', p.name), lvl),
         h('div.hd-bar', hp, hpText),
         h('div.hd-bar.thin', xp),
-        h('div.hd-card-row', gun, pts)));
+        h('div.hd-card-row', gun, pts),
+      ),
+    );
     cards.append(el);
     return { el, hp, hpText, xp, lvl, gun, pts, weapon: null };
   };
@@ -90,7 +166,11 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       if (!cardOf.has(pid)) cardOf.set(pid, makeCard(pid));
     }
     known = new Set(x.order);
-    clear(waveChip).append(x.wave ? t(x.waves ? 'horde.board.wave' : 'horde.board.waveEndless', { n: x.wave, total: x.waves }) : t('horde.board.ready'));
+    clear(waveChip).append(
+      x.wave
+        ? t(x.waves ? 'horde.board.wave' : 'horde.board.waveEndless', { n: x.wave, total: x.waves })
+        : t('horde.board.ready'),
+    );
     leftChip.classList.toggle('hidden', x.phase !== 'fight');
     clear(leftChip).append(...api.iconText(`🧟 ${x.left}`));
     for (const hero of x.heroes) {
@@ -101,13 +181,22 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       const need = hero.level >= MAX_LEVEL ? 0 : xpFor(hero.level);
       c.xp.style.width = `${need ? Math.min(100, (hero.xp / need) * 100) : 100}%`;
     }
-    if (x.result) showBanner(x.result === 'won' ? t('horde.board.won') : t('horde.board.lost', { n: x.wave }), x.result, 0);
-    else if (x.phase === 'break' && prevPhase !== 'break') showBanner(t('horde.board.clear', { n: x.wave }), 'clear', 2600);
+    if (x.result)
+      showBanner(
+        x.result === 'won' ? t('horde.board.won') : t('horde.board.lost', { n: x.wave }),
+        x.result,
+        0,
+      );
+    else if (x.phase === 'break' && prevPhase !== 'break')
+      showBanner(t('horde.board.clear', { n: x.wave }), 'clear', 2600);
   };
 
   let bannerTimer: ReturnType<typeof setTimeout> | null = null;
   const showBanner = (text: string, cls: string, ms: number, sub = '') => {
-    clear(banner).append(h('div.hd-banner-title', ...api.iconText(text)), ...(sub ? [h('div.hd-banner-sub', ...api.iconText(sub))] : []));
+    clear(banner).append(
+      h('div.hd-banner-title', ...api.iconText(text)),
+      ...(sub ? [h('div.hd-banner-sub', ...api.iconText(sub))] : []),
+    );
     banner.className = `hd-banner ${cls}`;
     if (bannerTimer) clearTimeout(bannerTimer);
     bannerTimer = ms ? setTimeout(() => banner.classList.add('hidden'), ms) : null;
@@ -129,13 +218,21 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
         lastN = n;
       }
     } else count.classList.add('hidden');
-    clear(phaseChip).append(...(cur.phase === 'break' && left > 0 ? api.iconText(t('horde.board.next', { s: Math.ceil(left / 1000) })) : []));
+    clear(phaseChip).append(
+      ...(cur.phase === 'break' && left > 0
+        ? api.iconText(t('horde.board.next', { s: Math.ceil(left / 1000) }))
+        : []),
+    );
   }, 100);
 
   /** a text that rises over the stage at a point of the map */
   const label = (x: number, y: number, text: string, cls = '') => {
     const [rx, ry] = stage.rel(x, y);
-    const el = h(`div.hd-label${cls ? `.${cls}` : ''}`, { style: { left: `${rx * 100}%`, top: `${ry * 100}%` } }, ...api.iconText(text));
+    const el = h(
+      `div.hd-label${cls ? `.${cls}` : ''}`,
+      { style: { left: `${rx * 100}%`, top: `${ry * 100}%` } },
+      ...api.iconText(text),
+    );
     labels.append(el);
     setTimeout(() => el.remove(), 1600);
   };
@@ -172,12 +269,14 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
     last.set(key, now);
     fn();
   };
-  const shotSound = (w: WeaponId) => once(`shot-${w}`, 70, () => {
-    if (w === 'shotgun') audio.noise({ t: 0, dur: 0.18, vol: 0.14, hp: 300, lp: 2500 });
-    else if (w === 'rifle') audio.noise({ t: 0, dur: 0.22, vol: 0.13, hp: 900, lp: 6000 });
-    else if (w === 'launcher') audio.tone({ freq: 180, t: 0, dur: 0.15, wave: 'square', vol: 0.08, slide: 90 });
-    else audio.noise({ t: 0, dur: 0.05, vol: w === 'smg' ? 0.05 : 0.08, hp: 1500, lp: 5000 });
-  });
+  const shotSound = (w: WeaponId) =>
+    once(`shot-${w}`, 70, () => {
+      if (w === 'shotgun') audio.noise({ t: 0, dur: 0.18, vol: 0.14, hp: 300, lp: 2500 });
+      else if (w === 'rifle') audio.noise({ t: 0, dur: 0.22, vol: 0.13, hp: 900, lp: 6000 });
+      else if (w === 'launcher')
+        audio.tone({ freq: 180, t: 0, dur: 0.15, wave: 'square', vol: 0.08, slide: 90 });
+      else audio.noise({ t: 0, dur: 0.05, vol: w === 'smg' ? 0.05 : 0.08, hp: 1500, lp: 5000 });
+    });
 
   return {
     onEmote(pid: string, emote: Emote) {
@@ -220,7 +319,9 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
         case 'hit': {
           const at = stage.heroAt(e.pid);
           if (at) stage.hit(at[0], at[1]);
-          once(`hit-${e.pid}`, 200, () => audio.tone({ freq: 140, t: 0, dur: 0.08, wave: 'square', vol: 0.06 }));
+          once(`hit-${e.pid}`, 200, () =>
+            audio.tone({ freq: 140, t: 0, dur: 0.08, wave: 'square', vol: 0.06 }),
+          );
           break;
         }
         case 'level': {
@@ -228,14 +329,30 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
           if (at) {
             stage.sparkle(at[0], at[1] - 0.5, 0xffd23f);
             label(at[0], at[1] - 1.6, t('horde.board.levelUp', { n: e.level }), 'level');
-            if (e.unlock) setTimeout(() => label(at[0], at[1] - 1.2, t('horde.board.unlock', { w: t(`horde.weapon.${e.unlock}`) }), 'unlock'), 500);
+            if (e.unlock)
+              setTimeout(
+                () =>
+                  label(
+                    at[0],
+                    at[1] - 1.2,
+                    t('horde.board.unlock', { w: t(`horde.weapon.${e.unlock}`) }),
+                    'unlock',
+                  ),
+                500,
+              );
           }
           audio.achievement();
           break;
         }
         case 'down': {
           const at = stage.heroAt(e.pid);
-          if (at) label(at[0], at[1] - 1.4, t('horde.board.down', { name: api.player(e.pid).name }), 'bad');
+          if (at)
+            label(
+              at[0],
+              at[1] - 1.4,
+              t('horde.board.down', { name: api.player(e.pid).name }),
+              'bad',
+            );
           audio.sad();
           break;
         }
@@ -259,7 +376,12 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
           break;
         case 'wave':
           if (e.boss) {
-            showBanner(t('horde.board.bossWave', { n: e.n }), 'boss', 2600, t('horde.board.bossHint'));
+            showBanner(
+              t('horde.board.bossWave', { n: e.n }),
+              'boss',
+              2600,
+              t('horde.board.bossHint'),
+            );
             audio.alarm();
             audio.setIntensity(1);
           } else {

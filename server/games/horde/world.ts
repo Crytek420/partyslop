@@ -4,13 +4,62 @@
  * The game around it (waves, breaks, views, scoring) is index.ts.
  */
 import {
-  buildMap, distanceField, lineFree, maxHpOf, packAngle, solidAt, weaponsAt, xpFor,
-  AIM_ASSIST, BOSS_CHARGE_EVERY, BOSS_CHARGE_MS, BOSS_CHARGE_SPEED, BOSS_SUMMON_EVERY, BOSS_SUMMON_N, BOSS_WINDUP_MS,
-  DIFFICULTY, FIRE_DEAD, HP_PER_LEVEL, MAX_LEVEL, MAX_ZOMBIES, MOVE_DEAD, PICKUP_MS, PICKUPS, PLAYER_R, PLAYER_SPEED,
-  P_ALIVE, P_DOWN, P_HURT, P_MOVING, P_SHOT, REVIVE_HP, REVIVE_MS, REVIVE_RANGE, WEAPON, WEAPONS, ZOMBIE, ZOMBIES,
-  Z_BITE, Z_CHARGE, Z_HURT, Z_MOVING, Z_WINDUP, DMG_PER_LEVEL,
-  type BulletRow, type Difficulty, type HordeMap, type HordeTick, type MapId, type MeRow, type PickupKind, type PickupRow,
-  type PlayerRow, type WavePlan, type WeaponId, type ZombieKind, type ZombieRow,
+  buildMap,
+  distanceField,
+  lineFree,
+  maxHpOf,
+  packAngle,
+  solidAt,
+  weaponsAt,
+  xpFor,
+  AIM_ASSIST,
+  BOSS_CHARGE_EVERY,
+  BOSS_CHARGE_MS,
+  BOSS_CHARGE_SPEED,
+  BOSS_SUMMON_EVERY,
+  BOSS_SUMMON_N,
+  BOSS_WINDUP_MS,
+  DIFFICULTY,
+  FIRE_DEAD,
+  HP_PER_LEVEL,
+  MAX_LEVEL,
+  MAX_ZOMBIES,
+  MOVE_DEAD,
+  PICKUP_MS,
+  PICKUPS,
+  PLAYER_R,
+  PLAYER_SPEED,
+  P_ALIVE,
+  P_DOWN,
+  P_HURT,
+  P_MOVING,
+  P_SHOT,
+  REVIVE_HP,
+  REVIVE_MS,
+  REVIVE_RANGE,
+  WEAPON,
+  WEAPONS,
+  ZOMBIE,
+  ZOMBIES,
+  Z_BITE,
+  Z_CHARGE,
+  Z_HURT,
+  Z_MOVING,
+  Z_WINDUP,
+  DMG_PER_LEVEL,
+  type BulletRow,
+  type Difficulty,
+  type HordeMap,
+  type HordeTick,
+  type MapId,
+  type MeRow,
+  type PickupKind,
+  type PickupRow,
+  type PlayerRow,
+  type WavePlan,
+  type WeaponId,
+  type ZombieKind,
+  type ZombieRow,
 } from '../../../shared/games/horde.ts';
 
 export interface Survivor {
@@ -176,10 +225,31 @@ export class World {
     // more players than spawn tiles: a little beside it
     const k = Math.floor(i / this.map.spawns.length);
     const s: Survivor = {
-      pid, x: sx + 0.5 + (k % 2 ? 0.3 : -0.3) * (k ? 1 : 0), y: sy + 0.5, aim: Math.PI / 2, mx: 0, my: 0, ax: 0, ay: 0,
-      alive: true, down: false, hp: maxHpOf(1), level: 1, xp: 0, kills: 0, score: 0, weapons: ['pistol'], weapon: 'pistol',
-      ammo: Object.fromEntries(WEAPONS.map((w) => [w, 0])) as Record<WeaponId, number>, nextShot: 0, hurtUntil: 0, shot: false, moving: false,
-      revive: 0, revives: 0, hurtThisWave: 0,
+      pid,
+      x: sx + 0.5 + (k % 2 ? 0.3 : -0.3) * (k ? 1 : 0),
+      y: sy + 0.5,
+      aim: Math.PI / 2,
+      mx: 0,
+      my: 0,
+      ax: 0,
+      ay: 0,
+      alive: true,
+      down: false,
+      hp: maxHpOf(1),
+      level: 1,
+      xp: 0,
+      kills: 0,
+      score: 0,
+      weapons: ['pistol'],
+      weapon: 'pistol',
+      ammo: Object.fromEntries(WEAPONS.map((w) => [w, 0])) as Record<WeaponId, number>,
+      nextShot: 0,
+      hurtUntil: 0,
+      shot: false,
+      moving: false,
+      revive: 0,
+      revives: 0,
+      hurtThisWave: 0,
     };
     this.survivors.push(s);
     this.byPid.set(pid, s);
@@ -230,7 +300,8 @@ export class World {
     this.nextSpawnAt = now + 800;
     this.waveHp = plan.hp;
     const players = this.survivors.length;
-    this.bossHp = (0.6 + 0.4 * players) * (1 + 0.3 * (bossIndex - 1)) * DIFFICULTY[this.difficulty].hp;
+    this.bossHp =
+      (0.6 + 0.4 * players) * (1 + 0.3 * (bossIndex - 1)) * DIFFICULTY[this.difficulty].hp;
     for (const s of this.survivors) s.hurtThisWave = 0;
   }
 
@@ -279,7 +350,8 @@ export class World {
 
   blocked(x: number, y: number, r: number): boolean {
     for (let ty = Math.floor(y - r); ty <= Math.floor(y + r); ty++) {
-      for (let tx = Math.floor(x - r); tx <= Math.floor(x + r); tx++) if (solidAt(this.tiles, this.w, this.h, tx, ty)) return true;
+      for (let tx = Math.floor(x - r); tx <= Math.floor(x + r); tx++)
+        if (solidAt(this.tiles, this.w, this.h, tx, ty)) return true;
     }
     return false;
   }
@@ -292,14 +364,16 @@ export class World {
     const n = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / (r * 0.8)));
     let free = true;
     for (let k = 0; k < n; k++) {
-      const sx = dx / n, sy = dy / n;
+      const sx = dx / n,
+        sy = dy / n;
       if (sx) {
         const nx = e.x + sx;
         if (!this.blocked(nx, e.y, r)) e.x = nx;
         else {
           free = false;
           const snap = sx > 0 ? Math.floor(nx + r) - r - 1e-3 : Math.floor(nx - r) + 1 + r + 1e-3;
-          if (!this.blocked(snap, e.y, r) && Math.abs(snap - e.x) <= Math.abs(sx) + 1e-6) e.x = snap;
+          if (!this.blocked(snap, e.y, r) && Math.abs(snap - e.x) <= Math.abs(sx) + 1e-6)
+            e.x = snap;
         }
       }
       if (sy) {
@@ -308,7 +382,8 @@ export class World {
         else {
           free = false;
           const snap = sy > 0 ? Math.floor(ny + r) - r - 1e-3 : Math.floor(ny - r) + 1 + r + 1e-3;
-          if (!this.blocked(e.x, snap, r) && Math.abs(snap - e.y) <= Math.abs(sy) + 1e-6) e.y = snap;
+          if (!this.blocked(e.x, snap, r) && Math.abs(snap - e.y) <= Math.abs(sy) + 1e-6)
+            e.y = snap;
         }
       }
     }
@@ -337,9 +412,11 @@ export class World {
 
   /** The aim angle with a little help: a zombie close to the stick direction is aimed at. */
   assisted(s: Survivor, angle: number, range: number): number {
-    let best = angle, bestD = AIM_ASSIST;
+    let best = angle,
+      bestD = AIM_ASSIST;
     for (const z of this.zombies) {
-      const dx = z.x - s.x, dy = z.y - s.y;
+      const dx = z.x - s.x,
+        dy = z.y - s.y;
       const dist = Math.hypot(dx, dy);
       if (dist > range) continue;
       const a = Math.atan2(dy, dx);
@@ -369,13 +446,26 @@ export class World {
     if (w.ammo) s.ammo[s.weapon]--;
     const dmg = w.dmg * this.damageMul(s);
     for (let i = 0; i < w.pellets; i++) {
-      const spread = w.pellets > 1 ? (i / (w.pellets - 1) - 0.5) * w.spread + (this.rand() - 0.5) * 0.06 : (this.rand() - 0.5) * w.spread;
+      const spread =
+        w.pellets > 1
+          ? (i / (w.pellets - 1) - 0.5) * w.spread + (this.rand() - 0.5) * 0.06
+          : (this.rand() - 0.5) * w.spread;
       const a = s.aim + spread;
       const speed = w.speed * (w.pellets > 1 ? 0.9 + this.rand() * 0.2 : 1);
-      const ox = s.x + Math.cos(a) * 0.35, oy = s.y + Math.sin(a) * 0.35;
+      const ox = s.x + Math.cos(a) * 0.35,
+        oy = s.y + Math.sin(a) * 0.35;
       this.bullets.push({
-        id: this.nextId++, owner: s.pid, w: s.weapon, x: ox, y: oy, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
-        left: w.range, dmg, pierce: w.pierce, hit: new Set(),
+        id: this.nextId++,
+        owner: s.pid,
+        w: s.weapon,
+        x: ox,
+        y: oy,
+        vx: Math.cos(a) * speed,
+        vy: Math.sin(a) * speed,
+        left: w.range,
+        dmg,
+        pierce: w.pierce,
+        hit: new Set(),
       });
     }
     s.shot = true;
@@ -437,7 +527,7 @@ export class World {
       if (z.hp <= 0) continue;
       const d = Math.hypot(z.x - b.x, z.y - b.y) - z.r;
       if (d > r) continue;
-      this.hurt(z, b.dmg * (1 - 0.5 * Math.max(0, d) / r), b.owner, now, ev);
+      this.hurt(z, b.dmg * (1 - (0.5 * Math.max(0, d)) / r), b.owner, now, ev);
     }
   }
 
@@ -456,7 +546,8 @@ export class World {
     if (z.kind === 'boss') {
       this.bossesBeaten++;
       // everybody standing gets a share
-      for (const o of this.survivors) if (o !== s && o.alive) this.gainXp(o, Math.round(def.xp / 4), ev);
+      for (const o of this.survivors)
+        if (o !== s && o.alive) this.gainXp(o, Math.round(def.xp / 4), ev);
       this.drop('med', z.x - 0.4, z.y, now);
       this.drop('ammo', z.x + 0.4, z.y, now);
     } else {
@@ -499,7 +590,8 @@ export class World {
     const kind = this.queue.shift()!;
     // a gate not right next to the survivors, but not on the far side of the map either (if there is one)
     const alive = this.survivors.filter((s) => s.alive);
-    const near = (gx: number, gy: number) => Math.min(...alive.map((s) => Math.hypot(s.x - gx - 0.5, s.y - gy - 0.5)));
+    const near = (gx: number, gy: number) =>
+      Math.min(...alive.map((s) => Math.hypot(s.x - gx - 0.5, s.y - gy - 0.5)));
     const far = this.map.gates.filter(([gx, gy]) => near(gx, gy) > 6);
     const good = far.filter(([gx, gy]) => near(gx, gy) < 18);
     const gates = good.length ? good : far.length ? far : this.map.gates;
@@ -514,9 +606,25 @@ export class World {
     const d = DIFFICULTY[this.difficulty];
     const hp = kind === 'boss' ? def.hp * this.bossHp : def.hp * this.waveHp;
     const z: Zombie = {
-      id: this.nextId++, kind, x, y, hp, maxHp: hp, speed: def.speed * (0.9 + this.rand() * 0.2), r: def.r, dmg: def.dmg * d.dmg,
-      nextBite: 0, hurtUntil: 0, biteUntil: 0, moving: false,
-      nextCharge: now + BOSS_CHARGE_EVERY, windupUntil: 0, chargeUntil: 0, cdx: 0, cdy: 0, nextSummon: now + BOSS_SUMMON_EVERY,
+      id: this.nextId++,
+      kind,
+      x,
+      y,
+      hp,
+      maxHp: hp,
+      speed: def.speed * (0.9 + this.rand() * 0.2),
+      r: def.r,
+      dmg: def.dmg * d.dmg,
+      nextBite: 0,
+      hurtUntil: 0,
+      biteUntil: 0,
+      moving: false,
+      nextCharge: now + BOSS_CHARGE_EVERY,
+      windupUntil: 0,
+      chargeUntil: 0,
+      cdx: 0,
+      cdy: 0,
+      nextSummon: now + BOSS_SUMMON_EVERY,
     };
     this.zombies.push(z);
     return z;
@@ -524,12 +632,15 @@ export class World {
 
   buildField(now: number) {
     this.fieldAt = now;
-    const from = this.survivors.filter((s) => s.alive).map((s) => Math.floor(s.y) * this.w + Math.floor(s.x));
+    const from = this.survivors
+      .filter((s) => s.alive)
+      .map((s) => Math.floor(s.y) * this.w + Math.floor(s.x));
     distanceField(this.tiles, this.w, this.h, from, this.field);
   }
 
   nearest(x: number, y: number): Survivor | null {
-    let best: Survivor | null = null, bd = Infinity;
+    let best: Survivor | null = null,
+      bd = Infinity;
     for (const s of this.survivors) {
       if (!s.alive) continue;
       const d = Math.hypot(s.x - x, s.y - y);
@@ -546,18 +657,29 @@ export class World {
     const s = this.nearest(z.x, z.y);
     if (!s) return null;
     const dist = Math.hypot(s.x - z.x, s.y - z.y);
-    if (dist < CHASE && lineFree(this.tiles, this.w, this.h, z.x, z.y, s.x, s.y)) return [s.x - z.x, s.y - z.y];
-    const tx = Math.floor(z.x), ty = Math.floor(z.y);
+    if (dist < CHASE && lineFree(this.tiles, this.w, this.h, z.x, z.y, s.x, s.y))
+      return [s.x - z.x, s.y - z.y];
+    const tx = Math.floor(z.x),
+      ty = Math.floor(z.y);
     const here = this.field[ty * this.w + tx];
     if (here < 0) return [s.x - z.x, s.y - z.y];
-    let best = here, bx = -1, by = -1;
+    let best = here,
+      bx = -1,
+      by = -1;
     for (let dy = -1; dy <= 1; dy++) {
       for (let dx = -1; dx <= 1; dx++) {
         if (!dx && !dy) continue;
-        const nx = tx + dx, ny = ty + dy;
+        const nx = tx + dx,
+          ny = ty + dy;
         if (solidAt(this.tiles, this.w, this.h, nx, ny)) continue;
         // diagonal only when both sides are free (no cutting corners)
-        if (dx && dy && (solidAt(this.tiles, this.w, this.h, tx + dx, ty) || solidAt(this.tiles, this.w, this.h, tx, ty + dy))) continue;
+        if (
+          dx &&
+          dy &&
+          (solidAt(this.tiles, this.w, this.h, tx + dx, ty) ||
+            solidAt(this.tiles, this.w, this.h, tx, ty + dy))
+        )
+          continue;
         const d = this.field[ny * this.w + nx];
         // a diagonal step counts a little more, so straight ways win a tie
         const score = d + (dx && dy ? 0.4 : 0);
@@ -591,7 +713,8 @@ export class World {
       z.nextSummon = now + BOSS_SUMMON_EVERY;
       for (let i = 0; i < BOSS_SUMMON_N; i++) {
         const a = (i / BOSS_SUMMON_N) * Math.PI * 2 + this.rand();
-        const x = z.x + Math.cos(a) * 1.3, y = z.y + Math.sin(a) * 1.3;
+        const x = z.x + Math.cos(a) * 1.3,
+          y = z.y + Math.sin(a) * 1.3;
         if (!this.blocked(x, y, 0.3)) this.addZombie('walker', x, y, now);
       }
       ev.push({ e: 'summon', x: z.x, y: z.y });
@@ -606,7 +729,8 @@ export class World {
     if (z.windupUntil && z.windupUntil <= now && !z.chargeUntil) {
       // the windup is over: off it goes
       const s = this.nearest(z.x, z.y);
-      const dx = s ? s.x - z.x : 1, dy = s ? s.y - z.y : 0;
+      const dx = s ? s.x - z.x : 1,
+        dy = s ? s.y - z.y : 0;
       const l = Math.hypot(dx, dy) || 1;
       z.cdx = dx / l;
       z.cdy = dy / l;
@@ -620,7 +744,11 @@ export class World {
     }
     if (now >= z.nextCharge) {
       const s = this.nearest(z.x, z.y);
-      if (s && Math.hypot(s.x - z.x, s.y - z.y) < 9 && lineFree(this.tiles, this.w, this.h, z.x, z.y, s.x, s.y)) {
+      if (
+        s &&
+        Math.hypot(s.x - z.x, s.y - z.y) < 9 &&
+        lineFree(this.tiles, this.w, this.h, z.x, z.y, s.x, s.y)
+      ) {
         z.windupUntil = now + BOSS_WINDUP_MS;
         return true;
       }
@@ -636,25 +764,29 @@ export class World {
       const a = zs[i];
       for (let j = i + 1; j < zs.length; j++) {
         const b = zs[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
+        const dx = b.x - a.x,
+          dy = b.y - a.y;
         const min = (a.r + b.r) * 0.85;
         if (Math.abs(dx) > min || Math.abs(dy) > min) continue;
         const d = Math.hypot(dx, dy);
         if (d >= min) continue;
         const push = min - d;
-        const nx = d > 1e-4 ? dx / d : Math.cos(a.id), ny = d > 1e-4 ? dy / d : Math.sin(a.id);
+        const nx = d > 1e-4 ? dx / d : Math.cos(a.id),
+          ny = d > 1e-4 ? dy / d : Math.sin(a.id);
         // the heavier one moves less
-        const wa = b.r * b.r / (a.r * a.r + b.r * b.r);
+        const wa = (b.r * b.r) / (a.r * a.r + b.r * b.r);
         this.move(a, -nx * push * wa, -ny * push * wa, Math.min(a.r, WALL_R));
         this.move(b, nx * push * (1 - wa), ny * push * (1 - wa), Math.min(b.r, WALL_R));
       }
       for (const s of this.survivors) {
         if (!s.alive) continue;
-        const dx = a.x - s.x, dy = a.y - s.y;
+        const dx = a.x - s.x,
+          dy = a.y - s.y;
         const min = a.r + PLAYER_R;
         const d = Math.hypot(dx, dy);
         if (d >= min) continue;
-        const nx = d > 1e-4 ? dx / d : 1, ny = d > 1e-4 ? dy / d : 0;
+        const nx = d > 1e-4 ? dx / d : 1,
+          ny = d > 1e-4 ? dy / d : 0;
         this.move(a, nx * (min - d), ny * (min - d), Math.min(a.r, WALL_R));
       }
     }
@@ -690,7 +822,9 @@ export class World {
   revive(dt: number, ev: WorldEvent[]) {
     for (const s of this.survivors) {
       if (!s.down) continue;
-      const helper = this.survivors.find((o) => o.alive && Math.hypot(o.x - s.x, o.y - s.y) <= REVIVE_RANGE);
+      const helper = this.survivors.find(
+        (o) => o.alive && Math.hypot(o.x - s.x, o.y - s.y) <= REVIVE_RANGE,
+      );
       if (!helper) {
         s.revive = Math.max(0, s.revive - dt * 2000);
         continue;
@@ -719,7 +853,11 @@ export class World {
         } else {
           const need = s.weapons.filter((w) => WEAPON[w].ammo && s.ammo[w] < WEAPON[w].ammo);
           if (!need.length) continue;
-          for (const w of need) s.ammo[w] = Math.min(WEAPON[w].ammo, s.ammo[w] + Math.round(WEAPON[w].ammo * AMMO_SHARE));
+          for (const w of need)
+            s.ammo[w] = Math.min(
+              WEAPON[w].ammo,
+              s.ammo[w] + Math.round(WEAPON[w].ammo * AMMO_SHARE),
+            );
         }
         ev.push({ e: 'pickup', pid: s.pid, kind: p.kind, x: p.x, y: p.y });
         return false;
@@ -733,17 +871,44 @@ export class World {
 
   tick(now: number): HordeTick {
     const p: PlayerRow[] = this.survivors.map((s) => [
-      Math.round(s.x * 100), Math.round(s.y * 100), packAngle(s.aim),
-      (s.alive ? P_ALIVE : 0) | (s.down ? P_DOWN : 0) | (s.moving ? P_MOVING : 0) | (s.shot ? P_SHOT : 0) | (now < s.hurtUntil ? P_HURT : 0),
-      Math.max(0, Math.round(s.hp)), maxHpOf(s.level), WEAPONS.indexOf(s.weapon), Math.round(Math.min(1, s.revive / REVIVE_MS) * 100),
+      Math.round(s.x * 100),
+      Math.round(s.y * 100),
+      packAngle(s.aim),
+      (s.alive ? P_ALIVE : 0) |
+        (s.down ? P_DOWN : 0) |
+        (s.moving ? P_MOVING : 0) |
+        (s.shot ? P_SHOT : 0) |
+        (now < s.hurtUntil ? P_HURT : 0),
+      Math.max(0, Math.round(s.hp)),
+      maxHpOf(s.level),
+      WEAPONS.indexOf(s.weapon),
+      Math.round(Math.min(1, s.revive / REVIVE_MS) * 100),
     ]);
     const z: ZombieRow[] = this.zombies.map((q) => [
-      q.id, Math.round(q.x * 100), Math.round(q.y * 100), ZOMBIES.indexOf(q.kind),
-      (q.moving ? Z_MOVING : 0) | (now < q.hurtUntil ? Z_HURT : 0) | (now < q.biteUntil ? Z_BITE : 0) | (q.windupUntil > now ? Z_WINDUP : 0) | (q.chargeUntil > now ? Z_CHARGE : 0),
+      q.id,
+      Math.round(q.x * 100),
+      Math.round(q.y * 100),
+      ZOMBIES.indexOf(q.kind),
+      (q.moving ? Z_MOVING : 0) |
+        (now < q.hurtUntil ? Z_HURT : 0) |
+        (now < q.biteUntil ? Z_BITE : 0) |
+        (q.windupUntil > now ? Z_WINDUP : 0) |
+        (q.chargeUntil > now ? Z_CHARGE : 0),
       Math.max(0, Math.round((q.hp / q.maxHp) * 100)),
     ]);
-    const b: BulletRow[] = this.bullets.map((q) => [q.id, Math.round(q.x * 100), Math.round(q.y * 100), packAngle(Math.atan2(q.vy, q.vx)), WEAPONS.indexOf(q.w)]);
-    const k: PickupRow[] = this.pickups.map((q) => [q.id, Math.round(q.x * 100), Math.round(q.y * 100), PICKUPS.indexOf(q.kind)]);
+    const b: BulletRow[] = this.bullets.map((q) => [
+      q.id,
+      Math.round(q.x * 100),
+      Math.round(q.y * 100),
+      packAngle(Math.atan2(q.vy, q.vx)),
+      WEAPONS.indexOf(q.w),
+    ]);
+    const k: PickupRow[] = this.pickups.map((q) => [
+      q.id,
+      Math.round(q.x * 100),
+      Math.round(q.y * 100),
+      PICKUPS.indexOf(q.kind),
+    ]);
     return { p, z, b, k };
   }
 
@@ -751,6 +916,14 @@ export class World {
     const s = this.byPid.get(pid);
     if (!s) return [0, 0, 0, -1, 1, 0, xpFor(1)];
     const w = WEAPON[s.weapon];
-    return [Math.max(0, Math.round(s.hp)), maxHpOf(s.level), WEAPONS.indexOf(s.weapon), w.ammo ? s.ammo[s.weapon] : -1, s.level, s.xp, s.level >= MAX_LEVEL ? 0 : xpFor(s.level)];
+    return [
+      Math.max(0, Math.round(s.hp)),
+      maxHpOf(s.level),
+      WEAPONS.indexOf(s.weapon),
+      w.ammo ? s.ammo[s.weapon] : -1,
+      s.level,
+      s.xp,
+      s.level >= MAX_LEVEL ? 0 : xpFor(s.level),
+    ];
   }
 }

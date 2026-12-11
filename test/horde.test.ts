@@ -3,8 +3,23 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  buildMap, distanceField, maxHpOf, solid, wavePlan, xpFor, MAPS, MAP_H, MAP_W, REVIVE_MS, TICK_MS, WEAPON, P_ALIVE,
-  BOSS_WINDUP_MS, FLOOR, WALL, type MapId,
+  buildMap,
+  distanceField,
+  maxHpOf,
+  solid,
+  wavePlan,
+  xpFor,
+  MAPS,
+  MAP_H,
+  MAP_W,
+  REVIVE_MS,
+  TICK_MS,
+  WEAPON,
+  P_ALIVE,
+  BOSS_WINDUP_MS,
+  FLOOR,
+  WALL,
+  type MapId,
 } from '../shared/games/horde.ts';
 import { World, type WorldEvent } from '../server/games/horde/world.ts';
 import { botInput, type BotState } from '../server/games/horde/bot.ts';
@@ -19,7 +34,9 @@ const half = () => 0.5;
 /** A world on an empty map (only the border walls), survivors at the given points. */
 function world(at: [number, number][], { map = 'halle' as MapId, empty = true } = {}) {
   const w = new World({ map, pids: at.map((_, i) => `p${i}`), difficulty: 'normal', random: half });
-  if (empty) for (let y = 1; y < w.h - 1; y++) for (let x = 1; x < w.w - 1; x++) w.tiles[y * w.w + x] = FLOOR;
+  if (empty)
+    for (let y = 1; y < w.h - 1; y++)
+      for (let x = 1; x < w.w - 1; x++) w.tiles[y * w.w + x] = FLOOR;
   at.forEach(([x, y], i) => {
     w.survivors[i].x = x;
     w.survivors[i].y = y;
@@ -45,10 +62,17 @@ describe('horde: maps', () => {
       assert.ok(m.spawns.length >= 4, 'room for four players at least');
       assert.ok(m.gates.length >= 2, 'gates for the zombies');
       // the border is closed except for the gates
-      for (let x = 0; x < m.w; x++) for (const y of [0, m.h - 1]) assert.ok(solid(m.tiles[y * m.w + x]) || m.gates.some(([gx, gy]) => gx === x && gy === y), `border ${x},${y}`);
+      for (let x = 0; x < m.w; x++)
+        for (const y of [0, m.h - 1])
+          assert.ok(
+            solid(m.tiles[y * m.w + x]) || m.gates.some(([gx, gy]) => gx === x && gy === y),
+            `border ${x},${y}`,
+          );
       const [sx, sy] = m.spawns[0];
       const d = distanceField(m.tiles, m.w, m.h, [sy * m.w + sx]);
-      for (let i = 0; i < m.tiles.length; i++) if (!solid(m.tiles[i])) assert.ok(d[i] >= 0, `tile ${i % m.w},${Math.floor(i / m.w)} reachable`);
+      for (let i = 0; i < m.tiles.length; i++)
+        if (!solid(m.tiles[i]))
+          assert.ok(d[i] >= 0, `tile ${i % m.w},${Math.floor(i / m.w)} reachable`);
     });
   }
 });
@@ -59,11 +83,17 @@ describe('horde: the world', () => {
     w.input('p0', 1, 0, 0, 0);
     run(w, 0, 500);
     // 16 ticks of 33 ms at 4 tiles per second
-    assert.ok(Math.abs(w.survivors[0].x - (5.5 + 16 * DT * 4)) < 0.01, `about 2 tiles in 0.5 s (${w.survivors[0].x})`);
+    assert.ok(
+      Math.abs(w.survivors[0].x - (5.5 + 16 * DT * 4)) < 0.01,
+      `about 2 tiles in 0.5 s (${w.survivors[0].x})`,
+    );
     // a wall at x = 9: the survivor stops in front of it
     for (let y = 1; y < w.h - 1; y++) w.tiles[y * w.w + 9] = WALL;
     run(w, 1000, 1500);
-    assert.ok(w.survivors[0].x < 9 - 0.29 && w.survivors[0].x > 8.5, `stopped at the wall (${w.survivors[0].x})`);
+    assert.ok(
+      w.survivors[0].x < 9 - 0.29 && w.survivors[0].x > 8.5,
+      `stopped at the wall (${w.survivors[0].x})`,
+    );
   });
 
   test('the pistol: endless, a walker takes three shots', () => {
@@ -87,7 +117,10 @@ describe('horde: the world', () => {
     assert.equal(s.level, 2);
     assert.equal(s.weapon, 'smg', 'the new weapon goes into the hand');
     assert.equal(s.ammo.smg, WEAPON.smg.ammo / 2);
-    assert.deepEqual(ev.map((e) => e.e === 'level' && e.unlock), ['smg']);
+    assert.deepEqual(
+      ev.map((e) => e.e === 'level' && e.unlock),
+      ['smg'],
+    );
     s.ammo.smg = 2;
     w.input('p0', 0, 0, 0, 1);
     run(w, 0, 600);
@@ -109,7 +142,10 @@ describe('horde: the world', () => {
     for (const dy of [-0.6, 0, 0.6]) w.addZombie('walker', 8.5, 7.5 + dy, 0).speed = 0;
     w.input('p0', 0, 0, 1, 0);
     const { ev } = run(w, 0, 900);
-    assert.ok(ev.some((e) => e.e === 'boom'), 'it burst');
+    assert.ok(
+      ev.some((e) => e.e === 'boom'),
+      'it burst',
+    );
     assert.equal(ev.filter((e) => e.e === 'kill').length, 3, 'all three in one go');
   });
 
@@ -120,12 +156,18 @@ describe('horde: the world', () => {
     const z = w.addZombie('walker', 14.5, 7.5, 0);
     z.speed = 3;
     const { ev } = run(w, 0, 12_000);
-    assert.ok(ev.some((e) => e.e === 'hit'), 'it got there and bit');
+    assert.ok(
+      ev.some((e) => e.e === 'hit'),
+      'it got there and bit',
+    );
     assert.ok(w.survivors[0].hp < maxHpOf(1));
   });
 
   test('down, and back up by a teammate standing next to them', () => {
-    const w = world([[5.5, 7.5], [5.5, 8.4]]);
+    const w = world([
+      [5.5, 7.5],
+      [5.5, 8.4],
+    ]);
     const [a, b] = w.survivors;
     a.hp = 5;
     const z = w.addZombie('walker', 6.2, 7.5, 0);
@@ -148,7 +190,11 @@ describe('horde: the world', () => {
     assert.equal(w.left(), plan.count);
     const r = run(w, 0, 3000);
     assert.ok(w.zombies.length > 0, 'some came in');
-    for (const z of w.zombies) assert.ok(w.map.gates.some(([gx, gy]) => Math.hypot(gx + 0.5 - z.x, gy + 0.5 - z.y) < 4), 'near a gate');
+    for (const z of w.zombies)
+      assert.ok(
+        w.map.gates.some(([gx, gy]) => Math.hypot(gx + 0.5 - z.x, gy + 0.5 - z.y) < 4),
+        'near a gate',
+      );
     // beat them all
     for (const z of [...w.zombies]) w.hurt(z, 1e6, 'p0', r.now, []);
     w.zombies = [];
@@ -175,7 +221,16 @@ describe('horde: the world', () => {
     const w = world([[5.5, 7.5]]);
     w.addZombie('walker', 7.5, 7.5, 0);
     const t = w.tick(0);
-    const s: BotState = { w: w.w, h: w.h, tiles: w.tiles, order: w.order, rows: t.p, zombies: t.z, pickups: t.k, me: w.me('p0') };
+    const s: BotState = {
+      w: w.w,
+      h: w.h,
+      tiles: w.tiles,
+      order: w.order,
+      rows: t.p,
+      zombies: t.z,
+      pickups: t.k,
+      me: w.me('p0'),
+    };
     const inp = botInput(s, 0);
     assert.ok(inp.ax > 0.9, 'aims right');
     assert.ok(inp.mx < 0, 'walks away');
@@ -194,48 +249,72 @@ describe('horde over the network', () => {
     await srv?.stop();
   });
 
-  test('horde: views, ticks, the sticks move the player, the weapon switch', { timeout: 30_000 }, async () => {
-    const { host, phones } = await setupTable(srv, ['Ada', 'Bo']);
-    host.send({ t: 'start', gameId: 'horde', settings: { waves: 3, map: 'halle', difficulty: 'easy' } });
-    const intro = await host.game('intro');
-    assert.equal(intro.map, 'halle');
-    host.send({ t: 'next' });
-    const play = await host.game('play');
-    assert.equal(play.order.length, 2);
-    assert.equal(play.tiles.length, play.w * play.h);
-    const me = phones[0];
-    const pv = await me.ws.game('play');
-    assert.equal(pv.me, me.pid);
-    assert.deepEqual(pv.weapons, ['pistol']);
-    const t0 = await host.event((e: Msg) => e.e === 'tick', 3000, 'ticks on the TV');
-    const i = play.order.indexOf(me.pid);
-    const x0 = t0.p[i][0];
-    // the countdown: then walk right and shoot down
-    await sleep(Math.max(0, pv.phaseEndsAt - Date.now()) + 200);
-    me.ws.send({ t: 'game', a: 'in', mx: 'nonsense', my: 0, ax: 0, ay: 0 });
-    me.ws.send({ t: 'game', a: 'in', mx: 1, my: 0, ax: 0, ay: 1 });
-    await host.event((e: Msg) => e.e === 'shot' && e.pid === me.pid, 3000, 'a shot');
-    const moved = await host.event((e: Msg) => e.e === 'tick' && e.p[i][0] > x0 + 100, 3000, 'walked a tile');
-    assert.ok(moved.p[i][0] > x0);
-    await me.ws.event((e: Msg) => e.e === 'tick' && Array.isArray(e.me), 3000, 'own numbers on the phone');
-    me.ws.send({ t: 'game', a: 'weapon', d: 1 });
-    me.ws.send({ t: 'game', a: 'in', mx: 0, my: 0, ax: 0, ay: 0 });
-    host.send({ t: 'abort' });
-    await sleep(200);
-    host.close();
-    for (const p of phones) p.ws.close();
-  });
+  test(
+    'horde: views, ticks, the sticks move the player, the weapon switch',
+    { timeout: 30_000 },
+    async () => {
+      const { host, phones } = await setupTable(srv, ['Ada', 'Bo']);
+      host.send({
+        t: 'start',
+        gameId: 'horde',
+        settings: { waves: 3, map: 'halle', difficulty: 'easy' },
+      });
+      const intro = await host.game('intro');
+      assert.equal(intro.map, 'halle');
+      host.send({ t: 'next' });
+      const play = await host.game('play');
+      assert.equal(play.order.length, 2);
+      assert.equal(play.tiles.length, play.w * play.h);
+      const me = phones[0];
+      const pv = await me.ws.game('play');
+      assert.equal(pv.me, me.pid);
+      assert.deepEqual(pv.weapons, ['pistol']);
+      const t0 = await host.event((e: Msg) => e.e === 'tick', 3000, 'ticks on the TV');
+      const i = play.order.indexOf(me.pid);
+      const x0 = t0.p[i][0];
+      // the countdown: then walk right and shoot down
+      await sleep(Math.max(0, pv.phaseEndsAt - Date.now()) + 200);
+      me.ws.send({ t: 'game', a: 'in', mx: 'nonsense', my: 0, ax: 0, ay: 0 });
+      me.ws.send({ t: 'game', a: 'in', mx: 1, my: 0, ax: 0, ay: 1 });
+      await host.event((e: Msg) => e.e === 'shot' && e.pid === me.pid, 3000, 'a shot');
+      const moved = await host.event(
+        (e: Msg) => e.e === 'tick' && e.p[i][0] > x0 + 100,
+        3000,
+        'walked a tile',
+      );
+      assert.ok(moved.p[i][0] > x0);
+      await me.ws.event(
+        (e: Msg) => e.e === 'tick' && Array.isArray(e.me),
+        3000,
+        'own numbers on the phone',
+      );
+      me.ws.send({ t: 'game', a: 'weapon', d: 1 });
+      me.ws.send({ t: 'game', a: 'in', mx: 0, my: 0, ax: 0, ay: 0 });
+      host.send({ t: 'abort' });
+      await sleep(200);
+      host.close();
+      for (const p of phones) p.ws.close();
+    },
+  );
 
   test('horde: three bots play one wave to its end', { timeout: 120_000 }, async () => {
     const { host, phones } = await setupTable(srv, ['Bot0', 'Bot1', 'Bot2']);
-    const brains = phones.map((p) => createBotBrain({ send: (m: BotMsg) => p.ws.send({ t: 'game', ...m }), speed: 0.3 }));
-    phones.forEach((p, i) => p.ws.ws.on('message', (d) => brains[i].onMessage(JSON.parse(String(d)))));
+    const brains = phones.map((p) =>
+      createBotBrain({ send: (m: BotMsg) => p.ws.send({ t: 'game', ...m }), speed: 0.3 }),
+    );
+    phones.forEach((p, i) =>
+      p.ws.ws.on('message', (d) => brains[i].onMessage(JSON.parse(String(d)))),
+    );
     const seen = { kill: 0, shot: 0 };
     host.ws.on('message', (d) => {
       const m = JSON.parse(String(d));
       if (m.t === 'gameEvent' && m.data.e in seen) seen[m.data.e as keyof typeof seen]++;
     });
-    host.send({ t: 'start', gameId: 'horde', settings: { waves: 1, map: 'kreuzung', difficulty: 'easy' } });
+    host.send({
+      t: 'start',
+      gameId: 'horde',
+      settings: { waves: 1, map: 'kreuzung', difficulty: 'easy' },
+    });
     await host.game('intro');
     host.send({ t: 'next' });
     const end = await host.game('play', (d: Msg) => d.result !== null, 100_000);

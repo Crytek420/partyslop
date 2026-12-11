@@ -2,8 +2,22 @@ import { RoundGame } from '../base.ts';
 import { World, type WorldEvent } from './world.ts';
 import { hordeBot } from './bot.ts';
 import {
-  encodeTiles, wavePlan, BOSS_EVERY, BREAK_MS, COUNTDOWN_MS, MAPS, PHONE_EVERY, TICK_MS, WIPE_MS,
-  type Difficulty, type Hero, type HordeMsg, type HordeSettings, type HordeTypes, type MapId, type Phase,
+  encodeTiles,
+  wavePlan,
+  BOSS_EVERY,
+  BREAK_MS,
+  COUNTDOWN_MS,
+  MAPS,
+  PHONE_EVERY,
+  TICK_MS,
+  WIPE_MS,
+  type Difficulty,
+  type Hero,
+  type HordeMsg,
+  type HordeSettings,
+  type HordeTypes,
+  type MapId,
+  type Phase,
 } from '../../../shared/games/horde.ts';
 import type { GameDef } from '../../types.ts';
 
@@ -41,7 +55,10 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
 
   constructor(ctx: Horde['ctx'], s: HordeSettings) {
     super(ctx, s);
-    this.map = s.map === 'random' || !MAPS.includes(s.map) ? MAPS[Math.floor(Math.random() * MAPS.length)] : s.map;
+    this.map =
+      s.map === 'random' || !MAPS.includes(s.map)
+        ? MAPS[Math.floor(Math.random() * MAPS.length)]
+        : s.map;
     this.world = new World({ map: this.map, pids: ctx.participants(), difficulty: s.difficulty });
     this.initScores();
   }
@@ -50,7 +67,14 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
 
   override start() {
     this.phase = 'intro';
-    this.ctx.host({ screen: 'intro', key: 'intro', endsAt: Date.now() + INTRO_MS, waves: this.s.waves, map: this.map, difficulty: this.s.difficulty });
+    this.ctx.host({
+      screen: 'intro',
+      key: 'intro',
+      endsAt: Date.now() + INTRO_MS,
+      waves: this.s.waves,
+      map: this.map,
+      difficulty: this.s.difficulty,
+    });
     this.ctx.allPlayers(() => ({ screen: 'intro', key: 'intro' }));
     this.after(INTRO_MS, () => this.begin());
   }
@@ -74,7 +98,9 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
     this.broadcast();
     if (plan.boss) {
       this.ctx.moderate({
-        kind: 'boss', weight: 0.6, stale: () => this.gamePhase !== 'fight',
+        kind: 'boss',
+        weight: 0.6,
+        stale: () => this.gamePhase !== 'fight',
         what: `Welle ${this.wave}: ein Boss-Zombie kommt! Die Gruppe muss zusammenhalten.`,
         facts: { spieler: this.world.order.map((p) => this.pname(p)) },
       });
@@ -93,14 +119,17 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
 
   step(dt: number, now: number) {
     if (this.gamePhase === 'fight' || this.gamePhase === 'break') {
-      for (const s of this.world.survivors) if (!this.ctx.isOnline(s.pid)) this.world.release(s.pid);
+      for (const s of this.world.survivors)
+        if (!this.ctx.isOnline(s.pid)) this.world.release(s.pid);
       const ev = this.world.step(dt, now);
       this.handle(ev);
     }
     this.tickN++;
     const t = this.world.tick(now);
     this.ctx.hostEvent({ e: 'tick', ...t });
-    if (this.tickN % PHONE_EVERY === 0) for (const pid of this.world.order) this.ctx.playerEvent(pid, { e: 'tick', ...t, me: this.world.me(pid) });
+    if (this.tickN % PHONE_EVERY === 0)
+      for (const pid of this.world.order)
+        this.ctx.playerEvent(pid, { e: 'tick', ...t, me: this.world.me(pid) });
     if (this.gamePhase === 'fight') {
       if (!this.world.anyAlive()) this.wipe();
       else if (this.world.left() === 0) this.clear();
@@ -132,7 +161,13 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
               this.ctx.unlock(s.pid, 'boss');
               this.ctx.stat(s.pid, 'bosses');
             }
-            this.ctx.moderate({ kind: 'bossDown', weight: 0.7, what: 'Der Boss-Zombie ist besiegt!', facts: { name: this.pname(ev.pid) }, stale: () => this.phase !== 'play' });
+            this.ctx.moderate({
+              kind: 'bossDown',
+              weight: 0.7,
+              what: 'Der Boss-Zombie ist besiegt!',
+              facts: { name: this.pname(ev.pid) },
+              stale: () => this.phase !== 'play',
+            });
           }
           this.heroesDirty = true;
           break;
@@ -154,7 +189,8 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
         case 'revive':
           this.ctx.hostEvent(ev);
           this.ctx.playerEvent(ev.pid, { e: 'revive' });
-          if (ev.by && (this.world.byPid.get(ev.by)?.revives ?? 0) >= 3) this.ctx.unlock(ev.by, 'medic');
+          if (ev.by && (this.world.byPid.get(ev.by)?.revives ?? 0) >= 3)
+            this.ctx.unlock(ev.by, 'medic');
           this.broadcastPlayer(ev.pid);
           break;
         case 'pickup':
@@ -198,7 +234,13 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
     this.result = 'lost';
     this.phaseEndsAt = Date.now() + WIPE_MS + OVER_MS;
     this.broadcast();
-    this.ctx.moderate({ kind: 'lost', weight: 0.6, what: `Alle sind gefallen – in Welle ${this.wave}.`, facts: { welle: this.wave }, stale: () => this.phase !== 'play' });
+    this.ctx.moderate({
+      kind: 'lost',
+      weight: 0.6,
+      what: `Alle sind gefallen – in Welle ${this.wave}.`,
+      facts: { welle: this.wave },
+      stale: () => this.phase !== 'play',
+    });
     this.after(WIPE_MS + OVER_MS, () => this.finishGame());
   }
 
@@ -207,7 +249,13 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
     this.result = result;
     this.phaseEndsAt = Date.now() + OVER_MS;
     this.broadcast();
-    this.ctx.moderate({ kind: 'won', weight: 0.6, what: `Geschafft: alle ${this.wave} Wellen überlebt!`, facts: { spieler: this.world.order.map((p) => this.pname(p)) }, stale: () => this.phase !== 'play' });
+    this.ctx.moderate({
+      kind: 'won',
+      weight: 0.6,
+      what: `Geschafft: alle ${this.wave} Wellen überlebt!`,
+      facts: { spieler: this.world.order.map((p) => this.pname(p)) },
+      stale: () => this.phase !== 'play',
+    });
     this.after(OVER_MS, () => this.finishGame());
   }
 
@@ -215,13 +263,26 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
     this.phase = 'done';
     this.stopTick?.();
     this.stopTick = null;
-    this.ctx.finish([...this.scores].map(([pid, score]) => ({ id: pid, score, label: this.ctx.t('horde.label', { n: score }) })));
+    this.ctx.finish(
+      [...this.scores].map(([pid, score]) => ({
+        id: pid,
+        score,
+        label: this.ctx.t('horde.label', { n: score }),
+      })),
+    );
   }
 
   // ------------------------------------------------------------------ views
 
   heroes(): Hero[] {
-    return this.world.survivors.map((s) => ({ pid: s.pid, level: s.level, xp: s.xp, kills: s.kills, score: this.scores.get(s.pid) || 0, weapons: [...s.weapons] }));
+    return this.world.survivors.map((s) => ({
+      pid: s.pid,
+      level: s.level,
+      xp: s.xp,
+      kills: s.kills,
+      score: this.scores.get(s.pid) || 0,
+      weapons: [...s.weapons],
+    }));
   }
 
   broadcast() {
@@ -229,9 +290,21 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
     this.heroesDirty = false;
     this.heroesAt = Date.now();
     this.ctx.host({
-      screen: 'play', key: 'play', map: this.map, w: this.world.w, h: this.world.h, tiles: encodeTiles(this.world.tiles), order: this.world.order,
-      heroes: this.heroes(), wave: this.wave, waves: this.s.waves, phase: this.gamePhase, phaseEndsAt: this.phaseEndsAt,
-      left: this.world.left(), boss: this.wave > 0 && this.wave % BOSS_EVERY === 0, result: this.result,
+      screen: 'play',
+      key: 'play',
+      map: this.map,
+      w: this.world.w,
+      h: this.world.h,
+      tiles: encodeTiles(this.world.tiles),
+      order: this.world.order,
+      heroes: this.heroes(),
+      wave: this.wave,
+      waves: this.s.waves,
+      phase: this.gamePhase,
+      phaseEndsAt: this.phaseEndsAt,
+      left: this.world.left(),
+      boss: this.wave > 0 && this.wave % BOSS_EVERY === 0,
+      result: this.result,
     });
     this.ctx.allPlayers((pid) => this.playerView(pid));
   }
@@ -244,9 +317,24 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
   playerView(pid: string): HordeTypes['player'] {
     const s = this.world.byPid.get(pid);
     return {
-      screen: 'play', key: 'play', me: pid, map: this.map, w: this.world.w, h: this.world.h, tiles: encodeTiles(this.world.tiles), order: this.world.order,
-      wave: this.wave, waves: this.s.waves, phase: this.gamePhase, phaseEndsAt: this.phaseEndsAt,
-      alive: !!s?.alive, down: !!s?.down, level: s?.level ?? 1, weapons: s ? [...s.weapons] : ['pistol'], weapon: s?.weapon ?? 'pistol', result: this.result,
+      screen: 'play',
+      key: 'play',
+      me: pid,
+      map: this.map,
+      w: this.world.w,
+      h: this.world.h,
+      tiles: encodeTiles(this.world.tiles),
+      order: this.world.order,
+      wave: this.wave,
+      waves: this.s.waves,
+      phase: this.gamePhase,
+      phaseEndsAt: this.phaseEndsAt,
+      alive: !!s?.alive,
+      down: !!s?.down,
+      level: s?.level ?? 1,
+      weapons: s ? [...s.weapons] : ['pistol'],
+      weapon: s?.weapon ?? 'pistol',
+      result: this.result,
     };
   }
 
@@ -262,7 +350,11 @@ class Horde extends RoundGame<HordeTypes, HordeSettings> {
 
   override onHost(msg: { a?: unknown }) {
     // "Weiter" skips the intro and the break – never a running wave
-    if (msg?.a === 'next' && (this.phase === 'intro' || this.gamePhase === 'break' || this.gamePhase === 'over')) this.skip();
+    if (
+      msg?.a === 'next' &&
+      (this.phase === 'intro' || this.gamePhase === 'break' || this.gamePhase === 'over')
+    )
+      this.skip();
   }
 
   onJoin(pid: string) {
@@ -299,7 +391,11 @@ const horde: GameDef<HordeSettings, HordeTypes> = {
   minPlayers: 1,
   maxPlayers: 8,
   demo: { waves: 3, map: 'random', difficulty: 'easy' },
-  moderator: { talk: 0.3, about: 'Hordenalarm: Alle spielen zusammen auf einer Karte gegen Wellen von Zombies, schießen mit dem Handy als Doppel-Joystick, sammeln Erfahrung, steigen im Level auf und bekommen neue Waffen. Jede fünfte Welle kommt ein Boss.' },
+  moderator: {
+    talk: 0.3,
+    about:
+      'Hordenalarm: Alle spielen zusammen auf einer Karte gegen Wellen von Zombies, schießen mit dem Handy als Doppel-Joystick, sammeln Erfahrung, steigen im Level auf und bekommen neue Waffen. Jede fünfte Welle kommt ein Boss.',
+  },
   bot: hordeBot,
   achievements: [
     { id: 'boss', icon: '👹' },
@@ -313,14 +409,34 @@ const horde: GameDef<HordeSettings, HordeTypes> = {
     const t = i18n.t;
     return [
       { key: 'waves', type: 'number', min: 0, max: 30, step: 1, default: 10 },
-      { key: 'map', type: 'select', default: 'random', options: (['random', ...MAPS] as const).map((v) => ({ value: v, label: t(`horde.map.${v}`) })) },
-      { key: 'difficulty', type: 'select', default: 'normal', options: (['easy', 'normal', 'hard'] as const).map((v) => ({ value: v, label: t(`horde.difficulty.${v}`) })) },
+      {
+        key: 'map',
+        type: 'select',
+        default: 'random',
+        options: (['random', ...MAPS] as const).map((v) => ({
+          value: v,
+          label: t(`horde.map.${v}`),
+        })),
+      },
+      {
+        key: 'difficulty',
+        type: 'select',
+        default: 'normal',
+        options: (['easy', 'normal', 'hard'] as const).map((v) => ({
+          value: v,
+          label: t(`horde.difficulty.${v}`),
+        })),
+      },
       { key: 'how', type: 'info', icon: '📱', text: t('horde.settings.how') },
     ];
   },
 
   create(ctx, settings) {
-    const difficulty: Difficulty = (['easy', 'normal', 'hard'] as const).includes(settings.difficulty) ? settings.difficulty : 'normal';
+    const difficulty: Difficulty = (['easy', 'normal', 'hard'] as const).includes(
+      settings.difficulty,
+    )
+      ? settings.difficulty
+      : 'normal';
     const waves = Math.max(0, Math.min(30, Math.floor(Number(settings.waves) || 0)));
     return new Horde(ctx, { ...settings, waves, difficulty });
   },

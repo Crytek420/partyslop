@@ -2,7 +2,15 @@ import { h, clear } from '/js/common/dom.js';
 import { useCss, screenRouter, playerIntro } from '/js/common/ui.js';
 import { joystick, padButton, padSession, type PpJoystick } from '/js/common/controller/index.js';
 import { landscapeOnly } from '/js/common/landscape.js';
-import { WEAPONS, type HordeMsg, type HordePlayerEvent, type HordePlayerView, type HordeTypes, type MeRow, type WeaponId } from '/shared/games/horde.js';
+import {
+  WEAPONS,
+  type HordeMsg,
+  type HordePlayerEvent,
+  type HordePlayerView,
+  type HordeTypes,
+  type MeRow,
+  type WeaponId,
+} from '/shared/games/horde.js';
 import { weaponIcon } from './sprites.js';
 import type { PlayerApi } from '/js/common/api.js';
 
@@ -30,7 +38,11 @@ export function mount(root: HTMLElement, api: Api) {
 
 function intro(root: HTMLElement, _d: V<'intro'>, api: Api) {
   const { t } = api;
-  playerIntro(root, api, { game: 'horde', rules: [t('horde.intro.rule1'), t('horde.player.pad')], landscape: true });
+  playerIntro(root, api, {
+    game: 'horde',
+    rules: [t('horde.intro.rule1'), t('horde.player.pad')],
+    landscape: true,
+  });
   return {};
 }
 
@@ -41,19 +53,25 @@ function emoteStrip(api: Api): HTMLElement {
   if (!list.length) strip.classList.add('hidden');
   let until = 0;
   for (const e of list) {
-    strip.append(h('button.hd-emote-btn', {
-      onclick: () => {
-        const now = Date.now();
-        if (now < until) return;
-        until = now + EMOTE_CD;
-        api.emote(e.id);
-        api.vibrate(8);
-        strip.classList.remove('cool');
-        void strip.offsetWidth;
-        strip.classList.add('cool');
-        setTimeout(() => strip.classList.remove('cool'), EMOTE_CD);
-      },
-    }, api.emoteImg(e, 28)));
+    strip.append(
+      h(
+        'button.hd-emote-btn',
+        {
+          onclick: () => {
+            const now = Date.now();
+            if (now < until) return;
+            until = now + EMOTE_CD;
+            api.emote(e.id);
+            api.vibrate(8);
+            strip.classList.remove('cool');
+            void strip.offsetWidth;
+            strip.classList.add('cool');
+            setTimeout(() => strip.classList.remove('cool'), EMOTE_CD);
+          },
+        },
+        api.emoteImg(e, 28),
+      ),
+    );
   }
   return strip;
 }
@@ -70,7 +88,11 @@ function sticks(send: (m: HordeMsg) => void) {
     send({ a: 'in', ...sent });
   };
   const timer = setInterval(() => {
-    const changed = Math.abs(st.mx - sent.mx) > 0.04 || Math.abs(st.my - sent.my) > 0.04 || Math.abs(st.ax - sent.ax) > 0.04 || Math.abs(st.ay - sent.ay) > 0.04;
+    const changed =
+      Math.abs(st.mx - sent.mx) > 0.04 ||
+      Math.abs(st.my - sent.my) > 0.04 ||
+      Math.abs(st.ax - sent.ax) > 0.04 ||
+      Math.abs(st.ay - sent.ay) > 0.04;
     if (changed || performance.now() - sentAt > HEARTBEAT) flush();
   }, RATE);
   return { st, flush, stop: () => clearInterval(timer) };
@@ -80,7 +102,10 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   const { t, vibrate, faceEl } = api;
   const move = joystick({ label: t('horde.player.move') }, t('horde.player.move'));
   const aim = joystick({ label: t('horde.player.aim') }, t('horde.player.aim'));
-  const swap = padButton({ label: t('horde.player.swap'), class: 'hd-swap' }, h('span.hd-swap-ico', '⇄'));
+  const swap = padButton(
+    { label: t('horde.player.swap'), class: 'hd-swap' },
+    h('span.hd-swap-ico', '⇄'),
+  );
   const gunBox = h('div.hd-pgun');
   const ammo = h('div.hd-pammo');
   const hpFill = h('div.hd-bar-fill.hp');
@@ -91,31 +116,38 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   const status = h('div.hd-status.hidden');
   const count = h('div.hd-pcount.hidden');
   const toast = h('div.hd-toast');
-  const pad = h('div.hd-pad',
-    h('div.hd-phud',
+  const pad = h(
+    'div.hd-pad',
+    h(
+      'div.hd-phud',
       h('div.hd-phud-l', faceEl(api.player(d.me), 30), lvl),
       h('div.hd-phud-c', h('div.hd-bar', hpFill, hpText), h('div.hd-bar.thin', xpFill)),
-      h('div.hd-phud-r', wave)),
+      h('div.hd-phud-r', wave),
+    ),
     h('div.hd-zone.left', move),
     h('div.hd-zone.right', aim),
     h('div.hd-center', h('div.hd-gunbox', gunBox, ammo), swap, emoteStrip(api)),
-    status, count, toast,
-    ...(matchMedia('(pointer: fine)').matches ? [h('div.hd-keys', t('horde.player.keys'))] : []));
+    status,
+    count,
+    toast,
+    ...(matchMedia('(pointer: fine)').matches ? [h('div.hd-keys', t('horde.player.keys'))] : []),
+  );
   root.append(pad);
   const release = padSession(pad);
   const gateOff = landscapeOnly(pad);
 
   const io = sticks((m) => api.send(m));
-  const onStick = (el: PpJoystick, which: 'm' | 'a') => el.addEventListener('stick', (e) => {
-    const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
-    if (which === 'm') {
-      io.st.mx = x;
-      io.st.my = y;
-    } else {
-      io.st.ax = x;
-      io.st.ay = y;
-    }
-  });
+  const onStick = (el: PpJoystick, which: 'm' | 'a') =>
+    el.addEventListener('stick', (e) => {
+      const { x, y } = (e as CustomEvent<{ x: number; y: number }>).detail;
+      if (which === 'm') {
+        io.st.mx = x;
+        io.st.my = y;
+      } else {
+        io.st.ax = x;
+        io.st.ay = y;
+      }
+    });
   onStick(move, 'm');
   onStick(aim, 'a');
   const cycle = (dir: number) => {
@@ -127,7 +159,8 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
   // the keyboard: WASD walks, the arrows shoot, Q/E or Space switch
   const keys = new Set<string>();
   const keyStick = () => {
-    const axis = (pos: string[], neg: string[]) => (pos.some((k) => keys.has(k)) ? 1 : 0) - (neg.some((k) => keys.has(k)) ? 1 : 0);
+    const axis = (pos: string[], neg: string[]) =>
+      (pos.some((k) => keys.has(k)) ? 1 : 0) - (neg.some((k) => keys.has(k)) ? 1 : 0);
     const norm = (x: number, y: number): [number, number] => {
       const l = Math.hypot(x, y);
       return l > 1 ? [x / l, y / l] : [x, y];
@@ -151,7 +184,8 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
       cycle(k === 'q' ? -1 : 1);
     }
   };
-  const kd = onKey(true), ku = onKey(false);
+  const kd = onKey(true),
+    ku = onKey(false);
   const blur = () => {
     keys.clear();
     keyStick();
@@ -182,7 +216,9 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
 
   const draw = (x: V<'play'>) => {
     cur = x;
-    wave.textContent = x.wave ? t(x.waves ? 'horde.board.wave' : 'horde.board.waveEndless', { n: x.wave, total: x.waves }) : t('horde.board.ready');
+    wave.textContent = x.wave
+      ? t(x.waves ? 'horde.board.wave' : 'horde.board.waveEndless', { n: x.wave, total: x.waves })
+      : t('horde.board.ready');
     lvl.textContent = t('horde.board.level', { n: x.level });
     showWeapon(x.weapon);
     swap.classList.toggle('hidden', x.weapons.length < 2);
@@ -226,7 +262,12 @@ function play(root: HTMLElement, d: V<'play'>, api: Api) {
         say(t('horde.player.revived'), 'good');
       } else if (e.e === 'level') {
         vibrate([30, 30, 60]);
-        say(e.unlock ? t('horde.player.levelUnlock', { n: e.level, w: t(`horde.weapon.${e.unlock}`) }) : t('horde.player.level', { n: e.level }), 'good');
+        say(
+          e.unlock
+            ? t('horde.player.levelUnlock', { n: e.level, w: t(`horde.weapon.${e.unlock}`) })
+            : t('horde.player.level', { n: e.level }),
+          'good',
+        );
       } else if (e.e === 'pickup') {
         vibrate(20);
         say(t(`horde.pickup.${e.kind}`), 'good');

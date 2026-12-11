@@ -77,15 +77,71 @@ export interface Weapon {
 }
 
 export const WEAPON: Record<WeaponId, Weapon> = {
-  pistol: { level: 1, cd: 300, dmg: 12, pellets: 1, spread: 0.04, speed: 20, range: 11, pierce: 1, splash: 0, ammo: 0 },
-  smg: { level: 2, cd: 90, dmg: 8, pellets: 1, spread: 0.16, speed: 22, range: 10, pierce: 1, splash: 0, ammo: 240 },
-  shotgun: { level: 3, cd: 750, dmg: 9, pellets: 7, spread: 0.5, speed: 18, range: 5.5, pierce: 1, splash: 0, ammo: 40 },
-  rifle: { level: 5, cd: 850, dmg: 60, pellets: 1, spread: 0, speed: 34, range: 16, pierce: 5, splash: 0, ammo: 30 },
-  launcher: { level: 7, cd: 1100, dmg: 70, pellets: 1, spread: 0, speed: 10, range: 8, pierce: 1, splash: 1.8, ammo: 12 },
+  pistol: {
+    level: 1,
+    cd: 300,
+    dmg: 12,
+    pellets: 1,
+    spread: 0.04,
+    speed: 20,
+    range: 11,
+    pierce: 1,
+    splash: 0,
+    ammo: 0,
+  },
+  smg: {
+    level: 2,
+    cd: 90,
+    dmg: 8,
+    pellets: 1,
+    spread: 0.16,
+    speed: 22,
+    range: 10,
+    pierce: 1,
+    splash: 0,
+    ammo: 240,
+  },
+  shotgun: {
+    level: 3,
+    cd: 750,
+    dmg: 9,
+    pellets: 7,
+    spread: 0.5,
+    speed: 18,
+    range: 5.5,
+    pierce: 1,
+    splash: 0,
+    ammo: 40,
+  },
+  rifle: {
+    level: 5,
+    cd: 850,
+    dmg: 60,
+    pellets: 1,
+    spread: 0,
+    speed: 34,
+    range: 16,
+    pierce: 5,
+    splash: 0,
+    ammo: 30,
+  },
+  launcher: {
+    level: 7,
+    cd: 1100,
+    dmg: 70,
+    pellets: 1,
+    spread: 0,
+    speed: 10,
+    range: 8,
+    pierce: 1,
+    splash: 1.8,
+    ammo: 12,
+  },
 };
 
 /** the weapons a level has unlocked */
-export const weaponsAt = (level: number): WeaponId[] => WEAPONS.filter((w) => WEAPON[w].level <= level);
+export const weaponsAt = (level: number): WeaponId[] =>
+  WEAPONS.filter((w) => WEAPON[w].level <= level);
 
 // ------------------------------------------------------------------ zombies
 
@@ -248,33 +304,44 @@ export interface HordeMap {
 /** Builds a map from its rows (throws on a broken map – the tests build every one). */
 export function buildMap(id: MapId): HordeMap {
   const q = MAP_QUARTERS[id];
-  if (q.length !== QUARTER_H || q.some((r) => r.length !== QUARTER_W)) throw new Error(`horde: map ${id}: the quarter is not ${QUARTER_W} × ${QUARTER_H}`);
+  if (q.length !== QUARTER_H || q.some((r) => r.length !== QUARTER_W))
+    throw new Error(`horde: map ${id}: the quarter is not ${QUARTER_W} × ${QUARTER_H}`);
   const rows = mapRows(id);
-  if (rows.length !== MAP_H || rows.some((r) => r.length !== MAP_W)) throw new Error(`horde: map ${id} is not ${MAP_W} × ${MAP_H}`);
+  if (rows.length !== MAP_H || rows.some((r) => r.length !== MAP_W))
+    throw new Error(`horde: map ${id} is not ${MAP_W} × ${MAP_H}`);
   const tiles = new Uint8Array(MAP_W * MAP_H);
   const spawns: [number, number][] = [];
   const gates: [number, number][] = [];
-  rows.forEach((row, y) => [...row].forEach((ch, x) => {
-    const i = y * MAP_W + x;
-    if (ch === '#') tiles[i] = WALL;
-    else if (ch === 'o') tiles[i] = CRATE;
-    else if (ch === 'Z') {
-      tiles[i] = GATE;
-      gates.push([x, y]);
-    } else {
-      tiles[i] = FLOOR;
-      if (ch === 'P') spawns.push([x, y]);
-    }
-  }));
+  rows.forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      const i = y * MAP_W + x;
+      if (ch === '#') tiles[i] = WALL;
+      else if (ch === 'o') tiles[i] = CRATE;
+      else if (ch === 'Z') {
+        tiles[i] = GATE;
+        gates.push([x, y]);
+      } else {
+        tiles[i] = FLOOR;
+        if (ch === 'P') spawns.push([x, y]);
+      }
+    }),
+  );
   return { id, w: MAP_W, h: MAP_H, tiles, spawns, gates };
 }
 
 /** tiles ⇄ string (one character per tile) */
-export const encodeTiles = (t: ArrayLike<number>) => String.fromCharCode(...Array.from(t, (c) => 48 + c));
+export const encodeTiles = (t: ArrayLike<number>) =>
+  String.fromCharCode(...Array.from(t, (c) => 48 + c));
 export const decodeTiles = (s: string) => Uint8Array.from(s, (ch) => ch.charCodeAt(0) - 48);
 
 /** Is the tile at (tx, ty) solid? Outside the map counts as solid. */
-export function solidAt(tiles: ArrayLike<number>, w: number, h: number, tx: number, ty: number): boolean {
+export function solidAt(
+  tiles: ArrayLike<number>,
+  w: number,
+  h: number,
+  tx: number,
+  ty: number,
+): boolean {
   if (tx < 0 || ty < 0 || tx >= w || ty >= h) return true;
   return solid(tiles[ty * w + tx]);
 }
@@ -283,11 +350,18 @@ export function solidAt(tiles: ArrayLike<number>, w: number, h: number, tx: numb
  * Distances (in steps) from the given tiles to every tile, 4 neighbours, through floor and gates.
  * Unreachable: -1. The zombies walk down this field; the tests use it for the maps.
  */
-export function distanceField(tiles: ArrayLike<number>, w: number, h: number, from: number[], out?: Int16Array): Int16Array {
+export function distanceField(
+  tiles: ArrayLike<number>,
+  w: number,
+  h: number,
+  from: number[],
+  out?: Int16Array,
+): Int16Array {
   const d = out ?? new Int16Array(w * h);
   d.fill(-1);
   const q = new Int32Array(w * h);
-  let head = 0, tail = 0;
+  let head = 0,
+    tail = 0;
   for (const i of from) {
     if (i < 0 || i >= w * h || d[i] >= 0 || solid(tiles[i])) continue;
     d[i] = 0;
@@ -295,22 +369,44 @@ export function distanceField(tiles: ArrayLike<number>, w: number, h: number, fr
   }
   while (head < tail) {
     const i = q[head++];
-    const x = i % w, y = (i - x) / w;
+    const x = i % w,
+      y = (i - x) / w;
     const nd = d[i] + 1;
-    if (x > 0 && d[i - 1] < 0 && !solid(tiles[i - 1])) { d[i - 1] = nd; q[tail++] = i - 1; }
-    if (x < w - 1 && d[i + 1] < 0 && !solid(tiles[i + 1])) { d[i + 1] = nd; q[tail++] = i + 1; }
-    if (y > 0 && d[i - w] < 0 && !solid(tiles[i - w])) { d[i - w] = nd; q[tail++] = i - w; }
-    if (y < h - 1 && d[i + w] < 0 && !solid(tiles[i + w])) { d[i + w] = nd; q[tail++] = i + w; }
+    if (x > 0 && d[i - 1] < 0 && !solid(tiles[i - 1])) {
+      d[i - 1] = nd;
+      q[tail++] = i - 1;
+    }
+    if (x < w - 1 && d[i + 1] < 0 && !solid(tiles[i + 1])) {
+      d[i + 1] = nd;
+      q[tail++] = i + 1;
+    }
+    if (y > 0 && d[i - w] < 0 && !solid(tiles[i - w])) {
+      d[i - w] = nd;
+      q[tail++] = i - w;
+    }
+    if (y < h - 1 && d[i + w] < 0 && !solid(tiles[i + w])) {
+      d[i + w] = nd;
+      q[tail++] = i + w;
+    }
   }
   return d;
 }
 
 /** Is the straight line from a to b free of solid tiles? (sampled every 0.25 tiles) */
-export function lineFree(tiles: ArrayLike<number>, w: number, h: number, ax: number, ay: number, bx: number, by: number): boolean {
+export function lineFree(
+  tiles: ArrayLike<number>,
+  w: number,
+  h: number,
+  ax: number,
+  ay: number,
+  bx: number,
+  by: number,
+): boolean {
   const len = Math.hypot(bx - ax, by - ay);
   const n = Math.max(1, Math.ceil(len / 0.25));
   for (let k = 1; k < n; k++) {
-    const x = ax + ((bx - ax) * k) / n, y = ay + ((by - ay) * k) / n;
+    const x = ax + ((bx - ax) * k) / n,
+      y = ay + ((by - ay) * k) / n;
     if (solidAt(tiles, w, h, Math.floor(x), Math.floor(y))) return false;
   }
   return true;
@@ -380,7 +476,14 @@ export interface Hero {
 }
 
 export type HordeHostView =
-  | { screen: 'intro'; key: string; endsAt: number; waves: number; map: MapId; difficulty: Difficulty }
+  | {
+      screen: 'intro';
+      key: string;
+      endsAt: number;
+      waves: number;
+      map: MapId;
+      difficulty: Difficulty;
+    }
   | {
       screen: 'play';
       key: string;

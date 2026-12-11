@@ -2,9 +2,9 @@
 
 > Back to back against the zombie waves!
 
-| Players | Teams | Audience | Pause |
-|---------|-------|----------|-------|
-| 1–8 (co-op) | – (everybody is on one team) | – | ✘ (real time) |
+| Players     | Teams                        | Audience | Pause         |
+| ----------- | ---------------------------- | -------- | ------------- |
+| 1–8 (co-op) | – (everybody is on one team) | –        | ✘ (real time) |
 
 ## How to play
 
@@ -21,15 +21,16 @@ next one comes, bigger and faster. **Every fifth wave brings a boss.**
 - **Levels:** every zombie you beat gives XP. A level gives more health, a bit of healing and
   6 % more damage, and some levels unlock a weapon, which goes straight into your hand:
 
-  | Level | Weapon | |
-  |-------|--------|-|
-  | 1 | Pistole | endless ammo |
-  | 2 | MP | fast, a bit of spread |
-  | 3 | Schrotflinte | seven pellets, short range |
-  | 5 | Gewehr | goes through up to five zombies |
-  | 7 | Granatwerfer | bursts and hits everything around it |
+  | Level | Weapon       |                                      |
+  | ----- | ------------ | ------------------------------------ |
+  | 1     | Pistole      | endless ammo                         |
+  | 2     | MP           | fast, a bit of spread                |
+  | 3     | Schrotflinte | seven pellets, short range           |
+  | 5     | Gewehr       | goes through up to five zombies      |
+  | 7     | Granatwerfer | bursts and hits everything around it |
 
   When a weapon runs out of ammo you get the pistol back.
+
 - **Pickups:** beaten zombies sometimes drop a **first-aid kit** (+35 health) or an **ammo box**
   (ammo for every weapon you have). They vanish after 15 seconds.
 - **Down, not out:** at 0 health you go down. A teammate who **stands next to you** for 2.5 seconds
@@ -40,32 +41,32 @@ Players who join during the game drop in at the start, right away.
 
 ## Zombies
 
-| | |
-|-|-|
-| Schlurfer (walker) | slow, the most common |
-| Renner (runner) | fast and fragile, from wave 2 |
-| Brocken (brute) | slow and tough, hits hard, from wave 4 |
+|                        |                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Schlurfer (walker)     | slow, the most common                                                                                        |
+| Renner (runner)        | fast and fragile, from wave 2                                                                                |
+| Brocken (brute)        | slow and tough, hits hard, from wave 4                                                                       |
 | **Fleischberg** (boss) | every fifth wave: flashes red, then **charges** in a straight line – dodge it! Now and then it calls walkers |
 
 ## Scoring
 
 It's co-op: everybody wins or loses together. The points only decide who did the most.
 
-| | Points |
-|-|--------|
+|                                | Points             |
+| ------------------------------ | ------------------ |
 | Walker / runner / brute / boss | 10 / 15 / 40 / 300 |
-| Standing at the end of a wave | +50 |
+| Standing at the end of a wave  | +50                |
 
-**Achievements:** *Bossbezwinger* (standing when a boss went down), *Durchhalter* (survived wave 10),
-*Sanitäter* (three revives in one game) and one secret one.
+**Achievements:** _Bossbezwinger_ (standing when a boss went down), _Durchhalter_ (survived wave 10),
+_Sanitäter_ (three revives in one game) and one secret one.
 
 ## Settings
 
-| Setting | Default | Range |
-|---------|---------|-------|
-| Wellen bis zum Sieg | 10 | 0 (endless) – 30 |
-| Karte | Zufällig | Lagerhalle, Kreuzung, Labor |
-| Schwierigkeit | Normal | Leicht (fewer, weaker zombies that bite less) / Schwer |
+| Setting             | Default  | Range                                                  |
+| ------------------- | -------- | ------------------------------------------------------ |
+| Wellen bis zum Sieg | 10       | 0 (endless) – 30                                       |
+| Karte               | Zufällig | Lagerhalle, Kreuzung, Labor                            |
+| Schwierigkeit       | Normal   | Leicht (fewer, weaker zombies that bite less) / Schwer |
 
 ---
 

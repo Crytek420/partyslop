@@ -5,8 +5,18 @@
  * around and otherwise stays with the group.
  */
 import {
-  decodeTiles, distanceField, lineFree, solidAt, P_ALIVE, P_DOWN,
-  type HordePlayerEvent, type HordePlayerView, type MeRow, type PickupRow, type PlayerRow, type ZombieRow,
+  decodeTiles,
+  distanceField,
+  lineFree,
+  solidAt,
+  P_ALIVE,
+  P_DOWN,
+  type HordePlayerEvent,
+  type HordePlayerView,
+  type MeRow,
+  type PickupRow,
+  type PlayerRow,
+  type ZombieRow,
 } from '../../../shared/games/horde.ts';
 import type { BotKit, GameBot } from '../../types.ts';
 
@@ -34,15 +44,30 @@ const DANGER = 3.2;
 const SHOOT = 9;
 
 /** One step along the shortest way from (x, y) to the tile (tx, ty); null: no way. */
-export function stepTowards(s: BotState, x: number, y: number, tx: number, ty: number): [number, number] | null {
+export function stepTowards(
+  s: BotState,
+  x: number,
+  y: number,
+  tx: number,
+  ty: number,
+): [number, number] | null {
   const d = distanceField(s.tiles, s.w, s.h, [ty * s.w + tx]);
-  const cx = Math.floor(x), cy = Math.floor(y);
+  const cx = Math.floor(x),
+    cy = Math.floor(y);
   const here = d[cy * s.w + cx];
   if (here < 0) return null;
   if (here === 0) return [tx + 0.5 - x, ty + 0.5 - y];
-  let best = here, bx = -1, by = -1;
-  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-    const nx = cx + dx, ny = cy + dy;
+  let best = here,
+    bx = -1,
+    by = -1;
+  for (const [dx, dy] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ]) {
+    const nx = cx + dx,
+      ny = cy + dy;
     if (nx < 0 || ny < 0 || nx >= s.w || ny >= s.h) continue;
     const v = d[ny * s.w + nx];
     if (v >= 0 && v < best) {
@@ -61,7 +86,8 @@ const norm = ([x, y]: [number, number]): [number, number] => {
 
 /** Is walking a little in this direction free? */
 function free(s: BotState, x: number, y: number, dx: number, dy: number): boolean {
-  const nx = x + dx * 0.7, ny = y + dy * 0.7;
+  const nx = x + dx * 0.7,
+    ny = y + dy * 0.7;
   return !solidAt(s.tiles, s.w, s.h, Math.floor(nx), Math.floor(ny));
 }
 
@@ -69,12 +95,16 @@ function free(s: BotState, x: number, y: number, dx: number, dy: number): boolea
 export function botInput(s: BotState, me: number): BotInput {
   const row = s.rows[me];
   if (!row || !(row[3] & P_ALIVE)) return STILL;
-  const x = row[0] / 100, y = row[1] / 100;
+  const x = row[0] / 100,
+    y = row[1] / 100;
   // aim: the nearest zombie in sight
-  let target: ZombieRow | null = null, td = Infinity;
-  let fx = 0, fy = 0;
+  let target: ZombieRow | null = null,
+    td = Infinity;
+  let fx = 0,
+    fy = 0;
   for (const z of s.zombies) {
-    const zx = z[1] / 100, zy = z[2] / 100;
+    const zx = z[1] / 100,
+      zy = z[2] / 100;
     const d = Math.hypot(zx - x, zy - y);
     if (d < DANGER) {
       // back off: the closer, the stronger
@@ -87,7 +117,8 @@ export function botInput(s: BotState, me: number): BotInput {
       target = z;
     }
   }
-  let ax = 0, ay = 0;
+  let ax = 0,
+    ay = 0;
   if (target) [ax, ay] = norm([target[1] / 100 - x, target[2] / 100 - y]);
 
   let move: [number, number] = [0, 0];
@@ -95,7 +126,8 @@ export function botInput(s: BotState, me: number): BotInput {
     // flee, and turn until the way is free
     const base = Math.atan2(fy, fx);
     for (const off of [0, 0.6, -0.6, 1.2, -1.2, 1.8, -1.8]) {
-      const dx = Math.cos(base + off), dy = Math.sin(base + off);
+      const dx = Math.cos(base + off),
+        dy = Math.sin(base + off);
       if (free(s, x, y, dx, dy)) {
         move = [dx, dy];
         break;
@@ -113,7 +145,8 @@ export function botInput(s: BotState, me: number): BotInput {
 
 /** Where to go when nothing is close: a downed teammate, a pickup, the group. */
 function goalOf(s: BotState, me: number, x: number, y: number): [number, number] | null {
-  let best: [number, number] | null = null, bd = Infinity;
+  let best: [number, number] | null = null,
+    bd = Infinity;
   s.rows.forEach((r, i) => {
     if (i === me || !(r[3] & P_DOWN)) return;
     const d = Math.hypot(r[0] / 100 - x, r[1] / 100 - y);
@@ -137,7 +170,8 @@ function goalOf(s: BotState, me: number, x: number, y: number): [number, number]
   const cx = others.reduce((a, r) => a + r[0] / 100, 0) / others.length;
   const cy = others.reduce((a, r) => a + r[1] / 100, 0) / others.length;
   if (Math.hypot(cx - x, cy - y) < 3) return null;
-  const tx = Math.floor(cx), ty = Math.floor(cy);
+  const tx = Math.floor(cx),
+    ty = Math.floor(cy);
   return solidAt(s.tiles, s.w, s.h, tx, ty) ? null : [tx, ty];
 }
 
@@ -157,7 +191,16 @@ export function hordeBot(kit: BotKit): GameBot {
       }
       if (!state || d.key !== key) {
         key = d.key;
-        state = { w: d.w, h: d.h, tiles: decodeTiles(d.tiles), order: d.order, rows: [], zombies: [], pickups: [], me: null };
+        state = {
+          w: d.w,
+          h: d.h,
+          tiles: decodeTiles(d.tiles),
+          order: d.order,
+          rows: [],
+          zombies: [],
+          pickups: [],
+          me: null,
+        };
       }
       state.order = d.order;
       me = d.order.indexOf(d.me);

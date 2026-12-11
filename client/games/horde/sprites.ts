@@ -25,12 +25,43 @@ export interface Theme {
 }
 
 export const THEMES: Record<MapId, Theme> = {
-  halle: { floor: ['#161a2e', '#141829'], grid: '#232a48', neon: '#3ee0ff', neon2: '#ffd23f', top: '#2b3358', front: '#1a1f38', crateTop: '#3a3150', crateFront: '#241e33' },
-  kreuzung: { floor: ['#1d1424', '#1a1220'], grid: '#2e1f3a', neon: '#ff4fd8', neon2: '#3ee0ff', top: '#3d2450', front: '#241530', crateTop: '#2a3550', crateFront: '#1a2236' },
-  labor: { floor: ['#10201c', '#0e1c19'], grid: '#1b3530', neon: '#6fff7a', neon2: '#ff9a3c', top: '#1f4038', front: '#132822', crateTop: '#40331f', crateFront: '#2a2114' },
+  halle: {
+    floor: ['#161a2e', '#141829'],
+    grid: '#232a48',
+    neon: '#3ee0ff',
+    neon2: '#ffd23f',
+    top: '#2b3358',
+    front: '#1a1f38',
+    crateTop: '#3a3150',
+    crateFront: '#241e33',
+  },
+  kreuzung: {
+    floor: ['#1d1424', '#1a1220'],
+    grid: '#2e1f3a',
+    neon: '#ff4fd8',
+    neon2: '#3ee0ff',
+    top: '#3d2450',
+    front: '#241530',
+    crateTop: '#2a3550',
+    crateFront: '#1a2236',
+  },
+  labor: {
+    floor: ['#10201c', '#0e1c19'],
+    grid: '#1b3530',
+    neon: '#6fff7a',
+    neon2: '#ff9a3c',
+    top: '#1f4038',
+    front: '#132822',
+    crateTop: '#40331f',
+    crateFront: '#2a2114',
+  },
 };
 
-export function canvasOf(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void): HTMLCanvasElement {
+export function canvasOf(
+  w: number,
+  h: number,
+  draw: (c: CanvasRenderingContext2D) => void,
+): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -168,8 +199,17 @@ export function zombieSheet(kind: ZombieKind): HTMLCanvasElement {
 
 function paintZombie(c: CanvasRenderingContext2D, kind: ZombieKind, L: ZombieLook, f: number) {
   // proportions from the walker (30 × 46), scaled to the kind
-  const sx = (L.w - 2) / 28, sy = (L.h - 2) / 44;
-  const r = (color: string, x: number, y: number, w: number, h: number) => px(c, color, Math.round(1 + x * sx), Math.round(1 + y * sy), Math.max(1, Math.round(w * sx)), Math.max(1, Math.round(h * sy)));
+  const sx = (L.w - 2) / 28,
+    sy = (L.h - 2) / 44;
+  const r = (color: string, x: number, y: number, w: number, h: number) =>
+    px(
+      c,
+      color,
+      Math.round(1 + x * sx),
+      Math.round(1 + y * sy),
+      Math.max(1, Math.round(w * sx)),
+      Math.max(1, Math.round(h * sy)),
+    );
   const dark = shade(L.skin, 0.72);
   const bite = f === 2;
   const lf = f === 0 ? -2 : f === 1 ? 2 : 0;
@@ -212,10 +252,18 @@ function paintZombie(c: CanvasRenderingContext2D, kind: ZombieKind, L: ZombieLoo
 
 /** A gun as it lies in the hand, pointing right (the grip at the left). */
 export function gunCanvas(w: WeaponId): HTMLCanvasElement {
-  const dims: Record<WeaponId, [number, number]> = { pistol: [12, 7], smg: [16, 8], shotgun: [22, 7], rifle: [26, 7], launcher: [22, 10] };
+  const dims: Record<WeaponId, [number, number]> = {
+    pistol: [12, 7],
+    smg: [16, 8],
+    shotgun: [22, 7],
+    rifle: [26, 7],
+    launcher: [22, 10],
+  };
   const [W, H] = dims[w];
   const c = canvasOf(W, H, (g) => {
-    const m = '#3a3a46', l = '#6a6a7a', wood = '#8a5a2a';
+    const m = '#3a3a46',
+      l = '#6a6a7a',
+      wood = '#8a5a2a';
     switch (w) {
       case 'pistol':
         px(g, m, 1, 1, 10, 3);
@@ -256,7 +304,9 @@ export function gunCanvas(w: WeaponId): HTMLCanvasElement {
 /** A gun icon for the HUD (bigger, crisp). */
 export function weaponIcon(w: WeaponId, k = 3): HTMLCanvasElement {
   const g = gunCanvas(w);
-  const c = canvasOf(g.width * k, g.height * k, (x) => x.drawImage(g, 0, 0, g.width * k, g.height * k));
+  const c = canvasOf(g.width * k, g.height * k, (x) =>
+    x.drawImage(g, 0, 0, g.width * k, g.height * k),
+  );
   c.className = 'hd-icon';
   return c;
 }
