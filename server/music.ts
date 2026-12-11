@@ -225,6 +225,9 @@ export class MusicLibrary {
   jsRuntimeArgs: string[] = [];
   /** the last cookie test of the admin page */
   test: AdminMusicTest | null = null;
+  /** private dir (0700) for the per-run cookie copies */
+  cookieDir: string | null = null;
+  cookieSeq = 0;
   saveTimer?: NodeJS.Timeout;
 
   constructor(config: Config, onChange: () => void = () => {}) {
@@ -582,15 +585,37 @@ export class MusicLibrary {
     };
   }
 
+  /**
+   * yt-dlp writes the cookie jar back, so every run gets its own private copy (the mount can stay
+   * read-only). One shared copy was a race: two downloads run in parallel, and a run that started
+   * while another one rewrote the file read it half written – and went to YouTube logged out
+   * ("Sign in to confirm your age / that you're not a bot" for some songs only).
+   */
+  cookieCopy(cookies: string): string {
+    if (!this.cookieDir || !fs.existsSync(this.cookieDir))
+      this.cookieDir = fs.mkdtempSync(path.join(os.tmpdir(), 'partyslop-yt-cookies-'));
+    // copies of finished runs (a run takes at most a few minutes)
+    const old = Date.now() - 60 * 60_000;
+    for (const f of fs.readdirSync(this.cookieDir)) {
+      const p = path.join(this.cookieDir, f);
+      try {
+        if (fs.statSync(p).mtimeMs < old) fs.rmSync(p, { force: true });
+      } catch {
+        /* removed meanwhile */
+      }
+    }
+    const copy = path.join(this.cookieDir, `${++this.cookieSeq}.txt`);
+    fs.copyFileSync(cookies, copy);
+    fs.chmodSync(copy, 0o600);
+    return copy;
+  }
+
   baseArgs(): string[] {
     const args = ['--no-playlist', '--no-warnings', '--no-progress', ...this.jsRuntimeArgs];
     const cookies = this.cookiesFile();
     if (cookies) {
-      // yt-dlp writes the cookie jar back – use a private copy so the mount can be read-only
-      const copy = path.join(os.tmpdir(), 'partyslop-yt-cookies.txt');
       try {
-        fs.copyFileSync(cookies, copy);
-        args.push('--cookies', copy);
+        args.push('--cookies', this.cookieCopy(cookies));
       } catch (e) {
         console.warn(`[music] Cookies nicht lesbar: ${(e as Error).message}`);
       }

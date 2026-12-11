@@ -265,3 +265,27 @@ test('admin: the cookie test uses a song that failed as age-restricted', async (
   assert.equal(plain.ageCheck, false);
   assert.match(plain.videoTitle!, /aaaaaaaaaaa/);
 });
+
+test('every yt-dlp run gets its own private copy of the cookies', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pp-cookies-'));
+  const cookies = path.join(tmp, 'youtube-cookies.txt');
+  fs.writeFileSync(
+    cookies,
+    '# Netscape HTTP Cookie File\n.youtube.com\tTRUE\t/\tTRUE\t0\tSID\tx\n',
+  );
+  const lib = new MusicLibrary({
+    musicDir: path.join(tmp, 'music'),
+    songsDir: null,
+    musicMode: 'auto',
+    ytdlpCookies: cookies,
+  } as unknown as Config);
+  const copyOf = (args: string[]) => args[args.indexOf('--cookies') + 1];
+  const a = copyOf(lib.baseArgs());
+  const b = copyOf(lib.baseArgs());
+  assert.notEqual(a, b, 'parallel runs must not share one file');
+  assert.equal(fs.readFileSync(a, 'utf8'), fs.readFileSync(cookies, 'utf8'));
+  assert.equal(fs.statSync(a).mode & 0o777, 0o600);
+  assert.equal(fs.statSync(path.dirname(a)).mode & 0o777, 0o700);
+  fs.rmSync(path.dirname(a), { recursive: true, force: true });
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
