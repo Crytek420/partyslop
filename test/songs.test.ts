@@ -234,3 +234,34 @@ test('admin API: music panel data and cookie upload', async () => {
     await srv.stop();
   }
 });
+
+test('admin: the cookie test uses a song that failed as age-restricted', async () => {
+  const { lib, tmp } = tmpLibrary();
+  // a fake yt-dlp: answers -J with the URL it was asked for as the title
+  const bin = path.join(tmp, 'yt-dlp');
+  fs.writeFileSync(
+    bin,
+    '#!/bin/sh\nfor a; do u="$a"; done\nprintf \'{"title":"%s","formats":[{"format_id":"141"}]}\' "$u"\n',
+    { mode: 0o755 },
+  );
+  lib.config.ytdlp = bin;
+  lib.version = 'fake';
+  lib.db.a = { status: 'ready', attempts: 1, videoId: 'aaaaaaaaaaa' };
+  lib.db.b = {
+    status: 'error',
+    attempts: 2,
+    videoId: 'bbbbbbbbbbb',
+    error:
+      'ERROR: [youtube] bbbbbbbbbbb: Sign in to confirm your age. This video may be inappropriate',
+  };
+  const r = await lib.testCookies();
+  assert.equal(r.ok, true);
+  assert.equal(r.ageCheck, true);
+  assert.equal(r.premium, true);
+  assert.match(r.videoTitle!, /bbbbbbbbbbb/);
+
+  delete lib.db.b;
+  const plain = await lib.testCookies();
+  assert.equal(plain.ageCheck, false);
+  assert.match(plain.videoTitle!, /aaaaaaaaaaa/);
+});

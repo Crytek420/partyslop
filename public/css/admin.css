@@ -510,3 +510,7 @@ html:has(body.admin) {
 body.admin {
   overflow-anchor: none;
 }
+.admin-music-hint {
+  font-size: 0.85em;
+  color: var(--yellow);
+}

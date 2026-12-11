@@ -278,8 +278,13 @@
           "firefox": "Firefox works most reliably on every system (default profile).",
           "safari": "macOS only; the terminal may need \"Full Disk Access\" (System Settings → Privacy).",
           "chromium": "Close {browser} completely first (otherwise its cookie database is locked). On Windows, newer Chromium browsers encrypt their cookies so that yt-dlp may not be able to read them – use Firefox then."
-        }
-      }
+        },
+        "okLogin": "Login works – an age-restricted song loads now",
+        "loginRejected": "YouTube doesn't accept the login (an age-restricted song doesn't load) – re-export the cookies",
+        "fresh": "Tip: YouTube renews the cookies while you keep browsing, so the exported ones become invalid at some point. Best use a separate browser profile just for this: log in there, run the command, close the browser."
+      },
+      "ageHint": "Age-restricted: YouTube didn't accept the login (no or expired cookies). Re-export the cookies and \"Test\" – or pick \"Other video\" (e.g. a lyric video without age limit).",
+      "botHint": "YouTube thinks the server is a bot: upload or re-export the cookies of a logged-in account."
     }
   },
   "game": {

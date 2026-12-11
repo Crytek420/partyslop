@@ -201,7 +201,13 @@ function cookieCommandBox(): HTMLElement {
     ` ${t('admin.music.cookies.copy')}`,
   );
   pick(state.browser);
-  return h('div.admin-cookie-cmd', row, h('div.admin-music-cmd', cmd, copy), hint);
+  return h(
+    'div.admin-cookie-cmd',
+    row,
+    h('div.admin-music-cmd', cmd, copy),
+    hint,
+    h('div.muted', t('admin.music.cookies.fresh')),
+  );
 }
 
 /** rows shown before "show all" (the built-in lists alone have hundreds of songs) */
@@ -256,6 +262,17 @@ function errorText(group: string, code: string | undefined): string {
   const key = `admin.music.${group}.${code}`;
   const s = t(key);
   return s === key ? t('admin.error') : s;
+}
+
+/** yt-dlp's errors when YouTube wants a logged-in (adult) account – as on the server */
+const AGE_ERROR = /confirm your age|inappropriate for some users|age[- ]restricted/i;
+const BOT_ERROR = /not a bot/i;
+
+/** What to do about an error YouTube gives anonymous / not accepted logins. */
+function errorHint(error: string): string | null {
+  if (AGE_ERROR.test(error)) return t('admin.music.ageHint');
+  if (BOT_ERROR.test(error)) return t('admin.music.botHint');
+  return null;
 }
 
 const isError = (s: AdminMusicSong) => s.status === 'error';
@@ -456,13 +473,17 @@ function cookiesBox(m: AdminMusic, call: Call, refresh: () => void): HTMLElement
         ' ',
         r.ok
           ? t(
-              r.premium
-                ? 'admin.music.cookies.okPremium'
-                : r.cookies
-                  ? 'admin.music.cookies.okNoPremium'
-                  : 'admin.music.cookies.okAnonymous',
+              r.ageCheck
+                ? 'admin.music.cookies.okLogin'
+                : r.premium
+                  ? 'admin.music.cookies.okPremium'
+                  : r.cookies
+                    ? 'admin.music.cookies.okNoPremium'
+                    : 'admin.music.cookies.okAnonymous',
             )
-          : t('admin.music.cookies.failed', { error: r.error ?? '?' }),
+          : r.ageCheck || AGE_ERROR.test(r.error ?? '')
+            ? t('admin.music.cookies.loginRejected')
+            : t('admin.music.cookies.failed', { error: r.error ?? '?' }),
         h(
           'span.muted',
           ` · ${r.videoTitle ? `„${r.videoTitle}“ · ` : ''}${(r.ms / 1000).toFixed(1)} s · ${ago(r.at)}`,
@@ -722,6 +743,7 @@ function songRow(
       ` – ${s.title} `,
       h('span.muted', `(${s.year}) · ${s.list}`),
       s.error ? h('div.err.admin-music-error', s.error) : '',
+      s.error && errorHint(s.error) ? h('div.admin-music-hint', errorHint(s.error)) : '',
     ),
     h(
       'td',

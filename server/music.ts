@@ -146,6 +146,9 @@ export function youtubeId(source: string | null | undefined): string | null {
   return m ? m[1] : null;
 }
 
+/** yt-dlp's errors when YouTube wants a logged-in (adult) account */
+export const AGE_ERROR = /confirm your age|inappropriate for some users|age[- ]restricted/i;
+
 /** One cookie of a Netscape cookies.txt. */
 interface Cookie {
   domain: string;
@@ -437,8 +440,14 @@ export class MusicLibrary {
     const done = (r: Omit<AdminMusicTest, 'at' | 'ms' | 'cookies'>) =>
       (this.test = { at: Date.now(), ms: Date.now() - t0, cookies, ...r });
     if (!this.version) return done({ ok: false, premium: false, error: 'yt-dlp missing' });
-    // a video we know – or a famous one that won't disappear
-    const known = Object.values(this.db).find((e) => e.videoId)?.videoId;
+    // an age-restricted song that failed only loads when YouTube accepts the login – the best test;
+    // otherwise a video we know, or a famous one that won't disappear
+    const entries = Object.values(this.db);
+    const age = entries.find(
+      (e) => e.videoId && e.status === 'error' && AGE_ERROR.test(e.error ?? ''),
+    );
+    const known = age?.videoId || entries.find((e) => e.videoId)?.videoId;
+    const ageCheck = !!age;
     const r = await run(
       this.config.ytdlp,
       [
@@ -449,7 +458,7 @@ export class MusicLibrary {
       ],
       90_000,
     );
-    if (!r.ok) return done({ ok: false, premium: false, error: this.errorText(r) });
+    if (!r.ok) return done({ ok: false, premium: false, ageCheck, error: this.errorText(r) });
     try {
       const info = JSON.parse(r.stdout) as {
         title?: string;
@@ -459,7 +468,7 @@ export class MusicLibrary {
       const premium = (info.formats ?? []).some(
         (f) => /premium/i.test(f.format_note ?? '') || f.format_id === '141',
       );
-      return done({ ok: true, premium, videoTitle: info.title });
+      return done({ ok: true, premium, ageCheck, videoTitle: info.title });
     } catch {
       return done({ ok: false, premium: false, error: 'yt-dlp: unreadable answer' });
     }

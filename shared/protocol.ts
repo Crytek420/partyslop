@@ -232,6 +232,8 @@ export interface AdminMusicTest {
   /** YouTube offered the Premium audio formats (= a logged-in Premium account) */
   premium: boolean;
   videoTitle?: string;
+  /** the test used a song that had failed as age-restricted: ok = YouTube accepts the login */
+  ageCheck?: boolean;
   error?: string;
 }
 

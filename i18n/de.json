@@ -278,8 +278,13 @@
           "firefox": "Firefox klappt auf allen Systemen am zuverlässigsten (Standardprofil).",
           "safari": "Nur unter macOS; das Terminal braucht evtl. „Festplattenvollzugriff“ (Systemeinstellungen → Datenschutz).",
           "chromium": "{browser} vorher komplett schließen (sonst ist die Cookie-Datenbank gesperrt). Unter Windows verschlüsseln neuere Chromium-Browser ihre Cookies so, dass yt-dlp sie evtl. nicht lesen kann – dann Firefox nehmen."
-        }
-      }
+        },
+        "okLogin": "Anmeldung funktioniert – ein altersbeschränkter Song lädt jetzt",
+        "loginRejected": "YouTube akzeptiert die Anmeldung nicht (altersbeschränkter Song lädt nicht) – Cookies neu exportieren",
+        "fresh": "Tipp: YouTube erneuert die Cookies, solange du im Browser weitersurfst – die exportierten werden dann irgendwann ungültig. Am besten ein eigenes Browser-Profil nur dafür: dort anmelden, Befehl ausführen, Browser schließen."
+      },
+      "ageHint": "Altersbeschränkt: YouTube hat die Anmeldung nicht akzeptiert (keine/abgelaufene Cookies). Cookies neu exportieren und „Testen“ – oder „Anderes Video“ wählen (z. B. ein Lyric-Video ohne Altersgrenze).",
+      "botHint": "YouTube hält den Server für einen Bot: Cookies eines angemeldeten Kontos hochladen bzw. neu exportieren."
     }
   },
   "game": {
