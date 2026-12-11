@@ -49,6 +49,8 @@ export const UI_ICONS = {
   star: ['⭐'],
   'star-glow': ['🌟'],
   gamepad: ['🎮'],
+  // no TV-remote emoji exists: used by name via iconImg('remote')
+  remote: [],
   joystick: ['🕹'],
   clapper: ['🎬'],
   camera: ['📷'],

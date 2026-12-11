@@ -5,6 +5,7 @@ import {
   avatarEl,
   faceEl,
   emojiImg,
+  iconImg,
   rawEmojiImg,
   iconText,
   gameIcon,
@@ -156,7 +157,7 @@ function setHeader(withProfile: boolean) {
           ? h(
               'button.btn.yellow.small.remote-btn',
               { onclick: () => remote.open(), 'aria-label': t('remote.title') },
-              emojiImg('🎮', 22),
+              iconImg('remote', 22),
             )
           : null,
         h(

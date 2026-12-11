@@ -18,7 +18,7 @@ import {
   type Slot,
 } from '/shared/items.js';
 import type { Emote, Title } from '/shared/protocol.js';
-import { splitIcons, uiIconFor } from '/shared/ui-icons.js';
+import { splitIcons, uiIconFor, type UiIcon } from '/shared/ui-icons.js';
 
 /** What it takes to draw a player: any part of a public profile (missing parts get defaults). */
 export interface Look {
@@ -1631,6 +1631,17 @@ export function emojiImg(emoji: string, size = 32, cls = ''): HTMLImageElement {
   return h(`img.px.emoji${icon ? '.ui-icon' : ''}${cls ? `.${cls}` : ''}`, {
     src: icon ? uiIconUrl(icon) : pixelEmoji(emoji),
     alt: emoji,
+    width: size,
+    height: size,
+    draggable: 'false',
+  });
+}
+
+/** A UI icon by name – for icons that have no emoji (shared/ui-icons.ts lists them with `[]`). */
+export function iconImg(name: UiIcon, size = 32, cls = ''): HTMLImageElement {
+  return h(`img.px.emoji.ui-icon${cls ? `.${cls}` : ''}`, {
+    src: uiIconUrl(name),
+    alt: '',
     width: size,
     height: size,
     draggable: 'false',

@@ -695,6 +695,25 @@ export const CHROME: Record<string, string[]> = {
     '................',
   ),
 
+  remote: ROWS(
+    '................',
+    '.......MM.......',
+    '.....dddddd.....',
+    '....dddrrddD....',
+    '....ddrprrdD....',
+    '....ddrrrRdD....',
+    '....dddRRddD....',
+    '....dddddddD....',
+    '....dmmddmmD....',
+    '....dddddddD....',
+    '....dmmddmmD....',
+    '....dddddddD....',
+    '....dmmddmmD....',
+    '....dddddddD....',
+    '.....DDDDDD.....',
+    '................',
+  ),
+
   joystick: ROWS(
     '................',
     '......rrrr......',
