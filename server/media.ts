@@ -177,7 +177,7 @@ export class Media {
 
   /** Serves /media/{avatars|emotes|faces}/<id>.png (faces: "Wer bin ich?") */
   serve(res: ServerResponse, pathname: string): boolean {
-    const m = pathname.match(/^\/media\/(avatars|emotes|faces|maps|photos|items)\/([\w-]+)\.png$/);
+    const m = pathname.match(/^\/media\/(avatars|emotes|faces|maps|photos|items|wimmel)\/([\w-]+)\.png$/);
     if (!m || !SAFE_ID.test(m[2])) return false;
     const file = m[1] === 'avatars'
       ? this.avatarPath(m[2])

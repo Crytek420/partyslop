@@ -1,0 +1,86 @@
+{
+  "name": "Wimmelbild",
+  "tagline": "Wer findet die gesuchte Person?",
+  "settings": {
+    "rounds": "Runden",
+    "searchTime": "Suchzeit",
+    "difficulty": "Gewimmel",
+    "maps": "Orte",
+    "hints": "Tipps (Kreis um die Person nach der halben Zeit)"
+  },
+  "difficulty": {
+    "easy": "Locker",
+    "medium": "Voll",
+    "hard": "Rappelvoll"
+  },
+  "maps": {
+    "castle": "Burg",
+    "village": "Dorf",
+    "city": "Stadt",
+    "mall": "Einkaufszentrum",
+    "farm": "Bauernhof",
+    "winter": "Winterdorf",
+    "beach": "Strand",
+    "fair": "Jahrmarkt"
+  },
+  "intro": {
+    "rule1": "Erst kommt der Steckbrief: Merk dir genau, wie die gesuchte Person aussieht!",
+    "rule2": "Dann such sie im Wimmelbild auf deinem Handy. Zoomen mit zwei Fingern, tippen setzt die Nadel.",
+    "rule3": "Sicher? Dann EINRASTEN! Je schneller, desto mehr Punkte. Wer zuerst findet, kriegt einen Bonus.",
+    "rule4": "Danebengetippt? Dein Handy friert ein – nach drei Fehlversuchen ist die Runde für dich vorbei.",
+    "info": "{rounds} Runden · {time} Sekunden Suchzeit"
+  },
+  "wanted": "GESUCHT",
+  "remember": "Merk dir diese Person!",
+  "in": "Ort: {map}",
+  "findHer": "Finde diese Person!",
+  "found": "{n}/{total} gefunden",
+  "hint": "Tipp: Die Person ist im Kreis!",
+  "nobody": "Niemand hat die Person gefunden.",
+  "secs": "{n} s",
+  "missed": "nicht gefunden",
+  "look": {
+    "hat": "{hat} ({color})",
+    "shirt": "Shirt ({color})",
+    "striped": "Shirt ({color}, Streifen: {stripe})",
+    "bottom": "{what} ({color})",
+    "hair": "Haare ({color}, {style})",
+    "bald": "Glatze",
+    "glasses": "Brille",
+    "scarf": "Schal ({color})"
+  },
+  "hat": { "cap": "Basecap", "beanie": "Mütze", "bobble": "Bommelmütze", "top": "Zylinder", "straw": "Strohhut" },
+  "bottom": { "pants": "Hose", "shorts": "Shorts", "skirt": "Rock" },
+  "style": { "short": "kurz", "long": "lang", "bun": "Dutt", "bald": "Glatze" },
+  "color": {
+    "red": "rot", "orange": "orange", "yellow": "gelb", "green": "grün", "blue": "hellblau", "navy": "dunkelblau",
+    "purple": "lila", "pink": "rosa", "white": "weiß", "black": "schwarz", "brown": "braun", "teal": "türkis",
+    "denim": "Jeans", "grey": "grau", "beige": "beige", "olive": "oliv", "darkbrown": "dunkelbraun", "blond": "blond"
+  },
+  "player": {
+    "tap": "Tippe auf die Person, die du gefunden hast.",
+    "pinned": "Sicher? Dann einrasten!",
+    "lock": "EINRASTEN",
+    "frozen": "EINGEFROREN",
+    "miss": "Daneben! Noch {n} Versuche.",
+    "missLast": "Daneben! Letzter Versuch.",
+    "found": "Gefunden!",
+    "foundIn": "in {secs} s · Platz {place}",
+    "out": "Drei Fehlversuche – Pause für diese Runde.",
+    "notFound": "Nicht gefunden.",
+    "zoomIn": "+",
+    "zoomOut": "−"
+  },
+  "stats": {
+    "played": "Wimmelbild gespielt",
+    "won": "Wimmelbild gewonnen",
+    "found": "Gesuchte gefunden"
+  },
+  "ach": {
+    "eagle": { "name": "Adlerauge", "desc": "Die gesuchte Person in unter 5 Sekunden gefunden." },
+    "nose": { "name": "Spürnase", "desc": "In einem Spiel dreimal als Schnellste·r gefunden." },
+    "flawless": { "name": "Lupenrein", "desc": "In jeder Runde gefunden, ohne einen einzigen Fehlversuch (mind. 3 Runden)." },
+    "blind": { "name": "Tomaten auf den Augen", "desc": "Dreimal danebengetippt in einer Runde." },
+    "detective": { "name": "Meisterdetektiv", "desc": "Wimmelbild gegen mindestens 2 andere allein gewonnen." }
+  }
+}
