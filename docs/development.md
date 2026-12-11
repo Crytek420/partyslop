@@ -92,6 +92,22 @@ With the dev container or a local Node 24 ([`.vscode/launch.json`](../.vscode/la
 Editor features come from VS Code's own TypeScript (the TypeScript 7 package that builds the
 project ships no language server for the editor).
 
+### Formatting
+
+Run `npm ci`, trust the workspace, and install the recommended Prettier VS Code extension. VS Code
+formats JavaScript, TypeScript, CSS, HTML, JSON and JSONC files on save using the project's pinned
+Prettier version and configuration. Agents use the same commands:
+
+```bash
+npm run format -- path/to/file.ts path/to/file.css
+npm run format:check -- path/to/file.ts path/to/file.css
+```
+
+Formatting rewrites whole files. Apply it only to files you change and review the diff, especially
+when a file contains unrelated work. Existing files are adopted gradually; pull requests check
+formatting only for changed files in these languages, not the entire repository.
+Generated files, runtime data, and mounts are ignored by Prettier.
+
 ## Build, type check, tests
 
 ```bash
