@@ -1,0 +1,76 @@
+{
+  "name": "Krabbenvolley",
+  "tagline": "Baggern, pritschen, kneifen – Beachvolleyball mit Scheren!",
+  "label": "{team} {a}:{b}",
+  "settings": {
+    "points": "Punkte bis zum Satzgewinn",
+    "touches": "Höchstens 3 Berührungen pro Seite",
+    "pace": "Tempo",
+    "how": "Zwei Teams, links und rechts vom Netz. Handy quer halten: links läuft die Krabbe, rechts springt sie (länger halten = höher). Am Computer: A/D oder Pfeiltasten laufen, W, ↑ oder Leertaste springen. Schau auf den Fernseher!"
+  },
+  "pace": {
+    "easy": "Gemütlich",
+    "normal": "Normal",
+    "turbo": "Turbo"
+  },
+  "intro": {
+    "rule1": "Jeder steuert eine Krabbe: laufen und springen. Der Ball prallt von eurem Panzer ab.",
+    "rule2": "Spielt den Ball übers Netz – landet er auf eurer Seite im Sand, punktet das andere Team.",
+    "rule3": "Höchstens drei Berührungen pro Team, dann muss er rüber!",
+    "rule3free": "Ihr dürft den Ball so oft berühren, wie ihr wollt.",
+    "rule4": "Anlaufen und springen gibt Wucht – so schmettert ihr. Wer den Punkt holt, schlägt auf.",
+    "points": "Satz bis {n}",
+    "vs": "gegen"
+  },
+  "board": {
+    "to": "bis {n}",
+    "serve": "Aufschlag: {name}",
+    "serveHint": "Lauf unter den Ball und spring!",
+    "point": "Punkt für {team}!",
+    "ace": "ASS! {name}",
+    "spike": "SCHMETTERN!",
+    "touches": "Vier Berührungen!",
+    "rally": "{n}× übers Netz!",
+    "setPoint": "Satzball {team}!",
+    "won": "{team} gewinnt!",
+    "cpu": "CPU",
+    "ready": "Macht euch bereit!"
+  },
+  "player": {
+    "move": "Laufen",
+    "jump": "Springen",
+    "pad": "Halte dein Handy quer: links laufen, rechts springen. Länger drücken springt höher.",
+    "keys": "Tastatur: A/D oder ←/→ laufen · W, ↑ oder Leertaste springen",
+    "you": "Du spielst für {team}",
+    "serve": "Du schlägst auf – lauf unter den Ball und spring!",
+    "won": "Punkt für euch!",
+    "lost": "Punkt für die anderen …",
+    "setWon": "Satz gewonnen! 🏆",
+    "setLost": "Satz verloren – schau auf den Fernseher!"
+  },
+  "stats": {
+    "played": "Krabbenvolley gespielt",
+    "won": "Krabbenvolley gewonnen",
+    "touches": "Ballberührungen",
+    "points": "Punkte geholt",
+    "aces": "Asse"
+  },
+  "ach": {
+    "ace": {
+      "name": "Ass im Ärmel",
+      "desc": "Einen Aufschlag direkt zum Punkt gemacht – keiner kam ran."
+    },
+    "spike": {
+      "name": "Schmetterkrabbe",
+      "desc": "Mit einem Schmetterball gepunktet."
+    },
+    "shutout": {
+      "name": "Sandburg",
+      "desc": "Einen Satz zu null gewonnen."
+    },
+    "comeback": {
+      "name": "Gezeitenwechsel",
+      "desc": "Einen Satz gewonnen, nachdem euer Team fünf Punkte hinten lag."
+    }
+  }
+}

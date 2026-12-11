@@ -1,0 +1,76 @@
+{
+  "name": "Crab Volley",
+  "tagline": "Dig, set, pinch – beach volleyball with claws!",
+  "label": "{team} {a}:{b}",
+  "settings": {
+    "points": "Points to win the set",
+    "touches": "At most 3 touches per side",
+    "pace": "Pace",
+    "how": "Two teams, left and right of the net. Hold your phone sideways: the left side walks your crab, the right side jumps (hold longer = higher). On a computer: A/D or the arrow keys walk, W, ↑ or Space jump. Watch the TV!"
+  },
+  "pace": {
+    "easy": "Relaxed",
+    "normal": "Normal",
+    "turbo": "Turbo"
+  },
+  "intro": {
+    "rule1": "Everybody steers a crab: walk and jump. The ball bounces off your shell.",
+    "rule2": "Get the ball over the net – if it lands in the sand on your side, the other team scores.",
+    "rule3": "At most three touches per team, then it has to go over!",
+    "rule3free": "You may touch the ball as often as you like.",
+    "rule4": "Run up and jump for power – that's how you spike. Whoever wins the point serves.",
+    "points": "Set to {n}",
+    "vs": "vs"
+  },
+  "board": {
+    "to": "to {n}",
+    "serve": "Serve: {name}",
+    "serveHint": "Get under the ball and jump!",
+    "point": "Point for {team}!",
+    "ace": "ACE! {name}",
+    "spike": "SPIKE!",
+    "touches": "Four touches!",
+    "rally": "{n}× over the net!",
+    "setPoint": "Set point {team}!",
+    "won": "{team} wins!",
+    "cpu": "CPU",
+    "ready": "Get ready!"
+  },
+  "player": {
+    "move": "Walk",
+    "jump": "Jump",
+    "pad": "Hold your phone sideways: walk on the left, jump on the right. Hold longer to jump higher.",
+    "keys": "Keyboard: A/D or ←/→ walk · W, ↑ or Space jump",
+    "you": "You play for {team}",
+    "serve": "Your serve – get under the ball and jump!",
+    "won": "Point for you!",
+    "lost": "Point for them …",
+    "setWon": "Set won! 🏆",
+    "setLost": "Set lost – watch the TV!"
+  },
+  "stats": {
+    "played": "Crab Volley played",
+    "won": "Crab Volley won",
+    "touches": "Ball touches",
+    "points": "Points won",
+    "aces": "Aces"
+  },
+  "ach": {
+    "ace": {
+      "name": "Ace up the Sleeve",
+      "desc": "Won a point straight from your serve – nobody got to it."
+    },
+    "spike": {
+      "name": "Spike Crab",
+      "desc": "Won a point with a spike."
+    },
+    "shutout": {
+      "name": "Sandcastle",
+      "desc": "Won a set to zero."
+    },
+    "comeback": {
+      "name": "Turning Tide",
+      "desc": "Won a set after your team was five points behind."
+    }
+  }
+}

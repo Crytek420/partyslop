@@ -1,0 +1,614 @@
+/* Krabbenvolley – TV and phone. */
+
+.volley,
+.volley-p {
+  --vb-sun: #ffd23f;
+  --vb-sand: #f1cb88;
+  --vb-sea: #2f8fe0;
+}
+.volley .hidden,
+.volley-p .hidden {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------- TV: the game */
+.vb-play {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1vh 1.2vw;
+  gap: 1vh;
+}
+
+/* the scoreboard */
+.vb-board {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  gap: 1.4vw;
+  min-height: 9vh;
+}
+.vb-side {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  padding: 0.6vh 1.2vw;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 0.7vh solid var(--team);
+  min-width: 0;
+}
+.vb-side.s1 {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.vb-side-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+}
+.vb-side.s1 .vb-side-txt {
+  align-items: flex-end;
+}
+.vb-tname {
+  font-size: 2.4vh;
+  color: var(--team);
+  text-shadow: 0 0.25vh 0 #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.vb-faces {
+  display: flex;
+  gap: 0.4vw;
+  flex-wrap: wrap;
+}
+.vb-score {
+  font-size: 7vh;
+  line-height: 1;
+  color: #fff;
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0.5vh 0 #000,
+    0 0 2vh var(--team);
+}
+.vb-score.bump {
+  animation: vb-bump 0.5s ease-out;
+}
+@keyframes vb-bump {
+  30% {
+    transform: scale(1.35);
+    color: var(--vb-sun);
+  }
+}
+.vb-serveball {
+  font-size: 3vh;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.vb-serveball.on {
+  opacity: 1;
+  animation: vb-hop 0.9s ease-in-out infinite;
+}
+@keyframes vb-hop {
+  50% {
+    transform: translateY(-0.6vh);
+  }
+}
+.vb-mid-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5vh;
+  min-width: 22vw;
+  text-align: center;
+}
+.vb-target {
+  font-size: 2vh;
+  color: #cfe;
+  padding: 0.3vh 1vw;
+  background: rgba(0, 0, 0, 0.45);
+}
+.vb-serve {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3vh;
+  font-size: 2.1vh;
+  color: #fff;
+  text-shadow: 0 0.2vh 0 #000;
+}
+.vb-hint {
+  font-size: 1.6vh;
+  color: var(--vb-sun);
+}
+.vb-setpoint {
+  font-size: 2.2vh;
+  color: var(--team);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0.3vh 1vw;
+  animation: vb-blink 0.8s steps(2) infinite;
+}
+@keyframes vb-blink {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* the beach */
+.vb-mid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vb-stage {
+  position: relative;
+  height: 100%;
+  max-width: 100%;
+  border: 0.5vh solid #05050c;
+  box-shadow:
+    0 0 0 0.35vh #2b3358,
+    0 1vh 3vh rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  background: #4a8cff;
+}
+.vb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* names over the crabs */
+.vb-tags {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.vb-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.vb-tag-in {
+  display: flex;
+  align-items: center;
+  gap: 0.3vw;
+  padding: 0.2vh 0.5vw;
+  background: rgba(10, 8, 20, 0.62);
+  border-bottom: 0.35vh solid var(--team);
+  font-size: 1.6vh;
+  white-space: nowrap;
+  max-width: 16vw;
+}
+.vb-tag-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vb-cpu {
+  font-size: 1.2vh;
+  color: #05050c;
+  background: #c9bfe8;
+  padding: 0 0.3vw;
+}
+.vb-tag-emote:not(:empty) {
+  margin-bottom: 0.4vh;
+  animation: vb-emote 2.6s ease-out forwards;
+}
+.vb-tag-emote > * {
+  width: 5vh !important;
+  height: 5vh !important;
+}
+@keyframes vb-emote {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  10% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1vh);
+  }
+}
+.vb-pop {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font-size: 3.4vh;
+  color: var(--vb-sun);
+  text-shadow:
+    0 0.4vh 0 #b8263a,
+    0 0.7vh 0 #000;
+  white-space: nowrap;
+  animation: vb-pop 1.2s ease-out forwards;
+}
+@keyframes vb-pop {
+  0% {
+    transform: translate(-50%, -60%) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -110%) scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -260%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* the touches of each side: three dots at the top of its half */
+.vb-dots {
+  position: absolute;
+  top: 2.5%;
+  display: flex;
+  gap: 0.6vw;
+  z-index: 2;
+  padding: 0.5vh 0.7vw;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.vb-dots.s0 {
+  left: 25%;
+  transform: translateX(-50%);
+}
+.vb-dots.s1 {
+  left: 75%;
+  transform: translateX(-50%);
+}
+.vb-dot {
+  width: 1.5vh;
+  height: 1.5vh;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 0.25vh #05050c;
+}
+.vb-dot.on {
+  background: #fff;
+}
+.vb-dots.full .vb-dot.on {
+  background: #ff4057;
+  animation: vb-blink 0.4s steps(2) infinite;
+}
+
+.vb-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vh;
+  z-index: 4;
+  pointer-events: none;
+  text-align: center;
+  animation: vb-banner 0.35s ease-out;
+}
+@keyframes vb-banner {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.vb-banner-title {
+  font-size: 5.5vh;
+  color: #fff;
+  text-shadow:
+    0 0.5vh 0 #000,
+    0 0 2vh rgba(0, 0, 0, 0.8);
+  padding: 1vh 3vw;
+  background: rgba(0, 0, 0, 0.55);
+  border-bottom: 0.8vh solid var(--team);
+}
+.vb-banner-sub {
+  font-size: 2.6vh;
+  color: var(--vb-sun);
+  padding: 0.4vh 1.4vw;
+  background: rgba(0, 0, 0, 0.55);
+  text-shadow: 0 0.2vh 0 #000;
+}
+.vb-banner.win .vb-banner-title {
+  font-size: 8vh;
+  color: var(--team);
+  animation: vb-win 1s ease-in-out infinite;
+}
+.vb-banner.win .vb-banner-sub {
+  font-size: 4vh;
+  color: #fff;
+}
+@keyframes vb-win {
+  50% {
+    transform: scale(1.05);
+  }
+}
+.vb-count {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22vh;
+  color: #fff;
+  text-shadow: 0 1vh 0 #000;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ---------------------------------------------------------------- phone: intro */
+.vb-pteam {
+  font-size: 18px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 4px solid var(--team);
+  color: var(--team);
+  text-shadow: 0 2px 0 #000;
+}
+
+/* ---------------------------------------------------------------- phone: the pad */
+.vb-pad {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  /* sky, sea, sand */
+  background: linear-gradient(
+    180deg,
+    #3f7ff0 0%,
+    #93c2ff 38%,
+    #2f7fdc 38%,
+    #38b8dc 60%,
+    #f4f0ff 60%,
+    #f4f0ff 61.5%,
+    #c89c5f 61.5%,
+    #f1cb88 66%,
+    #ddb06c 100%
+  );
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+.vb-pad::after {
+  /* the own team's colour along the bottom */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--team);
+  z-index: 1;
+}
+.vb-phud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  z-index: 3;
+  pointer-events: none;
+  padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0
+    max(10px, env(safe-area-inset-left));
+}
+.vb-phud-l,
+.vb-phud-r {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.vb-phud-l {
+  border-bottom: 4px solid var(--team);
+}
+.vb-phud-r {
+  margin-left: auto;
+  border-bottom: 4px solid var(--other);
+}
+.vb-pteamname {
+  font-size: 13px;
+  color: var(--team);
+  text-shadow: 0 2px 0 #000;
+  max-width: 28vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vb-pscore {
+  font-size: 26px;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 3px 0 #000;
+  font-variant-numeric: tabular-nums;
+}
+.vb-status {
+  flex: 1;
+  align-self: center;
+  text-align: center;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: 0 2px 0 #000;
+}
+.vb-status:empty {
+  visibility: hidden;
+}
+.vb-status:not(:empty) {
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.6);
+}
+.vb-status.serve {
+  color: var(--vb-sun);
+  animation: vb-blink 0.9s steps(2) infinite;
+}
+.vb-status.good {
+  color: #6fdc4a;
+}
+.vb-status.bad {
+  color: #ffb0b8;
+}
+
+.vb-zone {
+  position: absolute;
+  bottom: 0;
+  top: calc(max(6px, env(safe-area-inset-top)) + 86px);
+  display: flex;
+  z-index: 2;
+}
+.vb-zone.left {
+  left: 0;
+  width: 50%;
+  flex-direction: column;
+  padding: 0 0 max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+}
+.vb-zone.left pp-joystick {
+  flex: 1;
+  background: transparent;
+  --pp-stick-glow: var(--team);
+}
+.vb-zone-hint {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(40, 24, 10, 0.55);
+  pointer-events: none;
+  padding-bottom: 4px;
+}
+.vb-zone.right {
+  right: 0;
+  width: 42%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) 0;
+}
+.vb-zone.right pp-button.vb-jump {
+  --pp-btn-size: min(34vw, 58vh);
+  --pp-btn-ring: var(--vb-sun);
+}
+.vb-jump-ico {
+  display: block;
+  font-size: min(9vw, 14vh);
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+.vb-jump-txt {
+  display: block;
+  font-size: min(3.2vw, 5vh);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.vb-pad.serving .vb-jump {
+  animation: vb-glow 0.9s ease-in-out infinite;
+}
+@keyframes vb-glow {
+  50% {
+    filter: drop-shadow(0 0 10px var(--vb-sun));
+  }
+}
+
+.vb-center {
+  /* the emotes: under the scores, away from the stick and the jump button */
+  position: absolute;
+  left: 28%;
+  right: 28%;
+  top: calc(max(6px, env(safe-area-inset-top)) + 46px);
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+}
+.vb-emotes {
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 2px 6px;
+  touch-action: pan-x;
+  position: relative;
+}
+.vb-emotes::-webkit-scrollbar {
+  display: none;
+}
+.vb-emote-btn {
+  flex: none;
+  background: rgba(0, 0, 0, 0.45);
+  border: 0;
+  padding: 3px;
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+  touch-action: manipulation;
+}
+.vb-emote-btn > * {
+  width: 26px !important;
+  height: 26px !important;
+}
+.vb-emotes.cool .vb-emote-btn {
+  opacity: 0.35;
+}
+.vb-emotes.cool::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 3px;
+  background: var(--vb-sun);
+  transform-origin: left;
+  animation: vb-cd 5s linear forwards;
+}
+@keyframes vb-cd {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.vb-pcount {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30vh;
+  color: #fff;
+  text-shadow: 0 6px 0 #000;
+  z-index: 5;
+  pointer-events: none;
+}
+.vb-keys {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(40, 24, 10, 0.6);
+  pointer-events: none;
+  z-index: 2;
+}
+/* (no portrait layout: the pad is landscapeOnly) */
