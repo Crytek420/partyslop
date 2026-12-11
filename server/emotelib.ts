@@ -12,6 +12,7 @@ import {
 import { isEmotion, type Emotion } from '../shared/items.ts';
 import {
   EMOTE_SIZES,
+  EMOTE_SCALE,
   type AdminEmote,
   type AdminEmotes,
   type Emote,
@@ -119,6 +120,8 @@ interface Img {
   duration: number;
   /** the prepared emote: png (still) or gif (animated) */
   ext: 'png' | 'gif';
+  /** its edge length in pixels (32 × the scale of its size) */
+  px: number;
   /** changes with every new rendering (the ?v= of the URL – browsers cache emotes for a day) */
   rev: number;
   error?: string;
@@ -368,6 +371,7 @@ export class EmoteLibrary {
           frames: 1,
           duration: 0,
           ext: 'png',
+          px: 0,
           rev: 0,
         });
         // new pictures go to the end of the bar
@@ -395,7 +399,8 @@ export class EmoteLibrary {
     return path.join(this.editDir, `${img.id}.${ext}`);
   }
 
-  /** Renders the emote picture: the edit (sticker editor) or the whole picture, 32×32, PNG or GIF. */
+  /** Renders the emote picture: the edit (sticker editor) or the whole picture, PNG or GIF, as
+   *  many pixels as its size needs (S 32×32, M 64×64, L 128×128 – same pixel size on the TV). */
   private async render(it: ImgItem) {
     const img = this.imgs.get(it.file)!;
     delete img.error;
@@ -411,9 +416,12 @@ export class EmoteLibrary {
         fs.rmSync(path.join(this.cacheDir, `${img.id}.${ext}`), { force: true });
 
       const strip = this.editFile(img, 'png');
-      if (it.edit && fs.existsSync(strip)) await this.renderEdit(img, it.edit, strip);
+      const edit = it.edit && fs.existsSync(strip) ? it.edit : null;
+      const anim = edit ? edit.frames > 1 : img.frames > 1;
+      img.ext = anim ? 'gif' : 'png';
+      const px = (img.px = this.pxOf(it));
+      if (edit) await this.renderEdit(img, edit, strip, px);
       else {
-        const anim = img.frames > 1;
         // big animations lose their last frames rather than failing the pixel limit
         const fit = Math.max(1, Math.floor(PIXEL_LIMIT / (img.width * img.height)));
         const pages = anim ? Math.min(img.frames, MAX_FRAMES, fit) : 1;
@@ -424,8 +432,7 @@ export class EmoteLibrary {
           : 0;
         let s = sharp(img.abs, { pages, limitInputPixels: PIXEL_LIMIT });
         if (!anim) s = s.rotate();
-        s = s.resize(EMOTE_SIZE, EMOTE_SIZE, { fit: 'contain', background: TRANSPARENT });
-        img.ext = anim ? 'gif' : 'png';
+        s = s.resize(px, px, { fit: 'contain', background: TRANSPARENT });
         await (
           anim ? s.gif({ colours: GIF_COLOURS, dither: 0, loop: 0, effort: 7 }) : s.png()
         ).toFile(path.join(this.cacheDir, `${img.id}.${img.ext}`));
@@ -437,16 +444,15 @@ export class EmoteLibrary {
     }
   }
 
-  /** The sticker editor's frames → 32×32 PNG, or a GIF with the frame delays. */
-  private async renderEdit(img: Img, edit: EditInfo, strip: string) {
+  /** The sticker editor's frames → px×px PNG, or a GIF with the frame delays. */
+  private async renderEdit(img: Img, edit: EditInfo, strip: string, px: number) {
     const frame = (i: number) =>
       sharp(strip, { limitInputPixels: PIXEL_LIMIT })
         .extract({ left: 0, top: i * edit.size, width: edit.size, height: edit.size })
-        .resize(EMOTE_SIZE, EMOTE_SIZE, { fit: 'contain', background: TRANSPARENT })
+        .resize(px, px, { fit: 'contain', background: TRANSPARENT })
         .ensureAlpha();
     img.duration = edit.frames > 1 ? edit.delays.reduce((a, d) => a + d, 0) : 0;
     if (edit.frames <= 1) {
-      img.ext = 'png';
       await frame(0)
         .png()
         .toFile(path.join(this.cacheDir, `${img.id}.png`));
@@ -454,14 +460,8 @@ export class EmoteLibrary {
     }
     const frames: Buffer[] = [];
     for (let i = 0; i < edit.frames; i++) frames.push(await frame(i).raw().toBuffer());
-    img.ext = 'gif';
     await sharp(Buffer.concat(frames), {
-      raw: {
-        width: EMOTE_SIZE,
-        height: EMOTE_SIZE * edit.frames,
-        channels: 4,
-        pageHeight: EMOTE_SIZE,
-      },
+      raw: { width: px, height: px * edit.frames, channels: 4, pageHeight: px },
     })
       .gif({ colours: GIF_COLOURS, dither: 0, loop: 0, effort: 7, delay: edit.delays })
       .toFile(path.join(this.cacheDir, `${img.id}.gif`));
@@ -486,6 +486,11 @@ export class EmoteLibrary {
   private sizeOf(it: Item): EmoteSize {
     if (it.size) return it.size;
     return it.type === 'img' && this.imgs.get(it.file)?.ext === 'gif' ? 'M' : 'S';
+  }
+
+  /** Edge length of the rendered picture: more pixels for bigger sizes. */
+  private pxOf(it: Item) {
+    return EMOTE_SIZE * EMOTE_SCALE[this.sizeOf(it)];
   }
 
   /** size, cooldown, time on the TV, 18+ */
@@ -671,6 +676,7 @@ export class EmoteLibrary {
         frames: 1,
         duration: 0,
         ext: 'png',
+        px: 0,
         rev: 0,
       });
       const it: ImgItem = { type: 'img', file };
@@ -716,7 +722,11 @@ export class EmoteLibrary {
       if (name && name !== img.defaultName) it.name = name;
       else delete it.name;
     }
-    if (!('edit' in body)) return;
+    if (!('edit' in body)) {
+      // a new size needs a new resolution
+      if (!img.error && img.px !== this.pxOf(it)) await this.render(it);
+      return;
+    }
     const strip = this.editFile(img, 'png');
     const project = this.editFile(img, 'json');
     if (!body.edit) {

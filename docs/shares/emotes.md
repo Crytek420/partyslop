@@ -30,21 +30,22 @@ Shared with the selfie editor of the profiles: move, zoom (mouse wheel / two fin
 picture in the square frame; cut it out with an **oval** or the **scissors** (lasso); **erase** and
 **restore** with a brush; **draw**; add **text** and emoji **stickers**; a white sticker
 **outline**. Animated GIFs keep playing in the editor – every frame gets the same edit. The preview
-shows the emote at its real 32×32 pixels. "Restore original" drops the edit.
+shows the emote with its real pixels (32, 64 or 128 px wide, by its size). "Restore original" drops the edit.
 
 ## On the TV
 
 Emotes rise quickly from the bottom to 25–50 % of the screen height, stay about 2 seconds and fade
 out. Animated GIFs stay until they have looped twice (configurable).
 
-| Size | On the TV        | Cooldown per player (default) |
-| ---- | ---------------- | ----------------------------- |
-| S    | small (≈ 7 % ↕) | none – spam away              |
-| M    | medium (≈ 16 %)  | 5 s                           |
-| L    | large (≈ 28 %)   | 10 s                          |
+| Size | On the TV           | Resolution (emojis) | Cooldown per player (default) |
+| ---- | ------------------- | ------------------- | ----------------------------- |
+| S    | ≈ 7 % of the height | 32×32 px (18×18)    | none – spam away              |
+| M    | ≈ 14 %              | 64×64 px (36×36)    | 5 s                           |
+| L    | ≈ 28 %              | 128×128 px (72×72)  | 10 s                          |
 
-Emojis and still pictures are S by default, animated GIFs M. Pictures are always 32×32 pixels –
-bigger sizes show them chunkier (pixel look).
+Emojis and still pictures are S by default, animated GIFs M. Bigger emotes get more pixels, not
+bigger ones: the pixels of every emote are equally big on the TV. Changing the size renders the
+picture anew.
 
 **18+** emotes are not shown (and can't be sent) in SFW lobbies.
 

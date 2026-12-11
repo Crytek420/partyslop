@@ -91,12 +91,17 @@ test('library: defaults, NAS pictures, GIFs (size M, hold until 2 loops), edits 
   const parrot = a.list.find((e) => e.id === 'img-party-parrot')!;
   assert.deepEqual([parrot.size, parrot.cooldown, parrot.hold], ['S', 0, 2000]);
   const out = await sharp(a.cached('img-laughing-dance', 'gif')!, { animated: true }).metadata();
-  assert.deepEqual([out.width, out.pageHeight, out.pages], [32, 32, 20]);
+  // M: twice the pixels of S (32 px) – same pixel size on the TV
+  assert.deepEqual([out.width, out.pageHeight, out.pages], [64, 64, 20]);
+  const parrotPng = await sharp(a.cached('img-party-parrot', 'png')!).metadata();
+  assert.equal(parrotPng.width, 32, 'S');
 
   // edits: name, emotion, size, 18+, hidden, order, settings
   await a.edit('img-laughing-dance', { name: 'Tanz', emotion: 'happy', size: 'L', nsfw: true });
   await a.edit('img-party-parrot', { hidden: true });
   await a.edit(emojiId('😂'), { emotion: 'none' });
+  const big = await sharp(a.cached('img-laughing-dance', 'gif')!, { animated: true }).metadata();
+  assert.deepEqual([big.width, big.pageHeight, big.pages], [128, 128, 20], 'L: rendered anew, 4×');
   await a.reorder(['img-laughing-dance', emojiId('🔥')]);
   await a.setSettings({ loops: 3, cooldowns: { S: 0, M: 1000, L: 7000 } });
   const saved = settingsOf(d);
@@ -177,7 +182,7 @@ test('library: emoji list, uploads into the folder, sticker-editor frames, delet
   });
   assert.equal(edited.edited, true);
   const meta = await sharp(a.cached(up.id, 'gif')!, { animated: true }).metadata();
-  assert.deepEqual([meta.pages, meta.width, meta.delay], [5, 32, [100, 200, 100, 200, 100]]);
+  assert.deepEqual([meta.pages, meta.width, meta.delay], [5, 64, [100, 200, 100, 200, 100]]);
   assert.ok(a.project(up.id), 'project kept for editing again');
   assert.ok(fs.existsSync(path.join(d.dir, '.edits', `${up.id}.png`)));
   // one frame: a still
@@ -299,7 +304,7 @@ test('admin API: emojis, uploads, sizes with cooldowns, 18+ – TVs and phones f
     const res = await fetch(`${base}${emote.url}`);
     assert.equal(res.headers.get('content-type'), 'image/gif');
     const m = await sharp(Buffer.from(await res.arrayBuffer()), { animated: true }).metadata();
-    assert.deepEqual([m.pages, m.pageHeight], [4, 32]);
+    assert.deepEqual([m.pages, m.pageHeight], [4, 64]);
   }
 
   // M: one every 5 s per player – the second one is dropped

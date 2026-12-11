@@ -596,8 +596,8 @@ function onMessage(m: ServerToHost) {
 // ---------------------------------------------------------------- emotes
 
 const emoteLayer = document.getElementById('emote-layer')!;
-/** emote height on the TV per size (vh) */
-const EMOTE_VH: Record<EmoteSize, number> = { S: 7, M: 16, L: 28 };
+/** emote height on the TV per size (vh): S, and 2× / 4× – just as many more pixels as they have */
+const EMOTE_VH: Record<EmoteSize, number> = { S: 7, M: 14, L: 28 };
 const EMOTE_RISE = 450;
 const EMOTE_FADE = 500;
 /** animated emotes: the GIF once, a fresh object URL per emote – so it starts at its first frame */
@@ -639,7 +639,7 @@ async function spawnEmote({ id, pid }: { id: string; pid: string }) {
   const el = h(
     `div.emote-fly.size-${size}`,
     { style: { left: `${left}px`, bottom: `${bottom}vh`, '--emote-vh': `${vh}vh` } },
-    emoteImg(shown, 64),
+    emoteImg(shown, 64, '', true),
   );
   emoteLayer.append(el);
   const hold = e.hold ?? 2000;

@@ -17,7 +17,7 @@ import {
   type Skin,
   type Slot,
 } from '/shared/items.js';
-import type { Emote, Title } from '/shared/protocol.js';
+import { EMOTE_SCALE, type Emote, type Title } from '/shared/protocol.js';
 import { splitIcons, uiIconFor, type UiIcon } from '/shared/ui-icons.js';
 
 /** What it takes to draw a player: any part of a public profile (missing parts get defaults). */
@@ -1685,12 +1685,31 @@ export function gameIcon(id: string, size = 32, fallback = '🎮'): HTMLImageEle
 }
 
 /** Emote: {type:'emoji', value} or {type:'img', url} */
-export function emoteImg(emote: Emote | null | undefined, size = 32, cls = ''): HTMLElement {
+/** An emote as an image. `tv`: at the resolution of its size – M and L have 2× / 4× the pixels of
+ *  S, so every emote's pixels are equally big on the TV. Otherwise (emote bars) at S resolution;
+ *  big pictures (they come with more pixels) are shrunk smoothly instead of losing pixels. */
+export function emoteImg(
+  emote: Emote | null | undefined,
+  size = 32,
+  cls = '',
+  tv = false,
+): HTMLElement {
   if (!emote) return h('span');
-  if (emote.type === 'img')
-    return h(`img.px.emoji${cls ? `.${cls}` : ''}`, {
+  const scale = EMOTE_SCALE[emote.size ?? 'S'];
+  if (emote.type === 'img') {
+    const shrunk = size * (globalThis.devicePixelRatio || 1) < 32 * scale * 0.9;
+    return h(`img${shrunk ? '' : '.px'}.emoji${cls ? `.${cls}` : ''}`, {
       src: emote.url,
       alt: emote.name || '',
+      width: size,
+      height: size,
+      draggable: 'false',
+    });
+  }
+  if (tv && scale > 1)
+    return h(`img.px.emoji${cls ? `.${cls}` : ''}`, {
+      src: pixelEmoji(emote.value || '', 18 * scale),
+      alt: emote.value || '',
       width: size,
       height: size,
       draggable: 'false',

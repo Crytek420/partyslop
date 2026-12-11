@@ -32,10 +32,8 @@
   align-items: flex-end;
   gap: 6px;
 }
-/* the result at game size, scaled up crisp */
+/* the result at game size, scaled up crisp (size set by the editor) */
 .sticker-preview {
-  width: 64px;
-  height: 64px;
   image-rendering: pixelated;
   box-shadow: 0 0 0 3px var(--line);
   background: repeating-conic-gradient(#3a3456 0% 25%, #2a2440 0% 50%) 0 0 / 16px 16px;

@@ -420,6 +420,9 @@ export interface Emote {
 
 export const EMOTE_SIZES = ['S', 'M', 'L'] as const;
 export type EmoteSize = (typeof EMOTE_SIZES)[number];
+/** How much bigger a size is than S – on the TV *and* in pixels: a bigger emote has more pixels,
+ *  not bigger ones (pictures 32/64/128 px, emojis 18/36/72 px; every pixel the same size). */
+export const EMOTE_SCALE: Record<EmoteSize, number> = { S: 1, M: 2, L: 4 };
 
 /** Admin page: how emotes behave. */
 export interface EmoteSettings {

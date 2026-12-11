@@ -8,7 +8,14 @@ import {
   type StickerResult,
 } from '../common/sticker-editor.js';
 import { EMOTE_EMOTIONS, type Emotion } from '/shared/items.js';
-import { EMOTE_SIZES, type AdminEmote, type AdminEmotes, type Emote } from '/shared/protocol.js';
+import {
+  EMOTE_SCALE,
+  EMOTE_SIZES,
+  type AdminEmote,
+  type AdminEmotes,
+  type Emote,
+  type EmoteSize,
+} from '/shared/protocol.js';
 
 /**
  * The emote bar on the admin page: emojis and pictures of the emotes folder (EMOTES_DIR, e.g. a
@@ -549,7 +556,7 @@ export function emotesPanel(call: Call): HTMLElement {
         });
         if (res.ok) project = (await res.json()) as StickerProject;
       }
-      const r = await sticker(source, project);
+      const r = await sticker(source, project, e.size);
       if (!r) return;
       const res = await call('POST', `/api/admin/emotes/${encodeURIComponent(e.id)}`, {
         edit: await editBody(r),
@@ -562,12 +569,13 @@ export function emotesPanel(call: Call): HTMLElement {
     }
   }
 
-  function sticker(source: Blob, project: StickerProject | null = null) {
+  /** `size`: the preview shows the emote with the pixels of that size (L: 4× as many as S). */
+  function sticker(source: Blob, project: StickerProject | null = null, size: EmoteSize = 'S') {
     return stickerEditor({
       source,
       title: t('admin.emotes.stickerTitle'),
       outSize: EDIT_SIZE,
-      previewSize: data?.size ?? 32,
+      previewSize: (data?.size ?? 32) * EMOTE_SCALE[size],
       animated: true,
       project,
     });
@@ -586,7 +594,8 @@ export function emotesPanel(call: Call): HTMLElement {
       return void toast(t('admin.emotes.tooLarge'), { cls: 'err' });
     let r: StickerResult | null;
     try {
-      r = await sticker(f);
+      // new GIFs are M unless set otherwise
+      r = await sticker(f, null, f.type === 'image/gif' ? 'M' : 'S');
     } catch {
       return void toast(t('admin.emotes.badImage'), { cls: 'err' });
     }

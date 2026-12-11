@@ -458,9 +458,12 @@ export async function stickerEditor(opts: StickerOptions): Promise<StickerResult
   // ----------------------------------------------------------------- DOM
   const stageCv = h('canvas.sticker-canvas');
   const stageWrap = h('div.sticker-stage', stageCv);
+  // shown at least 64 px, never shrunk (a 128 px preview keeps all its pixels)
+  const previewCss = `${Math.max(64, opts.previewSize)}px`;
   const preview = h('canvas.sticker-preview', {
     width: opts.previewSize,
     height: opts.previewSize,
+    style: { width: previewCss, height: previewCss },
   });
   const optsRow = h('div.sticker-options');
   const toolBtns = new Map<Tool, HTMLButtonElement>();
