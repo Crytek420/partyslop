@@ -65,6 +65,8 @@ export interface Profile {
   moderator?: ModeratorPrefs;
   /** VIPs: the admin limited their lobbies to SFW (no 18+ switch, see Room.sfw) */
   sfwOnly?: boolean;
+  /** VIPs: game ids they marked with ♥ – listed first in the game selection (Room.gamesList) */
+  favorites?: string[];
 }
 
 export interface Device {

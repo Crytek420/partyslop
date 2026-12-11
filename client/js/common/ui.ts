@@ -89,6 +89,19 @@ export function betaBadge(beta: boolean | undefined): HTMLElement | null {
   return beta ? h('span.badge-beta', { title: t('common.betaHint') }, t('common.beta')) : null;
 }
 
+/**
+ * ♥ in the top right of a game card (GameInfo.favorite): toggles the game as a favorite of the VIP.
+ * A span, not a button – the remote's game cards are buttons themselves; the click doesn't select the game.
+ */
+export function favButton(on: boolean, toggle: () => void): HTMLElement {
+  const label = t(on ? 'common.unfavorite' : 'common.favorite');
+  return h(`span.fav-btn${on ? '.on' : ''}`, {
+    role: 'button', tabindex: '0', title: label, 'aria-label': label, 'aria-pressed': String(on),
+    onclick: (e: Event) => { e.stopPropagation(); toggle(); },
+    onkeydown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggle(); } },
+  }, emojiImg('❤️', 18));
+}
+
 /** A button that asks "Sicher?" before doing something destructive. */
 export function confirmBtn(cls: string, label: string, fn: () => void): HTMLButtonElement {
   const b = h(`button.${cls}`, {

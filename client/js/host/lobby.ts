@@ -1,6 +1,6 @@
 import { h, clear, toast, type Child } from '../common/dom.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
-import { confirmBtn, betaBadge } from '../common/ui.js';
+import { confirmBtn, betaBadge, favButton } from '../common/ui.js';
 import type { HostApi } from '../common/api.js';
 import type { HostScreen } from './main.js';
 import type { HostRoomMsg, ModeratorPrefs, RoomPlayer, SchemaField, Settings } from '/shared/protocol.js';
@@ -246,7 +246,8 @@ export function mountLobby(el: HTMLElement, api: HostApi): HostScreen {
       }, gameIcon(g.id, 40, g.icon), h('div.ginfo',
         h('div.gname', g.name, betaBadge(g.beta)),
         h('div.gtag', g.tagline),
-        h('div.grange', t('lobby.playerRange', { min: g.minPlayers, max: g.maxPlayers })))));
+        h('div.grange', t('lobby.playerRange', { min: g.minPlayers, max: g.maxPlayers }))),
+      favButton(g.favorite, () => api.send({ t: 'favorite', gameId: g.id, on: !g.favorite }))));
     }
     const sel = r.games.find((g) => g.id === r.selectedGame);
     clear(setupTitle).append(sel ? h('div.row', gameIcon(sel.id, 40, sel.icon), h('div',

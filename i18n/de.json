@@ -21,6 +21,8 @@
     "loading": "Lade…",
     "beta": "BETA",
     "betaHint": "Noch in Arbeit – kann Fehler haben",
+    "favorite": "Als Favorit markieren – wird zuerst angezeigt",
+    "unfavorite": "Aus den Favoriten entfernen",
     "yes": "Ja",
     "no": "Nein",
     "sure": "Sicher?",

@@ -422,9 +422,14 @@ export class Room {
     return out;
   }
 
-  gamesList(): GameInfo[] {
+  /**
+   * The game selection as `pid` (a VIP) sees it: their favorites first, sorted by name, then the
+   * other games in their usual order. Without `pid` (or favorites) the usual order.
+   */
+  gamesList(pid: string | null = null): GameInfo[] {
     const t = this.d.i18n.t;
-    return [...this.d.games.values()].map((g) => ({
+    const favs = new Set(this.d.store.profile(pid)?.favorites);
+    const list = [...this.d.games.values()].map((g) => ({
       id: g.id,
       icon: g.icon,
       name: t(`${g.id}.name`),
@@ -436,7 +441,23 @@ export class Room {
       needs: g.needs || [],
       beta: !!g.beta,
       untranslated: this.untranslated(g),
+      favorite: favs.has(g.id),
     }));
+    const byName = new Intl.Collator(this.d.config?.lang || undefined).compare;
+    return [...list.filter((g) => g.favorite).sort((a, b) => byName(a.name, b.name)), ...list.filter((g) => !g.favorite)];
+  }
+
+  /** ♥ on a game card: marks the game as one of the VIP's favorites (stored on the profile) or unmarks it. */
+  setFavorite(pid: string | null, gameId: unknown, on: unknown) {
+    const p = this.d.store.profile(pid);
+    if (!p?.vip || p.guest || typeof gameId !== 'string' || !this.d.games.has(gameId)) return;
+    const favs = new Set(p.favorites);
+    if (on) favs.add(gameId);
+    else favs.delete(gameId);
+    if (favs.size) p.favorites = [...favs];
+    else delete p.favorites;
+    this.d.store.save();
+    this.broadcastRoom();
   }
 
   /** A content game without any content in the configured language (and no custom content). */
@@ -515,7 +536,7 @@ export class Room {
       gameId: this.gameId,
       selectedGame: this.selectedGame,
       players: this.playerList(),
-      games: this.gamesList(),
+      games: this.gamesList(this.owner),
       teams: this.teamsInfo(),
       emotes: this.d.media.emotes,
       discord: this.discordInfo(),
@@ -536,7 +557,7 @@ export class Room {
     };
     // the VIP remote control needs what the TV lobby shows
     if (this.d.store.profile(pid)?.vip) {
-      msg.vip = { code: this.code, games: this.gamesList(), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause(), sfw: this.sfw, sfwLocked: this.sfwLocked };
+      msg.vip = { code: this.code, games: this.gamesList(pid), canAgain: !!this.result, canReport: !!this.d.config.reportUrl, discord: this.discordInfo(), newProfiles: this.newProfiles, pausable: this.canPause(), sfw: this.sfw, sfwLocked: this.sfwLocked };
       // the lobby owner's phone can change the AI moderator (its own stored settings)
       if (pid === this.owner) msg.vip.moderator = this.moderatorInfo();
       if (this.music) msg.vip.music = this.music;
@@ -940,6 +961,10 @@ export class Room {
         this.broadcastRoom();
         break;
       }
+      // the TV marks the lobby owner's favorites (a VIP phone its own, see onVipMessage)
+      case 'favorite':
+        this.setFavorite(this.owner, msg.gameId, msg.on);
+        break;
       case 'moderatorTest': {
         const players = this.playerList().filter((p) => p.online).map((p) => p.name);
         this.moderate({
@@ -975,6 +1000,7 @@ export class Room {
       return;
     }
     if (cmd.t === 'report') return this.sendReport(ws, cmd);
+    if (cmd.t === 'favorite') return this.setFavorite(ws.pid, (cmd as { gameId?: unknown }).gameId, (cmd as { on?: unknown }).on);
     if (OWNER_COMMANDS.has(cmd.t) ? ws.pid !== this.owner : !VIP_COMMANDS.has(cmd.t)) return;
     this.toHosts({ t: 'remote', cmd: 'wake' });
     await this.onHostMessage(ws, cmd as HostToServer);

@@ -135,6 +135,9 @@ picker with a ⭐ but can only be taken with their PIN.
    device) or the content on screen; you only describe the problem. Content reports only work for
    content shipped with partyslop; for own sets the phone says to fix the own file. `REPORT_URL`
    sets the repository (empty = no button).
+6. **Favorite games:** the ♥ in the top right of a game card marks it as a favorite; favorites come
+   first in the game selection, sorted by name, the other games follow in their usual order. They
+   are stored per VIP: the TV shows the lobby owner's favorites, each VIP remote its own.
 
 ## AI moderator and Discord bot
 

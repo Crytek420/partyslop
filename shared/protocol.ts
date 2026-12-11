@@ -291,6 +291,8 @@ export interface GameInfo {
   beta: boolean;
   /** no content in the server's language yet (GAME_LANG): greyed out, can't be started */
   untranslated: boolean;
+  /** a favorite of the VIP this list is for (TV: the lobby owner, remote: the VIP's own) – listed first */
+  favorite: boolean;
 }
 
 export interface TeamRef {
@@ -647,6 +649,8 @@ export type HostToServer =
   /** AI moderator: change the settings of the VIP (stored) / say something to try it out */
   | { t: 'moderator'; prefs: Partial<ModeratorPrefs> }
   | { t: 'moderatorTest' }
+  /** ♥ on a game card: the VIP's favorite games come first (TV: the lobby owner's, remote: the VIP's own) */
+  | { t: 'favorite'; gameId: string; on: boolean }
   | { t: 'setTeam'; pid: string; team: number }
   /** heartbeat of the host screen (every 5 s): without one for HOST_TIMEOUT the lobby is closed */
   | { t: 'hb' }

@@ -2,7 +2,7 @@ import { h, clear, append, type Child } from '../common/dom.js';
 import { t } from '../common/i18n.js';
 import { emojiImg, gameIcon, iconText } from '../common/pixel.js';
 import { settingsForm, initialValues, settingsValid } from '../common/settings.js';
-import { confirmBtn, betaBadge, trackName } from '../common/ui.js';
+import { confirmBtn, betaBadge, favButton, trackName } from '../common/ui.js';
 import type { HostToServer, ModeratorPrefs, PlayerRoomMsg, PlayerToServer, SchemaField, Settings, SettingsMsg } from '/shared/protocol.js';
 
 /** What the remote can send to the TV: host commands plus the sound toggles. */
@@ -144,7 +144,8 @@ export function createRemote({ send, room }: { send: (m: PlayerToServer) => void
         // no content in this language yet: greyed out (the TV explains it when picked)
         games.append(h(`button.card.remote-game${g.id === r.selectedGame ? '.selected' : ''}${g.untranslated ? '.untranslated' : ''}`, {
           onclick: () => vip({ t: 'select', gameId: g.id }),
-        }, gameIcon(g.id, 28, g.icon), h('span', g.name, betaBadge(g.beta))));
+        }, gameIcon(g.id, 28, g.icon), h('span', g.name, betaBadge(g.beta)),
+        favButton(g.favorite, () => vip({ t: 'favorite', gameId: g.id, on: !g.favorite }))));
       }
       const gid = r.selectedGame;
       const untranslated = !!remote.games.find((g) => g.id === gid)?.untranslated;

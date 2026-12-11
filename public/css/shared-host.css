@@ -106,3 +106,8 @@
   content: ''; position: absolute; left: 18%; right: 18%; top: 50%;
   border-top: calc(var(--px) * 1.5) solid var(--red); transform: rotate(-45deg); pointer-events: none;
 }
+
+/* ♥ favorite (top right of a game card): grey until marked, favorites are listed first */
+.game-card { position: relative; }
+.game-card .fav-btn { position: absolute; top: calc(var(--px) * 1); right: calc(var(--px) * 1); }
+.game-card .fav-btn .emoji { width: min(18px, 1vw); height: auto; }

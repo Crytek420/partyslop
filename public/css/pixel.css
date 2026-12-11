@@ -332,3 +332,8 @@ img.emoji.inline { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
 .music-slider::-webkit-slider-thumb { -webkit-appearance: none; width: calc(var(--px) * 3); height: calc(var(--px) * 5); margin-top: calc(var(--px) * -1.5); background: var(--yellow); border: 0; border-radius: 0; box-shadow: 0 0 0 calc(var(--px) * .5) var(--line); }
 .music-slider::-moz-range-thumb { width: calc(var(--px) * 3); height: calc(var(--px) * 5); background: var(--yellow); border: 0; border-radius: 0; box-shadow: 0 0 0 calc(var(--px) * .5) var(--line); }
 .music-slider:focus-visible { outline: calc(var(--px) * .5) solid var(--yellow); outline-offset: calc(var(--px) * 1); }
+
+/* ♥ favorite on a game card (TV lobby, VIP remote – ui.ts favButton): grey until marked */
+.fav-btn { display: inline-flex; cursor: pointer; line-height: 0; z-index: 1; }
+.fav-btn:not(.on) .emoji { opacity: .35; filter: grayscale(1); }
+.fav-btn:not(.on):hover .emoji, .fav-btn:focus-visible .emoji { opacity: .8; }
