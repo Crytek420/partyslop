@@ -1,0 +1,74 @@
+{
+  "name": "Zeitstrahl",
+  "tagline": "Was war zuerst? Sortiere die Geschichte in deinen Zeitstrahl.",
+  "settings": {
+    "rounds": "Max. Runden",
+    "target": "Karten zum Sieg",
+    "answerTime": "Bedenkzeit",
+    "sets": "Ereignislisten"
+  },
+  "intro": {
+    "title": "So geht's",
+    "rule1": "Jeder bekommt ein Start-Ereignis mit Jahreszahl in seinen Zeitstrahl.",
+    "rule2": "Jede Runde erscheint ein neues Ereignis – sortiere es auf deinem Handy zwischen deine Karten ein.",
+    "rule3": "Richtig einsortiert? Dann darfst du die Karte behalten. Wer zuerst {target} Karten hat, gewinnt!",
+    "rule4": "Jahr auf ±2 genau getippt? +1 Münze. 3 Münzen kaufen eine Karte, 1 Münze verrät das Jahrzehnt."
+  },
+  "round": "Ereignis {n}/{total}",
+  "when": "Wann war das?",
+  "answered": "{n}/{total} sind fertig",
+  "cards": "{n} Karten",
+  "cardsLabel": "{n} Karten",
+  "noAnswer": "keine Antwort",
+  "bought": "gekauft",
+  "guessed": "Jahr getippt",
+  "winner": "{name} hat {n} Karten – gewonnen!",
+  "bc": "{y} v. Chr.",
+  "player": {
+    "yourTimeline": "Dein Zeitstrahl",
+    "placeHere": "Hier einsortieren",
+    "confirm": "Einsortieren",
+    "placed": "Eingeordnet! Warte auf die anderen…",
+    "guessIt": "Jahr genau? (±2 = +1 Münze)",
+    "guessSent": "Dein Tipp: {y}",
+    "send": "Tippen",
+    "bc": "v. Chr.",
+    "buy": "Karte kaufen ({n} Münzen)",
+    "decade": "Jahrzehnt-Tipp ({n} Münze)",
+    "decadeHint": "Tipp: zwischen {from} und {to}!",
+    "correct": "Richtig einsortiert!",
+    "wrong": "Leider falsch.",
+    "token": "+1 Münze für deinen Jahrestipp!",
+    "start": "Start-Ereignis",
+    "before": "früher",
+    "later": "später",
+    "wait": "Gleich geht's weiter…",
+    "target": "Ziel: {n} Karten"
+  },
+  "stats": {
+    "played": "Zeitstrahl gespielt",
+    "won": "Zeitstrahl gewonnen",
+    "placed": "Ereignisse richtig einsortiert",
+    "guessed": "Jahre (±2) getroffen"
+  },
+  "ach": {
+    "exact": {
+      "name": "Wandelndes Geschichtsbuch",
+      "desc": "Das Jahr eines Ereignisses exakt getippt."
+    },
+    "streak5": {
+      "name": "Lückenlos",
+      "desc": "Fünf Ereignisse hintereinander richtig einsortiert."
+    },
+    "ancient": {
+      "name": "Altertumsforscher",
+      "desc": "Ein Ereignis von vor 1500 richtig einsortiert."
+    },
+    "buyer": { "name": "Abgekürzt", "desc": "Eine Karte mit Münzen gekauft." },
+    "historian": { "name": "Historiker", "desc": "Den Zeitstrahl als Erster vervollständigt." },
+    "chronicler": { "name": "Chronist", "desc": "Zeitstrahl gegen mindestens 2 Gegner gewonnen." }
+  },
+  "errors": {
+    "notEnough": "Zu wenige Ereignisse. Wähle mehr Listen aus."
+  }
+}

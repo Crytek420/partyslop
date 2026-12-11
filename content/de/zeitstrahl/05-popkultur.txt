@@ -1,0 +1,42 @@
+# Zeitstrahl: Ereignis | Jahr | Info (optional)
+@titel: Popkultur & Medien
+@beschreibung: Filme, Fernsehen, Spiele und das Internet
+@icon: 📺
+@reihenfolge: 5
+Erstes Monopoly von Parker Brothers kommt auf den Markt | 1935 | Die Idee stammte von Lizzie Magie, die damit vor Monopolen warnen wollte.
+„Der Jazzsänger“ – der erste Tonfilm-Hit | 1927 | „Ihr habt noch gar nichts gehört!“
+Micky Maus’ erster Auftritt in „Steamboat Willie“ | 1928 | Einer der ersten Zeichentrickfilme mit Ton.
+Die erste Oscar-Verleihung | 1929 | Die Zeremonie dauerte nur 15 Minuten.
+Superman erscheint im ersten Comic | 1938 | Das Heft kostete 10 Cent.
+Die erste „Tagesschau“ | 1952 | Gesendet am zweiten Weihnachtstag.
+Der erste Eurovision Song Contest | 1956 | In Lugano, mit nur sieben Ländern.
+Der LEGO-Stein in heutiger Form wird patentiert | 1958 | Alte und neue Steine passen bis heute zusammen.
+Die erste Barbie-Puppe kommt auf den Markt | 1959 | Ihr voller Name ist Barbara Millicent Roberts.
+Der erste James-Bond-Film „James Bond jagt Dr. No“ | 1962 | Mit Sean Connery als 007.
+Die Beatles treten in der „Ed Sullivan Show“ auf | 1964 | Rund 73 Millionen Menschen sahen zu.
+Start des Farbfernsehens in Deutschland | 1967 | Willy Brandt drückte auf der Funkausstellung den Startknopf.
+Woodstock-Festival | 1969 | Rund 400.000 Menschen kamen.
+Der erste „Tatort“ | 1970 | Die Folge hieß „Taxi nach Leipzig“.
+Die erste „Sendung mit der Maus“ | 1971 | Damals hieß sie noch „Lach- und Sachgeschichten“.
+ABBA gewinnt den ESC mit „Waterloo“ | 1974 | In Brighton, England.
+„Krieg der Sterne“ kommt in die Kinos | 1977 | George Lucas behielt die Merchandising-Rechte.
+Pac-Man erscheint in den Spielhallen | 1980 | Die Form soll von einer Pizza mit fehlendem Stück stammen.
+MTV geht auf Sendung | 1981 | Das erste Video: „Video Killed the Radio Star“.
+Die erste Sendung „Wetten, dass..?“ | 1981 | Moderiert von Frank Elstner.
+Michael Jacksons „Thriller“ erscheint | 1982 | Das meistverkaufte Album aller Zeiten.
+Live-Aid-Konzerte in London und Philadelphia | 1985 | Fast zwei Milliarden Menschen sahen zu.
+Nintendo bringt den Game Boy heraus | 1989 | Mit dabei: Tetris.
+„Gute Zeiten, schlechte Zeiten“ startet | 1992 | Die erste tägliche Serie im deutschen Fernsehen.
+Die erste SMS wird verschickt | 1992 | Der Text: „Merry Christmas“.
+Der erste Harry-Potter-Band erscheint | 1997 | Zwölf Verlage hatten das Buch abgelehnt.
+Google wird gegründet | 1998 | In einer Garage in Kalifornien.
+„Matrix“ kommt in die Kinos | 1999 | Der „Bullet Time“-Effekt wurde oft kopiert.
+Wikipedia geht online | 2001 | Die deutsche Ausgabe folgte zwei Monate später.
+Facebook wird gegründet | 2004 | Zuerst nur für Studierende in Harvard.
+YouTube geht online | 2005 | Das erste Video zeigt einen Zoobesuch.
+Twitter wird gestartet | 2006 | Ein Tweet durfte anfangs 140 Zeichen lang sein.
+Spotify startet | 2008 | Gegründet in Schweden.
+Lena gewinnt den ESC mit „Satellite“ | 2010 | Der erste deutsche Sieg seit 1982.
+Minecraft erscheint in der Vollversion | 2011 | Es ist das meistverkaufte Videospiel aller Zeiten.
+Netflix startet in Deutschland | 2014 | In den USA gab es den Streamingdienst seit 2007.
+Pokémon Go erscheint | 2016 | Plötzlich liefen alle mit dem Handy durch die Parks.

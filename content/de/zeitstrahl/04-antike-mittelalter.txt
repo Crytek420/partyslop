@@ -1,0 +1,39 @@
+# Zeitstrahl: Ereignis | Jahr (v. Chr. als „44 v. Chr.“) | Info (optional)
+@titel: Antike & Mittelalter
+@beschreibung: Pyramiden, Römer, Ritter – für Geschichtsprofis
+@icon: 🏛️
+@reihenfolge: 4
+Fertigstellung der Cheops-Pyramide | 2560 v. Chr. | Ungefähr – sie war fast 4.000 Jahre das höchste Bauwerk der Welt.
+Hammurabi lässt seine Gesetze in Stein meißeln | 1754 v. Chr. | Ungefähr – „Auge um Auge, Zahn um Zahn“.
+Tod des Pharaos Tutanchamun | 1323 v. Chr. | Ungefähr – er wurde nur etwa 19 Jahre alt.
+Die ersten Olympischen Spiele der Antike | 776 v. Chr. | Es gab zunächst nur einen Wettlauf.
+Gründung Roms (der Sage nach) | 753 v. Chr. | Durch Romulus und Remus.
+Schlacht bei Marathon | 490 v. Chr. | Der Bote soll danach bis Athen gelaufen sein.
+Sokrates wird zum Tode verurteilt | 399 v. Chr. | Er trank den Schierlingsbecher.
+Tod Alexanders des Großen | 323 v. Chr. | Er wurde nur 32 Jahre alt.
+Qin Shihuangdi eint China und wird erster Kaiser | 221 v. Chr. | Ihn bewacht die Terrakotta-Armee.
+Hannibal überquert mit Elefanten die Alpen | 218 v. Chr. | Die meisten Elefanten überlebten den Feldzug nicht.
+Ermordung Julius Caesars | 44 v. Chr. | An den Iden des März – dem 15. März.
+Octavian erhält den Ehrennamen Augustus | 27 v. Chr. | Er gilt als erster römischer Kaiser.
+Tod Kleopatras | 30 v. Chr. | Der Legende nach durch einen Schlangenbiss.
+Varusschlacht im Teutoburger Wald | 9 | Drei römische Legionen wurden vernichtet.
+Der Vesuv zerstört Pompeji | 79 | Die Asche konservierte die Stadt bis heute.
+Einweihung des Kolosseums in Rom | 80 | Die Eröffnungsspiele dauerten 100 Tage.
+Baubeginn des Hadrianswalls in Britannien | 122 | Er ist rund 117 km lang.
+Konstantinopel wird neue Hauptstadt des Römischen Reichs | 330 | Heute heißt die Stadt Istanbul.
+Die Westgoten plündern Rom | 410 | Zum ersten Mal seit 800 Jahren fiel die Stadt.
+Ende des Weströmischen Reichs | 476 | Der letzte Kaiser Romulus Augustulus wurde abgesetzt.
+Mohammeds Auswanderung nach Medina (Hidschra) | 622 | Mit ihr beginnt die islamische Zeitrechnung.
+Karl der Große wird zum Kaiser gekrönt | 800 | Am Weihnachtstag in Rom.
+Otto der Große wird zum Kaiser gekrönt | 962 | Der Beginn des Heiligen Römischen Reichs.
+Leif Eriksson erreicht Nordamerika | 1000 | Ungefähr – fast 500 Jahre vor Kolumbus.
+Morgenländisches Schisma: Ost- und Westkirche trennen sich | 1054 | Der Bruch zwischen Rom und Konstantinopel.
+Schlacht bei Hastings | 1066 | Wilhelm der Eroberer wurde König von England.
+Gründung der Universität Bologna | 1088 | Sie gilt als älteste Universität Europas.
+Kreuzritter erobern Jerusalem | 1099 | Am Ende des Ersten Kreuzzugs.
+Grundsteinlegung von Notre-Dame in Paris | 1163 | Fertig wurde die Kathedrale erst rund 180 Jahre später.
+Englands König unterzeichnet die Magna Carta | 1215 | Sie beschränkte erstmals die Macht des Königs.
+Marco Polo kehrt aus China nach Venedig zurück | 1295 | Seine Reiseberichte diktierte er später im Gefängnis.
+Der Schwarze Tod erreicht Europa | 1347 | Die Pest tötete rund ein Drittel der Bevölkerung.
+Jeanne d’Arc wird verbrannt | 1431 | 1920 wurde sie heiliggesprochen.
+Die Osmanen erobern Konstantinopel | 1453 | Das Ende des Byzantinischen Reichs.

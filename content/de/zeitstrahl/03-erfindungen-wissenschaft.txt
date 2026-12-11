@@ -1,0 +1,41 @@
+# Zeitstrahl: Ereignis | Jahr | Info (optional)
+@titel: Erfindungen & Wissenschaft
+@beschreibung: Vom Buchdruck bis zur künstlichen Intelligenz
+@icon: 💡
+@reihenfolge: 3
+Gutenberg druckt seine Bibel | 1455 | Fertiggestellt um 1454/55 in Mainz.
+Kopernikus veröffentlicht sein heliozentrisches Weltbild | 1543 | Er starb im selben Jahr.
+Galilei entdeckt die Monde des Jupiter | 1610 | Mit einem selbst gebauten Fernrohr.
+Newton veröffentlicht das Gravitationsgesetz („Principia“) | 1687 | Die Geschichte mit dem Apfel ist wohl ausgeschmückt.
+James Watt patentiert seine verbesserte Dampfmaschine | 1769 | Die Einheit Watt ist nach ihm benannt.
+Erste bemannte Fahrt im Heißluftballon | 1783 | Gebaut von den Brüdern Montgolfier.
+Edward Jenner impft erstmals gegen Pocken | 1796 | Mit Kuhpocken – daher das Wort „Vakzin“ (lat. vacca = Kuh).
+Das erste erhaltene Foto der Welt entsteht | 1826 | Joseph Nicéphore Niépce belichtete es um 1826/27 stundenlang.
+Samuel Morse sendet das erste Telegramm über eine Fernleitung | 1844 | „What hath God wrought“ – von Washington nach Baltimore.
+Darwin veröffentlicht „Über die Entstehung der Arten“ | 1859 | Die erste Auflage war am ersten Tag ausverkauft.
+Mendelejew stellt das Periodensystem vor | 1869 | Er ließ Lücken für noch unentdeckte Elemente.
+Bell erhält das Patent auf das Telefon | 1876 | Elisha Gray reichte am selben Tag ein ähnliches Patent ein.
+Edison führt seine Glühbirne öffentlich vor | 1879 | Am Silvesterabend in Menlo Park.
+Carl Benz meldet sein Automobil zum Patent an | 1886 | Der „Benz Patent-Motorwagen Nummer 1“ hatte drei Räder.
+Wilhelm Conrad Röntgen entdeckt die X-Strahlen | 1895 | Das erste Röntgenbild zeigt die Hand seiner Frau.
+Erster Motorflug der Brüder Wright | 1903 | Der erste Flug dauerte 12 Sekunden.
+Einstein veröffentlicht die spezielle Relativitätstheorie | 1905 | Sein „Wunderjahr“ mit vier bahnbrechenden Arbeiten.
+Alexander Fleming entdeckt das Penicillin | 1928 | Durch Schimmel auf einer vergessenen Bakterienkultur.
+Otto Hahn und Fritz Straßmann entdecken die Kernspaltung | 1938 | In Berlin, im Dezember.
+Konrad Zuse stellt den Computer Z3 fertig | 1941 | Der erste funktionsfähige programmgesteuerte Computer.
+Watson und Crick entschlüsseln die DNA-Doppelhelix | 1953 | Rosalind Franklins Röntgenbild war entscheidend.
+Start von Sputnik 1, dem ersten Satelliten | 1957 | Er sendete nur „Piep-Piep“.
+Juri Gagarin fliegt als erster Mensch ins All | 1961 | Der Flug dauerte 108 Minuten.
+Erste Herztransplantation | 1967 | Durchgeführt von Christiaan Barnard in Kapstadt.
+Erste Mondlandung | 1969 | Neil Armstrong betrat den Mond am 21. Juli (MEZ).
+Die erste E-Mail wird verschickt | 1971 | Ray Tomlinson führte dafür das @-Zeichen ein.
+Erstes Telefonat mit einem Handy | 1973 | Martin Cooper von Motorola rief die Konkurrenz an.
+Louise Brown, das erste „Retortenbaby“, wird geboren | 1978 | Gezeugt durch künstliche Befruchtung.
+Das Hubble-Weltraumteleskop startet | 1990 | Anfangs lieferte es wegen eines Spiegelfehlers unscharfe Bilder.
+Die erste Website der Welt geht online | 1991 | Erstellt von Tim Berners-Lee am CERN.
+Klonschaf Dolly wird geboren | 1996 | Das erste geklonte Säugetier aus einer Körperzelle.
+Das menschliche Genom ist vollständig entschlüsselt | 2003 | Das Projekt hatte 13 Jahre gedauert.
+Apple stellt das erste iPhone vor | 2007 | Steve Jobs präsentierte es im Januar.
+Nachweis des Higgs-Teilchens am CERN | 2012 | Peter Higgs hatte es schon 1964 vorhergesagt.
+Erstes Foto eines Schwarzen Lochs | 2019 | Es zeigt das Schwarze Loch in der Galaxie M87.
+ChatGPT wird veröffentlicht | 2022 | Nach fünf Tagen hatte es eine Million Nutzer.

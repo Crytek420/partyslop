@@ -1,0 +1,65 @@
+{
+  "name": "Timeline",
+  "tagline": "What came first? Sort history into your timeline.",
+  "settings": {
+    "rounds": "Max. rounds",
+    "target": "Cards to win",
+    "answerTime": "Time to think",
+    "sets": "Event lists"
+  },
+  "intro": {
+    "title": "How to play",
+    "rule1": "Everyone gets a starting event with a year in their timeline.",
+    "rule2": "Every round a new event appears – slot it in between your cards on your phone.",
+    "rule3": "Placed correctly? Then you keep the card. Whoever has {target} cards first wins!",
+    "rule4": "Guessed the year within ±2? +1 coin. 3 coins buy a card, 1 coin reveals the decade."
+  },
+  "round": "Event {n}/{total}",
+  "when": "When did this happen?",
+  "answered": "{n}/{total} are done",
+  "cards": "{n} cards",
+  "cardsLabel": "{n} cards",
+  "noAnswer": "no answer",
+  "bought": "bought",
+  "guessed": "year guessed",
+  "winner": "{name} has {n} cards – winner!",
+  "bc": "{y} BC",
+  "player": {
+    "yourTimeline": "Your timeline",
+    "placeHere": "Slot it in here",
+    "confirm": "Slot in",
+    "placed": "Placed! Waiting for the others…",
+    "guessIt": "Know the year? (±2 = +1 coin)",
+    "guessSent": "Your guess: {y}",
+    "send": "Guess",
+    "bc": "BC",
+    "buy": "Buy a card ({n} coins)",
+    "decade": "Decade hint ({n} coin)",
+    "decadeHint": "Hint: between {from} and {to}!",
+    "correct": "Placed correctly!",
+    "wrong": "Wrong, sorry.",
+    "token": "+1 coin for your year guess!",
+    "start": "Starting event",
+    "before": "earlier",
+    "later": "later",
+    "wait": "Back in a moment…",
+    "target": "Goal: {n} cards"
+  },
+  "stats": {
+    "played": "Timeline played",
+    "won": "Timeline won",
+    "placed": "Events placed correctly",
+    "guessed": "Years hit (±2)"
+  },
+  "ach": {
+    "exact": { "name": "Walking history book", "desc": "Guessed the year of an event exactly." },
+    "streak5": { "name": "No gaps", "desc": "Placed five events in a row correctly." },
+    "ancient": { "name": "Antiquarian", "desc": "Placed an event from before 1500 correctly." },
+    "buyer": { "name": "Shortcut", "desc": "Bought a card with coins." },
+    "historian": { "name": "Historian", "desc": "First to complete the timeline." },
+    "chronicler": { "name": "Chronicler", "desc": "Won Timeline against at least 2 opponents." }
+  },
+  "errors": {
+    "notEnough": "Too few events. Pick more lists."
+  }
+}

@@ -1,0 +1,47 @@
+# Zeitstrahl: Ereignis | Jahr (v. Chr. als „44 v. Chr.“) | Info (optional)
+@titel: Weltgeschichte
+@beschreibung: Kriege, Revolutionen und Wendepunkte der Neuzeit
+@icon: 🌍
+@reihenfolge: 1
+Kolumbus erreicht Amerika | 1492 | Er glaubte bis zu seinem Tod, in Asien gelandet zu sein.
+Vasco da Gama erreicht Indien auf dem Seeweg | 1498 | Als erster Europäer umsegelte er dafür Afrika.
+Magellans Flotte bricht zur ersten Weltumsegelung auf | 1519 | Magellan selbst überlebte die Reise nicht.
+Die „Mayflower“ landet mit Pilgern in Nordamerika | 1620 | An Bord waren rund 100 Passagiere.
+Großer Brand von London | 1666 | Er zerstörte über 13.000 Häuser.
+Unabhängigkeitserklärung der USA | 1776 | Unterzeichnet am 4. Juli in Philadelphia.
+Sturm auf die Bastille | 1789 | Der 14. Juli ist bis heute Frankreichs Nationalfeiertag.
+Napoleon krönt sich selbst zum Kaiser | 1804 | Er nahm dem Papst die Krone aus der Hand.
+Schlacht bei Waterloo | 1815 | Napoleons endgültige Niederlage.
+Die USA schaffen die Sklaverei ab (13. Zusatzartikel) | 1865 | Im selben Jahr endete der Amerikanische Bürgerkrieg.
+Eröffnung des Suezkanals | 1869 | Er verbindet das Mittelmeer mit dem Roten Meer.
+Einweihung der Freiheitsstatue in New York | 1886 | Ein Geschenk Frankreichs an die USA.
+Erdbeben von San Francisco | 1906 | Die anschließenden Brände zerstörten große Teile der Stadt.
+Untergang der Titanic | 1912 | Sie sank auf ihrer Jungfernfahrt nach einer Kollision mit einem Eisberg.
+Beginn des Ersten Weltkriegs | 1914 | Auslöser war das Attentat von Sarajevo.
+Russische Oktoberrevolution | 1917 | Nach unserem Kalender fand sie im November statt.
+Ende des Ersten Weltkriegs (Waffenstillstand von Compiègne) | 1918 | Am 11. November um 11 Uhr schwiegen die Waffen.
+Börsencrash an der Wall Street („Schwarzer Donnerstag“) | 1929 | Der Beginn der Weltwirtschaftskrise.
+Gandhis Salzmarsch | 1930 | Rund 390 km Fußmarsch aus Protest gegen das britische Salzmonopol.
+Beginn des Zweiten Weltkriegs | 1939 | Am 1. September überfällt Deutschland Polen.
+Japanischer Angriff auf Pearl Harbor | 1941 | Danach traten die USA in den Krieg ein.
+Ende des Zweiten Weltkriegs in Europa | 1945 | Die Wehrmacht kapitulierte am 8. Mai.
+Atombombenabwurf auf Hiroshima | 1945 | Drei Tage später folgte Nagasaki.
+Unabhängigkeit Indiens | 1947 | Gleichzeitig entstand Pakistan als eigener Staat.
+Gründung des Staates Israel | 1948 | Ausgerufen von David Ben-Gurion am 14. Mai.
+Gründung der Volksrepublik China | 1949 | Mao Zedong rief sie am 1. Oktober aus.
+Beginn des Koreakriegs | 1950 | Er endete 1953 mit einem Waffenstillstand – nicht mit einem Frieden.
+Krönung von Königin Elizabeth II. | 1953 | Sie regierte am Ende über 70 Jahre.
+Kubakrise | 1962 | 13 Tage lang stand die Welt am Rand eines Atomkriegs.
+Ermordung von John F. Kennedy in Dallas | 1963 | Er wurde in einem offenen Wagen erschossen.
+Ermordung von Martin Luther King | 1968 | Er wurde in Memphis erschossen.
+Fall von Saigon – Ende des Vietnamkriegs | 1975 | Die letzten Amerikaner flohen per Hubschrauber vom Botschaftsdach.
+Atomunfall von Tschernobyl | 1986 | Die Stadt Prypjat ist bis heute verlassen.
+Auflösung der Sowjetunion | 1991 | Gorbatschow trat am 25. Dezember zurück.
+Nelson Mandela wird Präsident Südafrikas | 1994 | Er hatte zuvor 27 Jahre im Gefängnis gesessen.
+Terroranschläge vom 11. September in den USA | 2001 | Fast 3.000 Menschen kamen ums Leben.
+Der Euro wird Bargeld | 2002 | Als Buchgeld gab es ihn schon seit 1999.
+Pleite der Bank Lehman Brothers | 2008 | Sie verschärfte die weltweite Finanzkrise.
+Barack Obama wird erster schwarzer US-Präsident | 2009 | Er trat sein Amt im Januar an.
+Großbritannien stimmt für den Brexit | 2016 | 51,9 % stimmten für den Austritt aus der EU.
+Die WHO erklärt Covid-19 zur Pandemie | 2020 | Kurz darauf gingen viele Länder in den Lockdown.
+Russlands Großangriff auf die Ukraine | 2022 | Er begann am 24. Februar.

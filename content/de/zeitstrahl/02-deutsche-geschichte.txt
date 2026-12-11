@@ -1,0 +1,38 @@
+# Zeitstrahl: Ereignis | Jahr | Info (optional)
+@titel: Deutsche Geschichte
+@beschreibung: Von Luther bis zum Atomausstieg
+@icon: 🦅
+@reihenfolge: 2
+Martin Luther veröffentlicht seine 95 Thesen | 1517 | Der Legende nach an der Schlosskirche in Wittenberg angeschlagen.
+Prager Fenstersturz – Beginn des Dreißigjährigen Kriegs | 1618 | Die Gesandten überlebten den Sturz aus dem Fenster.
+Der Westfälische Friede beendet den Dreißigjährigen Krieg | 1648 | Verhandelt in Münster und Osnabrück.
+Ende des Heiligen Römischen Reichs Deutscher Nation | 1806 | Franz II. legte die Kaiserkrone nieder.
+Erste deutsche Eisenbahn fährt von Nürnberg nach Fürth | 1835 | Die Lokomotive hieß „Adler“.
+Hambacher Fest | 1832 | Hier wehte die Fahne in Schwarz-Rot-Gold.
+Die Frankfurter Nationalversammlung tritt zusammen | 1848 | Sie tagte in der Paulskirche.
+Gründung des Deutschen Kaiserreichs | 1871 | Wilhelm I. wurde im Spiegelsaal von Versailles zum Kaiser ausgerufen.
+Kaiser Wilhelm II. entlässt Bismarck | 1890 | Die Karikatur „Der Lotse geht von Bord“ wurde weltberühmt.
+Ausrufung der Republik in Berlin | 1918 | Philipp Scheidemann rief sie vom Reichstag aus.
+Frauen dürfen in Deutschland erstmals wählen | 1919 | Bei der Wahl zur Nationalversammlung im Januar.
+Höhepunkt der Hyperinflation | 1923 | Im November kostete ein US-Dollar 4,2 Billionen Mark.
+Die erste Autobahn Köln–Bonn wird eröffnet | 1932 | Damals hieß sie noch „Kraftwagenstraße“.
+Hitler wird Reichskanzler | 1933 | Ernannt am 30. Januar von Reichspräsident Hindenburg.
+Novemberpogrome | 1938 | In der Nacht zum 10. November brannten Synagogen in ganz Deutschland.
+Währungsreform: Die D-Mark wird eingeführt | 1948 | Jeder bekam zunächst 40 D-Mark „Kopfgeld“.
+Das Grundgesetz tritt in Kraft | 1949 | Am 23. Mai – der Geburtstag der Bundesrepublik.
+Gründung der DDR | 1949 | Am 7. Oktober in Ost-Berlin.
+Volksaufstand in der DDR | 1953 | Am 17. Juni – lange der „Tag der Deutschen Einheit“ im Westen.
+Bau der Berliner Mauer | 1961 | Begonnen in der Nacht zum 13. August.
+John F. Kennedy: „Ich bin ein Berliner“ | 1963 | Gesagt vor dem Schöneberger Rathaus.
+Willy Brandts Kniefall von Warschau | 1970 | Er kniete vor dem Mahnmal für den Aufstand im Warschauer Ghetto.
+Olympische Sommerspiele in München | 1972 | Überschattet vom Attentat auf die israelische Mannschaft.
+Deutscher Herbst: Die RAF entführt Hanns Martin Schleyer | 1977 | Im selben Herbst wurde die „Landshut“ entführt.
+Helmut Kohl wird Bundeskanzler | 1982 | Er blieb 16 Jahre im Amt.
+Fall der Berliner Mauer | 1989 | Am Abend des 9. November.
+Deutsche Wiedervereinigung | 1990 | Seitdem ist der 3. Oktober Feiertag.
+Der Bundestag beschließt den Umzug nach Berlin | 1991 | Die Abstimmung war mit 338 zu 320 Stimmen knapp.
+Einführung der fünfstelligen Postleitzahlen | 1993 | Die Kampagne dazu hatte „Rolf“, eine gelbe Hand als Maskottchen.
+Angela Merkel wird erste Bundeskanzlerin | 2005 | Sie regierte genauso lange wie Helmut Kohl – 16 Jahre.
+Die Wehrpflicht wird ausgesetzt | 2011 | Abgeschafft ist sie damit nicht.
+Der gesetzliche Mindestlohn wird eingeführt | 2015 | Er lag anfangs bei 8,50 € pro Stunde.
+Die letzten deutschen Atomkraftwerke gehen vom Netz | 2023 | Am 15. April.

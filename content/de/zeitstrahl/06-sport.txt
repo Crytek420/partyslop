@@ -1,0 +1,35 @@
+# Zeitstrahl: Ereignis | Jahr | Info (optional)
+@titel: Sport & Abenteuer
+@beschreibung: Rekorde, Titel und Erstbesteigungen
+@icon: ⚽
+@reihenfolge: 6
+Das erste Wimbledon-Turnier | 1877 | Es gab nur ein Herren-Einzel.
+Die ersten Olympischen Spiele der Neuzeit in Athen | 1896 | 241 Athleten, nur Männer.
+Gründung des Deutschen Fußball-Bundes (DFB) | 1900 | In Leipzig.
+Die erste Tour de France | 1903 | Etappen von bis zu 471 km.
+Gründung der FIFA | 1904 | In Paris – Deutschland trat noch am selben Tag bei.
+Roald Amundsen erreicht als Erster den Südpol | 1911 | Fünf Wochen vor Robert Scott.
+Die ersten Olympischen Winterspiele in Chamonix | 1924 | Sie hießen zuerst „Internationale Wintersportwoche“.
+Die erste Fußball-Weltmeisterschaft in Uruguay | 1930 | Gastgeber Uruguay wurde auch Weltmeister.
+Jesse Owens gewinnt vier Goldmedaillen in Berlin | 1936 | Vor den Augen der NS-Führung.
+Erstbesteigung des Mount Everest | 1953 | Durch Edmund Hillary und Tenzing Norgay.
+Das „Wunder von Bern“: Deutschland wird erstmals Weltmeister | 1954 | 3:2 im Finale gegen Ungarn.
+Roger Bannister läuft die Meile unter vier Minuten | 1954 | 3:59,4 Minuten.
+Die erste Fußball-Europameisterschaft | 1960 | Sieger war die Sowjetunion.
+Die erste Bundesliga-Saison | 1963 | Erster Meister wurde der 1. FC Köln.
+Das „Wembley-Tor“ im WM-Finale | 1966 | Bis heute ist umstritten, ob der Ball drin war.
+Bob Beamon springt 8,90 m weit | 1968 | In der Höhenluft von Mexiko-Stadt.
+Deutschland wird erstmals Europameister | 1972 | 3:0 im Finale gegen die Sowjetunion.
+Deutschland wird Weltmeister im eigenen Land | 1974 | 2:1 im Finale gegen die Niederlande.
+Nadia Comăneci turnt die erste 10,0 bei Olympia | 1976 | Die Anzeigetafel konnte nur „1.00“ zeigen.
+Boris Becker gewinnt mit 17 Jahren Wimbledon | 1985 | Als erster ungesetzter Spieler.
+Steffi Graf gewinnt den „Golden Slam“ | 1988 | Alle vier Grand Slams plus Olympiagold in einem Jahr.
+Deutschland wird in Italien Fußball-Weltmeister | 1990 | Andreas Brehme verwandelte den Elfmeter.
+Michael Schumacher wird erstmals Formel-1-Weltmeister | 1994 | Am Ende hatte er sieben Titel.
+Die deutschen Fußballerinnen werden erstmals Weltmeisterinnen | 2003 | Golden Goal von Nia Künzer im Finale.
+Das „Sommermärchen“: Fußball-WM in Deutschland | 2006 | Deutschland wurde Dritter.
+Michael Phelps gewinnt acht Goldmedaillen in Peking | 2008 | Rekord bei einem einzigen Olympia.
+Usain Bolt läuft 100 m in 9,58 Sekunden | 2009 | Bei der WM in Berlin – bis heute Weltrekord.
+Sebastian Vettel wird jüngster Formel-1-Weltmeister | 2010 | Mit 23 Jahren.
+Dirk Nowitzki gewinnt die NBA-Meisterschaft | 2011 | Mit den Dallas Mavericks.
+Deutschland wird in Brasilien Weltmeister | 2014 | Im Halbfinale gab es ein 7:1 gegen Brasilien.

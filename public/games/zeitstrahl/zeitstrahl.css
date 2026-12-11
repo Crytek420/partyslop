@@ -1,0 +1,110 @@
+/* =============================================================== Zeitstrahl – host (on top of songs.css) */
+.zs-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vh;
+}
+.zs-logo h1 {
+  font-size: 3.2rem;
+  color: var(--yellow);
+  text-shadow:
+    5px 5px 0 var(--pink),
+    10px 10px 0 var(--line);
+  margin: 0;
+}
+.zs-axis {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 40vw;
+  height: 5vh;
+}
+.zs-axis::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1vh;
+  transform: translateY(-50%);
+  background: var(--cyan);
+  box-shadow: 0 0 0 var(--px) var(--line);
+}
+.zs-tick {
+  position: relative;
+  width: 2vh;
+  height: 4vh;
+  background: var(--panel3);
+  box-shadow: 0 0 0 var(--px) var(--line);
+}
+.zs-tick.hot {
+  background: var(--yellow);
+  animation: zs-bob 1s steps(2) infinite;
+}
+@keyframes zs-bob {
+  50% {
+    transform: translateY(-1vh);
+  }
+}
+.zs-stage {
+  gap: 4vw;
+}
+.zs-card {
+  max-width: 52vw;
+}
+.zs-unknown {
+  color: var(--purple);
+  animation: blink 1s steps(2) infinite;
+}
+.zs-event {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  margin-top: 1.5vh;
+}
+.zs-info {
+  margin-top: 1.5vh;
+  font-size: 1.4rem;
+  color: #4a4260;
+}
+
+/* =============================================================== Zeitstrahl – phone */
+.zsp-event {
+  background: var(--yellow);
+  color: var(--line);
+  padding: 10px 12px;
+  margin: 3px 4px;
+  font-size: 1.2em;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: 0 0 0 3px var(--line);
+}
+.zsp-card .s {
+  line-height: 1.1;
+}
+.zsp-card .y {
+  flex: none;
+  min-width: 3.2em;
+}
+.zsp-guess .zsp-bc {
+  align-self: flex-start;
+}
+.zsp-guess .zsp-bc.on {
+  background: var(--yellow);
+  color: var(--line);
+}
+.zsp-info {
+  text-align: center;
+  padding: 0 8px;
+}
+.zs-card .sq-card-year {
+  white-space: nowrap;
+}
+.zs-card .sq-card-year.bc {
+  font-size: 3rem;
+}
+/* two columns: detail and year guess are hidden, so one column less than in Song Quiz */
+.zeitstrahl .sq-results.many .sq-res {
+  grid-template-columns: auto minmax(5em, 1fr) 2em auto 9em;
+}
