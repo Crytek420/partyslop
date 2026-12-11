@@ -407,14 +407,53 @@ body.admin #app {
 .admin-music-upload > * + * {
   margin-top: 8px;
 }
+.admin-cookie-cmd {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.admin-browsers {
+  align-items: center;
+  gap: 8px;
+}
+.admin-browser {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-browser.on,
+.admin-browser-more.on {
+  outline: 3px solid var(--cyan);
+  outline-offset: -3px;
+  color: var(--cyan);
+}
+.admin-browser-icon {
+  display: block;
+  image-rendering: pixelated;
+}
+.admin-browser-more {
+  font-size: 0.9rem;
+  padding: calc(var(--px) * 1.5);
+  width: auto;
+}
 .admin-music-cmd {
-  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   padding: 6px 8px;
   background: var(--panel2);
-  color: var(--cyan);
   font-size: 0.8em;
+}
+.admin-music-cmd code {
+  flex: 1;
+  min-width: 0;
+  color: var(--cyan);
   white-space: pre-wrap;
   word-break: break-all;
+  user-select: all;
+}
+.admin-copy {
+  flex: none;
 }
 .admin-music-paste {
   width: 100%;

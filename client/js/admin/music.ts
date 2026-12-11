@@ -23,7 +23,186 @@ const state = {
   /** the song whose "other video" field is open, and what was typed there */
   video: null as { key: string; value: string } | null,
   showAll: false,
+  /** the "upload cookies" section: null = open only while there are no cookies yet */
+  uploadOpen: null as boolean | null,
+  browser: loadBrowser(),
 };
+
+// ------------------------------------------------------------------ browsers
+
+/** yt-dlp --cookies-from-browser: the common ones as icon buttons, the rest in a list */
+const MAIN_BROWSERS = ['chrome', 'chromium', 'edge', 'firefox', 'safari'] as const;
+const MORE_BROWSERS = ['brave', 'opera', 'vivaldi', 'whale'] as const;
+type Browser = (typeof MAIN_BROWSERS)[number] | (typeof MORE_BROWSERS)[number];
+const BROWSER_NAMES: Record<Browser, string> = {
+  chrome: 'Chrome',
+  chromium: 'Chromium',
+  edge: 'Edge',
+  firefox: 'Firefox',
+  safari: 'Safari',
+  brave: 'Brave',
+  opera: 'Opera',
+  vivaldi: 'Vivaldi',
+  whale: 'Whale',
+};
+const BROWSER_KEY = 'pp-admin-cookie-browser';
+
+function loadBrowser(): Browser {
+  try {
+    const b = localStorage.getItem(BROWSER_KEY) as Browser | null;
+    if (b && b in BROWSER_NAMES) return b;
+  } catch {
+    /* no storage */
+  }
+  return 'firefox';
+}
+
+function saveBrowser(b: Browser) {
+  state.browser = b;
+  try {
+    localStorage.setItem(BROWSER_KEY, b);
+  } catch {
+    /* no storage */
+  }
+}
+
+const cookieCommand = (b: Browser) =>
+  `yt-dlp --cookies-from-browser ${b} --cookies youtube-cookies.txt --skip-download "https://www.youtube.com/watch?v=dQw4w9WgXcQ"`;
+
+/** 16×16 pixel icon of a browser (drawn like the vinyl of Song Quiz, pixel by pixel). */
+function browserIcon(b: (typeof MAIN_BROWSERS)[number], size = 20): HTMLCanvasElement {
+  const c = h('canvas.px.admin-browser-icon');
+  c.width = 16;
+  c.height = 16;
+  const ctx = c.getContext('2d')!;
+  for (let y = 0; y < 16; y++) {
+    for (let x = 0; x < 16; x++) {
+      const dx = x - 7.5;
+      const dy = y - 7.5;
+      const d = Math.hypot(dx, dy);
+      if (d > 7.6) continue;
+      // angle from the top, clockwise, 0..360
+      const a = (Math.atan2(dx, -dy) * 180) / Math.PI + 180;
+      let col: string;
+      if (b === 'chrome' || b === 'chromium') {
+        const sectors =
+          b === 'chrome' ? ['#ea4335', '#fbbc04', '#34a853'] : ['#7baaf7', '#3b78e7', '#a1c2fa'];
+        col =
+          d < 2.6
+            ? b === 'chrome'
+              ? '#4285f4'
+              : '#1a5fd0'
+            : d < 3.7
+              ? '#ffffff'
+              : sectors[a < 120 ? 1 : a < 240 ? 2 : 0];
+      } else if (b === 'edge') {
+        // a blue → green swirl with a light opening on the lower right
+        col = y < 6 ? '#0c59a4' : y < 10 ? '#1b9de2' : '#50c878';
+        if (Math.hypot(dx - 1.5, dy - 1) < 3.4) col = '#c6efff';
+        if (Math.hypot(dx - 2, dy - 0.5) < 2.2) col = '#0c59a4';
+      } else if (b === 'firefox') {
+        // purple globe with an orange fox around it
+        col = Math.hypot(dx - 0.8, dy + 0.8) < 4.6 ? '#7542e5' : y > 9 ? '#ffbd4f' : '#ff7139';
+        if (d > 6.6 && a > 200 && a < 320) col = '#e31587';
+      } else {
+        // safari: a blue compass with a red/white needle
+        col = d > 6.6 ? '#dfe6ee' : '#1e8bf0';
+        const along = (dx + -dy) / Math.SQRT2;
+        const across = Math.abs(dx - -dy) / Math.SQRT2;
+        if (across < 1.1 && Math.abs(along) < 5.2) col = along > 0 ? '#ff3b30' : '#ffffff';
+      }
+      ctx.fillStyle = col;
+      ctx.fillRect(x, y, 1, 1);
+    }
+  }
+  c.style.width = `${size}px`;
+  c.style.height = `${size}px`;
+  return c;
+}
+
+/** Copies text – navigator.clipboard needs https/localhost, the admin page often runs on http://<LAN-IP>. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* fall back below */
+  }
+  const ta = h('textarea', { style: { position: 'fixed', opacity: '0' } });
+  ta.value = text;
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
+}
+
+/** Browser picker + the matching yt-dlp command with a copy button. */
+function cookieCommandBox(): HTMLElement {
+  const cmd = h('code', cookieCommand(state.browser));
+  const hint = h('div.muted.admin-browser-hint');
+  const buttons = new Map<Browser, HTMLElement>();
+  const more = h(
+    'select.input.admin-browser-more',
+    {
+      title: t('admin.music.cookies.moreBrowsers'),
+      onchange: () => {
+        if (more.value) pick(more.value as Browser);
+      },
+    },
+    h('option', { value: '' }, t('admin.music.cookies.moreBrowsers')),
+    MORE_BROWSERS.map((b) => h('option', { value: b }, BROWSER_NAMES[b])),
+  );
+  function pick(b: Browser) {
+    saveBrowser(b);
+    cmd.textContent = cookieCommand(b);
+    for (const [k, btn] of buttons) btn.classList.toggle('on', k === b);
+    more.value = (MORE_BROWSERS as readonly string[]).includes(b) ? b : '';
+    more.classList.toggle('on', !!more.value);
+    more.blur();
+    hint.textContent = t(
+      `admin.music.cookies.hint.${b === 'firefox' || b === 'safari' ? b : 'chromium'}`,
+      { browser: BROWSER_NAMES[b] },
+    );
+  }
+  const row = h(
+    'div.row.wrap.admin-browsers',
+    MAIN_BROWSERS.map((b) => {
+      const btn = h(
+        'button.btn.small.ghost.admin-browser',
+        { title: BROWSER_NAMES[b], onclick: () => pick(b) },
+        browserIcon(b),
+        h('span', BROWSER_NAMES[b]),
+      );
+      buttons.set(b, btn);
+      return btn;
+    }),
+    more,
+  );
+  const copy = h(
+    'button.btn.small.cyan.admin-copy',
+    {
+      title: t('admin.music.cookies.copy'),
+      onclick: async () => {
+        const ok = await copyText(cmd.textContent ?? '');
+        toast(t(ok ? 'admin.music.cookies.copied' : 'admin.music.cookies.copyFailed'), {
+          cls: ok ? '' : 'err',
+        });
+      },
+    },
+    emojiImg('📋', 14),
+    ` ${t('admin.music.cookies.copy')}`,
+  );
+  pick(state.browser);
+  return h('div.admin-cookie-cmd', row, h('div.admin-music-cmd', cmd, copy), hint);
+}
 
 /** rows shown before "show all" (the built-in lists alone have hundreds of songs) */
 const MAX_ROWS = 50;
@@ -96,7 +275,7 @@ export function renderMusic(
 ) {
   // don't rebuild while the admin is typing in the panel
   const active = document.activeElement;
-  if (active && el.contains(active) && active.matches('input, textarea')) return;
+  if (active && el.contains(active) && active.matches('input, textarea, select')) return;
   clear(el);
   if (!m) return void el.append(h('div.muted', t('admin.music.off')));
 
@@ -330,10 +509,7 @@ function cookiesBox(m: AdminMusic, call: Call, refresh: () => void): HTMLElement
       ` ${t(c.source ? 'admin.music.cookies.replace' : 'admin.music.cookies.upload')}`,
     ),
     h('div.muted', t('admin.music.cookies.how')),
-    h(
-      'pre.admin-music-cmd',
-      'yt-dlp --cookies-from-browser firefox --cookies youtube-cookies.txt --skip-download "https://www.youtube.com/watch?v=dQw4w9WgXcQ"',
-    ),
+    cookieCommandBox(),
     h('div.muted', t('admin.music.cookies.private')),
     text,
     h(
@@ -354,8 +530,12 @@ function cookiesBox(m: AdminMusic, call: Call, refresh: () => void): HTMLElement
     ),
     err,
   );
-  // stays open while something is typed or an error is shown
-  if (state.cookieText || state.cookieErr || !c.source) upload.open = true;
+  // the panel is rebuilt every few seconds: keep it as the admin left it (open by default while
+  // there are no cookies, and always while something is typed or an error is shown)
+  upload.open = state.cookieText || state.cookieErr ? true : (state.uploadOpen ?? !c.source);
+  upload.addEventListener('toggle', () => {
+    state.uploadOpen = upload.open;
+  });
   box.append(upload);
   return box;
 }

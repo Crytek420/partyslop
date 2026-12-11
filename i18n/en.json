@@ -257,7 +257,7 @@
         "failed": "Failed: {error}",
         "upload": "Upload cookies",
         "replace": "Replace cookies",
-        "how": "Export the cookies of a (Premium) YouTube account in Netscape format (cookies.txt), e.g. on a computer where you are logged in to YouTube in Firefox:",
+        "how": "On a computer where you are logged in to YouTube (Premium) in your browser, pick that browser and run the command in a terminal – it creates youtube-cookies.txt:",
         "private": "The file holds your account's login – it is only stored on this server (DATA_DIR/youtube-cookies.txt) and takes precedence over YTDLP_COOKIES.",
         "paste": "Paste the contents of cookies.txt here …",
         "save": "Save",
@@ -269,6 +269,15 @@
           "format": "That's not a cookies.txt in Netscape format.",
           "no_youtube": "There are no YouTube cookies in the file.",
           "no_dir": "No data folder (DATA_DIR) – cookies can't be saved."
+        },
+        "moreBrowsers": "Other …",
+        "copy": "Copy",
+        "copied": "Command copied.",
+        "copyFailed": "Copying didn't work – please select and copy it by hand.",
+        "hint": {
+          "firefox": "Firefox works most reliably on every system (default profile).",
+          "safari": "macOS only; the terminal may need \"Full Disk Access\" (System Settings → Privacy).",
+          "chromium": "Close {browser} completely first (otherwise its cookie database is locked). On Windows, newer Chromium browsers encrypt their cookies so that yt-dlp may not be able to read them – use Firefox then."
         }
       }
     }
