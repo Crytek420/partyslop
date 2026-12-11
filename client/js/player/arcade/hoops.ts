@@ -1,6 +1,9 @@
 /**
  * Korbwurf – arcade basketball: flick the ball up into the basket. The basket swings left and
  * right, the faster the higher the score. One miss and the score is back to 0.
+ *
+ * After each throw two bars at the screen edges show how strong it was: yellow falls short, teal
+ * is a good arc, red flies very high (it still counts, but it takes long to come down).
  */
 import { t } from '../../common/i18n.js';
 import { W, H, clamp, disc, rand, text, textBlock, type ArcadeHooks, type MiniGame } from './engine.js';
@@ -23,7 +26,32 @@ const POWER_KEEP = 0.45;
 /** how hard the rim edges push the ball back (1 = dead, 2 = fully elastic) */
 const RIM_BOUNCE = 1.35;
 
-type Ball = { x: number; y: number; vx: number; vy: number; t: number; flying: boolean; scored: boolean; rimHits: number };
+/** the range the swipe power is clamped to (the bars show where in it a throw landed) */
+const POWER_MIN = 380;
+const POWER_MAX = 900;
+/** bar level of a power */
+const level = (power: number) => (power - POWER_MIN) / (POWER_MAX - POWER_MIN);
+/** bar level of the launch speed that peaks `above` px over the rim */
+const levelFor = (above: number) => level(IDEAL_VY + (Math.sqrt(2 * G * (BALL_Y - RIM_Y + above)) - IDEAL_VY) / POWER_KEEP);
+/** good arcs peak 20–90 px over the rim: lower falls short or just grazes it, higher takes long */
+const GOOD_FROM = levelFor(20);
+const GOOD_TO = levelFor(90);
+
+/** the strength bars at the screen edges */
+const BAR_W = 6;
+const BAR_TOP = 132;
+const BAR_BOTTOM = 304;
+/** how long the bars stay after a throw (they fill up first, fade out at the end) */
+const BAR_SHOW = 1.4;
+const BAR_FILL = 0.18;
+const BAR_FADE = 0.4;
+
+type Ball = {
+  x: number; y: number; vx: number; vy: number; t: number;
+  flying: boolean; scored: boolean; rimHits: number;
+  /** turn angle of the seams and how fast they turn (rad/s) */
+  rot: number; spin: number;
+};
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; color: string };
 type Sample = { x: number; y: number; t: number };
 
@@ -37,10 +65,13 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
   let flash: { text: string; color: string; t: number } | null = null;
   let net = 0;
   let thrown = false;
+  /** bar level of the last throw and how long ago it was */
+  let shown = 0;
+  let barT = BAR_SHOW;
   const sparks: Spark[] = [];
 
   function newBall(): Ball {
-    return { x: BALL_X, y: BALL_Y, vx: 0, vy: 0, t: 0, flying: false, scored: false, rimHits: 0 };
+    return { x: BALL_X, y: BALL_Y, vx: 0, vy: 0, t: 0, flying: false, scored: false, rimHits: 0, rot: 0, spin: 0 };
   }
 
   function throwBall() {
@@ -56,9 +87,13 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
     samples = [];
     if (vy > -150) return;
     // pull the power towards the ideal arc, so over- and underthrows are forgiven (a weak flick still falls short)
-    const power = clamp(-vy * 0.75, 380, 900);
+    const power = clamp(-vy * 0.75, POWER_MIN, POWER_MAX);
     ball.vy = -(IDEAL_VY + (power - IDEAL_VY) * POWER_KEEP);
     ball.vx = clamp(vx * 0.45, -230, 230);
+    // a little backspin, like a real shot (a sideways flick adds some side turn)
+    ball.spin = -3 + ball.vx / 60;
+    shown = level(power);
+    barT = 0;
     ball.flying = true;
     thrown = true;
   }
@@ -105,6 +140,10 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
       ball.vx -= RIM_BOUNCE * vn * nx;
       ball.vy -= RIM_BOUNCE * vn * ny;
       ball.rimHits++;
+      // the rim grabs the surface: the sliding speed along the edge turns into spin
+      const slide = ball.vx * -ny + ball.vy * nx;
+      ball.spin = clamp(slide / R, -24, 24);
+      if (Math.abs(ball.spin) < 8) ball.spin = (ball.spin < 0 || (ball.spin === 0 && nx < 0) ? -1 : 1) * 8;
     }
   }
 
@@ -115,6 +154,7 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
       phase += dt * (0.6 + 0.13 * score);
       hoopX = W / 2 + Math.sin(phase) * SWING;
       net = Math.max(0, net - dt * 2.5);
+      barT = Math.min(BAR_SHOW, barT + dt);
       if (flash && (flash.t -= dt) <= 0) flash = null;
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
@@ -123,6 +163,7 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
         s.vy += 300 * dt;
         if ((s.life -= dt) <= 0) sparks.splice(i, 1);
       }
+      ball.rot += ball.spin * dt;
       if (!ball.flying) return;
       // small steps so the ball can't tunnel through the rim
       const steps = 4;
@@ -198,6 +239,8 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
         ctx.fillRect(Math.round(s.x), Math.round(s.y), 2, 2);
       }
 
+      if (barT < BAR_SHOW) drawBars(ctx);
+
       text(ctx, String(score), W / 2, 30, { size: 16, color: '#ffd23f' });
       if (flash) text(ctx, flash.text, W / 2, 180, { size: 12, color: flash.color });
       if (!thrown) textBlock(ctx, t('arcade.hoops.help'), W / 2, 200, { size: 8, color: '#f4f0ff' });
@@ -222,6 +265,41 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
     },
   };
 
+  /** the two strength bars at the screen edges, showing the last throw against the good zone */
+  function drawBars(ctx: CanvasRenderingContext2D) {
+    const c = clamp(shown, 0, 1) * clamp(barT / BAR_FILL, 0, 1);
+    const inner = BAR_BOTTOM - BAR_TOP - 2;
+    const yOf = (v: number) => BAR_BOTTOM - 1 - inner * v;
+    const zoneTop = Math.round(yOf(GOOD_TO));
+    const zoneBottom = Math.round(yOf(GOOD_FROM));
+    const fill = Math.round(inner * c);
+    const color = shown < GOOD_FROM ? '#ffd23f' : shown > GOOD_TO ? '#ff4057' : '#3ee0d0';
+    ctx.save();
+    ctx.globalAlpha = clamp((BAR_SHOW - barT) / BAR_FADE, 0, 1);
+    for (const x of [4, W - 4 - BAR_W]) {
+      // frame and empty track
+      ctx.fillStyle = '#0d0820';
+      ctx.fillRect(x - 1, BAR_TOP - 1, BAR_W + 2, BAR_BOTTOM - BAR_TOP + 2);
+      ctx.fillStyle = '#3e2d72';
+      ctx.fillRect(x, BAR_TOP, BAR_W, BAR_BOTTOM - BAR_TOP);
+      // the good zone
+      ctx.fillStyle = '#1f6f6a';
+      ctx.fillRect(x, zoneTop, BAR_W, zoneBottom - zoneTop);
+      // the strength of the throw
+      ctx.fillStyle = color;
+      ctx.fillRect(x + 1, BAR_BOTTOM - 1 - fill, BAR_W - 2, fill);
+      // light stripe on it
+      ctx.fillStyle = 'rgba(255, 255, 255, .35)';
+      ctx.fillRect(x + 1, BAR_BOTTOM - 1 - fill, 1, fill);
+      // ticks at the edges of the good zone, pointing into the screen
+      ctx.fillStyle = '#3ee0d0';
+      const tx = x < W / 2 ? x + BAR_W + 1 : x - 4;
+      ctx.fillRect(tx, zoneTop, 3, 1);
+      ctx.fillRect(tx, zoneBottom - 1, 3, 1);
+    }
+    ctx.restore();
+  }
+
   function drawBall(ctx: CanvasRenderingContext2D) {
     // the ball gets smaller while it flies away from the player
     const r = R + 5 * (1 - clamp(ball.t / 0.45, 0, 1));
@@ -231,14 +309,34 @@ export function hoops(hooks: ArcadeHooks): MiniGame {
       ctx.fillRect(Math.round(x - r), Math.round(y + r - 1), Math.round(r * 2), 3);
     }
     disc(ctx, x, y, r, '#0d0820');
-    disc(ctx, x, y, r - 1, '#ff8a2c');
-    ctx.fillStyle = '#7a2e0e';
-    const rx = Math.round(x);
-    const ry = Math.round(y);
-    const k = Math.round(r - 1);
-    ctx.fillRect(rx - k, ry, k * 2, 1);
-    ctx.fillRect(rx, ry - k, 1, k * 2);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(Math.round(x), Math.round(y), r - 1, 0, Math.PI * 2);
+    ctx.clip();
+    // body with a shaded lower right and a lit upper left
+    ctx.fillStyle = '#b8481a';
+    ctx.fillRect(Math.round(x - r), Math.round(y - r), Math.round(r * 2), Math.round(r * 2));
+    disc(ctx, x - 1, y - 1, r - 2, '#e8692a');
+    disc(ctx, x - r * 0.3, y - r * 0.3, r * 0.45, '#f5843a');
+    // the seams, turning with the ball
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.rotate(ball.rot);
+    ctx.strokeStyle = '#2a1208';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-r, 0);
+    ctx.lineTo(r, 0);
+    ctx.moveTo(0, -r);
+    ctx.lineTo(0, r);
+    ctx.stroke();
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(s * r * 1.15, 0, r * 0.8, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // glossy highlight (it doesn't turn – the light comes from the same side)
     ctx.fillStyle = '#ffc07a';
-    ctx.fillRect(rx - Math.round(r / 2), ry - Math.round(r / 2), 2, 2);
+    ctx.fillRect(Math.round(x - r * 0.5), Math.round(y - r * 0.55), 2, 2);
   }
 }

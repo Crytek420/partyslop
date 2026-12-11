@@ -52,7 +52,7 @@ Next to the profile icon on the phone: single-player minigames for waiting times
 or while the others take their time.
 
 - *Korbwurf*: flick the ball into a basket that swings faster the more you score; one miss resets
-  the score.
+  the score. Bars at the screen edges show how strong each throw was.
 - *Hüpfer*: jump from platform to platform, hold left/right to steer.
 - *Hühnerschreck*: a 60-second shooting gallery – tap the chickens flying across a night sky (the
   smaller and farther, the more points; one shot downs every chicken under the crosshair, and
